@@ -1,14 +1,12 @@
 {
-    "version":  "7.2.0",
+    "version":  "7.2.1",
     "autoReloadWhenIdle":  true,
-    "note":  "V7.2.0 FINAL (Trọn bộ GĐ 1 + 2 + 3): Khóa cứng Drive 2027 + OCR 99.5% \u0026 6 Mẻ Phụ (OCR cả ảnh Exercise 7) + Full-Corpus Radar 100% OCR (0 cắt cụt) + Panel Bước 3 riêng chuẩn 25/50/20 + Luật BE accustomed TO* + 1 nút Chốt Bước 4 \u0026 Trả Bài 65 MUST STUDY sửa tay tự do + Full-Screen Laptop 100% + TOP Bar siêu mỏng gộp Bảng Theo Dõi + Checklist Tick Auto-Scroll + Pause/Stop/Mẻ Mới",
+    "note":  "V7.2.1 (Frontend-Only, KHÔNG cần cập nhật lại Code.gs V7.2.0): Fix triệt để nút \u0027🧹 Xóa Sạch\u0027 \u0026 \u0027✨ Mẻ Mới\u0027 dọn sạch bách 100% (xóa hết 6 Mẻ Phụ, Checklist OCR, Ô 1–7, Bước 3–5, khóa chặn ghost job) + Chặn lỗi tự đổ 21 từ MUST vào cột VOCAB lúc đang OCR \u0026 bảo toàn cấu trúc chuẩn 25/50/20",
     "changelog":  [
-                      "📁 KHÓA CỨNG DRIVE 2027 \u0026 TỰ PHỤC HỒI SẠCH: Mọi dữ liệu tự đổ vào đúng thư mục Drive 1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0 (B1_INPUTS → B6_FINAL_WORD); xóa tay folder Unit trên Drive rồi bấm chạy B1 máy tự dựng lại nguyên vẹn từ 0%.",
-                      "👁️ OCR 99.5% \u0026 6 MẺ PHỤ (Ô 2–7): Tự bóc \u0026 OCR cả ảnh nhúng trong 6 file phụ (như ảnh Exercise 7 trong WORDFORM.docx), giữ nét chữ khung pastel, tự bắt lỗi nhảy dòng D...D để leo thang Flash mạnh, chạy gối đầu \u0026 hiển thị trong 1 hộp Checklist dạng Tick mỏng tự cuộn kèm link [📂 Drive] trên từng mẻ.",
-                      "🧠 BƯỚC 3 RIÊNG — RADAR 100% FULL OCR \u0026 CHUẨN 25 / 50 / 20: Bỏ cắt cụt 26.000 ký tự, quét 100% toàn văn + WORDFORM, lọc hình thái cấm từ vô nghĩa (FAMILY-ORIENTED), khóa WF ∩ VOCAB = ∅ \u0026 ALL ∩ DONE = ∅, ghi rõ tần suất (Nx), 3 Chủ đề Vocab cân bằng 17/17/16 (Cách B), bắt buộc BE accustomed TO* (tự chuyển be accustomed ... | TO khi xuất Trả Bài TSV).",
-                      "🔒 1 NÚT CHỐT BƯỚC 4 + TRẠM TRẢ BÀI LINH HOẠT: Gộp thành duy nhất \u0027🔒 CHỐT \u0026 KHÓA BƯỚC 4\u0027, tự mở Trạm Trả Bài với nút \u0027⭐ Nạp 65 Từ MUST STUDY\u0027 (sửa/thêm/xóa tay tự do trước khi xuất TSV), Bước 5 có bộ chọn \u0027📦 Full (25/50/20)\u0027 hoặc \u0027⭐ Chỉ MUST STUDY (15/35/15)\u0027 (tự ẩn (Nx) khi xuất Word).",
-                      "🖥️ FULL-SCREEN LAPTOP 100% + TOP BAR SIÊU MỎNG + PAUSE/STOP/MẺ MỚI: Bung 100% màn hình chữ to rõ, phân màu 5 bước, xóa vĩnh viễn thanh lặp, gộp duy nhất Bảng Theo Dõi vào TOP Bar có nút Ẩn riêng, bổ sung Pause/Stop/Resume mọi Phase \u0026 nút ✨ Mẻ Mới."
+                      "🧹 FIX TRIỆT ĐỂ NÚT \u0027Xóa Sạch (App + Drive)\u0027 \u0026 \u0027✨ Mẻ Mới\u0027: Dọn trắng bách 100% Ô 1–7, 6 Mẻ Phụ, Checklist OCR (ẩn hoàn toàn không còn hiện 6/6), Bước 3, Bước 4, Bước 5, Thanh TOP và 5 đèn Wizard về lại Bước 1.",
+                      "🛡️ CHẶN TUYỆT ĐỐI LỖI TỰ ĐỔ 21 TỪ MUST VÀO CỘT VOCAB LÚC ĐANG OCR: Khóa polling không tự nạp Bước 4 khi OCR/Bước 3 đang chạy, chặn ghost job trong 90s sau khi xóa, và cấm loadJobIntoCuration tự chạy autoFill/autoUpgrade khi 3 khung trống hoặc đã có dữ liệu chuẩn V7 (25/50/20).",
+                      "✅ CẬP NHẬT CHỈ SỐ SCORECARD: Hiển thị đúng chuẩn WF: X/25 \u0026 cho phép giao WF–PREP (VD: DEPEND* và BE dependent ON*) không báo trùng chéo giả."
                   ],
-    "buildId":  "20261222_175226",
-    "updatedAtVN":  "22/12/2026 17:52:26"
+    "buildId":  "20261222_180830",
+    "updatedAtVN":  "22/12/2026 18:08:30"
 }

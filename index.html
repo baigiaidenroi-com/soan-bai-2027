@@ -759,7 +759,7 @@
     <div class="row-between" style="gap:6px;">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <strong style="font-size:15.5px;color:#38bdf8;">🚀 ELT STUDIO 2027</strong>
-        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm xem có gì mới & kiểm tra cập nhật">V7.2.0</span>
+        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm xem có gì mới & kiểm tra cập nhật">V7.2.1</span>
         <span id="stickyActiveJobBadge" style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:800;">Sẵn sàng</span>
         <span id="stickyLiveMsg" style="font-size:11.5px;color:#cbd5e1;max-width:460px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Drive 2027 • OCR 99.5% • Full-Corpus Radar 25/50/20</span>
       </div>
@@ -836,7 +836,7 @@
       <div class="settings-modal-hdr">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <strong style="font-size:15px;color:#38bdf8;">⚙️ TRUNG TÂM CÀI ĐẶT &amp; KỸ THUẬT — ELT STUDIO 2027</strong>
-          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V7.2.0 FINAL • Full GĐ 1+2+3</span>
+          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V7.2.1 FINAL • Clean Wipe + Guard</span>
         </div>
         <button type="button" class="btn btn-danger btn-sm" onclick="closeSettingsModal()">✖ Đóng (ESC)</button>
       </div>
@@ -943,7 +943,7 @@
         <div class="st-pane" id="stPane_updates">
           <div class="row-between" style="padding:11px 14px;background:#eff6ff;border:1.5px solid #93c5fd;border-radius:10px;">
             <div>
-              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V7.2.0</span></strong>
+              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V7.2.1</span></strong>
               <div id="stCurBuildMeta" style="font-size:11.5px;color:#475569;margin-top:2px;">Cơ chế Auto-Updater: Tự kiểm tra GitHub/Vercel mỗi 30 giây &amp; tự cập nhật tức thì khi rảnh, kèm popup báo Có Gì Mới.</div>
             </div>
             <div style="display:flex;gap:6px;">
@@ -1970,7 +1970,7 @@ let selectedPdfFile = null;
     6: '📥 Kéo thả <b>OLD STORY</b>',
     7: '📥 Kéo thả <b>PHONETICS</b>'
   };
-  const ELT_APP_VERSION = '7.2.0';
+  const ELT_APP_VERSION = '7.2.1';
   let eltDetectedNewVersion = '';
 
   const DEFAULT_V4_CHANGELOG = [
@@ -2852,7 +2852,7 @@ function buildGradeBindSelectHtml(workerKey, nbId) {
           const dInp = document.getElementById('driveFolderUrlInput');
           if (dInp) { dInp.value = res.rootFolderUrl; saveDriveUrl(res.rootFolderUrl); }
         }
-        const gasOld = String(res.version || '') !== ELT_APP_VERSION;
+        const gasOld = String(res.version || '').split('.').slice(0,2).join('.') !== ELT_APP_VERSION.split('.').slice(0,2).join('.');
         if (dot) dot.innerText = !res.driveApiOcrReady ? '⚠️Drive' : (gasOld ? ('⚠️GAS ' + res.version) : 'GAS✓');
         if (box) {
           const verWarn = gasOld
@@ -3490,6 +3490,129 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
     }
   }
 
+  const recentlyDeletedJobKeys = {}; // { jobKey: deletedAtMs } chặn ghost job quay lại từ request cũ đang bay!
+
+  function wipeWorkspaceAndAllStepsUI(gCode, jobKey, statusHeadline) {
+    const ws = gradeWorkspaces[gCode];
+    if (ws) {
+      if (typeof ocrPausedJobKeys !== 'undefined') ocrPausedJobKeys.delete(jobKey);
+      triggerAbortForJob(jobKey);
+      if (typeof stage3CtrlState !== 'undefined' && stage3CtrlState.abortCtrl) {
+        try { stage3CtrlState.abortCtrl.abort(); } catch (e3) {}
+        stage3CtrlState.running = false;
+        stage3CtrlState.paused = false;
+      }
+      if (typeof setOcrControlButtonsVisibleV7 === 'function') setOcrControlButtonsVisibleV7(false, false);
+
+      ws.mainFiles = [];
+      ws.auxFiles = {};
+      ws.auxBatchStatus = {};
+      ws.batchPlan = [];
+      ws.batchStatus = {};
+      ws.pdfFile = null;
+      ws.docxImages = [];
+      ws.localPhase = 'idle';
+      ws.localPct = 0;
+      ws.localMsg = '';
+      ws.slotBadge1Text = 'Chưa nạp';
+      ws.slotBadge1Color = '#d97706';
+
+      for (let s = 1; s <= 7; s++) {
+        ws.slotTexts[s] = '';
+        ws.dropHtml[s] = DEFAULT_DROP_HTML[s];
+        ws.hasFileFlags[s] = false;
+        const ta = document.getElementById('slotText_' + s);
+        if (ta) ta.value = '';
+        const fi = document.getElementById('fileInput_' + s);
+        if (fi) fi.value = '';
+        const dz = document.getElementById('dropZone_' + s);
+        if (dz) {
+          dz.classList.remove('has-file');
+          dz.innerHTML = s === 1 ? '📥 UNIT (1 hoặc nhiều PDF/DOCX/Ảnh)' : DEFAULT_DROP_HTML[s];
+        }
+        const b = document.getElementById('slotBadge_' + s);
+        if (b) { b.innerText = 'Chưa nạp'; b.style.color = '#d97706'; }
+        markSlotState(s);
+      }
+    }
+
+    const bulkFi = document.getElementById('bulkFileInput');
+    if (bulkFi) bulkFi.value = '';
+    selectedPdfFile = null;
+    selectedDocxImages = [];
+
+    if (typeof smartInboxState === 'object' && smartInboxState[gCode]) {
+      smartInboxState[gCode] = [];
+      if (typeof renderSmartInboxPreviewBar === 'function') renderSmartInboxPreviewBar();
+    }
+
+    // Dọn sạch Hộp Checklist B2 & Banner B2
+    const bpBox = document.getElementById('ocrBatchPlanBox');
+    if (bpBox) { bpBox.style.display = 'none'; bpBox.innerHTML = ''; }
+    const doneBnr = document.getElementById('ocrDoneNextBanner');
+    if (doneBnr) doneBnr.style.display = 'none';
+    const fillEl = document.getElementById('ocrProgressFill');
+    if (fillEl) fillEl.style.width = '0%';
+    const tEl = document.getElementById('pipelineStatusTitle');
+    if (tEl) tEl.innerText = statusHeadline || '⚡ Sẵn sàng: Chọn Khối Lớp, nạp nguồn rồi bấm Khởi Chạy';
+    const subEl = document.getElementById('pipelineStatusSub');
+    if (subEl) subEl.innerText = 'Browser-Direct OCR Song Song + 6 Mẻ Phụ ➔ Chốt Drive B2_OCR';
+
+    // Dọn sạch Panel Bước 3 (KPI + 3 Cards + MUST Coverage)
+    const setT = (id, v) => { const e = document.getElementById(id); if (e) e.innerText = v; };
+    setT('s3KpiChars', '📚 Văn bản OCR quét: Chờ chạy');
+    setT('s3KpiMust', '⭐ MUST nhận diện: —');
+    setT('s3KpiDone', '🚫 DONE loại trừ: —');
+    setT('s3KpiSeeds', '🔍 Hạt giống khóa: 25 WF • 50 Vocab • 20 Prep');
+    ['wordform', 'vocab', 'prep'].forEach(typ => {
+      const card = document.getElementById('s3Card_' + typ);
+      if (card) card.classList.remove('running', 'done', 'err');
+      setT('s3Badge_' + typ, 'Chờ chạy');
+      setT('s3Detail_' + typ, '—');
+    });
+    const covBox = document.getElementById('s3MustCoverageBox');
+    if (covBox) covBox.style.display = 'none';
+    const b3Lnk = document.getElementById('s3DriveB3Link');
+    if (b3Lnk) b3Lnk.style.display = 'none';
+
+    // Dọn sạch Bước 4 & Trạm Trả Bài
+    activeCurationJobKey = '';
+    curationMustText = '';
+    curationDoneVocabText = '';
+    curationIsDirty = false;
+    if (jobKey) {
+      delete fixedCurationSnapshots[jobKey];
+      autoCollocDoneJobs.delete(jobKey);
+      notifiedCompletedJobs.delete(jobKey);
+    }
+    ['curationWfBox', 'curationVocabBox', 'curationPrepBox', 'tbWfBox', 'tbVocBox', 'tbPrepBox', 'tbTsvRawBox'].forEach(id => {
+      const el = document.getElementById(id); if (el) el.value = '';
+    });
+    ['tbOutputPanel', 'mustBreakdownBox', 'mustAlertBox', 'samplePreviewBox'].forEach(id => {
+      const el = document.getElementById(id); if (el) el.style.display = 'none';
+    });
+    const curBnr = document.getElementById('curationActiveBanner');
+    if (curBnr) curBnr.innerHTML = '⚪ Đã làm sạch hoàn toàn — hãy nạp tài liệu ở Bước 1 và chạy OCR ➔ Bước 3.';
+    if (typeof updateTraBaiBoxCounts === 'function') updateTraBaiBoxCounts();
+
+    // Dọn sạch Bước 5–6
+    if (jobKey && typeof stage5Sessions === 'object' && stage5Sessions[jobKey]) delete stage5Sessions[jobKey];
+    if (typeof bindStage5ViewToSession === 'function') bindStage5ViewToSession(null, gCode);
+
+    // Dọn sạch Thanh đỉnh TOP & 5 đèn Wizard
+    const lm = document.getElementById('stickyLiveMsg');
+    if (lm) lm.innerText = '✨ Đã dọn sạch 100% — Sẵn sàng bắt đầu Mẻ Mới!';
+    if (typeof manualUnlockedSteps !== 'undefined') manualUnlockedSteps.clear();
+
+    saveCurrentDomToWorkspace(gCode);
+    renderOcrBatchPlan(ws);
+    renderGradeSelector();
+    renderStickyParallelLanes();
+    evaluateCurationQuality();
+    updateCurationFixStatusUI();
+    if (typeof syncProgressiveStepGatesUI === 'function') syncProgressiveStepGatesUI();
+  }
+
   async function clearSlot1MainFiles() {
     const ws = gradeWorkspaces[currentGrade];
     if (!ws) return;
@@ -3497,57 +3620,22 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
     const safeUnit = unitName.toUpperCase().replace(/[^A-Z0-9À-Ỹ_-]/g, '_');
     const jobKey = currentGrade + '_' + safeUnit;
     const ok = window.confirm(
-      '🧹 XÓA SẠCH TOÀN BỘ [' + jobKey + '] ĐỂ LÀM LẠI TỪ 0%?\n\n' +
-      '• Ngắt lập tức mọi tiến trình OCR đang chạy.\n' +
-      '• Xóa sạch nguồn Ô 1–7, Smart Inbox & ảnh đệm.\n' +
+      '🧹 XÓA SẠCH BÁCH 100% [' + jobKey + '] ĐỂ LÀM LẠI TỪ 0%?\n\n' +
+      '• Ngắt ngay mọi tiến trình OCR / Bước 3 đang chạy.\n' +
+      '• Xóa trắng Ô 1–7, 6 Mẻ Phụ, Checklist OCR, Bước 3, Bước 4 (Trả Bài), Bước 5 & ảnh đệm.\n' +
       '• Đưa toàn bộ thư mục Drive [' + jobKey + '] vào Thùng rác & xóa dòng trên Sheet.\n\n' +
       'Bấm OK để xóa sạch ngay!'
     );
     if (!ok) return;
 
-    triggerAbortForJob(jobKey);
-
-    ws.mainFiles = [];
-    ws.batchPlan = [];
-    ws.batchStatus = {};
-    ws.pdfFile = null;
-    ws.docxImages = [];
-    ws.localPhase = 'idle';
-    ws.localPct = 0;
-    ws.localMsg = '';
-    for (let s = 1; s <= 7; s++) {
-      ws.slotTexts[s] = '';
-      const ta = document.getElementById('slotText_' + s);
-      if (ta) ta.value = '';
-      const dz = document.getElementById('dropZone_' + s);
-      if (dz) {
-        dz.classList.remove('has-file');
-        if (s === 1) dz.innerHTML = '📥 UNIT (1 hoặc nhiều PDF/DOCX/Ảnh)';
-      }
-      const b = document.getElementById('slotBadge_' + s);
-      if (b) { b.innerText = 'Chưa nạp'; b.style.color = '#d97706'; }
-      markSlotState(s);
-    }
-    selectedPdfFile = null;
-    selectedDocxImages = [];
-    if (typeof smartInboxState === 'object' && smartInboxState[currentGrade]) {
-      smartInboxState[currentGrade] = [];
-      if (typeof renderSmartInboxPreviewBar === 'function') renderSmartInboxPreviewBar();
-    }
+    recentlyDeletedJobKeys[jobKey] = Date.now();
     if (typeof OcrImageVault !== 'undefined' && OcrImageVault.deleteByPrefix) {
       OcrImageVault.deleteByPrefix(jobKey + '::');
+      OcrImageVault.deleteByPrefix('DRAFT_B4::' + jobKey);
     }
-    const fillEl = document.getElementById('ocrProgressFill');
-    if (fillEl) fillEl.style.width = '0%';
-    const tEl = document.getElementById('pipelineStatusTitle');
-    if (tEl) tEl.innerText = '⚡ Sẵn sàng: Chọn Khối Lớp, nạp nguồn rồi bấm Khởi Chạy';
-    const subEl = document.getElementById('pipelineStatusSub');
-    if (subEl) subEl.innerText = 'Browser-Direct OCR Song Song (10× tốc độ) ➔ Chốt Drive B2_OCR từng mẻ 6 ảnh';
-
-    renderOcrBatchPlan(ws);
-    saveCurrentDomToWorkspace(currentGrade);
-    renderGradeSelector();
-    renderStickyParallelLanes();
+    delete cloudJobsIndex[jobKey];
+    renderJobsTable();
+    wipeWorkspaceAndAllStepsUI(currentGrade, jobKey, '✨ Đã xóa sạch bách 100% — Nạp tài liệu mới để chạy lại từ đầu!');
 
     try {
       const driveFolderUrl = cleanDriveFolderUrlInput(document.getElementById('driveFolderUrlInput')?.value || '');
@@ -3560,19 +3648,18 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
       }, 30000);
       if (delRes?.jobsIndex) {
         cloudJobsIndex = delRes.jobsIndex;
-        renderJobsTable();
-      } else {
         delete cloudJobsIndex[jobKey];
         renderJobsTable();
       }
+      if (typeof syncProgressiveStepGatesUI === 'function') syncProgressiveStepGatesUI();
       recordBlackboxEvent({
-        job: jobKey, stage: 'USER_ACTION', step: 'Xóa Sạch App + Drive',
+        job: jobKey, stage: 'USER_ACTION', step: 'Xóa Sạch Bách (App + Drive)',
         keyIdx: -1, vendor: 'sys', status: 'ok', code: 200,
-        note: 'Đã xóa sạch Ô 1–7 + ảnh đệm' + (delRes?.trashedDrive ? ' + đưa thư mục Drive vào Thùng rác' : '')
+        note: 'Đã xóa sạch Ô 1–7, 6 Mẻ Phụ, Bước 3–5, ảnh đệm' + (delRes?.trashedDrive ? ' + thư mục Drive' : '')
       });
-      showToast('🗑️ Đã xóa sạch <b>[' + jobKey + ']</b> (App + Drive + Sheet)! Làm lại từ 0% được ngay.', 'success');
+      showToast('🗑️ Đã xóa sạch bách 100% <b>[' + jobKey + ']</b> (App + 6 Mẻ Phụ + Bước 3–5 + Drive)! Bạn nạp mới từ 0% được ngay.', 'success');
     } catch (e) {
-      showToast('⚠️ Đã xóa local nhưng xóa Drive lỗi: ' + e.message, 'warn');
+      showToast('⚠️ Đã xóa sạch trên App nhưng xóa Drive gặp lỗi: ' + e.message, 'warn');
     }
   }
 
@@ -4806,6 +4893,7 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
 
     try {
       abortOcrJobKeys.delete(task.jobKey);
+      delete recentlyDeletedJobKeys[task.jobKey];
       if (activeOcrAbortControllers[task.jobKey]) { try { activeOcrAbortControllers[task.jobKey].abort(); } catch (eA) {} }
       activeOcrAbortControllers[task.jobKey] = new AbortController();
 
@@ -6034,7 +6122,13 @@ function renderJobsTable() {
         serverNowMs = res.serverNowMs || Date.now();
         cloudHeartbeats = res.heartbeatsMap || {};
         cloudGradeBindings = res.gradeBindings || {};
-        cloudJobsIndex = res.jobsIndex || {};
+        const rawIdx = res.jobsIndex || {};
+        const nowDelCheck = Date.now();
+        Object.keys(recentlyDeletedJobKeys).forEach(dk => {
+          if (nowDelCheck - recentlyDeletedJobKeys[dk] < 90000) delete rawIdx[dk];
+          else delete recentlyDeletedJobKeys[dk];
+        });
+        cloudJobsIndex = rawIdx;
         if (Array.isArray(res.sysLogs)) { cloudSysLogs = res.sysLogs; renderSysLogConsole(); }
         renderNlmChips();
         renderJobsTable();
@@ -6058,7 +6152,8 @@ function renderJobsTable() {
         // AUTO ĐỔ SANG BƯỚC 4 NGAY KHI NLM XONG ĐỦ 3 LIST (KHÔNG CẦN BẤM TAY NÚT DUYỆT)
         const isCurationEmpty = !(document.getElementById('curationWfBox')?.value || '').trim();
         const curGradeReady = jobsArr.find(j => j.gradeCode === currentGrade && j.phaseStatus === 'PHASE_1_DONE_CURATION');
-        const anyReady = curGradeReady || (isCurationEmpty && !activeCurationJobKey ? jobsArr.find(j => j.phaseStatus === 'PHASE_1_DONE_CURATION') : null);
+        const isBusyStage2Or3 = Boolean(isPipelineRunning || (typeof stage3CtrlState !== 'undefined' && stage3CtrlState.running));
+        const anyReady = isBusyStage2Or3 ? null : (curGradeReady || (isCurationEmpty && !activeCurationJobKey ? jobsArr.find(j => j.phaseStatus === 'PHASE_1_DONE_CURATION') : null));
         if (anyReady && !isCurationLoading && (!notifiedCompletedJobs.has(anyReady.jobKey) || (activeCurationJobKey !== anyReady.jobKey && isCurationEmpty))) {
           notifiedCompletedJobs.add(anyReady.jobKey);
           playSuccessChime();
@@ -6366,23 +6461,28 @@ function renderJobsTable() {
       document.getElementById('curationWfBox').value = wfClean;
       document.getElementById('curationVocabBox').value = vocClean;
       document.getElementById('curationPrepBox').value = prepClean;
+      const totalLoadedLen = wfClean.length + vocClean.length + prepClean.length;
+      const isV7Structured = /MUST\s+STUDY|BỔ\s+SUNG|\(\d+x\)/i.test(wfClean + '\n' + vocClean + '\n' + prepClean);
       const isBrokenNlm = /EXCLUDED FROM QUERY BY USER|trạng thái bị bỏ chọn|vui lòng tích chọn|không có dữ liệu văn bản nào/i.test(wfClean + '\n' + vocClean + '\n' + prepClean);
       let didAutoColloc = false;
-      if (isBrokenNlm) {
+      if (totalLoadedLen < 60) {
+        // CẤM tự bịa 21 từ MUST vào VOCAB khi Drive chưa có dữ liệu 3 danh sách!
+        curationIsDirty = false;
         evaluateCurationQuality();
-        showToast('⚠️ Dữ liệu 1A của [' + jobKey + '] bị lỗi do NotebookLM chưa bật nguồn (0 nguồn)! Hãy bấm nút "🔄 Lọc Lại" ở Bước 3!', 'error');
-      } else if (res.isLocked || res.isCurationFixed) {
-        fixedCurationSnapshots[jobKey] = { wf: wfClean, voc: vocClean, prep: prepClean, fixedAt: res.curationFixedAt || Date.now() };
+        if (banner) banner.innerHTML = '⚪ Chưa có dữ liệu 3 danh sách trên Drive cho <b>[' + jobKey + ']</b> — hãy chạy Bước 3 (AI Bóc 3 Danh Sách) trước!';
+        return;
+      } else if (isBrokenNlm) {
+        evaluateCurationQuality();
+        showToast('⚠️ Dữ liệu của [' + jobKey + '] không hợp lệ! Hãy bấm chạy lại ở Bước 3!', 'error');
+      } else if (res.isLocked || res.isCurationFixed || isV7Structured) {
+        // Bảo toàn 100% cấu trúc chuẩn V7 (25 WF / 50 Vocab 3 Chủ đề 17/17/16 / 20 Prep BE accustomed TO*, MUST STUDY + BỔ SUNG)
+        if (res.isLocked || res.isCurationFixed) {
+          fixedCurationSnapshots[jobKey] = { wf: wfClean, voc: vocClean, prep: prepClean, fixedAt: res.curationFixedAt || Date.now() };
+        }
         curationIsDirty = false;
         evaluateCurationQuality();
       } else {
         await runSmartDoubleCheck(true);
-        const curVocVal = document.getElementById('curationVocabBox')?.value || '';
-        if (!autoCollocDoneJobs.has(jobKey) && getApiKeysPayloadForRouter().length > 0 && vocabNeedsAutoCollocation(curVocVal)) {
-          autoCollocDoneJobs.add(jobKey);
-          if (banner) banner.innerHTML = '✨ Đang <b>TỰ ĐỘNG</b> nâng cấp Vocabulary sang Collocation (45–50 cụm) cho <b>[' + jobKey + ']</b>...';
-          didAutoColloc = await autoUpgradeVocabCollocationsSilent(jobKey);
-        }
         curationIsDirty = false;
       }
       updateCurationFixStatusUI();
@@ -6461,7 +6561,7 @@ function renderJobsTable() {
     const prepTxt = document.getElementById('curationPrepBox')?.value || '';
 
     const wfCnt = countLogicalItems(wfTxt), vocCnt = countLogicalItems(vocTxt), prepCnt = countLogicalItems(prepTxt);
-    document.getElementById('wfCountTag').innerText = wfCnt + ' mục (Chuẩn ≥20)';
+    document.getElementById('wfCountTag').innerText = wfCnt + '/25 gốc';
     document.getElementById('vocabCountTag').innerText = vocCnt + ' mục (Chuẩn ≥50)';
     document.getElementById('prepCountTag').innerText = prepCnt + ' mục (Chuẩn ≥20)';
 
@@ -6480,8 +6580,11 @@ function renderJobsTable() {
         const k = buildTermKey(h);
         if (!k) return;
         if (doneSet.has(k)) dupCount++;
-        if (seenAcross.has(k) && seenAcross.get(k) !== col) overlapCount++;
-        else seenAcross.set(k, col);
+        if (seenAcross.has(k) && seenAcross.get(k) !== col) {
+          const prevC = seenAcross.get(k);
+          const isAllowedWfPrep = (prevC === 'wf' && col === 'prep') || (prevC === 'prep' && col === 'wf');
+          if (!isAllowedWfPrep) overlapCount++;
+        } else seenAcross.set(k, col);
       });
     });
 
@@ -6510,7 +6613,7 @@ function renderJobsTable() {
     });
 
     const setPill = (id, text, cls) => { const el = document.getElementById(id); if (el) { el.innerText = text; el.className = 'score-pill ' + cls; } };
-    setPill('scWf', 'WF: ' + wfCnt + '/20 ' + (wfCnt >= 20 ? '✓' : '⚠'), wfCnt >= 20 ? 'pass' : 'warn');
+    setPill('scWf', 'WF: ' + wfCnt + '/25 ' + (wfCnt >= 25 ? '✓' : '⚠'), wfCnt >= 25 ? 'pass' : 'warn');
     setPill('scVocab', 'Vocab: ' + vocCnt + '/50 ' + (vocCnt >= 50 ? '✓' : '⚠'), vocCnt >= 50 ? 'pass' : 'warn');
     setPill('scPrep', 'Prep: ' + prepCnt + '/20 ' + (prepCnt >= 20 ? '✓' : '⚠'), prepCnt >= 20 ? 'pass' : 'warn');
 
@@ -6649,7 +6752,8 @@ function dedupCrossAndSortAllBoxes() {
         if (!foundInAny) missingMustToAutoFill.push(m);
       });
     }
-    if (autoFixMust && missingMustToAutoFill.length) {
+    const curTotalItems = countLogicalItems(document.getElementById('curationWfBox')?.value || '') + countLogicalItems(document.getElementById('curationVocabBox')?.value || '') + countLogicalItems(document.getElementById('curationPrepBox')?.value || '');
+    if (autoFixMust && missingMustToAutoFill.length && curTotalItems > 0) {
       await autoFillMissingMustViaAI(missingMustToAutoFill);
     }
     const crossRemoved = autoFixMust ? dedupCrossAndSortAllBoxes() : 0;
@@ -11375,46 +11479,13 @@ function dedupCrossAndSortAllBoxes() {
   function startNewSessionFreshUI() {
     const ok = window.confirm(
       '✨ BẮT ĐẦU MẺ MỚI (PHIÊN LÀM VIỆC MỚI)?\n\n' +
-      '• Dọn sạch trắng 100% khung nhập liệu Ô 1–7, Smart Inbox, Kế hoạch Mẻ & khung Bước 4 trên màn hình để bạn nạp tài liệu Unit mới.\n' +
+      '• Dọn sạch trắng 100% Ô 1–7, Smart Inbox, Checklist Mẻ, Bước 3, Bước 4 & Bước 5 trên màn hình để nạp tài liệu mới.\n' +
       '• TUYỆT ĐỐI KHÔNG XÓA bất kỳ file hay thư mục bài cũ nào trên Google Drive!\n\n' +
       'Bấm OK để mở phiên Mẻ Mới!'
     );
     if (!ok) return;
-    const ws = gradeWorkspaces[currentGrade];
-    if (ws) {
-      const jk = getCurrentGradeJobKeyV7();
-      ocrPausedJobKeys.delete(jk);
-      triggerAbortForJob(jk);
-      setOcrControlButtonsVisibleV7(false, false);
-      ws.mainFiles = []; ws.auxFiles = {}; ws.auxBatchStatus = {};
-      ws.batchPlan = []; ws.batchStatus = {};
-      ws.pdfFile = null; ws.docxImages = [];
-      ws.localPhase = 'idle'; ws.localPct = 0; ws.localMsg = '';
-      for (let s = 1; s <= 7; s++) {
-        ws.slotTexts[s] = '';
-        const ta = document.getElementById('slotText_' + s); if (ta) ta.value = '';
-        const dz = document.getElementById('dropZone_' + s);
-        if (dz) { dz.classList.remove('has-file'); if (s === 1) dz.innerHTML = '📥 UNIT (1 hoặc nhiều PDF/DOCX/Ảnh)'; }
-        const b = document.getElementById('slotBadge_' + s);
-        if (b) { b.innerText = 'Chưa nạp'; b.style.color = '#d97706'; }
-        markSlotState(s);
-      }
-    }
-    if (typeof smartInboxState === 'object' && smartInboxState[currentGrade]) {
-      smartInboxState[currentGrade] = [];
-      if (typeof renderSmartInboxPreviewBar === 'function') renderSmartInboxPreviewBar();
-    }
-    ['curationWfBox', 'curationVocabBox', 'curationPrepBox', 'tbWfBox', 'tbVocBox', 'tbPrepBox'].forEach(id => {
-      const el = document.getElementById(id); if (el) el.value = '';
-    });
-    manualUnlockedSteps.clear();
-    const fillEl = document.getElementById('ocrProgressFill'); if (fillEl) fillEl.style.width = '0%';
-    const tEl = document.getElementById('pipelineStatusTitle');
-    if (tEl) tEl.innerText = '✨ Mẻ Mới sẵn sàng: Chọn Khối Lớp, đặt tên Unit & thả tài liệu!';
-    renderOcrBatchPlan(ws);
-    saveCurrentDomToWorkspace(currentGrade);
-    renderGradeSelector();
-    syncProgressiveStepGatesUI();
+    const jk = getCurrentGradeJobKeyV7();
+    wipeWorkspaceAndAllStepsUI(currentGrade, jk, '✨ Mẻ Mới sẵn sàng: Chọn Khối Lớp, đặt tên Unit & thả tài liệu!');
     focusMode1Panel('step12Panel');
     recordBlackboxEvent({ job: '-', stage: 'USER_ACTION', step: 'Mẻ Mới (New Session)', keyIdx: -1, vendor: 'sys', status: 'ok', code: 200, note: 'Đã mở phiên Mẻ Mới sạch 100% (giữ nguyên Drive cũ)' });
     showToast('✨ Đã mở phiên MẺ MỚI sạch tinh (dữ liệu bài cũ trên Drive vẫn an toàn 100%)!', 'success');

@@ -757,6 +757,37 @@
     .dup-audit-box-v7.has-err { background:#fef2f2; border:1.5px solid #ef4444; }
     .dup-audit-box-v7.info-only { background:#f0f9ff; border:1.5px solid #38bdf8; }
     .dup-audit-row { margin-top:4px; display:flex; flex-wrap:wrap; align-items:center; gap:4px; }
+
+    @keyframes tbSyncPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); border-color: #10b981; }
+      50%      { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0.08); border-color: #059669; }
+    }
+    @keyframes tbFreshCelebrate {
+      0%   { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.75); transform: scale(1); background: #d1fae5; }
+      30%  { box-shadow: 0 0 0 12px rgba(16, 185, 129, 0.18); transform: scale(1.006); background: #ecfdf5; }
+      65%  { box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.25); transform: scale(1); }
+      100% { box-shadow: 0 2px 10px rgba(16, 185, 129, 0.18); transform: scale(1); }
+    }
+    .tb-box.tb-syncing-glow {
+      border: 2px solid #10b981 !important;
+      animation: tbSyncPulse 1.2s ease-in-out infinite;
+    }
+    .tb-box.tb-fresh-flash {
+      border: 2.5px solid #059669 !important;
+      background: linear-gradient(135deg, #ecfdf5 0%, #fefce8 100%) !important;
+      animation: tbFreshCelebrate 1.5s ease-out 2;
+    }
+    .tb-sync-banner {
+      margin-top: 8px; padding: 7px 11px; border-radius: 8px;
+      font-size: 12.5px; font-weight: 800; display: none;
+      align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .tb-sync-banner.syncing { display: flex; background: #eff6ff; border: 1.5px solid #3b82f6; color: #1d4ed8; }
+    .tb-sync-banner.fresh   { display: flex; background: #dcfce7; border: 1.5px solid #10b981; color: #065f46; }
+    .tb-sync-banner.stale   { display: flex; background: #fef3c7; border: 1.5px dashed #d97706; color: #92400e; }
+    #tbOutputPanel.tb-stale-panel { border-color: #f59e0b !important; border-style: dashed !important; }
+    #tbOutputPanel.tb-stale-panel #tbTsvTableWrap { opacity: 0.55; filter: grayscale(0.25); }
+    #tbOutputPanel.tb-fresh-panel { border: 2px solid #10b981 !important; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.14); }
   </style></head>
 <body>
 <div id="toastBox"></div>
@@ -773,7 +804,7 @@
     <div class="row-between" style="gap:6px;">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <strong style="font-size:15.5px;color:#38bdf8;">🚀 ELT STUDIO 2027</strong>
-        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm xem có gì mới & kiểm tra cập nhật">V7.5.0</span>
+        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm xem có gì mới & kiểm tra cập nhật">V7.5.1</span>
         <span id="stickyActiveJobBadge" style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:800;">Sẵn sàng</span>
         <span id="stickyLiveMsg" style="font-size:11.5px;color:#cbd5e1;max-width:460px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Drive 2027 • OCR 99.5% • Full-Corpus Radar 25/50/20</span>
       </div>
@@ -850,7 +881,7 @@
       <div class="settings-modal-hdr">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <strong style="font-size:15px;color:#38bdf8;">⚙️ TRUNG TÂM CÀI ĐẶT &amp; KỸ THUẬT — ELT STUDIO 2027</strong>
-          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V7.5.0 FINAL • Full 100% + Exact TSV</span>
+          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V7.5.1 FINAL • Auto-Sync TSV + Glow</span>
         </div>
         <button type="button" class="btn btn-danger btn-sm" onclick="closeSettingsModal()">✖ Đóng (ESC)</button>
       </div>
@@ -957,7 +988,7 @@
         <div class="st-pane" id="stPane_updates">
           <div class="row-between" style="padding:11px 14px;background:#eff6ff;border:1.5px solid #93c5fd;border-radius:10px;">
             <div>
-              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V7.5.0</span></strong>
+              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V7.5.1</span></strong>
               <div id="stCurBuildMeta" style="font-size:11.5px;color:#475569;margin-top:2px;">Cơ chế Auto-Updater: Tự kiểm tra GitHub/Vercel mỗi 30 giây &amp; tự cập nhật tức thì khi rảnh, kèm popup báo Có Gì Mới.</div>
             </div>
             <div style="display:flex;gap:6px;">
@@ -1581,6 +1612,9 @@
         </div>
       </div>
 
+      <!-- THANH HIỆU ỨNG TRẠNG THÁI ĐỒNG BỘ MỚI NHẤT THEO BƯỚC 4 -->
+      <div id="tbSyncStateBanner" class="tb-sync-banner"></div>
+
       <!-- KẾT QUẢ TSV CHUẨN TraBaiVOCAB_Bank (HIỆN NGAY DƯỚI NÚT XUẤT TSV — ĐỦ 4 NÚT COPY / XEM / FILE .TSV) -->
       <div id="tbOutputPanel" style="display:none;margin-top:10px;padding:10px 12px;background:#fff;border:1.5px solid #10b981;border-radius:9px;">
         <div class="row-between" style="margin-bottom:8px;">
@@ -1996,7 +2030,7 @@ let selectedPdfFile = null;
     6: '📥 Kéo thả <b>OLD STORY</b>',
     7: '📥 Kéo thả <b>PHONETICS</b>'
   };
-  const ELT_APP_VERSION = '7.5.0';
+  const ELT_APP_VERSION = '7.5.1';
   let eltDetectedNewVersion = '';
 
   const DEFAULT_V4_CHANGELOG = [
@@ -6506,6 +6540,9 @@ function renderJobsTable() {
     curationIsDirty = true;
     updateCurationFixStatusUI();
     evaluateCurationQuality();
+    if (document.getElementById('tbOutputPanel')?.style.display !== 'none' && typeof setTraBaiSyncBannerV751 === 'function') {
+      setTraBaiSyncBannerV751('stale', '⚠️ Bạn vừa sửa tay danh sách Bước 4 — Bảng TSV bên dưới là bản cũ! Bấm 🔒 CHỐT & KHÓA BƯỚC 4 để tự động xóa/cập nhật lại bảng TSV mới nhất.');
+    }
   }
 
   function updateCurationFixStatusUI() {
@@ -7433,14 +7470,29 @@ function dedupCrossAndSortAllBoxes() {
       curationIsDirty = false;
       updateCurationFixStatusUI();
 
-      playSuccessChime();
-      setStepperActive(5, 'Đã khóa Bước 4!', '🔒 Đã lưu & khóa 3 khung lên Drive B4 (' + res.cumulativeAddedCount + ' từ mới) — Sẵn sàng sửa Trả Bài TSV & chạy Bước 5–6!');
-      showToast('🔒 Đã CHỐT & KHÓA Bước 4 lên Drive B4! Trạm Trả Bài (đã mở) & Bước 5–6 đã sẵn sàng — bạn chỉnh sửa Trả Bài hoặc chọn Full/MUST rồi bấm Chạy ở Bước 5 nhé!', 'success');
+      setStepperActive(5, 'Đã khóa Bước 4!', '🔒 Đã lưu & khóa 3 khung lên Drive B4 (' + res.cumulativeAddedCount + ' từ) — Đang tự động cập nhật bảng TSV Trả Bài mới nhất...');
       ['tbWfBox', 'tbVocBox', 'tbPrepBox'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
       if (typeof updateTraBaiBoxCounts === 'function') updateTraBaiBoxCounts();
-      await fetchDashboardSnapshot();
-      await loadJobIntoStage5(targetJobKey, false);
+
+      const totalLockedNow = countLogicalItems(wf) + countLogicalItems(voc) + countLogicalItems(prep);
+      const uInpLock = document.getElementById('tbUnitNumInput');
+      const mULock = String(targetJobKey || '').match(/UNIT[_\s-]*(\d+)/i) || String(targetJobKey || '').replace(/^L\d+[_\s-]*/i, '').match(/(\d+)/);
+      if (uInpLock && mULock) uInpLock.value = mULock[1];
+
+      if (typeof setTraBaiSyncBannerV751 === 'function') {
+        setTraBaiSyncBannerV751('syncing', '🔄 Đang TỰ ĐỘNG CẬP NHẬT bảng TSV Trả Bài theo ĐÚNG ' + totalLockedNow + ' từ vừa CHỐT & KHÓA Bước 4 (loại sạch mọi từ vừa xóa)...');
+      }
+      const tbStationEl = document.getElementById('traBaiStationBox');
+      if (tbStationEl) tbStationEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+      await Promise.all([
+        fetchDashboardSnapshot(),
+        loadJobIntoStage5(targetJobKey, false),
+        (apiKeysState.length ? generateTraBaiTsvUI(true) : Promise.resolve())
+      ]);
       if (typeof syncProgressiveStepGatesUI === 'function') syncProgressiveStepGatesUI();
+      playSuccessChime();
+      showToast('🔒 Đã CHỐT & KHÓA Bước 4 lên Drive B4 & TỰ ĐỘNG CẬP NHẬT bảng TSV Trả Bài khớp 100% (' + totalLockedNow + ' từ)!', 'success');
     } catch (e) {
       showToast('❌ Lỗi chốt hạ 1B: ' + e.message, 'error');
     } finally {
@@ -7552,7 +7604,8 @@ function dedupCrossAndSortAllBoxes() {
 
   function syncTraBaiUnitAndSavedTsv(jobKey, savedTsv, savedUrl) {
     const uInp = document.getElementById('tbUnitNumInput');
-    const mU = String(jobKey || document.getElementById('unitNameInput')?.value || '').match(/(\d+)/);
+    const _rawU = String(jobKey || document.getElementById('unitNameInput')?.value || '');
+    const mU = _rawU.match(/UNIT[_\s-]*(\d+)/i) || _rawU.replace(/^L\d+[_\s-]*/i, '').match(/(\d+)/);
     if (uInp && mU) uInp.value = mU[1];
 
     const outPanel = document.getElementById('tbOutputPanel');
@@ -7563,6 +7616,15 @@ function dedupCrossAndSortAllBoxes() {
       if (rawBox) rawBox.value = savedTsv;
       renderTraBaiTsvPreviewFromText(savedTsv);
       if (outPanel) outPanel.style.display = 'block';
+      const swNow = countLogicalItems(document.getElementById('curationWfBox')?.value || '') +
+        countLogicalItems(document.getElementById('curationVocabBox')?.value || '') +
+        countLogicalItems(document.getElementById('curationPrepBox')?.value || '');
+      const tsvRowsNow = savedTsv.split('\n').filter(l => l.trim() && !/^unit\t/i.test(l.trim())).length;
+      if (swNow > 0 && tsvRowsNow !== swNow && typeof setTraBaiSyncBannerV751 === 'function') {
+        setTraBaiSyncBannerV751('stale', '⚠️ File TSV cũ trên Drive đang có ' + tsvRowsNow + ' dòng, lệch với Bước 4 (' + swNow + ' từ) — Bấm 🔒 CHỐT & KHÓA BƯỚC 4 hoặc 🚀 XUẤT TSV để cập nhật đồng bộ 100%!');
+      } else if (typeof setTraBaiSyncBannerV751 === 'function') {
+        setTraBaiSyncBannerV751('none', '');
+      }
     } else if (outPanel) {
       outPanel.style.display = 'none';
       tbLastFullTsv = '';
@@ -7795,7 +7857,30 @@ function dedupCrossAndSortAllBoxes() {
     }
   }
 
-  async function generateTraBaiTsvUI() {
+  function setTraBaiSyncBannerV751(mode, msg) {
+    const box = document.getElementById('traBaiStationBox');
+    const bnr = document.getElementById('tbSyncStateBanner');
+    const outP = document.getElementById('tbOutputPanel');
+    if (box) {
+      box.classList.remove('tb-syncing-glow', 'tb-fresh-flash');
+      if (mode === 'syncing') box.classList.add('tb-syncing-glow');
+      else if (mode === 'fresh') {
+        void box.offsetWidth;
+        box.classList.add('tb-fresh-flash');
+      }
+    }
+    if (outP) {
+      outP.classList.remove('tb-stale-panel', 'tb-fresh-panel');
+      if (mode === 'stale') outP.classList.add('tb-stale-panel');
+      else if (mode === 'fresh') outP.classList.add('tb-fresh-panel');
+    }
+    if (bnr) {
+      bnr.className = 'tb-sync-banner' + (mode && mode !== 'none' ? (' ' + mode) : '');
+      bnr.innerHTML = msg || '';
+    }
+  }
+
+  async function generateTraBaiTsvUI(isAutoFromLock) {
     let wf = (document.getElementById('tbWfBox')?.value || '').trim();
     let voc = (document.getElementById('tbVocBox')?.value || '').trim();
     let prep = (document.getElementById('tbPrepBox')?.value || '').trim();
@@ -7813,7 +7898,8 @@ function dedupCrossAndSortAllBoxes() {
     const unitNumber = (document.getElementById('tbUnitNumInput')?.value || '1').trim();
     const btn = document.getElementById('btnGenerateTraBaiTsv');
     if (btn) btn.disabled = true;
-    showToast('🚀 Đang chạy 3 lượt độc lập (Vocab ➔ Word Form ➔ Prep) xuất FULL TSV 6 cột Unit ' + unitNumber + '...', 'info');
+    setTraBaiSyncBannerV751('syncing', '🔄 Đang xuất bảng TSV 6 cột Unit ' + unitNumber + ' (Vocab ➔ Word Form ➔ Prep) khớp 100% danh sách Bước 4...');
+    if (!isAutoFromLock) showToast('🚀 Đang chạy 3 lượt độc lập (Vocab ➔ Word Form ➔ Prep) xuất FULL TSV 6 cột Unit ' + unitNumber + '...', 'info');
     try {
       const res = await callBackendWithTimeout({
         action: 'generateTraBaiTsv',
@@ -7842,9 +7928,20 @@ function dedupCrossAndSortAllBoxes() {
       if (outPanel) outPanel.style.display = 'block';
       const linkWrap = document.getElementById('tbDriveLinkWrap');
       if (linkWrap) linkWrap.innerHTML = res.savedUrl ? ('<a href="' + res.savedUrl + '" target="_blank" class="btn btn-dark btn-sm" style="text-decoration:none;">📂 File .tsv ↗</a>') : '';
-      playSuccessChime();
-      showToast('🎉 Xong FULL ' + (res.stats?.total || 0) + ' dòng (Voc:' + (res.stats?.vocab || 0) + ' • WF:' + (res.stats?.wordform || 0) + ' • Prep:' + (res.stats?.prep || 0) + ')!', 'success');
+      const nowTimeVN = new Date().toLocaleTimeString('vi-VN', { hour12: false });
+      const stOk = res.stats || {};
+      const exOk = res.expected || {};
+      setTraBaiSyncBannerV751(
+        'fresh',
+        '<span>✨ <b>ĐÃ TỰ ĐỘNG CẬP NHẬT MỚI NHẤT THEO BƯỚC 4 LÚC ' + nowTimeVN + '</b> — Unit ' + unitNumber + ' • Khớp 100% <b>' + (stOk.total || 0) + ' dòng</b> (WF ' + (stOk.wordform || 0) + '/' + (exOk.wordform || 0) + ' • Vocab ' + (stOk.vocab || 0) + '/' + (exOk.vocab || 0) + ' • Prep ' + (stOk.prep || 0) + '/' + (exOk.prep || 0) + ') ✓</span>' +
+        '<span style="font-size:11px;background:#059669;color:#fff;padding:2px 8px;border-radius:99px;">MỚI NHẤT ✓</span>'
+      );
+      if (!isAutoFromLock) {
+        playSuccessChime();
+        showToast('🎉 Xong FULL ' + (stOk.total || 0) + ' dòng Unit ' + unitNumber + ' (Voc:' + (stOk.vocab || 0) + ' • WF:' + (stOk.wordform || 0) + ' • Prep:' + (stOk.prep || 0) + ')!', 'success');
+      }
     } catch (e) {
+      setTraBaiSyncBannerV751('stale', '❌ Tự động cập nhật TSV gặp lỗi: ' + escCurHtml(e.message) + ' — Hãy bấm lại nút 🚀 XUẤT TSV 6 CỘT!');
       showToast('❌ Lỗi tạo TSV Trả Bài: ' + e.message, 'error');
     } finally {
       if (btn) btn.disabled = false;

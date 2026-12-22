@@ -7,7 +7,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "4.1.0",
+  VERSION: "4.2.0",
   DEFAULT_ROOT_FOLDER_ID: "",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
@@ -91,6 +91,7 @@ function handleClientRequest(payload) {
       case "healthCheck":          return handleHealthCheck_(payload);
       case "testApiKeys":          return handleTestApiKeys_(payload);
       case "probeKeyModelMatrix":  return handleProbeKeyModelMatrix_(payload);
+      case "diagnoseSingleKeyRaw": return handleDiagnoseSingleKeyRaw_(payload);
       case "saveNlmAccounts":      return handleSaveNlmAccounts_(payload);
       case "setNlmGradeBinding":   return handleSetNlmGradeBinding_(payload);
       case "issueNlmPing":         return handleIssueNlmPing_();
@@ -388,30 +389,49 @@ function getUnitFolders_(customDriveUrl, gradeCode, unitName) {
 // 3. GIAI ĐOẠN 1 — AI ROUTER (TỰ DÒ MODEL MỚI NHẤT) & CLOUD-RELAY NLM
 // =========================================================================================
 
-function rankGeminiModels_(modelNames) {
-  var excluded = /embedding|imagen|veo|tts|audio|vision|aqa|bison|learnlm|robotics|gecko|dialog|native-audio|computer-use|deep-research/i;
+function rankGeminiModels_(modelNames, includeGemma) {
+  var excluded = /embedding|imagen|veo|tts|audio|vision|aqa|bison|learnlm|robotics|gecko|dialog|native-audio|computer-use|deep-research|live|transcribe|decision|lyria|genie|nano-banana|image|omni|antigravity/i;
   var clean = [];
   var seen = {};
   (modelNames || []).forEach(function(raw) {
     var n = String(raw || "").replace(/^models\//, "").trim();
-    if (!n || seen[n] || !/^gemini/i.test(n) || excluded.test(n)) return;
+    if (!n || seen[n] || excluded.test(n)) return;
+    var isGem = /^gemini/i.test(n);
+    var isGemma = Boolean(includeGemma) && /^gemma-?(?:3|4)/i.test(n);
+    if (!isGem && !isGemma) return;
     seen[n] = true;
     clean.push(n);
   });
 
   function scoreModel(name, preferPro) {
+    var low = name.toLowerCase();
     var score = 0;
-    var verM = name.match(/gemini-(\d+(?:\.\d+)?)/i);
-    score += (verM ? parseFloat(verM[1]) : 1.0) * 100;
-    var isPro = /\bpro\b|-pro/i.test(name);
-    var isFlash = /\bflash\b|-flash/i.test(name);
-    var isLite = /\blite\b|-lite/i.test(name);
-    var isPreview = /exp|preview|thinking|001|002|\d{2}-\d{2}/i.test(name);
+    if (/^gemma/i.test(low)) {
+      var gm = low.match(/gemma-?(\d+)/);
+      var bsz = low.match(/(\d+)b/);
+      return 120 + (gm ? parseInt(gm[1], 10) * 15 : 0) + (bsz ? parseInt(bsz[1], 10) : 0);
+    }
+    var verM = low.match(/gemini-(\d+(?:\.\d+)?)/);
+    if (verM) score += parseFloat(verM[1]) * 100;
+    else if (/helium|hydrogen/i.test(low)) score += 395;
+    else score += 150;
 
-    if (preferPro) score += isPro ? 60 : (isFlash ? 20 : 0);
-    else score += (isFlash && !isLite) ? 60 : (isFlash ? 40 : (isPro ? 25 : 0));
+    var isPro = /(?:^|-)pro(?:$|-)|carbon|neon/i.test(low);
+    var isFlash = /(?:^|-)flash(?:$|-)|hydrogen|helium/i.test(low);
+    var isLite = /(?:^|-)lite(?:$|-)/i.test(low);
+    var isPreview = /exp|preview|thinking|001|002|\d{2}-\d{2}/i.test(low);
+
+    if (preferPro) {
+      if (isFlash && !isLite) score += 55;
+      else if (isPro) score += 45;
+      else if (isLite) score += 30;
+    } else {
+      if (isFlash && !isLite) score += 65;
+      else if (isLite) score += 55;
+      else if (isPro) score += 20;
+    }
     if (!isPreview) score += 18;
-    if (/latest/i.test(name)) score += 12;
+    if (/latest/i.test(low)) score += 10;
     return score;
   }
 
@@ -472,13 +492,15 @@ function buildGeminiEndpointUrl_(apiKey, modelName, endpointType) {
 }
 
 function probeSingleApiKey_(apiKey) {
-  var isVertexKey = apiKey.indexOf("AQ.") === 0;
-  var discovered = isVertexKey ? [] : discoverAiStudioLiveCatalog_(apiKey);
-  var ranked = rankGeminiModels_(discovered.length ? discovered : getFallbackDynamicCandidates_(isVertexKey));
+  // QUAN TRỌNG (2026): Cả key AIza lẫn key AQ. tạo trên Google AI Studio đều chạy qua aistudio (generativelanguage.googleapis.com)!
+  // Luôn dò catalog sống trên AI Studio TRƯỚC -> nếu trả về 200 thì xác nhận 100% là aistudio; chỉ sang vertex nếu AI Studio từ chối!
+  var isAqKey = apiKey.indexOf("AQ.") === 0;
+  var discovered = discoverAiStudioLiveCatalog_(apiKey);
+  var isConfirmedAiStudio = discovered.length > 0;
+  var ranked = rankGeminiModels_(discovered.length ? discovered : getFallbackDynamicCandidates_(isAqKey && !isConfirmedAiStudio), true);
 
-  // Chọn top 4 fast + top 2 deep duy nhất để bắn SONG SONG trong 1 lượt fetchAll (~0.8s)
   var probeSet = [];
-  ranked.fastCandidates.slice(0, 4).concat(ranked.deepCandidates.slice(0, 2)).forEach(function(m) {
+  ranked.fastCandidates.slice(0, 5).concat(ranked.deepCandidates.slice(0, 2)).forEach(function(m) {
     if (probeSet.indexOf(m) === -1) probeSet.push(m);
   });
 
@@ -487,16 +509,20 @@ function probeSingleApiKey_(apiKey) {
     generationConfig: { maxOutputTokens: 5, temperature: 0 }
   });
 
-  var batches = isVertexKey
+  var batches = isConfirmedAiStudio
     ? [
-        probeSet.map(function(m) { return { model: m, ep: "vertex" }; }),
-        probeSet.map(function(m) { return { model: m, ep: "vertex_v1beta1" }; }),
-        probeSet.slice(0, 3).map(function(m) { return { model: m, ep: "aistudio" }; })
+        probeSet.map(function(m) { return { model: m, ep: "aistudio" }; })
       ]
-    : [
-        probeSet.map(function(m) { return { model: m, ep: "aistudio" }; }),
-        probeSet.slice(0, 3).map(function(m) { return { model: m, ep: "vertex" }; })
-      ];
+    : (isAqKey
+        ? [
+            probeSet.map(function(m) { return { model: m, ep: "aistudio" }; }),
+            probeSet.map(function(m) { return { model: m, ep: "vertex" }; }),
+            probeSet.slice(0, 4).map(function(m) { return { model: m, ep: "vertex_v1beta1" }; })
+          ]
+        : [
+            probeSet.map(function(m) { return { model: m, ep: "aistudio" }; }),
+            probeSet.slice(0, 3).map(function(m) { return { model: m, ep: "vertex" }; })
+          ]);
 
   var lastErr = "Không tìm thấy model khả dụng", enableUrl = "";
   for (var b = 0; b < batches.length; b++) {
@@ -544,14 +570,14 @@ function probeSingleApiKey_(apiKey) {
       return {
         ok: true,
         keyMasked: apiKey.slice(0, 6) + "..." + apiKey.slice(-4),
-        keyType: isVertexKey ? "Vertex Express" : "AI Studio",
+        keyType: (isAqKey ? (isConfirmedAiStudio ? "AI Studio (AQ.)" : "Vertex/AQ.") : "AI Studio"),
         endpointType: fastHit.ep,
         fastModel: bestFastName,
         deepModel: bestDeepName,
         latencyMs: elapsed
       };
     }
-    if (fatalKey && b === 0 && !isVertexKey) break;
+    if (fatalKey && b === 0 && !isAqKey) break;
   }
 
   var shortErr = /API key not valid|API_KEY_INVALID/i.test(lastErr) ? "Key không hợp lệ"
@@ -562,7 +588,7 @@ function probeSingleApiKey_(apiKey) {
   return {
     ok: false,
     keyMasked: apiKey.slice(0, 6) + "..." + apiKey.slice(-4),
-    keyType: isVertexKey ? "Vertex Express" : "AI Studio",
+    keyType: (isAqKey ? (isConfirmedAiStudio ? "AI Studio (AQ.)" : "Vertex/AQ.") : "AI Studio"),
     shortErr: shortErr,
     errDetail: lastErr,
     enableUrl: enableUrl
@@ -1108,7 +1134,7 @@ function parseVisionOcrResponseText_(resp, requestedModel) {
 function buildVisionOcrFetchReq_(kObj, mime, b64, useNoThink) {
   var isV = kObj.key.indexOf("AQ.") === 0;
   var model = kObj.fastModel || "gemini-3-flash-preview";
-  var ep = kObj.endpointType || (isV ? "vertex" : "aistudio");
+  var ep = kObj.endpointType || "aistudio";
   var genCfg = { temperature: 0, maxOutputTokens: 4096 };
   if (useNoThink && !/gemini-2\.0/i.test(model)) genCfg.thinkingConfig = { thinkingBudget: 0 };
   return {
@@ -1126,7 +1152,7 @@ function buildVisionOcrFetchReq_(kObj, mime, b64, useNoThink) {
 function ocrSingleImageBlob_(imgBlob, fileName, apiKeys, startOffset) {
   var keys = (Array.isArray(apiKeys) ? apiKeys : []).map(function(x) {
     return (typeof x === "string") ? { key: x } : x;
-  }).filter(function(x) { return x && x.key; });
+  }).filter(function(x) { return x && x.key && x.key.indexOf("gsk_") !== 0; });
   if (keys.length) {
     var b64 = Utilities.base64Encode(imgBlob.getBytes());
     var mime = imgBlob.getContentType() || "image/png";
@@ -1138,7 +1164,7 @@ function ocrSingleImageBlob_(imgBlob, fileName, apiKeys, startOffset) {
       var model = kObj.fastModel || "gemini-3-flash-preview";
       var eps = [];
       if (kObj.endpointType) eps.push(kObj.endpointType);
-      (isV ? ["vertex", "vertex_v1beta1", "aistudio"] : ["aistudio", "vertex"]).forEach(function(ep) {
+      (isV ? ["aistudio", "vertex", "vertex_v1beta1"] : ["aistudio", "vertex"]).forEach(function(ep) {
         if (eps.indexOf(ep) === -1) eps.push(ep);
       });
       var epLimit = kObj.endpointType ? 1 : eps.length;
@@ -1756,7 +1782,7 @@ function handleOcrEmbeddedImageBatch_(payload) {
   var images = (Array.isArray(payload.images) ? payload.images : []).filter(function(img) { return img && img.base64; });
   var liveKeys = (Array.isArray(payload.apiKeys) ? payload.apiKeys : []).map(function(x) {
     return (typeof x === "string") ? { key: x } : x;
-  }).filter(function(x) { return x && x.key; });
+  }).filter(function(x) { return x && x.key && x.key.indexOf("gsk_") !== 0; });
 
   var blocks = [];
   var totalChars = 0;
@@ -1860,7 +1886,7 @@ function ocrSinglePageWithFallback_(pageObj, liveKeys, startOffset) {
     var model = kObj.fastModel || "gemini-3-flash-preview";
     var eps = [];
     if (kObj.endpointType) eps.push(kObj.endpointType);
-    (isV ? ["vertex", "vertex_v1beta1", "aistudio"] : ["aistudio", "vertex"]).forEach(function(ep) {
+    (isV ? ["aistudio", "vertex", "vertex_v1beta1"] : ["aistudio", "vertex"]).forEach(function(ep) {
       if (eps.indexOf(ep) === -1) eps.push(ep);
     });
     var epLimit = kObj.endpointType ? 1 : eps.length;
@@ -1903,7 +1929,7 @@ function handleOcrVisionPageMicroBatch_(payload) {
   var pages = (Array.isArray(payload.pages) ? payload.pages : []).filter(function(p) { return p && p.base64; });
   var liveKeys = (Array.isArray(payload.apiKeys) ? payload.apiKeys : []).map(function(x) {
     return (typeof x === "string") ? { key: x } : x;
-  }).filter(function(x) { return x && x.key; });
+  }).filter(function(x) { return x && x.key && x.key.indexOf("gsk_") !== 0; });
 
   var results = [];
   var parallelOk = 0, fallbackUsed = 0, truncatedCnt = 0;
@@ -1915,7 +1941,7 @@ function handleOcrVisionPageMicroBatch_(payload) {
       return {
         kObj: kObj,
         model: kObj.fastModel || "gemini-3-flash-preview",
-        endpoint: kObj.endpointType || (isV ? "vertex" : "aistudio"),
+        endpoint: kObj.endpointType || "aistudio",
         uiIndex: (typeof kObj.uiIndex === "number") ? kObj.uiIndex : ((batchIndex * 3 + microIndex + i) % liveKeys.length)
       };
     });
@@ -3503,7 +3529,7 @@ var STAGE5_PART_META = {
 function callGeminiWithRotation_(apiKeysInput, tier, promptText, maxTokens, opts) {
   opts = opts || {};
   var cache = CacheService.getScriptCache();
-  var keyObjs = (apiKeysInput || []).map(function(item, idx) {
+  var allKeyObjs = (apiKeysInput || []).map(function(item, idx) {
     if (typeof item === "string") return { key: item.trim(), uiIndex: idx, pinFirst: false };
     return {
       key: String(item.key || "").trim(), uiIndex: (typeof item.uiIndex === "number" ? item.uiIndex : idx),
@@ -3512,7 +3538,9 @@ function callGeminiWithRotation_(apiKeysInput, tier, promptText, maxTokens, opts
       endpointType: String(item.endpointType || "").trim()
     };
   }).filter(function(x) { return x.key.length > 20; });
-  if (!keyObjs.length) throw new Error("Chưa có Gemini API Key! Hãy dán Key ở Ô số 1 (Config).");
+  var groqKeyObjs = allKeyObjs.filter(function(x) { return x.key.indexOf("gsk_") === 0; });
+  var keyObjs = allKeyObjs.filter(function(x) { return x.key.indexOf("gsk_") !== 0; });
+  if (!keyObjs.length && !groqKeyObjs.length) throw new Error("Chưa có API Key (Gemini hoặc Groq)! Hãy mở 🔑 AI Key Hub để thêm.");
   var errorsSummary = [];
   var temp = (typeof opts.temperature === "number") ? opts.temperature : ((tier === "deep") ? 0.45 : 0.2);
   var outTokens = maxTokens || 8192;
@@ -3563,9 +3591,10 @@ function callGeminiWithRotation_(apiKeysInput, tier, promptText, maxTokens, opts
     });
     if (!modelTries.length && primaryModel) modelTries.push(primaryModel);
     if (fastFail && modelTries.length > 2) modelTries = modelTries.slice(0, 2);
-    var epOrder = [epType];
+    var epOrder = [];
+    if (epType) epOrder.push(epType);
     if (!fastFail || !kObj.endpointType) {
-      (isV ? ["vertex", "vertex_v1beta1", "aistudio"] : ["aistudio", "vertex"]).forEach(function(ep) {
+      ["aistudio", "vertex", "vertex_v1beta1"].forEach(function(ep) {
         if (epOrder.indexOf(ep) === -1) epOrder.push(ep);
       });
     }
@@ -3685,6 +3714,13 @@ function callGeminiWithRotation_(apiKeysInput, tier, promptText, maxTokens, opts
           break;
         }
       }
+    }
+  }
+  if (groqKeyObjs.length && !opts.geminiOnly) {
+    try {
+      return callGroqWithRotation_(groqKeyObjs, promptText, outTokens, temp);
+    } catch (eGq) {
+      errorsSummary.push("Groq:" + (eGq.message || String(eGq)).slice(0, 60));
     }
   }
   throw new Error("AI Router thất bại toàn bộ dàn Key — " + errorsSummary.slice(0, 5).join(" | "));
@@ -5668,151 +5704,451 @@ function handleExportReviewWordDocx_(payload) {
   };
 }
 
-
 // =========================================================================================
-// 11. AI KEY HUB V4.1 — MA TRẬN SỐNG/CHẾT LIVE (KEY × MODEL) GIỐNG MEDFLOW STUDIO
+// 11. AI KEY HUB V4.2 — TỰ DÒ TOÀN BỘ MODEL THẬT (GEMINI + GEMMA + GROQ) & SOI LIVE CHÍNH XÁC 100%
 // =========================================================================================
-var ELT_MATRIX_DEFAULT_MODELS_ = [
+var ELT_MATRIX_FALLBACK_MODELS_ = [
   "gemini-3-flash-preview",
   "gemini-2.5-flash",
-  "gemini-2.5-pro",
   "gemini-2.5-flash-lite",
-  "gemini-3-pro-preview"
+  "gemini-2.5-pro",
+  "gemma-3-27b-it"
 ];
 
+function formatShortModelLabel_(modelId) {
+  var m = String(modelId || "").replace(/^models\//, "").trim();
+  var low = m.toLowerCase();
+  if (/hydrogen/.test(low)) return "4-Hydro";
+  if (/helium/.test(low)) return "Helium";
+  if (/carbon/.test(low)) return "4-Carbon";
+  if (/neon/.test(low)) return "4-Neon";
+  var mGem = low.match(/^gemini-(\d+(?:\.\d+)?)-(flash-lite|flash|pro)/);
+  if (mGem) {
+    var suf = mGem[2] === "flash-lite" ? "Lite" : (mGem[2] === "flash" ? "Fl" : "Pro");
+    return mGem[1] + "-" + suf;
+  }
+  var mGma = low.match(/^gemma-(\d+)-(\d+b)/);
+  if (mGma) return "gemma-" + mGma[1] + "-" + mGma[2];
+  return m.replace(/^gemini-/, "").replace(/-preview$/, "").replace(/-it$/, "").slice(0, 14);
+}
+
 function classifyProbeCellResponse_(resp, endpointUsed, elapsedMs) {
-  if (!resp) return { status: "err", code: 0, label: "Mất mạng", endpoint: endpointUsed, latencyMs: elapsedMs, err: "No response" };
+  if (!resp) {
+    return { status: "err", code: 0, label: "Mất mạng", endpoint: endpointUsed, latencyMs: elapsedMs, err: "Không nhận được phản hồi mạng" };
+  }
   var code = resp.getResponseCode();
   var bodyTxt = "";
   try { bodyTxt = resp.getContentText() || ""; } catch (e) {}
   var data = {};
   try { data = JSON.parse(bodyTxt); } catch (eJ) {}
 
-  if (code === 200 && data.candidates && data.candidates.length) {
+  if (code === 200 && ((data.candidates && data.candidates.length) || (data.choices && data.choices.length))) {
     return { status: "ok", code: 200, label: "Sống", endpoint: endpointUsed, latencyMs: elapsedMs, err: "" };
   }
-  var errMsg = (data.error && data.error.message) ? String(data.error.message) : ("HTTP " + code);
-  if (code === 503 || /overloaded|unavailable|temporarily/i.test(errMsg)) {
-    return { status: "503", code: 503, label: "503", endpoint: endpointUsed, latencyMs: elapsedMs, err: errMsg.slice(0, 80) };
+  var errMsg = (data.error && data.error.message) ? String(data.error.message) : (bodyTxt ? bodyTxt.slice(0, 180) : ("HTTP " + code));
+  if (code === 503 || /overloaded|unavailable|temporarily|high demand/i.test(errMsg)) {
+    return { status: "503", code: 503, label: "503", endpoint: endpointUsed, latencyMs: elapsedMs, err: errMsg.slice(0, 180) };
   }
   if (code === 429 || /RESOURCE_EXHAUSTED|quota|rate limit/i.test(errMsg)) {
-    var isDaily = /per\s*day|daily|RPD|GenerateRequestsPerDay|RequestsPerDay/i.test(errMsg);
-    return { status: isDaily ? "rpd" : "rpm", code: 429, label: isDaily ? "RPD" : "RPM", endpoint: endpointUsed, latencyMs: elapsedMs, err: errMsg.slice(0, 80) };
+    var isZeroFree = /limit:\s*0\b|limit\s+0\b|free_tier.*0|quota\s+exceeded.*0/i.test(errMsg);
+    if (isZeroFree) {
+      return { status: "tier0", code: 429, label: "Free=0", endpoint: endpointUsed, latencyMs: elapsedMs, err: errMsg.slice(0, 180) };
+    }
+    var isDaily = /per\s*day|daily|\bRPD\b|RequestsPerDay|PerDay/i.test(errMsg);
+    return { status: isDaily ? "rpd" : "rpm", code: 429, label: isDaily ? "RPD" : "RPM", endpoint: endpointUsed, latencyMs: elapsedMs, err: errMsg.slice(0, 180) };
   }
   if (code === 404 || /not found|is not supported|deprecated/i.test(errMsg)) {
-    return { status: "404", code: 404, label: "404", endpoint: endpointUsed, latencyMs: elapsedMs, err: errMsg.slice(0, 80) };
+    return { status: "404", code: 404, label: "404", endpoint: endpointUsed, latencyMs: elapsedMs, err: errMsg.slice(0, 180) };
   }
-  return { status: "err", code: code, label: String(code || "Lỗi"), endpoint: endpointUsed, latencyMs: elapsedMs, err: errMsg.slice(0, 80) };
+  return { status: "err", code: code, label: String(code || "Lỗi"), endpoint: endpointUsed, latencyMs: elapsedMs, err: errMsg.slice(0, 180) };
+}
+
+function callGroqWithRotation_(groqKeys, promptText, maxTokens, temp) {
+  var groqModels = ["llama-3.3-70b-versatile", "openai/gpt-oss-120b", "qwen/qwen3-32b", "llama-3.1-8b-instant"];
+  var errs = [];
+  for (var i = 0; i < groqKeys.length; i++) {
+    var kObj = groqKeys[i];
+    var mList = [];
+    if (kObj.fastModel) mList.push(kObj.fastModel);
+    groqModels.forEach(function(m) { if (mList.indexOf(m) === -1) mList.push(m); });
+    for (var mIdx = 0; mIdx < Math.min(2, mList.length); mIdx++) {
+      var model = mList[mIdx];
+      var t0 = Date.now();
+      try {
+        var resp = UrlFetchApp.fetch("https://api.groq.com/openai/v1/chat/completions", {
+          method: "post",
+          contentType: "application/json",
+          headers: { Authorization: "Bearer " + kObj.key },
+          payload: JSON.stringify({
+            model: model,
+            messages: [{ role: "user", content: promptText }],
+            temperature: (typeof temp === "number") ? temp : 0.3,
+            max_tokens: Math.min(8192, maxTokens || 4096)
+          }),
+          muteHttpExceptions: true
+        });
+        var code = resp.getResponseCode();
+        var data = {};
+        try { data = JSON.parse(resp.getContentText() || "{}"); } catch (eJ) {}
+        if (code === 200 && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) {
+          return {
+            ok: true,
+            text: String(data.choices[0].message.content).trim(),
+            usedModel: "groq:" + model,
+            usedEndpoint: "groq",
+            usedKeyIndex: kObj.uiIndex,
+            usedKeyMasked: kObj.key.slice(0, 6) + "..." + kObj.key.slice(-4),
+            latencyMs: Date.now() - t0
+          };
+        }
+        var em = (data.error && data.error.message) ? data.error.message : ("HTTP " + code);
+        errs.push("G#" + (kObj.uiIndex + 1) + "(" + model + "):" + em.slice(0, 40));
+        if (code === 401 || code === 403 || code === 429) break;
+      } catch (eNet) {
+        errs.push("G#" + (kObj.uiIndex + 1) + ":" + eNet.message);
+        break;
+      }
+    }
+  }
+  throw new Error(errs.slice(0, 3).join(" | ") || "Groq thất bại");
+}
+
+function probeGroqKeysBatch_(groqItems) {
+  if (!groqItems.length) return [];
+  var prefOrder = ["openai/gpt-oss-120b", "llama-3.3-70b-versatile", "qwen/qwen3-32b", "llama-3.1-8b-instant"];
+  var listReqs = groqItems.map(function(g) {
+    return {
+      url: "https://api.groq.com/openai/v1/models",
+      method: "get",
+      headers: { Authorization: "Bearer " + g.key },
+      muteHttpExceptions: true
+    };
+  });
+  var tList = Date.now();
+  var listResps = [];
+  try { listResps = UrlFetchApp.fetchAll(listReqs); } catch (e) { listResps = []; }
+
+  var pingReqs = [];
+  var pingMeta = [];
+  var preRows = {};
+
+  groqItems.forEach(function(g, idx) {
+    var r = listResps[idx];
+    var code = r ? r.getResponseCode() : 0;
+    var avail = [];
+    var errTxt = "";
+    if (code === 200) {
+      try {
+        var d = JSON.parse(r.getContentText() || "{}");
+        (d.data || []).forEach(function(m) {
+          if (m && m.id && !/whisper|guard|tts|audio|prompt-guard|safeguard/i.test(m.id)) avail.push(m.id);
+        });
+      } catch (eJ) {}
+      var chosen = prefOrder.filter(function(p) { return avail.indexOf(p) !== -1; })[0] || avail[0] || "llama-3.3-70b-versatile";
+      pingReqs.push({
+        url: "https://api.groq.com/openai/v1/chat/completions",
+        method: "post",
+        contentType: "application/json",
+        headers: { Authorization: "Bearer " + g.key },
+        payload: JSON.stringify({ model: chosen, messages: [{ role: "user", content: "OK" }], max_tokens: 4, temperature: 0 }),
+        muteHttpExceptions: true
+      });
+      pingMeta.push({ g: g, chosen: chosen, availCount: avail.length });
+    } else {
+      try {
+        var ed = JSON.parse((r && r.getContentText()) || "{}");
+        errTxt = (ed.error && ed.error.message) ? ed.error.message : ("HTTP " + code);
+      } catch (eE) { errTxt = "HTTP " + code; }
+      preRows[g.uiIndex] = {
+        uiIndex: g.uiIndex,
+        vendor: "groq",
+        keyMasked: g.key.slice(0, 6) + "..." + g.key.slice(-4),
+        keyType: "GROQ",
+        liveCount: 0,
+        totalModels: 1,
+        bestFastModel: "",
+        bestDeepModel: "",
+        bestEndpoint: "groq",
+        latencyMs: Date.now() - tList,
+        groqModel: "groq",
+        groqCell: { status: code === 429 ? "rpm" : "err", code: code, label: String(code || "Lỗi"), endpoint: "groq", latencyMs: Date.now() - tList, err: errTxt.slice(0, 180) },
+        cells: {}
+      };
+    }
+  });
+
+  if (pingReqs.length) {
+    var tPing = Date.now();
+    var pResps = [];
+    try { pResps = UrlFetchApp.fetchAll(pingReqs); } catch (eP) { pResps = []; }
+    var elapsedP = Date.now() - tPing;
+    pingMeta.forEach(function(pm, i) {
+      var cell = classifyProbeCellResponse_(pResps[i], "groq", elapsedP);
+      preRows[pm.g.uiIndex] = {
+        uiIndex: pm.g.uiIndex,
+        vendor: "groq",
+        keyMasked: pm.g.key.slice(0, 6) + "..." + pm.g.key.slice(-4),
+        keyType: "GROQ",
+        liveCount: cell.status === "ok" ? 1 : 0,
+        totalModels: 1,
+        bestFastModel: cell.status === "ok" ? pm.chosen : "",
+        bestDeepModel: cell.status === "ok" ? pm.chosen : "",
+        bestEndpoint: "groq",
+        latencyMs: elapsedP,
+        groqModel: pm.chosen,
+        groqCell: cell,
+        cells: {}
+      };
+    });
+  }
+
+  return groqItems.map(function(g) { return preRows[g.uiIndex]; }).filter(Boolean);
 }
 
 function handleProbeKeyModelMatrix_(payload) {
   var t0 = Date.now();
-  var models = (Array.isArray(payload.models) && payload.models.length)
-    ? payload.models.slice(0, 6)
-    : ELT_MATRIX_DEFAULT_MODELS_.slice();
-  var keyItems = (Array.isArray(payload.keys) ? payload.keys : []).map(function(it, idx) {
+  var allItems = (Array.isArray(payload.keys) ? payload.keys : []).map(function(it, idx) {
     if (typeof it === "string") return { key: it.trim(), uiIndex: idx };
     return { key: String(it.key || "").trim(), uiIndex: (typeof it.uiIndex === "number" ? it.uiIndex : idx) };
   }).filter(function(x) { return x.key.length > 18; });
 
-  if (!keyItems.length) {
-    return { status: "success", models: models, rows: [], checkedAtVN: getVietnamTimeNowStr_(), latencyMs: 0 };
+  if (!allItems.length) {
+    return { status: "success", models: [], modelMeta: [], discoveredAllCount: 0, rows: [], groqRows: [], checkedAtVN: getVietnamTimeNowStr_(), latencyMs: 0 };
   }
 
+  var geminiItems = allItems.filter(function(x) { return x.key.indexOf("gsk_") !== 0; });
+  var groqItems = allItems.filter(function(x) { return x.key.indexOf("gsk_") === 0; });
+
+  // BƯỚC 1: TỰ ĐỘNG DÒ CATALOG MODEL THẬT TRÊN AI STUDIO CHO TẤT CẢ GEMINI KEY (BAO GỒM CẢ AQ. VÀ AIza!)
+  var keyConfirmedEp = {};
+  var discoveredUnion = [];
+  var seenDisc = {};
+
+  if (geminiItems.length) {
+    var discReqs = geminiItems.map(function(kObj) {
+      return {
+        url: "https://generativelanguage.googleapis.com/v1beta/models?pageSize=100&key=" + encodeURIComponent(kObj.key),
+        method: "get",
+        muteHttpExceptions: true
+      };
+    });
+    var discResps = [];
+    try { discResps = UrlFetchApp.fetchAll(discReqs); } catch (eD) { discResps = []; }
+
+    geminiItems.forEach(function(kObj, idx) {
+      var r = discResps[idx];
+      if (r && r.getResponseCode() === 200) {
+        keyConfirmedEp[kObj.uiIndex] = "aistudio";
+        try {
+          var d = JSON.parse(r.getContentText() || "{}");
+          (d.models || []).forEach(function(m) {
+            if ((m.supportedGenerationMethods || []).indexOf("generateContent") !== -1 && m.name) {
+              var cleanM = m.name.replace(/^models\//, "").trim();
+              if (cleanM && !seenDisc[cleanM]) {
+                seenDisc[cleanM] = true;
+                discoveredUnion.push(cleanM);
+              }
+            }
+          });
+        } catch (eJ) {}
+      } else {
+        // Nếu AI Studio từ chối -> đánh dấu ưu tiên thử Vertex Express (đối với AQ.) rồi mới AI Studio
+        keyConfirmedEp[kObj.uiIndex] = (kObj.key.indexOf("AQ.") === 0) ? "vertex" : "aistudio";
+      }
+    });
+  }
+
+  if (discoveredUnion.length) {
+    try { CacheService.getScriptCache().put(ELT_V2.CACHE_MODELS_DISCOVERED, JSON.stringify(discoveredUnion), 21600); } catch (eC) {}
+  }
+
+  // BƯỚC 2: CHỌN DÀN MODEL THẬT ĐỂ SOI MA TRẬN (ƯU TIÊN ALL MODEL TEXT/MULTIMODAL MỚI NHẤT + GEMMA-4)
+  var models = [];
+  if (Array.isArray(payload.models) && payload.models.length && payload.useExplicitModels) {
+    models = payload.models.slice(0, 10);
+  } else {
+    var basePool = discoveredUnion.length ? discoveredUnion : getFallbackDynamicCandidates_(false);
+    var rankedAll = rankGeminiModels_(basePool, true);
+    var geminiText = rankedAll.fastCandidates.filter(function(m) { return /^gemini/i.test(m) && !/latest/i.test(m); });
+    var gemmaText = rankedAll.fastCandidates.filter(function(m) { return /^gemma/i.test(m); });
+
+    // Gom tối đa 7 model Gemini text mới nhất (ưu tiên đủ đại diện từng thế hệ: 4/Helium/3.8/3.6/3.5-Lite/3.1-Lite/3-Flash/2.5) + 2 Gemma-4!
+    var picked = [];
+    var seenShort = {};
+    geminiText.forEach(function(m) {
+      if (picked.length >= 7) return;
+      var sl = formatShortModelLabel_(m);
+      if (seenShort[sl]) return;
+      seenShort[sl] = true;
+      picked.push(m);
+    });
+    gemmaText.forEach(function(m) {
+      if (picked.length >= 9) return;
+      var sl = formatShortModelLabel_(m);
+      if (seenShort[sl]) return;
+      seenShort[sl] = true;
+      picked.push(m);
+    });
+    models = picked.length ? picked : ELT_MATRIX_FALLBACK_MODELS_.slice();
+  }
+
+  var modelMeta = models.map(function(m) { return { id: m, label: formatShortModelLabel_(m) }; });
+
+  // BƯỚC 3: BẮN SOI THẬT SONG SONG (KEY × MODEL) TRÊN ĐÚNG ENDPOINT ĐÃ XÁC NHẬN
   var pingBody = JSON.stringify({
     contents: [{ role: "user", parts: [{ text: "OK" }] }],
     generationConfig: { maxOutputTokens: 4, temperature: 0 }
   });
 
-  // Lượt 1: Bắn song song tất cả (Key x Model) trên endpoint chính (AQ. -> vertex v1, AIza -> aistudio v1beta)
-  var reqs = [];
-  var metaList = [];
-  keyItems.forEach(function(kObj, kPos) {
-    var isV = kObj.key.indexOf("AQ.") === 0;
-    var ep = isV ? "vertex" : "aistudio";
-    models.forEach(function(mName, mPos) {
-      reqs.push({
-        url: buildGeminiEndpointUrl_(kObj.key, mName, ep),
-        method: "post",
-        contentType: "application/json",
-        payload: pingBody,
-        muteHttpExceptions: true
+  var rows = [];
+  if (geminiItems.length && models.length) {
+    var reqs1 = [];
+    var meta1 = [];
+    geminiItems.forEach(function(kObj, kPos) {
+      var ep = keyConfirmedEp[kObj.uiIndex] || "aistudio";
+      models.forEach(function(mName) {
+        reqs1.push({
+          url: buildGeminiEndpointUrl_(kObj.key, mName, ep),
+          method: "post",
+          contentType: "application/json",
+          payload: pingBody,
+          muteHttpExceptions: true
+        });
+        meta1.push({ kPos: kPos, key: kObj.key, isAq: kObj.key.indexOf("AQ.") === 0, model: mName, ep: ep });
       });
-      metaList.push({ kPos: kPos, mPos: mPos, key: kObj.key, isV: isV, model: mName, ep: ep });
     });
-  });
 
-  var tReq1 = Date.now();
-  var resps1 = [];
-  try { resps1 = UrlFetchApp.fetchAll(reqs); } catch (e1) { resps1 = []; }
-  var elapsed1 = Date.now() - tReq1;
+    var tReq1 = Date.now();
+    var resps1 = [];
+    try { resps1 = UrlFetchApp.fetchAll(reqs1); } catch (e1) { resps1 = []; }
+    var elapsed1 = Date.now() - tReq1;
 
-  var cellGrid = keyItems.map(function() { return {}; });
-  var retryReqs = [];
-  var retryMeta = [];
+    var cellGrid = geminiItems.map(function() { return {}; });
+    var retryReqs = [];
+    var retryMeta = [];
 
-  metaList.forEach(function(mt, i) {
-    var cell = classifyProbeCellResponse_(resps1[i], mt.ep, elapsed1);
-    cellGrid[mt.kPos][mt.model] = cell;
-    // Với Key AQ. Vertex: model preview đôi khi nằm ở v1beta1 hoặc aistudio -> thử dự phòng song song 1 lượt duy nhất nếu 404/403
-    if (mt.isV && (cell.status === "404" || cell.code === 404 || cell.code === 400)) {
-      retryReqs.push({
-        url: buildGeminiEndpointUrl_(mt.key, mt.model, "vertex_v1beta1"),
-        method: "post",
-        contentType: "application/json",
-        payload: pingBody,
-        muteHttpExceptions: true
-      });
-      retryMeta.push({ kPos: mt.kPos, model: mt.model, ep: "vertex_v1beta1" });
-    }
-  });
-
-  if (retryReqs.length) {
-    var tReq2 = Date.now();
-    var resps2 = [];
-    try { resps2 = UrlFetchApp.fetchAll(retryReqs); } catch (e2) { resps2 = []; }
-    var elapsed2 = Date.now() - tReq2;
-    retryMeta.forEach(function(rm, j) {
-      var c2 = classifyProbeCellResponse_(resps2[j], rm.ep, elapsed2);
-      if (c2.status === "ok" || (c2.status !== "404" && cellGrid[rm.kPos][rm.model].status === "404")) {
-        cellGrid[rm.kPos][rm.model] = c2;
+    meta1.forEach(function(mt, i) {
+      var cell = classifyProbeCellResponse_(resps1[i], mt.ep, elapsed1);
+      cellGrid[mt.kPos][mt.model] = cell;
+      // NẾU KEY AQ. BỊ 403/404/400 -> TỰ ĐỘNG THỬ ENDPOINT CÒN LẠI (aistudio <-> vertex) NGAY LẬP TỨC!
+      if (mt.isAq && (cell.code === 403 || cell.code === 404 || cell.code === 400)) {
+        var altEp = (mt.ep === "aistudio") ? "vertex" : "aistudio";
+        retryReqs.push({
+          url: buildGeminiEndpointUrl_(mt.key, mt.model, altEp),
+          method: "post",
+          contentType: "application/json",
+          payload: pingBody,
+          muteHttpExceptions: true
+        });
+        retryMeta.push({ kPos: mt.kPos, model: mt.model, ep: altEp });
       }
+    });
+
+    if (retryReqs.length) {
+      var tReq2 = Date.now();
+      var resps2 = [];
+      try { resps2 = UrlFetchApp.fetchAll(retryReqs); } catch (e2) { resps2 = []; }
+      var elapsed2 = Date.now() - tReq2;
+      retryMeta.forEach(function(rm, j) {
+        var c2 = classifyProbeCellResponse_(resps2[j], rm.ep, elapsed2);
+        var prev = cellGrid[rm.kPos][rm.model];
+        if (c2.status === "ok" || ((c2.status === "rpm" || c2.status === "rpd" || c2.status === "503") && prev.status === "err")) {
+          cellGrid[rm.kPos][rm.model] = c2;
+        }
+      });
+    }
+
+    rows = geminiItems.map(function(kObj, kPos) {
+      var cells = cellGrid[kPos];
+      var liveModels = [];
+      var firstEp = "";
+      models.forEach(function(mName) {
+        if (cells[mName] && cells[mName].status === "ok") {
+          liveModels.push(mName);
+          if (!firstEp) firstEp = cells[mName].endpoint;
+        }
+      });
+      var rankedLive = rankGeminiModels_(liveModels, true);
+      var bestFast = rankedLive.fastCandidates[0] || liveModels[0] || "";
+      var bestDeep = rankedLive.deepCandidates[0] || bestFast;
+      var bestEp = (bestFast && cells[bestFast] && cells[bestFast].endpoint) || firstEp || keyConfirmedEp[kObj.uiIndex] || "aistudio";
+      return {
+        uiIndex: kObj.uiIndex,
+        vendor: "gemini",
+        keyMasked: kObj.key.slice(0, 6) + "..." + kObj.key.slice(-4),
+        keyType: kObj.key.indexOf("AQ.") === 0 ? (bestEp === "aistudio" ? "AI Studio (AQ.)" : "Vertex AQ.") : "AI Studio",
+        liveCount: liveModels.length,
+        totalModels: models.length,
+        bestFastModel: bestFast,
+        bestDeepModel: bestDeep,
+        bestEndpoint: bestEp,
+        latencyMs: (bestFast && cells[bestFast]) ? cells[bestFast].latencyMs : elapsed1,
+        cells: cells
+      };
     });
   }
 
-  var rows = keyItems.map(function(kObj, kPos) {
-    var cells = cellGrid[kPos];
-    var liveModels = [];
-    var firstEp = "";
-    models.forEach(function(mName) {
-      if (cells[mName] && cells[mName].status === "ok") {
-        liveModels.push(mName);
-        if (!firstEp) firstEp = cells[mName].endpoint;
-      }
-    });
-    var rankedLive = rankGeminiModels_(liveModels);
-    var bestFast = rankedLive.fastCandidates[0] || liveModels[0] || "";
-    var bestDeep = rankedLive.deepCandidates[0] || bestFast;
-    var bestEp = (bestFast && cells[bestFast] && cells[bestFast].endpoint) || firstEp || (kObj.key.indexOf("AQ.") === 0 ? "vertex" : "aistudio");
-    return {
-      uiIndex: kObj.uiIndex,
-      keyMasked: kObj.key.slice(0, 6) + "..." + kObj.key.slice(-4),
-      keyType: kObj.key.indexOf("AQ.") === 0 ? "Vertex AQ." : "AI Studio",
-      liveCount: liveModels.length,
-      totalModels: models.length,
-      bestFastModel: bestFast,
-      bestDeepModel: bestDeep,
-      bestEndpoint: bestEp,
-      latencyMs: (bestFast && cells[bestFast]) ? cells[bestFast].latencyMs : elapsed1,
-      cells: cells
-    };
-  });
+  // BƯỚC 4: SOI THẬT SONG SONG TOÀN BỘ KEY GROQ (gsk_...)
+  var groqRows = probeGroqKeysBatch_(groqItems);
 
   return {
     status: "success",
     models: models,
+    modelMeta: modelMeta,
+    discoveredAllCount: discoveredUnion.length,
     rows: rows,
+    groqRows: groqRows,
     checkedAtVN: getVietnamTimeNowStr_(),
     latencyMs: Date.now() - t0
   };
+}
+
+function handleDiagnoseSingleKeyRaw_(payload) {
+  var k = String(payload.key || "").trim();
+  if (!k) return { status: "error", message: "Thiếu API Key" };
+  var checks = [];
+  if (k.indexOf("gsk_") === 0) {
+    var rG = UrlFetchApp.fetch("https://api.groq.com/openai/v1/models", {
+      method: "get", headers: { Authorization: "Bearer " + k }, muteHttpExceptions: true
+    });
+    checks.push({ endpoint: "groq/models", httpCode: rG.getResponseCode(), bodySnippet: String(rG.getContentText() || "").slice(0, 320) });
+    return { status: "success", vendor: "groq", checks: checks, checkedAtVN: getVietnamTimeNowStr_() };
+  }
+
+  var rList = UrlFetchApp.fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=50&key=" + encodeURIComponent(k), {
+    method: "get", muteHttpExceptions: true
+  });
+  var listCode = rList.getResponseCode();
+  var sampleModel = "gemini-2.5-flash";
+  var modelCount = 0;
+  if (listCode === 200) {
+    try {
+      var d = JSON.parse(rList.getContentText() || "{}");
+      var genModels = (d.models || []).filter(function(m) { return (m.supportedGenerationMethods || []).indexOf("generateContent") !== -1; }).map(function(m) { return m.name.replace(/^models\//, ""); });
+      modelCount = genModels.length;
+      var rk = rankGeminiModels_(genModels, true);
+      if (rk.fastCandidates[0]) sampleModel = rk.fastCandidates[0];
+    } catch (e) {}
+  }
+  checks.push({
+    endpoint: "aistudio GET /v1beta/models",
+    httpCode: listCode,
+    discoveredCount: modelCount,
+    sampleModel: sampleModel,
+    bodySnippet: listCode === 200 ? ("OK — Phát hiện " + modelCount + " model generateContent (mẫu: " + sampleModel + ")") : String(rList.getContentText() || "").slice(0, 260)
+  });
+
+  var pingBody = JSON.stringify({ contents: [{ role: "user", parts: [{ text: "Reply OK" }] }], generationConfig: { maxOutputTokens: 5 } });
+  ["aistudio", "vertex"].forEach(function(ep) {
+    var rP = UrlFetchApp.fetch(buildGeminiEndpointUrl_(k, sampleModel, ep), {
+      method: "post", contentType: "application/json", payload: pingBody, muteHttpExceptions: true
+    });
+    checks.push({
+      endpoint: ep + " POST " + sampleModel,
+      httpCode: rP.getResponseCode(),
+      bodySnippet: String(rP.getContentText() || "").slice(0, 260)
+    });
+  });
+
+  return { status: "success", vendor: "gemini", checks: checks, checkedAtVN: getVietnamTimeNowStr_() };
 }

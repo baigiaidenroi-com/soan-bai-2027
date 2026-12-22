@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="ELT Studio V3">
   <link rel="manifest" href="./manifest.json">
-  <title>ELT Studio 2027 V4.1 — AI Key Hub LIVE &amp; Soạn Bài 2 Chế Độ</title>
+  <title>ELT Studio 2027 V4.2 — AI Key Hub LIVE All-Models + Groq</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -476,6 +476,27 @@
       .kh-mode-tabs { grid-template-columns:1fr; }
       .top-live-key-strip { flex-wrap:wrap; }
     }
+
+    /* V4.2: GROQ BADGE + TIER-0 CELL + SMART 1-BOX AUTO-CLASSIFIER + RAW DIAGNOSTIC BOX */
+    .kh-badge-vendor.groq { background:#059669; }
+    .kh-cell-tier0 { background:#f1f5f9; color:#64748b; font-weight:700; font-size:11px; }
+    .kh-cell-clickable { cursor:pointer; }
+    .kh-cell-clickable:hover { outline:2px solid #2563eb; outline-offset:-2px; }
+    .kh-smart-box {
+      padding:11px 13px; background:#eff6ff; border:2px dashed #2563eb;
+      border-radius:11px; margin-bottom:11px;
+    }
+    .kh-smart-preview {
+      margin-top:6px; padding:6px 10px; border-radius:7px; background:#ffffff;
+      border:1px solid #bfdbfe; font-size:11.5px; font-weight:800; color:#1e3a8a;
+      display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;
+    }
+    .kh-raw-diag-box {
+      display:none; margin-top:8px; padding:9px 11px; border-radius:9px;
+      background:#0f172a; color:#e2e8f0; border:1.5px solid #38bdf8;
+      font-family:ui-monospace,Consolas,monospace; font-size:11px; line-height:1.5;
+      max-height:185px; overflow-y:auto; white-space:pre-wrap; word-break:break-word;
+    }
   </style></head>
 <body>
 <div id="toastBox"></div>
@@ -492,7 +513,7 @@
     <div class="row-between">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <strong style="font-size:15px;color:#38bdf8;">🚀 ELT STUDIO 2027</strong>
-        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 9px;border-radius:999px;font-size:10.5px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm để xem có gì mới & kiểm tra cập nhật">V4.1.0</span>
+        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 9px;border-radius:999px;font-size:10.5px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm để xem có gì mới & kiểm tra cập nhật">V4.2.0</span>
         <span id="stickyActiveJobBadge" style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:800;">Sẵn sàng</span>
         <span id="stickyLiveMsg" style="font-size:11px;color:#cbd5e1;">Chạy 100% trực tiếp 18+ Gemini API Keys (AQ. &amp; AIza) — Không cần NotebookLM</span>
       </div>
@@ -541,7 +562,7 @@
       <div class="settings-modal-hdr">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <strong style="font-size:15px;color:#38bdf8;">⚙️ TRUNG TÂM CÀI ĐẶT &amp; KỸ THUẬT — ELT STUDIO 2027</strong>
-          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V4.1.0 • AI Key Hub LIVE</span>
+          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V4.2.0 • All-Models + Groq</span>
         </div>
         <button type="button" class="btn btn-danger btn-sm" onclick="closeSettingsModal()">✖ Đóng (ESC)</button>
       </div>
@@ -648,7 +669,7 @@
         <div class="st-pane" id="stPane_updates">
           <div class="row-between" style="padding:11px 14px;background:#eff6ff;border:1.5px solid #93c5fd;border-radius:10px;">
             <div>
-              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V4.1.0</span></strong>
+              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V4.2.0</span></strong>
               <div id="stCurBuildMeta" style="font-size:11.5px;color:#475569;margin-top:2px;">Cơ chế Auto-Updater: Tự kiểm tra GitHub/Vercel mỗi 30 giây &amp; tự cập nhật tức thì khi rảnh, kèm popup báo Có Gì Mới.</div>
             </div>
             <div style="display:flex;gap:6px;">
@@ -762,7 +783,7 @@
   <div class="modal-backdrop-v4" id="aiKeyHubModalBackdrop" onclick="if(event.target===this) closeAiKeyHubModal()">
     <div class="keyhub-modal-box">
       <div class="keyhub-hdr">
-        <strong style="font-size:16px;color:#0f172a;">🔑 AI Key Hub V4.1 — Ma Trận Sống/Chết LIVE (Key × Model)</strong>
+        <strong style="font-size:16px;color:#0f172a;">🔑 AI Key Hub V4.2 — Ma Trận Sống/Chết LIVE (All Models + Groq)</strong>
         <button type="button" class="keyhub-close-btn" onclick="closeAiKeyHubModal()" title="Đóng (ESC)">✕</button>
       </div>
       <div class="keyhub-body">
@@ -779,62 +800,52 @@
           <button type="button" class="kh-mode-tab" id="khTabBtn_manage" onclick="switchAiKeyHubTab('manage')">⚙️ Quản Lý &amp; Thêm Key (<span id="khManageTotalBadge">0</span>)</button>
         </div>
 
-        <!-- TAB A: MA TRẬN LIVE (KEY × MODEL) -->
+        <!-- TAB A: MA TRẬN LIVE (ALL DISCOVERED MODELS + GROQ) -->
         <div id="khPane_matrix">
-          <div style="font-size:12px;font-weight:800;color:#0f172a;" id="khMatrixTimestamp">🔬 Sức khỏe từng Model (Chưa soi lần nào):</div>
+          <div style="font-size:12px;font-weight:800;color:#0f172a;" id="khMatrixTimestamp">🔬 Sức khỏe từng Model (Tự dò 100% Model thật trên tài khoản Google &amp; Groq):</div>
           <div class="kh-model-pills" id="khModelHealthPills"></div>
           <div style="font-size:11px;font-weight:700;color:#475569;margin-bottom:7px;">
-            ✅ Sống (200) &nbsp; 🟠 503 Quá tải tạm &nbsp; 🟡 429 Phút (RPM) &nbsp; 🔴 429 Ngày (RPD) &nbsp; ❌ 403/404 Lỗi
+            🟢 Sống (200) &nbsp; 🟠 503 Quá tải &nbsp; 🟡 429 Phút (RPM) &nbsp; 🔴 429 Ngày (RPD) &nbsp; ⚪ Free=0 (Gói Free chưa mở) &nbsp; ❌ 403/404 Lỗi &nbsp; <i>(Bấm vào bất kỳ ô nào để xem mã lỗi gốc từ Google/Groq!)</i>
           </div>
           <div class="kh-matrix-wrap">
             <table class="kh-matrix-tbl">
-              <thead>
-                <tr>
-                  <th>Key &amp; Tài khoản Gmail</th>
-                  <th>3-Flash</th>
-                  <th>2.5-Flash</th>
-                  <th>2.5-Pro</th>
-                  <th>2.5-Lite</th>
-                  <th>3-Pro</th>
-                  <th>Sống</th>
-                </tr>
+              <thead id="khMatrixTableHead">
+                <tr><th>Key &amp; Tài khoản Gmail</th><th>Đang chờ Soi LIVE...</th><th>Sống</th></tr>
               </thead>
               <tbody id="khMatrixTableBody">
-                <tr><td colspan="7" style="text-align:center;color:#64748b;padding:22px;">Chưa có API Key nào — chuyển sang tab <b>⚙️ Quản Lý &amp; Thêm Key</b> để dán Gmail + Key!</td></tr>
+                <tr><td colspan="3" style="text-align:center;color:#64748b;padding:22px;">Chưa có API Key nào — chuyển sang tab <b>⚙️ Quản Lý &amp; Thêm Key</b> để dán lộn xộn Gmail + Key (Gemini &amp; Groq)!</td></tr>
               </tbody>
               <tfoot id="khMatrixTableFoot"></tfoot>
             </table>
           </div>
+          <div id="khRawDiagBox" class="kh-raw-diag-box"></div>
         </div>
 
-        <!-- TAB B: QUẢN LÝ & THÊM KEY (GMAIL + KEY + CHẾ ĐỘ LÀN) -->
+        <!-- TAB B: QUẢN LÝ & THÊM KEY — 1 KHUNG DÁN LỘN XỘN SIÊU THÔNG MINH (AUTO CẮT + PHÂN LOẠI GEMINI AQ/AIza + GROQ) -->
         <div id="khPane_manage" style="display:none;">
-          <div class="kh-add-row">
-            <input type="text" id="khNewGmailInput" placeholder="Gmail / Tên nhãn (vd: thaytien01@gmail.com)" style="font-family:inherit;">
-            <input type="text" id="khNewKeyInput" placeholder="Dán API Key (AQ.Ab8... hoặc AIzaSy...)">
-            <select id="khNewLaneSelect" class="grade-bind-sel" style="padding:7px 8px;font-size:12px;">
-              <option value="auto">⚡ Tự động toàn app</option>
-              <option value="ocr">✂️ Ghim OCR Vision</option>
-              <option value="compose">📝 Ghim Soạn Bài / Ôn Tập</option>
-            </select>
-            <button type="button" class="btn btn-success" onclick="addSingleKeyHubEntryUI()">➕ Thêm Key</button>
+          <div class="kh-smart-box">
+            <div style="font-size:12.5px;font-weight:800;color:#1e3a8a;margin-bottom:5px;">
+              ⚡ 1 KHUNG DÁN TẤT CẢ (LỘN XỘN THOẢI MÁI) — TỰ CẮT GMAIL, TỰ PHÂN LOẠI <code>AQ.</code> / <code>AIza</code> / <code>gsk_</code> (GROQ):
+            </div>
+            <textarea id="khSmartUnifiedInput" style="height:96px;background:#fff;" oninput="previewSmartPasteDetection()" placeholder="Dán lộn xộn mọi thứ vào đây (copy 2 cột Google Sheets/Excel, ghi gmail dòng trên / key dòng dưới, hoặc dán chung 1 dòng cả Gemini AQ./AIza lẫn Groq gsk_...):&#10;hoangyen@gmail.com  AQ.Ab8RN6...&#10;tranngochonghai001@gmail.com | AIzaSy... | gsk_..."></textarea>
+            <div class="kh-smart-preview">
+              <span id="khSmartPreviewText">💡 Dán danh sách Gmail + API Key vào ô trên — hệ thống sẽ tự nhận diện &amp; phân loại ngay!</span>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <select id="khNewLaneSelect" class="grade-bind-sel" style="padding:5px 8px;font-size:11.5px;">
+                  <option value="auto">⚡ Làn: Tự động</option>
+                  <option value="ocr">✂️ Làn: Ghim OCR</option>
+                  <option value="compose">📝 Làn: Ghim Soạn Bài</option>
+                </select>
+                <button type="button" class="btn btn-success btn-sm" onclick="importSmartUnifiedKeysUI()">⚡ Tự Cắt, Phân Loại &amp; Lưu Ngay</button>
+              </div>
+            </div>
           </div>
 
           <div class="row-between" style="margin-bottom:8px;">
             <div class="kh-filter-bar" id="khManageFilterBar" style="margin-bottom:0;"></div>
             <div style="display:flex;gap:5px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-primary btn-sm" onclick="toggleKhBulkImportBox()">📥 Dán Hàng Loạt (18 Gmail + Key)</button>
               <button type="button" class="btn btn-dark btn-sm" onclick="exportKhGmailKeysClipboard()">📋 Copy Backup</button>
               <button type="button" class="btn btn-danger btn-sm" onclick="removeDeadKeysFromHubUI()">🧹 Xóa Key Lỗi</button>
-            </div>
-          </div>
-
-          <div id="khBulkImportBox" style="display:none;margin-bottom:10px;padding:10px;background:#f8fafc;border:1.5px dashed #2563eb;border-radius:10px;">
-            <div style="font-size:11.5px;font-weight:800;color:#1e3a8a;margin-bottom:5px;">📥 Dán danh sách Gmail + API Key (hỗ trợ mọi kiểu: copy 2 cột từ Google Sheets/Excel, hoặc <code>gmail@gmail.com | AQ.xxx</code>, hoặc dòng trên Gmail / dòng dưới Key):</div>
-            <textarea id="khBulkPasteArea" style="height:105px;" placeholder="nguyenbinh@gmail.com | AQ.Ab8RN6...&#10;leengoc@gmail.com&#9;AIzaSy..."></textarea>
-            <div style="display:flex;justify-content:flex-end;gap:6px;margin-top:6px;">
-              <button type="button" class="btn btn-dark btn-sm" onclick="toggleKhBulkImportBox(false)">Đóng</button>
-              <button type="button" class="btn btn-success btn-sm" onclick="importBulkGmailKeysUI()">✅ Nhập &amp; Gộp Vào Dàn Key</button>
             </div>
           </div>
 
@@ -853,6 +864,7 @@
               </tbody>
             </table>
           </div>
+          <div id="khManageDiagBox" class="kh-raw-diag-box"></div>
         </div>
       </div>
       <div style="padding:10px 18px;border-top:1px solid #e2e8f0;display:flex;justify-content:flex-end;background:#f8fafc;">
@@ -1485,7 +1497,7 @@ let selectedPdfFile = null;
     6: '📥 Kéo thả <b>OLD STORY</b>',
     7: '📥 Kéo thả <b>PHONETICS</b>'
   };
-  const ELT_APP_VERSION = '4.1.0';
+  const ELT_APP_VERSION = '4.2.0';
   let eltDetectedNewVersion = '';
 
   const DEFAULT_V4_CHANGELOG = [
@@ -1716,17 +1728,24 @@ let selectedPdfFile = null;
   // =========================================================================================
   // 3. GIAI ĐOẠN 1 — API KEYS & NLM HEALTH CHECK
   // =========================================================================================
-  const KH_MATRIX_MODELS = [
-    { id: 'gemini-3-flash-preview', label: '3-Flash' },
-    { id: 'gemini-2.5-flash',       label: '2.5-Flash' },
-    { id: 'gemini-2.5-pro',         label: '2.5-Pro' },
+  let KH_MATRIX_MODELS = [
+    { id: 'gemini-3-flash-preview', label: '3-Fl' },
+    { id: 'gemini-2.5-flash',       label: '2.5-Fl' },
     { id: 'gemini-2.5-flash-lite',  label: '2.5-Lite' },
-    { id: 'gemini-3-pro-preview',   label: '3-Pro' }
+    { id: 'gemini-2.5-pro',         label: '2.5-Pro' }
   ];
+  let khDiscoveredAllCount = 0;
   let khLastCheckedAtVN = '';
   let khManageFilter = 'all';
   let khCurrentTab = 'matrix';
   let khIsProbingMatrix = false;
+
+  function detectKeyVendor(k) {
+    const s = String(k || '').trim();
+    if (s.startsWith('gsk_')) return { vendor: 'groq', badge: 'GROQ', keyType: 'GROQ' };
+    if (s.startsWith('AQ.')) return { vendor: 'gemini', badge: 'GEMINI AQ.', keyType: 'AI Studio (AQ.)' };
+    return { vendor: 'gemini', badge: 'GEMINI', keyType: 'AI Studio' };
+  }
 
   function maskGmailAddress(gmail) {
     const s = String(gmail || '').trim();
@@ -1741,36 +1760,49 @@ let selectedPdfFile = null;
   }
 
   function extractValidApiKeys(raw) {
-    return [...new Set((String(raw || '').match(/(?:AQ\.[A-Za-z0-9_.-]{20,}|AIza[A-Za-z0-9_-]{20,})/g) || []).map(k => k.replace(/[.,;:]+$/, '')))];
+    return [...new Set((String(raw || '').match(/(?:AQ\.[A-Za-z0-9_.-]{20,}|AIza[A-Za-z0-9_-]{20,}|gsk_[A-Za-z0-9_-]{20,})/g) || []).map(k => k.replace(/[.,;:]+$/, '')))];
   }
 
   function parseGmailAndKeyEntries(raw) {
-    const keyRe = /(?:AQ\.[A-Za-z0-9_.-]{20,}|AIza[A-Za-z0-9_-]{20,})/g;
-    const emailRe = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/;
+    // Bộ phân tích siêu thông minh: hỗ trợ mọi thứ tự lộn xộn (Gmail -> Key, Key -> Gmail, 1 Gmail nhiều Key cả Gemini + Groq, copy 2 cột Sheets/Excel, có ghi chú xung quanh)
+    const keyRe = /(?:AQ\.[A-Za-z0-9_.-]{20,}|AIza[A-Za-z0-9_-]{20,}|gsk_[A-Za-z0-9_-]{20,})/g;
+    const emailRe = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
     const lines = String(raw || '').replace(/\r\n/g, '\n').split('\n');
     const entries = [];
     const seen = new Set();
-    let pendingGmail = '';
+    let currentGmail = '';
+    let lastEntryWithoutGmail = null;
 
     for (let i = 0; i < lines.length; i++) {
       const ln = lines[i].trim();
       if (!ln) continue;
       const foundKeys = (ln.match(keyRe) || []).map(k => k.replace(/[.,;:]+$/, ''));
-      const mEmail = ln.match(emailRe);
+      const foundEmails = (ln.match(emailRe) || []).map(e => e.toLowerCase());
+
       if (foundKeys.length > 0) {
-        let label = mEmail ? mEmail[0].toLowerCase() : pendingGmail;
-        if (!label) {
-          const beforeKey = ln.slice(0, ln.indexOf(foundKeys[0])).replace(/[|\t,:;—–-]+$/g, '').replace(/^#?\d+[.)]?\s*/, '').trim();
-          if (beforeKey.length >= 2 && beforeKey.length <= 45) label = beforeKey;
+        let lineGmail = foundEmails[0] || currentGmail;
+        if (!lineGmail) {
+          const stripped = ln.replace(keyRe, ' ').replace(/[|\t,:;—–-]+/g, ' ').replace(/^#?\d+[.)]?\s*/, '').replace(/\b(?:gemini|groq|vertex|api|key|free|tier|pro|flash|live|ok|die)\b/gi, '').replace(/\s+/g, ' ').trim();
+          if (stripped.length >= 3 && stripped.length <= 36 && !/[\/:]/.test(stripped)) lineGmail = stripped;
         }
-        foundKeys.forEach(k => {
+        if (foundEmails.length > 0) currentGmail = foundEmails[0];
+
+        foundKeys.forEach((k, kIdx) => {
           if (seen.has(k)) return;
           seen.add(k);
-          entries.push({ key: k, gmail: label || '' });
+          const v = detectKeyVendor(k);
+          const chosenEmail = foundEmails[kIdx] || lineGmail || '';
+          const rec = { key: k, gmail: chosenEmail, vendor: v.vendor, keyType: v.keyType };
+          entries.push(rec);
+          lastEntryWithoutGmail = chosenEmail ? null : rec;
         });
-        pendingGmail = '';
-      } else if (mEmail) {
-        pendingGmail = mEmail[0].toLowerCase();
+      } else if (foundEmails.length > 0) {
+        const em = foundEmails[0];
+        if (lastEntryWithoutGmail && !lastEntryWithoutGmail.gmail) {
+          lastEntryWithoutGmail.gmail = em;
+          lastEntryWithoutGmail = null;
+        }
+        currentGmail = em;
       }
     }
     return entries;
@@ -1784,6 +1816,7 @@ let selectedPdfFile = null;
     try {
       const payload = apiKeysState.map(k => ({
         key: k.key,
+        vendor: k.vendor || detectKeyVendor(k.key).vendor,
         gmail: k.gmail || '',
         lane: k.lane || 'auto',
         status: k.status || 'idle',
@@ -1793,9 +1826,16 @@ let selectedPdfFile = null;
         latencyMs: Number(k.latencyMs || 0),
         shortErr: k.shortErr || '',
         matrix: k.matrix || null,
+        groqModel: k.groqModel || '',
+        groqCell: k.groqCell || null,
         liveCount: Number(k.liveCount || 0)
       }));
-      SafeStorage.set('elt_v4_key_hub_v1', JSON.stringify({ checkedAtVN: khLastCheckedAtVN, items: payload }));
+      SafeStorage.set('elt_v4_key_hub_v1', JSON.stringify({
+        checkedAtVN: khLastCheckedAtVN,
+        discoveredAllCount: khDiscoveredAllCount,
+        matrixModels: KH_MATRIX_MODELS,
+        items: payload
+      }));
       SafeStorage.set('elt_v2_api_keys', formatApiKeysStateToText());
     } catch (e) {}
   }
@@ -1808,21 +1848,31 @@ let selectedPdfFile = null;
         const parsed = JSON.parse(rawHub);
         if (parsed && Array.isArray(parsed.items)) {
           khLastCheckedAtVN = parsed.checkedAtVN || '';
-          apiKeysState = parsed.items.filter(x => x && x.key && x.key.length > 18).map(x => ({
-            key: x.key,
-            gmail: x.gmail || '',
-            lane: x.lane || 'auto',
-            masked: x.key.slice(0, 6) + '...' + x.key.slice(-4),
-            keyType: x.key.startsWith('AQ.') ? 'Vertex AQ.' : 'AI Studio',
-            status: x.status || 'idle',
-            fastModel: x.fastModel || '',
-            deepModel: x.deepModel || '',
-            endpointType: x.endpointType || '',
-            latencyMs: Number(x.latencyMs || 0),
-            shortErr: x.shortErr || '',
-            matrix: x.matrix || null,
-            liveCount: Number(x.liveCount || 0)
-          }));
+          khDiscoveredAllCount = Number(parsed.discoveredAllCount || 0);
+          if (Array.isArray(parsed.matrixModels) && parsed.matrixModels.length) {
+            KH_MATRIX_MODELS = parsed.matrixModels;
+          }
+          apiKeysState = parsed.items.filter(x => x && x.key && x.key.length > 18).map(x => {
+            const v = detectKeyVendor(x.key);
+            return {
+              key: x.key,
+              vendor: x.vendor || v.vendor,
+              gmail: x.gmail || '',
+              lane: x.lane || 'auto',
+              masked: x.key.slice(0, 6) + '...' + x.key.slice(-4),
+              keyType: x.endpointType === 'vertex' ? 'Vertex AQ.' : v.keyType,
+              status: x.status || 'idle',
+              fastModel: x.fastModel || '',
+              deepModel: x.deepModel || '',
+              endpointType: x.endpointType || '',
+              latencyMs: Number(x.latencyMs || 0),
+              shortErr: x.shortErr || '',
+              matrix: x.matrix || null,
+              groqModel: x.groqModel || '',
+              groqCell: x.groqCell || null,
+              liveCount: Number(x.liveCount || 0)
+            };
+          });
           loaded = true;
         }
       }
@@ -1877,18 +1927,22 @@ let selectedPdfFile = null;
         return old[k];
       }
       const cp = cachedProbes[k];
+      const v = detectKeyVendor(k);
       return {
         key: k,
+        vendor: v.vendor,
         gmail: pair.gmail || '',
         lane: 'auto',
         masked: k.slice(0, 6) + '...' + k.slice(-4),
-        keyType: k.startsWith('AQ.') ? 'Vertex AQ.' : 'AI Studio',
+        keyType: v.keyType,
         status: cp ? 'ok' : 'idle',
         fastModel: cp?.fastModel || '',
         deepModel: cp?.deepModel || '',
         endpointType: cp?.endpointType || '',
         latencyMs: cp?.latencyMs || 0,
         matrix: null,
+        groqModel: '',
+        groqCell: null,
         liveCount: cp ? 1 : 0
       };
     });
@@ -6565,8 +6619,11 @@ function dedupCrossAndSortAllBoxes() {
     if (!apiKeysState.length) loadKeyHubFromStorage();
     const indexed = apiKeysState.map((k, idx) => ({ ...k, uiIndex: idx }));
     if (!indexed.length) return [];
-    const alivePool = indexed.filter(k => k.status === 'ok' || k.status === 'idle');
-    const basePool = alivePool.length ? alivePool : indexed;
+    const isVisionOcr = /^OCR3_|^RESCAN_/i.test(String(excludeTaskId || ''));
+    const eligible = isVisionOcr ? indexed.filter(k => k.vendor !== 'groq' && !k.key.startsWith('gsk_')) : indexed;
+    if (!eligible.length) return [];
+    const alivePool = eligible.filter(k => k.status === 'ok' || k.status === 'idle');
+    const basePool = alivePool.length ? alivePool : eligible;
 
     const laneTag = preferredLane || (/^OCR3_|^RESCAN_/i.test(String(excludeTaskId || '')) ? 'ocr' : (/^REV_|#P|#IMG_/i.test(String(excludeTaskId || '')) ? 'compose' : ''));
     const laneMatched = laneTag ? basePool.filter(k => k.lane === laneTag) : [];
@@ -7507,7 +7564,7 @@ function dedupCrossAndSortAllBoxes() {
   }
 
   // =========================================================================================
-  // 9. AI KEY HUB V4.1 — THANH ĐỈNH LIVE + MA TRẬN (KEY × MODEL) + QUẢN LÝ GMAIL + KEY
+  // 9. AI KEY HUB V4.2 — THANH ĐỈNH LIVE + MA TRẬN ĐỘNG ALL-MODELS + GROQ + SMART 1-BOX
   // =========================================================================================
   function getKeyAggregateStatus(it, idx) {
     let busyTag = '';
@@ -7522,6 +7579,17 @@ function dedupCrossAndSortAllBoxes() {
     if (it.status === 'testing') return { cls: 'idle', pillCls: 'warn', dot: '⏳', short: 'Đang soi', label: 'Đang soi LIVE...' };
     if (isApiKeyInCooldown(idx)) return { cls: 'rpm', pillCls: 'warn', dot: '❄️', short: 'Tạm nghỉ', label: 'Tạm nghỉ 60s' };
 
+    if (it.vendor === 'groq' || it.key.startsWith('gsk_')) {
+      const gc = it.groqCell;
+      if (gc) {
+        if (gc.status === 'ok') return { cls: 'ok', pillCls: 'ok', dot: '🟢', short: 'GROQ OK', label: 'Groq Sống (' + (gc.latencyMs || 0) + 'ms)' };
+        if (gc.status === 'rpm' || gc.status === 'rpd') return { cls: 'rpm', pillCls: 'warn', dot: '🟡', short: gc.label, label: 'Groq 429 (' + gc.label + ')' };
+        return { cls: 'err', pillCls: 'err', dot: '❌', short: gc.label || 'Lỗi', label: 'Groq Lỗi ' + (gc.code || '') };
+      }
+      if (it.status === 'ok') return { cls: 'ok', pillCls: 'ok', dot: '🟢', short: 'GROQ', label: 'Groq Sống' };
+      return { cls: 'idle', pillCls: '', dot: '🔵', short: 'GROQ', label: 'Groq Sẵn sàng' };
+    }
+
     if (it.matrix && typeof it.matrix === 'object') {
       const vals = KH_MATRIX_MODELS.map(m => it.matrix[m.id]).filter(Boolean);
       const okCnt = vals.filter(v => v.status === 'ok').length;
@@ -7529,7 +7597,7 @@ function dedupCrossAndSortAllBoxes() {
       if (vals.some(v => v.status === '503')) return { cls: 's503', pillCls: 'warn', dot: '🟠', short: '503', label: '503 Quá tải' };
       if (vals.some(v => v.status === 'rpm')) return { cls: 'rpm', pillCls: 'warn', dot: '🟡', short: 'RPM', label: '429 Phút (RPM)' };
       if (vals.some(v => v.status === 'rpd')) return { cls: 'rpd', pillCls: 'err', dot: '🔴', short: 'RPD', label: '429 Ngày (RPD)' };
-      if (vals.length > 0) return { cls: 'err', pillCls: 'err', dot: '❌', short: 'Lỗi', label: it.shortErr || '403/404 Lỗi' };
+      if (vals.length > 0) return { cls: 'err', pillCls: 'err', dot: '❌', short: vals[0].label || 'Lỗi', label: it.shortErr || ('Lỗi ' + (vals[0].code || '')) };
     }
     if (it.status === 'ok') return { cls: 'ok', pillCls: 'ok', dot: '🟢', short: (it.fastModel || 'OK').replace('gemini-', '').replace('-preview', ''), label: 'Sống (' + (it.latencyMs || 0) + 'ms)' };
     if (it.status === 'err') return { cls: 'err', pillCls: 'err', dot: '❌', short: 'Lỗi', label: it.shortErr || 'Lỗi Key' };
@@ -7545,7 +7613,7 @@ function dedupCrossAndSortAllBoxes() {
 
     if (!apiKeysState.length) {
       sumEl.innerHTML = '<span style="color:#fde047;">🔑 Chưa nạp API Key</span>';
-      scrollEl.innerHTML = '<span style="color:#94a3b8;font-size:10.5px;">Bấm <b>➕ Gmail+Key</b> bên phải để thêm dàn 18 Key (AQ. / AIza) quản lý trực quan giống MedFlow.</span>';
+      scrollEl.innerHTML = '<span style="color:#94a3b8;font-size:10.5px;">Bấm <b>➕ Gmail+Key</b> bên phải để dán 1 phát cả dàn Gemini (AQ./AIza) + Groq (gsk_).</span>';
       return;
     }
 
@@ -7558,10 +7626,11 @@ function dedupCrossAndSortAllBoxes() {
       else if (st.cls === 'rpd') rpdCnt++;
       else if (st.cls === 's503') s503Cnt++;
       else if (st.cls === 'err') errCnt++;
-      const shortName = it.gmail ? it.gmail.split('@')[0].slice(0, 10) : ('Key#' + (i + 1));
-      const tip = '#' + (i + 1) + ' ' + (it.gmail || 'Chưa gắn Gmail') + ' (' + it.keyType + ': ' + it.masked + ') • ' + st.label + (it.fastModel ? (' • ' + it.fastModel) : '');
+      const isGroq = (it.vendor === 'groq' || it.key.startsWith('gsk_'));
+      const shortName = it.gmail ? it.gmail.split('@')[0].slice(0, 10) : (isGroq ? ('Groq#' + (i + 1)) : ('Key#' + (i + 1)));
+      const tip = '#' + (i + 1) + ' [' + (isGroq ? 'GROQ' : (it.endpointType || 'GEMINI')) + '] ' + (it.gmail || 'Chưa gắn Gmail') + ' (' + it.masked + ') • ' + st.label + (it.fastModel ? (' • ' + it.fastModel) : '');
       return '<span class="tk-chip ' + st.cls + '" title="' + escCurHtml(tip) + '" onclick="openAiKeyHubModal(\'matrix\')">' +
-        st.dot + ' #' + (i + 1) + ' ' + escCurHtml(shortName) + ' <span style="opacity:0.85;">' + escCurHtml(st.short) + '</span></span>';
+        st.dot + ' #' + (i + 1) + (isGroq ? ' [G]' : '') + ' ' + escCurHtml(shortName) + ' <span style="opacity:0.85;">' + escCurHtml(st.short) + '</span></span>';
     }).join('');
 
     const partsSum = ['<span style="color:#6ee7b7;">✅ ' + okCnt + '/' + apiKeysState.length + ' Sống</span>'];
@@ -7609,83 +7678,166 @@ function dedupCrossAndSortAllBoxes() {
     renderAiKeyHubModal();
   }
 
+  function inspectMatrixCellDetail(keyIdx, modelId) {
+    const it = apiKeysState[keyIdx];
+    const box = document.getElementById('khRawDiagBox');
+    if (!it || !box) return;
+    let infoTxt = '';
+    if (modelId === '__GROQ__') {
+      const gc = it.groqCell || {};
+      infoTxt = '=== KIỂM CHỨNG THẬT Ô MA TRẬN (GROQ) ===\n' +
+        'Key #' + (keyIdx + 1) + ': ' + (it.gmail || 'Chưa gắn Gmail') + ' (' + it.masked + ')\n' +
+        'Model: ' + (it.groqModel || 'groq') + ' | Endpoint: https://api.groq.com/openai/v1/chat/completions\n' +
+        'HTTP Code: ' + (gc.code || 0) + ' | Trạng thái: ' + (gc.label || 'Chưa soi') + ' | Độ trễ: ' + (gc.latencyMs || 0) + 'ms\n' +
+        'Phản hồi gốc từ Groq: ' + (gc.err || 'HTTP 200 OK — Hoạt động bình thường!');
+    } else {
+      const c = (it.matrix && it.matrix[modelId]) ? it.matrix[modelId] : {};
+      infoTxt = '=== KIỂM CHỨNG THẬT Ô MA TRẬN (GEMINI) ===\n' +
+        'Key #' + (keyIdx + 1) + ': ' + (it.gmail || 'Chưa gắn Gmail') + ' (' + it.masked + ')\n' +
+        'Model ID thật: ' + modelId + ' | Endpoint đã gọi: ' + (c.endpoint || it.endpointType || 'aistudio') + '\n' +
+        'HTTP Code: ' + (c.code || 0) + ' | Phân loại: ' + (c.label || 'Chưa soi') + ' | Độ trễ: ' + (c.latencyMs || 0) + 'ms\n' +
+        'Phản hồi gốc từ Google: ' + (c.err || 'HTTP 200 OK — Model đang sống & trả lời chuẩn!');
+    }
+    box.style.display = 'block';
+    box.innerText = infoTxt;
+  }
+
+  async function diagnoseSingleKeyRawUI(idx) {
+    const it = apiKeysState[idx];
+    if (!it) return;
+    const box = document.getElementById(khCurrentTab === 'manage' ? 'khManageDiagBox' : 'khRawDiagBox');
+    if (box) { box.style.display = 'block'; box.innerText = '🩺 Đang gọi trực tiếp API thật kiểm chứng Key #' + (idx + 1) + ' (' + (it.gmail || it.masked) + ')...'; }
+    try {
+      const res = await callBackendWithTimeout({ action: 'diagnoseSingleKeyRaw', key: it.key }, 45000);
+      if (res?.status !== 'success') throw new Error(res?.message || 'Lỗi kiểm chứng');
+      const lines = ['=== KẾT QUẢ KIỂM CHỨNG THẬT (RAW HTTP) — Key #' + (idx + 1) + ' (' + (it.gmail || it.masked) + ') lúc ' + (res.checkedAtVN || '') + ' ==='];
+      (res.checks || []).forEach(c => {
+        lines.push('• [' + c.endpoint + '] ➔ HTTP ' + c.httpCode + ' | ' + c.bodySnippet);
+      });
+      if (box) box.innerText = lines.join('\n');
+      showToast('🩺 Đã soi Raw HTTP xong cho Key #' + (idx + 1) + ' — xem chi tiết trong khung đen bên dưới!', 'info');
+    } catch (e) {
+      if (box) box.innerText = '❌ Lỗi kiểm chứng Raw HTTP: ' + e.message;
+    }
+  }
+
   function renderAiKeyHubModal() {
     const n = apiKeysState.length;
+    const geminiList = apiKeysState.map((it, idx) => ({ it, idx })).filter(x => x.it.vendor !== 'groq' && !x.it.key.startsWith('gsk_'));
+    const groqList = apiKeysState.map((it, idx) => ({ it, idx })).filter(x => x.it.vendor === 'groq' || x.it.key.startsWith('gsk_'));
+    const modelsArr = KH_MATRIX_MODELS.length ? KH_MATRIX_MODELS : [{ id: 'gemini-3-flash-preview', label: '3-Fl' }];
+
     const soiLbl = document.getElementById('khSoiCountLabel');
-    if (soiLbl) soiLbl.innerText = n + ' Key × ' + KH_MATRIX_MODELS.length + ' Model';
+    if (soiLbl) soiLbl.innerText = geminiList.length + ' Gemini × ' + modelsArr.length + ' Model' + (groqList.length ? (' + ' + groqList.length + ' Groq') : '');
     const mgBadge = document.getElementById('khManageTotalBadge');
     if (mgBadge) mgBadge.innerText = String(n);
 
+    // 1. Dynamic Matrix Header
+    const mHead = document.getElementById('khMatrixTableHead');
+    if (mHead) {
+      mHead.innerHTML = '<tr><th>Key &amp; Tài khoản Gmail</th>' +
+        modelsArr.map(m => '<th title="' + escCurHtml(m.id) + '">' + escCurHtml(m.label) + '</th>').join('') +
+        '<th>Sống</th></tr>';
+    }
+
     const tsEl = document.getElementById('khMatrixTimestamp');
     if (tsEl) tsEl.innerText = khLastCheckedAtVN
-      ? ('🔬 Sức khỏe từng Model (Soi thật lúc ' + khLastCheckedAtVN + '):')
-      : ('🔬 Sức khỏe từng Model (Bấm "Soi Thật LIVE" để kiểm tra trực tiếp ' + n + ' Key × ' + KH_MATRIX_MODELS.length + ' Model):');
+      ? ('🔬 Sức khỏe từng Model (Soi thật lúc ' + khLastCheckedAtVN + (khDiscoveredAllCount ? (' • Tự phát hiện ' + khDiscoveredAllCount + ' model từ Google') : '') + '):')
+      : ('🔬 Sức khỏe từng Model (Bấm "Soi Thật LIVE" để tự dò toàn bộ Model thật trên tài khoản Google & Groq):');
 
     const modelLiveCounts = {};
-    KH_MATRIX_MODELS.forEach(m => { modelLiveCounts[m.id] = 0; });
-    apiKeysState.forEach(it => {
+    modelsArr.forEach(m => { modelLiveCounts[m.id] = 0; });
+    geminiList.forEach(({ it }) => {
       if (!it.matrix) return;
-      KH_MATRIX_MODELS.forEach(m => {
+      modelsArr.forEach(m => {
         if (it.matrix[m.id]?.status === 'ok') modelLiveCounts[m.id]++;
       });
     });
 
+    const groqLiveCnt = groqList.filter(x => x.it.groqCell?.status === 'ok').length;
+    const groqSampleModel = groqList.find(x => x.it.groqModel)?.it.groqModel || 'llama-3.3-70b';
+
     const mPills = document.getElementById('khModelHealthPills');
     if (mPills) {
-      mPills.innerHTML = KH_MATRIX_MODELS.map(m => {
+      const gPills = modelsArr.map(m => {
         const cnt = modelLiveCounts[m.id] || 0;
         const cls = cnt > 0 ? 'ok' : (khLastCheckedAtVN ? 'err' : '');
         const ico = cnt > 0 ? '✅' : (khLastCheckedAtVN ? '🔴' : '⚪');
-        return '<span class="kh-mpill ' + cls + '" title="' + m.id + '">' + ico + ' ' + m.label + ' (' + cnt + '/' + n + ')</span>';
-      }).join('');
+        return '<span class="kh-mpill ' + cls + '" title="' + escCurHtml(m.id) + '">' + ico + ' ' + escCurHtml(m.label) + ' (' + cnt + '/' + geminiList.length + ')</span>';
+      });
+      if (groqList.length) {
+        const gCls = groqLiveCnt > 0 ? 'ok' : (khLastCheckedAtVN ? 'err' : '');
+        gPills.push('<span class="kh-mpill ' + gCls + '">⚡ GROQ: ' + escCurHtml(groqSampleModel) + ' (' + groqLiveCnt + '/' + groqList.length + ' Sống)</span>');
+      }
+      mPills.innerHTML = gPills.join('');
     }
 
+    const colSpanAll = modelsArr.length + 2;
     const mBody = document.getElementById('khMatrixTableBody');
     const mFoot = document.getElementById('khMatrixTableFoot');
     if (mBody) {
       if (!n) {
-        mBody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#64748b;padding:24px;">Chưa có API Key nào — chuyển sang tab <b>⚙️ Quản Lý &amp; Thêm Key</b> để thêm Gmail + API Key!</td></tr>';
+        mBody.innerHTML = '<tr><td colspan="' + colSpanAll + '" style="text-align:center;color:#64748b;padding:24px;">Chưa có API Key nào — chuyển sang tab <b>⚙️ Quản Lý &amp; Thêm Key</b> để dán lộn xộn Gmail + Key (Gemini &amp; Groq)!</td></tr>';
       } else {
-        mBody.innerHTML = apiKeysState.map((it, idx) => {
+        const gemRowsHtml = geminiList.map(({ it, idx }) => {
           const dispEmail = it.gmail ? maskGmailAddress(it.gmail) : ('<span style="color:#94a3b8;font-style:italic;">Chưa gắn Gmail (' + it.masked + ')</span>');
           const vBadge = '<span class="kh-badge-vendor' + (it.key.startsWith('AQ.') ? ' aq' : '') + '">' + (it.key.startsWith('AQ.') ? 'AQ.' : 'AIza') + '</span>';
           let rowOk = 0;
-          const cellsHtml = KH_MATRIX_MODELS.map(m => {
+          const cellsHtml = modelsArr.map(m => {
             const c = it.matrix ? it.matrix[m.id] : null;
+            const clickAttr = 'onclick="inspectMatrixCellDetail(' + idx + ',\'' + m.id + '\')"';
             if (!c) return '<td style="color:#94a3b8;">—</td>';
-            if (c.status === 'ok') { rowOk++; return '<td class="kh-cell-ok" title="' + m.id + ' • ' + (c.endpoint || '') + ' • ' + (c.latencyMs || 0) + 'ms">🟢 ' + (c.latencyMs ? (c.latencyMs + 'ms') : '200') + '</td>'; }
-            if (c.status === 'rpm') return '<td class="kh-cell-rpm" title="' + escCurHtml(c.err || '429 RPM') + '">🟡 RPM</td>';
-            if (c.status === 'rpd') return '<td class="kh-cell-rpd" title="' + escCurHtml(c.err || '429 RPD') + '">🔴 RPD</td>';
-            if (c.status === '503') return '<td class="kh-cell-503" title="' + escCurHtml(c.err || '503 Quá tải') + '">🟠 503</td>';
-            return '<td class="kh-cell-err" title="' + escCurHtml(c.err || 'Lỗi') + '">❌ ' + escCurHtml(c.label || 'Lỗi') + '</td>';
+            if (c.status === 'ok') { rowOk++; return '<td class="kh-cell-ok kh-cell-clickable" ' + clickAttr + ' title="' + escCurHtml(m.id + ' • ' + (c.endpoint || '') + ' • ' + (c.latencyMs || 0) + 'ms') + '">🟢 ' + (c.latencyMs ? (c.latencyMs + 'ms') : '200') + '</td>'; }
+            if (c.status === 'rpm') return '<td class="kh-cell-rpm kh-cell-clickable" ' + clickAttr + ' title="' + escCurHtml(c.err || '429 RPM') + '">🟡 RPM</td>';
+            if (c.status === 'rpd') return '<td class="kh-cell-rpd kh-cell-clickable" ' + clickAttr + ' title="' + escCurHtml(c.err || '429 RPD') + '">🔴 RPD</td>';
+            if (c.status === 'tier0') return '<td class="kh-cell-tier0 kh-cell-clickable" ' + clickAttr + ' title="' + escCurHtml(c.err || 'Free Tier limit=0') + '">⚪ Free=0</td>';
+            if (c.status === '503') return '<td class="kh-cell-503 kh-cell-clickable" ' + clickAttr + ' title="' + escCurHtml(c.err || '503 Quá tải') + '">🟠 503</td>';
+            return '<td class="kh-cell-err kh-cell-clickable" ' + clickAttr + ' title="' + escCurHtml(c.err || 'Lỗi') + '">❌ ' + escCurHtml(c.label || 'Lỗi') + '</td>';
           }).join('');
-          const sumCol = '<td style="font-weight:900;color:' + (rowOk > 0 ? '#059669' : '#dc2626') + ';">' + rowOk + '/' + KH_MATRIX_MODELS.length + '</td>';
-          return '<tr><td title="' + escCurHtml((it.gmail || '') + ' • ' + it.masked) + '"><b>#' + (idx + 1) + '</b> ' + vBadge + ' ' + dispEmail + '</td>' + cellsHtml + sumCol + '</tr>';
-        }).join('');
+          const sumCol = '<td style="font-weight:900;color:' + (rowOk > 0 ? '#059669' : '#dc2626') + ';">' + rowOk + '/' + modelsArr.length + '</td>';
+          return '<tr><td title="' + escCurHtml((it.gmail || '') + ' • ' + it.masked + ' • ' + (it.endpointType || 'aistudio')) + '"><b>#' + (idx + 1) + '</b> ' + vBadge + ' ' + dispEmail + '</td>' + cellsHtml + sumCol + '</tr>';
+        });
+
+        const groqRowsHtml = groqList.map(({ it, idx }) => {
+          const dispEmail = it.gmail ? maskGmailAddress(it.gmail) : ('<span style="color:#94a3b8;font-style:italic;">Groq (' + it.masked + ')</span>');
+          const gc = it.groqCell;
+          let midCell = '<td colspan="' + modelsArr.length + '" style="color:#64748b;">Chưa soi Groq — bấm Soi Thật LIVE</td>';
+          let sumCell = '<td style="font-weight:900;color:#64748b;">—</td>';
+          if (gc) {
+            const cCls = gc.status === 'ok' ? 'kh-cell-ok' : (gc.status === 'rpm' ? 'kh-cell-rpm' : 'kh-cell-err');
+            const cTxt = gc.status === 'ok' ? ('🟢 Sống • Model: ' + escCurHtml(it.groqModel || 'groq') + ' (' + (gc.latencyMs || 0) + 'ms)') : ('❌ ' + escCurHtml(gc.label || 'Lỗi') + ' — ' + escCurHtml((gc.err || '').slice(0, 55)));
+            midCell = '<td colspan="' + modelsArr.length + '" class="' + cCls + ' kh-cell-clickable" onclick="inspectMatrixCellDetail(' + idx + ',\'__GROQ__\')">' + cTxt + '</td>';
+            sumCell = '<td style="font-weight:900;color:' + (gc.status === 'ok' ? '#059669' : '#dc2626') + ';">' + (gc.status === 'ok' ? '1/1' : '0/1') + '</td>';
+          }
+          return '<tr><td><b>#' + (idx + 1) + '</b> <span class="kh-badge-vendor groq">GROQ</span> ' + dispEmail + '</td>' + midCell + sumCell + '</tr>';
+        });
+
+        mBody.innerHTML = gemRowsHtml.concat(groqRowsHtml).join('');
       }
     }
     if (mFoot) {
-      mFoot.innerHTML = n ? ('<tr><td>TỔNG SỐNG (' + n + ' Key)</td>' +
-        KH_MATRIX_MODELS.map(m => {
+      mFoot.innerHTML = geminiList.length ? ('<tr><td>TỔNG GEMINI SỐNG (' + geminiList.length + ' Key)</td>' +
+        modelsArr.map(m => {
           const c = modelLiveCounts[m.id] || 0;
-          return '<td style="color:' + (c > 0 ? '#059669' : '#dc2626') + ';">' + c + '/' + n + '</td>';
+          return '<td style="color:' + (c > 0 ? '#059669' : '#dc2626') + ';">' + c + '/' + geminiList.length + '</td>';
         }).join('') +
         '<td style="color:#1d4ed8;">LIVE</td></tr>') : '';
     }
 
-    const cntAq = apiKeysState.filter(k => k.key.startsWith('AQ.')).length;
-    const cntAiza = n - cntAq;
+    // 2. Manage Tab
+    const cntGem = geminiList.length;
+    const cntGroq = groqList.length;
     const cntOk = apiKeysState.filter((k, i) => ['ok', 'busy'].includes(getKeyAggregateStatus(k, i).cls)).length;
     const cntBad = apiKeysState.filter((k, i) => ['err', 'rpd', 'rpm', 's503'].includes(getKeyAggregateStatus(k, i).cls)).length;
 
     const fBar = document.getElementById('khManageFilterBar');
     if (fBar) {
       const filters = [
-        { id: 'all',  txt: 'Tất cả (' + n + ')' },
-        { id: 'aq',   txt: 'Vertex AQ. (' + cntAq + ')' },
-        { id: 'aiza', txt: 'AI Studio AIza (' + cntAiza + ')' },
-        { id: 'ok',   txt: 'Sống (' + cntOk + ')' },
-        { id: 'bad',  txt: 'Hết/Lỗi (' + cntBad + ')' }
+        { id: 'all',    txt: 'Tất cả (' + n + ')' },
+        { id: 'gemini', txt: 'Gemini AQ/AIza (' + cntGem + ')' },
+        { id: 'groq',   txt: 'Groq (' + cntGroq + ')' },
+        { id: 'ok',     txt: 'Sống (' + cntOk + ')' },
+        { id: 'bad',    txt: 'Hết/Lỗi (' + cntBad + ')' }
       ];
       fBar.innerHTML = filters.map(f =>
         '<button type="button" class="kh-fbtn' + (khManageFilter === f.id ? ' active' : '') + '" onclick="khManageFilter=\'' + f.id + '\';renderAiKeyHubModal();">' + f.txt + '</button>'
@@ -7696,8 +7848,9 @@ function dedupCrossAndSortAllBoxes() {
     if (gBody) {
       const indexed = apiKeysState.map((it, idx) => ({ it, idx, st: getKeyAggregateStatus(it, idx) }));
       const shown = indexed.filter(({ it, st }) => {
-        if (khManageFilter === 'aq') return it.key.startsWith('AQ.');
-        if (khManageFilter === 'aiza') return !it.key.startsWith('AQ.');
+        const isG = (it.vendor === 'groq' || it.key.startsWith('gsk_'));
+        if (khManageFilter === 'gemini') return !isG;
+        if (khManageFilter === 'groq') return isG;
         if (khManageFilter === 'ok') return st.cls === 'ok' || st.cls === 'busy';
         if (khManageFilter === 'bad') return ['err', 'rpd', 'rpm', 's503'].includes(st.cls);
         return true;
@@ -7706,7 +7859,10 @@ function dedupCrossAndSortAllBoxes() {
         gBody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#64748b;padding:20px;">Không có Key nào khớp bộ lọc.</td></tr>';
       } else {
         gBody.innerHTML = shown.map(({ it, idx, st }) => {
+          const isGroq = (it.vendor === 'groq' || it.key.startsWith('gsk_'));
           const isAq = it.key.startsWith('AQ.');
+          const badgeCls = isGroq ? ' groq' : (isAq ? ' aq' : '');
+          const badgeTxt = isGroq ? 'GROQ' : (isAq ? 'GEMINI AQ.' : 'GEMINI');
           const laneVal = it.lane || 'auto';
           const laneOpts = [
             { v: 'auto',    lb: '⚡ Tự động toàn app' },
@@ -7717,14 +7873,15 @@ function dedupCrossAndSortAllBoxes() {
             ? ('<div style="font-size:12px;font-weight:800;color:#0f172a;margin-top:2px;">' + escCurHtml(maskGmailAddress(it.gmail)) + '</div>')
             : ('<div style="font-size:11px;color:#94a3b8;font-style:italic;margin-top:2px;">(Chưa gắn Gmail — bấm ✏️ để thêm)</div>');
           return '<tr>' +
-            '<td title="' + escCurHtml(it.gmail || '') + '">' +
-              '<div><b>#' + (idx + 1) + '</b> <span class="kh-badge-vendor' + (isAq ? ' aq' : '') + '">' + (isAq ? 'VERTEX AQ.' : 'GEMINI') + '</span> <code style="font-size:10.5px;color:#64748b;">' + escCurHtml(it.masked) + '</code></div>' +
+            '<td title="' + escCurHtml((it.gmail || '') + ' • ' + (it.endpointType || 'auto')) + '">' +
+              '<div><b>#' + (idx + 1) + '</b> <span class="kh-badge-vendor' + badgeCls + '">' + badgeTxt + '</span> <code style="font-size:10.5px;color:#64748b;">' + escCurHtml(it.masked) + '</code></div>' +
               gmailDisplay +
             '</td>' +
             '<td><select class="grade-bind-sel" style="padding:4px 7px;font-size:11.5px;" onchange="changeKeyHubLane(' + idx + ',this.value)">' + laneOpts + '</select></td>' +
             '<td><span class="kh-status-pill ' + st.pillCls + '">' + st.dot + ' ' + escCurHtml(st.label) + '</span></td>' +
             '<td style="white-space:nowrap;">' +
-              '<button type="button" class="btn btn-primary btn-sm" title="Soi LIVE 5 Model cho Key này" onclick="runSingleKeyMatrixProbe(' + idx + ')">⚡</button> ' +
+              '<button type="button" class="btn btn-primary btn-sm" title="Soi LIVE All Models cho Key này" onclick="runSingleKeyMatrixProbe(' + idx + ')">⚡</button> ' +
+              '<button type="button" class="btn btn-purple btn-sm" title="Kiểm chứng Raw HTTP trực tiếp từ Google/Groq" onclick="diagnoseSingleKeyRawUI(' + idx + ')">🩺</button> ' +
               '<button type="button" class="btn btn-dark btn-sm" title="Gắn / Sửa địa chỉ Gmail" onclick="editKeyHubGmail(' + idx + ')">✏️</button> ' +
               '<button type="button" class="btn btn-danger btn-sm" title="Xóa Key này" onclick="deleteKeyHubEntry(' + idx + ')">🗑️</button>' +
             '</td>' +
@@ -7734,75 +7891,66 @@ function dedupCrossAndSortAllBoxes() {
     }
   }
 
-  function toggleKhBulkImportBox(forceOpen) {
-    const box = document.getElementById('khBulkImportBox');
-    if (!box) return;
-    const open = (typeof forceOpen === 'boolean') ? forceOpen : (box.style.display === 'none');
-    box.style.display = open ? 'block' : 'none';
-  }
-
-  function addSingleKeyHubEntryUI() {
-    const gInp = document.getElementById('khNewGmailInput');
-    const kInp = document.getElementById('khNewKeyInput');
-    const lSel = document.getElementById('khNewLaneSelect');
-    const gmail = (gInp?.value || '').trim().toLowerCase();
-    const rawKey = (kInp?.value || '').trim();
-    const extracted = extractValidApiKeys(rawKey);
-    if (!extracted.length) return showToast('⚠️ API Key không hợp lệ! Phải bắt đầu bằng AQ. hoặc AIza...', 'warn');
-    const k = extracted[0];
-    const lane = lSel?.value || 'auto';
-    const existing = apiKeysState.find(x => x.key === k);
-    if (existing) {
-      if (gmail) existing.gmail = gmail;
-      existing.lane = lane;
-      showToast('✅ Đã cập nhật Gmail & Làn cho Key đã có!', 'success');
-    } else {
-      apiKeysState.push({
-        key: k, gmail, lane,
-        masked: k.slice(0, 6) + '...' + k.slice(-4),
-        keyType: k.startsWith('AQ.') ? 'Vertex AQ.' : 'AI Studio',
-        status: 'idle', fastModel: '', deepModel: '', endpointType: '', latencyMs: 0, matrix: null, liveCount: 0
-      });
-      showToast('✅ Đã thêm Key #' + apiKeysState.length + (gmail ? (' (' + gmail + ')') : '') + '!', 'success');
+  function previewSmartPasteDetection() {
+    const raw = document.getElementById('khSmartUnifiedInput')?.value || '';
+    const outEl = document.getElementById('khSmartPreviewText');
+    if (!outEl) return;
+    if (!raw.trim()) {
+      outEl.innerText = '💡 Dán danh sách Gmail + API Key vào ô trên — hệ thống sẽ tự nhận diện & phân loại ngay!';
+      return;
     }
-    if (gInp) gInp.value = '';
-    if (kInp) kInp.value = '';
-    const ta = document.getElementById('apiKeysInput');
-    if (ta) ta.value = formatApiKeysStateToText();
-    saveKeyHubStorage();
-    renderApiKeyChips();
-    renderAiKeyHubModal();
+    const pairs = parseGmailAndKeyEntries(raw);
+    const aqCnt = pairs.filter(p => p.key.startsWith('AQ.')).length;
+    const aizaCnt = pairs.filter(p => p.key.startsWith('AIza')).length;
+    const groqCnt = pairs.filter(p => p.key.startsWith('gsk_')).length;
+    const emailCnt = pairs.filter(p => p.gmail).length;
+    if (!pairs.length) {
+      outEl.innerHTML = '<span style="color:#dc2626;">⚠️ Chưa thấy API Key hợp lệ (phải bắt đầu bằng AQ., AIza hoặc gsk_).</span>';
+      return;
+    }
+    outEl.innerHTML = '<span style="color:#059669;">⚡ Tự nhận diện: <b>' + pairs.length + ' Key</b> (' +
+      (aqCnt ? (aqCnt + ' AQ. ') : '') + (aizaCnt ? (aizaCnt + ' AIza ') : '') + (groqCnt ? ('• ' + groqCnt + ' GROQ ') : '') +
+      '• ' + emailCnt + ' gắn Gmail) — Bấm nút xanh bên phải để nhập ngay!</span>';
   }
 
-  function importBulkGmailKeysUI() {
-    const area = document.getElementById('khBulkPasteArea');
+  function importSmartUnifiedKeysUI() {
+    const area = document.getElementById('khSmartUnifiedInput');
     const raw = (area?.value || '').trim();
-    if (!raw) return showToast('⚠️ Hãy dán danh sách Gmail + API Key trước!', 'warn');
+    if (!raw) return showToast('⚠️ Hãy dán danh sách Gmail + API Key vào khung trước!', 'warn');
     const pairs = parseGmailAndKeyEntries(raw);
-    if (!pairs.length) return showToast('⚠️ Không tìm thấy API Key hợp lệ (AQ. hoặc AIza) trong nội dung vừa dán!', 'warn');
-    let added = 0, updated = 0;
+    if (!pairs.length) return showToast('⚠️ Không tìm thấy API Key hợp lệ (AQ., AIza hoặc gsk_)!', 'warn');
+    const lane = document.getElementById('khNewLaneSelect')?.value || 'auto';
+    let added = 0, updated = 0, addedGroq = 0, addedGem = 0;
+
     pairs.forEach(p => {
       const ex = apiKeysState.find(x => x.key === p.key);
       if (ex) {
         if (p.gmail && ex.gmail !== p.gmail) { ex.gmail = p.gmail; updated++; }
       } else {
+        const v = detectKeyVendor(p.key);
         apiKeysState.push({
-          key: p.key, gmail: p.gmail || '', lane: 'auto',
+          key: p.key,
+          vendor: v.vendor,
+          gmail: p.gmail || '',
+          lane: v.vendor === 'groq' ? 'compose' : lane,
           masked: p.key.slice(0, 6) + '...' + p.key.slice(-4),
-          keyType: p.key.startsWith('AQ.') ? 'Vertex AQ.' : 'AI Studio',
-          status: 'idle', fastModel: '', deepModel: '', endpointType: '', latencyMs: 0, matrix: null, liveCount: 0
+          keyType: v.keyType,
+          status: 'idle', fastModel: '', deepModel: '', endpointType: '', latencyMs: 0,
+          matrix: null, groqModel: '', groqCell: null, liveCount: 0
         });
         added++;
+        if (v.vendor === 'groq') addedGroq++; else addedGem++;
       }
     });
+
     if (area) area.value = '';
-    toggleKhBulkImportBox(false);
+    previewSmartPasteDetection();
     const ta = document.getElementById('apiKeysInput');
     if (ta) ta.value = formatApiKeysStateToText();
     saveKeyHubStorage();
     renderApiKeyChips();
     renderAiKeyHubModal();
-    showToast('🎉 Đã nhập xong: thêm mới <b>' + added + '</b> Key' + (updated ? (', cập nhật Gmail cho <b>' + updated + '</b> Key') : '') + ' (Tổng: ' + apiKeysState.length + ' Key)!', 'success');
+    showToast('🎉 Đã tự cắt & phân loại xong: thêm <b>' + addedGem + ' Gemini</b>' + (addedGroq ? (' + <b>' + addedGroq + ' Groq</b>') : '') + (updated ? (', cập nhật Gmail cho ' + updated + ' Key') : '') + '!', 'success');
   }
 
   function changeKeyHubLane(idx, laneVal) {
@@ -7840,7 +7988,7 @@ function dedupCrossAndSortAllBoxes() {
   function removeDeadKeysFromHubUI() {
     const deadCount = apiKeysState.filter((k, i) => getKeyAggregateStatus(k, i).cls === 'err').length;
     if (!deadCount) return showToast('✅ Không có Key nào đang ở trạng thái Lỗi cứng (403/Key sai)!', 'info');
-    if (!window.confirm('Xóa ' + deadCount + ' Key đang bị lỗi 403/không hợp lệ khỏi danh sách?')) return;
+    if (!window.confirm('Xóa ' + deadCount + ' Key đang bị lỗi cứng khỏi danh sách?')) return;
     apiKeysState = apiKeysState.filter((k, i) => getKeyAggregateStatus(k, i).cls !== 'err');
     const ta = document.getElementById('apiKeysInput');
     if (ta) ta.value = formatApiKeysStateToText();
@@ -7857,11 +8005,19 @@ function dedupCrossAndSortAllBoxes() {
     catch (e) { showToast('⚠️ Không truy cập được clipboard.', 'warn'); }
   }
 
-  function applyMatrixProbeRowsToState(rows, checkedAtVN) {
-    if (checkedAtVN) khLastCheckedAtVN = checkedAtVN;
-    (rows || []).forEach(r => {
+  function applyMatrixProbeResultToState(res) {
+    if (!res) return;
+    if (res.checkedAtVN) khLastCheckedAtVN = res.checkedAtVN;
+    if (Number(res.discoveredAllCount || 0) > 0) khDiscoveredAllCount = Number(res.discoveredAllCount);
+    if (Array.isArray(res.modelMeta) && res.modelMeta.length) {
+      KH_MATRIX_MODELS = res.modelMeta;
+    }
+
+    (res.rows || []).forEach(r => {
       const it = apiKeysState[r.uiIndex];
       if (!it) return;
+      it.vendor = 'gemini';
+      it.keyType = r.keyType || it.keyType;
       it.matrix = r.cells || {};
       it.liveCount = Number(r.liveCount || 0);
       it.latencyMs = Number(r.latencyMs || 0);
@@ -7877,9 +8033,31 @@ function dedupCrossAndSortAllBoxes() {
         const hasRpm = vals.some(v => v.status === 'rpm');
         const hasRpd = vals.some(v => v.status === 'rpd');
         it.status = (has503 || hasRpm || hasRpd) ? 'warn' : 'err';
-        it.shortErr = has503 ? '503 Quá tải' : (hasRpm ? '429 RPM' : (hasRpd ? '429 RPD' : 'Lỗi 403/404'));
+        it.shortErr = has503 ? '503 Quá tải' : (hasRpm ? '429 RPM' : (hasRpd ? '429 RPD' : ('Lỗi ' + (vals[0]?.code || '403/404'))));
       }
     });
+
+    (res.groqRows || []).forEach(r => {
+      const it = apiKeysState[r.uiIndex];
+      if (!it) return;
+      it.vendor = 'groq';
+      it.keyType = 'GROQ';
+      it.groqModel = r.groqModel || '';
+      it.groqCell = r.groqCell || null;
+      it.liveCount = Number(r.liveCount || 0);
+      it.latencyMs = Number(r.latencyMs || 0);
+      if (r.liveCount > 0) {
+        it.status = 'ok';
+        it.fastModel = r.bestFastModel || it.groqModel;
+        it.deepModel = r.bestDeepModel || it.groqModel;
+        it.endpointType = 'groq';
+        it.shortErr = '';
+      } else {
+        it.status = (it.groqCell && it.groqCell.status === 'rpm') ? 'warn' : 'err';
+        it.shortErr = (it.groqCell && it.groqCell.label) ? ('Groq ' + it.groqCell.label) : 'Groq Lỗi';
+      }
+    });
+
     saveProbedKeysCache();
     renderApiKeyChips();
   }
@@ -7892,15 +8070,14 @@ function dedupCrossAndSortAllBoxes() {
     try {
       const res = await callBackendWithTimeout({
         action: 'probeKeyModelMatrix',
-        keys: [{ key: it.key, uiIndex: idx }],
-        models: KH_MATRIX_MODELS.map(m => m.id)
-      }, 45000);
+        keys: [{ key: it.key, uiIndex: idx }]
+      }, 50000);
       if (res?.status !== 'success') throw new Error(res?.message || 'Lỗi soi LIVE');
-      applyMatrixProbeRowsToState(res.rows, res.checkedAtVN);
-      const r0 = res.rows?.[0];
+      applyMatrixProbeResultToState(res);
+      const r0 = (res.rows && res.rows[0]) || (res.groqRows && res.groqRows[0]);
       showToast(r0 && r0.liveCount > 0
-        ? ('✅ Key #' + (idx + 1) + ' (' + (it.gmail || it.masked) + '): Sống ' + r0.liveCount + '/' + KH_MATRIX_MODELS.length + ' model (' + r0.bestFastModel + ')!')
-        : ('⚠️ Key #' + (idx + 1) + ' (' + (it.gmail || it.masked) + '): 0/' + KH_MATRIX_MODELS.length + ' model sống (' + (it.shortErr || 'Lỗi') + ')'), r0 && r0.liveCount > 0 ? 'success' : 'warn');
+        ? ('✅ Key #' + (idx + 1) + ' (' + (it.gmail || it.masked) + '): Sống ' + r0.liveCount + '/' + r0.totalModels + ' model (' + r0.bestFastModel + ')!')
+        : ('⚠️ Key #' + (idx + 1) + ' (' + (it.gmail || it.masked) + '): 0 sống (' + (it.shortErr || 'Lỗi') + ') — bấm 🩺 để xem Raw HTTP!'), r0 && r0.liveCount > 0 ? 'success' : 'warn');
     } catch (e) {
       it.status = 'err'; it.shortErr = e.message;
       renderApiKeyChips();
@@ -7911,54 +8088,63 @@ function dedupCrossAndSortAllBoxes() {
   async function runAiKeyHubLiveMatrixProbe() {
     if (!apiKeysState.length) {
       openAiKeyHubModal('manage');
-      return showToast('⚠️ Chưa có API Key! Hãy thêm Gmail + Key trước khi Soi LIVE.', 'warn');
+      return showToast('⚠️ Chưa có API Key! Hãy dán danh sách Gmail + Key trước khi Soi LIVE.', 'warn');
     }
     if (khIsProbingMatrix) return showToast('⏳ Đang Soi Thật LIVE rồi, chờ vài giây nhé!', 'info');
     khIsProbingMatrix = true;
     const btns = ['btnKhSoiLive', 'btnTopSoiLive', 'btnTestKeys'].map(id => document.getElementById(id));
     btns.forEach(b => { if (b) b.disabled = true; });
     const stEl = document.getElementById('khLiveProbeStatus');
-    if (stEl) stEl.innerText = '🔥 Đang bắn kiểm tra thật song song ' + apiKeysState.length + ' Key × ' + KH_MATRIX_MODELS.length + ' Model...';
+    if (stEl) stEl.innerText = '🔥 Đang tự dò toàn bộ Model thật & soi LIVE song song ' + apiKeysState.length + ' Key...';
 
     apiKeysState.forEach(it => { it.status = 'testing'; });
     renderApiKeyChips();
 
     try {
-      const chunkSize = 4;
+      // Lô đầu 3 Key để tự động dò danh sách ALL Models thật từ Google, các lô sau dùng đúng danh sách model đó để khớp 100% cột bảng!
+      const chunkSize = 3;
       const chunks = [];
       for (let i = 0; i < apiKeysState.length; i += chunkSize) {
         chunks.push(apiKeysState.slice(i, i + chunkSize).map((k, j) => ({ key: k.key, uiIndex: i + j })));
       }
-      const models = KH_MATRIX_MODELS.map(m => m.id);
-      let doneChunks = 0;
 
-      await Promise.all(chunks.map(async (chunk) => {
-        try {
-          const res = await callBackendWithTimeout({
-            action: 'probeKeyModelMatrix',
-            keys: chunk,
-            models
-          }, 60000);
-          if (res?.status === 'success') {
-            applyMatrixProbeRowsToState(res.rows, res.checkedAtVN);
-          }
-        } catch (eC) {
-          chunk.forEach(c => {
-            if (apiKeysState[c.uiIndex]) {
-              apiKeysState[c.uiIndex].status = 'err';
-              apiKeysState[c.uiIndex].shortErr = eC.message;
-            }
-          });
-          renderApiKeyChips();
-        } finally {
-          doneChunks++;
-          if (stEl) stEl.innerText = '⏳ Đã soi xong ' + doneChunks + '/' + chunks.length + ' lô (' + apiKeysState.length + ' Key)...';
+      let sharedModels = null;
+      if (chunks.length > 0) {
+        const res0 = await callBackendWithTimeout({ action: 'probeKeyModelMatrix', keys: chunks[0] }, 65000);
+        if (res0?.status === 'success') {
+          applyMatrixProbeResultToState(res0);
+          if (Array.isArray(res0.models) && res0.models.length) sharedModels = res0.models;
         }
-      }));
+      }
+
+      if (chunks.length > 1) {
+        let doneChunks = 1;
+        await Promise.all(chunks.slice(1).map(async (chunk) => {
+          try {
+            const payload = { action: 'probeKeyModelMatrix', keys: chunk };
+            if (sharedModels) { payload.models = sharedModels; payload.useExplicitModels = true; }
+            const res = await callBackendWithTimeout(payload, 65000);
+            if (res?.status === 'success') applyMatrixProbeResultToState(res);
+          } catch (eC) {
+            chunk.forEach(c => {
+              if (apiKeysState[c.uiIndex]) {
+                apiKeysState[c.uiIndex].status = 'err';
+                apiKeysState[c.uiIndex].shortErr = eC.message;
+              }
+            });
+            renderApiKeyChips();
+          } finally {
+            doneChunks++;
+            if (stEl) stEl.innerText = '⏳ Đã soi xong ' + doneChunks + '/' + chunks.length + ' lô (' + apiKeysState.length + ' Key)...';
+          }
+        }));
+      }
 
       const liveKeysCount = apiKeysState.filter(k => Number(k.liveCount || 0) > 0).length;
       if (stEl) stEl.innerText = '✅ Soi LIVE xong lúc ' + (khLastCheckedAtVN || new Date().toLocaleTimeString('vi-VN', { hour12: false })) + ' — ' + liveKeysCount + '/' + apiKeysState.length + ' Key đang sống!';
-      showToast('🔬 Soi Thật LIVE hoàn tất: <b>' + liveKeysCount + '/' + apiKeysState.length + ' Key</b> đang sống trên Ma Trận ' + KH_MATRIX_MODELS.length + ' Model!', liveKeysCount > 0 ? 'success' : 'warn');
+      showToast('🔬 Soi Thật LIVE hoàn tất: <b>' + liveKeysCount + '/' + apiKeysState.length + ' Key</b> sống trên ' + KH_MATRIX_MODELS.length + ' Model thật!', liveKeysCount > 0 ? 'success' : 'warn');
+    } catch (eTop) {
+      showToast('❌ Lỗi Soi LIVE: ' + eTop.message, 'error');
     } finally {
       khIsProbingMatrix = false;
       btns.forEach(b => { if (b) b.disabled = false; });

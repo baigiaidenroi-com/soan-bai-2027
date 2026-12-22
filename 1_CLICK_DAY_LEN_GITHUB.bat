@@ -36,21 +36,57 @@ Write-Host ""
 $cfgPath       = Join-Path $workDir ".github_deploy_config.json"
 $globalCfgPath = Join-Path $env:USERPROFILE ".elt_soan_bai_2027_deploy.json"
 $cfg = $null
-if (Test-Path $cfgPath) {
-  try { $cfg = Get-Content $cfgPath -Raw -Encoding UTF8 | ConvertFrom-Json } catch { $cfg = $null }
-}
-if ((-not $cfg -or -not $cfg.repo -or -not $cfg.token) -and (Test-Path $globalCfgPath)) {
+
+function Try-LoadCfg([string]$p) {
+  if (-not $p -or -not (Test-Path $p)) { return $null }
   try {
-    $cfg = Get-Content $globalCfgPath -Raw -Encoding UTF8 | ConvertFrom-Json
-    if ($cfg -and $cfg.repo -and $cfg.token) {
-      [System.IO.File]::WriteAllText($cfgPath, ($cfg | ConvertTo-Json -Depth 3), (New-Object System.Text.UTF8Encoding $false))
-      Write-Host "[AUTO 1-CLICK] Da tu dong nap Repo + Token da luu san tu Windows Profile!" -ForegroundColor Green
-    }
-  } catch { $cfg = $null }
-} elseif ($cfg -and $cfg.repo -and $cfg.token -and -not (Test-Path $globalCfgPath)) {
-  try {
-    [System.IO.File]::WriteAllText($globalCfgPath, ($cfg | ConvertTo-Json -Depth 3), (New-Object System.Text.UTF8Encoding $false))
+    $o = Get-Content $p -Raw -Encoding UTF8 | ConvertFrom-Json
+    if ($o -and $o.repo -and $o.token -and $o.token.Trim().Length -ge 15) { return $o }
   } catch {}
+  return $null
+}
+
+$cfg = Try-LoadCfg $cfgPath
+if (-not $cfg) {
+  $cfg = Try-LoadCfg $globalCfgPath
+  if ($cfg) {
+    Write-Host "[AUTO 1-CLICK] Da tu nap Repo + Token vinh vien tu Windows Profile (khong can nhap lai)!" -ForegroundColor Green
+  }
+}
+if (-not $cfg) {
+  # Tu dong quet nhanh thu muc cha, Desktop, Downloads, o D de tim file .github_deploy_config.json da luu o ban cu
+  $searchRoots = @()
+  try { $parentDir = Split-Path -Parent $workDir; if ($parentDir) { $searchRoots += $parentDir } } catch {}
+  $searchRoots += @(
+    (Join-Path $env:USERPROFILE "Desktop"),
+    (Join-Path $env:USERPROFILE "Downloads"),
+    (Join-Path $env:USERPROFILE "Documents"),
+    "D:"
+  )
+  foreach ($sr in ($searchRoots | Select-Object -Unique)) {
+    if (-not $sr -or -not (Test-Path $sr)) { continue }
+    $directHit = Join-Path $sr ".github_deploy_config.json"
+    $cand = Try-LoadCfg $directHit
+    if ($cand) { $cfg = $cand; Write-Host "[AUTO 1-CLICK] Tim thay & ke thua cau hinh cu tai: $directHit" -ForegroundColor Green; break }
+    try {
+      $subDirs = Get-ChildItem -Path $sr -Directory -ErrorAction SilentlyContinue | Select-Object -First 60
+      foreach ($sd in $subDirs) {
+        $subHit = Join-Path $sd.FullName ".github_deploy_config.json"
+        $c2 = Try-LoadCfg $subHit
+        if ($c2 -and ($c2.repo -match "soan-bai-2027")) {
+          $cfg = $c2
+          Write-Host "[AUTO 1-CLICK] Tim thay & ke thua Token tu thu muc cu: $($sd.FullName)" -ForegroundColor Green
+          break
+        }
+      }
+    } catch {}
+    if ($cfg) { break }
+  }
+}
+if ($cfg) {
+  $syncJson = $cfg | ConvertTo-Json -Depth 3
+  try { [System.IO.File]::WriteAllText($cfgPath, $syncJson, (New-Object System.Text.UTF8Encoding $false)) } catch {}
+  try { [System.IO.File]::WriteAllText($globalCfgPath, $syncJson, (New-Object System.Text.UTF8Encoding $false)) } catch {}
 }
 
 function Parse-RepoSlug([string]$inputStr) {

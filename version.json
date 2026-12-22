@@ -1,13 +1,14 @@
 {
-    "version":  "4.1.0",
+    "version":  "4.2.0",
     "autoReloadWhenIdle":  true,
-    "note":  "V4.1.0: AI Key Hub Ma Trận Sống/Chết LIVE (Key × 5 Model) + Thanh đỉnh thin ngoài Home + Quản lý Gmail gắn kèm API Key + Ghim làn + 1-Click Zero-Git nhớ vĩnh viễn qua Windows Profile",
+    "note":  "V4.2.0: Fix triệt để lỗi 403 oan trên Key AQ. AI Studio + Tự dò 100% Model thật (Gemini 4/3.8/3.6/3.5-Lite/3.1-Lite/Gemma-4) + Hỗ trợ GROQ (gsk_) + 1 Khung dán lộn xộn siêu thông minh + .bat tự quét kế thừa Token 1-Click",
     "changelog":  [
-                      "🔑 Thanh đỉnh thin LIVE KEY BAR ngay ngoài màn hình Home (giống MedFlow): nhìn 1 phát thấy ngay bao nhiêu Key Sống / Đang chạy / 429 RPM / 429 RPD / 503 + nút Soi LIVE \u0026 ➕ Gmail+Key 1 chạm.",
-                      "📊 AI Key Hub V4.1 — Ma Trận Sống/Chết LIVE (Key × 5 Model: 3-Flash, 2.5-Flash, 2.5-Pro, 2.5-Lite, 3-Pro): hiển thị rõ trạng thái 🟢 Sống (ms), 🟠 503, 🟡 RPM, 🔴 RPD, ❌ 403/404 từng ô.",
-                      "📧 Quản lý Gmail + API Key (AQ. \u0026 AIza) trực quan: thêm lẻ hoặc dán hàng loạt 18 dòng từ Excel/Google Sheets, tự che ẩn email lịch sự (nguyenbinht*****@gmail.com), ghim làn Tự động / OCR / Soạn bài.",
-                      "⚡ 1_CLICK_DAY_LEN_GITHUB.bat nhớ vĩnh viễn Repo + Token vào Windows User Profile — từ nay về sau kể cả giải nén sang thư mục mới cũng chỉ 1-Click chạy thẳng, không bao giờ hỏi nhập lại!"
+                      "🔥 SỬA LỖI GỐC 403 OAN TRÊN KEY AQ. MỚI: Key AQ. tạo trên Google AI Studio giờ tự nhận diện đúng endpoint generativelanguage.googleapis.com (AI Studio) trước, chỉ rẽ sang Vertex khi cần — không còn báo đỏ 403 sai nữa!",
+                      "🔬 TỰ DÒ TOÀN BỘ MODEL THẬT (ALL MODELS LIVE): Tự động gọi GET /v1beta/models lấy đúng các model thật trên tài khoản Google hiện tại (Gemini 4 Hydrogen, Helium, 3.8 Flash, 3.6 Flash, 3.5 Flash Lite, 3.1 Flash Lite, 3 Flash, 2.5 Lite, Gemma 4...) + phân biệt rõ Free=0, 429 RPM, 429 RPD, 503, 200 OK.",
+                      "⚡ HỖ TRỢ FULL KEY GROQ (gsk_...) + 1 KHUNG DÁN LỘN XỘN SIÊU THÔNG MINH: Dán hỗn hợp Gmail + Gemini AQ./AIza + Groq gsk_ vào 1 ô duy nhất — tự cắt, tự ghép Gmail, tự phân loại hãng \u0026 hỗ trợ Groq làm động cơ dự phòng thật!",
+                      "🩺 KIỂM CHỨNG RAW HTTP TRỰC TIẾP: Bấm bất kỳ ô nào trên Ma Trận hoặc nút 🩺 để xem mã HTTP \u0026 phản hồi gốc trực tiếp từ Google/Groq.",
+                      "🚀 1_CLICK_DAY_LEN_GITHUB.bat tự động quét kế thừa file cấu hình ở thư mục cũ \u0026 lưu vĩnh viễn vào Windows Profile — không bao giờ bắt nhập lại Link Repo hay Token!"
                   ],
-    "buildId":  "20261222_125058",
-    "updatedAtVN":  "22/12/2026 12:50:58"
+    "buildId":  "20261222_130546",
+    "updatedAtVN":  "22/12/2026 13:05:46"
 }

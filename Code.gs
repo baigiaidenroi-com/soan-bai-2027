@@ -7,7 +7,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "7.3.0",
+  VERSION: "7.5.0",
   DEFAULT_ROOT_FOLDER_ID: "1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
@@ -3489,14 +3489,16 @@ function handleLockApprovedLists_(payload) {
     var f = getUnitFolders_((typeof payload !== "undefined" && payload && payload.driveFolderUrl) ? payload.driveFolderUrl : "", job.gradeCode, job.unitName);
     var prefix = "[" + jobKey + "]_";
 
+    var masterSections = [];
+    if (wf) masterSections.push("=== 1. PART 1 — WORD FORM ĐÃ LỌC ===\n" + wf);
+    if (prep) masterSections.push("=== 2. PART 2 — PREPOSITIONS & PHRASAL VERBS ĐÃ LỌC ===\n" + prep);
+    if (voc) masterSections.push("=== 3. PART 3 — VOCABULARY ĐÃ LỌC ===\n" + voc);
     var masterContent =
       "========================================================================\n" +
       "DANH SÁCH TỪ VỰNG ĐÃ DUYỆT & KHÓA CỨNG (00_APPROVED_LOCKED_LISTS)\n" +
       "KHỐI: " + job.gradeCode + " | UNIT: " + job.unitName + " | TRẦN: " + job.targetCeiling + "\n" +
       "========================================================================\n\n" +
-      "=== 1. PART 1 — WORD FORM ĐÃ LỌC ===\n" + wf + "\n\n" +
-      "=== 2. PART 2 — PREPOSITIONS & PHRASAL VERBS ĐÃ LỌC ===\n" + prep + "\n\n" +
-      "=== 3. PART 3 — VOCABULARY ĐÃ LỌC ===\n" + voc + "\n";
+      masterSections.join("\n\n") + "\n";
 
     var fMaster = upsertTextFile_(f.lock1B, prefix + "00_APPROVED_LOCKED_LISTS.txt", masterContent);
     var fWf = upsertTextFile_(f.lock1B, prefix + "LOCKED_WORDFORM.txt", wf);
@@ -3704,7 +3706,7 @@ function compactTraBaiSourceForAi_(raw, kind) {
       return;
     }
     if (/^\s+[-•]/.test(line)) return;
-    var compactLine = t.replace(/\s*\(\d+x[^)]*\)/gi, "").replace(/\s*\[Bù[^\]]*\]/gi, "").replace(/\s*\/[^\/\n]{2,55}\/\s*/g, " ").replace(/\s{2,}/g, " ").trim();
+    var compactLine = t.replace(/\s*\(\d+\s*(?:x|lần)[^)]*\)/gi, "").replace(/\s*\[Bù[^\]]*\]/gi, "").replace(/\s*\/[^\/\n]{2,55}\/\s*/g, " ").replace(/\s{2,}/g, " ").trim();
     if (/[a-zA-Z]{2,}/.test(compactLine)) {
       itemCount++;
       kept.push(compactLine);
@@ -3758,7 +3760,7 @@ function parseSingleCategoryTraBaiRows_(rawText, forcedType, defaultUnitNum) {
       c3 = c3.toUpperCase();
       c4 = "";
       if (c2) {
-        c2 = c2.replace(/^BE\s+/i, "be ").replace(/\(\d+x[^)]*\)/gi, "").replace(/\s{2,}/g, " ").trim();
+        c2 = c2.replace(/^BE\s+/i, "be ").replace(/\(\d+\s*(?:x|lần)[^)]*\)/gi, "").replace(/\s{2,}/g, " ").trim();
         if (c2.indexOf("...") === -1) c2 = c2 + " ...";
       }
     }
@@ -4519,7 +4521,7 @@ function buildStage5SuperPrompt_(partNum, ctx) {
     return globalRule +
       "NHIỆM VỤ: Xuất **PART 1 — WORD FORM (TỪ LOẠI)** — CHỈ XUẤT 1 DÒNG QUY TẮC + 1 BẢNG MARKDOWN ĐÚNG 8 CỘT (KHÔNG BÀI TẬP).\n" +
       "QUY TẮC CỨNG:\n" +
-      "- Dòng mở đầu: `• Quy tắc biên soạn: Bao gồm các họ từ gốc (ROOTS) đã phê duyệt ở 1B (ưu tiên đúng 15 ROOTS chuẩn hoặc đúng số gốc giáo viên đã khóa), ưu tiên tuyệt đối MUST (*). Các từ phái sinh để trống ô No. và không gắn dấu *. Mọi ví dụ ngắn gọn (≤8 từ), chuẩn ngữ pháp, kèm IPA và [VN].`\n" +
+      "- Dòng mở đầu: `• Quy tắc biên soạn: Bao gồm ĐỦ 100% tất cả họ từ gốc (ROOTS) đã phê duyệt ở 1B (KHÔNG cắt bớt bất kỳ gốc nào). Các từ phái sinh để trống ô No. và không gắn dấu *. Mọi ví dụ ngắn gọn (≤8 từ), chuẩn ngữ pháp, kèm IPA và [VN].`\n" +
       "- Bảng đúng 8 cột: `| No. | Từ vựng | Từ loại | IPA | Nghĩa tiếng Việt | ĐỒNG NGHĨA | TỪ TRÁI NGHĨA | Ví dụ |`\n" +
       "- Từ gốc: đánh `No.` (1, 2, 3...), viết **IN HOA**, giữ nguyên `*` nếu là MUST. Loại họ từ tầm thường chỉ đổi từ loại giống hệt chính tả (VD: BEEF n → BEEF v).\n" +
       "- Từ phái sinh ngay bên dưới từ gốc: CHỈ GỒM các từ CÙNG GỐC HÌNH THÁI trực tiếp (CẤM đưa từ đồng nghĩa khác gốc như ASTOUND vào cột Từ vựng), **để trống ô `No.`**, viết **IN HOA**, **KHÔNG gắn `*`**.\n" +
@@ -4556,7 +4558,8 @@ function buildStage5SuperPrompt_(partNum, ctx) {
   }
   if (partNum === 4) {
     return globalRule +
-      "NHIỆM VỤ: Xuất **PART 4 — MINDMAP TREE: VERSION A (FULL)** ánh xạ CHÍNH XÁC 100% dữ liệu từ PARTS 1–3 đã phê duyệt bên dưới (KHÔNG thiếu, KHÔNG trùng, KHÔNG bịa, KHÔNG gộp họ).\n" +
+      "NHIỆM VỤ: Xuất **PART 4 — MINDMAP TREE: VERSION A (BẢN GIÁO VIÊN — FULL)** ánh xạ CHÍNH XÁC 100% dữ liệu từ các phần thực sự có bên dưới (KHÔNG thiếu, KHÔNG trùng, KHÔNG bịa, KHÔNG gộp họ).\n" +
+      "**LUẬT ĐƠN CHUYÊN ĐỀ:** CHỈ vẽ cây cho ĐÚNG (các) phần có mặt trong dữ liệu bên dưới (VD: nếu dữ liệu chỉ có PART 1 WORD FORM thì CHỈ vẽ `I. WORD FORM`, TUYỆT ĐỐI KHÔNG tự bịa `II. PREP` hay `III. VOCAB`!).\n" +
       "QUY TẮC CÂY 3 TẦNG TUYỆT ĐỐI (`├──`, `└──`, `│`; KHÔNG tabs, KHÔNG `+--`, KHÔNG bọc dòng, 1 node = 1 dòng vật lý, ROOT luôn ở cột 1 không có `├──` trước gốc):\n" +
       "1. `I. WORD FORM`: Mỗi từ gốc ở cột 1. Mỗi mục con gồm ĐÚNG 2 dòng vật lý:\n" +
       "   - L1: `├── WORD [POS] /IPA/ — Nghĩa tiếng Việt → Ví dụ`\n" +
@@ -4567,9 +4570,12 @@ function buildStage5SuperPrompt_(partNum, ctx) {
       "=== DỮ LIỆU ĐÃ PHÊ DUYỆT P1–P3 ===\n" + ctx.p123Combined;
   }
   if (partNum === 5) {
+    var wfHsRule = ctx.isWfOnlyTree
+      ? "- `I. WORD FORM` (CHẾ ĐỘ CHUYÊN ĐỀ WORD FORM RIÊNG — BẢN HỌC SINH TỰ KIỂM TRA): **ZERO TIẾNG VIỆT**. Giữ nguyên từ gốc + từng từ phái sinh + [POS] + /IPA/ + Ví dụ tiếng Anh + dòng L2 `S/A`, thay toàn bộ phần nghĩa tiếng Việt bằng chỗ trống ngắn ở cuối dòng L1: `=> _________` để học sinh tự điền nghĩa!\n"
+      : "- `I. WORD FORM`: **GIỮ NGUYÊN FULL 100% GIỐNG HỆT VERSION A** (KHÔNG che nghĩa tiếng Việt, KHÔNG tạo chỗ trống, giữ đầy đủ POS/IPA/Nghĩa/Ví dụ/S-A).\n";
     return globalRule +
-      "NHIỆM VỤ: Xuất **PART 5 — MINDMAP TREE: VERSION B (HỌC SINH TỰ KIỂM TRA - HS)** ánh xạ 100% từ VERSION A / PARTS 1–3 theo ĐÚNG SPECIAL HS RULES:\n" +
-      "- `I. WORD FORM`: **GIỮ NGUYÊN FULL 100% GIỐNG HỆT VERSION A** (KHÔNG che nghĩa tiếng Việt, KHÔNG tạo chỗ trống, giữ đầy đủ POS/IPA/Nghĩa/Ví dụ/S-A).\n" +
+      "NHIỆM VỤ: Xuất **PART 5 — MINDMAP TREE: VERSION B (HỌC SINH TỰ KIỂM TRA - HS)** ánh xạ 100% từ VERSION A / dữ liệu bên dưới (CHỈ vẽ đúng phần thực sự có dữ liệu, KHÔNG tự bịa phần trống) theo ĐÚNG SPECIAL HS RULES:\n" +
+      wfHsRule +
       "- `II. PREPOSITIONS / PREP & PHRASAL VERBS`: **ZERO TIẾNG VIỆT**. Giữ nguyên cụm từ + IPA + Ví dụ tiếng Anh + dòng L2 `S/A`. Thay hoàn toàn phần nghĩa tiếng Việt bằng chỗ trống ngắn ở CUỐI DÒNG L1: `=> _________` (VD: `├── prepare FOR /prɪˈpeə fɔːr/ → She prepares FOR dinner. => _________`).\n" +
       "- `III. VOCABULARY`: **ZERO TIẾNG VIỆT**. Giữ nguyên Chủ đề + KW + IPA + Ví dụ tiếng Anh + dòng L2 `S/A`. Thay hoàn toàn nghĩa tiếng Việt bằng `=> _________` ở CUỐI DÒNG L1.\n" +
       "- Tuyệt đối KHÔNG dùng dấu gạch dài `--------`, chỉ dùng đúng `=> _________`. KHÔNG hiện `A: —`. Dùng đúng `├──`, `└──`, `│`, đặt trong khối ```text.\n\n" +
@@ -4740,9 +4746,12 @@ function handleRunStage5SinglePart_(payload) {
     return { status: "error", message: "Cần chạy xong PART 8 (50 câu Phát âm) trước khi chạy PART 9 (Self-Check)!" };
   }
 
-  var p123Combined = (p1Txt && p2Txt && p3Txt)
-    ? ("=== PART 1 ===\n" + p1Txt + "\n\n=== PART 2 ===\n" + p2Txt + "\n\n=== PART 3 ===\n" + p3Txt)
-    : lockedMaster;
+  var p123PartsList = [];
+  if (p1Txt && p1Txt.trim().length > 40) p123PartsList.push("=== PART 1 — WORD FORM ===\n" + p1Txt);
+  if (p2Txt && p2Txt.trim().length > 40) p123PartsList.push("=== PART 2 — PREPOSITIONS & PHRASAL VERBS ===\n" + p2Txt);
+  if (p3Txt && p3Txt.trim().length > 40) p123PartsList.push("=== PART 3 — VOCABULARY ===\n" + p3Txt);
+  var p123Combined = p123PartsList.length ? p123PartsList.join("\n\n") : lockedMaster;
+  var isWfOnlyTree = Boolean(p1Txt && p1Txt.trim().length > 40 && !(p2Txt && p2Txt.trim().length > 40) && !(p3Txt && p3Txt.trim().length > 40));
   var p23Combined = (p2Txt && p3Txt) ? ("=== PART 2 ===\n" + p2Txt + "\n\n=== PART 3 ===\n" + p3Txt) : lockedMaster;
 
   var meta = STAGE5_PART_META[partNum];
@@ -4754,6 +4763,7 @@ function handleRunStage5SinglePart_(payload) {
     lockedPrep: prepareLockedListForStage5_(readDriveTextById_(lockedIds.prep) || readDriveTextByName_(f.lock1B, prefix + "LOCKED_PREP.txt") || lockedMaster, payload.vocabScope),
     p123Combined: p123Combined, p23Combined: p23Combined,
     part4Text: p4Txt, part8Text: p8Txt,
+    isWfOnlyTree: isWfOnlyTree,
     unitExcerpt: (partNum === 7) ? (readDriveTextById_(job.fullOcrFileId) || "").slice(0, 7000) : "",
     grammarText: (partNum === 7) ? stripAuxHeader_(readDriveTextById_(aux.grammarText) || readDriveTextByName_(f.ready0B, prefix + "05_X_GRAMMAR_ONLY_P6.txt")) : "",
     phoneticsText: (partNum === 8) ? stripAuxHeader_(readDriveTextById_(aux.phoneticsText) || readDriveTextByName_(f.ready0B, prefix + "07_X_PHONETICS_ONLY_P7.txt")) : "",
@@ -6583,7 +6593,7 @@ function handleDiagnoseSingleKeyRaw_(payload) {
 // =========================================================================================
 function prepareLockedListForStage5_(rawText, vocabScope) {
   var txt = String(rawText || "").replace(/\r\n/g, "\n");
-  txt = txt.replace(/\s*\(\d+x(?:\s*[•·-][^)]*)?\)/gi, "").replace(/\s*\[Bù[^\]]*\]/gi, "");
+  txt = txt.replace(/\s*\(\d+\s*(?:x|lần)(?:\s*[•·-][^)]*)?\)/gi, "").replace(/\s*\[Bù[^\]]*\]/gi, "");
   if (String(vocabScope || "full").toLowerCase() !== "must_only") return txt.trim();
 
   var lines = txt.split("\n");

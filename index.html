@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="ELT Studio V3">
   <link rel="manifest" href="./manifest.json">
-  <title>ELT Studio 2027 V7.4 FINAL — High-ROI Exam Radar (Chặn A1/A2 Dễ), Đối Chiếu MUST Gốc &amp; 1-Click FIX</title>
+  <title>ELT Studio 2027 V7.5 FINAL — Zero Trùng WF∩VOCAB, Trạm TSV Đúng 100% Bản Chốt &amp; Bóc FULL ASCII Tree GV/HS</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -773,7 +773,7 @@
     <div class="row-between" style="gap:6px;">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <strong style="font-size:15.5px;color:#38bdf8;">🚀 ELT STUDIO 2027</strong>
-        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm xem có gì mới & kiểm tra cập nhật">V7.4.1</span>
+        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm xem có gì mới & kiểm tra cập nhật">V7.5.0</span>
         <span id="stickyActiveJobBadge" style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:800;">Sẵn sàng</span>
         <span id="stickyLiveMsg" style="font-size:11.5px;color:#cbd5e1;max-width:460px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Drive 2027 • OCR 99.5% • Full-Corpus Radar 25/50/20</span>
       </div>
@@ -850,7 +850,7 @@
       <div class="settings-modal-hdr">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <strong style="font-size:15px;color:#38bdf8;">⚙️ TRUNG TÂM CÀI ĐẶT &amp; KỸ THUẬT — ELT STUDIO 2027</strong>
-          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V7.4.1 FINAL • Fix DOCX Table & Real (Nx)</span>
+          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V7.5.0 FINAL • Full 100% + Exact TSV</span>
         </div>
         <button type="button" class="btn btn-danger btn-sm" onclick="closeSettingsModal()">✖ Đóng (ESC)</button>
       </div>
@@ -957,7 +957,7 @@
         <div class="st-pane" id="stPane_updates">
           <div class="row-between" style="padding:11px 14px;background:#eff6ff;border:1.5px solid #93c5fd;border-radius:10px;">
             <div>
-              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V7.4.1</span></strong>
+              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V7.5.0</span></strong>
               <div id="stCurBuildMeta" style="font-size:11.5px;color:#475569;margin-top:2px;">Cơ chế Auto-Updater: Tự kiểm tra GitHub/Vercel mỗi 30 giây &amp; tự cập nhật tức thì khi rảnh, kèm popup báo Có Gì Mới.</div>
             </div>
             <div style="display:flex;gap:6px;">
@@ -1395,7 +1395,9 @@
         <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
           <strong>🎯 PHẠM VI SOẠN:</strong>
           <button type="button" class="scope-preset-btn active" id="scPre_full" onclick="applyScopePresetUI('full')">Full Unit (P1–10)</button>
-          <button type="button" class="scope-preset-btn" id="scPre_wf" onclick="applyScopePresetUI('wf')">Chỉ WordForm (P1)</button>
+          <button type="button" class="scope-preset-btn" id="scPre_wf_tree" onclick="applyScopePresetUI('wf_tree')" title="Bóc FULL 100% Word Form (không cắt 25, không lọc bỏ) ➔ Bảng P1 + Cây ASCII GV (P4) & HS (P5) + Word">🌳 WordForm FULL ➔ ASCII GV/HS</button>
+          <button type="button" class="scope-preset-btn" id="scPre_voc_tree" onclick="applyScopePresetUI('voc_tree')" title="Bóc FULL 100% Vocabulary (không cắt 50, không lọc bỏ) ➔ Bảng P3 + Cây ASCII GV (P4) & HS (P5) + Word">🌳 Vocab FULL ➔ ASCII GV/HS</button>
+          <button type="button" class="scope-preset-btn" id="scPre_prep_tree" onclick="applyScopePresetUI('prep_tree')" title="Bóc FULL 100% Prep & Phr.V (không cắt 20, không lọc bỏ) ➔ Bảng P2 + Cây ASCII GV (P4) & HS (P5) + Word">🌳 Prep FULL ➔ ASCII GV/HS</button>
           <button type="button" class="scope-preset-btn" id="scPre_grammar" onclick="applyScopePresetUI('grammar')">Chỉ Ngữ Pháp (P7)</button>
           <button type="button" class="scope-preset-btn" id="scPre_phonetics" onclick="applyScopePresetUI('phonetics')">Chỉ Phát Âm (P8–9)</button>
           <button type="button" class="scope-preset-btn" id="scPre_story" onclick="applyScopePresetUI('story')">Chỉ Truyện (P10)</button>
@@ -1427,9 +1429,10 @@
     <div class="row-between" style="padding-bottom:8px;border-bottom:1.5px solid #e2e8f0;">
       <div>
         <h2 style="color:#3730a3;"><button type="button" class="v5-acc-btn" onclick="toggleSinglePanelCollapse('directAiExtractBar')" title="Thu gọn / Mở rộng">▾</button>🤖 BƯỚC 3 — RADAR 100% FULL OCR &amp; AI BÓC 3 DANH SÁCH CHUẨN (25 / 50 / 20)</h2>
-        <div style="font-size:12.5px;color:#475569;margin-top:2px;">Quét 100% toàn bộ các mẻ OCR + 6 Mẻ Phụ (0 cắt cụt), lọc sạch DONE, tách WF ∩ VOCAB = ∅, ghi rõ tần suất (Nx) &amp; chạy song song 3 luồng AI!</div>
+        <div style="font-size:12.5px;color:#475569;margin-top:2px;">Quét 100% toàn bộ các mẻ OCR + 6 Mẻ Phụ (0 cắt cụt), lọc sạch DONE, tách WF ∩ VOCAB = ∅, ghi rõ tần suất (N lần) &amp; chạy song song 3 luồng AI!</div>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+        <span class="s5-scope-pill" title="Chọn giữa chế độ Unit chuẩn (25/50/20, lọc DONE & A1/A2) hoặc Bóc FULL 100% mọi từ trong tài liệu không chọn lọc để làm Cây ASCII GV/HS!">📋 Chế độ bóc: <select id="s3ExtractModeSel" class="model-pick-sel"><option value="unit_curated">🎯 Chuẩn Unit (25 / 50 / 20 • Lọc DONE)</option><option value="full_all">📦 Bóc FULL 100% Tài Liệu (Không lọc, Không cắt)</option></select></span>
         <span class="model-pick-wrap light" title="Chọn Model bóc 3 Danh sách (ưu tiên Gemini/Groq tốc độ cao)">🧠 Model Bóc: <select id="selModel_extract" class="model-pick-sel" onchange="onTaskModelSelected('extract',this.value)"></select></span>
         <button type="button" class="btn btn-warn btn-sm" id="btnPauseStage3" style="display:none;" onclick="togglePauseStage3UI()">⏸ Tạm Dừng</button>
         <button type="button" class="btn btn-danger btn-sm" id="btnStopStage3" style="display:none;" onclick="stopStage3UI()">⏹ Dừng</button>
@@ -1451,7 +1454,7 @@
           <label style="margin:0;cursor:pointer;font-weight:900;color:#1e3a8a;"><input type="checkbox" id="chkDirectWf" checked> 1️⃣ WORD FORM (Đúng 25 gốc)</label>
           <span id="s3Badge_wordform" style="font-size:11.5px;font-weight:800;color:#64748b;">Chờ chạy</span>
         </div>
-        <div style="font-size:11.5px;color:#475569;"><b>1. MUST STUDY (15)</b> + <b>2. BỔ SUNG (10)</b> • Lọc hình thái ≥3 dạng, ưu tiên 100% file WORDFORM (cả ảnh Ex.7) + tần suất (Nx).</div>
+        <div style="font-size:11.5px;color:#475569;"><b>1. MUST STUDY (15)</b> + <b>2. BỔ SUNG (10)</b> • Lọc hình thái ≥3 dạng, ưu tiên 100% file WORDFORM (cả ảnh Ex.7) + tần suất (N lần).</div>
         <div id="s3Detail_wordform" style="font-size:11.5px;font-weight:700;color:#0f766e;">—</div>
       </div>
 
@@ -1469,7 +1472,7 @@
           <label style="margin:0;cursor:pointer;font-weight:900;color:#9a3412;"><input type="checkbox" id="chkDirectPrep" checked> 3️⃣ PREP &amp; PHR.V (Đúng 20 cụm)</label>
           <span id="s3Badge_prep" style="font-size:11.5px;font-weight:800;color:#64748b;">Chờ chạy</span>
         </div>
-        <div style="font-size:11.5px;color:#475569;"><b>1. MUST STUDY (15)</b> + <b>2. BỔ SUNG (5)</b> • Bắt buộc viết <b>BE accustomed TO*</b>, ghi (Nx), cấm trùng DONE.</div>
+        <div style="font-size:11.5px;color:#475569;"><b>1. MUST STUDY (15)</b> + <b>2. BỔ SUNG (5)</b> • Bắt buộc viết <b>BE accustomed TO*</b>, ghi (N lần), cấm trùng DONE.</div>
         <div id="s3Detail_prep" style="font-size:11.5px;font-weight:700;color:#0f766e;">—</div>
       </div>
     </div>
@@ -1560,88 +1563,87 @@
     <!-- XEM BẢNG / CÂY TRỰC QUAN FULL RỘNG CHO 3 DANH SÁCH -->
     <div id="samplePreviewBox" class="sample-sheet-box" style="display:none;"></div>
 
-    <!-- TRẠM LỌC TỪ TRẢ BÀI -> XUẤT TSV 6 CỘT CHO GOOGLE SHEETS TraBaiVOCAB_Bank -->
+    <!-- V7.5: TRẠM XUẤT TSV TRẢ BÀI SIÊU GỌN — LẤY ĐÚNG 100% 3 KHUNG BẠN ĐÃ SỬA TAY & CHỐT Ở BƯỚC 4 -->
     <div class="tb-box" id="traBaiStationBox">
       <div class="row-between">
         <div>
-          <strong style="font-size:14px;color:#92400e;">🎯 TRẠM LỌC TỪ TRẢ BÀI ➔ XUẤT TSV <code>TraBaiVOCAB_Bank</code> (6 CỘT A–F)</strong>
-          <div style="font-size:11.5px;color:#78350f;">Chọn gọn nhóm từ cốt lõi cần trả bài (không ảnh hưởng giáo án 10 Parts), chốt chạy AI & dán 1 phát ăn ngay vào Google Sheets.</div>
+          <strong style="font-size:14.5px;color:#92400e;">🎯 TRẠM XUẤT TSV TRẢ BÀI <code>TraBaiVOCAB_Bank</code> (6 CỘT A–F — ĐÚNG 100% TỪ ĐÃ CHỐT BƯỚC 4)</strong>
+          <div style="font-size:12px;color:#78350f;margin-top:2px;">
+            <span id="tbBoxesSummaryTag" style="font-weight:800;color:#92400e;">Nguồn Bước 4: WF 0 • Vocab 0 • Prep 0 (Tổng 0 từ)</span>
+            <span id="tbSourceStatusTag" style="margin-left:8px;font-size:11.5px;font-weight:800;color:#059669;"></span>
+          </div>
         </div>
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-          <label style="margin:0;font-size:11.5px;">Unit #:</label>
-          <input type="number" id="tbUnitNumInput" value="5" min="1" max="30" style="width:58px;padding:3px 6px;font-weight:800;text-align:center;">
-          <button type="button" class="btn btn-dark btn-sm" id="btnToggleTbBody" onclick="toggleTraBaiStationBody()">▼ Mở Trạm Trả Bài</button>
+          <label style="margin:0;font-size:12px;">Unit #:</label>
+          <input type="number" id="tbUnitNumInput" value="6" min="1" max="30" style="width:58px;padding:4px 6px;font-weight:800;text-align:center;">
+          <button type="button" class="btn btn-success" id="btnGenerateTraBaiTsv" style="padding:8px 16px;font-size:13px;" onclick="generateTraBaiTsvUI()">🚀 XUẤT TSV 6 CỘT (ĐÚNG 3 KHUNG ĐÃ CHỐT)</button>
+          <button type="button" class="btn btn-dark btn-sm" id="btnToggleTbBody" onclick="toggleTraBaiStationBody()" title="Mở bộ lọc phụ chỉ khi bạn muốn lọc bớt một phần nhỏ từ để trả bài riêng">⚙️ Lọc bớt từ (Tùy chọn)</button>
         </div>
       </div>
 
-      <div id="traBaiStationBody" style="display:none;margin-top:10px;">
-        <!-- THANH CÔNG CỤ LỌC NHANH -->
+      <!-- KẾT QUẢ TSV CHUẨN TraBaiVOCAB_Bank (HIỆN NGAY DƯỚI NÚT XUẤT TSV — ĐỦ 4 NÚT COPY / XEM / FILE .TSV) -->
+      <div id="tbOutputPanel" style="display:none;margin-top:10px;padding:10px 12px;background:#fff;border:1.5px solid #10b981;border-radius:9px;">
+        <div class="row-between" style="margin-bottom:8px;">
+          <div id="tbOutputStats" style="font-size:12.5px;font-weight:800;color:#065f46;"></div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-success btn-sm" onclick="copyTraBaiTsv(false)" title="Bỏ dòng tiêu đề để bấm vào ô trống ở cột A rồi Ctrl+V dán nối tiếp ngay!">📋 Copy Dữ Liệu (Không Header — Dán Nối Tiếp)</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="copyTraBaiTsv(true)" title="Copy đủ 6 tiêu đề cột A-F để dán từ ô A1">📋 Copy Full (Có Header 6 Cột)</button>
+            <button type="button" class="btn btn-purple btn-sm" id="btnToggleTbTsvRaw" onclick="toggleTraBaiTsvRawView()">📝 Xem / Sửa TSV Thuần</button>
+            <span id="tbDriveLinkWrap"></span>
+          </div>
+        </div>
+        <div id="tbTsvTableWrap" style="max-height:380px;overflow:auto;"></div>
+        <textarea id="tbTsvRawBox" style="display:none;height:260px;margin-top:6px;font-size:12px;white-space:pre;overflow-x:auto;" oninput="renderTraBaiTsvPreviewFromText(this.value)"></textarea>
+      </div>
+
+      <!-- BỘ LỌC BỚT TỪ TÙY CHỌN (ẨN MẶC ĐỊNH CHO GỌN — CHỈ MỞ KHI CẦN CHỌN RIÊNG 1 NHÓM NHỎ) -->
+      <div id="traBaiStationBody" style="display:none;margin-top:10px;padding-top:8px;border-top:1.5px dashed #f59e0b;">
         <div class="row-between" style="padding:7px 10px;background:#fff;border:1px solid #fcd34d;border-radius:8px;">
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             <button type="button" class="btn btn-primary btn-sm" id="btnToggleTbChecklist" onclick="toggleTraBaiChecklist()">☑️ Tick Chọn Nhanh (Checklist)</button>
-            <button type="button" class="btn btn-success btn-sm" onclick="quickFillTraBaiMustStudyV7()" title="Nạp nhanh 65 từ cốt lõi (15 WF + 35 Vocab + 15 Prep) vào 3 ô bên dưới — bạn vẫn thêm/xóa/sửa tay thoải mái trước khi bấm Xuất TSV!">⭐ Nạp 65 Từ MUST STUDY</button>
-            <button type="button" class="btn btn-dark btn-sm" onclick="quickFillTraBaiFromStage4()" title="Nạp đủ toàn bộ 95 từ (cả MUST STUDY + BỔ SUNG) — vẫn sửa tay tự do!">📋 Nạp Full 95 Từ</button>
-            <span id="tbSourceStatusTag" style="font-size:11px;font-weight:800;color:#64748b;"></span>
+            <button type="button" class="btn btn-dark btn-sm" onclick="quickFillTraBaiFromStage4()">📋 Nạp Đúng 100% Từ Bước 4</button>
+            <button type="button" class="btn btn-warn btn-sm" onclick="quickFillTraBaiMustStudyV7()">⭐ Chỉ Lấy Nhóm MUST STUDY</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="clearCustomTraBaiFilterV75()">🧹 Bỏ Lọc Riêng (Dùng Lại 100% Bước 4)</button>
           </div>
-          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-            <span id="tbBoxesSummaryTag" style="font-size:11.5px;font-weight:800;color:#92400e;">Đang chọn: WF 0 • Vocab 0 • Prep 0</span>
-            <button type="button" class="btn btn-success" id="btnGenerateTraBaiTsv" onclick="generateTraBaiTsvUI()">🚀 CHỐT NHÓM TỪ TRẢ BÀI ➔ TẠO TSV</button>
-          </div>
+          <span style="font-size:11px;color:#78350f;font-weight:700;">(Để trống 3 ô dưới = tự động xuất đúng 100% 3 khung Bước 4!)</span>
         </div>
 
-        <!-- CHECKLIST TICK CHỌN NHANH (TỰ TICK SẴN MUST*) -->
         <div id="tbChecklistWrap" style="display:none;margin-top:8px;padding:9px 10px;background:#fefce8;border:1.5px dashed #d97706;border-radius:9px;">
           <div class="row-between">
-            <strong style="font-size:12px;color:#92400e;">☑️ CHECKLIST CHỌN TỪ TRẢ BÀI (Mặc định tick sẵn 100% từ MUST* — tích thêm từ hay rồi bấm Đẩy vào 3 ô)</strong>
+            <strong style="font-size:12px;color:#92400e;">☑️ CHECKLIST CHỌN TỪ TRẢ BÀI</strong>
             <div style="display:flex;gap:5px;flex-wrap:wrap;">
               <button type="button" class="btn btn-warn btn-sm" onclick="setTraBaiChecklistBulk('must')">⭐ Chỉ Tick MUST*</button>
               <button type="button" class="btn btn-dark btn-sm" onclick="setTraBaiChecklistBulk('all')">☑️ Chọn Hết</button>
               <button type="button" class="btn btn-dark btn-sm" onclick="setTraBaiChecklistBulk('none')">☐ Bỏ Hết</button>
-              <button type="button" class="btn btn-success btn-sm" onclick="pushCheckedToTraBaiBoxes()">📥 Đẩy Mục Đã Tick Vào 3 Ô Trả Bài</button>
+              <button type="button" class="btn btn-success btn-sm" onclick="pushCheckedToTraBaiBoxes()">📥 Đẩy Mục Đã Tick Vào 3 Ô Lọc Riêng</button>
             </div>
           </div>
           <div id="tbChecklistCountBar" style="font-size:11.5px;font-weight:800;color:#1e3a8a;margin-top:4px;"></div>
           <div class="tb-checklist-grid" id="tbChecklistGrid"></div>
         </div>
 
-        <!-- 3 Ô TEXTBOX RIÊNG CHO NHÓM TỪ TRẢ BÀI -->
         <div class="grid-3" style="margin-top:9px;">
           <div class="curation-box" style="border-top:4px solid #2563eb;background:#fff;">
             <div class="row-between" style="margin-bottom:4px;">
-              <strong style="color:#1e40af;font-size:12px;">1️⃣ WORD FORM TRẢ BÀI</strong>
+              <strong style="color:#1e40af;font-size:12px;">1️⃣ WORD FORM (Lọc riêng)</strong>
               <span id="tbWfCnt" style="font-size:11px;font-weight:800;color:#1e40af;">0 mục</span>
             </div>
-            <textarea id="tbWfBox" style="height:175px;" oninput="updateTraBaiBoxCounts()" placeholder="Các họ từ Word Form sẽ trả bài..."></textarea>
+            <textarea id="tbWfBox" style="height:145px;" oninput="updateTraBaiBoxCounts()" placeholder="Để trống = lấy đúng 100% khung Word Form Bước 4..."></textarea>
           </div>
           <div class="curation-box" style="border-top:4px solid #059669;background:#fff;">
             <div class="row-between" style="margin-bottom:4px;">
-              <strong style="color:#065f46;font-size:12px;">2️⃣ VOCABULARY TRẢ BÀI</strong>
+              <strong style="color:#065f46;font-size:12px;">2️⃣ VOCABULARY (Lọc riêng)</strong>
               <span id="tbVocCnt" style="font-size:11px;font-weight:800;color:#065f46;">0 mục</span>
             </div>
-            <textarea id="tbVocBox" style="height:175px;" oninput="updateTraBaiBoxCounts()" placeholder="Các từ/collocation Vocabulary sẽ trả bài..."></textarea>
+            <textarea id="tbVocBox" style="height:145px;" oninput="updateTraBaiBoxCounts()" placeholder="Để trống = lấy đúng 100% khung Vocabulary Bước 4..."></textarea>
           </div>
           <div class="curation-box" style="border-top:4px solid #7c3aed;background:#fff;">
             <div class="row-between" style="margin-bottom:4px;">
-              <strong style="color:#5b21b6;font-size:12px;">3️⃣ PREP & PHRASAL VERBS TRẢ BÀI</strong>
+              <strong style="color:#5b21b6;font-size:12px;">3️⃣ PREP & PHRASAL VERBS (Lọc riêng)</strong>
               <span id="tbPrepCnt" style="font-size:11px;font-weight:800;color:#5b21b6;">0 mục</span>
             </div>
-            <textarea id="tbPrepBox" style="height:175px;" oninput="updateTraBaiBoxCounts()" placeholder="Các cụm giới từ / phrasal verbs sẽ trả bài..."></textarea>
+            <textarea id="tbPrepBox" style="height:145px;" oninput="updateTraBaiBoxCounts()" placeholder="Để trống = lấy đúng 100% khung Prep Bước 4..."></textarea>
           </div>
-        </div>
-
-        <!-- KẾT QUẢ TSV CHUẨN TraBaiVOCAB_Bank (PREVIEW Y HỆT GSHEET + COPY 1 PHÁT ĂN NGAY) -->
-        <div id="tbOutputPanel" style="display:none;margin-top:10px;padding:10px 12px;background:#fff;border:1.5px solid #10b981;border-radius:9px;">
-          <div class="row-between" style="margin-bottom:8px;">
-            <div id="tbOutputStats" style="font-size:12px;font-weight:800;color:#065f46;"></div>
-            <div style="display:flex;gap:5px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-success btn-sm" onclick="copyTraBaiTsv(false)" title="Bỏ dòng tiêu đề để bấm vào ô trống ở cột A rồi Ctrl+V dán nối tiếp ngay!">📋 Copy Dữ Liệu (Không Header — Dán Nối Tiếp)</button>
-              <button type="button" class="btn btn-primary btn-sm" onclick="copyTraBaiTsv(true)" title="Copy đủ 6 tiêu đề cột A-F để dán từ ô A1">📋 Copy Full (Có Header 6 Cột)</button>
-              <button type="button" class="btn btn-purple btn-sm" id="btnToggleTbTsvRaw" onclick="toggleTraBaiTsvRawView()">📝 Xem / Sửa TSV Thuần</button>
-              <span id="tbDriveLinkWrap"></span>
-            </div>
-          </div>
-          <div id="tbTsvTableWrap" style="max-height:360px;overflow:auto;"></div>
-          <textarea id="tbTsvRawBox" style="display:none;height:260px;margin-top:6px;font-size:11.5px;white-space:pre;overflow-x:auto;" oninput="renderTraBaiTsvPreviewFromText(this.value)"></textarea>
         </div>
       </div>
     </div>
@@ -1659,7 +1661,7 @@
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
         <span class="model-pick-wrap purple" title="Chọn Model Xịn chạy 10 Parts (Ngữ pháp P7, Phát âm P8, Truyện P10, Image Prompt P6)">🧠 Model 10 Parts: <select id="selModel_stage5" class="model-pick-sel" onchange="onTaskModelSelected('stage5',this.value)"></select></span>
-        <span class="s5-scope-pill" title="Chọn lượng từ đưa vào Part 1–10 & Word (nhãn tần suất (Nx) luôn tự động ẩn sạch khi xuất Word!)">📚 Nguồn từ: <select id="s5VocabScopeSel" class="model-pick-sel" onchange="SafeStorage.set('elt_v7_s5_vocab_scope', this.value)"><option value="full">📦 Full (25 WF / 50 Voc / 20 Prep)</option><option value="must_only">⭐ Chỉ MUST STUDY (15 / 35 / 15)</option></select></span>
+        <span class="s5-scope-pill" title="Chọn lượng từ đưa vào Part 1–10 & Word (nhãn tần suất (N lần) luôn tự động ẩn sạch khi xuất Word!)">📚 Nguồn từ: <select id="s5VocabScopeSel" class="model-pick-sel" onchange="SafeStorage.set('elt_v7_s5_vocab_scope', this.value)"><option value="full">📦 Full (25 WF / 50 Voc / 20 Prep)</option><option value="must_only">⭐ Chỉ MUST STUDY (15 / 35 / 15)</option></select></span>
         <label class="orig-guard-pill" title="AI chỉ bám khung từ vựng/ngữ pháp/âm mục tiêu từ tài liệu nguồn và tự sáng tác 100% câu hỏi/đoạn văn/ví dụ mới, không sao chép nguyên văn đề cũ"><input type="checkbox" id="s5StrictOriginalChk" checked onchange="toggleStrictOriginalUI(this.checked)"> ✍️ Viết mới 100% (Chống bản quyền)</label>
         <button class="btn btn-success" id="btnRunAuto8Parts" onclick="runStage5AutoAll(false)">🚀 Chạy Auto (Theo Scope / 1➔10)</button>
         <button class="btn btn-primary" onclick="confirmAndForceRerunStage5All()" title="Chạy lại mới hoàn toàn cả 10 Parts và ghi đè file cũ trong 2A">🔄 Chạy Lại FULL 1 ➔ 10 (Ghi Đè)</button>
@@ -1994,7 +1996,7 @@ let selectedPdfFile = null;
     6: '📥 Kéo thả <b>OLD STORY</b>',
     7: '📥 Kéo thả <b>PHONETICS</b>'
   };
-  const ELT_APP_VERSION = '7.4.1';
+  const ELT_APP_VERSION = '7.5.0';
   let eltDetectedNewVersion = '';
 
   const DEFAULT_V4_CHANGELOG = [
@@ -2898,7 +2900,7 @@ function buildGradeBindSelectHtml(workerKey, nbId) {
           const dInp = document.getElementById('driveFolderUrlInput');
           if (dInp) { dInp.value = res.rootFolderUrl; saveDriveUrl(res.rootFolderUrl); }
         }
-        const _gv = String(res.version || '0.0.0').split('.').map(x => parseInt(x, 10) || 0); const gasOld = (_gv[0] < 7) || (_gv[0] === 7 && _gv[1] < 3);
+        const _gv = String(res.version || '0.0.0').split('.').map(x => parseInt(x, 10) || 0); const gasOld = (_gv[0] < 7) || (_gv[0] === 7 && _gv[1] < 5);
         if (dot) dot.innerText = !res.driveApiOcrReady ? '⚠️Drive' : (gasOld ? ('⚠️GAS ' + res.version) : 'GAS✓');
         if (box) {
           const verWarn = gasOld
@@ -6553,7 +6555,7 @@ function renderJobsTable() {
       document.getElementById('curationVocabBox').value = vocClean;
       document.getElementById('curationPrepBox').value = prepClean;
       const totalLoadedLen = wfClean.length + vocClean.length + prepClean.length;
-      const isV7Structured = /MUST\s+STUDY|BỔ\s+SUNG|\(\d+x\)/i.test(wfClean + '\n' + vocClean + '\n' + prepClean);
+      const isV7Structured = /MUST\s+STUDY|BỔ\s+SUNG|\(\d+\s*(?:x|lần)\)/i.test(wfClean + '\n' + vocClean + '\n' + prepClean);
       const isBrokenNlm = /EXCLUDED FROM QUERY BY USER|trạng thái bị bỏ chọn|vui lòng tích chọn|không có dữ liệu văn bản nào/i.test(wfClean + '\n' + vocClean + '\n' + prepClean);
       let didAutoColloc = false;
       if (totalLoadedLen < 60) {
@@ -6611,7 +6613,7 @@ function renderJobsTable() {
     if (btn) btn.innerText = isMustBreakdownOpen ? '▲ Thu gọn' : '▼ Xem danh sách';
   }
   function isHeadMatchingMustWordV74(head, mustWord, colType, fullBlockText) {
-    const cleanHead = String(head || '').replace(/\(\d+x[^)]*\)/gi, '').replace(/\[[^\]]+\]/g, '').replace(/\*/g, '').trim();
+    const cleanHead = String(head || '').replace(/\(\d+\s*(?:x|lần)[^)]*\)/gi, '').replace(/\[[^\]]+\]/g, '').replace(/\*/g, '').trim();
     const mLow = String(mustWord || '').toLowerCase().trim();
     if (!cleanHead || !mLow) return false;
     const esc = mLow.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -6636,7 +6638,7 @@ function renderJobsTable() {
     const mkChips = (arr, cls) => arr.length
       ? arr.map(it => {
           const rawMust = String(it.word || '').trim();
-          const cleanLbl = String(it.label || '').replace(/\(\d+x[^)]*\)/gi, '').replace(/\[[^\]]+\]/g, '').trim();
+          const cleanLbl = String(it.label || '').replace(/\(\d+\s*(?:x|lần)[^)]*\)/gi, '').replace(/\[[^\]]+\]/g, '').trim();
           const sameWord = rawMust.toLowerCase() === cleanLbl.replace(/\*/g, '').trim().toLowerCase();
           const chipTxt = sameWord
             ? ('<b>' + escCurHtml(rawMust) + '</b> <span style="opacity:0.85;">(' + escCurHtml(cleanLbl) + ')</span>')
@@ -6760,7 +6762,7 @@ function renderJobsTable() {
       blocks.forEach(blk => {
         const h = blk.head;
         colHeads[col].push(h);
-        const cleanH = h.replace(/\(\d+x[^)]*\)/gi, '').replace(/\[[^\]]+\]/g, '').trim();
+        const cleanH = h.replace(/\(\d+\s*(?:x|lần)[^)]*\)/gi, '').replace(/\[[^\]]+\]/g, '').trim();
         const k = buildTermKey(cleanH);
         const isMustHit = mustList.some(m => isHeadMatchingMustWordV74(cleanH, m, col, blk.full));
 
@@ -6786,21 +6788,31 @@ function renderJobsTable() {
       });
     });
 
+    // V7.5: Bắt tuyệt đối MỌI trùng chéo CẤM giữa họ từ WORD FORM (gốc + Phát sinh) và VOCABULARY (VD: DEMOCRACY* vs democratic*!)
+    const wfFamInfoEq = collectWfFamilyTokensV75(wfTxt);
+    colHeads.voc.forEach(vh => {
+      const cleanV = vh.replace(/\(\d+\s*(?:x|lần)[^)]*\)/gi, '').replace(/\[[^\]]+\]/g, '').trim();
+      const hitWf = findWfOverlapForVocabHeadV75(cleanV, wfFamInfoEq);
+      if (hitWf && !badOverlaps.some(o => o.headB === cleanV && o.colB === 'voc')) {
+        badOverlaps.push({ colA: 'wf', headA: hitWf, colB: 'voc', headB: cleanV });
+      }
+    });
+
     // Bắt thêm giao WF ↔ PREP theo họ từ (VD: DEPEND* trong WF và BE dependent ON* trong PREP!)
     if (typeof morphFamilyKeyV7 === 'function') {
       const wfFamMap = new Map();
       colHeads.wf.forEach(h => {
-        const c = h.replace(/\(\d+x[^)]*\)/gi, '').replace(/\[[^\]]+\]/g, '').replace(/\*/g, '').trim();
+        const c = h.replace(/\(\d+\s*(?:x|lần)[^)]*\)/gi, '').replace(/\[[^\]]+\]/g, '').replace(/\*/g, '').trim();
         const fk = morphFamilyKeyV7(c);
-        if (fk && fk.length >= 4) wfFamMap.set(fk, h.replace(/\(\d+x[^)]*\)/gi, '').trim());
+        if (fk && fk.length >= 4) wfFamMap.set(fk, h.replace(/\(\d+\s*(?:x|lần)[^)]*\)/gi, '').trim());
       });
       colHeads.prep.forEach(ph => {
-        const c = ph.replace(/\(\d+x[^)]*\)/gi, '').replace(/\[[^\]]+\]/g, '').replace(/\*/g, '').replace(/^BE\s+/i, '').trim();
+        const c = ph.replace(/\(\d+\s*(?:x|lần)[^)]*\)/gi, '').replace(/\[[^\]]+\]/g, '').replace(/\*/g, '').replace(/^BE\s+/i, '').trim();
         const baseW = c.split(/\s+/)[0] || '';
         const fk = morphFamilyKeyV7(baseW);
         if (fk && wfFamMap.has(fk)) {
           const wfH = wfFamMap.get(fk);
-          const prH = ph.replace(/\(\d+x[^)]*\)/gi, '').trim();
+          const prH = ph.replace(/\(\d+\s*(?:x|lần)[^)]*\)/gi, '').trim();
           if (!allowedWfPrep.some(x => x.wfHead === wfH && x.prepHead === prH)) {
             allowedWfPrep.push({ wfHead: wfH, prepHead: prH });
           }
@@ -6871,6 +6883,7 @@ function renderJobsTable() {
         alertBox.style.display = 'none';
       }
     }
+    if (typeof updateTraBaiBoxCounts === 'function') updateTraBaiBoxCounts();
     if (isPreviewVisible) renderSampleTablesPreview();
   }
 
@@ -6896,7 +6909,7 @@ function renderJobsTable() {
     const outLines = lines.slice();
     blocks.forEach(blk => {
       const fullTxt = blk.lines.map(x => x.text).join(' ');
-      const cleanHead = blk.head.replace(/\(\d+x[^)]*\)/gi, '').replace(/\[[^\]]+\]/g, '').trim();
+      const cleanHead = blk.head.replace(/\(\d+\s*(?:x|lần)[^)]*\)/gi, '').replace(/\[[^\]]+\]/g, '').trim();
       const isGenuineMust = mustList.some(m => isHeadMatchingMustWordV74(cleanHead, m, colType, fullTxt));
       const headLine = outLines[blk.headIdx];
       if (!isGenuineMust) {
@@ -6951,11 +6964,17 @@ function renderJobsTable() {
           if (isSub && skipCur) continue;
           const h = extractEntryHeadFromLine(ln);
           if (h) {
-            const cleanH = h.replace(/\(\d+x[^)]*\)/gi, '').replace(/\[[^\]]+\]/g, '').trim();
+            const cleanH = h.replace(/\(\d+\s*(?:x|lần)[^)]*\)/gi, '').replace(/\[[^\]]+\]/g, '').trim();
             const k = buildTermKey(cleanH);
             const isMust = mustList.some(m => isHeadMatchingMustWordV74(cleanH, m, bm.col, ln));
             if (k && doneSet.has(k) && !isMust) {
               removedDone++; skipCur = true; continue;
+            }
+            if (bm.col === 'voc') {
+              const wfInfoFix = collectWfFamilyTokensV75(document.getElementById('curationWfBox')?.value || '');
+              if (findWfOverlapForVocabHeadV75(cleanH, wfInfoFix)) {
+                removedCross++; skipCur = true; continue;
+              }
             }
             if (k && seenKeys.has(k) && seenKeys.get(k) !== bm.col) {
               const prevC = seenKeys.get(k);
@@ -7395,7 +7414,7 @@ function dedupCrossAndSortAllBoxes() {
     const wf = (document.getElementById('curationWfBox')?.value || '').trim();
     const voc = (document.getElementById('curationVocabBox')?.value || '').trim();
     const prep = (document.getElementById('curationPrepBox')?.value || '').trim();
-    if (!wf || !voc || !prep) return showToast('⚠️ Cần đủ 3 danh sách (Word Form, Vocab, Prep) trước khi chốt hạ!', 'warn');
+    if (!wf && !voc && !prep) return showToast('⚠️ Cả 3 khung Bước 4 đang trống — hãy có ít nhất 1 danh sách trước khi chốt!', 'warn');
 
     const unitRaw = (document.getElementById('unitNameInput')?.value || 'UNIT_6').trim().toUpperCase().replace(/[^A-Z0-9À-Ỹ_-]/g, '_');
     const targetJobKey = activeCurationJobKey || (currentGrade + '_' + unitRaw);
@@ -7417,11 +7436,8 @@ function dedupCrossAndSortAllBoxes() {
       playSuccessChime();
       setStepperActive(5, 'Đã khóa Bước 4!', '🔒 Đã lưu & khóa 3 khung lên Drive B4 (' + res.cumulativeAddedCount + ' từ mới) — Sẵn sàng sửa Trả Bài TSV & chạy Bước 5–6!');
       showToast('🔒 Đã CHỐT & KHÓA Bước 4 lên Drive B4! Trạm Trả Bài (đã mở) & Bước 5–6 đã sẵn sàng — bạn chỉnh sửa Trả Bài hoặc chọn Full/MUST rồi bấm Chạy ở Bước 5 nhé!', 'success');
-      const tbBody = document.getElementById('traBaiStationBody');
-      if (tbBody && tbBody.style.display === 'none') toggleTraBaiStationBody();
-      const tbW = (document.getElementById('tbWfBox')?.value || '').trim();
-      const tbV = (document.getElementById('tbVocBox')?.value || '').trim();
-      if (!tbW && !tbV && typeof quickFillTraBaiMustStudyV7 === 'function') quickFillTraBaiMustStudyV7();
+      ['tbWfBox', 'tbVocBox', 'tbPrepBox'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+      if (typeof updateTraBaiBoxCounts === 'function') updateTraBaiBoxCounts();
       await fetchDashboardSnapshot();
       await loadJobIntoStage5(targetJobKey, false);
       if (typeof syncProgressiveStepGatesUI === 'function') syncProgressiveStepGatesUI();
@@ -7708,14 +7724,24 @@ function dedupCrossAndSortAllBoxes() {
   }
 
   function updateTraBaiBoxCounts() {
-    const w = countLogicalItems(document.getElementById('tbWfBox')?.value || '');
-    const v = countLogicalItems(document.getElementById('tbVocBox')?.value || '');
-    const p = countLogicalItems(document.getElementById('tbPrepBox')?.value || '');
+    const cw = countLogicalItems(document.getElementById('tbWfBox')?.value || '');
+    const cv = countLogicalItems(document.getElementById('tbVocBox')?.value || '');
+    const cp = countLogicalItems(document.getElementById('tbPrepBox')?.value || '');
+    const usingCustom = (cw + cv + cp) > 0;
+    const sw = countLogicalItems(document.getElementById('curationWfBox')?.value || '');
+    const sv = countLogicalItems(document.getElementById('curationVocabBox')?.value || '');
+    const sp = countLogicalItems(document.getElementById('curationPrepBox')?.value || '');
+    const w = usingCustom ? cw : sw, v = usingCustom ? cv : sv, p = usingCustom ? cp : sp;
     const setT = (id, txt) => { const e = document.getElementById(id); if (e) e.innerText = txt; };
-    setT('tbWfCnt', w + ' mục');
-    setT('tbVocCnt', v + ' mục');
-    setT('tbPrepCnt', p + ' mục');
-    setT('tbBoxesSummaryTag', 'Đang chọn: WF ' + w + ' • Vocab ' + v + ' • Prep ' + p + ' (Tổng ' + (w + v + p) + ')');
+    setT('tbWfCnt', cw + ' mục');
+    setT('tbVocCnt', cv + ' mục');
+    setT('tbPrepCnt', cp + ' mục');
+    setT('tbBoxesSummaryTag', (usingCustom ? 'Bộ lọc riêng: ' : 'Đúng 100% Bước 4: ') + 'WF ' + w + ' • Vocab ' + v + ' • Prep ' + p + ' (Tổng ' + (w + v + p) + ' từ)');
+  }
+  function clearCustomTraBaiFilterV75() {
+    ['tbWfBox', 'tbVocBox', 'tbPrepBox'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+    updateTraBaiBoxCounts();
+    showToast('🧹 Đã bỏ bộ lọc phụ — Trạm Trả Bài sẽ xuất ĐÚNG 100% 3 khung Bước 4!', 'info');
   }
 
   function toggleTraBaiTsvRawView() {
@@ -7774,14 +7800,13 @@ function dedupCrossAndSortAllBoxes() {
     let voc = (document.getElementById('tbVocBox')?.value || '').trim();
     let prep = (document.getElementById('tbPrepBox')?.value || '').trim();
 
-    // Nếu 3 ô đang trống mà trên Checklist đã tick sẵn -> tự động đẩy sang 3 ô rồi chạy luôn!
-    if (!wf && !voc && !prep && document.querySelectorAll('.tb-chk-cb:checked').length > 0) {
-      pushCheckedToTraBaiBoxes();
-      wf = (document.getElementById('tbWfBox')?.value || '').trim();
-      voc = (document.getElementById('tbVocBox')?.value || '').trim();
-      prep = (document.getElementById('tbPrepBox')?.value || '').trim();
+    // V7.5: Mặc định lấy ĐÚNG 100% 3 khung bạn đã sửa tay & Chốt ở Bước 4 (KHÔNG ép cứng 15-35-15!)
+    if (!wf && !voc && !prep) {
+      wf = (document.getElementById('curationWfBox')?.value || '').trim();
+      voc = (document.getElementById('curationVocabBox')?.value || '').trim();
+      prep = (document.getElementById('curationPrepBox')?.value || '').trim();
     }
-    if (!wf && !voc && !prep) return showToast('⚠️ Hãy chọn từ vào 3 ô Trả Bài trước (dùng Checklist hoặc nút Chỉ Lấy MUST*)!', 'warn');
+    if (!wf && !voc && !prep) return showToast('⚠️ 3 khung Bước 4 đang trống — hãy bóc hoặc dán danh sách từ vựng trước!', 'warn');
     const keys = getApiKeysPayloadForRouter();
     if (!keys.length) return showToast('⚠️ Cần ít nhất 1 Gemini API Key ở Ô 1!', 'warn');
 
@@ -9191,7 +9216,7 @@ function dedupCrossAndSortAllBoxes() {
   function enforceBePrefixForAdjPrepV7(rawText) {
     const lines = String(rawText || '').replace(/\r\n/g, '\n').split('\n');
     return lines.map(line => {
-      const m = line.match(/^(\s*\d+[.)]\s*)([A-Za-z][a-zA-Z'-]*)(\s+[A-Z]{2,}(?:\s+[A-Z]{2,})?\*?)(\s*(?:\(\d+x[^)]*\)\s*)?\/[^\/\n]+\/.*)$/);
+      const m = line.match(/^(\s*\d+[.)]\s*)([A-Za-z][a-zA-Z'-]*)(\s+[A-Z]{2,}(?:\s+[A-Z]{2,})?\*?)(\s*(?:\(\d+\s*(?:x|lần)[^)]*\)\s*)?\/[^\/\n]+\/.*)$/);
       if (!m) return line;
       const firstWord = m[2].toLowerCase();
       if (firstWord === 'be') return m[1] + 'BE' + m[3] + m[4];
@@ -9226,14 +9251,24 @@ function dedupCrossAndSortAllBoxes() {
 
   function morphFamilyKeyV7(word) {
     let s = String(word || '').toLowerCase().replace(/[^a-z]/g, '');
-    if (s.length <= 4) return s;
-    s = s.replace(/^(?:un|dis|non)(?=[a-z]{4,})/, '');
-    const sufs = ['ational','fulness','lessnes','ization','isation','ibility','ability','iveness','mentally','ically','ation','ition','ative','itive','alize','alise','ience','iance','ence','ance','ment','ness','less','ful','ous','ive','ize','ise','ity','ify','ing','ish','ist','ism','able','ible','ally','ary','ory','ate','ent','ant','ion','er','or','al','ic','ly','ed','es','s','y'];
-    for (let pass = 0; pass < 2; pass++) {
+    if (s.length <= 3) return s;
+    s = s.replace(/^(?:un|dis|non|in|im|ir|il)(?=[a-z]{4,})/, '');
+    const sufs = [
+      'ational','fulness','lessness','ization','isation','ibility','ability','iveness','mentally','ically',
+      'ation','ition','ative','itive','alize','alise','ience','iance','ious','eous','acy','icy',
+      'ence','ance','ment','ness','less','ful','ous','ive','ize','ise','ity','ify','ing','ish','ist','ism',
+      'able','ible','ally','ary','ory','ate','ent','ant','ion','er','or','al','ic','ly','ed','es','s','y'
+    ];
+    for (let pass = 0; pass < 3; pass++) {
+      let cut = false;
       for (const sf of sufs) {
-        if (s.length > sf.length + 3 && s.endsWith(sf)) { s = s.slice(0, -sf.length); break; }
+        const minBase = (sf === 'y' || sf === 's' || sf === 'al' || sf === 'ic' || sf === 'ed' || sf === 'er' || sf === 'or' || sf === 'ly' || sf === 'es' || sf === 'ous' || sf === 'acy' || sf === 'ate') ? 3 : 4;
+        if (s.length >= sf.length + minBase && s.endsWith(sf)) { s = s.slice(0, -sf.length); cut = true; break; }
       }
+      if (!cut) break;
     }
+    s = s.replace(/i$/, '');
+    if (s.length > 5 && /(?:at|ac|it|ic)$/.test(s)) s = s.slice(0, -2);
     return s.slice(0, 7);
   }
 
@@ -9630,11 +9665,11 @@ function dedupCrossAndSortAllBoxes() {
 
     const lockedWf25 = wfCandidates.slice(0, 25);
     const wfPool36 = wfCandidates.slice(0, 36);
-    const lockedWfFamSet = new Set(lockedWf25.map(x => x.famKey));
+    const lockedWfFamSet = new Set(wfPool36.map(x => x.famKey));
     const lockedWfRootStems = new Set();
-    lockedWf25.forEach(x => {
+    wfPool36.forEach(x => {
       lockedWfRootStems.add(lightStemV7(x.root));
-      x.variants.forEach(v => lockedWfRootStems.add(lightStemV7(v)));
+      x.variants.forEach(v => { lockedWfRootStems.add(lightStemV7(v)); lockedWfFamSet.add(morphFamilyKeyV7(v)); });
     });
 
     // 5. RỔ ỨNG VIÊN PREP & PHRASAL VERBS (Top 42 cụm B1–B2+ để AI chọn đúng 20 cụm đắt giá nhất!)
@@ -9652,8 +9687,12 @@ function dedupCrossAndSortAllBoxes() {
     const seenVocKeys = new Set();
     const isWfBlockedForVocab = (phrase) => {
       const low = String(phrase || '').toLowerCase().trim();
-      if (!low.includes(' ')) return lockedWfFamSet.has(morphFamilyKeyV7(low)) || lockedWfRootStems.has(lightStemV7(low));
-      return false;
+      if (!low) return false;
+      const toks = low.split(/[\s-]+/).filter(t => t.length >= 4);
+      if (!low.includes(' ') && !low.includes('-')) {
+        return lockedWfFamSet.has(morphFamilyKeyV7(low)) || lockedWfRootStems.has(lightStemV7(low));
+      }
+      return toks.length === 1 && (lockedWfFamSet.has(morphFamilyKeyV7(toks[0])) || lockedWfRootStems.has(lightStemV7(toks[0])));
     };
 
     mustSet.forEach((origMust, lowMust) => {
@@ -9738,7 +9777,7 @@ function dedupCrossAndSortAllBoxes() {
       readingDigestSents,
       mustCoverage,
       doneBanSample: Array.from(donePhrases).slice(0, 220).join(', '),
-      wfBanForVocab: lockedWf25.map(x => x.root).join(', ')
+      wfBanForVocab: wfPool36.map(x => x.root + (x.variants.length ? ('/' + x.variants.slice(0,3).join('/')) : '')).join(', ')
     };
   }
 
@@ -9906,7 +9945,7 @@ function dedupCrossAndSortAllBoxes() {
     if (listType === 'wordform') {
       const pool = (radar.wfPool36 && radar.wfPool36.length) ? radar.wfPool36 : radar.lockedWf25;
       const seedsTxt = pool.map((x, i) =>
-        (i + 1) + '. ' + x.display + ' (' + x.freq + 'x' + (x.wfSrcHits > 0 ? ' • TỪ FILE WORDFORM' : '') + ') | Biến thể trong đề: ' + x.variants.join(', ') + (x.sample ? (' | Câu: ' + x.sample) : '')
+        (i + 1) + '. ' + x.display + ' (' + x.freq + ' lần' + (x.wfSrcHits > 0 ? ' • TỪ FILE WORDFORM' : '') + ') | Biến thể trong đề: ' + x.variants.join(', ') + (x.sample ? (' | Câu: ' + x.sample) : '')
       ).join('\n');
       return head +
         'NHIỆM VỤ: Tinh tuyển **1️⃣ WORD FORM — CHÍNH XÁC 25 TỪ GỐC ĐẮT GIÁ NHẤT** từ kho ứng viên bên dưới, chia ĐÚNG 2 PHẦN:\n' +
@@ -9916,10 +9955,10 @@ function dedupCrossAndSortAllBoxes() {
         '1. **ƯU TIÊN SỐ 1:** Lấy trước các gốc có nhãn `TỪ FILE WORDFORM`, có `*` MUST, có tần suất lặp cao và tạo được **≥ 3–5 biến thể từ loại thực thụ** (N / V / ADJ / ADV + tiền tố phủ định thông dụng `un-/in-/im-/dis-...`).\n' +
         '2. **LOẠI BỎ TỪ DỄ / VÔ NGHĨA / RÁC BẢNG:** Cấm tuyệt đối chuỗi mã từ loại vô nghĩa (`VNNANN`, `ANV`, `ANVNA`...), từ ghép gạch ngang (`FAMILY-ORIENTED`), cụm 2 từ, hay từ quá dễ/ít biến thể (`MONK`, `GAP`, `HAPPY`, `YOUNG`). MỌI từ gốc PHẢI là từ tiếng Anh chuẩn thật sự.\n' +
         '3. **LUẬT DẤU SAO `*` NGHIÊM NGẶT:** CHỈ gắn dấu `*` cho đúng các gốc ĐÃ CÓ `*` trong kho ứng viên bên dưới (từ file MUST). Mọi từ khác trong `NHÓM 1: MUST STUDY` KHÔNG có `*` ➔ TUYỆT ĐỐI KHÔNG tự thêm dấu `*`!\n' +
-        '4. **MINH BẠCH `(Nx)`:** Giữ nguyên `(Nx)` đúng theo kho ứng viên (nếu thiếu mới tự bổ sung từ Word Form sát chủ đề và ghi `[Bù SGK]`).\n' +
+        '4. **MINH BẠCH `(N lần)`:** Giữ nguyên `(N lần)` đúng theo kho ứng viên (nếu thiếu mới tự bổ sung từ Word Form sát chủ đề và ghi `[Bù SGK]`).\n' +
         '5. MỌI mục ĐỦ 5 DÒNG chuẩn:\n' +
         '=== NHÓM 1: MUST STUDY (15 từ gốc) ===\n' +
-        '1. DEPEND* (14x) (v) /dɪˈpend/ — phụ thuộc vào\n' +
+        '1. DEPEND* (14 lần) (v) /dɪˈpend/ — phụ thuộc vào\n' +
         '   - Phát sinh: dependence (n), independence (n), dependent (adj), independent (adj), independently (adv)\n' +
         '   - Đồng nghĩa: rely on, count on\n' +
         '   - Trái nghĩa: be independent of\n' +
@@ -9936,7 +9975,7 @@ function dedupCrossAndSortAllBoxes() {
         (i + 1) + '. ' + x.seed + '* [BẮT BUỘC PHẢI CÓ — GẮN *] (' + x.freq + 'x' + (x.isSingle ? ' • từ đơn MUST ➔ ghép collocation 2–3 từ đắt giá' : '') + ')' + (x.sample ? (' | Câu: ' + x.sample) : '')
       ).join('\n');
       const roiTxt = roiArr.map((x, i) =>
-        (i + 1) + '. ' + x.seed + ' (' + x.freq + 'x' + (x.tags && x.tags.length ? (' • ' + x.tags.join('/')) : '') + (x.isSingle ? ' • nâng thành collocation 2–3 từ' : '') + ')' + (x.sample ? (' | Câu: ' + x.sample) : '')
+        (i + 1) + '. ' + x.seed + ' (' + x.freq + ' lần' + (x.tags && x.tags.length ? (' • ' + x.tags.join('/')) : '') + (x.isSingle ? ' • nâng thành collocation 2–3 từ' : '') + ')' + (x.sample ? (' | Câu: ' + x.sample) : '')
       ).join('\n');
       const digestTxt = (radar.readingDigestSents || []).slice(0, 14).map((s, i) => '- ' + s).join('\n');
 
@@ -9953,11 +9992,11 @@ function dedupCrossAndSortAllBoxes() {
         '   - **CẤM TUYỆT ĐỐI CÁC CỤM A1/A2 QUÁ DỄ KHÔNG ĐÁNG HỌC** như: `YOUNG PEOPLE`, `HAPPY LIFE`, `TIME TOGETHER`, `VIETNAMESE FAMILIES`, `MODERN LIFE`, `DAILY LIFE`, `FREE TIME`, `GOOD HEALTH`, `BIG FAMILY`, `OLD PEOPLE`, `SCHOOL DAYS`, `FAST FOOD`, `MOBILE PHONE`, `SOCIAL MEDIA`!\n' +
         '3. **LUẬT DẤU SAO `*` TUYỆT ĐỐI:** CHỈ gắn dấu `*` cho ĐÚNG các mục xuất phát từ **KHO A (FILE MUST)**. MỌI cụm chọn từ Kho B hay Bài đọc (dù nằm trong `NHÓM 1: MUST STUDY`) **TUYỆT ĐỐI KHÔNG ĐƯỢC GẮN DẤU `*`**!\n' +
         '4. **CẤM TRÙNG WORD FORM 100%:** TUYỆT ĐỐI KHÔNG đưa các gốc Word Form sau vào Vocabulary: ' + (radar.wfBanForVocab || '(Không có)') + '\n' +
-        '5. **MINH BẠCH `(Nx)`:** Giữ nguyên `(Nx)` từ Kho A/B (nếu rút trực tiếp từ trích đoạn Bài đọc bên dưới thì ghi `(Bài đọc)`, chỉ ghi `[Bù SGK]` khi thật sự thiếu).\n\n' +
+        '5. **MINH BẠCH `(N lần)`:** Giữ nguyên `(N lần)` từ Kho A/B (nếu rút trực tiếp từ trích đoạn Bài đọc bên dưới thì ghi `(Bài đọc)`, chỉ ghi `[Bù SGK]` khi thật sự thiếu).\n\n' +
         'ĐỊNH DẠNG BẮT BUỘC (CẤM RÚT GỌN 1 DÒNG! MỌI MỤC ĐỦ 4 DÒNG: TỪ LOẠI + /IPA/ + — NGHĨA TIẾNG VIỆT + ĐỒNG NGHĨA + TRÁI NGHĨA + VÍ DỤ + [DỊCH VN]):\n' +
         'CHỦ ĐỀ 1: [TÊN CHỦ ĐỀ TIẾNG VIỆT]\n' +
         '=== NHÓM 1: MUST STUDY (12 cụm) ===\n' +
-        '1. EXTENDED FAMILY* (9x) (n) /ɪkˈstendɪd ˈfæməli/ — đại gia đình nhiều thế hệ\n' +
+        '1. EXTENDED FAMILY* (9 lần) (n) /ɪkˈstendɪd ˈfæməli/ — đại gia đình nhiều thế hệ\n' +
         '   - Đồng nghĩa: multi-generational family, large household\n' +
         '   - Trái nghĩa: nuclear family\n' +
         '   - Ví dụ: My grandparents live happily in an EXTENDED FAMILY*. [Ông bà tôi sống hạnh phúc trong một đại gia đình.]\n' +
@@ -9970,7 +10009,7 @@ function dedupCrossAndSortAllBoxes() {
 
     const pPool = (radar.prepPool42 && radar.prepPool42.length) ? radar.prepPool42 : radar.lockedPrep20;
     const prepSeedsTxt = pPool.map((x, i) =>
-      (i + 1) + '. ' + x.display + ' (' + x.count + 'x' + (x.tags && x.tags.length ? (' • ' + x.tags.join('/')) : '') + ')' + (x.sample ? (' | Câu: ' + x.sample) : '')
+      (i + 1) + '. ' + x.display + ' (' + x.count + ' lần' + (x.tags && x.tags.length ? (' • ' + x.tags.join('/')) : '') + ')' + (x.sample ? (' | Câu: ' + x.sample) : '')
     ).join('\n');
     return head +
       'NHIỆM VỤ: Tinh tuyển **3️⃣ PREP & PHRASAL VERBS — CHÍNH XÁC 20 CỤM ĐẮT GIÁ NHẤT CHO THI CỬ** từ kho ứng viên bên dưới, chia ĐÚNG 2 PHẦN:\n' +
@@ -9981,10 +10020,10 @@ function dedupCrossAndSortAllBoxes() {
       '2. **LUẬT `BE` BẮT BUỘC:** Mọi cụm có Tính từ / Quá khứ phân từ đi với giới từ BẮT BUỘC bắt đầu bằng **`BE`** viết IN HOA (`BE accustomed TO*`, `BE dependent ON*`, `BE familiar WITH`, `BE different FROM`, `BE aware OF`). Trong câu Ví dụ chia động từ to-be bình thường (`am/is/are/was/were`), CẤM viết `is BE` / `are BE`!\n' +
       '3. **VIẾT HOA:** CHỈ viết IN HOA chữ `BE` (nếu có) và GIỚI TỪ / TIỂU TỪ mục tiêu, mọi chữ khác viết thường.\n' +
       '4. **LUẬT DẤU SAO `*` NGHIÊM NGẶT:** CHỈ gắn dấu `*` cho hạt giống ĐÃ CÓ `*` trong kho bên dưới (từ file MUST). Mọi cụm khác TUYỆT ĐỐI KHÔNG gắn `*`!\n' +
-      '5. **MINH BẠCH `(Nx)`:** Giữ nguyên `(Nx)` đúng theo kho ứng viên (chỉ ghi `[Bù SGK]` khi kho không đủ 20 cụm hay).\n' +
+      '5. **MINH BẠCH `(N lần)`:** Giữ nguyên `(N lần)` đúng theo kho ứng viên (chỉ ghi `[Bù SGK]` khi kho không đủ 20 cụm hay).\n' +
       'ĐỊNH DẠNG CHUẨN (đủ 4 dòng mỗi mục):\n' +
       '=== NHÓM 1: MUST STUDY (15 cụm) ===\n' +
-      '1. BE accustomed TO* (5x) /biː əˈkʌstəmd tuː/ — quen với việc gì\n' +
+      '1. BE accustomed TO* (5 lần) /biː əˈkʌstəmd tuː/ — quen với việc gì\n' +
       '   - Đồng nghĩa: be used to, get familiar with\n' +
       '   - Trái nghĩa: be unfamiliar with\n' +
       '   - Ví dụ: Children today are accustomed TO* smart devices. [Trẻ em ngày nay đã quen với các thiết bị thông minh.]\n\n' +
@@ -10039,6 +10078,7 @@ function dedupCrossAndSortAllBoxes() {
       });
 
       const prefModel = getSelectedTaskModel('extract') || '';
+      const isFullAllMode = (document.getElementById('s3ExtractModeSel')?.value === 'full_all');
       const targetCounts = { wordform: 25, vocab: 50, prep: 20 };
       const outContents = {};
       const modelsMap = {};
@@ -10048,11 +10088,41 @@ function dedupCrossAndSortAllBoxes() {
           await new Promise(r => setTimeout(r, 400));
         }
         if (stage3CtrlState.abortCtrl.signal.aborted) throw new Error('Đã dừng');
+        const streamOff = typ === 'wordform' ? 0 : (typ === 'vocab' ? 1 : 2);
+
+        if (isFullAllMode) {
+          const rawCombined = ((typ === 'wordform' && corpus.wordformSourceText) ? (corpus.wordformSourceText + '\n\n') : '') + (corpus.fullOcrText || '');
+          const chunkSize = 24000;
+          const chunks = [];
+          for (let pos = 0; pos < rawCombined.length; pos += chunkSize) {
+            chunks.push(rawCombined.slice(pos, pos + chunkSize));
+          }
+          if (!chunks.length) throw new Error('Không có văn bản OCR để bóc FULL!');
+          const mergedParts = [];
+          let lastMod = 'Auto';
+          let totLat = 0;
+          for (let ci = 0; ci < chunks.length; ci++) {
+            setStage3CardStateV7(typ, 'running', '📦 Bóc FULL đoạn ' + (ci + 1) + '/' + chunks.length + '...', 'Rút trích 100% TẤT CẢ mục (không cắt, không lọc)...');
+            const fp = buildFullUnfilteredExtractPromptV75(typ, corpus, chunks[ci], ci + 1, chunks.length);
+            const aiC = await browserDirectTextAiCallV7(fp, prefModel, stage3CtrlState.abortCtrl.signal, 16384, true, streamOff + ci);
+            let txtC = cleanNlmCandidateText(aiC.text || '');
+            if (typ === 'prep') txtC = enforceBePrefixForAdjPrepV7(normalizePrepBoxCasingText(txtC));
+            if (txtC.length > 30) mergedParts.push(txtC);
+            lastMod = aiC.usedModel;
+            totLat += Number(aiC.latencyMs || 0);
+          }
+          const fullMerged = dedupMergedFullListV75(mergedParts.join('\n\n'));
+          outContents[typ] = fullMerged;
+          modelsMap[typ] = lastMod;
+          const cntFull = countLogicalItems(fullMerged);
+          setStage3CardStateV7(typ, 'done', '✅ FULL ' + cntFull + ' mục (100% tài liệu)', 'Chế độ Bóc FULL • ' + lastMod + ' • ' + Math.round(totLat / 100) / 10 + 's');
+          return;
+        }
+
         const targetN = targetCounts[typ];
         setStage3CardStateV7(typ, 'running', '🔥 AI đang bóc...', 'Đang gửi hạt giống Radar 100% (mục tiêu ' + targetN + ' mục)...');
 
         const prompt = buildStage3PromptV7(typ, corpus, radar);
-        const streamOff = typ === 'wordform' ? 0 : (typ === 'vocab' ? 1 : 2);
         let ai1 = await browserDirectTextAiCallV7(prompt, prefModel, stage3CtrlState.abortCtrl.signal, typ === 'vocab' ? 16384 : 12288, true, streamOff);
         let textOut = cleanNlmCandidateText(ai1.text);
         if (typ === 'prep') textOut = enforceBePrefixForAdjPrepV7(normalizePrepBoxCasingText(textOut));
@@ -10092,7 +10162,7 @@ function dedupCrossAndSortAllBoxes() {
             if (isSub && skipD) continue;
             const h = extractEntryHeadFromLine(ln);
             if (h) {
-              const cleanH = h.replace(/\(\d+x[^)]*\)/gi, '').replace(/\[[^\]]+\]/g, '').trim();
+              const cleanH = h.replace(/\(\d+\s*(?:x|lần)[^)]*\)/gi, '').replace(/\[[^\]]+\]/g, '').trim();
               const k = buildTermKey(cleanH);
               const isM = cleanH.includes('*') || mustWordsS3.some(m => isHeadMatchingMustWordV74(cleanH, m, typ === 'wordform' ? 'wf' : (typ === 'vocab' ? 'voc' : 'prep'), ln));
               if (k && doneKeysS3.has(k) && !isM) { skipD = true; continue; }
@@ -10127,6 +10197,30 @@ function dedupCrossAndSortAllBoxes() {
       };
 
       await Promise.all(selectedTypes.map(runOneType));
+
+      // V7.5 POST-GENERATION WF ∩ VOCAB FAMILY SCRUBBER: Quét sạch 100% mọi từ/biến thể đã nằm trong WORD FORM khỏi VOCABULARY trước khi lưu Drive!
+      if (!isFullAllMode && outContents.wordform && outContents.vocab) {
+        const wfInfo = collectWfFamilyTokensV75(outContents.wordform);
+        const scrubbed = scrubVocabAgainstWfV75(outContents.vocab, wfInfo);
+        if (scrubbed.removedCount > 0) {
+          outContents.vocab = scrubbed.text;
+          const afterVocCnt = countLogicalItems(outContents.vocab);
+          if (afterVocCnt < 50 && !stage3CtrlState.abortCtrl.signal.aborted) {
+            const needAdd = 50 - afterVocCnt;
+            setStage3CardStateV7('vocab', 'running', '🧹 Đã xóa ' + scrubbed.removedCount + ' trùng WF ➔ Bù ' + needAdd + '...', 'Xóa [' + scrubbed.removedHeads.slice(0,4).join(', ') + '] & bù ' + needAdd + ' cụm mới...');
+            try {
+              const repPrompt =
+                'Danh sách VOCABULARY vừa xóa ' + scrubbed.removedCount + ' từ bị trùng họ WORD FORM (' + scrubbed.removedHeads.join(', ') + '). Hãy viết THÊM ĐÚNG ' + needAdd + ' CỤM COLLOCATION B1–B2+ MỚI HOÀN TOÀN (2–3 từ, đánh số tiếp từ ' + (afterVocCnt + 1) + ' đến 50, gắn `(Bài đọc)` hoặc `[Bù SGK]`), ĐỦ 4 DÒNG (có /IPA/ + — Nghĩa VN + Đồng/Trái nghĩa + Ví dụ [Dịch VN]), TUYỆT ĐỐI KHÔNG gắn dấu `*`, CẤM trùng bất kỳ họ từ WORD FORM nào (' + Array.from(wfInfo.roots).join(', ') + ') và CẤM trùng DONE (' + (radar.doneBanSample || '') + ').\nCHỈ xuất đúng ' + needAdd + ' cụm mới.\n\n=== ĐÃ CÓ ===\n' + outContents.vocab.slice(-3600);
+              const aiRep = await browserDirectTextAiCallV7(repPrompt, prefModel, stage3CtrlState.abortCtrl.signal, 6144, true, 4);
+              let addV = cleanNlmCandidateText(aiRep.text || '');
+              addV = enforceExactMustStarsSingleBoxV74(addV, 'voc', extractMustWordsFromRaw(corpus.mustText || ''));
+              const reScrub = scrubVocabAgainstWfV75(addV, wfInfo);
+              if (reScrub.text.length > 35) outContents.vocab = outContents.vocab.trim() + '\n\n' + reScrub.text.trim();
+            } catch (eSc) {}
+          }
+          setStage3CardStateV7('vocab', 'done', '✅ ' + countLogicalItems(outContents.vocab) + '/50 mục (0 trùng WF✓)', 'Đã tự động chặn ' + scrubbed.removedCount + ' từ trùng họ WF!');
+        }
+      }
 
       const saveRes = await callBackendWithTimeout({
         action: 'saveStage3DirectCandidates', jobKey: corpus.jobKey, gradeCode: corpus.gradeCode, unitName: corpus.unitName,
@@ -11907,6 +12001,9 @@ function dedupCrossAndSortAllBoxes() {
     const map = {
       full: [1,2,3,4,5,6,7,8,9,10],
       wf: [1],
+      wf_tree: [1, 4, 5],
+      voc_tree: [3, 4, 5],
+      prep_tree: [2, 4, 5],
       grammar: [7],
       phonetics: [8, 9],
       story: [10]
@@ -11915,7 +12012,25 @@ function dedupCrossAndSortAllBoxes() {
     document.querySelectorAll('.scope-part-chk').forEach(c => { c.checked = picked.has(Number(c.value)); });
     document.querySelectorAll('.scope-preset-btn').forEach(b => b.classList.remove('active'));
     document.getElementById('scPre_' + preset)?.classList.add('active');
-    showToast('🎯 Đã chọn phạm vi soạn: <b>Part ' + Array.from(picked).join(', ') + '</b>!', 'info');
+
+    const modeSel = document.getElementById('s3ExtractModeSel');
+    const cWf = document.getElementById('chkDirectWf');
+    const cVoc = document.getElementById('chkDirectVocab');
+    const cPrep = document.getElementById('chkDirectPrep');
+    if (preset === 'wf_tree' || preset === 'voc_tree' || preset === 'prep_tree') {
+      if (modeSel) modeSel.value = 'full_all';
+      if (cWf) cWf.checked = (preset === 'wf_tree');
+      if (cVoc) cVoc.checked = (preset === 'voc_tree');
+      if (cPrep) cPrep.checked = (preset === 'prep_tree');
+      const lb = preset === 'wf_tree' ? 'WORD FORM FULL 100% ➔ Bảng P1 + Cây ASCII GV (P4) & HS (P5)' : (preset === 'voc_tree' ? 'VOCABULARY FULL 100% ➔ Bảng P3 + Cây ASCII GV (P4) & HS (P5)' : 'PREP & PHR.V FULL 100% ➔ Bảng P2 + Cây ASCII GV (P4) & HS (P5)');
+      showToast('🌳 Đã bật chế độ <b>' + lb + '</b> (KHÔNG cắt 25/50/20, KHÔNG lọc bỏ, KHÔNG trừ DONE)!', 'success');
+    } else {
+      if (modeSel) modeSel.value = 'unit_curated';
+      if (cWf) cWf.checked = true;
+      if (cVoc) cVoc.checked = true;
+      if (cPrep) cPrep.checked = true;
+      showToast('🎯 Đã chọn phạm vi soạn: <b>Part ' + Array.from(picked).join(', ') + '</b>!', 'info');
+    }
   }
 
   function onScopeCheckboxChanged() {
@@ -12298,6 +12413,158 @@ function dedupCrossAndSortAllBoxes() {
     const sel = document.getElementById('s5VocabScopeSel');
     if (sel && (saved === 'full' || saved === 'must_only')) sel.value = saved;
   })();
+
+
+  // =========================================================================================
+  // 14. V7.5 — ZERO WF∩VOCAB FAMILY SCRUBBER + FULL 100% UNFILTERED EXTRACTOR (CHO CÂY ASCII GV/HS)
+  // =========================================================================================
+  function collectWfFamilyTokensV75(wfText) {
+    const roots = new Set();
+    const famKeys = new Map();
+    const exactWords = new Map();
+    let curRoot = '';
+    String(wfText || '').replace(/\r\n/g, '\n').split('\n').forEach(ln => {
+      const h = extractEntryHeadFromLine(ln);
+      if (h) {
+        curRoot = h.replace(/\(\d+\s*(?:x|lần)[^)]*\)/gi, '').replace(/\[[^\]]+\]/g, '').replace(/\*/g, '').trim();
+        const lowR = curRoot.toLowerCase();
+        if (lowR.length >= 3) {
+          roots.add(curRoot.toUpperCase());
+          exactWords.set(lowR, curRoot.toUpperCase());
+          exactWords.set(lightStemV7(lowR), curRoot.toUpperCase());
+          const fk = morphFamilyKeyV7(lowR);
+          if (fk && fk.length >= 4) famKeys.set(fk, curRoot.toUpperCase());
+        }
+      } else if (curRoot && /phát\s*sinh\s*:/i.test(ln)) {
+        const body = ln.replace(/^.*phát\s*sinh\s*:\s*/i, '');
+        const words = body.match(/[A-Za-z][a-zA-Z-]{2,22}/g) || [];
+        words.forEach(w => {
+          const low = w.toLowerCase();
+          if (/^(?:adj|adv|prep|conj|pron|verb|noun|plural|singular)$/.test(low)) return;
+          exactWords.set(low, curRoot.toUpperCase());
+          exactWords.set(lightStemV7(low), curRoot.toUpperCase());
+          const fk = morphFamilyKeyV7(low);
+          if (fk && fk.length >= 4 && !famKeys.has(fk)) famKeys.set(fk, curRoot.toUpperCase());
+        });
+      }
+    });
+    return { roots, famKeys, exactWords };
+  }
+
+  function findWfOverlapForVocabHeadV75(cleanVocHead, wfInfo) {
+    if (!wfInfo || !wfInfo.roots.size) return '';
+    const pure = String(cleanVocHead || '').replace(/\*/g, '').trim().toLowerCase();
+    if (!pure) return '';
+    const toks = pure.split(/[\s-]+/).filter(Boolean);
+    if (toks.length === 1) {
+      const w = toks[0];
+      if (wfInfo.exactWords.has(w)) return wfInfo.exactWords.get(w);
+      if (wfInfo.exactWords.has(lightStemV7(w))) return wfInfo.exactWords.get(lightStemV7(w));
+      const fk = morphFamilyKeyV7(w);
+      if (fk && fk.length >= 4 && wfInfo.famKeys.has(fk)) return wfInfo.famKeys.get(fk);
+      return '';
+    }
+    const nonTrivial = toks.filter(w => w.length >= 4 && !/^(?:make|take|have|give|keep|gain|feel|very|more|most|good|best|high|real|personal|social|modern|local|great|full|life|time|way|system|people|thing|work|part|place)$/.test(w));
+    if (nonTrivial.length === 1) {
+      const w = nonTrivial[0];
+      if (wfInfo.exactWords.has(w)) return wfInfo.exactWords.get(w);
+      const fk = morphFamilyKeyV7(w);
+      if (fk && fk.length >= 4 && wfInfo.famKeys.has(fk)) return wfInfo.famKeys.get(fk);
+    }
+    return '';
+  }
+
+  function scrubVocabAgainstWfV75(vocText, wfInfo) {
+    const lines = String(vocText || '').replace(/\r\n/g, '\n').split('\n');
+    const kept = [];
+    const removedHeads = [];
+    let skipCur = false;
+    for (let i = 0; i < lines.length; i++) {
+      const ln = lines[i], t = ln.trim();
+      const isSub = /^\s+[-•]/.test(ln) || /^[-•]?\s*(?:phát sinh|đồng nghĩa|trái nghĩa|ví dụ|syn|ant|ex)\s*:/i.test(t);
+      if (isSub && skipCur) continue;
+      const h = extractEntryHeadFromLine(ln);
+      if (h) {
+        const cleanH = h.replace(/\(\d+\s*(?:x|lần)[^)]*\)/gi, '').replace(/\[[^\]]+\]/g, '').trim();
+        const hitWf = findWfOverlapForVocabHeadV75(cleanH, wfInfo);
+        if (hitWf) {
+          removedHeads.push(cleanH + ' (trùng WF ' + hitWf + ')');
+          skipCur = true;
+          continue;
+        }
+        skipCur = false;
+      } else if (!isSub) {
+        skipCur = false;
+      }
+      kept.push(ln);
+    }
+    return { text: kept.join('\n').replace(/\n{3,}/g, '\n\n').trim(), removedCount: removedHeads.length, removedHeads };
+  }
+
+  function buildFullUnfilteredExtractPromptV75(listType, corpus, chunkText, chunkIdx, totalChunks) {
+    const head =
+      'VAI TRÒ: Chuyên gia biên soạn tài liệu Tiếng Anh THCS (Khối ' + corpus.gradeCode + ' — ' + corpus.unitName + ' — Trần: ' + corpus.targetCeiling + ').\n' +
+      'CHẾ ĐỘ BÓC FULL 100% KHÔNG CHỌN LỌC (Đoạn ' + chunkIdx + '/' + totalChunks + '):\n' +
+      '- RÚT TRÍCH ĐẦY ĐỦ 100% TẤT CẢ các từ/cụm phù hợp xuất hiện trong tài liệu bên dưới — TUYỆT ĐỐI KHÔNG CẮT BỚT, KHÔNG GIỚI HẠN SỐ LƯỢNG, KHÔNG BỎ QUA BẤT KỲ TỪ NÀO TRONG ĐỀ/BẢNG!\n' +
+      '- KHÔNG lời chào, KHÔNG giải thích, KHÔNG markdown code block.\n\n';
+
+    if (listType === 'wordform') {
+      return head +
+        'NHIỆM VỤ: Bóc **100% TẤT CẢ CÁC TỪ GỐC WORD FORM** có trong tài liệu (từ trong ngoặc đơn `(word)`, từ trong bảng từ loại, và đáp án bài tập chia từ loại). KHÔNG giới hạn 25 từ — có bao nhiêu gốc xuất ĐỦ bấy nhiêu gốc!\n' +
+        'ĐỊNH DẠNG ĐỦ 5 DÒNG MỖI GỐC:\n' +
+        '1. ROOT_WORD (pos) /IPA/ — [C/U nếu là danh từ] nghĩa tiếng Việt\n' +
+        '   - Phát sinh: deriv1 (pos), deriv2 (pos), deriv3 (pos)... (đủ N/V/ADJ/ADV + phủ định thông dụng)\n' +
+        '   - Đồng nghĩa: syn1, syn2\n' +
+        '   - Trái nghĩa: ant1, ant2 (để trống nếu không có)\n' +
+        '   - Ví dụ: Short natural sentence <=8 words with ROOT_WORD. [Dịch tiếng Việt]\n\n' +
+        '=== TOÀN VĂN TÀI LIỆU ĐOẠN ' + chunkIdx + '/' + totalChunks + ' ===\n' + chunkText;
+    }
+    if (listType === 'prep') {
+      return head +
+        'NHIỆM VỤ: Bóc **100% TẤT CẢ CỤM PREPOSITIONS & PHRASAL VERBS** có trong tài liệu (KHÔNG giới hạn 20 cụm — có bao nhiêu xuất ĐỦ bấy nhiêu), chia rõ `A. PREPOSITIONS` và `B. PHRASAL VERBS`.\n' +
+        'QUY TẮC: Mọi cụm Tính từ/P2 + Giới từ bắt buộc thêm `BE` viết hoa đầu cụm (`BE accustomed TO`, `BE familiar WITH`). CHỈ viết IN HOA chữ `BE` (nếu có) và GIỚI TỪ/TIỂU TỪ mục tiêu.\n' +
+        'ĐỊNH DẠNG ĐỦ 4 DÒNG MỖI CỤM:\n' +
+        '1. BE accustomed TO /biː əˈkʌstəmd tuː/ — quen với việc gì\n' +
+        '   - Đồng nghĩa: ...\n' +
+        '   - Trái nghĩa: ...\n' +
+        '   - Ví dụ: Children are accustomed TO smart devices. [Dịch tiếng Việt]\n\n' +
+        '=== TOÀN VĂN TÀI LIỆU ĐOẠN ' + chunkIdx + '/' + totalChunks + ' ===\n' + chunkText;
+    }
+    return head +
+      'NHIỆM VỤ: Bóc **100% TẤT CẢ TỪ VỰNG / COLLOCATIONS** có trong tài liệu (KHÔNG giới hạn 50 từ, KHÔNG lọc bỏ — có bao nhiêu xuất ĐỦ bấy nhiêu), gom vào 1–3 Chủ đề tự nhiên.\n' +
+      'ĐỊNH DẠNG ĐỦ 4 DÒNG MỖI MỤC:\n' +
+      'CHỦ ĐỀ 1: [TÊN CHỦ ĐỀ]\n' +
+      '1. KEYWORD / COLLOCATION (pos) /IPA/ — nghĩa tiếng Việt\n' +
+      '   - Đồng nghĩa: ...\n' +
+      '   - Trái nghĩa: ...\n' +
+      '   - Ví dụ: Short sentence with KEYWORD. [Dịch tiếng Việt]\n\n' +
+      '=== TOÀN VĂN TÀI LIỆU ĐOẠN ' + chunkIdx + '/' + totalChunks + ' ===\n' + chunkText;
+  }
+
+  function dedupMergedFullListV75(rawText) {
+    const lines = String(rawText || '').replace(/\r\n/g, '\n').split('\n');
+    const seen = new Set();
+    const out = [];
+    let skip = false;
+    let seq = 1;
+    for (let i = 0; i < lines.length; i++) {
+      const ln = lines[i], t = ln.trim();
+      const isSub = /^\s+[-•]/.test(ln) || /^[-•]?\s*(?:phát sinh|đồng nghĩa|trái nghĩa|ví dụ|syn|ant|ex)\s*:/i.test(t);
+      if (isSub && skip) continue;
+      const h = extractEntryHeadFromLine(ln);
+      if (h) {
+        const k = buildTermKey(h);
+        if (k && seen.has(k)) { skip = true; continue; }
+        if (k) seen.add(k);
+        skip = false;
+        out.push((seq++) + '. ' + ln.replace(/^\s*\d+[.)]\s*/, ''));
+      } else {
+        if (!isSub) skip = false;
+        out.push(ln);
+      }
+    }
+    return out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  }
 
 </script>
 </body>

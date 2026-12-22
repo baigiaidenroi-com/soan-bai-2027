@@ -1,11 +1,13 @@
 {
-    "version":  "7.4.1",
+    "version":  "7.5.0",
     "autoReloadWhenIdle":  true,
-    "note":  "V7.4.1 FINAL (Frontend-Only — giữ nguyên Code.gs V7.3.0): Fix triệt để lỗi dính ô bảng DOCX tạo ra từ rác VNNANN / ANV / ANVNA ở Word Form + Sửa lại (Nx) đếm đúng số lần xuất hiện thật 100% (không cộng nhầm trọng số xếp hạng +4)",
+    "note":  "V7.5.0 FINAL (Cập nhật cả Web + Code.gs): Hiển thị rõ \u0027(12 lần)\u0027 thay cho \u0027(12x)\u0027 + Cấm tuyệt đối 100% trùng họ WF ∩ VOCAB (như DEMOCRACY* vs democratic*) + Trạm Trả Bài siêu gọn xuất ĐÚNG 100% 3 khung đã sửa tay \u0026 Chốt Bước 4 (bỏ ép cứng 15-35-15) + Chế độ Bóc FULL 100% Tài Liệu Lẻ (không cắt, không lọc) ➔ Bảng + Cây ASCII GV \u0026 HS + Word",
     "changelog":  [
-                      "🛠️ FIX TẬN GỐC LỖI TỪ RÁC VNNANN / ANV / ANVNA Ở WORD FORM: Sửa bộ đọc bảng DOCX tách riêng từng dòng trong ô bảng (`act ; action ; activity ; active` thay vì dính thành 1 chuỗi và dính cột từ loại `v n n a n n` thành `vnnann`), đồng thời thêm cổng chặn tuyệt đối chuỗi mã từ loại ghép \u0026 chuỗi không nguyên âm trong Radar.",
-                      "🔢 SỬA (Nx) HIỂN THỊ ĐÚNG 100% SỐ LẦN XUẤT HIỆN THẬT: Tách bạch hoàn toàn Số lần xuất hiện thật `(Nx)` khỏi Điểm xếp hạng ưu tiên (không còn cộng nhầm trọng số `+4` làm 1 lần thành `5x`)."
+                      "🔢 HIỂN THỊ RÕ \u0027(12 lần)\u0027 THAY CHO \u0027(12x)\u0027: Nhìn 1 giây hiểu ngay số lần xuất hiện thật trong toàn bộ tài liệu (tự động ẩn sạch khi xuất Word / TSV).",
+                      "🛡️ KHÓA TUYỆT ĐỐI WF ∩ VOCAB = ∅ (100% KHÔNG TRÙNG HỌ TỪ): Nâng cấp thuật toán đối chiếu họ từ (DEMOCRACY* ↔ democratic, PRIVACY* ↔ private, VARY* ↔ various, CONVENIENT* ↔ convenience), chặn chéo ngay tại Bước 3 + hậu kiểm xóa sạch \u0026 bù đủ 50/50 + báo đỏ \u0026 FIX tức thì ở Bước 4.",
+                      "🎯 TRẠM XUẤT TSV TRẢ BÀI SIÊU GỌN (ĐÚNG 100% 3 KHUNG ĐÃ SỬA TAY): Bỏ ép cứng 15-35-15 và thu gọn 3 ô lặp; hiển thị thẳng nút \u0027🚀 XUẤT TSV 6 CỘT (ĐÚNG 3 KHUNG ĐÃ CHỐT)\u0027 + bảng \u0027✅ FULL 100% dòng TSV 6 cột\u0027 kèm đủ 4 nút Copy Không Header / Copy Full / Xem Sửa TSV / File .tsv.",
+                      "🌳 CHẾ ĐỘ MỚI — BÓC FULL 100% TÀI LIỆU LẺ ➔ CÂY ASCII GV \u0026 HS + WORD: Thêm 3 nút 1 chạm (WordForm FULL / Vocab FULL / Prep FULL ➔ ASCII GV/HS) và bộ chọn \u0027📦 Bóc FULL 100% Tài Liệu\u0027 ở Bước 3 — không giới hạn 25/50/20, không lọc bỏ, không trừ DONE, chốt khóa được chỉ với 1 khung, sinh đúng Bảng + Cây ASCII Bản Giáo Viên (P4) \u0026 Bản Học Sinh Tự Kiểm Tra (P5) + Xuất 2 file Word GV/HS!"
                   ],
-    "buildId":  "20261222_192004",
-    "updatedAtVN":  "22/12/2026 19:20:04"
+    "buildId":  "20261222_200042",
+    "updatedAtVN":  "22/12/2026 20:00:42"
 }

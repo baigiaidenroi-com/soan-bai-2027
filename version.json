@@ -1,12 +1,12 @@
 {
-    "version":  "4.3.0",
+    "version":  "4.4.0",
     "autoReloadWhenIdle":  true,
-    "note":  "V4.3.0: Soi LIVE trực tiếp từ trình duyệt (tự dò tới 14 Model thật: Gemini 4 Hydro, Helium, 3.8/3.6/3.5-Lite/3.1-Lite, Gemma-4 + Groq) + Menu chọn Model Xịn ngay tại OCR, Bóc 3 List, 10 Parts \u0026 Ôn Tập + Tự chẩn đoán nguyên nhân gốc 403/leaked",
+    "note":  "V4.4.0: Tự ẩn 100% Model không được quyền xài (Free=0 / 403 / 404) — Chỉ hiện Model THỰC SỰ DÙNG ĐƯỢC + Hạn mức Quota RPD + Tự nhận diện Gemma-4 (14.4K RPD) + Tách rõ 🚫 Chặn Free khỏi 🟠 503",
     "changelog":  [
-                      "🔬 SOI THẬT LIVE TRỰC TIẾP TỪ TRÌNH DUYỆT (KHÔNG PHỤ THUỘC BẢN GAS CŨ): Tự gọi GET /v1beta/models quét tới 14 Model thật (Gemini 4 Hydrogen, Helium, 3.8 Flash, 3.6 Flash, 3.5-Lite, 3.1-Lite, 3-Flash, 2.5-Lite, Gemma 4 31B/26B + Groq) và hiện nguyên văn lý do gốc từ Google nếu có Key bị 403/leaked!",
-                      "🧠 BỔ SUNG MENU CHỌN MODEL XỊN NGAY TẠI 4 ĐIỂM CHẠY AI TRONG APP: (1) 👁️ Model OCR Vision • (2) 🧠 Model Bóc 3 List • (3) 🧠 Model 10 Parts (Grammar P7, Phonetics P8, Story P10, Image Prompt P6) • (4) 🧠 Model Ôn Tập — tự xếp Model đang 🟢 Sống lên đầu bảng!",
-                      "🩺 Tự động cảnh báo ngay trên giao diện nếu Backend Code.gs trên Apps Script chưa bấm Triển khai phiên bản mới để tránh lệch bản."
+                      "🎯 CHỈ HIỆN MODEL THỰC SỰ DÙNG ĐƯỢC (TỰ ẨN MODEL BỊ KHÓA / FREE=0): Ma Trận LIVE và cả 4 ô chọn Model (OCR / Bóc / 10 Parts / Ôn Tập) tự động lọc bỏ toàn bộ các model không có quyền xài (Free=0, 403, 404), chỉ giữ lại đúng các model chạy được thật kèm hạn mức Quota (20 RPD / 500 RPD / 14.4K RPD).",
+                      "💎 TỰ DÒ ĐỦ CẢ GEMMA-4 (31B \u0026 26B — 14.4K RPD) + 3.5-LITE / 3.1-LITE (500 RPD) + 4-HYDRO / 3-FLASH (20 RPD) + GROQ: Quét tới 18 model thật và luôn chừa suất cho dòng Gemma-4 hạn mức khủng.",
+                      "🚫 TÁCH RÕ \u0027CHẶN FREE\u0027 KHỎI \u0027503 QUÁ TẢI\u0027: Các Project bị Google báo \u0027Free tier is not available\u0027 giờ hiện rõ 🚫 Chặn Free và tự động bị AI Router bỏ qua, không bao giờ làm chậm hay gây lỗi khi chạy bài."
                   ],
-    "buildId":  "20261222_133309",
-    "updatedAtVN":  "22/12/2026 13:33:09"
+    "buildId":  "20261222_134535",
+    "updatedAtVN":  "22/12/2026 13:45:34"
 }

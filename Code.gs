@@ -7,7 +7,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "4.3.0",
+  VERSION: "4.4.0",
   DEFAULT_ROOT_FOLDER_ID: "",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
@@ -3697,6 +3697,11 @@ function callGeminiWithRotation_(apiKeysInput, tier, promptText, maxTokens, opts
             }
             break;
           }
+          if (/free\s*tier\s*is\s*not\s*available/i.test(errMsg)) {
+            cache.put(cdKey, "1", 600);
+            skipRestOfKey = true;
+            break;
+          }
           if (code === 429 || code >= 500 || /quota|RESOURCE_EXHAUSTED|overloaded|unavailable|deadline|timeout|INTERNAL/i.test(errMsg)) {
             cache.put(cdKey, "1", 65);
             skipRestOfKey = true;
@@ -5762,6 +5767,9 @@ function classifyProbeCellResponse_(resp, endpointUsed, elapsedMs) {
     return { status: "ok", code: 200, label: "Sống", endpoint: endpointUsed, latencyMs: elapsedMs, err: "" };
   }
   var errMsg = (data.error && data.error.message) ? String(data.error.message) : (bodyTxt ? bodyTxt.slice(0, 180) : ("HTTP " + code));
+  if (/free\s*tier\s*is\s*not\s*available|set\s*up\s*billing\s*to\s*upgrade/i.test(errMsg)) {
+    return { status: "no_free", code: code || 503, label: "Chặn Free", endpoint: endpointUsed, latencyMs: elapsedMs, err: errMsg.slice(0, 180) };
+  }
   if (code === 503 || /overloaded|unavailable|temporarily|high demand/i.test(errMsg)) {
     return { status: "503", code: 503, label: "503", endpoint: endpointUsed, latencyMs: elapsedMs, err: errMsg.slice(0, 180) };
   }

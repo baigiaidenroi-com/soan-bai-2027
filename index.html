@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="ELT Studio V3">
   <link rel="manifest" href="./manifest.json">
-  <title>ELT Studio 2027 V4.3 — Soi LIVE Trực Tiếp &amp; Chọn Model Xịn</title>
+  <title>ELT Studio 2027 V4.4 — Chỉ Hiện Model Dùng Được &amp; Quota LIVE</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -516,6 +516,9 @@
       background:#fef2f2; border:1.5px solid #ef4444; color:#991b1b;
       font-size:11.5px; line-height:1.55;
     }
+
+    .kh-cell-nofree { background:#fef2f2; color:#991b1b; font-weight:800; font-size:11px; }
+    .kh-usable-bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px; }
   </style></head>
 <body>
 <div id="toastBox"></div>
@@ -532,7 +535,7 @@
     <div class="row-between">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <strong style="font-size:15px;color:#38bdf8;">🚀 ELT STUDIO 2027</strong>
-        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 9px;border-radius:999px;font-size:10.5px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm để xem có gì mới & kiểm tra cập nhật">V4.3.0</span>
+        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 9px;border-radius:999px;font-size:10.5px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm để xem có gì mới & kiểm tra cập nhật">V4.4.0</span>
         <span id="stickyActiveJobBadge" style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:800;">Sẵn sàng</span>
         <span id="stickyLiveMsg" style="font-size:11px;color:#cbd5e1;">Chạy 100% trực tiếp 18+ Gemini API Keys (AQ. &amp; AIza) — Không cần NotebookLM</span>
       </div>
@@ -581,7 +584,7 @@
       <div class="settings-modal-hdr">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <strong style="font-size:15px;color:#38bdf8;">⚙️ TRUNG TÂM CÀI ĐẶT &amp; KỸ THUẬT — ELT STUDIO 2027</strong>
-          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V4.3.0 • Direct LIVE + Chọn Model</span>
+          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V4.4.0 • Usable Models + Quota</span>
         </div>
         <button type="button" class="btn btn-danger btn-sm" onclick="closeSettingsModal()">✖ Đóng (ESC)</button>
       </div>
@@ -688,7 +691,7 @@
         <div class="st-pane" id="stPane_updates">
           <div class="row-between" style="padding:11px 14px;background:#eff6ff;border:1.5px solid #93c5fd;border-radius:10px;">
             <div>
-              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V4.3.0</span></strong>
+              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V4.4.0</span></strong>
               <div id="stCurBuildMeta" style="font-size:11.5px;color:#475569;margin-top:2px;">Cơ chế Auto-Updater: Tự kiểm tra GitHub/Vercel mỗi 30 giây &amp; tự cập nhật tức thì khi rảnh, kèm popup báo Có Gì Mới.</div>
             </div>
             <div style="display:flex;gap:6px;">
@@ -802,7 +805,7 @@
   <div class="modal-backdrop-v4" id="aiKeyHubModalBackdrop" onclick="if(event.target===this) closeAiKeyHubModal()">
     <div class="keyhub-modal-box">
       <div class="keyhub-hdr">
-        <strong style="font-size:16px;color:#0f172a;">🔑 AI Key Hub V4.3 — Soi LIVE Trực Tiếp (All Models + Groq)</strong>
+        <strong style="font-size:16px;color:#0f172a;">🔑 AI Key Hub V4.4 — Chỉ Hiện Model Dùng Được &amp; Quota LIVE</strong>
         <button type="button" class="keyhub-close-btn" onclick="closeAiKeyHubModal()" title="Đóng (ESC)">✕</button>
       </div>
       <div class="keyhub-body">
@@ -821,10 +824,13 @@
 
         <!-- TAB A: MA TRẬN LIVE (ALL DISCOVERED MODELS + GROQ) -->
         <div id="khPane_matrix">
-          <div style="font-size:12px;font-weight:800;color:#0f172a;" id="khMatrixTimestamp">🔬 Sức khỏe từng Model (Tự dò 100% Model thật trên tài khoản Google &amp; Groq):</div>
+          <div class="kh-usable-bar">
+            <div style="font-size:12px;font-weight:800;color:#0f172a;" id="khMatrixTimestamp">🔬 Chỉ hiển thị các Model THỰC SỰ DÙNG ĐƯỢC &amp; Quota LIVE:</div>
+            <button type="button" class="btn btn-dark btn-sm" id="btnKhToggleBlockedModels" style="background:#f8fafc;color:#334155;border:1.5px solid #cbd5e1;" onclick="toggleShowBlockedModelsUI()">👁️ Đang ẩn Model bị khóa/Free=0</button>
+          </div>
           <div class="kh-model-pills" id="khModelHealthPills"></div>
           <div style="font-size:11px;font-weight:700;color:#475569;margin-bottom:7px;">
-            🟢 Sống (200) &nbsp; 🟠 503 Quá tải &nbsp; 🟡 429 Phút (RPM) &nbsp; 🔴 429 Ngày (RPD) &nbsp; ⚪ Free=0 (Gói Free chưa mở) &nbsp; ❌ 403/404 Lỗi &nbsp; <i>(Bấm vào bất kỳ ô nào để xem mã lỗi gốc từ Google/Groq!)</i>
+            🟢 Sống (200) &nbsp; 🟡 429 Phút (RPM) &nbsp; 🔴 429 Ngày (RPD) &nbsp; 🟠 503 Quá tải tạm &nbsp; 🚫 Chặn Free (Project đòi Billing) &nbsp; <i>(Bấm vào bất kỳ ô nào để xem phản hồi gốc!)</i>
           </div>
           <div class="kh-matrix-wrap">
             <table class="kh-matrix-tbl">
@@ -1523,7 +1529,7 @@ let selectedPdfFile = null;
     6: '📥 Kéo thả <b>OLD STORY</b>',
     7: '📥 Kéo thả <b>PHONETICS</b>'
   };
-  const ELT_APP_VERSION = '4.3.0';
+  const ELT_APP_VERSION = '4.4.0';
   let eltDetectedNewVersion = '';
 
   const DEFAULT_V4_CHANGELOG = [
@@ -1765,6 +1771,33 @@ let selectedPdfFile = null;
   let khManageFilter = 'all';
   let khCurrentTab = 'matrix';
   let khIsProbingMatrix = false;
+  let khShowBlockedModels = false;
+
+  function getKnownModelFreeQuotaTag(modelId) {
+    const low = String(modelId || '').toLowerCase();
+    if (/gemma-?4/.test(low)) return '30 RPM • 14.4K RPD';
+    if (/gemma-?3/.test(low)) return '30 RPM • 14.4K RPD';
+    if (/3\.5-flash-lite|3\.1-flash-lite/.test(low)) return '15 RPM • 500 RPD';
+    if (/2\.5-flash-lite/.test(low)) return '10 RPM • 20 RPD';
+    if (/hydrogen|helium|3\.8-flash|3\.6-flash|gemini-3-flash/.test(low)) return '5 RPM • 20 RPD';
+    if (/2\.5-flash/.test(low)) return '5 RPM • 20 RPD';
+    return '';
+  }
+
+  function isModelUsableAcrossKeys(modelId, geminiList) {
+    if (!khLastCheckedAtVN) return true;
+    const anyProbed = geminiList.some(x => x.it.matrix && x.it.matrix[modelId]);
+    if (!anyProbed) return true;
+    return geminiList.some(x => {
+      const c = x.it.matrix && x.it.matrix[modelId];
+      return c && (c.status === 'ok' || c.status === 'rpm' || c.status === 'rpd' || c.status === '503');
+    });
+  }
+
+  function toggleShowBlockedModelsUI() {
+    khShowBlockedModels = !khShowBlockedModels;
+    renderAiKeyHubModal();
+  }
 
   function detectKeyVendor(k) {
     const s = String(k || '').trim();
@@ -6655,8 +6688,9 @@ function dedupCrossAndSortAllBoxes() {
     const isVisionOcr = /^OCR3_|^RESCAN_/i.test(String(excludeTaskId || ''));
     const eligible = isVisionOcr ? indexed.filter(k => k.vendor !== 'groq' && !k.key.startsWith('gsk_')) : indexed;
     if (!eligible.length) return [];
-    const alivePool = eligible.filter(k => k.status === 'ok' || k.status === 'idle');
-    const basePool = alivePool.length ? alivePool : eligible;
+    const usableOnly = eligible.filter(k => k.status !== 'no_free');
+    const alivePool = usableOnly.filter(k => k.status === 'ok' || k.status === 'idle');
+    const basePool = alivePool.length ? alivePool : (usableOnly.length ? usableOnly : eligible);
 
     const laneTag = preferredLane || (/^OCR3_|^RESCAN_/i.test(String(excludeTaskId || '')) ? 'ocr' : (/^REV_|#P|#IMG_/i.test(String(excludeTaskId || '')) ? 'compose' : ''));
     const laneMatched = laneTag ? basePool.filter(k => k.lane === laneTag) : [];
@@ -7627,13 +7661,18 @@ function dedupCrossAndSortAllBoxes() {
     }
 
     if (it.matrix && typeof it.matrix === 'object') {
-      const vals = KH_MATRIX_MODELS.map(m => it.matrix[m.id]).filter(Boolean);
+      const gemAll = apiKeysState.map((x, j) => ({ it: x, idx: j })).filter(x => x.it.vendor !== 'groq' && !x.it.key.startsWith('gsk_'));
+      const usableMs = KH_MATRIX_MODELS.filter(m => isModelUsableAcrossKeys(m.id, gemAll));
+      const refMs = usableMs.length ? usableMs : KH_MATRIX_MODELS;
+      const vals = refMs.map(m => it.matrix[m.id]).filter(Boolean);
+      const allVals = KH_MATRIX_MODELS.map(m => it.matrix[m.id]).filter(Boolean);
       const okCnt = vals.filter(v => v.status === 'ok').length;
-      if (okCnt > 0) return { cls: 'ok', pillCls: 'ok', dot: '🟢', short: okCnt + '/' + KH_MATRIX_MODELS.length, label: 'Sống (' + okCnt + '/' + KH_MATRIX_MODELS.length + ')' };
-      if (vals.some(v => v.status === '503')) return { cls: 's503', pillCls: 'warn', dot: '🟠', short: '503', label: '503 Quá tải' };
+      if (okCnt > 0) return { cls: 'ok', pillCls: 'ok', dot: '🟢', short: okCnt + '/' + refMs.length, label: 'Sống (' + okCnt + '/' + refMs.length + ' model dùng được)' };
+      if (allVals.length > 0 && allVals.every(v => v.status === 'no_free')) return { cls: 'err', pillCls: 'err', dot: '🚫', short: 'Chặn Free', label: '🚫 Project bị chặn Free' };
       if (vals.some(v => v.status === 'rpm')) return { cls: 'rpm', pillCls: 'warn', dot: '🟡', short: 'RPM', label: '429 Phút (RPM)' };
       if (vals.some(v => v.status === 'rpd')) return { cls: 'rpd', pillCls: 'err', dot: '🔴', short: 'RPD', label: '429 Ngày (RPD)' };
-      if (vals.length > 0) return { cls: 'err', pillCls: 'err', dot: '❌', short: vals[0].label || 'Lỗi', label: it.shortErr || ('Lỗi ' + (vals[0].code || '')) };
+      if (vals.some(v => v.status === '503')) return { cls: 's503', pillCls: 'warn', dot: '🟠', short: '503', label: '503 Quá tải tạm' };
+      if (allVals.length > 0) return { cls: 'err', pillCls: 'err', dot: '❌', short: allVals[0].label || 'Lỗi', label: it.shortErr || ('Lỗi ' + (allVals[0].code || '')) };
     }
     if (it.status === 'ok') return { cls: 'ok', pillCls: 'ok', dot: '🟢', short: (it.fastModel || 'OK').replace('gemini-', '').replace('-preview', ''), label: 'Sống (' + (it.latencyMs || 0) + 'ms)' };
     if (it.status === 'err') return { cls: 'err', pillCls: 'err', dot: '❌', short: 'Lỗi', label: it.shortErr || 'Lỗi Key' };
@@ -7771,26 +7810,42 @@ function dedupCrossAndSortAllBoxes() {
     const n = apiKeysState.length;
     const geminiList = apiKeysState.map((it, idx) => ({ it, idx })).filter(x => x.it.vendor !== 'groq' && !x.it.key.startsWith('gsk_'));
     const groqList = apiKeysState.map((it, idx) => ({ it, idx })).filter(x => x.it.vendor === 'groq' || x.it.key.startsWith('gsk_'));
-    const modelsArr = KH_MATRIX_MODELS.length ? KH_MATRIX_MODELS : [{ id: 'gemini-3-flash-preview', label: '3-Fl' }];
+    const allProbedModels = KH_MATRIX_MODELS.length ? KH_MATRIX_MODELS : [{ id: 'gemini-3-flash-preview', label: '3-Fl' }];
+    const usableModels = allProbedModels.filter(m => isModelUsableAcrossKeys(m.id, geminiList));
+    const hiddenBlockedCount = Math.max(0, allProbedModels.length - usableModels.length);
+    const modelsArr = (khShowBlockedModels || !usableModels.length) ? allProbedModels : usableModels;
+
+    const btnTogBlk = document.getElementById('btnKhToggleBlockedModels');
+    if (btnTogBlk) {
+      btnTogBlk.style.display = hiddenBlockedCount > 0 ? 'inline-flex' : 'none';
+      btnTogBlk.innerText = khShowBlockedModels
+        ? ('🙈 Ẩn ' + hiddenBlockedCount + ' Model bị khóa / Free=0')
+        : ('👁️ Hiện thêm ' + hiddenBlockedCount + ' Model bị khóa / Free=0');
+    }
 
     const soiLbl = document.getElementById('khSoiCountLabel');
-    if (soiLbl) soiLbl.innerText = geminiList.length + ' Gemini × ' + modelsArr.length + ' Model' + (groqList.length ? (' + ' + groqList.length + ' Groq') : '');
+    if (soiLbl) soiLbl.innerText = geminiList.length + ' Gemini + ' + groqList.length + ' Groq';
     const mgBadge = document.getElementById('khManageTotalBadge');
     if (mgBadge) mgBadge.innerText = String(n);
 
-    // 1. Dynamic Matrix Header
+    // 1. Dynamic Matrix Header (kèm Quota RPD ngay dưới tên Model!)
     const mHead = document.getElementById('khMatrixTableHead');
     if (mHead) {
       mHead.innerHTML = '<tr><th>Key &amp; Tài khoản Gmail</th>' +
-        modelsArr.map(m => '<th title="' + escCurHtml(m.id) + '">' + escCurHtml(m.label) + '</th>').join('') +
+        modelsArr.map(m => {
+          const qTag = getKnownModelFreeQuotaTag(m.id);
+          return '<th title="' + escCurHtml(m.id + (qTag ? (' — Hạn mức Free: ' + qTag) : '')) + '">' +
+            escCurHtml(m.label) + (qTag ? ('<div style="font-size:9.5px;font-weight:600;color:#93c5fd;">' + escCurHtml(qTag.split('•')[1]?.trim() || qTag) + '</div>') : '') + '</th>';
+        }).join('') +
         '<th>Sống</th></tr>';
     }
 
     const tsEl = document.getElementById('khMatrixTimestamp');
     if (tsEl) tsEl.innerText = khLastCheckedAtVN
-      ? ('🔬 Sức khỏe từng Model (Soi thật lúc ' + khLastCheckedAtVN + (khDiscoveredAllCount ? (' • Tự phát hiện ' + khDiscoveredAllCount + ' model từ Google') : '') + '):')
-      : ('🔬 Sức khỏe từng Model (Bấm "Soi Thật LIVE" để tự dò toàn bộ Model thật trên tài khoản Google & Groq):');
+      ? ('🔬 ' + usableModels.length + ' Model THỰC SỰ DÙNG ĐƯỢC (Soi thật lúc ' + khLastCheckedAtVN + (hiddenBlockedCount ? (' • Đã tự ẩn ' + hiddenBlockedCount + ' model không có quyền/Free=0') : '') + '):')
+      : ('🔬 Bấm "Soi Thật LIVE" để tự dò & lọc ra đúng các Model THỰC SỰ DÙNG ĐƯỢC:');
 
+    const eligibleKeyCount = geminiList.filter(x => x.it.status !== 'no_free').length || geminiList.length;
     const modelLiveCounts = {};
     modelsArr.forEach(m => { modelLiveCounts[m.id] = 0; });
     geminiList.forEach(({ it }) => {
@@ -7807,9 +7862,10 @@ function dedupCrossAndSortAllBoxes() {
     if (mPills) {
       const gPills = modelsArr.map(m => {
         const cnt = modelLiveCounts[m.id] || 0;
+        const qTag = getKnownModelFreeQuotaTag(m.id);
         const cls = cnt > 0 ? 'ok' : (khLastCheckedAtVN ? 'err' : '');
         const ico = cnt > 0 ? '✅' : (khLastCheckedAtVN ? '🔴' : '⚪');
-        return '<span class="kh-mpill ' + cls + '" title="' + escCurHtml(m.id) + '">' + ico + ' ' + escCurHtml(m.label) + ' (' + cnt + '/' + geminiList.length + ')</span>';
+        return '<span class="kh-mpill ' + cls + '" title="' + escCurHtml(m.id + (qTag ? (' • ' + qTag) : '')) + '">' + ico + ' ' + escCurHtml(m.label) + ' (' + cnt + '/' + eligibleKeyCount + (qTag ? (' • ' + qTag.split('•')[1]?.trim()) : '') + ')</span>';
       });
       if (groqList.length) {
         const gCls = groqLiveCnt > 0 ? 'ok' : (khLastCheckedAtVN ? 'err' : '');
@@ -7837,6 +7893,7 @@ function dedupCrossAndSortAllBoxes() {
             if (c.status === 'rpm') return '<td class="kh-cell-rpm kh-cell-clickable" ' + clickAttr + ' title="' + escCurHtml(c.err || '429 RPM') + '">🟡 RPM</td>';
             if (c.status === 'rpd') return '<td class="kh-cell-rpd kh-cell-clickable" ' + clickAttr + ' title="' + escCurHtml(c.err || '429 RPD') + '">🔴 RPD</td>';
             if (c.status === 'tier0') return '<td class="kh-cell-tier0 kh-cell-clickable" ' + clickAttr + ' title="' + escCurHtml(c.err || 'Free Tier limit=0') + '">⚪ Free=0</td>';
+            if (c.status === 'no_free') return '<td class="kh-cell-nofree kh-cell-clickable" ' + clickAttr + ' title="' + escCurHtml(c.err || 'Project bị chặn Free Tier') + '">🚫 Chặn Free</td>';
             if (c.status === '503') return '<td class="kh-cell-503 kh-cell-clickable" ' + clickAttr + ' title="' + escCurHtml(c.err || '503 Quá tải') + '">🟠 503</td>';
             return '<td class="kh-cell-err kh-cell-clickable" ' + clickAttr + ' title="' + escCurHtml(c.err || 'Lỗi') + '">❌ ' + escCurHtml(c.label || 'Lỗi') + '</td>';
           }).join('');
@@ -8075,11 +8132,17 @@ function dedupCrossAndSortAllBoxes() {
         it.shortErr = '';
       } else {
         const vals = Object.values(it.matrix || {});
+        const allNoFree = vals.length > 0 && vals.every(v => v.status === 'no_free');
         const has503 = vals.some(v => v.status === '503');
         const hasRpm = vals.some(v => v.status === 'rpm');
         const hasRpd = vals.some(v => v.status === 'rpd');
-        it.status = (has503 || hasRpm || hasRpd) ? 'warn' : 'err';
-        it.shortErr = has503 ? '503 Quá tải' : (hasRpm ? '429 RPM' : (hasRpd ? '429 RPD' : ('Lỗi ' + (vals[0]?.code || '403/404'))));
+        if (allNoFree) {
+          it.status = 'no_free';
+          it.shortErr = '🚫 Project bị chặn Free Tier';
+        } else {
+          it.status = (has503 || hasRpm || hasRpd) ? 'warn' : 'err';
+          it.shortErr = has503 ? '503 Quá tải' : (hasRpm ? '429 RPM' : (hasRpd ? '429 RPD' : ('Lỗi ' + (vals[0]?.code || '403/404'))));
+        }
       }
     });
 
@@ -8130,20 +8193,26 @@ function dedupCrossAndSortAllBoxes() {
     const geminiList = apiKeysState.filter(k => k.vendor !== 'groq' && !k.key.startsWith('gsk_'));
     const groqList = apiKeysState.filter(k => k.vendor === 'groq' || k.key.startsWith('gsk_'));
 
-    // Gom danh sách tất cả model Gemini/Gemma đã dò được + số key đang sống trên từng model
-    const gemOptions = KH_MATRIX_MODELS.map(m => {
-      let okCnt = 0, rpmCnt = 0, rpdCnt = 0, tier0Cnt = 0;
+    const gemWrapped = geminiList.map((it, idx) => ({ it, idx }));
+    const eligibleGemCnt = geminiList.filter(k => k.status !== 'no_free').length || geminiList.length;
+    const usableOnlyMs = KH_MATRIX_MODELS.filter(m => isModelUsableAcrossKeys(m.id, gemWrapped));
+    const sourceMsForDropdown = usableOnlyMs.length ? usableOnlyMs : KH_MATRIX_MODELS;
+
+    const gemOptions = sourceMsForDropdown.map(m => {
+      let okCnt = 0, rpmCnt = 0, rpdCnt = 0, s503Cnt = 0;
       geminiList.forEach(k => {
         const c = k.matrix && k.matrix[m.id];
         if (!c) return;
         if (c.status === 'ok') okCnt++;
         else if (c.status === 'rpm') rpmCnt++;
         else if (c.status === 'rpd') rpdCnt++;
-        else if (c.status === 'tier0') tier0Cnt++;
+        else if (c.status === '503') s503Cnt++;
       });
+      const qTag = getKnownModelFreeQuotaTag(m.id);
+      const qShort = qTag ? (' • ' + qTag.split('•')[1]?.trim()) : '';
       const tag = okCnt > 0
-        ? ('🟢 ' + m.id + ' (Sống ' + okCnt + '/' + geminiList.length + ')')
-        : (rpmCnt > 0 ? ('🟡 ' + m.id + ' (RPM)') : (rpdCnt > 0 ? ('🔴 ' + m.id + ' (RPD)') : (tier0Cnt > 0 ? ('⚪ ' + m.id + ' (Free=0)') : ('⚪ ' + m.id))));
+        ? ('🟢 ' + m.id + ' (Sống ' + okCnt + '/' + eligibleGemCnt + qShort + ')')
+        : (rpmCnt > 0 ? ('🟡 ' + m.id + ' (RPM' + qShort + ')') : (rpdCnt > 0 ? ('🔴 ' + m.id + ' (Hết RPD)') : (s503Cnt > 0 ? ('🟠 ' + m.id + ' (503)') : ('⚪ ' + m.id + qShort))));
       return { val: m.id, text: tag, okCnt, isGemma: /^gemma/i.test(m.id) };
     }).sort((a, b) => (b.okCnt - a.okCnt));
 
@@ -8264,6 +8333,9 @@ function dedupCrossAndSortAllBoxes() {
       return { status: 'ok', code: 200, label: 'Sống', endpoint: ep, latencyMs: elapsedMs, err: '' };
     }
     const errMsg = (data.error && data.error.message) ? String(data.error.message) : (bodyText ? String(bodyText).slice(0, 220) : ('HTTP ' + httpStatus));
+    if (/free\s*tier\s*is\s*not\s*available|set\s*up\s*billing\s*to\s*upgrade/i.test(errMsg)) {
+      return { status: 'no_free', code: httpStatus || 503, label: 'Chặn Free', endpoint: ep, latencyMs: elapsedMs, err: errMsg.slice(0, 220) };
+    }
     if (httpStatus === 503 || /overloaded|unavailable|temporarily|high demand/i.test(errMsg)) {
       return { status: '503', code: 503, label: '503', endpoint: ep, latencyMs: elapsedMs, err: errMsg.slice(0, 220) };
     }
@@ -8375,7 +8447,7 @@ function dedupCrossAndSortAllBoxes() {
           if (/reported as leaked|leaked/i.test(sampleErr.err)) tip = ' ➔ <b>Google đã KHÓA Key này do bị lộ công khai (leaked)! Hãy vào AI Studio xóa key này và tạo key mới (không chụp ảnh hay đẩy key lên GitHub).</b>';
           else if (/API_KEY_INVALID|API key not valid/i.test(sampleErr.err)) tip = ' ➔ <b>Key sai cú pháp hoặc đã bị xóa trên Google AI Studio.</b>';
           else if (/has not been used|disabled|SERVICE_BLOCKED|PERMISSION_DENIED/i.test(sampleErr.err)) tip = ' ➔ <b>Project Google Cloud của key này chưa bật Generative Language API / Vertex AI API, hoặc key bị giới hạn quyền.</b>';
-          else if (/billing|enable billing/i.test(sampleErr.err)) tip = ' ➔ <b>Cổng này yêu cầu bật Billing (hãy kiểm tra lại key AI Studio Free Tier).</b>';
+          else if (/free\s*tier\s*is\s*not\s*available|billing|enable billing/i.test(sampleErr.err)) tip = ' ➔ <b>Project này bị Google khóa Free Tier (đòi Billing)! Hãy tạo dự án mới bằng nút "+ Create project" ngay trong AI Studio hoặc bấm 🧹 Xóa Key Lỗi để loại khỏi dàn Free.</b>';
           hardErrs.push('<b>#' + (idx + 1) + ' (' + escCurHtml(it.gmail || it.masked) + ' • ' + escCurHtml(sampleErr.endpoint || '') + ')</b>: HTTP ' + sampleErr.code + ' — <code>' + escCurHtml(sampleErr.err) + '</code>' + tip);
         }
       }
@@ -8430,10 +8502,19 @@ function dedupCrossAndSortAllBoxes() {
     // BƯỚC 2: Dựng danh sách ALL Models (tối đa 14 model thật — KHÔNG bỏ sót 4-Hydro, Helium, 3.8, 3.6, 3.5-Lite, 3.1-Lite, Gemma-4!)
     const discArr = Array.from(discoveredSet);
     const ranked = v43RankModelsClient(discArr.length ? discArr : V43_FALLBACK_MODELS);
+    const gemOnly = ranked.filter(m => !/^gemma/i.test(m));
+    const gmaOnly = ranked.filter(m => /^gemma/i.test(m));
     const pickedModels = [];
     const seenLabels = new Set();
-    ranked.forEach(m => {
-      if (pickedModels.length >= 14) return;
+    gemOnly.forEach(m => {
+      if (pickedModels.length >= 15) return;
+      const lb = v43FormatShortModelLabel(m);
+      if (seenLabels.has(lb)) return;
+      seenLabels.add(lb);
+      pickedModels.push(m);
+    });
+    gmaOnly.forEach(m => {
+      if (pickedModels.length >= 18) return;
       const lb = v43FormatShortModelLabel(m);
       if (seenLabels.has(lb)) return;
       seenLabels.add(lb);

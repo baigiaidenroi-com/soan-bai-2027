@@ -7,7 +7,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "4.2.0",
+  VERSION: "4.3.0",
   DEFAULT_ROOT_FOLDER_ID: "",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
@@ -396,7 +396,7 @@ function rankGeminiModels_(modelNames, includeGemma) {
   (modelNames || []).forEach(function(raw) {
     var n = String(raw || "").replace(/^models\//, "").trim();
     if (!n || seen[n] || excluded.test(n)) return;
-    var isGem = /^gemini/i.test(n);
+    var isGem = /^(?:gemini|helium|hydrogen|carbon|neon|argon)/i.test(n);
     var isGemma = Boolean(includeGemma) && /^gemma-?(?:3|4)/i.test(n);
     if (!isGem && !isGemma) return;
     seen[n] = true;
@@ -1938,9 +1938,11 @@ function handleOcrVisionPageMicroBatch_(payload) {
     var reqMeta = pages.map(function(pg, i) {
       var kObj = liveKeys[(batchIndex * 3 + microIndex + i) % liveKeys.length];
       var isV = kObj.key.indexOf("AQ.") === 0;
+      var ocrModelPicked = String(payload.preferredModel || "").trim();
+      if (ocrModelPicked && ocrModelPicked.indexOf("groq:") === 0) ocrModelPicked = "";
       return {
-        kObj: kObj,
-        model: kObj.fastModel || "gemini-3-flash-preview",
+        kObj: ocrModelPicked ? { key: kObj.key, uiIndex: kObj.uiIndex, fastModel: ocrModelPicked, endpointType: kObj.endpointType } : kObj,
+        model: ocrModelPicked || kObj.fastModel || "gemini-3-flash-preview",
         endpoint: kObj.endpointType || "aistudio",
         uiIndex: (typeof kObj.uiIndex === "number") ? kObj.uiIndex : ((batchIndex * 3 + microIndex + i) % liveKeys.length)
       };
@@ -3541,6 +3543,16 @@ function callGeminiWithRotation_(apiKeysInput, tier, promptText, maxTokens, opts
   var groqKeyObjs = allKeyObjs.filter(function(x) { return x.key.indexOf("gsk_") === 0; });
   var keyObjs = allKeyObjs.filter(function(x) { return x.key.indexOf("gsk_") !== 0; });
   if (!keyObjs.length && !groqKeyObjs.length) throw new Error("Chưa có API Key (Gemini hoặc Groq)! Hãy mở 🔑 AI Key Hub để thêm.");
+  var forcedPrefModel = String(opts.preferredModel || "").trim();
+  if (forcedPrefModel && forcedPrefModel.indexOf("groq:") === 0 && groqKeyObjs.length && !opts.geminiOnly) {
+    var exactGroqM = forcedPrefModel.slice(5).trim();
+    try {
+      var pinnedGroq = groqKeyObjs.map(function(g) { return { key: g.key, uiIndex: g.uiIndex, fastModel: exactGroqM || g.fastModel }; });
+      return callGroqWithRotation_(pinnedGroq, promptText, maxTokens || 8192, (typeof opts.temperature === "number") ? opts.temperature : 0.3);
+    } catch (eGroqPref) {
+      if (!keyObjs.length) throw eGroqPref;
+    }
+  }
   var errorsSummary = [];
   var temp = (typeof opts.temperature === "number") ? opts.temperature : ((tier === "deep") ? 0.45 : 0.2);
   var outTokens = maxTokens || 8192;
@@ -3583,6 +3595,9 @@ function callGeminiWithRotation_(apiKeysInput, tier, promptText, maxTokens, opts
       ? [keyFast, keyDeep].concat(liveRanked.fastCandidates.slice(0, 3))
       : [primaryModel, keyFast, keyDeep].concat(liveRanked.deepCandidates.slice(0, 2), liveRanked.fastCandidates.slice(0, 2));
     var modelTries = [];
+    if (forcedPrefModel && forcedPrefModel.indexOf("groq:") !== 0) {
+      modelTries.push(forcedPrefModel);
+    }
     rawCandidates.forEach(function(m) {
       if (!m || modelTries.indexOf(m) !== -1) return;
       if (cache.get("ELT_V2_DEAD_MODEL_" + m)) return;
@@ -3590,7 +3605,7 @@ function callGeminiWithRotation_(apiKeysInput, tier, promptText, maxTokens, opts
       modelTries.push(m);
     });
     if (!modelTries.length && primaryModel) modelTries.push(primaryModel);
-    if (fastFail && modelTries.length > 2) modelTries = modelTries.slice(0, 2);
+    if (fastFail && modelTries.length > 3) modelTries = modelTries.slice(0, 3);
     var epOrder = [];
     if (epType) epOrder.push(epType);
     if (!fastFail || !kObj.endpointType) {
@@ -4345,8 +4360,9 @@ function handleRunStage5SinglePart_(payload) {
 
   var apiKeys = payload.apiKeys || [];
   var fastFb = Boolean(payload.forceFastFallback);
-  var stdOpts = { fastFail: true, preferStableFast: fastFb, noThink: fastFb, maxTotalMs: 55000 };
-  var imgSubOpts = { fastFail: true, preferStableFast: fastFb, noThink: fastFb, noContinue: true, maxTotalMs: 42000 };
+  var s5Pref = String(payload.preferredModel || "").trim();
+  var stdOpts = { fastFail: true, preferStableFast: fastFb, noThink: fastFb, maxTotalMs: 55000, preferredModel: s5Pref };
+  var imgSubOpts = { fastFail: true, preferStableFast: fastFb, noThink: fastFb, noContinue: true, maxTotalMs: 42000, preferredModel: s5Pref };
   var aiRes = null, finalText = "", storySaved = false, tStartAll = Date.now();
   if (partNum === 6) {
     var inv6 = extractPlainInventoryP123_(p1Txt, p2Txt, p3Txt, ctx.lockedWf, ctx.lockedPrep, ctx.lockedVoc);
@@ -4529,7 +4545,7 @@ function handleRerunStage5ImagePromptOnly_(payload) {
   };
   var apiKeys = payload.apiKeys || [];
   var fastFb = Boolean(payload.forceFastFallback);
-  var imgCallOpts = { fastFail: true, preferStableFast: fastFb, noThink: fastFb, noContinue: true, maxTotalMs: 42000 };
+  var imgCallOpts = { fastFail: true, preferStableFast: fastFb, noThink: fastFb, noContinue: true, maxTotalMs: 42000, preferredModel: String(payload.preferredModel || "").trim() };
   var t0 = Date.now(), aiRes = null, promptOnly = "", targetSub = "";
   if (partNum === 6) {
     var inv6 = extractPlainInventoryP123_(p1Txt, p2Txt, p3Txt, ctx.lockedWf, ctx.lockedPrep, ctx.lockedVoc);
@@ -5424,7 +5440,7 @@ function handleExtractCandidatesDirectAi_(payload) {
   selectedTypes.forEach(function(typ, idxT) {
     var prompt = buildDirectExtractPromptV4_(typ, f.gradeCode, f.safeUnit, gCfg.targetCeiling, radarTxt, ocrTxt, mustTxt, doneTxt, wfSrcTxt);
     var resAi = callGeminiWithRotation_(shiftApiKeysForSubCall_(apiKeys, idxT), "fast", prompt, 16384, {
-      fastFail: true, noThink: true, preferStableFast: true, temperature: 0.2, maxTotalMs: 55000
+      fastFail: true, noThink: true, preferStableFast: true, temperature: 0.2, maxTotalMs: 55000, preferredModel: String(payload.preferredModel || "").trim()
     });
     var cleanText = sanitizeNlmCandidateTextServer_(resAi.text || "");
     var saved = upsertTextFile_(f.cand1A, prefix + "CANDIDATES_" + typ.toUpperCase() + ".txt", cleanText);
@@ -5565,7 +5581,7 @@ function handleRunReviewModuleAi_(payload) {
       : ("=== TÀI LIỆU NGUỒN ===\n(Soạn chuẩn bám sát chương trình SGK tiếng Anh " + f.gradeCode + " hiện hành tại TP.HCM — chủ đề: " + reviewName + ")"));
 
   var aiRes = callGeminiWithRotation_(payload.apiKeys || [], "deep", prompt, 16384, {
-    fastFail: true, maxTotalMs: 58000
+    fastFail: true, maxTotalMs: 58000, preferredModel: String(payload.preferredModel || "").trim()
   });
   var finalTxt = sanitizeStage5TextG2_(7, aiRes.text || "");
   var saved = upsertTextFile_(f.outRev, prefix + "REVIEW_" + modKey.toUpperCase() + ".txt", finalTxt);
@@ -5976,14 +5992,14 @@ function handleProbeKeyModelMatrix_(payload) {
     var picked = [];
     var seenShort = {};
     geminiText.forEach(function(m) {
-      if (picked.length >= 7) return;
+      if (picked.length >= 11) return;
       var sl = formatShortModelLabel_(m);
       if (seenShort[sl]) return;
       seenShort[sl] = true;
       picked.push(m);
     });
     gemmaText.forEach(function(m) {
-      if (picked.length >= 9) return;
+      if (picked.length >= 14) return;
       var sl = formatShortModelLabel_(m);
       if (seenShort[sl]) return;
       seenShort[sl] = true;

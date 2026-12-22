@@ -1,14 +1,12 @@
 {
-    "version":  "4.2.0",
+    "version":  "4.3.0",
     "autoReloadWhenIdle":  true,
-    "note":  "V4.2.0: Fix triệt để lỗi 403 oan trên Key AQ. AI Studio + Tự dò 100% Model thật (Gemini 4/3.8/3.6/3.5-Lite/3.1-Lite/Gemma-4) + Hỗ trợ GROQ (gsk_) + 1 Khung dán lộn xộn siêu thông minh + .bat tự quét kế thừa Token 1-Click",
+    "note":  "V4.3.0: Soi LIVE trực tiếp từ trình duyệt (tự dò tới 14 Model thật: Gemini 4 Hydro, Helium, 3.8/3.6/3.5-Lite/3.1-Lite, Gemma-4 + Groq) + Menu chọn Model Xịn ngay tại OCR, Bóc 3 List, 10 Parts \u0026 Ôn Tập + Tự chẩn đoán nguyên nhân gốc 403/leaked",
     "changelog":  [
-                      "🔥 SỬA LỖI GỐC 403 OAN TRÊN KEY AQ. MỚI: Key AQ. tạo trên Google AI Studio giờ tự nhận diện đúng endpoint generativelanguage.googleapis.com (AI Studio) trước, chỉ rẽ sang Vertex khi cần — không còn báo đỏ 403 sai nữa!",
-                      "🔬 TỰ DÒ TOÀN BỘ MODEL THẬT (ALL MODELS LIVE): Tự động gọi GET /v1beta/models lấy đúng các model thật trên tài khoản Google hiện tại (Gemini 4 Hydrogen, Helium, 3.8 Flash, 3.6 Flash, 3.5 Flash Lite, 3.1 Flash Lite, 3 Flash, 2.5 Lite, Gemma 4...) + phân biệt rõ Free=0, 429 RPM, 429 RPD, 503, 200 OK.",
-                      "⚡ HỖ TRỢ FULL KEY GROQ (gsk_...) + 1 KHUNG DÁN LỘN XỘN SIÊU THÔNG MINH: Dán hỗn hợp Gmail + Gemini AQ./AIza + Groq gsk_ vào 1 ô duy nhất — tự cắt, tự ghép Gmail, tự phân loại hãng \u0026 hỗ trợ Groq làm động cơ dự phòng thật!",
-                      "🩺 KIỂM CHỨNG RAW HTTP TRỰC TIẾP: Bấm bất kỳ ô nào trên Ma Trận hoặc nút 🩺 để xem mã HTTP \u0026 phản hồi gốc trực tiếp từ Google/Groq.",
-                      "🚀 1_CLICK_DAY_LEN_GITHUB.bat tự động quét kế thừa file cấu hình ở thư mục cũ \u0026 lưu vĩnh viễn vào Windows Profile — không bao giờ bắt nhập lại Link Repo hay Token!"
+                      "🔬 SOI THẬT LIVE TRỰC TIẾP TỪ TRÌNH DUYỆT (KHÔNG PHỤ THUỘC BẢN GAS CŨ): Tự gọi GET /v1beta/models quét tới 14 Model thật (Gemini 4 Hydrogen, Helium, 3.8 Flash, 3.6 Flash, 3.5-Lite, 3.1-Lite, 3-Flash, 2.5-Lite, Gemma 4 31B/26B + Groq) và hiện nguyên văn lý do gốc từ Google nếu có Key bị 403/leaked!",
+                      "🧠 BỔ SUNG MENU CHỌN MODEL XỊN NGAY TẠI 4 ĐIỂM CHẠY AI TRONG APP: (1) 👁️ Model OCR Vision • (2) 🧠 Model Bóc 3 List • (3) 🧠 Model 10 Parts (Grammar P7, Phonetics P8, Story P10, Image Prompt P6) • (4) 🧠 Model Ôn Tập — tự xếp Model đang 🟢 Sống lên đầu bảng!",
+                      "🩺 Tự động cảnh báo ngay trên giao diện nếu Backend Code.gs trên Apps Script chưa bấm Triển khai phiên bản mới để tránh lệch bản."
                   ],
-    "buildId":  "20261222_130546",
-    "updatedAtVN":  "22/12/2026 13:05:46"
+    "buildId":  "20261222_133309",
+    "updatedAtVN":  "22/12/2026 13:33:09"
 }

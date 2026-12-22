@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="ELT Studio V3">
   <link rel="manifest" href="./manifest.json">
-  <title>ELT Studio 2027 V4.2 — AI Key Hub LIVE All-Models + Groq</title>
+  <title>ELT Studio 2027 V4.3 — Soi LIVE Trực Tiếp &amp; Chọn Model Xịn</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -497,6 +497,25 @@
       font-family:ui-monospace,Consolas,monospace; font-size:11px; line-height:1.5;
       max-height:185px; overflow-y:auto; white-space:pre-wrap; word-break:break-word;
     }
+
+    /* V4.3: INLINE MODEL SELECTORS (CHỌN MODEL XỊN) + AUTO ERROR EXPLAINER */
+    .model-pick-wrap {
+      display:inline-flex; align-items:center; gap:5px; padding:3px 8px;
+      border-radius:8px; background:#1e293b; border:1.5px solid #38bdf8;
+      color:#f8fafc; font-size:11.5px; font-weight:800;
+    }
+    .model-pick-wrap.light { background:#eff6ff; border-color:#2563eb; color:#1e3a8a; }
+    .model-pick-wrap.purple { background:#f5f3ff; border-color:#7c3aed; color:#5b21b6; }
+    .model-pick-sel {
+      padding:3px 7px; border-radius:6px; border:1px solid #94a3b8;
+      background:#ffffff; color:#0f172a; font-size:11.5px; font-weight:800;
+      cursor:pointer; max-width:235px;
+    }
+    .kh-err-auto-banner {
+      display:none; margin-top:8px; padding:9px 12px; border-radius:9px;
+      background:#fef2f2; border:1.5px solid #ef4444; color:#991b1b;
+      font-size:11.5px; line-height:1.55;
+    }
   </style></head>
 <body>
 <div id="toastBox"></div>
@@ -513,7 +532,7 @@
     <div class="row-between">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <strong style="font-size:15px;color:#38bdf8;">🚀 ELT STUDIO 2027</strong>
-        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 9px;border-radius:999px;font-size:10.5px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm để xem có gì mới & kiểm tra cập nhật">V4.2.0</span>
+        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 9px;border-radius:999px;font-size:10.5px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm để xem có gì mới & kiểm tra cập nhật">V4.3.0</span>
         <span id="stickyActiveJobBadge" style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:800;">Sẵn sàng</span>
         <span id="stickyLiveMsg" style="font-size:11px;color:#cbd5e1;">Chạy 100% trực tiếp 18+ Gemini API Keys (AQ. &amp; AIza) — Không cần NotebookLM</span>
       </div>
@@ -562,7 +581,7 @@
       <div class="settings-modal-hdr">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <strong style="font-size:15px;color:#38bdf8;">⚙️ TRUNG TÂM CÀI ĐẶT &amp; KỸ THUẬT — ELT STUDIO 2027</strong>
-          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V4.2.0 • All-Models + Groq</span>
+          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V4.3.0 • Direct LIVE + Chọn Model</span>
         </div>
         <button type="button" class="btn btn-danger btn-sm" onclick="closeSettingsModal()">✖ Đóng (ESC)</button>
       </div>
@@ -669,7 +688,7 @@
         <div class="st-pane" id="stPane_updates">
           <div class="row-between" style="padding:11px 14px;background:#eff6ff;border:1.5px solid #93c5fd;border-radius:10px;">
             <div>
-              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V4.2.0</span></strong>
+              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V4.3.0</span></strong>
               <div id="stCurBuildMeta" style="font-size:11.5px;color:#475569;margin-top:2px;">Cơ chế Auto-Updater: Tự kiểm tra GitHub/Vercel mỗi 30 giây &amp; tự cập nhật tức thì khi rảnh, kèm popup báo Có Gì Mới.</div>
             </div>
             <div style="display:flex;gap:6px;">
@@ -783,7 +802,7 @@
   <div class="modal-backdrop-v4" id="aiKeyHubModalBackdrop" onclick="if(event.target===this) closeAiKeyHubModal()">
     <div class="keyhub-modal-box">
       <div class="keyhub-hdr">
-        <strong style="font-size:16px;color:#0f172a;">🔑 AI Key Hub V4.2 — Ma Trận Sống/Chết LIVE (All Models + Groq)</strong>
+        <strong style="font-size:16px;color:#0f172a;">🔑 AI Key Hub V4.3 — Soi LIVE Trực Tiếp (All Models + Groq)</strong>
         <button type="button" class="keyhub-close-btn" onclick="closeAiKeyHubModal()" title="Đóng (ESC)">✕</button>
       </div>
       <div class="keyhub-body">
@@ -818,6 +837,7 @@
               <tfoot id="khMatrixTableFoot"></tfoot>
             </table>
           </div>
+          <div id="khAutoErrorBanner" class="kh-err-auto-banner"></div>
           <div id="khRawDiagBox" class="kh-raw-diag-box"></div>
         </div>
 
@@ -969,7 +989,8 @@
           <strong id="pipelineStatusTitle" style="color:#fde047;font-size:13px;">⚡ Sẵn sàng: Chọn Khối Lớp, nạp nguồn rồi bấm Khởi Chạy</strong>
           <div id="pipelineStatusSub" style="font-size:11.5px;color:#cbd5e1;">OCR 3 Tầng ≤15tr/mẻ ➔ Lưu Checkpoint 0B ➔ Chạy thẳng 18 Key Gemini AI (Không dùng NotebookLM)</div>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <span class="model-pick-wrap" title="Chọn Model Vision đọc ảnh, bảng biểu và gạch chân <u>">👁️ Model OCR: <select id="selModel_ocr" class="model-pick-sel" onchange="onTaskModelSelected('ocr',this.value)"></select></span>
           <button class="btn btn-warn" id="btnResumeChunk" onclick="startStage2Pipeline(true)">♻️ Resume Phần Thiếu</button>
           <button class="btn btn-success" id="btnStartPipeline" style="padding:8px 15px;font-size:12.5px;" onclick="startStage2Pipeline(false)">🚀 BẮT ĐẦU OCR 3 TẦNG &amp; LƯU DRIVE</button>
         </div>
@@ -986,7 +1007,10 @@
         <label style="margin:0;display:inline-flex;align-items:center;gap:4px;cursor:pointer;"><input type="checkbox" id="chkDirectPrep" checked> 2️⃣ Prep &amp; Phr.V</label>
         <label style="margin:0;display:inline-flex;align-items:center;gap:4px;cursor:pointer;"><input type="checkbox" id="chkDirectVocab" checked> 3️⃣ Vocabulary</label>
       </div>
-      <button type="button" class="btn btn-success" id="btnRunDirectAi1A" onclick="runDirectAiExtractionV4()">⚡ AI BÓC CÁC PHẦN ĐÃ CHỌN ➔ BƯỚC 4</button>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
+        <span class="model-pick-wrap light" title="Chọn Model xịn để bóc Word Form, Prep và Vocabulary">🧠 Model Bóc: <select id="selModel_extract" class="model-pick-sel" onchange="onTaskModelSelected('extract',this.value)"></select></span>
+        <button type="button" class="btn btn-success" id="btnRunDirectAi1A" onclick="runDirectAiExtractionV4()">⚡ AI BÓC CÁC PHẦN ĐÃ CHỌN ➔ BƯỚC 4</button>
+      </div>
     </div>
   </div>
 
@@ -1275,7 +1299,8 @@
           P1–P3: Bảng Chuẩn • P4–P5: Mindmap Tree A/B • P6: 3 Image Prompts • P7: Grammar • P8–P9: Phonetics + Self-Check • P10: Story 8A/8B + Comic
         </div>
       </div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+        <span class="model-pick-wrap purple" title="Chọn Model Xịn chạy 10 Parts (Ngữ pháp P7, Phát âm P8, Truyện P10, Image Prompt P6)">🧠 Model 10 Parts: <select id="selModel_stage5" class="model-pick-sel" onchange="onTaskModelSelected('stage5',this.value)"></select></span>
         <button class="btn btn-success" id="btnRunAuto8Parts" onclick="runStage5AutoAll(false)">🚀 Chạy Auto Part 1 ➔ 10</button>
         <button class="btn btn-primary" onclick="confirmAndForceRerunStage5All()" title="Chạy lại mới hoàn toàn cả 10 Parts và ghi đè file cũ trong 2A">🔄 Chạy Lại FULL 1 ➔ 10 (Ghi Đè)</button>
         <button class="btn btn-warn" id="btnStopAuto8" style="display:none;" onclick="requestStopStage5Auto()">⏹ Dừng Sau Part Này</button>
@@ -1389,7 +1414,8 @@
           <strong id="revLiveStatusText" style="color:#fde047;font-size:13px;">⚡ Sẵn sàng biên soạn Bộ Ôn Tập (Xoay 18 API Key AQ. &amp; AIza)</strong>
           <div id="revLiveStatusSub" style="font-size:11.5px;color:#cbd5e1;">Mỗi chuyên đề tự tách rành mạch: Phần Học Sinh sạch 100% + Phần Đáp Án &amp; Giải Thích chi tiết.</div>
         </div>
-        <div style="display:flex;gap:7px;flex-wrap:wrap;">
+        <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
+          <span class="model-pick-wrap" title="Chọn Model Xịn biên soạn Đề cương & Bộ đề Ôn Tập">🧠 Model Ôn Tập: <select id="selModel_review" class="model-pick-sel" onchange="onTaskModelSelected('review',this.value)"></select></span>
           <button type="button" class="btn btn-success" id="btnRunReviewSelected" onclick="runSelectedReviewModulesUI()">🚀 AI BIÊN SOẠN CHUYÊN ĐỀ ĐÃ CHỌN</button>
           <button type="button" class="btn btn-purple" id="btnExportReviewWord" onclick="exportReviewWordDocxUI()">📄 XUẤT WORD ÔN TẬP (HS + GV)</button>
         </div>
@@ -1497,7 +1523,7 @@ let selectedPdfFile = null;
     6: '📥 Kéo thả <b>OLD STORY</b>',
     7: '📥 Kéo thả <b>PHONETICS</b>'
   };
-  const ELT_APP_VERSION = '4.2.0';
+  const ELT_APP_VERSION = '4.3.0';
   let eltDetectedNewVersion = '';
 
   const DEFAULT_V4_CHANGELOG = [
@@ -2028,6 +2054,7 @@ let selectedPdfFile = null;
     }).join('');
     renderOcrLiveKeyBar();
     renderTopLiveKeyStrip();
+    renderAllTaskModelSelectors();
     if (document.getElementById('aiKeyHubModalBackdrop')?.classList.contains('open')) renderAiKeyHubModal();
   }
   function applyKeyProbe(t, r) {
@@ -2246,10 +2273,14 @@ function buildGradeBindSelectHtml(workerKey, nbId) {
           const dInp = document.getElementById('driveFolderUrlInput');
           if (dInp) { dInp.value = res.rootFolderUrl; saveDriveUrl(res.rootFolderUrl); }
         }
-        if (dot) dot.innerText = res.driveApiOcrReady ? 'GAS✓' : '⚠️Drive';
+        const gasOld = String(res.version || '') !== ELT_APP_VERSION;
+        if (dot) dot.innerText = !res.driveApiOcrReady ? '⚠️Drive' : (gasOld ? ('⚠️GAS ' + res.version) : 'GAS✓');
         if (box) {
-          box.innerHTML = '✅ <b>Code.gs V' + res.version + '</b> • ' + (res.driveApiOcrReady ? '<b style="color:#059669;">OCR OK✓</b>' : '<b style="color:#dc2626;">Thiếu Drive API!</b>') +
-            '<br><a href="' + res.rootFolderUrl + '" target="_blank" style="color:#1d4ed8;font-weight:700;">📂 Thư Mục Drive 2027 ↗</a> • <a href="' + res.sheetUrl + '" target="_blank" style="color:#059669;font-weight:700;">📊 Bảng Theo Dõi Sheets ↗</a>';
+          const verWarn = gasOld
+            ? ('<div style="margin-top:6px;padding:6px 8px;background:#fef9c3;border:1px solid #f59e0b;border-radius:6px;color:#92400e;font-weight:700;font-size:11.5px;">⚠️ Backend Code.gs trên Apps Script đang ở bản cũ <b>V' + escCurHtml(res.version) + '</b> (Web đang ở <b>V' + ELT_APP_VERSION + '</b>). Hãy dán Code.gs V' + ELT_APP_VERSION + ' rồi bấm <b>Triển khai ➔ Quản lý các bản triển khai ➔ ✏️ ➔ Phiên bản mới ➔ Triển khai</b>!</div>')
+            : '';
+          box.innerHTML = '✅ <b>Code.gs V' + escCurHtml(res.version) + '</b> • ' + (res.driveApiOcrReady ? '<b style="color:#059669;">OCR OK✓</b>' : '<b style="color:#dc2626;">Thiếu Drive API!</b>') +
+            '<br><a href="' + res.rootFolderUrl + '" target="_blank" style="color:#1d4ed8;font-weight:700;">📂 Thư Mục Drive 2027 ↗</a> • <a href="' + res.sheetUrl + '" target="_blank" style="color:#059669;font-weight:700;">📊 Bảng Theo Dõi Sheets ↗</a>' + verWarn;
         }
         if (isManualClick) {
           showToast('✅ Đã kết nối sạch vào Google Apps Script V' + res.version + ' & Drive 2027!', 'success');
@@ -3503,6 +3534,7 @@ async function parseDocxOrderedTextAndImages(arrayBuf) {
           batchIndex,
           microIndex: microLabelIdx,
           pages: payloadPages,
+          preferredModel: getSelectedTaskModel('ocr'),
           apiKeys: keysPayload
         }, 80000);
         if (resp?.status !== 'success') throw new Error(resp?.message || 'Lỗi micro-batch OCR');
@@ -6391,6 +6423,7 @@ function dedupCrossAndSortAllBoxes() {
         try {
           const res = await callBackendWithTimeout({
             action:'rerunStage5ImagePromptOnly', jobKey:myJobKey, partNum, subTarget: normSub,
+            preferredModel: getSelectedTaskModel('stage5'),
             apiKeys:keys, forceFastFallback: attempt >= 2
           }, attempt === 1 ? 65000 : 55000);
           if (res?.status !== 'success') throw new Error(res?.message || ('Lỗi chạy lại ' + lbl));
@@ -6704,6 +6737,7 @@ function dedupCrossAndSortAllBoxes() {
       try {
         const res = await callBackendWithTimeout({
           action:'runStage5SinglePart', jobKey:myJobKey, partNum,
+          preferredModel: getSelectedTaskModel('stage5'),
           apiKeys:keys, forceFastFallback: attempt >= 2
         }, timeoutMs);
         if (res?.status !== 'success') throw new Error(res?.message || ('Lỗi Part ' + partNum));
@@ -7232,6 +7266,7 @@ function dedupCrossAndSortAllBoxes() {
         action: 'extractCandidatesDirectAi',
         jobKey, gradeCode, unitName, driveFolderUrl,
         selectedTypes,
+        preferredModel: getSelectedTaskModel('extract'),
         apiKeys: keys
       }, 150000);
       if (res?.status !== 'success') throw new Error(res?.message || 'Lỗi AI bóc danh sách');
@@ -7480,6 +7515,7 @@ function dedupCrossAndSortAllBoxes() {
         inlineSourceText: document.getElementById('revInlineSourceBox')?.value || '',
         extraInstruction: document.getElementById('revExtraInstructionInput')?.value || '',
         driveFolderUrl: cleanDriveFolderUrlInput(document.getElementById('driveFolderUrlInput')?.value || ''),
+        preferredModel: getSelectedTaskModel('review'),
         apiKeys: keys
       }, 95000);
       if (res?.status !== 'success') throw new Error(res?.message || 'Lỗi biên soạn chuyên đề');
@@ -7706,16 +7742,26 @@ function dedupCrossAndSortAllBoxes() {
     const it = apiKeysState[idx];
     if (!it) return;
     const box = document.getElementById(khCurrentTab === 'manage' ? 'khManageDiagBox' : 'khRawDiagBox');
-    if (box) { box.style.display = 'block'; box.innerText = '🩺 Đang gọi trực tiếp API thật kiểm chứng Key #' + (idx + 1) + ' (' + (it.gmail || it.masked) + ')...'; }
+    if (box) { box.style.display = 'block'; box.innerText = '🩺 Đang gọi TRỰC TIẾP Google/Groq từ trình duyệt kiểm chứng Key #' + (idx + 1) + ' (' + (it.gmail || it.masked) + ')...'; }
     try {
-      const res = await callBackendWithTimeout({ action: 'diagnoseSingleKeyRaw', key: it.key }, 45000);
-      if (res?.status !== 'success') throw new Error(res?.message || 'Lỗi kiểm chứng');
-      const lines = ['=== KẾT QUẢ KIỂM CHỨNG THẬT (RAW HTTP) — Key #' + (idx + 1) + ' (' + (it.gmail || it.masked) + ') lúc ' + (res.checkedAtVN || '') + ' ==='];
-      (res.checks || []).forEach(c => {
-        lines.push('• [' + c.endpoint + '] ➔ HTTP ' + c.httpCode + ' | ' + c.bodySnippet);
-      });
+      const nowVN = new Date().toLocaleString('vi-VN', { hour12: false });
+      const lines = ['=== KIỂM CHỨNG THẬT TRỰC TIẾP (RAW HTTP) — Key #' + (idx + 1) + ' (' + (it.gmail || it.masked) + ') lúc ' + nowVN + ' ==='];
+      if (it.vendor === 'groq' || it.key.startsWith('gsk_')) {
+        const r = await v43BrowserProbeGroqKey(it, idx);
+        lines.push('• [GROQ] Model=' + r.groqModel + ' ➔ HTTP ' + (r.groqCell?.code || 0) + ' | ' + (r.groqCell?.err || '200 OK — Đang sống!'));
+      } else {
+        const cat = await v43BrowserDiscoverCatalog(it.key);
+        lines.push('• [AI Studio GET /v1beta/models] ➔ HTTP ' + cat.code + ' | ' + (cat.ok ? ('OK — Phát hiện ' + cat.models.length + ' model: ' + cat.models.slice(0, 8).join(', ')) : cat.err));
+        const sampleM = (cat.ok && v43RankModelsClient(cat.models)[0]) || 'gemini-2.5-flash';
+        const [pAi, pVx] = await Promise.all([
+          v43BrowserPingOneModel(it.key, sampleM, 'aistudio'),
+          v43BrowserPingOneModel(it.key, sampleM, 'vertex')
+        ]);
+        lines.push('• [AI Studio POST ' + sampleM + '] ➔ HTTP ' + pAi.code + ' (' + pAi.latencyMs + 'ms) | ' + (pAi.err || '200 OK — Đang sống!'));
+        lines.push('• [Vertex POST ' + sampleM + '] ➔ HTTP ' + pVx.code + ' (' + pVx.latencyMs + 'ms) | ' + (pVx.err || '200 OK — Đang sống!'));
+      }
       if (box) box.innerText = lines.join('\n');
-      showToast('🩺 Đã soi Raw HTTP xong cho Key #' + (idx + 1) + ' — xem chi tiết trong khung đen bên dưới!', 'info');
+      showToast('🩺 Đã kiểm chứng Raw HTTP trực tiếp cho Key #' + (idx + 1) + '!', 'info');
     } catch (e) {
       if (box) box.innerText = '❌ Lỗi kiểm chứng Raw HTTP: ' + e.message;
     }
@@ -8062,22 +8108,411 @@ function dedupCrossAndSortAllBoxes() {
     renderApiKeyChips();
   }
 
+  // ================= V4.3: QUẢN LÝ CHỌN MODEL XỊN CHO TỪNG TÁC VỤ =================
+  let taskModelPrefs = { ocr: '', extract: '', stage5: '', review: '' };
+  try {
+    const savedPrefs = JSON.parse(SafeStorage.get('elt_v43_task_models', '{}') || '{}');
+    if (savedPrefs && typeof savedPrefs === 'object') taskModelPrefs = { ...taskModelPrefs, ...savedPrefs };
+  } catch (e) {}
+
+  function getSelectedTaskModel(taskKey) {
+    return String(taskModelPrefs[taskKey] || '').trim();
+  }
+
+  function onTaskModelSelected(taskKey, val) {
+    taskModelPrefs[taskKey] = String(val || '').trim();
+    SafeStorage.set('elt_v43_task_models', JSON.stringify(taskModelPrefs));
+    const niceName = taskModelPrefs[taskKey] || 'Auto (Tự chọn Model mạnh nhất đang sống)';
+    showToast('🧠 Đã khóa Model cho [' + taskKey.toUpperCase() + ']: <b>' + escCurHtml(niceName) + '</b>', 'success');
+  }
+
+  function renderAllTaskModelSelectors() {
+    const geminiList = apiKeysState.filter(k => k.vendor !== 'groq' && !k.key.startsWith('gsk_'));
+    const groqList = apiKeysState.filter(k => k.vendor === 'groq' || k.key.startsWith('gsk_'));
+
+    // Gom danh sách tất cả model Gemini/Gemma đã dò được + số key đang sống trên từng model
+    const gemOptions = KH_MATRIX_MODELS.map(m => {
+      let okCnt = 0, rpmCnt = 0, rpdCnt = 0, tier0Cnt = 0;
+      geminiList.forEach(k => {
+        const c = k.matrix && k.matrix[m.id];
+        if (!c) return;
+        if (c.status === 'ok') okCnt++;
+        else if (c.status === 'rpm') rpmCnt++;
+        else if (c.status === 'rpd') rpdCnt++;
+        else if (c.status === 'tier0') tier0Cnt++;
+      });
+      const tag = okCnt > 0
+        ? ('🟢 ' + m.id + ' (Sống ' + okCnt + '/' + geminiList.length + ')')
+        : (rpmCnt > 0 ? ('🟡 ' + m.id + ' (RPM)') : (rpdCnt > 0 ? ('🔴 ' + m.id + ' (RPD)') : (tier0Cnt > 0 ? ('⚪ ' + m.id + ' (Free=0)') : ('⚪ ' + m.id))));
+      return { val: m.id, text: tag, okCnt, isGemma: /^gemma/i.test(m.id) };
+    }).sort((a, b) => (b.okCnt - a.okCnt));
+
+    // Gom các model Groq đang có
+    const groqModelsSeen = new Set();
+    const groqOptions = [];
+    groqList.forEach(k => {
+      const gm = k.groqModel || 'openai/gpt-oss-120b';
+      if (groqModelsSeen.has(gm)) return;
+      groqModelsSeen.add(gm);
+      const isOk = k.groqCell?.status === 'ok';
+      groqOptions.push({ val: 'groq:' + gm, text: (isOk ? '🟢 ' : '⚡ ') + 'GROQ: ' + gm + (isOk ? ' (Sống)' : '') });
+    });
+    if (groqList.length && !groqModelsSeen.has('llama-3.3-70b-versatile')) {
+      groqOptions.push({ val: 'groq:llama-3.3-70b-versatile', text: '⚡ GROQ: llama-3.3-70b-versatile' });
+    }
+
+    const targets = [
+      { key: 'ocr',     id: 'selModel_ocr',     allowGroq: false, autoLbl: '⚡ Auto Flash Vision (Khuyên dùng)' },
+      { key: 'extract', id: 'selModel_extract', allowGroq: true,  autoLbl: '⚡ Auto Model Mạnh Đang Sống' },
+      { key: 'stage5',  id: 'selModel_stage5',  allowGroq: true,  autoLbl: '⚡ Auto Model Xịn Nhất Đang Sống' },
+      { key: 'review',  id: 'selModel_review',  allowGroq: true,  autoLbl: '⚡ Auto Model Xịn Nhất Đang Sống' }
+    ];
+
+    targets.forEach(t => {
+      const sel = document.getElementById(t.id);
+      if (!sel) return;
+      const cur = taskModelPrefs[t.key] || '';
+      const opts = ['<option value="">' + t.autoLbl + '</option>'];
+      gemOptions.forEach(o => {
+        if (t.key === 'ocr' && o.isGemma) return;
+        opts.push('<option value="' + escCurHtml(o.val) + '"' + (cur === o.val ? ' selected' : '') + '>' + escCurHtml(o.text) + '</option>');
+      });
+      if (t.allowGroq && groqOptions.length) {
+        groqOptions.forEach(o => {
+          opts.push('<option value="' + escCurHtml(o.val) + '"' + (cur === o.val ? ' selected' : '') + '>' + escCurHtml(o.text) + '</option>');
+        });
+      }
+      if (cur && !opts.some(o => o.includes('value="' + escCurHtml(cur) + '"'))) {
+        opts.push('<option value="' + escCurHtml(cur) + '" selected>📌 ' + escCurHtml(cur) + '</option>');
+      }
+      sel.innerHTML = opts.join('');
+    });
+  }
+
+  // ================= V4.3: DIRECT BROWSER LIVE PROBE ENGINE (SOI THẬT TRỰC TIẾP 100% ALL MODELS + GROQ) =================
+  const V43_FALLBACK_MODELS = [
+    'gemini-4-hydrogen',
+    'helium',
+    'gemini-3.8-flash',
+    'gemini-3.6-flash',
+    'gemini-3.5-flash-lite',
+    'gemini-3.1-flash-lite',
+    'gemini-3-flash-preview',
+    'gemini-2.5-flash',
+    'gemini-2.5-flash-lite',
+    'gemma-4-31b-it',
+    'gemma-4-26b-it'
+  ];
+
+  function v43FormatShortModelLabel(modelId) {
+    const m = String(modelId || '').replace(/^models\//, '').trim();
+    const low = m.toLowerCase();
+    if (/hydrogen/.test(low)) return '4-Hydro';
+    if (/helium/.test(low)) return 'Helium';
+    if (/carbon/.test(low)) return '4-Carbon';
+    if (/neon/.test(low)) return '4-Neon';
+    const mGem = low.match(/^gemini-(\d+(?:\.\d+)?)-(flash-lite|flash|pro)/);
+    if (mGem) return mGem[1] + '-' + (mGem[2] === 'flash-lite' ? 'Lite' : (mGem[2] === 'flash' ? 'Fl' : 'Pro'));
+    const mGma = low.match(/^gemma-(\d+)-(\d+b)/);
+    if (mGma) return 'gemma-' + mGma[1] + '-' + mGma[2];
+    return m.replace(/^gemini-/, '').replace(/-preview$/, '').replace(/-it$/, '').slice(0, 14);
+  }
+
+  function v43RankModelsClient(modelIds) {
+    const excluded = /embedding|imagen|veo|tts|audio|vision|aqa|bison|learnlm|robotics|gecko|dialog|native-audio|computer-use|deep-research|live|transcribe|decision|lyria|genie|nano-banana|-image|omni|antigravity/i;
+    const seen = new Set();
+    const clean = [];
+    (modelIds || []).forEach(raw => {
+      const n = String(raw || '').replace(/^models\//, '').trim();
+      if (!n || seen.has(n) || excluded.test(n) || /latest$/i.test(n)) return;
+      if (!/^(?:gemini|gemma-?(?:3|4)|helium|hydrogen|carbon|neon|argon)/i.test(n)) return;
+      seen.add(n);
+      clean.push(n);
+    });
+    const score = (name) => {
+      const low = name.toLowerCase();
+      if (/^gemma/.test(low)) {
+        const gm = low.match(/gemma-?(\d+)/);
+        const bs = low.match(/(\d+)b/);
+        return 110 + (gm ? parseInt(gm[1], 10) * 15 : 0) + (bs ? parseInt(bs[1], 10) : 0);
+      }
+      let s = 0;
+      const vm = low.match(/gemini-(\d+(?:\.\d+)?)/);
+      if (vm) s += parseFloat(vm[1]) * 100;
+      else if (/hydrogen/.test(low)) s += 410;
+      else if (/helium/.test(low)) s += 395;
+      else s += 160;
+      if (/(?:^|-)flash(?:$|-)|hydrogen|helium/.test(low) && !/lite/.test(low)) s += 65;
+      else if (/lite/.test(low)) s += 55;
+      else if (/(?:^|-)pro(?:$|-)|carbon|neon/.test(low)) s += 30;
+      if (!/preview|exp|thinking|\d{2}-\d{2}/.test(low)) s += 15;
+      return s;
+    };
+    return clean.sort((a, b) => score(b) - score(a));
+  }
+
+  function v43BuildEndpointUrl(apiKey, modelId, ep) {
+    if (ep === 'vertex_v1beta1') return 'https://aiplatform.googleapis.com/v1beta1/publishers/google/models/' + encodeURIComponent(modelId) + ':generateContent?key=' + encodeURIComponent(apiKey);
+    if (ep === 'vertex') return 'https://aiplatform.googleapis.com/v1/publishers/google/models/' + encodeURIComponent(modelId) + ':generateContent?key=' + encodeURIComponent(apiKey);
+    return 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(modelId) + ':generateContent?key=' + encodeURIComponent(apiKey);
+  }
+
+  function v43ClassifyFetchResult(httpStatus, bodyText, ep, elapsedMs) {
+    let data = {};
+    try { data = JSON.parse(bodyText || '{}'); } catch (e) {}
+    if (httpStatus === 200 && ((data.candidates && data.candidates.length) || (data.choices && data.choices.length))) {
+      return { status: 'ok', code: 200, label: 'Sống', endpoint: ep, latencyMs: elapsedMs, err: '' };
+    }
+    const errMsg = (data.error && data.error.message) ? String(data.error.message) : (bodyText ? String(bodyText).slice(0, 220) : ('HTTP ' + httpStatus));
+    if (httpStatus === 503 || /overloaded|unavailable|temporarily|high demand/i.test(errMsg)) {
+      return { status: '503', code: 503, label: '503', endpoint: ep, latencyMs: elapsedMs, err: errMsg.slice(0, 220) };
+    }
+    if (httpStatus === 429 || /RESOURCE_EXHAUSTED|quota|rate limit/i.test(errMsg)) {
+      if (/limit:\s*0\b|limit\s+0\b|free_tier.*0|quota\s+exceeded.*0/i.test(errMsg)) {
+        return { status: 'tier0', code: 429, label: 'Free=0', endpoint: ep, latencyMs: elapsedMs, err: errMsg.slice(0, 220) };
+      }
+      const isDaily = /per\s*day|daily|\bRPD\b|RequestsPerDay|PerDay/i.test(errMsg);
+      return { status: isDaily ? 'rpd' : 'rpm', code: 429, label: isDaily ? 'RPD' : 'RPM', endpoint: ep, latencyMs: elapsedMs, err: errMsg.slice(0, 220) };
+    }
+    if (httpStatus === 404 || /not found|is not supported|deprecated/i.test(errMsg)) {
+      return { status: '404', code: 404, label: '404', endpoint: ep, latencyMs: elapsedMs, err: errMsg.slice(0, 220) };
+    }
+    return { status: 'err', code: httpStatus, label: String(httpStatus || 'Lỗi'), endpoint: ep, latencyMs: elapsedMs, err: errMsg.slice(0, 220) };
+  }
+
+  async function v43BrowserPingOneModel(apiKey, modelId, ep) {
+    const t0 = Date.now();
+    const url = v43BuildEndpointUrl(apiKey, modelId, ep);
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 16000);
+    try {
+      const resp = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'OK' }] }], generationConfig: { maxOutputTokens: 4, temperature: 0 } }),
+        signal: ctrl.signal
+      });
+      const txt = await resp.text();
+      return v43ClassifyFetchResult(resp.status, txt, ep, Date.now() - t0);
+    } catch (e) {
+      return { status: 'cors', code: 0, label: 'CORS/Net', endpoint: ep, latencyMs: Date.now() - t0, err: e.message || String(e) };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  async function v43BrowserDiscoverCatalog(apiKey) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 12000);
+    try {
+      const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=100&key=' + encodeURIComponent(apiKey), { signal: ctrl.signal });
+      const txt = await r.text();
+      if (r.status === 200) {
+        const d = JSON.parse(txt || '{}');
+        const models = (d.models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent') && m.name).map(m => m.name.replace(/^models\//, '').trim());
+        return { ok: true, code: 200, models, err: '' };
+      }
+      let em = txt.slice(0, 220);
+      try { const ed = JSON.parse(txt || '{}'); if (ed.error?.message) em = ed.error.message; } catch (e) {}
+      return { ok: false, code: r.status, models: [], err: em };
+    } catch (e) {
+      return { ok: false, code: 0, models: [], err: e.message || String(e), cors: true };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  async function v43BrowserProbeGroqKey(it, idx) {
+    const pref = ['openai/gpt-oss-120b', 'llama-3.3-70b-versatile', 'qwen/qwen3-32b', 'llama-3.1-8b-instant'];
+    const t0 = Date.now();
+    try {
+      const rL = await fetch('https://api.groq.com/openai/v1/models', { headers: { Authorization: 'Bearer ' + it.key } });
+      const tL = await rL.text();
+      if (rL.status !== 200) {
+        const cellErr = v43ClassifyFetchResult(rL.status, tL, 'groq', Date.now() - t0);
+        return { uiIndex: idx, vendor: 'groq', liveCount: 0, totalModels: 1, bestFastModel: '', bestDeepModel: '', bestEndpoint: 'groq', latencyMs: Date.now() - t0, groqModel: 'groq', groqCell: cellErr };
+      }
+      const d = JSON.parse(tL || '{}');
+      const avail = (d.data || []).map(m => m.id).filter(id => id && !/whisper|guard|tts|audio|safeguard/i.test(id));
+      const chosen = pref.find(p => avail.includes(p)) || avail[0] || 'llama-3.3-70b-versatile';
+      const t1 = Date.now();
+      const rP = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + it.key },
+        body: JSON.stringify({ model: chosen, messages: [{ role: 'user', content: 'OK' }], max_tokens: 4, temperature: 0 })
+      });
+      const tP = await rP.text();
+      const cell = v43ClassifyFetchResult(rP.status, tP, 'groq', Date.now() - t1);
+      return {
+        uiIndex: idx, vendor: 'groq',
+        liveCount: cell.status === 'ok' ? 1 : 0, totalModels: 1,
+        bestFastModel: cell.status === 'ok' ? chosen : '', bestDeepModel: cell.status === 'ok' ? chosen : '',
+        bestEndpoint: 'groq', latencyMs: cell.latencyMs, groqModel: chosen, groqCell: cell
+      };
+    } catch (e) {
+      return { uiIndex: idx, vendor: 'groq', liveCount: 0, totalModels: 1, bestFastModel: '', bestDeepModel: '', bestEndpoint: 'groq', latencyMs: Date.now() - t0, groqModel: 'groq', groqCell: { status: 'err', code: 0, label: 'Mạng', endpoint: 'groq', latencyMs: 0, err: e.message } };
+    }
+  }
+
+  function renderAutoKeyErrorExplainer() {
+    const el = document.getElementById('khAutoErrorBanner');
+    if (!el) return;
+    const hardErrs = [];
+    apiKeysState.forEach((it, idx) => {
+      if (it.vendor === 'groq' || it.key.startsWith('gsk_')) {
+        if (it.groqCell && it.groqCell.status === 'err' && it.groqCell.err) {
+          hardErrs.push('<b>#' + (idx + 1) + ' (' + escCurHtml(it.gmail || it.masked) + ' — GROQ)</b>: HTTP ' + it.groqCell.code + ' — <code>' + escCurHtml(it.groqCell.err) + '</code>');
+        }
+        return;
+      }
+      if (!it.matrix) return;
+      const vals = Object.values(it.matrix);
+      const anyOk = vals.some(v => v.status === 'ok');
+      if (!anyOk) {
+        const sampleErr = vals.find(v => v.err) || vals[0];
+        if (sampleErr && sampleErr.err) {
+          let tip = '';
+          if (/reported as leaked|leaked/i.test(sampleErr.err)) tip = ' ➔ <b>Google đã KHÓA Key này do bị lộ công khai (leaked)! Hãy vào AI Studio xóa key này và tạo key mới (không chụp ảnh hay đẩy key lên GitHub).</b>';
+          else if (/API_KEY_INVALID|API key not valid/i.test(sampleErr.err)) tip = ' ➔ <b>Key sai cú pháp hoặc đã bị xóa trên Google AI Studio.</b>';
+          else if (/has not been used|disabled|SERVICE_BLOCKED|PERMISSION_DENIED/i.test(sampleErr.err)) tip = ' ➔ <b>Project Google Cloud của key này chưa bật Generative Language API / Vertex AI API, hoặc key bị giới hạn quyền.</b>';
+          else if (/billing|enable billing/i.test(sampleErr.err)) tip = ' ➔ <b>Cổng này yêu cầu bật Billing (hãy kiểm tra lại key AI Studio Free Tier).</b>';
+          hardErrs.push('<b>#' + (idx + 1) + ' (' + escCurHtml(it.gmail || it.masked) + ' • ' + escCurHtml(sampleErr.endpoint || '') + ')</b>: HTTP ' + sampleErr.code + ' — <code>' + escCurHtml(sampleErr.err) + '</code>' + tip);
+        }
+      }
+    });
+    if (hardErrs.length) {
+      el.style.display = 'block';
+      el.innerHTML = '<strong>🩺 CHẨN ĐOÁN GỐC TRỰC TIẾP TỪ GOOGLE / GROQ (Lý do thực sự Key báo đỏ):</strong><br>' + hardErrs.slice(0, 4).join('<br>');
+    } else {
+      el.style.display = 'none';
+      el.innerHTML = '';
+    }
+  }
+
+  async function runDirectBrowserProbeForIndices(indices) {
+    const geminiIdx = indices.filter(i => apiKeysState[i] && apiKeysState[i].vendor !== 'groq' && !apiKeysState[i].key.startsWith('gsk_'));
+    const groqIdx = indices.filter(i => apiKeysState[i] && (apiKeysState[i].vendor === 'groq' || apiKeysState[i].key.startsWith('gsk_')));
+    const nowVN = new Date().toLocaleString('vi-VN', { hour12: false });
+
+    // BƯỚC 1: Tự động dò ALL Models trực tiếp từ Google AI Studio trên các Gemini keys
+    const keyBestEp = {};
+    const discoveredSet = new Set();
+    let corsBlockedCount = 0;
+
+    if (geminiIdx.length) {
+      const catResults = await Promise.all(geminiIdx.map(i => v43BrowserDiscoverCatalog(apiKeysState[i].key)));
+      catResults.forEach((cr, pos) => {
+        const uiIdx = geminiIdx[pos];
+        if (cr.cors) corsBlockedCount++;
+        if (cr.ok && cr.models.length) {
+          keyBestEp[uiIdx] = 'aistudio';
+          cr.models.forEach(m => discoveredSet.add(m));
+        } else {
+          keyBestEp[uiIdx] = apiKeysState[uiIdx].key.startsWith('AQ.') ? 'vertex' : 'aistudio';
+        }
+      });
+    }
+
+    // Nếu trình duyệt bị tường lửa chặn CORS toàn bộ -> rẽ về GAS server
+    if (geminiIdx.length > 0 && corsBlockedCount === geminiIdx.length) {
+      const resGas = await callBackendWithTimeout({
+        action: 'probeKeyModelMatrix',
+        keys: indices.map(i => ({ key: apiKeysState[i].key, uiIndex: i }))
+      }, 65000);
+      if (resGas?.status === 'success') {
+        applyMatrixProbeResultToState(resGas);
+        renderAutoKeyErrorExplainer();
+        return true;
+      }
+      throw new Error(resGas?.message || 'Lỗi soi qua server');
+    }
+
+    // BƯỚC 2: Dựng danh sách ALL Models (tối đa 14 model thật — KHÔNG bỏ sót 4-Hydro, Helium, 3.8, 3.6, 3.5-Lite, 3.1-Lite, Gemma-4!)
+    const discArr = Array.from(discoveredSet);
+    const ranked = v43RankModelsClient(discArr.length ? discArr : V43_FALLBACK_MODELS);
+    const pickedModels = [];
+    const seenLabels = new Set();
+    ranked.forEach(m => {
+      if (pickedModels.length >= 14) return;
+      const lb = v43FormatShortModelLabel(m);
+      if (seenLabels.has(lb)) return;
+      seenLabels.add(lb);
+      pickedModels.push(m);
+    });
+    const finalModels = pickedModels.length ? pickedModels : V43_FALLBACK_MODELS.slice(0, 10);
+    const modelMeta = finalModels.map(m => ({ id: m, label: v43FormatShortModelLabel(m) }));
+    KH_MATRIX_MODELS = modelMeta;
+    khDiscoveredAllCount = discArr.length;
+    khLastCheckedAtVN = nowVN;
+    if (document.getElementById('aiKeyHubModalBackdrop')?.classList.contains('open')) renderAiKeyHubModal();
+
+    // BƯỚC 3: Soi thật song song từng Key (3 Key cùng lúc) × ALL Models + tự đảo aistudio <-> vertex <-> vertex_v1beta1 nếu key AQ. báo 403/404!
+    const probeOneGeminiKey = async (uiIdx) => {
+      const it = apiKeysState[uiIdx];
+      const primaryEp = keyBestEp[uiIdx] || 'aistudio';
+      const isAq = it.key.startsWith('AQ.');
+      const cells = {};
+
+      await Promise.all(finalModels.map(async (mId) => {
+        let cell = await v43BrowserPingOneModel(it.key, mId, primaryEp);
+        if (cell.status !== 'ok' && (isAq || cell.status === 'cors' || cell.code === 403 || cell.code === 404)) {
+          const altEp = (primaryEp === 'aistudio') ? 'vertex' : 'aistudio';
+          const c2 = await v43BrowserPingOneModel(it.key, mId, altEp);
+          if (c2.status === 'ok' || (c2.status !== 'cors' && c2.status !== 'err' && cell.status === 'err') || (cell.status === 'cors' && c2.status !== 'cors')) {
+            cell = c2;
+          } else if (isAq && c2.code === 404 && altEp === 'vertex') {
+            const c3 = await v43BrowserPingOneModel(it.key, mId, 'vertex_v1beta1');
+            if (c3.status === 'ok' || (c3.status !== 'err' && cell.status === 'err')) cell = c3;
+          }
+        }
+        cells[mId] = cell;
+      }));
+
+      const liveModels = finalModels.filter(m => cells[m] && cells[m].status === 'ok');
+      const rankedLive = v43RankModelsClient(liveModels);
+      const bestFast = rankedLive[0] || liveModels[0] || '';
+      const bestEp = (bestFast && cells[bestFast]?.endpoint) || primaryEp;
+      const rowRes = {
+        uiIndex: uiIdx,
+        vendor: 'gemini',
+        keyType: isAq ? (bestEp === 'aistudio' ? 'AI Studio (AQ.)' : 'Vertex AQ.') : 'AI Studio',
+        liveCount: liveModels.length,
+        totalModels: finalModels.length,
+        bestFastModel: bestFast,
+        bestDeepModel: bestFast,
+        bestEndpoint: bestEp,
+        latencyMs: (bestFast && cells[bestFast]?.latencyMs) || 0,
+        cells
+      };
+      applyMatrixProbeResultToState({ checkedAtVN: nowVN, discoveredAllCount: discArr.length, modelMeta, rows: [rowRes], groqRows: [] });
+    };
+
+    for (let i = 0; i < geminiIdx.length; i += 3) {
+      await Promise.all(geminiIdx.slice(i, i + 3).map(probeOneGeminiKey));
+    }
+
+    // BƯỚC 4: Soi song song toàn bộ Key GROQ
+    if (groqIdx.length) {
+      const groqRows = await Promise.all(groqIdx.map(i => v43BrowserProbeGroqKey(apiKeysState[i], i)));
+      applyMatrixProbeResultToState({ checkedAtVN: nowVN, rows: [], groqRows });
+    }
+
+    renderAutoKeyErrorExplainer();
+    renderAllTaskModelSelectors();
+    return true;
+  }
+
   async function runSingleKeyMatrixProbe(idx) {
     const it = apiKeysState[idx];
     if (!it) return;
     it.status = 'testing';
     renderApiKeyChips();
     try {
-      const res = await callBackendWithTimeout({
-        action: 'probeKeyModelMatrix',
-        keys: [{ key: it.key, uiIndex: idx }]
-      }, 50000);
-      if (res?.status !== 'success') throw new Error(res?.message || 'Lỗi soi LIVE');
-      applyMatrixProbeResultToState(res);
-      const r0 = (res.rows && res.rows[0]) || (res.groqRows && res.groqRows[0]);
-      showToast(r0 && r0.liveCount > 0
-        ? ('✅ Key #' + (idx + 1) + ' (' + (it.gmail || it.masked) + '): Sống ' + r0.liveCount + '/' + r0.totalModels + ' model (' + r0.bestFastModel + ')!')
-        : ('⚠️ Key #' + (idx + 1) + ' (' + (it.gmail || it.masked) + '): 0 sống (' + (it.shortErr || 'Lỗi') + ') — bấm 🩺 để xem Raw HTTP!'), r0 && r0.liveCount > 0 ? 'success' : 'warn');
+      await runDirectBrowserProbeForIndices([idx]);
+      const okCnt = Number(apiKeysState[idx]?.liveCount || 0);
+      showToast(okCnt > 0
+        ? ('✅ Key #' + (idx + 1) + ' (' + (it.gmail || it.masked) + '): Sống ' + okCnt + ' model (' + (it.fastModel || '') + ')!')
+        : ('⚠️ Key #' + (idx + 1) + ' (' + (it.gmail || it.masked) + '): 0 model sống — xem chẩn đoán gốc từ Google ngay dưới bảng!'), okCnt > 0 ? 'success' : 'warn');
     } catch (e) {
       it.status = 'err'; it.shortErr = e.message;
       renderApiKeyChips();
@@ -8095,54 +8530,17 @@ function dedupCrossAndSortAllBoxes() {
     const btns = ['btnKhSoiLive', 'btnTopSoiLive', 'btnTestKeys'].map(id => document.getElementById(id));
     btns.forEach(b => { if (b) b.disabled = true; });
     const stEl = document.getElementById('khLiveProbeStatus');
-    if (stEl) stEl.innerText = '🔥 Đang tự dò toàn bộ Model thật & soi LIVE song song ' + apiKeysState.length + ' Key...';
+    if (stEl) stEl.innerText = '🔥 Đang soi TRỰC TIẾP từ trình duyệt (tự dò ALL Models thật + Groq)...';
 
     apiKeysState.forEach(it => { it.status = 'testing'; });
     renderApiKeyChips();
 
     try {
-      // Lô đầu 3 Key để tự động dò danh sách ALL Models thật từ Google, các lô sau dùng đúng danh sách model đó để khớp 100% cột bảng!
-      const chunkSize = 3;
-      const chunks = [];
-      for (let i = 0; i < apiKeysState.length; i += chunkSize) {
-        chunks.push(apiKeysState.slice(i, i + chunkSize).map((k, j) => ({ key: k.key, uiIndex: i + j })));
-      }
-
-      let sharedModels = null;
-      if (chunks.length > 0) {
-        const res0 = await callBackendWithTimeout({ action: 'probeKeyModelMatrix', keys: chunks[0] }, 65000);
-        if (res0?.status === 'success') {
-          applyMatrixProbeResultToState(res0);
-          if (Array.isArray(res0.models) && res0.models.length) sharedModels = res0.models;
-        }
-      }
-
-      if (chunks.length > 1) {
-        let doneChunks = 1;
-        await Promise.all(chunks.slice(1).map(async (chunk) => {
-          try {
-            const payload = { action: 'probeKeyModelMatrix', keys: chunk };
-            if (sharedModels) { payload.models = sharedModels; payload.useExplicitModels = true; }
-            const res = await callBackendWithTimeout(payload, 65000);
-            if (res?.status === 'success') applyMatrixProbeResultToState(res);
-          } catch (eC) {
-            chunk.forEach(c => {
-              if (apiKeysState[c.uiIndex]) {
-                apiKeysState[c.uiIndex].status = 'err';
-                apiKeysState[c.uiIndex].shortErr = eC.message;
-              }
-            });
-            renderApiKeyChips();
-          } finally {
-            doneChunks++;
-            if (stEl) stEl.innerText = '⏳ Đã soi xong ' + doneChunks + '/' + chunks.length + ' lô (' + apiKeysState.length + ' Key)...';
-          }
-        }));
-      }
-
+      const allIndices = apiKeysState.map((_, i) => i);
+      await runDirectBrowserProbeForIndices(allIndices);
       const liveKeysCount = apiKeysState.filter(k => Number(k.liveCount || 0) > 0).length;
-      if (stEl) stEl.innerText = '✅ Soi LIVE xong lúc ' + (khLastCheckedAtVN || new Date().toLocaleTimeString('vi-VN', { hour12: false })) + ' — ' + liveKeysCount + '/' + apiKeysState.length + ' Key đang sống!';
-      showToast('🔬 Soi Thật LIVE hoàn tất: <b>' + liveKeysCount + '/' + apiKeysState.length + ' Key</b> sống trên ' + KH_MATRIX_MODELS.length + ' Model thật!', liveKeysCount > 0 ? 'success' : 'warn');
+      if (stEl) stEl.innerText = '✅ Soi LIVE trực tiếp xong lúc ' + khLastCheckedAtVN + ' — ' + liveKeysCount + '/' + apiKeysState.length + ' Key sống (' + KH_MATRIX_MODELS.length + ' Model)!';
+      showToast('🔬 Soi Thật LIVE hoàn tất: <b>' + liveKeysCount + '/' + apiKeysState.length + ' Key</b> sống trên ' + KH_MATRIX_MODELS.length + ' Model!', liveKeysCount > 0 ? 'success' : 'warn');
     } catch (eTop) {
       showToast('❌ Lỗi Soi LIVE: ' + eTop.message, 'error');
     } finally {

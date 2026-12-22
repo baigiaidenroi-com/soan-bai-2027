@@ -1,13 +1,13 @@
 {
-    "version":  "5.1.0",
+    "version":  "6.1.0",
     "autoReloadWhenIdle":  true,
-    "note":  "V5.1.0 (Đợt 2 — Phase 3+4): Smart Inbox 2 Tầng + Chế Độ Chạy Lẻ Chuyên Đề + Bộ Lọc Header/Footer/Watermark \u0026 Viết Mới 100% + Dùng Chung Kho OCR + Dọn Sạch NLM + Giao Diện Focus Accordion",
+    "note":  "V6.1.0 (Giai đoạn 2 — Frontend-Only, KHÔNG sửa Code.gs): Bảng Theo Dõi TOP Mỏng có nút Ẩn/Hiện + Giao diện Step-Gated (Bước nào sáng Bước đó, chưa tới tự mờ 42% + nút Mở thủ công) + Bàn So Sánh OCR dạng Popup Modal tùy chọn + Thống nhất 1 chuẩn % tiến độ duy nhất",
     "changelog":  [
-                      "🧠 SMART INBOX 2 TẦNG (TÊN FILE + NỘI DUNG 650 KÝ TỰ): Thả cả rổ file vào 1 khung duy nhất, máy tự phân bổ vào đúng Ô 1–7, hiện thanh chip cho đổi nhanh ô chỉ bằng 1 chạm (vẫn giữ nguyên nút up tay từng ô).",
-                      "🎯 CHẾ ĐỘ CHẠY LẺ CHUYÊN ĐỀ (STANDALONE SCOPE): Chọn Full Unit hoặc chạy lẻ riêng WordForm (P1), Ngữ pháp (P7), Phát âm (P8–9), Truyện (P10) — kể cả chỉ nạp 1 file chuyên đề không cần Ô 1 vẫn đi trọn quy trình ➔ Bước 5–6 ➔ Xuất Word.",
-                      "🛡️ CHỐNG BẢN QUYỀN \u0026 LỌC NHIỄU TỰ ĐỘNG: Tự động lọc dòng header/footer/số trang/SĐT/Zalo/watermark lặp trong file OCR + công tắc \u0027✍️ Viết mới ngữ liệu 100%\u0027 ở cả Chế độ 1 \u0026 2 + nút kéo kho OCR Chế độ 1 sang Chế độ 2 (0 tốn thêm OCR).",
-                      "✨ DỌN SẠCH 100% NLM \u0026 GIAO DIỆN FOCUS ACCORDION: Quét sạch tàn dư chữ NLM, thêm thanh Focus 4 bước \u0026 nút gập/mở từng khối cho màn hình thoáng gọn tuyệt đối trên cả PC lẫn Mobile."
+                      "📡 BẢNG THEO DÕI CÁC BÀI LÊN TOP MÀN HÌNH: Nằm gọn ngay dưới thanh đỉnh, chiều cao mỏng có thanh cuộn mượt, hiện FULL chi tiết (Unit + nút B1..B6 + chuỗi mốc + trạng thái + thao tác) kèm nút \u0027🙈 Ẩn Bảng / 👁️ Hiện Bảng\u0027 (bỏ hẳn thanh tiến độ trùng lặp cũ).",
+                      "✨ STEP-GATED PROGRESSIVE UI (BƯỚC NÀO SÁNG BƯỚC ĐÓ): B1 Chọn Khối \u0026 Nạp luôn sáng ➔ B2 Cắt Mẻ \u0026 OCR tự sáng khi nạp file ➔ B3 AI Bóc 3 List tự sáng kèm banner xanh khi xong OCR ➔ B4 Duyệt tự sáng khi xong AI 3 List ➔ B5–6 10 Parts \u0026 Word tự sáng khi Chốt Khóa (mỗi bước mờ đều có nút \u0027🔓 Mở thủ công\u0027 \u0026 nút \u0027🔓 Mở Sáng Tất Cả\u0027).",
+                      "🔎 BÀN SO SÁNH OCR THÀNH POPUP MODAL TÙY CHỌN: Hoàn toàn biến mất khỏi luồng trang chính, chỉ bung popup 97% màn hình khi bấm vào chip Mẻ xanh 🟢 hoặc nút \u0027So Sánh OCR\u0027; đóng bằng ESC / click nền tối / nút Đóng.",
+                      "📊 THỐNG NHẤT 1 CHUẨN % TIẾN ĐỘ DUY NHẤT: Khớp 100% giữa thẻ Khối (INPUT LỚP 9) và Bảng Theo Dõi TOP, không còn lệch 67% vs 35%."
                   ],
-    "buildId":  "20261222_145207",
-    "updatedAtVN":  "22/12/2026 14:52:07"
+    "buildId":  "20261222_154115",
+    "updatedAtVN":  "22/12/2026 15:41:15"
 }

@@ -1,0 +1,25 @@
+========================================================================
+ELT STUDIO 2027 V6.1.0 — HƯỚNG DẪN CẬP NHẬT GIAI ĐOẠN 2 (22/12/2026 15:28:03)
+========================================================================
+* LƯU Ý QUAN TRỌNG: Bản V6.1.0 CHỈ cập nhật giao diện Web App (index.html).
+  Code.gs V6.0.0 KHÔNG THAY ĐỔI -> Nếu bạn đã dán Code.gs V6.0.0 ở Giai đoạn 1
+  thì KHÔNG CẦN cập nhật lại Apps Script!
+
+1. CẬP NHẬT WEB APP (15 GIÂY):
+   - Giải nén đè toàn bộ file trong ELT_SOAN_BAI_2027_V6_1_0_FINAL.zip
+     vào thư mục dự án hiện tại.
+   - Bấm đúp 1_CLICK_DAY_LEN_GITHUB.bat -> chờ ~20 giây web lên V6.1.0.
+
+2. 4 ĐIỂM MỚI TRỰC QUAN ĐỂ TEST NGAY:
+   - [1] Bảng Theo Dõi TOP Mỏng: Nằm ngay đầu màn hình, đầy đủ link B1..B6
+         và nút thao tác; thử bấm "🙈 Ẩn Bảng" / "👁️ Hiện Bảng".
+   - [2] Bước Nào Sáng Bước Đó: Khi chưa nạp file, B2 OCR / B3 AI 3 List /
+         B4 Duyệt / B5 10 Parts tự làm mờ gọn mắt. Thả file -> B2 sáng;
+         OCR xong -> hiện banner xanh & B3 tự sáng; AI bóc xong -> B4 tự sáng;
+         Chốt Khóa -> B5 tự sáng! (Cần nhảy cóc chỉ bấm "🔓 Mở thủ công".)
+   - [3] Bàn So Sánh OCR dạng Popup: Màn hình chính thoáng hoàn toàn; bấm
+         vào bất kỳ chip Mẻ xanh 🟢 nào để mở popup đối chiếu ảnh gốc ↔ chữ
+         (bấm ESC hoặc click nền tối để đóng).
+   - [4] Thống Nhất 1 Chuẩn %: Thẻ INPUT LỚP 9 và Bảng Theo Dõi TOP báo
+         đồng nhất một tiến độ tổng thể, không còn lệch số.
+========================================================================

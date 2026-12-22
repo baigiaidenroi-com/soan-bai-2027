@@ -7,7 +7,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "5.1.0",
+  VERSION: "6.0.0",
   DEFAULT_ROOT_FOLDER_ID: "",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
@@ -239,8 +239,7 @@ function ensureSystemInfrastructure_(customUrlOrId) {
   var sysFolder = ensureSubFolder_(root, "00_SYSTEM");
 
   Object.keys(ELT_V2.GRADES).forEach(function(g) {
-    var gf = ensureSubFolder_(root, ELT_V2.GRADES[g].folderName);
-    ensureSubFolder_(gf, "00_CUMULATIVE_MEMORY_" + g);
+    ensureSubFolder_(root, ELT_V2.GRADES[g].folderName);
   });
 
   var idxFileId = props.getProperty(ELT_V2.PROP_INDEX_FILE_ID);
@@ -361,7 +360,19 @@ function syncJobToMonitorSheet_(jobObj) {
   } catch (e) {}
 }
 
-function getUnitFolders_(customDriveUrl, gradeCode, unitName) {
+function resolveStageFolder_(parent, newName, legacyNames, createIfMissing) {
+  if (!parent) return null;
+  var hit = getSubFolderIfExists_(parent, newName);
+  if (hit) return hit;
+  var legs = Array.isArray(legacyNames) ? legacyNames : [];
+  for (var i = 0; i < legs.length; i++) {
+    hit = getSubFolderIfExists_(parent, legs[i]);
+    if (hit) return hit;
+  }
+  return createIfMissing ? parent.createFolder(newName) : null;
+}
+
+function getUnitFolders_(customDriveUrl, gradeCode, unitName, createAllStages) {
   var root = getRootFolder_(customDriveUrl);
   var gCode = ELT_V2.GRADES[gradeCode] ? gradeCode : "L6";
   var gFolder = ensureSubFolder_(root, ELT_V2.GRADES[gCode].folderName);
@@ -369,12 +380,23 @@ function getUnitFolders_(customDriveUrl, gradeCode, unitName) {
   var unitKey = gCode + "_" + safeUnit;
   var uFolder = ensureSubFolder_(gFolder, unitKey);
 
-  var raw0A = ensureSubFolder_(uFolder, "0A_RAW_INPUTS");
-  var ready0B = getSubFolderIfExists_(uFolder, "0B_OCR_READY") || getSubFolderIfExists_(uFolder, "0B_OCR_READY_FOR_NLM") || ensureSubFolder_(uFolder, "0B_OCR_READY");
-  var cand1A = ensureSubFolder_(uFolder, "1A_RAW_CANDIDATES");
-  var lock1B = ensureSubFolder_(uFolder, "1B_APPROVED_LOCKED");
-  var out2A = ensureSubFolder_(uFolder, "2A_PARTS_OUTPUTS");
-  var word2B = ensureSubFolder_(uFolder, "2B_FINAL_WORD_EXPORT");
+  var eager = (createAllStages !== false);
+  var raw0A = resolveStageFolder_(uFolder, "B1_INPUTS", ["0A_RAW_INPUTS"], true);
+  var ready0B = resolveStageFolder_(uFolder, "B2_OCR", ["0B_OCR_READY", "0B_OCR_READY_FOR_NLM"], true);
+  var cand1A = resolveStageFolder_(uFolder, "B3_AI_LISTS", ["1A_RAW_CANDIDATES"], eager);
+  var lock1B = resolveStageFolder_(uFolder, "B4_LOCKED_LISTS", ["1B_APPROVED_LOCKED"], eager);
+  var out2A = resolveStageFolder_(uFolder, "B5_PARTS_1_10", ["2A_PARTS_OUTPUTS"], eager);
+  var word2B = resolveStageFolder_(uFolder, "B6_FINAL_WORD", ["2B_FINAL_WORD_EXPORT"], eager);
+
+  // Cache fast folder IDs in RAM for 6h so batch checkpoints save in ~2s instead of 12s!
+  try {
+    CacheService.getScriptCache().put("ELT_V6_FIDS_" + unitKey, JSON.stringify({
+      unitId: uFolder.getId(), unitUrl: uFolder.getUrl(),
+      raw0AId: raw0A.getId(), raw0AUrl: raw0A.getUrl(),
+      ready0BId: ready0B.getId(), ready0BUrl: ready0B.getUrl()
+    }), 21600);
+  } catch (eC) {}
+
   return {
     root: root,
     gradeFolder: gFolder,
@@ -385,14 +407,19 @@ function getUnitFolders_(customDriveUrl, gradeCode, unitName) {
     lock1B: lock1B,
     out2A: out2A,
     word2B: word2B,
+    folderIds: {
+      unit: uFolder.getId(),
+      raw0A: raw0A.getId(),
+      ready0B: ready0B.getId()
+    },
     folderUrls: {
       unit: uFolder.getUrl(),
       raw0A: raw0A.getUrl(),
       ready0B: ready0B.getUrl(),
-      cand1A: cand1A.getUrl(),
-      lock1B: lock1B.getUrl(),
-      out2A: out2A.getUrl(),
-      word2B: word2B.getUrl()
+      cand1A: cand1A ? cand1A.getUrl() : "",
+      lock1B: lock1B ? lock1B.getUrl() : "",
+      out2A: out2A ? out2A.getUrl() : "",
+      word2B: word2B ? word2B.getUrl() : ""
     },
     gradeCode: gCode,
     safeUnit: safeUnit,
@@ -1041,7 +1068,7 @@ function handleInitJobAndAux_(payload) {
   lock.waitLock(20000);
   try {
     ensureSystemInfrastructure_(payload.driveFolderUrl || "");
-    var f = getUnitFolders_(payload.driveFolderUrl || "", payload.gradeCode, payload.unitName);
+    var f = getUnitFolders_(payload.driveFolderUrl || "", payload.gradeCode, payload.unitName, Boolean(payload.standaloneAuxOnly || payload.isResumeMode));
     var prefix = "[" + f.unitKey + "]_";
     var gCfg = ELT_V2.GRADES[f.gradeCode];
 
@@ -1097,7 +1124,7 @@ function handleInitJobAndAux_(payload) {
     saveJobsIndex_(idx);
     syncJobToMonitorSheet_(jobObj);
 
-    return { status: "success", jobKey: f.unitKey, completedPdfParts: jobObj.completedPdfParts, unitFolderUrl: jobObj.unitFolderUrl, folderUrls: f.folderUrls };
+    return { status: "success", jobKey: f.unitKey, completedPdfParts: jobObj.completedPdfParts, unitFolderUrl: jobObj.unitFolderUrl, folderUrls: f.folderUrls, folderIds: f.folderIds };
   } finally {
     lock.releaseLock();
   }
@@ -1982,7 +2009,7 @@ function getVietnamTimeNowStr_() {
 }
 
 function handleGetOcrManifest_(payload) {
-  var f = getUnitFolders_(payload.driveFolderUrl || "", payload.gradeCode, payload.unitName);
+  var f = getUnitFolders_(payload.driveFolderUrl || "", payload.gradeCode, payload.unitName, false);
   var prefix = "[" + f.unitKey + "]_";
   var manifestName = prefix + "01_OCR_MANIFEST.json";
   var raw = readDriveTextByName_(f.ready0B, manifestName);
@@ -2005,25 +2032,37 @@ function handleGetOcrManifest_(payload) {
   };
 }
 
-function ocrSinglePageWithFallback_(pageObj, liveKeys, startOffset, groqKeys, preferredModel) {
+function extractShortErrMsg_(resp) {
+  if (!resp) return "No response";
+  try {
+    var d = JSON.parse(resp.getContentText() || "{}");
+    if (d && d.error && d.error.message) return String(d.error.message).replace(/\s+/g, " ").slice(0, 120);
+  } catch (e) {}
+  return "HTTP " + resp.getResponseCode();
+}
+
+function ocrSinglePageWithFallback_(pageObj, liveKeys, startOffset, groqKeys, preferredModel, allowDriveFallback) {
+  var tFn0 = Date.now();
   var mime = pageObj.mimeType || "image/jpeg";
   var b64 = pageObj.base64 || "";
   var label = pageObj.label || ("Trang " + (pageObj.pageIndex || 1));
-  if (!b64) return { ok: false, text: "", error: "Thiếu dữ liệu ảnh base64", modelVersion: "", truncated: false, hasUnderline: false, hasTable: false };
+  var attempts = [];
+  if (!b64) return { ok: false, text: "", error: "Thiếu dữ liệu ảnh base64", modelVersion: "", truncated: false, hasUnderline: false, hasTable: false, attempts: attempts };
 
-  var maxTries = Math.min(liveKeys.length, 4);
-  var lastCode = 0;
+  var maxTries = Math.min(liveKeys.length, 2);
+  var lastCode = 0, lastErr = "";
   for (var step = 0; step < maxTries; step++) {
+    if (Date.now() - tFn0 > 18000) break;
     var kObj = liveKeys[(startOffset + step) % liveKeys.length];
+    var kUiIdx = (typeof kObj.uiIndex === "number") ? kObj.uiIndex : ((startOffset + step) % liveKeys.length);
     var isV = kObj.key.indexOf("AQ.") === 0;
     var model = pickBestOcrModelForKey_(kObj, preferredModel);
-    var eps = [];
-    if (kObj.endpointType) eps.push(kObj.endpointType);
-    (isV ? ["aistudio", "vertex", "vertex_v1beta1"] : ["aistudio", "vertex"]).forEach(function(ep) {
-      if (eps.indexOf(ep) === -1) eps.push(ep);
-    });
-    var epLimit = kObj.endpointType ? 1 : eps.length;
-    for (var e = 0; e < epLimit; e++) {
+    var epMain = kObj.endpointType || "aistudio";
+    var eps = [epMain];
+    if (!kObj.endpointType && isV) eps.push("vertex");
+
+    for (var e = 0; e < eps.length; e++) {
+      if (Date.now() - tFn0 > 18000) break;
       var tS = Date.now();
       try {
         var req = buildVisionOcrFetchReq_({ key: kObj.key, ocrModel: model, fastModel: model, endpointType: eps[e] }, mime, b64, true, preferredModel);
@@ -2034,35 +2073,51 @@ function ocrSinglePageWithFallback_(pageObj, liveKeys, startOffset, groqKeys, pr
           resp = UrlFetchApp.fetch(req2.url, req2);
           lastCode = resp.getResponseCode();
         }
+        var lat = Date.now() - tS;
         var parsed = parseVisionOcrResponseText_(resp, model);
         if (parsed.ok) {
-          parsed.usedKeyIndex = (typeof kObj.uiIndex === "number") ? kObj.uiIndex : ((startOffset + step) % liveKeys.length);
+          attempts.push({ keyIdx: kUiIdx, vendor: "gemini", model: parsed.modelVersion || model, endpoint: eps[e], httpCode: 200, latencyMs: lat, err: "" });
+          parsed.usedKeyIndex = kUiIdx;
           parsed.usedEndpoint = eps[e];
-          parsed.latencyMs = Date.now() - tS;
+          parsed.latencyMs = lat;
+          parsed.attempts = attempts;
           return parsed;
         }
-      } catch (err) {}
+        lastErr = extractShortErrMsg_(resp);
+        attempts.push({ keyIdx: kUiIdx, vendor: "gemini", model: model, endpoint: eps[e], httpCode: lastCode, latencyMs: lat, err: lastErr });
+        if ((lastCode === 403 || lastCode === 404) && isV && eps.length === 1) eps.push(epMain === "aistudio" ? "vertex" : "aistudio");
+        else if (lastCode === 429 || lastCode >= 500) break;
+      } catch (err) {
+        lastErr = String(err.message || err).slice(0, 100);
+        attempts.push({ keyIdx: kUiIdx, vendor: "gemini", model: model, endpoint: eps[e], httpCode: 0, latencyMs: Date.now() - tS, err: lastErr });
+        break;
+      }
     }
   }
-  if (groqKeys && groqKeys.length) {
+  if (groqKeys && groqKeys.length && (Date.now() - tFn0 < 20000)) {
     var gRes = ocrSinglePageViaGroqVision_(pageObj, groqKeys, "", startOffset);
-    if (gRes.ok) return gRes;
+    attempts.push({ keyIdx: (typeof gRes.usedKeyIndex === "number" ? gRes.usedKeyIndex : -1), vendor: "groq", model: gRes.modelVersion || "groq-vision", endpoint: "groq", httpCode: gRes.code || 0, latencyMs: gRes.latencyMs || 0, err: gRes.ok ? "" : (gRes.error || "Groq lỗi") });
+    if (gRes.ok) { gRes.attempts = attempts; return gRes; }
   }
-  if (typeof Drive !== "undefined" && Drive.Files) {
+  if (allowDriveFallback !== false && typeof Drive !== "undefined" && Drive.Files && (Date.now() - tFn0 < 20000)) {
+    var tD = Date.now();
     try {
       var blob = Utilities.newBlob(Utilities.base64Decode(b64), mime, label + ".jpg");
       var dTxt = convertPdfBlobViaDriveOcr_(blob, label);
       if (dTxt && dTxt.length > 3) {
-        return { ok: true, noText: false, text: dTxt, code: 200, modelVersion: "google-drive-ocr-fallback", finishReason: "STOP", truncated: false, hasUnderline: false, hasTable: /\|[^|\n]+\|/.test(dTxt) };
+        attempts.push({ keyIdx: -1, vendor: "drive", model: "google-drive-ocr-fallback", endpoint: "drive_ocr", httpCode: 200, latencyMs: Date.now() - tD, err: "Fallback (có thể mất <u>)" });
+        return { ok: true, noText: false, text: dTxt, code: 200, usedKeyIndex: -1, usedEndpoint: "drive_ocr", latencyMs: Date.now() - tD, modelVersion: "google-drive-ocr-fallback", finishReason: "STOP", truncated: false, hasUnderline: false, hasTable: /\|[^|\n]+\|/.test(dTxt), attempts: attempts };
       }
-    } catch (eDrv) {}
+    } catch (eDrv) {
+      attempts.push({ keyIdx: -1, vendor: "drive", model: "google-drive-ocr-fallback", endpoint: "drive_ocr", httpCode: 500, latencyMs: Date.now() - tD, err: String(eDrv.message || eDrv).slice(0, 100) });
+    }
   }
-  return { ok: false, text: "", error: "Lỗi Vision OCR (HTTP " + lastCode + ")", modelVersion: "", truncated: false, hasUnderline: false, hasTable: false };
+  return { ok: false, text: "", code: lastCode, error: lastErr || ("Lỗi Vision OCR (HTTP " + lastCode + ")"), modelVersion: "", truncated: false, hasUnderline: false, hasTable: false, attempts: attempts };
 }
 
 function handleOcrVisionPageMicroBatch_(payload) {
   var t0 = Date.now();
-  var f = getUnitFolders_(payload.driveFolderUrl || "", payload.gradeCode, payload.unitName);
+  var f = getUnitFolders_(payload.driveFolderUrl || "", payload.gradeCode, payload.unitName, false);
   var batchIndex = Number(payload.batchIndex || 1);
   var microIndex = Number(payload.microIndex || 1);
   var pages = (Array.isArray(payload.pages) ? payload.pages : []).filter(function(p) { return p && p.base64; });
@@ -2102,13 +2157,13 @@ function handleOcrVisionPageMicroBatch_(payload) {
     });
   } else if (pages.length && liveKeys.length) {
     var reqMeta = pages.map(function(pg, i) {
-      var kObj = liveKeys[(batchIndex * 2 + microIndex + i) % liveKeys.length];
+      var kObj = liveKeys[i % liveKeys.length];
       var chosenModel = pickBestOcrModelForKey_(kObj, prefRaw);
       return {
         kObj: { key: kObj.key, uiIndex: kObj.uiIndex, ocrModel: chosenModel, fastModel: chosenModel, endpointType: kObj.endpointType },
         model: chosenModel,
         endpoint: kObj.endpointType || "aistudio",
-        uiIndex: (typeof kObj.uiIndex === "number") ? kObj.uiIndex : ((batchIndex * 2 + microIndex + i) % liveKeys.length)
+        uiIndex: (typeof kObj.uiIndex === "number") ? kObj.uiIndex : (i % liveKeys.length)
       };
     });
     var reqs = pages.map(function(pg, i) {
@@ -2124,17 +2179,21 @@ function handleOcrVisionPageMicroBatch_(payload) {
       var usedKeyIdx = reqMeta[i].uiIndex;
       var usedEp = reqMeta[i].endpoint;
       var pLat = elapsedBatch;
+      var attempts = [];
       if (parsed.ok) {
         parallelOk++;
+        attempts.push({ keyIdx: reqMeta[i].uiIndex, vendor: "gemini", model: parsed.modelVersion || reqMeta[i].model, endpoint: reqMeta[i].endpoint, httpCode: 200, latencyMs: elapsedBatch, err: "" });
       } else {
+        attempts.push({ keyIdx: reqMeta[i].uiIndex, vendor: "gemini", model: reqMeta[i].model, endpoint: reqMeta[i].endpoint, httpCode: parsed.code || (resps[i] ? resps[i].getResponseCode() : 0), latencyMs: elapsedBatch, err: extractShortErrMsg_(resps[i]) });
         fallbackUsed++;
-        parsed = ocrSinglePageWithFallback_(pg, liveKeys, batchIndex * 2 + microIndex + i + 1, groqKeys, prefRaw);
-        if (typeof parsed.usedKeyIndex === "number") usedKeyIdx = parsed.usedKeyIndex;
+        parsed = ocrSinglePageWithFallback_(pg, liveKeys, pages.length + i, groqKeys, prefRaw, payload.allowDriveFallback !== false);
+        if (Array.isArray(parsed.attempts)) attempts = attempts.concat(parsed.attempts);
+        usedKeyIdx = (typeof parsed.usedKeyIndex === "number") ? parsed.usedKeyIndex : -1;
         if (parsed.usedEndpoint) usedEp = parsed.usedEndpoint;
         if (parsed.latencyMs) pLat = parsed.latencyMs;
       }
       if (parsed.truncated) truncatedCnt++;
-      var conf = parsed.ok ? (parsed.truncated ? 62 : (parsed.noText ? 95 : 94)) : 0;
+      var conf = parsed.ok ? (parsed.truncated ? 62 : (parsed.noText ? 96 : 94)) : 0;
       results.push({
         pageIndex: pg.pageIndex,
         sourceFile: pg.sourceFile || "",
@@ -2154,7 +2213,8 @@ function handleOcrVisionPageMicroBatch_(payload) {
         hasUnderline: Boolean(parsed.hasUnderline),
         hasTable: Boolean(parsed.hasTable),
         confidence: conf,
-        error: parsed.ok ? "" : (parsed.error || "Không đọc được ảnh trang này")
+        error: parsed.ok ? "" : (parsed.error || "Không đọc được ảnh trang này"),
+        attempts: attempts
       });
     });
   } else {
@@ -2190,8 +2250,50 @@ function handleOcrVisionPageMicroBatch_(payload) {
 }
 
 function handleSaveOcrBatchCheckpoint_(payload) {
-  var f = getUnitFolders_(payload.driveFolderUrl || "", payload.gradeCode, payload.unitName);
-  var prefix = "[" + f.unitKey + "]_";
+  var tCk0 = Date.now();
+  var gCode = ELT_V2.GRADES[payload.gradeCode] ? payload.gradeCode : "L6";
+  var safeUnit = String(payload.unitName || "UNIT_6").trim().replace(/[^a-zA-Z0-9À-ỹ_-]/g, "_").replace(/_+/g, "_").toUpperCase();
+  var unitKey = gCode + "_" + safeUnit;
+  var ready0B = null, raw0A = null, folderUrls = null, unitFolderUrl = "";
+
+  // FAST PATH V6.0: Lấy trực tiếp folder B2_OCR bằng ID đệm (bỏ 6–8 vòng duyệt cây Drive, tiết kiệm ~8s/mẻ!)
+  var fastReadyId = String(payload.ready0BFolderId || "").trim();
+  var fastRawId = String(payload.raw0AFolderId || "").trim();
+  if (!fastReadyId) {
+    try {
+      var cF = JSON.parse(CacheService.getScriptCache().get("ELT_V6_FIDS_" + unitKey) || "null");
+      if (cF && cF.ready0BId) {
+        fastReadyId = cF.ready0BId;
+        fastRawId = cF.raw0AId || "";
+        unitFolderUrl = cF.unitUrl || "";
+        folderUrls = { unit: cF.unitUrl || "", raw0A: cF.raw0AUrl || "", ready0B: cF.ready0BUrl || "", cand1A: "", lock1B: "", out2A: "", word2B: "" };
+      }
+    } catch (eC) {}
+  }
+  if (fastReadyId) {
+    try {
+      var rf = DriveApp.getFolderById(fastReadyId);
+      if (!rf.isTrashed()) ready0B = rf;
+    } catch (eR) { ready0B = null; }
+  }
+  if (ready0B && fastRawId && payload.pdfBase64) {
+    try {
+      var af = DriveApp.getFolderById(fastRawId);
+      if (!af.isTrashed()) raw0A = af;
+    } catch (eA) { raw0A = null; }
+  }
+  if (!ready0B || (payload.pdfBase64 && !raw0A)) {
+    var fFull = getUnitFolders_(payload.driveFolderUrl || "", gCode, safeUnit, false);
+    ready0B = fFull.ready0B;
+    raw0A = fFull.raw0A;
+    folderUrls = fFull.folderUrls;
+    unitFolderUrl = fFull.unitFolder.getUrl();
+  }
+  if (!folderUrls) {
+    folderUrls = { unit: unitFolderUrl, raw0A: raw0A ? raw0A.getUrl() : "", ready0B: ready0B.getUrl(), cand1A: "", lock1B: "", out2A: "", word2B: "" };
+  }
+
+  var prefix = "[" + unitKey + "]_";
   var batchIndex = Number(payload.batchIndex || 1);
   var totalBatches = Number(payload.totalBatches || 1);
   var sourceLabel = String(payload.sourceLabel || "Tài liệu chính").trim();
@@ -2199,22 +2301,20 @@ function handleSaveOcrBatchCheckpoint_(payload) {
   var pages = Array.isArray(payload.pages) ? payload.pages : [];
   var nowVN = getVietnamTimeNowStr_();
 
-  // Lưu file PDF gốc của mẻ vào ngăn 0A (nếu có)
-  if (payload.pdfBase64) {
+  if (payload.pdfBase64 && raw0A) {
     try {
       var pdfName = prefix + "01_OCR_BATCH_" + Utilities.formatString("%03d", batchIndex) + "_" + pageRangeLabel + ".pdf";
       var bytes = Utilities.base64Decode(payload.pdfBase64);
       var pdfBlob = Utilities.newBlob(bytes, MimeType.PDF, pdfName);
-      var oldPdfIt = f.raw0A.getFilesByName(pdfName);
+      var oldPdfIt = raw0A.getFilesByName(pdfName);
       while (oldPdfIt.hasNext()) oldPdfIt.next().setTrashed(true);
-      f.raw0A.createFile(pdfBlob);
+      raw0A.createFile(pdfBlob);
     } catch (ePdf) {}
   }
 
-  // Tạo văn bản sạch cho mẻ (theo đúng thứ tự đọc)
   var banner = "====================================================================\n" +
-    "NGUỒN CHÍNH: " + f.unitKey + " | MẺ " + batchIndex + "/" + totalBatches + " (" + sourceLabel + " • " + pageRangeLabel + ")\n" +
-    "KHỐI: " + f.gradeCode + " | TRẦN TỪ VỰNG: " + ELT_V2.GRADES[f.gradeCode].targetCeiling + " | GIỜ VN: " + nowVN + "\n" +
+    "NGUỒN CHÍNH: " + unitKey + " | MẺ " + batchIndex + "/" + totalBatches + " (" + sourceLabel + " • " + pageRangeLabel + ")\n" +
+    "KHỐI: " + gCode + " | TRẦN TỪ VỰNG: " + ELT_V2.GRADES[gCode].targetCeiling + " | GIỜ VN: " + nowVN + "\n" +
     "====================================================================\n\n";
 
   var pageBlocks = pages.map(function(pg) {
@@ -2227,8 +2327,8 @@ function handleSaveOcrBatchCheckpoint_(payload) {
   var batchJsonName = prefix + "01_OCR_BATCH_" + Utilities.formatString("%03d", batchIndex) + ".json";
 
   var batchJsonObj = {
-    version: "3.0",
-    jobKey: f.unitKey,
+    version: "6.0",
+    jobKey: unitKey,
     batchIndex: batchIndex,
     totalBatches: totalBatches,
     sourceLabel: sourceLabel,
@@ -2239,19 +2339,19 @@ function handleSaveOcrBatchCheckpoint_(payload) {
     pages: pages
   };
 
-  var savedTxt = upsertTextFile_(f.ready0B, batchTxtName, batchTxt);
-  var savedJson = upsertTextFile_(f.ready0B, batchJsonName, JSON.stringify(batchJsonObj, null, 2));
+  var savedTxt = upsertTextFile_(ready0B, batchTxtName, batchTxt);
+  var savedJson = upsertTextFile_(ready0B, batchJsonName, JSON.stringify(batchJsonObj, null, 2));
 
-  // Cập nhật Sổ cái Checkpoint OCR_MANIFEST.json (khóa đồng bộ tránh đụng độ song song)
+  var finalSummary = null;
   var lock = LockService.getScriptLock();
   lock.waitLock(15000);
   try {
     var manifestName = prefix + "01_OCR_MANIFEST.json";
-    var rawMan = readDriveTextByName_(f.ready0B, manifestName);
+    var rawMan = readDriveTextByName_(ready0B, manifestName);
     var manifest = null;
     if (rawMan) { try { manifest = JSON.parse(rawMan); } catch (eM) {} }
     if (!manifest) {
-      manifest = { version: "3.0", jobKey: f.unitKey, gradeCode: f.gradeCode, unitName: f.safeUnit, totalBatches: totalBatches, batches: {} };
+      manifest = { version: "6.0", jobKey: unitKey, gradeCode: gCode, unitName: safeUnit, totalBatches: totalBatches, batches: {} };
     }
     manifest.totalBatches = totalBatches;
     manifest.updatedAtVN = nowVN;
@@ -2262,18 +2362,20 @@ function handleSaveOcrBatchCheckpoint_(payload) {
       pagesCount: pages.length,
       charsCount: batchTxt.length,
       txtFileId: savedTxt.id,
+      txtUrl: savedTxt.url,
       jsonFileId: savedJson.id,
       status: "DONE",
       savedAtVN: nowVN,
-      lowConfPages: pages.filter(function(p) { return Number(p.confidence || 100) < 85 || p.truncated; }).map(function(p) { return p.pageIndex; })
+      // V6.0: KHÔNG gắn cờ nghi ngờ cho ảnh biển báo/minh họa không chữ (noText === true)!
+      lowConfPages: pages.filter(function(p) { return !p.noText && (Number(p.confidence || 100) < 85 || p.truncated); }).map(function(p) { return p.pageIndex; })
     };
-    upsertTextFile_(f.ready0B, manifestName, JSON.stringify(manifest, null, 2));
+    upsertTextFile_(ready0B, manifestName, JSON.stringify(manifest, null, 2));
 
     var idx = getJobsIndex_(false);
-    var jobObj = idx[f.unitKey] || {
-      jobKey: f.unitKey, gradeCode: f.gradeCode, unitName: f.safeUnit,
-      targetCeiling: ELT_V2.GRADES[f.gradeCode].targetCeiling,
-      unitFolderUrl: f.unitFolder.getUrl(), completedPdfParts: [], candidateFileIds: {}, completedCandidates: {}
+    var jobObj = idx[unitKey] || {
+      jobKey: unitKey, gradeCode: gCode, unitName: safeUnit,
+      targetCeiling: ELT_V2.GRADES[gCode].targetCeiling,
+      unitFolderUrl: unitFolderUrl, completedPdfParts: [], candidateFileIds: {}, completedCandidates: {}
     };
     if (!Array.isArray(jobObj.completedPdfParts)) jobObj.completedPdfParts = [];
     if (jobObj.completedPdfParts.indexOf(batchIndex) === -1) jobObj.completedPdfParts.push(batchIndex);
@@ -2291,7 +2393,7 @@ function handleSaveOcrBatchCheckpoint_(payload) {
     for (var mb = 1; mb <= totalBatches; mb++) {
       if (jobObj.completedPdfParts.indexOf(mb) === -1) missArrNow.push(mb);
     }
-    jobObj.ocrManifestSummary = {
+    finalSummary = {
       doneBatches: jobObj.completedPdfParts.length,
       totalBatches: totalBatches,
       doneBatchIndices: jobObj.completedPdfParts.slice(),
@@ -2300,20 +2402,41 @@ function handleSaveOcrBatchCheckpoint_(payload) {
       lowConfPages: allLowPages,
       updatedAtVN: nowVN
     };
-    jobObj.folderUrls = f.folderUrls;
-    jobObj.ready0BUrl = f.ready0B.getUrl();
+    jobObj.ocrManifestSummary = finalSummary;
+    if (jobObj.folderUrls) {
+      jobObj.folderUrls.ready0B = ready0B.getUrl();
+      if (folderUrls.raw0A) jobObj.folderUrls.raw0A = folderUrls.raw0A;
+    } else {
+      jobObj.folderUrls = folderUrls;
+    }
+    jobObj.ready0BUrl = ready0B.getUrl();
     jobObj.phaseStatus = "PHASE_1_SPLITTING_OCR";
-    jobObj.checkpointDetail = "✅ Đã chốt Mẻ " + jobObj.completedPdfParts.length + "/" + totalBatches + " lên Drive 0B (" + pageRangeLabel + " • " + nowVN + ")";
+    jobObj.checkpointDetail = "✅ Đã chốt Mẻ " + jobObj.completedPdfParts.length + "/" + totalBatches + " lên Drive B2_OCR (" + pageRangeLabel + " • " + nowVN + ")";
     jobObj.updatedAt = Date.now();
-    idx[f.unitKey] = jobObj;
+    idx[unitKey] = jobObj;
     saveJobsIndex_(idx);
-    syncJobToMonitorSheet_(jobObj);
+    // Chỉ mở Google Sheets sync ở mẻ cuối cùng để tránh tốn +4s trên mỗi mẻ trung gian!
+    if (jobObj.completedPdfParts.length >= totalBatches) syncJobToMonitorSheet_(jobObj);
   } finally {
     lock.releaseLock();
   }
 
-  appendSysLog_("OCR", f.unitKey, "💾 Chốt Checkpoint Mẻ " + batchIndex + "/" + totalBatches + " (" + pages.length + " trang, " + batchTxt.length + "kt)");
-  return { status: "success", jobKey: f.unitKey, batchIndex: batchIndex, totalBatches: totalBatches, charsCount: batchTxt.length, savedAtVN: nowVN };
+  var elapsedCk = Date.now() - tCk0;
+  appendSysLog_("OCR", unitKey, "💾 Chốt Mẻ " + batchIndex + "/" + totalBatches + " (" + pages.length + "tr, " + batchTxt.length + "kt, " + elapsedCk + "ms)");
+  return {
+    status: "success",
+    jobKey: unitKey,
+    batchIndex: batchIndex,
+    totalBatches: totalBatches,
+    charsCount: batchTxt.length,
+    savedAtVN: nowVN,
+    latencyMs: elapsedCk,
+    batchTxtUrl: savedTxt.url,
+    batchJsonUrl: savedJson.url,
+    ready0BUrl: ready0B.getUrl(),
+    folderUrls: folderUrls,
+    ocrManifestSummary: finalSummary
+  };
 }
 
 // =========================================================================================
@@ -2587,11 +2710,49 @@ function handleControlJob_(payload) {
     var idx = getJobsIndex_(true);
     var cache = CacheService.getScriptCache();
 
-    if (sub === "delete" && jobKey && idx[jobKey]) {
-      delete idx[jobKey];
-      cache.remove("ELT_V2_LEASE_" + jobKey);
+    if (sub === "delete" && jobKey) {
+      var targetJob = idx[jobKey] || null;
+      var gDel = (targetJob && targetJob.gradeCode) || (jobKey.indexOf("_") !== -1 ? jobKey.split("_")[0] : "");
+      var uDel = (targetJob && targetJob.unitName) || (gDel ? jobKey.slice(gDel.length + 1) : "");
+      var trashedDrive = false;
+      var trashedItems = 0;
+
+      if (payload.deleteDriveFolders !== false && gDel && uDel && ELT_V2.GRADES[gDel]) {
+        try {
+          var rootDel = getRootFolder_(payload.driveFolderUrl || "");
+          var gFolderDel = getSubFolderIfExists_(rootDel, ELT_V2.GRADES[gDel].folderName);
+          if (gFolderDel) {
+            var uItDel = gFolderDel.getFoldersByName(jobKey);
+            while (uItDel.hasNext()) {
+              uItDel.next().setTrashed(true);
+              trashedDrive = true;
+              trashedItems++;
+            }
+          }
+        } catch (eDelDrv) {
+          appendSysLog_("DELETE", jobKey, "⚠️ Lỗi xóa folder Drive: " + eDelDrv.message);
+        }
+        try {
+          var shIdDel = PropertiesService.getScriptProperties().getProperty(ELT_V2.PROP_SHEET_ID);
+          if (shIdDel) {
+            var ssDel = SpreadsheetApp.openById(shIdDel);
+            var shMon = ssDel.getSheetByName("0_Jobs_Monitor");
+            if (shMon && shMon.getLastRow() >= 2) {
+              var colKeys = shMon.getRange(2, 1, shMon.getLastRow() - 1, 1).getValues();
+              for (var ri = colKeys.length - 1; ri >= 0; ri--) {
+                if (String(colKeys[ri][0]) === jobKey) shMon.deleteRow(ri + 2);
+              }
+            }
+          }
+        } catch (eDelSh) {}
+      }
+
+      if (idx[jobKey]) delete idx[jobKey];
+      cache.remove("ELT_V6_FIDS_" + jobKey);
+      clearAllStepLocksForJob_(cache, jobKey);
       saveJobsIndex_(idx);
-      return { status: "success", jobsIndex: idx };
+      appendSysLog_("DELETE", jobKey, "🗑️ Đã xóa sạch Job" + (trashedDrive ? (" + đưa " + trashedItems + " thư mục Drive vào Thùng rác!") : " khỏi Index."));
+      return { status: "success", jobsIndex: idx, trashedDrive: trashedDrive, trashedItems: trashedItems, deletedJobKey: jobKey };
     }
     if (sub === "prioritize" && jobKey && idx[jobKey]) {
       idx[jobKey].priority = Date.now();
@@ -5331,7 +5492,7 @@ function auditOcrManifestOnDrive_(f0B, prefix) {
           doneSet[bNum] = true;
           if (Number(obj.totalBatches || 0) > maxBatchIdx) maxBatchIdx = Number(obj.totalBatches);
           if (!updatedAtVN && obj.savedAtVN) updatedAtVN = String(obj.savedAtVN);
-          var lowP = obj.pages.filter(function(p) { return Number(p.confidence || 100) < 85 || p.truncated || String(p.text || "").trim().length < 20; }).map(function(p) { return Number(p.pageIndex); });
+          var lowP = obj.pages.filter(function(p) { return !p.noText && (Number(p.confidence || 100) < 85 || p.truncated || String(p.text || "").trim().length < 15); }).map(function(p) { return Number(p.pageIndex); });
           batchDetails[bNum] = { pagesCount: obj.pages.length, lowConfPages: lowP };
         }
       } catch (eJ) {}
@@ -5395,11 +5556,12 @@ function handleResumeAllWithDriveAudit_(payload) {
         if (unitKey.indexOf(gCode + "_") !== 0) continue;
         var safeUnit = unitKey.slice(gCode.length + 1);
         var prefix = "[" + unitKey + "]_";
-        var f0B = getSubFolderIfExists_(uFolder, "0B_OCR_READY") || getSubFolderIfExists_(uFolder, "0B_OCR_READY_FOR_NLM");
-        var f1A = getSubFolderIfExists_(uFolder, "1A_RAW_CANDIDATES");
-        var f1B = getSubFolderIfExists_(uFolder, "1B_APPROVED_LOCKED");
-        var f2A = getSubFolderIfExists_(uFolder, "2A_PARTS_OUTPUTS");
-        var f2B = getSubFolderIfExists_(uFolder, "2B_FINAL_WORD_EXPORT");
+        var f0A = resolveStageFolder_(uFolder, "B1_INPUTS", ["0A_RAW_INPUTS"], false);
+        var f0B = resolveStageFolder_(uFolder, "B2_OCR", ["0B_OCR_READY", "0B_OCR_READY_FOR_NLM"], false);
+        var f1A = resolveStageFolder_(uFolder, "B3_AI_LISTS", ["1A_RAW_CANDIDATES"], false);
+        var f1B = resolveStageFolder_(uFolder, "B4_LOCKED_LISTS", ["1B_APPROVED_LOCKED"], false);
+        var f2A = resolveStageFolder_(uFolder, "B5_PARTS_1_10", ["2A_PARTS_OUTPUTS"], false);
+        var f2B = resolveStageFolder_(uFolder, "B6_FINAL_WORD", ["2B_FINAL_WORD_EXPORT"], false);
         var fullOcr = findDriveFileMeta_(f0B, prefix + "01_SRC_UNIT_FULL_OCR.txt");
         var ocrManSum = auditOcrManifestOnDrive_(f0B, prefix);
         // Nếu tất cả các mẻ OCR trong MANIFEST đã DONE nhưng chưa kịp gộp thành 01_SRC_UNIT_FULL_OCR.txt -> Tự động gộp ngay!
@@ -5504,7 +5666,7 @@ function handleResumeAllWithDriveAudit_(payload) {
         }
         idx[unitKey] = {
           jobKey: unitKey, gradeCode: gCode, unitName: safeUnit, targetCeiling: gCfg.targetCeiling,
-          priority: oldJob.priority || 0, unitFolderUrl: uFolder.getUrl(), ready0BUrl: f0B ? f0B.getUrl() : "", folderUrls: { unit: uFolder.getUrl(), raw0A: (getSubFolderIfExists_(uFolder, "0A_RAW_INPUTS")||uFolder).getUrl(), ready0B: (f0B||uFolder).getUrl(), cand1A: (f1A||uFolder).getUrl(), lock1B: (f1B||uFolder).getUrl(), out2A: (f2A||uFolder).getUrl(), word2B: (f2B||uFolder).getUrl() },
+          priority: oldJob.priority || 0, unitFolderUrl: uFolder.getUrl(), ready0BUrl: f0B ? f0B.getUrl() : "", folderUrls: { unit: uFolder.getUrl(), raw0A: f0A ? f0A.getUrl() : "", ready0B: f0B ? f0B.getUrl() : "", cand1A: f1A ? f1A.getUrl() : "", lock1B: f1B ? f1B.getUrl() : "", out2A: f2A ? f2A.getUrl() : "", word2B: f2B ? f2B.getUrl() : "" },
           phaseStatus: phaseStatus, checkpointDetail: detail,
           totalPdfParts: (ocrManSum && ocrManSum.totalBatches) ? ocrManSum.totalBatches : (oldJob.totalPdfParts || 1),
           completedPdfParts: (ocrManSum && ocrManSum.doneBatchIndices && ocrManSum.doneBatchIndices.length) ? ocrManSum.doneBatchIndices : (fullOcr ? [1] : (oldJob.completedPdfParts || [])),
@@ -5705,7 +5867,7 @@ function getReviewFolders_(customDriveUrl, gradeCode, reviewName) {
   return {
     root: root,
     revFolder: rFolder,
-    ready0B: getSubFolderIfExists_(rFolder, "0B_OCR_READY") || getSubFolderIfExists_(rFolder, "0B_OCR_READY_FOR_NLM") || ensureSubFolder_(rFolder, "0B_OCR_READY"),
+    ready0B: resolveStageFolder_(rFolder, "B2_OCR", ["0B_OCR_READY", "0B_OCR_READY_FOR_NLM"], true),
     outRev: ensureSubFolder_(rFolder, "2A_REVIEW_OUTPUTS"),
     word2B: ensureSubFolder_(rFolder, "2B_FINAL_WORD_EXPORT"),
     gradeCode: gCode,

@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="ELT Studio V3">
   <link rel="manifest" href="./manifest.json">
-  <title>ELT Studio 2027 V5.1 — Smart Inbox 2 Tầng, Chạy Lẻ Chuyên Đề, Chống Bản Quyền &amp; Focus UI</title>
+  <title>ELT Studio 2027 V6.1 — TOP Tracker Mỏng, Bước Nào Sáng Bước Đó &amp; Browser-Direct OCR 10x</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -614,6 +614,73 @@
       display:inline-flex; align-items:center; gap:5px; padding:4px 9px; border-radius:8px;
       background:#ecfdf5; border:1.5px solid #10b981; color:#065f46; font-size:11.5px; font-weight:800; cursor:pointer;
     }
+
+    /* V6.0: LIVE CLICKABLE OCR BATCH CHIPS + BLACKBOX KPI STRIP */
+    .batch-chip-v6 {
+      display:inline-flex; align-items:center; gap:5px;
+      background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:7px;
+      padding:3px 8px; margin:2px 5px 2px 0; font-size:11px; color:#334155;
+      transition:all 0.14s;
+    }
+    .batch-chip-v6.running { background:#fef9c3; border-color:#eab308; color:#713f12; font-weight:800; box-shadow:0 0 6px rgba(234,179,8,0.4); }
+    .batch-chip-v6.done { background:#dcfce7; border-color:#16a34a; color:#14532d; font-weight:800; cursor:pointer; }
+    .batch-chip-v6.done:hover { background:#bbf7d0; transform:translateY(-1px); }
+    .batch-chip-v6.error { background:#fee2e2; border-color:#dc2626; color:#991b1b; font-weight:800; cursor:pointer; }
+    .batch-drv-ico {
+      font-size:10px; padding:1px 5px; border-radius:4px; background:#0f172a; color:#7dd3fc;
+      text-decoration:none; margin-left:2px; font-weight:800;
+    }
+    .batch-drv-ico:hover { background:#0284c7; color:#ffffff; }
+    .bb-kpi-strip { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:9px; }
+    .bb-kpi { background:#f1f5f9; border:1px solid #cbd5e1; border-radius:7px; padding:4px 9px; font-size:11px; font-weight:800; color:#0f172a; }
+    .bb-kpi.ok { background:#dcfce7; border-color:#86efac; color:#14532d; }
+    .bb-kpi.warn { background:#fef9c3; border-color:#fde047; color:#713f12; }
+    .bb-kpi.err { background:#fee2e2; border-color:#fca5a5; color:#991b1b; }
+    .bb-kpi.drv { background:#e0f2fe; border-color:#7dd3fc; color:#0c4a6e; }
+
+    /* V6.1 PHASE 2: TOP COMPACT TRACKER + STEP-GATED PROGRESSIVE UI + OCR MODAL POPUP */
+    .top-tracker-dock {
+      background:#0f172a; border:1.5px solid #334155; border-radius:11px;
+      padding:7px 11px; margin-bottom:10px; color:#f8fafc;
+      box-shadow:0 4px 12px rgba(15,23,42,0.18);
+    }
+    .top-tracker-dock .table-scroll-x { max-height:158px; overflow-y:auto; margin-top:6px; }
+    .top-tracker-dock table.monitor { margin-top:0 !important; font-size:11.5px; }
+    .top-tracker-dock table.monitor thead th { position:sticky; top:0; z-index:2; background:#1e293b; padding:5px 7px; }
+    .top-tracker-dock table.monitor td { padding:5px 7px; }
+    .top-tracker-dock.dock-hidden .top-tracker-body { display:none !important; }
+    .top-tracker-dock.dock-hidden { padding:6px 11px; }
+    .v6-gated {
+      position:relative; opacity:0.42; filter:grayscale(0.45);
+      transition:opacity 0.22s ease, filter 0.22s ease, box-shadow 0.22s ease;
+    }
+    .v6-gated:hover { opacity:0.62; }
+    .v6-gated-banner {
+      display:none; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px;
+      padding:5px 10px; margin-bottom:8px; border-radius:8px;
+      background:#f1f5f9; border:1.5px dashed #94a3b8; color:#475569; font-size:11.5px; font-weight:700;
+    }
+    .v6-gated .v6-gated-banner { display:flex; }
+    .v6-stage-active {
+      box-shadow:0 0 0 2px rgba(37,99,235,0.22), 0 6px 18px rgba(15,23,42,0.08);
+    }
+    .v6-stage-done-banner {
+      display:none; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;
+      margin-top:8px; padding:8px 12px; border-radius:9px;
+      background:#dcfce7; border:1.5px solid #16a34a; color:#14532d; font-size:12px; font-weight:800;
+    }
+    .focus-pill.step-done { background:#065f46; border-color:#10b981; color:#ecfdf5; }
+    .focus-pill.step-dim { opacity:0.48; }
+    .ocr-modal-backdrop {
+      display:none; position:fixed; inset:0; z-index:1150;
+      background:rgba(15,23,42,0.72); backdrop-filter:blur(2px);
+      padding:16px; overflow:auto; align-items:flex-start; justify-content:center;
+    }
+    .ocr-modal-backdrop.open { display:flex; }
+    .ocr-modal-backdrop .ocr-rev-panel {
+      display:block !important; width:min(1360px, 97vw); max-height:92vh; overflow:auto;
+      margin:0 auto; box-shadow:0 24px 60px rgba(0,0,0,0.48); border-radius:14px;
+    }
   </style></head>
 <body>
 <div id="toastBox"></div>
@@ -630,7 +697,7 @@
     <div class="row-between">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <strong style="font-size:15px;color:#38bdf8;">🚀 ELT STUDIO 2027</strong>
-        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 9px;border-radius:999px;font-size:10.5px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm để xem có gì mới & kiểm tra cập nhật">V5.1.0</span>
+        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 9px;border-radius:999px;font-size:10.5px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm để xem có gì mới & kiểm tra cập nhật">V6.1.0</span>
         <span id="stickyActiveJobBadge" style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:800;">Sẵn sàng</span>
         <span id="stickyLiveMsg" style="font-size:11px;color:#cbd5e1;">Router 4 Tầng Khoa Học: Gemini Lite OCR + Groq Text + Gemini Pro Soạn Sâu</span>
       </div>
@@ -652,9 +719,33 @@
         <button type="button" class="btn btn-dark btn-sm" onclick="openAiKeyHubModal('manage')" title="Thêm Gmail + API Key (AQ. / AIza)">➕ Gmail+Key</button>
       </div>
     </div>
-    <div class="parallel-lanes" id="stickyParallelLanes" style="display:none;"></div>
+    <div class="parallel-lanes" id="stickyParallelLanes" style="display:none !important;"></div>
   </div>
   <button type="button" id="btnShowStickyBarFloat" onclick="toggleGlobalStickyBar(false)" style="display:none;position:fixed;top:8px;right:14px;z-index:950;background:#0f172a;color:#fde047;border:1.5px solid #38bdf8;border-radius:999px;padding:6px 13px;font-size:11.5px;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,0.38);">👁️ Hiện Thanh Đầu (<span id="floatLanesCount">0</span>)</button>
+
+  <!-- V6.1 TOP COMPACT TRACKER DOCK (MỎNG GỌN, FULL CHI TIẾT, CÓ NÚT ẨN/HIỆN) -->
+  <!-- BƯỚC 3: TIẾN TRÌNH XỬ LÝ TỰ ĐỘNG TRỰC QUAN -->
+  <div class="top-tracker-dock" id="step3TrackerPanel">
+    <div class="row-between">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><strong style="color:#38bdf8;font-size:12.5px;">📡 BẢNG THEO DÕI CÁC BÀI (OCR ➔ AI 3 LIST ➔ DUYỆT ➔ 10 PARTS ➔ WORD)</strong><span id="topTrackerCountBadge" style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:1px 8px;border-radius:999px;font-size:10.5px;font-weight:800;">0 bài</span></div>
+      <div style="display:flex;align-items:center;gap:8px;"><span id="pollClockLabel" style="font-size:10.5px;color:#94a3b8;">Đang đồng bộ...</span><button type="button" class="btn btn-dark btn-sm" id="btnToggleTopTracker" style="padding:2px 8px;font-size:10.5px;background:#1e293b;border:1px solid #475569;color:#e2e8f0;" onclick="toggleTopTrackerDockUI()">🙈 Ẩn Bảng</button></div>
+    </div>
+    <div class="top-tracker-body"><div class="table-scroll-x"><table class="monitor">
+      <thead>
+        <tr>
+          <th>Unit / Lớp</th>
+          <th>Động Cơ AI</th>
+          <th>Chuỗi Mốc Hoàn Thành Trực Quan</th>
+          <th>Trạng Thái Hiện Tại</th>
+          <th>Thao Tác</th>
+        </tr>
+      </thead>
+      <tbody id="jobsTableBody">
+        <tr><td colspan="5" style="text-align:center;color:#94a3b8;">Chưa có bài nào đang chạy.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  </div>
 
   <!-- BỘ CHUYỂN ĐỔI 2 CHỨC NĂNG CHÍNH (1. SOẠN BÀI MỚI | 2. SOẠN BÀI ÔN TẬP) -->
   <div class="mode-switcher-bar" id="mainModeSwitcher">
@@ -680,7 +771,7 @@
       <div class="settings-modal-hdr">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <strong style="font-size:15px;color:#38bdf8;">⚙️ TRUNG TÂM CÀI ĐẶT &amp; KỸ THUẬT — ELT STUDIO 2027</strong>
-          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V5.1.0 • Smart Inbox + Focus UI</span>
+          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V6.1.0 • Progressive Wizard UI</span>
         </div>
         <button type="button" class="btn btn-danger btn-sm" onclick="closeSettingsModal()">✖ Đóng (ESC)</button>
       </div>
@@ -787,7 +878,7 @@
         <div class="st-pane" id="stPane_updates">
           <div class="row-between" style="padding:11px 14px;background:#eff6ff;border:1.5px solid #93c5fd;border-radius:10px;">
             <div>
-              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V5.1.0</span></strong>
+              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V6.1.0</span></strong>
               <div id="stCurBuildMeta" style="font-size:11.5px;color:#475569;margin-top:2px;">Cơ chế Auto-Updater: Tự kiểm tra GitHub/Vercel mỗi 30 giây &amp; tự cập nhật tức thì khi rảnh, kèm popup báo Có Gì Mới.</div>
             </div>
             <div style="display:flex;gap:6px;">
@@ -922,23 +1013,30 @@
           </div>
         </div>
 
+        <div class="bb-kpi-strip" id="bbKpiStrip"></div>
         <div id="bbPane_stats">
-          <div style="max-height:58vh;overflow:auto;border:1px solid #cbd5e1;border-radius:8px;">
+          <div style="max-height:54vh;overflow:auto;border:1px solid #cbd5e1;border-radius:8px;">
             <table class="bb-tbl">
               <thead>
                 <tr>
                   <th>#</th>
                   <th>Tài khoản Gmail / Nhãn</th>
                   <th>Hãng</th>
-                  <th>Tổng lượt</th>
-                  <th>✅ Thành công</th>
-                  <th>⚠️ 429/503/Lỗi</th>
-                  <th>Tốc độ TB</th>
-                  <th>Các Model đã chạy</th>
-                  <th>Lần dùng gần nhất</th>
+                  <th>Tổng</th>
+                  <th>✅ 200</th>
+                  <th>🟡 RPM</th>
+                  <th>🔴 RPD</th>
+                  <th>🟠 503</th>
+                  <th>⏱️ 408</th>
+                  <th>❌ Khác</th>
+                  <th>Ký tự</th>
+                  <th>TB ms</th>
+                  <th>Giai đoạn</th>
+                  <th>Model thật</th>
+                  <th>Lần cuối</th>
                 </tr>
               </thead>
-              <tbody id="bbStatsTbody"><tr><td colspan="9" style="text-align:center;color:#64748b;padding:18px;">Chưa có dữ liệu gọi AI nào.</td></tr></tbody>
+              <tbody id="bbStatsTbody"><tr><td colspan="15" style="text-align:center;color:#64748b;padding:18px;">Chưa có dữ liệu gọi AI nào.</td></tr></tbody>
             </table>
           </div>
         </div>
@@ -970,7 +1068,7 @@
   <div class="modal-backdrop-v4" id="aiKeyHubModalBackdrop" onclick="if(event.target===this) closeAiKeyHubModal()">
     <div class="keyhub-modal-box">
       <div class="keyhub-hdr">
-        <strong style="font-size:16px;color:#0f172a;">🔑 AI Key Hub V5.1 — Phân Bổ Key Khoa Học (Gemini + Groq 4 Tầng)</strong>
+        <strong style="font-size:16px;color:#0f172a;">🔑 AI Key Hub V6.0 — Browser-Direct OCR 10× &amp; Router 4 Tầng</strong>
         <button type="button" class="keyhub-close-btn" onclick="closeAiKeyHubModal()" title="Đóng (ESC)">✕</button>
       </div>
       <div class="keyhub-body">
@@ -1074,16 +1172,18 @@
 
   <!-- ================= KHỐI CHẾ ĐỘ 1: SOẠN BÀI MỚI ================= -->
   <div id="modeNewLessonWrap">
-  <!-- V5.1: THANH ĐIỀU HƯỚNG FOCUS ACCORDION (GỌN MẮT PC & MOBILE) -->
+  <!-- V6.1: THANH TIẾN TRÌNH WIZARD 5 BƯỚC (BƯỚC NÀO SÁNG BƯỚC ĐÓ — CHƯA TỚI TỰ MỜ) -->
   <div class="focus-nav-bar" id="mode1FocusNavBar">
     <div class="focus-nav-pills">
-      <button type="button" class="focus-pill active" id="fPill_step12Panel" onclick="focusMode1Panel('step12Panel')">1️⃣ Nạp &amp; OCR</button>
-      <button type="button" class="focus-pill" id="fPill_step3TrackerPanel" onclick="focusMode1Panel('step3TrackerPanel')">2️⃣ Theo Dõi &amp; Drive</button>
-      <button type="button" class="focus-pill" id="fPill_curationStationPanel" onclick="focusMode1Panel('curationStationPanel')">3️⃣ Duyệt 3 List &amp; Trả Bài</button>
-      <button type="button" class="focus-pill" id="fPill_stage5StudioPanel" onclick="focusMode1Panel('stage5StudioPanel')">4️⃣ 10 Parts &amp; Xuất Word</button>
+      <button type="button" class="focus-pill active" id="fPill_step1" onclick="focusMode1Panel('step12Panel')">1️⃣ Chọn Khối &amp; Nạp</button>
+      <button type="button" class="focus-pill step-dim" id="fPill_step2" onclick="focusMode1Panel('ocrStageGateBox')">2️⃣ Cắt Mẻ &amp; OCR</button>
+      <button type="button" class="focus-pill step-dim" id="fPill_step3" onclick="focusMode1Panel('directAiExtractBar')">3️⃣ AI Bóc 3 List</button>
+      <button type="button" class="focus-pill step-dim" id="fPill_step4" onclick="focusMode1Panel('curationStationPanel')">4️⃣ Duyệt &amp; Trả Bài</button>
+      <button type="button" class="focus-pill step-dim" id="fPill_step5" onclick="focusMode1Panel('stage5StudioPanel')">5️⃣ 10 Parts &amp; Word</button>
     </div>
     <div style="display:flex;gap:5px;align-items:center;">
-      <button type="button" class="btn btn-dark btn-sm" id="btnToggleFocusMode" style="background:#1e293b;border:1px solid #64748b;color:#e2e8f0;" onclick="toggleFocusSingleModeUI()">📂 Đang mở tất cả (Bấm để Tập Trung 1 Bước)</button>
+      <button type="button" class="btn btn-dark btn-sm" id="btnUnlockAllSteps" style="background:#1e293b;border:1px solid #64748b;color:#fde047;" onclick="unlockAllStepsManuallyUI()" title="Mở sáng tất cả các bước để thao tác nhảy cóc khi cần">🔓 Mở Sáng Tất Cả</button>
+      <button type="button" class="btn btn-dark btn-sm" id="btnToggleFocusMode" style="background:#1e293b;border:1px solid #64748b;color:#e2e8f0;" onclick="toggleFocusSingleModeUI()">📂 Đang mở tất cả</button>
     </div>
   </div>
   <!-- GIAI ĐOẠN 2: CHỌN KHỐI LỚP & NẠP 7 NGUỒN -->
@@ -1128,7 +1228,7 @@
       </div>
       <div style="display:flex;gap:5px;flex-wrap:wrap;">
         <button type="button" class="btn btn-primary btn-sm" onclick="openOcrReviewDeskForCurrentGrade()">🔎 Mở Bàn So Sánh OCR</button>
-        <button type="button" class="btn btn-danger btn-sm" onclick="clearSlot1MainFiles()">🧹 Xóa nguồn Ô 1</button>
+        <button type="button" class="btn btn-danger btn-sm" onclick="clearSlot1MainFiles()" title="Hủy ngay OCR đang chạy, xóa sạch nguồn Ô 1–7, Smart Inbox, cache ảnh và đưa luôn thư mục Unit trên Drive vào Thùng rác để làm lại từ 0%">🧹 Xóa Sạch (App + Drive)</button>
         <button type="button" class="btn btn-dark btn-sm" onclick="document.querySelectorAll('.slot-card').forEach(c=>c.classList.toggle('expanded'))">📝 Hiện/Ẩn Ô Dán Tay</button>
       </div>
     </div>
@@ -1178,6 +1278,8 @@
       </div>
     </div>
 
+    <div id="ocrStageGateBox" style="margin-top:8px;">
+      <div class="v6-gated-banner" id="gateBanner_step2"><span>🔒 <b>Bước 2 — Cắt Mẻ &amp; OCR:</b> Hãy nạp tài liệu nguồn ở Bước 1 trước để mở sáng bước này.</span><button type="button" class="btn btn-dark btn-sm" style="padding:2px 8px;font-size:10.5px;" onclick="manualUnlockStepGate('step2')">🔓 Mở thủ công</button></div>
     <div style="margin-top:12px;padding:11px 14px;background:#0f172a;color:#fff;border-radius:10px;">
       <div class="row-between">
         <div>
@@ -1192,6 +1294,12 @@
       </div>
       <div class="progress-wrap"><div class="progress-fill" id="ocrProgressFill"></div></div>
       <div class="ocr-live-key-bar" id="ocrLiveKeyBar">🔑 Mở ⚙️ Cài Đặt để nạp dàn API Key (AQ. / AIza)</div>
+    </div>
+
+      <div class="v6-stage-done-banner" id="ocrDoneNextBanner">
+        <span id="ocrDoneNextBannerText">🎉 Đã hoàn tất 100% OCR &amp; lưu Drive B2_OCR — Bước 3 (AI Bóc 3 Danh Sách) đã mở sáng!</span>
+        <button type="button" class="btn btn-success btn-sm" onclick="focusMode1Panel('directAiExtractBar')">➡️ Đi Tới Bước 3: AI Bóc 3 Danh Sách</button>
+      </div>
     </div>
 
     <!-- V5.1: CHẾ ĐỘ CHẠY LẺ CHUYÊN ĐỀ (STANDALONE SCOPE — FULL UNIT HOẶC CHỈ 1–2 PHẦN RIÊNG BIỆT) -->
@@ -1222,7 +1330,9 @@
     </div>
 
     <!-- THANH BÓC TÁCH TRỰC TIẾP BẰNG GEMINI + GROQ -->
-    <div class="direct-ai-bar" id="directAiExtractBar">
+    <div class="direct-ai-bar v6-gated" id="directAiExtractBar" style="flex-direction:column;align-items:stretch;">
+      <div class="v6-gated-banner" id="gateBanner_step3" style="margin-bottom:4px;"><span>🔒 <b>Bước 3 — AI Bóc 3 Danh Sách:</b> Tự động mở sáng ngay khi Bước 2 OCR hoàn tất 100%.</span><button type="button" class="btn btn-dark btn-sm" style="padding:2px 8px;font-size:10.5px;" onclick="manualUnlockStepGate('step3')">🔓 Mở thủ công</button></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;width:100%;">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;">
         <strong style="color:#065f46;">⚡ BÓC DANH SÁCH TRỰC TIẾP (GEMINI + GROQ):</strong>
         <label style="margin:0;display:inline-flex;align-items:center;gap:4px;cursor:pointer;"><input type="checkbox" id="chkDirectWf" checked> 1️⃣ Word Form</label>
@@ -1233,126 +1343,13 @@
         <span class="model-pick-wrap light" title="Chọn Model xịn để bóc Word Form, Prep và Vocabulary">🧠 Model Bóc: <select id="selModel_extract" class="model-pick-sel" onchange="onTaskModelSelected('extract',this.value)"></select></span>
         <button type="button" class="btn btn-success" id="btnRunDirectAi1A" onclick="runDirectAiExtractionV4()">⚡ AI BÓC CÁC PHẦN ĐÃ CHỌN ➔ BƯỚC 4</button>
       </div>
-    </div>
-  </div>
-
-<!-- BƯỚC 2B (PHASE 2): BÀN SO SÁNH TRỰC QUAN ZERO-LAG 0MS (ẢNH GỐC INDEXEDDB ↔ VĂN BẢN OCR CÓ GẠCH CHÂN <u>) -->
-  <div class="ocr-rev-panel" id="ocrReviewDeskPanel" style="display:none;">
-    <div class="row-between" style="padding-bottom:8px;border-bottom:1.5px solid #dbeafe;">
-      <div>
-        <h2 style="color:#1e3a8a;">🔎 BÀN SO SÁNH OCR TRỰC QUAN ZERO-LAG (ẢNH GỐC ↔ VĂN BẢN CÓ GẠCH CHÂN <u>&lt;u&gt;</u>)</h2>
-        <div id="ocrRevSubtitle" style="font-size:11.5px;color:#475569;margin-top:2px;">Đọc ảnh gốc trực tiếp từ bộ nhớ đệm IndexedDB (0ms) — lọc nhanh trang nghi ngờ, quét lại 1 trang hoặc cắt dải SAHI &amp; lưu đè Checkpoint Drive.</div>
-      </div>
-      <div style="display:flex;gap:5px;flex-wrap:wrap;">
-        <button type="button" class="btn btn-primary btn-sm" onclick="reloadOcrReviewDeskFromDrive()">🔄 Tải lại từ Drive</button>
-        <button type="button" class="btn btn-warn btn-sm" id="btnOcrRevRescanSuspects" onclick="rescanAllSuspectPagesInDeskUI()" title="Tự động quét lại bằng Vision AI toàn bộ các trang bị cờ vàng/đỏ nghi ngờ">⚡ Quét lại trang nghi ngờ</button>
-        <button type="button" class="btn btn-success btn-sm" id="btnOcrRevSaveAll" onclick="saveAllDirtyOcrPagesToDrive()">💾 Lưu tất cả trang đã sửa (<span id="ocrRevDirtyCount">0</span>)</button>
-        <button type="button" class="btn btn-purple btn-sm" onclick="pushReviewedOcrToDirectAi()" title="Lưu xong bản OCR đã sửa và gọi ngay Gemini AI bóc lại danh sách">⚡ Lưu &amp; Bóc Lại Bằng AI</button>
-        <button type="button" class="btn btn-dark btn-sm" onclick="closeOcrReviewDesk()">✖ Đóng</button>
-      </div>
-    </div>
-
-    <!-- THANH THỐNG KÊ & BỘ LỌC NHANH -->
-    <div class="ocr-rev-filters">
-      <strong id="ocrRevJobBadge" style="background:#1d4ed8;color:#fff;padding:3px 9px;border-radius:6px;font-size:11.5px;">Chưa chọn bài</strong>
-      <button type="button" class="btn btn-primary btn-sm" id="ocrFilt_all" onclick="setOcrReviewFilter('all')">Tất cả (<span id="ocrStatAll">0</span>)</button>
-      <button type="button" class="btn btn-warn btn-sm" id="ocrFilt_suspect" onclick="setOcrReviewFilter('suspect')">⚠️ Trang nghi ngờ (<span id="ocrStatSuspect">0</span>)</button>
-      <button type="button" class="btn btn-purple btn-sm" id="ocrFilt_underline" onclick="setOcrReviewFilter('underline')">🔤 Có gạch chân &lt;u&gt; (<span id="ocrStatUnderline">0</span>)</button>
-      <button type="button" class="btn btn-success btn-sm" id="ocrFilt_table" onclick="setOcrReviewFilter('table')">📊 Có bảng (<span id="ocrStatTable">0</span>)</button>
-      <button type="button" class="btn btn-dark btn-sm" id="ocrFilt_dirty" onclick="setOcrReviewFilter('dirty')">✏️ Chưa lưu (<span id="ocrStatDirty">0</span>)</button>
-      <span style="margin-left:auto;display:inline-flex;gap:4px;align-items:center;">
-        <button type="button" class="btn btn-dark btn-sm" onclick="stepOcrReviewPage(-1)" title="Phím tắt: Alt + Mũi tên Trái">◀ Trang trước</button>
-        <span id="ocrRevPosLabel" style="font-size:11.5px;font-weight:800;color:#1e293b;padding:0 4px;">0/0</span>
-        <button type="button" class="btn btn-dark btn-sm" onclick="stepOcrReviewPage(1)" title="Phím tắt: Alt + Mũi tên Phải">Trang sau ▶</button>
-      </span>
-    </div>
-
-    <!-- DẢI CHỌN TRANG ZERO-LAG -->
-    <div class="ocr-rev-strip" id="ocrRevPageStrip"></div>
-
-    <!-- KHUNG SO SÁNH 2 CỘT (TRÁI: ẢNH GỐC INDEXEDDB | PHẢI: VĂN BẢN OCR + XEM TRƯỚC <u>) -->
-    <div class="ocr-rev-split">
-      <!-- CỘT TRÁI: ẢNH GỐC -->
-      <div class="ocr-rev-pane">
-        <div class="row-between">
-          <strong style="font-size:12.5px;color:#0f172a;">🖼️ ẢNH GỐC (ZERO-LAG 0ms)</strong>
-          <div style="display:flex;gap:4px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-dark btn-sm" onclick="setOcrImgZoom('fit')">Vừa khung</button>
-            <button type="button" class="btn btn-dark btn-sm" onclick="setOcrImgZoom('120')">120%</button>
-            <button type="button" class="btn btn-dark btn-sm" onclick="setOcrImgZoom('165')">165%</button>
-            <button type="button" class="btn btn-dark btn-sm" onclick="rotateOcrReviewImage90()">↻ Xoay 90°</button>
-            <button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById('ocrRevLocalImgInput').click()" title="Dùng khi mở trên máy khác/điện thoại chưa có ảnh đệm IndexedDB">📎 Nạp ảnh</button>
-            <input type="file" id="ocrRevLocalImgInput" accept="image/*" style="display:none;" onchange="handleOcrReviewLocalImageAttach(event)">
-          </div>
-        </div>
-        <div class="ocr-rev-meta-bar" id="ocrRevMetaBar"></div>
-        <div class="ocr-img-stage" id="ocrRevImgStage">
-          <div style="color:#94a3b8;font-size:12px;margin:auto;text-align:center;">Chọn 1 trang để xem ảnh gốc Zero-Lag.</div>
-        </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
-          <button type="button" class="btn btn-primary btn-sm" id="btnOcrRescanVision" onclick="rescanCurrentOcrPage('vision')">🔄 Quét lại 1 trang (Vision AI)</button>
-          <button type="button" class="btn btn-purple btn-sm" id="btnOcrRescanSahi" onclick="rescanCurrentOcrPage('sahi')">🧩 Cắt dải SAHI 1 trang (2 dải)</button>
-          <button type="button" class="btn btn-warn btn-sm" id="btnOcrRescanEnhance" onclick="rescanCurrentOcrPage('enhance')">📷 Tăng nét ảnh &amp; Quét lại</button>
-        </div>
-      </div>
-
-      <!-- CỘT PHẢI: VĂN BẢN OCR & XEM TRƯỚC GẠCH CHÂN <u> -->
-      <div class="ocr-rev-pane">
-        <div class="row-between">
-          <strong style="font-size:12.5px;color:#0f172a;">📝 KẾT QUẢ OCR &amp; HIỂN THỊ GẠCH CHÂN <u>&lt;u&gt;</u></strong>
-          <div style="display:flex;gap:4px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-primary btn-sm" id="ocrViewBtn_both" onclick="setOcrTextViewMode('both')">⚡ Song song</button>
-            <button type="button" class="btn btn-dark btn-sm" id="ocrViewBtn_preview" onclick="setOcrTextViewMode('preview')">👁️ Chỉ xem</button>
-            <button type="button" class="btn btn-dark btn-sm" id="ocrViewBtn_edit" onclick="setOcrTextViewMode('edit')">📝 Chỉ sửa</button>
-          </div>
-        </div>
-        <div id="ocrRevPreviewWrap" style="margin-top:7px;">
-          <div style="font-size:10.5px;font-weight:800;color:#475569;margin-bottom:3px;">👁️ XEM TRƯỚC CHUẨN (Ký tự gạch chân phát âm được tô vàng + gạch đỏ rõ nét):</div>
-          <div class="ocr-rev-preview" id="ocrRevPreviewBox"></div>
-        </div>
-        <div id="ocrRevEditorWrap" style="margin-top:7px;">
-          <div class="row-between" style="margin-bottom:3px;">
-            <span style="font-size:10.5px;font-weight:800;color:#475569;">✏️ Ô SỬA TRỰC TIẾP (Hỗ trợ thẻ &lt;u&gt;...&lt;/u&gt; và bảng Markdown):</span>
-            <div style="display:flex;gap:4px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-warn btn-sm" onclick="wrapOcrSelectionUnderline()" title="Bôi đen chữ cần gạch chân rồi bấm nút này"><u>u</u> Gạch chân chữ đang chọn</button>
-              <button type="button" class="btn btn-dark btn-sm" onclick="cleanCurrentOcrEditorText()">✨ Dọn dòng</button>
-              <button type="button" class="btn btn-dark btn-sm" onclick="revertCurrentOcrPageEdit()">↩️ Hoàn tác</button>
-            </div>
-          </div>
-          <textarea id="ocrRevEditor" class="ocr-rev-editor" oninput="onOcrReviewEditorInput()" placeholder="Văn bản OCR của trang đang chọn..."></textarea>
-        </div>
-        <div class="row-between" style="margin-top:8px;">
-          <span id="ocrRevSaveHint" style="font-size:11px;font-weight:700;color:#475569;">Chọn trang để đối chiếu &amp; chỉnh sửa.</span>
-          <button type="button" class="btn btn-success btn-sm" id="btnOcrSaveSingle" onclick="saveCurrentOcrPageToDrive(true)">💾 Lưu đè Trang này lên Drive</button>
-        </div>
       </div>
     </div>
   </div>
 
-<!-- BƯỚC 3: TIẾN TRÌNH XỬ LÝ TỰ ĐỘNG TRỰC QUAN -->
-  <div class="panel panel-dark" id="step3TrackerPanel">
-    <div class="row-between">
-      <div style="display:flex;align-items:center;"><button type="button" class="v5-acc-btn" onclick="toggleSinglePanelCollapse('step3TrackerPanel')" title="Thu gọn / Mở rộng">▾</button><strong style="color:#38bdf8;font-size:13.5px;">📡 BƯỚC 3 — BẢNG THEO DÕI CÁC BÀI (OCR ➔ AI 3 LIST ➔ DUYỆT ➔ 10 PARTS ➔ WORD)</strong></div>
-      <span id="pollClockLabel" style="font-size:11px;color:#94a3b8;">Đang đồng bộ...</span>
-    </div>
-    <div class="table-scroll-x"><table class="monitor">
-      <thead>
-        <tr>
-          <th>Unit / Lớp</th>
-          <th>Động Cơ AI</th>
-          <th>Chuỗi Mốc Hoàn Thành Trực Quan</th>
-          <th>Trạng Thái Hiện Tại</th>
-          <th>Thao Tác</th>
-        </tr>
-      </thead>
-      <tbody id="jobsTableBody">
-        <tr><td colspan="5" style="text-align:center;color:#94a3b8;">Chưa có bài nào đang chạy.</td></tr>
-      </tbody>
-    </table></div>
-  </div>
-
-  <!-- BƯỚC 4: TRẠM DUYỆT & CHỈNH SỬA LẦN CUỐI -->
-  <div class="panel" id="curationStationPanel">
+<!-- BƯỚC 4: TRẠM DUYỆT & CHỈNH SỬA LẦN CUỐI -->
+  <div class="panel v6-gated" id="curationStationPanel">
+    <div class="v6-gated-banner" id="gateBanner_step4"><span>🔒 <b>Bước 4 — Duyệt 3 Danh Sách &amp; Trả Bài:</b> Tự động mở sáng khi Bước 3 AI Bóc xong 3 List (WF / Prep / Vocab).</span><button type="button" class="btn btn-dark btn-sm" style="padding:2px 8px;font-size:10.5px;" onclick="manualUnlockStepGate('step4')">🔓 Mở thủ công</button></div>
     <div class="row-between" style="padding-bottom:10px;border-bottom:1.5px solid #e2e8f0;">
       <div>
         <h2><button type="button" class="v5-acc-btn" onclick="toggleSinglePanelCollapse('curationStationPanel')" title="Thu gọn / Mở rộng">▾</button>📋 BƯỚC 4 — TRẠM DUYỆT 3 DANH SÁCH (AUTO TỪ GEMINI / GROQ • CHỈNH SỬA LẦN CUỐI)</h2>
@@ -1514,7 +1511,8 @@
   </div>
 
 <!-- GIAI ĐOẠN 5: STUDIO AUTO 10 PARTS (10 TAB RIÊNG) & XUẤT WORD FULL (.DOCX) -->
-  <div class="panel" id="stage5StudioPanel" style="border-top:4px solid #7c3aed;">
+  <div class="panel v6-gated" id="stage5StudioPanel" style="border-top:4px solid #7c3aed;">
+    <div class="v6-gated-banner" id="gateBanner_step5"><span>🔒 <b>Bước 5–6 — Studio 10 Parts &amp; Xuất Word:</b> Tự động mở sáng sau khi Chốt Khóa Bước 4 (hoặc bấm Chạy Lẻ Scope ở Bước 1).</span><button type="button" class="btn btn-dark btn-sm" style="padding:2px 8px;font-size:10.5px;" onclick="manualUnlockStepGate('step5')">🔓 Mở thủ công</button></div>
     <div class="row-between" style="padding-bottom:10px;border-bottom:1.5px solid #e2e8f0;">
       <div>
         <h2><button type="button" class="v5-acc-btn" onclick="toggleSinglePanelCollapse('stage5StudioPanel')" title="Thu gọn / Mở rộng">▾</button>⚡ BƯỚC 5–6 — STUDIO AUTO 10 PARTS (TAB RIÊNG TỪNG PART) &amp; XUẤT WORD FULL</h2>
@@ -1675,6 +1673,103 @@
   <button type="button" onclick="openSettingsModal('keys')">⚙️ Cài Đặt</button>
 </nav>
 
+
+  <!-- V6.1 POPUP MODAL: BÀN SO SÁNH OCR TRỰC QUAN (CHỈ MỞ KHI BẤM MẺ HOẶC NÚT SO SÁNH — KHÔNG TỰ BUNG) -->
+  <div class="ocr-modal-backdrop" id="ocrReviewModalBackdrop" onclick="if(event.target===this) closeOcrReviewDesk()">
+    <!-- BƯỚC 2B (PHASE 2): BÀN SO SÁNH TRỰC QUAN ZERO-LAG 0MS (ẢNH GỐC INDEXEDDB ↔ VĂN BẢN OCR CÓ GẠCH CHÂN <u>) -->
+  <div class="ocr-rev-panel" id="ocrReviewDeskPanel" style="display:none;">
+    <div class="row-between" style="padding-bottom:8px;border-bottom:1.5px solid #dbeafe;">
+      <div>
+        <h2 style="color:#1e3a8a;">🔎 BÀN SO SÁNH OCR TRỰC QUAN ZERO-LAG (ẢNH GỐC ↔ VĂN BẢN CÓ GẠCH CHÂN <u>&lt;u&gt;</u>)</h2>
+        <div id="ocrRevSubtitle" style="font-size:11.5px;color:#475569;margin-top:2px;">Đọc ảnh gốc trực tiếp từ bộ nhớ đệm IndexedDB (0ms) — lọc nhanh trang nghi ngờ, quét lại 1 trang hoặc cắt dải SAHI &amp; lưu đè Checkpoint Drive.</div>
+      </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary btn-sm" onclick="reloadOcrReviewDeskFromDrive()">🔄 Tải lại từ Drive</button>
+        <button type="button" class="btn btn-warn btn-sm" id="btnOcrRevRescanSuspects" onclick="rescanAllSuspectPagesInDeskUI()" title="Tự động quét lại bằng Vision AI toàn bộ các trang bị cờ vàng/đỏ nghi ngờ">⚡ Quét lại trang nghi ngờ</button>
+        <button type="button" class="btn btn-success btn-sm" id="btnOcrRevSaveAll" onclick="saveAllDirtyOcrPagesToDrive()">💾 Lưu tất cả trang đã sửa (<span id="ocrRevDirtyCount">0</span>)</button>
+        <button type="button" class="btn btn-purple btn-sm" onclick="pushReviewedOcrToDirectAi()" title="Lưu xong bản OCR đã sửa và gọi ngay Gemini AI bóc lại danh sách">⚡ Lưu &amp; Bóc Lại Bằng AI</button>
+        <button type="button" class="btn btn-dark btn-sm" onclick="closeOcrReviewDesk()">✖ Đóng</button>
+      </div>
+    </div>
+
+    <!-- THANH THỐNG KÊ & BỘ LỌC NHANH -->
+    <div class="ocr-rev-filters">
+      <strong id="ocrRevJobBadge" style="background:#1d4ed8;color:#fff;padding:3px 9px;border-radius:6px;font-size:11.5px;">Chưa chọn bài</strong>
+      <button type="button" class="btn btn-primary btn-sm" id="ocrFilt_all" onclick="setOcrReviewFilter('all')">Tất cả (<span id="ocrStatAll">0</span>)</button>
+      <button type="button" class="btn btn-warn btn-sm" id="ocrFilt_suspect" onclick="setOcrReviewFilter('suspect')">⚠️ Trang nghi ngờ (<span id="ocrStatSuspect">0</span>)</button>
+      <button type="button" class="btn btn-purple btn-sm" id="ocrFilt_underline" onclick="setOcrReviewFilter('underline')">🔤 Có gạch chân &lt;u&gt; (<span id="ocrStatUnderline">0</span>)</button>
+      <button type="button" class="btn btn-success btn-sm" id="ocrFilt_table" onclick="setOcrReviewFilter('table')">📊 Có bảng (<span id="ocrStatTable">0</span>)</button>
+      <button type="button" class="btn btn-dark btn-sm" id="ocrFilt_dirty" onclick="setOcrReviewFilter('dirty')">✏️ Chưa lưu (<span id="ocrStatDirty">0</span>)</button>
+      <span style="margin-left:auto;display:inline-flex;gap:4px;align-items:center;">
+        <button type="button" class="btn btn-dark btn-sm" onclick="stepOcrReviewPage(-1)" title="Phím tắt: Alt + Mũi tên Trái">◀ Trang trước</button>
+        <span id="ocrRevPosLabel" style="font-size:11.5px;font-weight:800;color:#1e293b;padding:0 4px;">0/0</span>
+        <button type="button" class="btn btn-dark btn-sm" onclick="stepOcrReviewPage(1)" title="Phím tắt: Alt + Mũi tên Phải">Trang sau ▶</button>
+      </span>
+    </div>
+
+    <!-- DẢI CHỌN TRANG ZERO-LAG -->
+    <div class="ocr-rev-strip" id="ocrRevPageStrip"></div>
+
+    <!-- KHUNG SO SÁNH 2 CỘT (TRÁI: ẢNH GỐC INDEXEDDB | PHẢI: VĂN BẢN OCR + XEM TRƯỚC <u>) -->
+    <div class="ocr-rev-split">
+      <!-- CỘT TRÁI: ẢNH GỐC -->
+      <div class="ocr-rev-pane">
+        <div class="row-between">
+          <strong style="font-size:12.5px;color:#0f172a;">🖼️ ẢNH GỐC (ZERO-LAG 0ms)</strong>
+          <div style="display:flex;gap:4px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-dark btn-sm" onclick="setOcrImgZoom('fit')">Vừa khung</button>
+            <button type="button" class="btn btn-dark btn-sm" onclick="setOcrImgZoom('120')">120%</button>
+            <button type="button" class="btn btn-dark btn-sm" onclick="setOcrImgZoom('165')">165%</button>
+            <button type="button" class="btn btn-dark btn-sm" onclick="rotateOcrReviewImage90()">↻ Xoay 90°</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById('ocrRevLocalImgInput').click()" title="Dùng khi mở trên máy khác/điện thoại chưa có ảnh đệm IndexedDB">📎 Nạp ảnh</button>
+            <input type="file" id="ocrRevLocalImgInput" accept="image/*" style="display:none;" onchange="handleOcrReviewLocalImageAttach(event)">
+          </div>
+        </div>
+        <div class="ocr-rev-meta-bar" id="ocrRevMetaBar"></div>
+        <div class="ocr-img-stage" id="ocrRevImgStage">
+          <div style="color:#94a3b8;font-size:12px;margin:auto;text-align:center;">Chọn 1 trang để xem ảnh gốc Zero-Lag.</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
+          <button type="button" class="btn btn-primary btn-sm" id="btnOcrRescanVision" onclick="rescanCurrentOcrPage('vision')">🔄 Quét lại 1 trang (Vision AI)</button>
+          <button type="button" class="btn btn-purple btn-sm" id="btnOcrRescanSahi" onclick="rescanCurrentOcrPage('sahi')">🧩 Cắt dải SAHI 1 trang (2 dải)</button>
+          <button type="button" class="btn btn-warn btn-sm" id="btnOcrRescanEnhance" onclick="rescanCurrentOcrPage('enhance')">📷 Tăng nét ảnh &amp; Quét lại</button>
+        </div>
+      </div>
+
+      <!-- CỘT PHẢI: VĂN BẢN OCR & XEM TRƯỚC GẠCH CHÂN <u> -->
+      <div class="ocr-rev-pane">
+        <div class="row-between">
+          <strong style="font-size:12.5px;color:#0f172a;">📝 KẾT QUẢ OCR &amp; HIỂN THỊ GẠCH CHÂN <u>&lt;u&gt;</u></strong>
+          <div style="display:flex;gap:4px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" id="ocrViewBtn_both" onclick="setOcrTextViewMode('both')">⚡ Song song</button>
+            <button type="button" class="btn btn-dark btn-sm" id="ocrViewBtn_preview" onclick="setOcrTextViewMode('preview')">👁️ Chỉ xem</button>
+            <button type="button" class="btn btn-dark btn-sm" id="ocrViewBtn_edit" onclick="setOcrTextViewMode('edit')">📝 Chỉ sửa</button>
+          </div>
+        </div>
+        <div id="ocrRevPreviewWrap" style="margin-top:7px;">
+          <div style="font-size:10.5px;font-weight:800;color:#475569;margin-bottom:3px;">👁️ XEM TRƯỚC CHUẨN (Ký tự gạch chân phát âm được tô vàng + gạch đỏ rõ nét):</div>
+          <div class="ocr-rev-preview" id="ocrRevPreviewBox"></div>
+        </div>
+        <div id="ocrRevEditorWrap" style="margin-top:7px;">
+          <div class="row-between" style="margin-bottom:3px;">
+            <span style="font-size:10.5px;font-weight:800;color:#475569;">✏️ Ô SỬA TRỰC TIẾP (Hỗ trợ thẻ &lt;u&gt;...&lt;/u&gt; và bảng Markdown):</span>
+            <div style="display:flex;gap:4px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-warn btn-sm" onclick="wrapOcrSelectionUnderline()" title="Bôi đen chữ cần gạch chân rồi bấm nút này"><u>u</u> Gạch chân chữ đang chọn</button>
+              <button type="button" class="btn btn-dark btn-sm" onclick="cleanCurrentOcrEditorText()">✨ Dọn dòng</button>
+              <button type="button" class="btn btn-dark btn-sm" onclick="revertCurrentOcrPageEdit()">↩️ Hoàn tác</button>
+            </div>
+          </div>
+          <textarea id="ocrRevEditor" class="ocr-rev-editor" oninput="onOcrReviewEditorInput()" placeholder="Văn bản OCR của trang đang chọn..."></textarea>
+        </div>
+        <div class="row-between" style="margin-top:8px;">
+          <span id="ocrRevSaveHint" style="font-size:11px;font-weight:700;color:#475569;">Chọn trang để đối chiếu &amp; chỉnh sửa.</span>
+          <button type="button" class="btn btn-success btn-sm" id="btnOcrSaveSingle" onclick="saveCurrentOcrPageToDrive(true)">💾 Lưu đè Trang này lên Drive</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+
 <script>
   // =========================================================================================
   // 0. SAFESTORAGE & ERROR GUARD
@@ -1703,6 +1798,15 @@
       appLocalLogs.push({ ts: Date.now(), t, src: src || 'APP', job: jobKey || '-', msg: clean, level: level || '' });
       if (appLocalLogs.length > 160) appLocalLogs.shift();
       renderSysLogConsole();
+      if (typeof recordBlackboxEvent === 'function' && src !== 'BB_SKIP') {
+        recordBlackboxEvent({
+          job: jobKey || '-', stage: 'APP/' + (src || 'SYS'), step: clean.slice(0, 48),
+          keyIdx: -1, vendor: 'sys',
+          status: level === 'err' ? 'err' : (level === 'warn' ? 'warn' : 'ok'),
+          code: level === 'err' ? 500 : (level === 'warn' ? 429 : 200),
+          note: clean
+        });
+      }
     } catch (e) {}
   }
   window.onerror = function(msg, src, line) {
@@ -1751,7 +1855,7 @@ let selectedPdfFile = null;
     6: '📥 Kéo thả <b>OLD STORY</b>',
     7: '📥 Kéo thả <b>PHONETICS</b>'
   };
-  const ELT_APP_VERSION = '5.1.0';
+  const ELT_APP_VERSION = '6.1.0';
   let eltDetectedNewVersion = '';
 
   const DEFAULT_V4_CHANGELOG = [
@@ -2725,7 +2829,7 @@ function countLoadedSlotsInWorkspace(ws) {
       const gradeJobs = Object.values(cloudJobsIndex || {}).filter(j => j.gradeCode === c);
       const activeJ = gradeJobs[0];
       let statusTag = loaded > 0 ? ('📂 Đã nạp ' + loaded + '/7 file') : 'Trống';
-      if (ws.localPhase === 'ocr_running') statusTag = '🔥 Đang OCR ' + ws.localPct + '%';
+      if (ws.localPhase === 'ocr_running') { const pUnif = Math.round(10 + (Math.min(100, ws.localPct || 10) / 100) * 30); statusTag = '🔥 Đang OCR • Tổng ' + pUnif + '%'; }
       else if (ws.localPhase === 'queued') statusTag = '⏳ Đã xếp hàng OCR (' + loaded + '/7 file)';
       else if (activeJ) {
         const st = phaseToStep(activeJ.phaseStatus);
@@ -2784,6 +2888,7 @@ function countLoadedSlotsInWorkspace(ws) {
     loadWorkspaceToDom(c);
     renderGradeSelector();
     syncLowerPanelsToGrade(c);
+    if (typeof syncProgressiveStepGatesUI === 'function') syncProgressiveStepGatesUI();
   }
 
   function updateJobBanner() {
@@ -2809,7 +2914,9 @@ function countLoadedSlotsInWorkspace(ws) {
 
   function computeJobGranularProgress(job, ws) {
     if (ws && ws.localPhase === 'ocr_running') {
-      return { step: 2, pct: Math.max(10, Math.min(35, ws.localPct || 15)), msg: ws.localMsg || 'Đang OCR ảnh & văn bản...' };
+      const rawOcrPct = Math.max(0, Math.min(100, Number(ws.localPct || 10)));
+      const unifiedPct = Math.round(10 + (rawOcrPct / 100) * 30);
+      return { step: 2, pct: unifiedPct, ocrPct: rawOcrPct, msg: ws.localMsg || 'Đang OCR ảnh & văn bản...' };
     }
     if (ws && ws.localPhase === 'queued') {
       return { step: 2, pct: 8, msg: '⏳ Đã xếp hàng OCR — tự chạy ngay sau Khối hiện tại...' };
@@ -3264,25 +3371,108 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
     if (ws) { rebuildBatchPlanForWorkspace(ws); renderOcrBatchPlan(ws); }
   }
 
-  function clearSlot1MainFiles() {
+  const abortOcrJobKeys = new Set();
+  const activeOcrAbortControllers = {};
+
+  function triggerAbortForJob(jobKey) {
+    if (!jobKey) return;
+    abortOcrJobKeys.add(jobKey);
+    activeOcrJobKeys.delete(jobKey);
+    if (activeOcrAbortControllers[jobKey]) {
+      try { activeOcrAbortControllers[jobKey].abort(); } catch (e) {}
+      delete activeOcrAbortControllers[jobKey];
+    }
+    if (Array.isArray(ocrTaskQueue)) {
+      for (let i = ocrTaskQueue.length - 1; i >= 0; i--) {
+        if (ocrTaskQueue[i].jobKey === jobKey) ocrTaskQueue.splice(i, 1);
+      }
+    }
+  }
+
+  async function clearSlot1MainFiles() {
     const ws = gradeWorkspaces[currentGrade];
     if (!ws) return;
+    const unitName = (ws.unitName || document.getElementById('unitNameInput')?.value || 'UNIT 6').trim();
+    const safeUnit = unitName.toUpperCase().replace(/[^A-Z0-9À-Ỹ_-]/g, '_');
+    const jobKey = currentGrade + '_' + safeUnit;
+    const ok = window.confirm(
+      '🧹 XÓA SẠCH TOÀN BỘ [' + jobKey + '] ĐỂ LÀM LẠI TỪ 0%?\n\n' +
+      '• Ngắt lập tức mọi tiến trình OCR đang chạy.\n' +
+      '• Xóa sạch nguồn Ô 1–7, Smart Inbox & ảnh đệm.\n' +
+      '• Đưa toàn bộ thư mục Drive [' + jobKey + '] vào Thùng rác & xóa dòng trên Sheet.\n\n' +
+      'Bấm OK để xóa sạch ngay!'
+    );
+    if (!ok) return;
+
+    triggerAbortForJob(jobKey);
+
     ws.mainFiles = [];
     ws.batchPlan = [];
+    ws.batchStatus = {};
     ws.pdfFile = null;
     ws.docxImages = [];
+    ws.localPhase = 'idle';
+    ws.localPct = 0;
+    ws.localMsg = '';
+    for (let s = 1; s <= 7; s++) {
+      ws.slotTexts[s] = '';
+      const ta = document.getElementById('slotText_' + s);
+      if (ta) ta.value = '';
+      const dz = document.getElementById('dropZone_' + s);
+      if (dz) {
+        dz.classList.remove('has-file');
+        if (s === 1) dz.innerHTML = '📥 UNIT (1 hoặc nhiều PDF/DOCX/Ảnh)';
+      }
+      const b = document.getElementById('slotBadge_' + s);
+      if (b) { b.innerText = 'Chưa nạp'; b.style.color = '#d97706'; }
+      markSlotState(s);
+    }
     selectedPdfFile = null;
     selectedDocxImages = [];
-    const ta = document.getElementById('slotText_1'); if (ta) ta.value = '';
-    const dz = document.getElementById('dropZone_1');
-    if (dz) { dz.classList.remove('has-file'); dz.innerHTML = '📥 UNIT (1 hoặc nhiều PDF/DOCX/Ảnh)'; }
-    const b = document.getElementById('slotBadge_1');
-    if (b) { b.innerText = 'Chưa nạp'; b.style.color = '#d97706'; }
+    if (typeof smartInboxState === 'object' && smartInboxState[currentGrade]) {
+      smartInboxState[currentGrade] = [];
+      if (typeof renderSmartInboxPreviewBar === 'function') renderSmartInboxPreviewBar();
+    }
+    if (typeof OcrImageVault !== 'undefined' && OcrImageVault.deleteByPrefix) {
+      OcrImageVault.deleteByPrefix(jobKey + '::');
+    }
+    const fillEl = document.getElementById('ocrProgressFill');
+    if (fillEl) fillEl.style.width = '0%';
+    const tEl = document.getElementById('pipelineStatusTitle');
+    if (tEl) tEl.innerText = '⚡ Sẵn sàng: Chọn Khối Lớp, nạp nguồn rồi bấm Khởi Chạy';
+    const subEl = document.getElementById('pipelineStatusSub');
+    if (subEl) subEl.innerText = 'Browser-Direct OCR Song Song (10× tốc độ) ➔ Chốt Drive B2_OCR từng mẻ 6 ảnh';
+
     renderOcrBatchPlan(ws);
-    markSlotState(1);
     saveCurrentDomToWorkspace(currentGrade);
     renderGradeSelector();
-    showToast('🧹 Đã dọn sạch kho nguồn chính Ô 1 của Khối ' + currentGrade, 'info');
+    renderStickyParallelLanes();
+
+    try {
+      const driveFolderUrl = cleanDriveFolderUrlInput(document.getElementById('driveFolderUrlInput')?.value || '');
+      const delRes = await callBackendWithTimeout({
+        action: 'controlJob',
+        subAction: 'delete',
+        jobKey,
+        deleteDriveFolders: true,
+        driveFolderUrl
+      }, 30000);
+      if (delRes?.jobsIndex) {
+        cloudJobsIndex = delRes.jobsIndex;
+        renderJobsTable();
+      } else {
+        delete cloudJobsIndex[jobKey];
+        renderJobsTable();
+      }
+      recordBlackboxEvent({
+        job: jobKey, stage: 'USER_ACTION', step: 'Xóa Sạch App + Drive',
+        keyIdx: -1, vendor: 'sys', status: 'ok', code: 200,
+        note: 'Đã xóa sạch Ô 1–7 + ảnh đệm' + (delRes?.trashedDrive ? ' + đưa thư mục Drive vào Thùng rác' : '')
+      });
+      showToast('🗑️ Đã xóa sạch <b>[' + jobKey + ']</b> (App + Drive + Sheet)! Làm lại từ 0% được ngay.', 'success');
+    } catch (e) {
+      showToast('⚠️ Đã xóa local nhưng xóa Drive lỗi: ' + e.message, 'warn');
+    }
   }
 
   function rebuildBatchPlanForWorkspace(ws) {
@@ -3396,12 +3586,36 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
         ? ('✅ <b>' + files[0].name + '</b> (' + totalPages + ' tr • ' + plan.length + ' mẻ)')
         : ('✅ <b>' + files.length + ' file nguồn chính</b> (' + totalPages + ' tr • ' + plan.length + ' mẻ)');
     }
-    const chips = plan.map(b =>
-      '<span style="display:inline-block;background:#fff;border:1px solid #93c5fd;border-radius:6px;padding:2px 7px;margin:2px 4px 2px 0;font-size:11px;">' +
-      '<b>Mẻ ' + b.batchIndex + ':</b> ' + b.sourceLabel + ' <i>(' + b.pageRangeLabel + ', ' + b.pageCount + ' tr)</i></span>'
-    ).join('');
+    const curUnitNorm = ((ws.unitName || document.getElementById('unitNameInput')?.value || 'UNIT 6').trim().toUpperCase().replace(/[^A-Z0-9À-Ỹ_-]/g, '_'));
+    const curJobKey = currentGrade + '_' + curUnitNorm;
+    const bMap = ws.batchStatus || {};
+    let doneCnt = 0;
+    const chips = plan.map(b => {
+      const stObj = bMap[b.batchIndex] || { state: 'pending' };
+      const st = stObj.state || 'pending';
+      if (st === 'done') doneCnt++;
+      let ico = '⚪', extra = '', clickAttr = '', drvIco = '';
+      if (st === 'running') {
+        ico = '🟡';
+        extra = ' • <b>' + escCurHtml(stObj.msg || 'Đang OCR...') + '</b>';
+      } else if (st === 'done') {
+        ico = '🟢';
+        const kbTxt = stObj.charsCount ? (Math.round(stObj.charsCount / 100) / 10 + 'K kt') : 'Đã lưu';
+        extra = ' • <b>' + kbTxt + ' ✓</b>';
+        clickAttr = ' onclick="openOcrReviewDesk(\'' + curJobKey + '\', \'all\', ' + b.batchIndex + ')" title="Bấm xem ngay kết quả OCR Mẻ ' + b.batchIndex + ' (chốt lúc ' + escCurHtml(stObj.savedAtVN || '') + ')"';
+        if (stObj.txtUrl) drvIco = '<a class="batch-drv-ico" href="' + stObj.txtUrl + '" target="_blank" onclick="event.stopPropagation()" title="Mở thẳng file .TXT Mẻ ' + b.batchIndex + ' trên Drive">Drive</a>';
+      } else if (st === 'error') {
+        ico = '🔴';
+        extra = ' • <b>Lỗi</b>';
+        clickAttr = ' onclick="startStage2Pipeline(true)" title="Bấm chạy bù Mẻ lỗi"';
+      }
+      return '<span class="batch-chip-v6 ' + st + '"' + clickAttr + '>' +
+        ico + ' <b>Mẻ ' + b.batchIndex + ':</b> ' + escCurHtml(b.pageRangeLabel) + ' <i>(' + b.pageCount + ' tr)</i>' + extra + drvIco + '</span>';
+    }).join('');
+    const doneTag = doneCnt > 0 ? (' — <span style="color:#15803d;">Đã lưu Drive ' + doneCnt + '/' + plan.length + ' mẻ (bấm mẻ xanh để xem ngay!)</span>') : '';
     box.style.display = 'block';
-    box.innerHTML = '<div style="font-weight:800;margin-bottom:4px;">📋 KẾ HOẠCH CHIA MẺ OCR V3 (' + files.length + ' file • ' + totalPages + ' trang ➔ ' + plan.length + ' mẻ chuẩn ≤ ' + getSafeChunkSizeV3() + ' trang/mẻ):</div>' + chips;
+    box.innerHTML = '<div style="font-weight:800;margin-bottom:4px;">📋 TIẾN ĐỘ &amp; KẾ HOẠCH CHIA MẺ OCR (' + files.length + ' file • ' + totalPages + ' trang ➔ ' + plan.length + ' mẻ nhỏ ≤6 ảnh/mẻ)' + doneTag + ':</div>' + chips;
+    if (typeof syncProgressiveStepGatesUI === 'function') syncProgressiveStepGatesUI();
   }
 
   async function assignFileToSlot(file, idx) {
@@ -3615,6 +3829,25 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
             r.onerror = () => res(null);
           });
         } catch (e) { return null; }
+      },
+      async deleteByPrefix(prefix) {
+        try {
+          const db = await openDb();
+          if (!db || !prefix) return;
+          await new Promise((res) => {
+            const tx = db.transaction(STORE, 'readwrite');
+            const st = tx.objectStore(STORE);
+            const curReq = st.openCursor();
+            curReq.onsuccess = (ev) => {
+              const cur = ev.target.result;
+              if (!cur) return;
+              if (String(cur.key || '').startsWith(prefix)) cur.delete();
+              cur.continue();
+            };
+            tx.oncomplete = () => res();
+            tx.onerror = () => res();
+          });
+        } catch (e) {}
       },
       async clearAll() {
         try {
@@ -4032,110 +4265,335 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
     }
   }
 
-  async function runVisionMicroBatchesV3(task, jobKey, batchIndex, visionTasks, onStepProgress) {
-    const microSize = 2;
-    const totalMicro = Math.ceil(visionTasks.length / microSize);
-    const outMap = {};
+  const BROWSER_VISION_OCR_PROMPT_V6 =
+    'Transcribe ALL visible English and Vietnamese text in this worksheet/exam page with 100% fidelity.\n' +
+    'STRICT LAYOUT & EXAM RULES (ELT MASTER V6):\n' +
+    '1. UNDERLINED LETTERS (PHONETICS / STRESS / ERROR IDENTIFICATION): Whenever specific letter(s) or word(s) are underlined in the image, ALWAYS wrap the EXACT underlined characters in HTML <u>...</u> tags (example: `1. A. h<u>ea</u>d   B. br<u>ea</u>d   C. m<u>ea</u>t   D. d<u>ea</u>d`). NEVER drop underlines.\n' +
+    '2. TWO-COLUMN OR 2-PAGE SPREAD: Read ALL of Left Page/Column 1 top-to-bottom BEFORE Right Page/Column 2.\n' +
+    '3. MULTIPLE CHOICE ROWS: Keep all 4 options (A, B, C, D) of the same question cleanly together.\n' +
+    '4. BLANKS & WORD-FORM HINTS: Keep every blank as `______` and word-form root hints like `(explore)`.\n' +
+    '5. TABLES & BOXES: Preserve tables using Markdown `| col1 | col2 |` format.\n' +
+    '6. NOISE FILTERING: Ignore faint diagonal watermarks. If the image is purely a sign/illustration with NO readable text, output ONLY: [NO_TEXT]\n' +
+    '7. Output ONLY the clean transcribed text. No intro, no markdown fences, no commentary.';
 
-    const callSliceOnce = async (sliceItems, microLabelIdx, retryShift) => {
-      const baseTaskId = 'OCR3_' + jobKey + '_B' + batchIndex + '_M' + microLabelIdx;
-      const keysPayload = getApiKeysPayloadForRouter(baseTaskId, batchIndex * 3 + microLabelIdx + (retryShift || 0));
-      const assignedTaskIds = [];
-      if (keysPayload.length) {
-        sliceItems.forEach((st, idxS) => {
-          const kPicked = keysPayload[(batchIndex * 3 + microLabelIdx + idxS) % keysPayload.length];
-          if (kPicked && typeof kPicked.uiIndex === 'number') {
-            const tid = baseTaskId + '_' + idxS;
-            assignedTaskIds.push(tid);
-            activeRunningKeysMap[tid] = { keyIdx: kPicked.uiIndex, partNum: 'OCR-M' + batchIndex, jobKey, mode: 'ocr' };
-          }
-        });
-        renderApiKeyChips();
+  function pickClientOcrModelForKey(kObj, preferredModel) {
+    const pref = String(preferredModel || '').trim();
+    if (pref && !pref.startsWith('groq:')) return pref;
+    const tiers = pickTierModelsFromMatrix(kObj.matrix);
+    if (tiers.ocrModel) return tiers.ocrModel;
+    if (kObj.ocrModel && !/helium|hydrogen|pro|carbon|neon/i.test(kObj.ocrModel)) return kObj.ocrModel;
+    if (kObj.fastModel && /lite|flash/i.test(kObj.fastModel) && !/helium|hydrogen|pro|carbon|neon/i.test(kObj.fastModel)) return kObj.fastModel;
+    return 'gemini-3.1-flash-lite';
+  }
+
+  async function browserDirectGeminiOcrCall(kObj, modelId, pageItem, jobSignal) {
+    const ep = (kObj.endpointType && kObj.endpointType !== 'vertex' && kObj.endpointType !== 'vertex_v1beta1') ? kObj.endpointType : 'aistudio';
+    const url = v43BuildEndpointUrl(kObj.key, modelId, ep);
+    const makeBody = (withNoThink) => {
+      const genCfg = { temperature: 0, maxOutputTokens: 4096 };
+      if (withNoThink && !/gemini-2\.0/i.test(modelId)) genCfg.thinkingConfig = { thinkingBudget: 0 };
+      return JSON.stringify({
+        contents: [{
+          role: 'user',
+          parts: [
+            { text: BROWSER_VISION_OCR_PROMPT_V6 },
+            { inlineData: { mimeType: pageItem.mimeType || 'image/jpeg', data: pageItem.base64 } }
+          ]
+        }],
+        generationConfig: genCfg
+      });
+    };
+
+    const callOnce = async (withNoThink) => {
+      const t0 = Date.now();
+      const ctrl = new AbortController();
+      const onJobAbort = () => ctrl.abort();
+      if (jobSignal) {
+        if (jobSignal.aborted) throw new DOMException('Aborted', 'AbortError');
+        jobSignal.addEventListener('abort', onJobAbort, { once: true });
       }
-      const payloadPages = sliceItems.map(st => ({
-        pageIndex: st.pageIndex,
-        sourceFile: st.sourceFile,
-        label: st.label,
-        mimeType: 'image/jpeg',
-        base64: st.base64,
-        isSahiStrip: Boolean(st.isSahiStrip),
-        stripIndex: Number(st.stripIndex || 0)
-      }));
+      const timer = setTimeout(() => ctrl.abort(), 18000);
       try {
-        const resp = await callBackendWithTimeout({
-          action: 'ocrVisionPageMicroBatch',
-          gradeCode: task.gradeCode,
-          unitName: task.unitName,
-          driveFolderUrl: task.driveFolderUrl,
-          batchIndex,
-          microIndex: microLabelIdx,
-          pages: payloadPages,
-          preferredModel: getSelectedTaskModel('ocr'),
-          apiKeys: keysPayload
-        }, 32000);
-        if (resp?.status !== 'success') throw new Error(resp?.message || 'Lỗi micro-batch OCR');
-        const resArr = resp.results || [];
-        resArr.forEach(r => {
-          if (typeof r.usedKeyIndex === 'number') {
-            if (apiKeysState[r.usedKeyIndex]) apiKeysState[r.usedKeyIndex].lastUsedAt = Date.now();
-            recordOcrKeyMetric(r.usedKeyIndex, Boolean(r.ok), r.modelVersion || '');
-            if (!r.ok) markApiKeyCooldown(r.usedKeyIndex, 60);
-          }
-          recordBlackboxEvent({
-            job: jobKey,
-            stage: 'OCR_VISION',
-            step: 'Mẻ ' + batchIndex + ' • ' + (r.label || ('Tr ' + r.pageIndex)),
-            keyIdx: (typeof r.usedKeyIndex === 'number') ? r.usedKeyIndex : -1,
-            vendor: r.usedEndpoint === 'groq' ? 'groq' : 'gemini',
-            reqModel: getSelectedTaskModel('ocr') || 'Auto-Lite',
-            actualModel: r.modelVersion || '',
-            status: r.ok ? 'ok' : 'err',
-            code: Number(r.httpCode || (r.ok ? 200 : 0)),
-            latencyMs: Number(r.latencyMs || resp.latencyMs || 0),
-            chars: String(r.text || '').length,
-            note: r.ok ? ((r.hasUnderline ? '<u>✓ ' : '') + (r.hasTable ? 'Table✓' : 'OK')) : String(r.error || 'Lỗi OCR').slice(0, 120)
-          });
+        const resp = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: makeBody(withNoThink),
+          signal: ctrl.signal
         });
-        return resArr;
+        const lat = Date.now() - t0;
+        const rawTxt = await resp.text();
+        let data = {};
+        try { data = JSON.parse(rawTxt || '{}'); } catch (eJ) {}
+        if (resp.status === 200 && data.candidates && data.candidates.length) {
+          const cand = data.candidates[0] || {};
+          const parts = (cand.content && cand.content.parts) || [];
+          const cleanParts = parts.filter(p => !p.thought && p.text);
+          const vTxt = (cleanParts.length ? cleanParts : parts).map(p => p.text || '').join('').replace(/\r\n/g, '\n').trim();
+          const modelVer = String(data.modelVersion || modelId).trim();
+          const fr = String(cand.finishReason || 'STOP').trim();
+          const isNoTxt = /^\[?\s*NO[_\s-]?TEXT\s*\]?$/i.test(vTxt);
+          if (isNoTxt || vTxt.length > 3) {
+            return {
+              ok: true, noText: isNoTxt,
+              text: isNoTxt ? '[Hình minh họa / Biển báo — không có chữ]' : vTxt,
+              httpCode: 200, latencyMs: lat, modelVersion: modelVer,
+              finishReason: fr, truncated: fr === 'MAX_TOKENS',
+              hasUnderline: !isNoTxt && /<u>[^<]+<\/u>/i.test(vTxt),
+              hasTable: !isNoTxt && /\|[^|\n]+\|/.test(vTxt),
+              endpoint: ep
+            };
+          }
+        }
+        const errMsg = (data.error && data.error.message) ? String(data.error.message).replace(/\s+/g, ' ').slice(0, 140) : ('HTTP ' + resp.status);
+        return { ok: false, httpCode: resp.status, latencyMs: lat, modelVersion: modelId, error: errMsg, endpoint: ep };
+      } catch (err) {
+        const lat = Date.now() - t0;
+        if (jobSignal && jobSignal.aborted) return { ok: false, aborted: true, httpCode: 0, latencyMs: lat, modelVersion: modelId, error: 'Đã hủy theo lệnh Xóa Sạch', endpoint: ep };
+        const isTimeout = err && err.name === 'AbortError';
+        return { ok: false, httpCode: isTimeout ? 408 : 0, latencyMs: lat, modelVersion: modelId, error: isTimeout ? 'Timeout 18s (Browser Direct)' : ('Network/CORS: ' + (err.message || err)).slice(0, 120), isCors: !isTimeout, endpoint: ep };
       } finally {
-        assignedTaskIds.forEach(tid => { delete activeRunningKeysMap[tid]; });
-        renderApiKeyChips();
+        clearTimeout(timer);
+        if (jobSignal) jobSignal.removeEventListener('abort', onJobAbort);
       }
     };
 
-    for (let m = 0; m < totalMicro; m++) {
-      const slice = visionTasks.slice(m * microSize, (m + 1) * microSize);
-      if (onStepProgress) onStepProgress(m + 1, totalMicro, slice.length);
-
-      let resOk = null;
-      for (let att = 1; att <= 2; att++) {
-        try {
-          resOk = await callSliceOnce(slice, m + 1, att - 1);
-          break;
-        } catch (eM) {
-          pushAppLog('OCR', jobKey, '⚠️ Mẻ ' + batchIndex + ' lượt ' + (m + 1) + '/' + totalMicro + ' lần ' + att + ' lỗi: ' + (eM.message || eM), 'warn');
-          if (att < 2) await new Promise(r => setTimeout(r, 1400));
-        }
-      }
-
-      if (resOk) {
-        resOk.forEach((r, idx) => { outMap[slice[idx].key] = r; });
-      } else {
-        pushAppLog('OCR', jobKey, '🛟 Tách chạy riêng từng trang ở lượt ' + (m + 1) + ' để bảo toàn mẻ...', 'warn');
-        for (let sIdx = 0; sIdx < slice.length; sIdx++) {
-          const single = slice[sIdx];
-          try {
-            const rSingle = await callSliceOnce([single], (m + 1) * 10 + sIdx, sIdx + 2);
-            outMap[single.key] = rSingle[0] || { ok: false, text: '', confidence: 0, error: 'Trang không trả kết quả' };
-          } catch (eSingle) {
-            outMap[single.key] = { ok: false, text: '', confidence: 0, error: eSingle.message || String(eSingle) };
-          }
-        }
-      }
+    let r = await callOnce(true);
+    if (!r.ok && r.httpCode === 400 && /thinking|budget|unknown/i.test(r.error || '')) {
+      r = await callOnce(false);
     }
-    return outMap;
+    return r;
   }
 
+  async function browserDirectGroqVisionCall(gObj, modelId, pageItem, jobSignal) {
+    const t0 = Date.now();
+    const ctrl = new AbortController();
+    const onJobAbort = () => ctrl.abort();
+    if (jobSignal) {
+      if (jobSignal.aborted) return { ok: false, aborted: true, httpCode: 0, latencyMs: 0, modelVersion: 'groq:' + modelId, error: 'Aborted' };
+      jobSignal.addEventListener('abort', onJobAbort, { once: true });
+    }
+    const timer = setTimeout(() => ctrl.abort(), 18000);
+    try {
+      const dataUrl = 'data:' + (pageItem.mimeType || 'image/jpeg') + ';base64,' + pageItem.base64;
+      const resp = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + gObj.key },
+        body: JSON.stringify({
+          model: modelId,
+          messages: [{ role: 'user', content: [{ type: 'text', text: BROWSER_VISION_OCR_PROMPT_V6 }, { type: 'image_url', image_url: { url: dataUrl } }] }],
+          temperature: 0, max_tokens: 4096
+        }),
+        signal: ctrl.signal
+      });
+      const lat = Date.now() - t0;
+      const rawTxt = await resp.text();
+      let data = {};
+      try { data = JSON.parse(rawTxt || '{}'); } catch (eJ) {}
+      if (resp.status === 200 && data.choices && data.choices[0]?.message?.content) {
+        const vTxt = String(data.choices[0].message.content || '').replace(/\r\n/g, '\n').trim();
+        const isNoTxt = /^\[?\s*NO[_\s-]?TEXT\s*\]?$/i.test(vTxt);
+        const fr = String(data.choices[0].finish_reason || 'stop').toUpperCase();
+        return {
+          ok: true, noText: isNoTxt,
+          text: isNoTxt ? '[Hình minh họa / Biển báo — không có chữ]' : vTxt,
+          httpCode: 200, latencyMs: lat, modelVersion: 'groq:' + modelId,
+          finishReason: fr, truncated: fr === 'LENGTH',
+          hasUnderline: !isNoTxt && /<u>[^<]+<\/u>/i.test(vTxt),
+          hasTable: !isNoTxt && /\|[^|\n]+\|/.test(vTxt),
+          endpoint: 'groq'
+        };
+      }
+      const errMsg = (data.error && data.error.message) ? String(data.error.message).slice(0, 140) : ('HTTP ' + resp.status);
+      return { ok: false, httpCode: resp.status, latencyMs: lat, modelVersion: 'groq:' + modelId, error: errMsg, endpoint: 'groq' };
+    } catch (err) {
+      const lat = Date.now() - t0;
+      const isTimeout = err && err.name === 'AbortError';
+      return { ok: false, httpCode: isTimeout ? 408 : 0, latencyMs: lat, modelVersion: 'groq:' + modelId, error: isTimeout ? 'Timeout 18s (Groq Vision)' : String(err.message || err).slice(0, 120), endpoint: 'groq' };
+    } finally {
+      clearTimeout(timer);
+      if (jobSignal) jobSignal.removeEventListener('abort', onJobAbort);
+    }
+  }
+
+  async function runVisionMicroBatchesV3(task, jobKey, batchIndex, visionTasks, onStepProgress) {
+    const outMap = {};
+    if (!visionTasks || !visionTasks.length) return outMap;
+    const jobCtrl = activeOcrAbortControllers[jobKey];
+    const jobSignal = jobCtrl ? jobCtrl.signal : null;
+    const prefModel = getSelectedTaskModel('ocr') || '';
+    const wantGroqFirst = prefModel.startsWith('groq:');
+
+    // Kiểm tra số lượng Key xanh thực sự để đặt độ song song thích nghi (tối đa 6 luồng, 1 ảnh/Key tại 1 thời điểm!)
+    const healthyGemCnt = apiKeysState.filter(k => k.vendor !== 'groq' && !k.key.startsWith('gsk_') && k.status === 'ok' && !isApiKeyInCooldown(apiKeysState.indexOf(k))).length;
+    const healthyGroqVisCnt = apiKeysState.filter(k => (k.vendor === 'groq' || k.key.startsWith('gsk_')) && k.status === 'ok' && k.groqVisionModel).length;
+    const concurrency = Math.max(1, Math.min(visionTasks.length, wantGroqFirst ? Math.max(1, healthyGroqVisCnt) : Math.min(6, Math.max(2, healthyGemCnt))));
+
+    let completedCount = 0;
+    let nextTaskPos = 0;
+    const inUseKeyIndices = new Set();
+
+    const pickFreeDirectKey = (isGroq, triedSet) => {
+      const candidates = apiKeysState.map((k, idx) => ({ ...k, uiIndex: idx })).filter(k => {
+        if (k.status === 'no_free') return false;
+        if (triedSet.has(k.uiIndex) || inUseKeyIndices.has(k.uiIndex)) return false;
+        if (isApiKeyInCooldown(k.uiIndex)) return false;
+        const g = (k.vendor === 'groq' || k.key.startsWith('gsk_'));
+        if (isGroq) return g && k.status === 'ok' && Boolean(k.groqVisionModel);
+        if (g) return false;
+        // Chỉ chạy Browser-Direct cho key aistudio khỏe (status === 'ok' hoặc chưa test idle)
+        return (k.status === 'ok' || k.status === 'idle') && k.endpointType !== 'vertex' && k.endpointType !== 'vertex_v1beta1';
+      });
+      if (!candidates.length) return null;
+      candidates.sort((a, b) => {
+        const aOk = a.status === 'ok' ? 1 : 0;
+        const bOk = b.status === 'ok' ? 1 : 0;
+        if (bOk !== aOk) return bOk - aOk;
+        const aLite = /lite/i.test(pickClientOcrModelForKey(a, '')) ? 1 : 0;
+        const bLite = /lite/i.test(pickClientOcrModelForKey(b, '')) ? 1 : 0;
+        if (bLite !== aLite) return bLite - aLite;
+        return Number(a.lastUsedAt || 0) - Number(b.lastUsedAt || 0);
+      });
+      return candidates[0];
+    };
+
+    const processOnePageDirect = async (st) => {
+      if (abortOcrJobKeys.has(jobKey) || (jobSignal && jobSignal.aborted)) {
+        outMap[st.key] = { ok: false, text: '', confidence: 0, error: 'Đã hủy' };
+        return;
+      }
+      const triedSet = new Set();
+      let finalRes = null;
+
+      // 1. Thử Browser-Direct (tối đa 3 key khỏe nối tiếp — cực nhanh ~1.5-4s/ảnh, không qua GAS!)
+      for (let att = 1; att <= 3; att++) {
+        if (abortOcrJobKeys.has(jobKey) || (jobSignal && jobSignal.aborted)) break;
+        const useGroq = wantGroqFirst && att === 1;
+        let kObj = pickFreeDirectKey(useGroq, triedSet);
+        if (!kObj && useGroq) kObj = pickFreeDirectKey(false, triedSet);
+        if (!kObj && att === 3) kObj = pickFreeDirectKey(true, triedSet);
+        if (!kObj) break;
+
+        triedSet.add(kObj.uiIndex);
+        inUseKeyIndices.add(kObj.uiIndex);
+        const tid = 'OCR6_' + jobKey + '_B' + batchIndex + '_' + st.key;
+        activeRunningKeysMap[tid] = { keyIdx: kObj.uiIndex, partNum: 'OCR-M' + batchIndex, jobKey, mode: 'ocr' };
+        renderApiKeyChips();
+
+        let r = null;
+        try {
+          if (kObj.vendor === 'groq' || kObj.key.startsWith('gsk_')) {
+            const gMod = prefModel.startsWith('groq:') ? prefModel.slice(5) : (kObj.groqVisionModel || 'meta-llama/llama-4-scout-17b-16e-instruct');
+            r = await browserDirectGroqVisionCall(kObj, gMod, st, jobSignal);
+          } else {
+            const gMod = pickClientOcrModelForKey(kObj, prefModel);
+            r = await browserDirectGeminiOcrCall(kObj, gMod, st, jobSignal);
+          }
+        } finally {
+          inUseKeyIndices.delete(kObj.uiIndex);
+          delete activeRunningKeysMap[tid];
+          if (apiKeysState[kObj.uiIndex]) apiKeysState[kObj.uiIndex].lastUsedAt = Date.now();
+          renderApiKeyChips();
+        }
+
+        if (r && r.aborted) break;
+        const okNow = Boolean(r && r.ok);
+        recordOcrKeyMetric(kObj.uiIndex, okNow, r?.modelVersion || '');
+        if (!okNow) {
+          if (r && (r.httpCode === 429 || r.httpCode === 503 || r.httpCode === 408)) {
+            markApiKeyCooldown(kObj.uiIndex, r.httpCode === 429 ? 65 : 40);
+          } else if (r && r.httpCode === 403) {
+            markApiKeyCooldown(kObj.uiIndex, 180);
+          }
+        }
+        recordBlackboxEvent({
+          job: jobKey,
+          stage: 'OCR_DIRECT',
+          step: 'Mẻ ' + batchIndex + ' • ' + (st.label || ('Tr ' + st.pageIndex)) + (att > 1 ? (' (lần ' + att + ')') : ''),
+          keyIdx: kObj.uiIndex,
+          vendor: (kObj.vendor === 'groq' || kObj.key.startsWith('gsk_')) ? 'groq' : 'gemini',
+          reqModel: prefModel || 'Auto-Lite',
+          actualModel: r?.modelVersion || '',
+          status: okNow ? 'ok' : (r?.httpCode === 429 ? 'rpm' : (r?.httpCode === 503 ? '503' : (r?.httpCode === 408 ? 'timeout' : 'err'))),
+          code: Number(r?.httpCode || 0),
+          latencyMs: Number(r?.latencyMs || 0),
+          chars: okNow ? String(r.text || '').length : 0,
+          note: okNow
+            ? (r.noText ? 'Biển báo/Minh họa (NO_TEXT✓)' : ((r.hasUnderline ? '<u>✓ ' : '') + (r.hasTable ? 'Table✓ ' : '') + 'Direct✓'))
+            : String(r?.error || 'Lỗi Direct').slice(0, 140)
+        });
+
+        if (okNow) {
+          finalRes = {
+            pageIndex: st.pageIndex, sourceFile: st.sourceFile, label: st.label,
+            ok: true, noText: Boolean(r.noText), text: r.text,
+            modelVersion: r.modelVersion, usedKeyIndex: kObj.uiIndex, usedEndpoint: r.endpoint,
+            latencyMs: r.latencyMs, truncated: Boolean(r.truncated),
+            hasUnderline: Boolean(r.hasUnderline), hasTable: Boolean(r.hasTable),
+            confidence: r.truncated ? 62 : (r.noText ? 96 : 95)
+          };
+          break;
+        }
+      }
+
+      // 2. Chỉ gọi GAS dự phòng cho RIÊNG 1 trang này nếu Browser-Direct thất bại hết (VD: key Vertex bị CORS hoặc toàn bộ key nghẽn)
+      if (!finalRes && !abortOcrJobKeys.has(jobKey) && !(jobSignal && jobSignal.aborted)) {
+        try {
+          const fbKeys = getApiKeysPayloadForRouter('OCR3_' + jobKey + '_FB_' + st.key, 0);
+          const respFb = await callBackendWithTimeout({
+            action: 'ocrVisionPageMicroBatch',
+            jobKey,
+            gradeCode: task.gradeCode,
+            unitName: task.unitName,
+            driveFolderUrl: task.driveFolderUrl,
+            batchIndex,
+            microIndex: 99,
+            pages: [{ pageIndex: st.pageIndex, sourceFile: st.sourceFile, label: st.label, mimeType: st.mimeType || 'image/jpeg', base64: st.base64, isSahiStrip: Boolean(st.isSahiStrip), stripIndex: Number(st.stripIndex || 0) }],
+            preferredModel: prefModel,
+            apiKeys: fbKeys
+          }, 42000);
+          const r0 = (respFb && Array.isArray(respFb.results) && respFb.results[0]) ? respFb.results[0] : null;
+          if (r0 && r0.ok) {
+            finalRes = r0;
+            if (Array.isArray(r0.attempts)) {
+              r0.attempts.forEach(at => recordBlackboxEvent({
+                job: jobKey, stage: at.endpoint === 'drive_ocr' ? 'DRIVE_OCR_FB' : 'OCR_GAS_FB',
+                step: 'Mẻ ' + batchIndex + ' • ' + (st.label || ('Tr ' + st.pageIndex)),
+                keyIdx: (typeof at.keyIdx === 'number') ? at.keyIdx : -1,
+                gmail: at.endpoint === 'drive_ocr' ? 'Google Drive OCR API' : undefined,
+                vendor: at.vendor || 'gemini', reqModel: prefModel || 'Auto-Lite', actualModel: at.model || '',
+                status: Number(at.httpCode) === 200 ? 'ok' : 'err', code: Number(at.httpCode || 0),
+                latencyMs: Number(at.latencyMs || 0), chars: Number(at.httpCode) === 200 ? String(r0.text || '').length : 0,
+                note: at.err || 'GAS Fallback ✓'
+              }));
+            }
+          }
+        } catch (eFb) {
+          recordBlackboxEvent({
+            job: jobKey, stage: 'OCR_GAS_FB', step: 'Mẻ ' + batchIndex + ' • ' + (st.label || ('Tr ' + st.pageIndex)),
+            keyIdx: -1, vendor: 'sys', status: 'err', code: 408, note: String(eFb.message || eFb).slice(0, 120)
+          });
+        }
+      }
+
+      outMap[st.key] = finalRes || { ok: false, noText: false, text: '', confidence: 0, error: 'Không đọc được trang này sau 3 lượt thử' };
+      completedCount++;
+      if (onStepProgress) onStepProgress(completedCount, visionTasks.length, 1);
+    };
+
+    // Chạy Worker Pool song song theo đúng `concurrency` (VD: 6 ảnh của Mẻ 1 chạy đồng thời trên 6 Gmail khác nhau!)
+    const workers = [];
+    for (let w = 0; w < concurrency; w++) {
+      workers.push((async () => {
+        while (nextTaskPos < visionTasks.length) {
+          if (abortOcrJobKeys.has(jobKey) || (jobSignal && jobSignal.aborted)) break;
+          const idx = nextTaskPos++;
+          await processOnePageDirect(visionTasks[idx]);
+        }
+      })());
+    }
+    await Promise.all(workers);
+    return outMap;
+  }
   async function runSingleOcrTask(task) {
     const ws = gradeWorkspaces[task.gradeCode];
     activeOcrCount++;
@@ -4149,9 +4607,19 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
     let suspectPagesTotal = 0;
 
     try {
+      abortOcrJobKeys.delete(task.jobKey);
+      if (activeOcrAbortControllers[task.jobKey]) { try { activeOcrAbortControllers[task.jobKey].abort(); } catch (eA) {} }
+      activeOcrAbortControllers[task.jobKey] = new AbortController();
+
       const tempWs = { mainFiles: task.mainFiles };
       const plan = rebuildBatchPlanForWorkspace(tempWs);
       const totalBatches = Math.max(1, plan.length);
+      ws.batchPlan = plan;
+      if (!ws.batchStatus || !task.isResume) {
+        ws.batchStatus = {};
+        plan.forEach(b => { ws.batchStatus[b.batchIndex] = { state: 'pending' }; });
+      }
+      if (currentGrade === task.gradeCode) renderOcrBatchPlan(ws);
 
       ws.localPhase = 'ocr_running';
       ws.localPct = 10;
@@ -4170,6 +4638,10 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
       if (initRes.status !== 'success') throw new Error(initRes.message || 'Lỗi initJobAndAux');
 
       const jobKey = initRes.jobKey;
+      if (jobKey !== task.jobKey && activeOcrAbortControllers[task.jobKey]) {
+        activeOcrAbortControllers[jobKey] = activeOcrAbortControllers[task.jobKey];
+      }
+      const fastFolderIds = initRes.folderIds || {};
       const doneBatchSet = new Set(initRes.completedPdfParts || []);
       if (task.isResume) {
         try {
@@ -4187,15 +4659,23 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
       let cumulativePictureIdx = 0;
 
       for (let bIdx = 0; bIdx < plan.length; bIdx++) {
+        if (abortOcrJobKeys.has(jobKey) || abortOcrJobKeys.has(task.jobKey)) {
+          pushAppLog('OCR', jobKey, '🛑 Đã dừng OCR theo lệnh Xóa Sạch!', 'warn');
+          return;
+        }
         const batch = plan[bIdx];
         const bNum = batch.batchIndex;
 
         if (task.isResume && doneBatchSet.has(bNum)) {
+          ws.batchStatus[bNum] = { ...(ws.batchStatus[bNum] || {}), state: 'done' };
+          if (currentGrade === task.gradeCode) renderOcrBatchPlan(ws);
           globalPageCounter += (batch.pageCount || 1);
           pushAppLog('OCR', jobKey, '⏭️ Resume bỏ qua Mẻ ' + bNum + '/' + totalBatches + ' (' + batch.pageRangeLabel + ' — đã chốt Drive)', 'ok');
           continue;
         }
 
+        ws.batchStatus[bNum] = { state: 'running', msg: 'Đang chuẩn bị...' };
+        if (currentGrade === task.gradeCode) renderOcrBatchPlan(ws);
         const pctBase = Math.round(12 + (bIdx / totalBatches) * 78);
         ws.localPct = pctBase;
         ws.localMsg = '✂️ Mẻ ' + bNum + '/' + totalBatches + ' (' + batch.sourceLabel + ' • ' + batch.pageRangeLabel + ')...';
@@ -4421,27 +4901,35 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
               });
             }
             const vRes = await runVisionMicroBatchesV3(task, jobKey, bNum, vq, (curM, totM) => {
-              ws.localMsg = '⚡ Mẻ ' + bNum + '/' + totalBatches + ' • OCR ảnh DOCX lượt ' + curM + '/' + totM + ' (Lite Vision)...';
+              ws.batchStatus[bNum] = { state: 'running', msg: curM + '/' + totM + ' ảnh' };
+              ws.localMsg = '⚡ Mẻ ' + bNum + '/' + totalBatches + ' • Browser-Direct OCR ' + curM + '/' + totM + ' ảnh (Song song)...';
               if (titleEl && currentGrade === task.gradeCode) titleEl.innerText = '[' + jobKey + '] ' + ws.localMsg;
+              if (currentGrade === task.gradeCode) renderOcrBatchPlan(ws);
               renderStickyParallelLanes();
             });
-            vq.forEach((item, i) => {
+            for (let i = 0; i < vq.length; i++) {
+              const item = vq[i];
               const r = vRes[item.key] || {};
               globalPageCounter++;
+              // Lưu ảnh nén vào OcrImageVault để Bàn So Sánh hiển thị tức thì 0ms (không bao giờ trống đen!)
+              if (item.base64 && typeof OcrImageVault !== 'undefined') {
+                OcrImageVault.put(jobKey + '::' + bNum + '::' + globalPageCounter, 'data:image/jpeg;base64,' + item.base64, { sourceFile: entry.name, pageIndex: globalPageCounter });
+              }
               batchPages.push({
                 pageIndex: globalPageCounter,
                 sourceFile: entry.name,
                 localPage: baseOffset + i + 1,
                 mode: 'vision',
-                triageReason: item.isSmallSign ? 'Ảnh biển báo/thông báo nhỏ (≤400px)' : 'Ảnh scan trong DOCX (đã tẩy watermark xám)',
+                noText: Boolean(r.noText),
+                triageReason: r.noText ? 'Ảnh minh họa / Biển báo (không chữ)' : (item.isSmallSign ? 'Ảnh biển báo nhỏ (≤400px)' : 'Ảnh scan DOCX (đã tẩy watermark xám)'),
                 text: String(r.text || '').trim(),
                 modelVersion: r.modelVersion || 'vision-lite',
-                confidence: Number(r.confidence || (r.ok ? 94 : 0)),
+                confidence: Number(r.confidence || (r.ok ? 95 : 0)),
                 truncated: Boolean(r.truncated),
-                hasUnderline: /<u>[^<]+<\/u>/i.test(r.text || ''),
-                hasTable: /\|[^|\n]+\|/.test(r.text || '')
+                hasUnderline: !r.noText && /<u>[^<]+<\/u>/i.test(r.text || ''),
+                hasTable: !r.noText && /\|[^|\n]+\|/.test(r.text || '')
               });
-            });
+            }
           }
           if (batch.includeDocText) {
             const cleanDocText = String(entry.text || '').replace(/\[\[IMG_PLACEHOLDER:[^\]]+\]\]/g, '').replace(/\n{3,}/g, '\n\n').trim();
@@ -4476,23 +4964,45 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
           });
         }
 
-        suspectPagesTotal += batchPages.filter(p => Number(p.confidence || 0) < 85 || p.truncated).length;
+        if (abortOcrJobKeys.has(jobKey) || abortOcrJobKeys.has(task.jobKey)) return;
+        suspectPagesTotal += batchPages.filter(p => !p.noText && (Number(p.confidence || 0) < 85 || p.truncated)).length;
 
-        ws.localMsg = '💾 Đang chốt Checkpoint Mẻ ' + bNum + '/' + totalBatches + ' lên Drive...';
+        ws.batchStatus[bNum] = { state: 'running', msg: 'Đang lưu Drive...' };
+        ws.localMsg = '💾 Đang chốt Checkpoint Mẻ ' + bNum + '/' + totalBatches + ' lên Drive B2_OCR...';
+        if (currentGrade === task.gradeCode) renderOcrBatchPlan(ws);
         renderStickyParallelLanes();
         const ckRes = await callBackendWithTimeout({
           action: 'saveOcrBatchCheckpoint',
+          jobKey,
           gradeCode: task.gradeCode,
           unitName: task.unitName,
           driveFolderUrl: task.driveFolderUrl,
+          ready0BFolderId: fastFolderIds.ready0B || '',
+          raw0AFolderId: fastFolderIds.raw0A || '',
           batchIndex: bNum,
           totalBatches,
           sourceLabel: batch.sourceLabel,
           pageRangeLabel: batch.pageRangeLabel,
           pdfBase64: pdfSliceBase64,
           pages: batchPages
-        }, 70000);
+        }, 45000);
         if (ckRes?.status !== 'success') throw new Error(ckRes?.message || ('Lỗi lưu Checkpoint Mẻ ' + bNum));
+        if (abortOcrJobKeys.has(jobKey) || abortOcrJobKeys.has(task.jobKey)) return;
+        ws.batchStatus[bNum] = {
+          state: 'done',
+          charsCount: Number(ckRes.charsCount || 0),
+          savedAtVN: ckRes.savedAtVN || '',
+          txtUrl: ckRes.batchTxtUrl || '',
+          jsonUrl: ckRes.batchJsonUrl || ''
+        };
+        if (cloudJobsIndex[jobKey]) {
+          if (ckRes.ocrManifestSummary) cloudJobsIndex[jobKey].ocrManifestSummary = ckRes.ocrManifestSummary;
+          if (ckRes.folderUrls) cloudJobsIndex[jobKey].folderUrls = ckRes.folderUrls;
+          if (ckRes.ready0BUrl) cloudJobsIndex[jobKey].ready0BUrl = ckRes.ready0BUrl;
+          cloudJobsIndex[jobKey].checkpointDetail = '✅ Đã chốt Mẻ ' + bNum + '/' + totalBatches + ' lên Drive B2_OCR (' + (ckRes.charsCount || 0) + 'kt • ' + (ckRes.savedAtVN || '') + ')';
+          renderJobsTable();
+        }
+        if (currentGrade === task.gradeCode) renderOcrBatchPlan(ws);
       }
 
       ws.localMsg = '🧩 Đang hợp nhất toàn bộ ' + totalBatches + ' mẻ OCR thành file chuẩn 0B...';
@@ -4507,7 +5017,10 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
       });
       if (fin.status !== 'success') throw new Error(fin.message || 'Lỗi gộp file OCR cuối');
       if (fillEl && currentGrade === task.gradeCode) fillEl.style.width = '100%';
+      if (typeof syncProgressiveStepGatesUI === 'function') syncProgressiveStepGatesUI();
 
+      delete activeOcrAbortControllers[jobKey];
+      delete activeOcrAbortControllers[task.jobKey];
       const secTotal = Math.max(1, Math.round((Date.now() - t0Job) / 1000));
       ws.localPhase = 'ocr_done';
       ws.localPct = 38;
@@ -4516,7 +5029,7 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
       showToast('🚀 [' + jobKey + '] OCR 3 Tầng xong 100% (' + totalBatches + ' mẻ • ' + secTotal + 's' + (suspectPagesTotal ? (' • ⚠️ ' + suspectPagesTotal + ' trang nghi ngờ') : '') + ')!', 'success');
       await fetchDashboardSnapshot();
 
-      if (task.autoOpenReview || suspectPagesTotal > 0) {
+      if (task.autoOpenReview) {
         openOcrReviewDesk(jobKey, suspectPagesTotal > 0 ? 'suspect' : 'all');
       } else if (document.getElementById('autoRunDirectAiAfterOcrChk')?.checked) {
         await runDirectAiExtractionV4(jobKey);
@@ -4552,8 +5065,8 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
   };
 
   function isOcrPageSuspect(pg) {
-    if (!pg) return false;
-    return Number(pg.confidence || 0) < 85 || Boolean(pg.truncated) || String(pg.text || '').trim().length < 20;
+    if (!pg || pg.noText) return false;
+    return Number(pg.confidence || 0) < 85 || Boolean(pg.truncated) || String(pg.text || '').trim().length < 15;
   }
 
   function openOcrReviewDeskForCurrentGrade() {
@@ -4566,11 +5079,12 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
     openOcrReviewDesk(targetKey, 'all');
   }
 
-  async function openOcrReviewDesk(jobKey, initialFilter) {
+  async function openOcrReviewDesk(jobKey, initialFilter, targetBatchIndex) {
+    const bd = document.getElementById('ocrReviewModalBackdrop');
     const panel = document.getElementById('ocrReviewDeskPanel');
     if (!panel) return;
+    if (bd) bd.classList.add('open');
     panel.style.display = 'block';
-    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
     const sub = document.getElementById('ocrRevSubtitle');
     if (sub) sub.innerText = '⏳ Đang tải toàn bộ các mẻ OCR & đồng bộ ảnh đệm IndexedDB cho [' + jobKey + ']...';
@@ -4584,6 +5098,7 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
       ocrReviewState.gradeCode = res.gradeCode;
       ocrReviewState.unitName = res.unitName;
       ocrReviewState.filter = initialFilter || 'all';
+      ocrReviewState.targetBatch = targetBatchIndex ? Number(targetBatchIndex) : 0;
       ocrReviewState.pages = [];
 
       const totalBatches = (res.batches || []).length;
@@ -4630,6 +5145,10 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
         const localImgCnt = ocrReviewState.pages.filter(p => p.imgDataUrl).length;
         sub.innerHTML = '✅ Đã nạp <b>' + ocrReviewState.pages.length + ' trang</b> (' + totalBatches + ' mẻ) • Ảnh đệm Zero-Lag 0ms sẵn sàng: <b>' + localImgCnt + '/' + ocrReviewState.pages.length + ' trang</b>.';
       }
+      if (ocrReviewState.targetBatch > 0 && Array.isArray(ocrReviewState.pages)) {
+        const hitPg = ocrReviewState.pages.find(p => Number(p.batchIndex) === ocrReviewState.targetBatch);
+        if (hitPg) ocrReviewState.selectedUid = hitPg.uid;
+      }
       renderOcrReviewDeskUI();
     } catch (e) {
       if (sub) sub.innerText = '❌ Lỗi tải Bàn So Sánh: ' + e.message;
@@ -4643,7 +5162,9 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
   }
 
   function closeOcrReviewDesk() {
+    const bd = document.getElementById('ocrReviewModalBackdrop');
     const p = document.getElementById('ocrReviewDeskPanel');
+    if (bd) bd.classList.remove('open');
     if (p) p.style.display = 'none';
   }
 
@@ -5079,6 +5600,9 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
 function renderJobsTable() {
     const tbody = document.getElementById('jobsTableBody'); if (!tbody) return;
     const keys = Object.keys(cloudJobsIndex || {}).sort();
+    const cntBdg = document.getElementById('topTrackerCountBadge');
+    if (cntBdg) cntBdg.innerText = keys.length + ' bài';
+    if (typeof syncProgressiveStepGatesUI === 'function') setTimeout(syncProgressiveStepGatesUI, 0);
     if (!keys.length) { tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#94a3b8;">Chưa có bài nào đang chạy.</td></tr>'; return; }
 
     tbody.innerHTML = keys.map(k => {
@@ -5120,12 +5644,12 @@ function renderJobsTable() {
 
       const fu = j.folderUrls || {};
       const fLinks = [];
-      if (fu.raw0A) fLinks.push('<a class="drv-mini-btn" href="' + fu.raw0A + '" target="_blank" title="Mở ngăn 0A_RAW_INPUTS">0A</a>');
-      if (fu.ready0B || j.ready0BUrl) fLinks.push('<a class="drv-mini-btn" href="' + (fu.ready0B || j.ready0BUrl) + '" target="_blank" title="Mở ngăn 0B_OCR_READY (chứa các mẻ OCR)">0B</a>');
-      if (fu.cand1A) fLinks.push('<a class="drv-mini-btn" href="' + fu.cand1A + '" target="_blank" title="Mở ngăn 1A_RAW_CANDIDATES">1A</a>');
-      if (fu.lock1B) fLinks.push('<a class="drv-mini-btn" href="' + fu.lock1B + '" target="_blank" title="Mở ngăn 1B_APPROVED_LOCKED">1B</a>');
-      if (fu.out2A) fLinks.push('<a class="drv-mini-btn" href="' + fu.out2A + '" target="_blank" title="Mở ngăn 2A_PARTS_OUTPUTS">2A</a>');
-      if (fu.word2B) fLinks.push('<a class="drv-mini-btn" href="' + fu.word2B + '" target="_blank" title="Mở ngăn 2B_FINAL_WORD_EXPORT">2B</a>');
+      if (fu.raw0A) fLinks.push('<a class="drv-mini-btn" href="' + fu.raw0A + '" target="_blank" title="Mở thư mục B1_INPUTS (6 nguồn phụ)">B1</a>');
+      if (fu.ready0B || j.ready0BUrl) fLinks.push('<a class="drv-mini-btn" href="' + (fu.ready0B || j.ready0BUrl) + '" target="_blank" title="Mở thư mục B2_OCR (các mẻ OCR & Full OCR)">B2</a>');
+      if (fu.cand1A) fLinks.push('<a class="drv-mini-btn" href="' + fu.cand1A + '" target="_blank" title="Mở thư mục B3_AI_LISTS (3 danh sách AI)">B3</a>');
+      if (fu.lock1B) fLinks.push('<a class="drv-mini-btn" href="' + fu.lock1B + '" target="_blank" title="Mở thư mục B4_LOCKED_LISTS (Đã khóa & Trả Bài TSV)">B4</a>');
+      if (fu.out2A) fLinks.push('<a class="drv-mini-btn" href="' + fu.out2A + '" target="_blank" title="Mở thư mục B5_PARTS_1_10">B5</a>');
+      if (fu.word2B) fLinks.push('<a class="drv-mini-btn" href="' + fu.word2B + '" target="_blank" title="Mở thư mục B6_FINAL_WORD (.docx & Prompts)">B6</a>');
       const driveLink = j.unitFolderUrl ? (' <a href="' + j.unitFolderUrl + '" target="_blank" style="color:#38bdf8;" title="Mở thư mục gốc của bài này trên Drive">📂</a>') : '';
       const canCurate = Boolean(wfDone || vocDone || prDone || lockDone);
 
@@ -5146,10 +5670,22 @@ function renderJobsTable() {
   }
 
   async function controlJobAction(subAction, jobKey) {
+    if (subAction === 'delete' && jobKey) {
+      if (!window.confirm('🗑️ Xóa sạch [' + jobKey + '] khỏi Bảng Theo Dõi VÀ đưa toàn bộ thư mục Drive vào Thùng rác?')) return;
+      triggerAbortForJob(jobKey);
+      if (typeof OcrImageVault !== 'undefined' && OcrImageVault.deleteByPrefix) OcrImageVault.deleteByPrefix(jobKey + '::');
+    }
     try {
-      const res = await callBackend({ action:'controlJob', subAction, jobKey });
+      const driveFolderUrl = cleanDriveFolderUrlInput(document.getElementById('driveFolderUrlInput')?.value || '');
+      const res = await callBackend({ action:'controlJob', subAction, jobKey, deleteDriveFolders: subAction === 'delete', driveFolderUrl });
       if (res?.jobsIndex) { cloudJobsIndex = res.jobsIndex; renderJobsTable(); }
-      showToast('✅ Đã thực hiện lệnh ' + subAction + (jobKey ? (' cho ' + jobKey) : ''), 'success');
+      recordBlackboxEvent({
+        job: jobKey || '-', stage: 'USER_ACTION', step: 'controlJob:' + subAction,
+        keyIdx: -1, vendor: 'sys', status: res?.status === 'success' ? 'ok' : 'err',
+        code: res?.status === 'success' ? 200 : 500,
+        note: subAction === 'delete' ? (res?.trashedDrive ? 'Đã xóa sạch cả Drive' : 'Đã xóa Index') : subAction
+      });
+      showToast('✅ Đã thực hiện ' + subAction + (jobKey ? (' cho ' + jobKey) : '') + (res?.trashedDrive ? ' (đã dọn sạch Drive!)' : ''), 'success');
     } catch (e) { showToast('❌ ' + e.message, 'error'); }
   }
   async function resumeOrReleaseJob(jobKey) {
@@ -6169,6 +6705,8 @@ function dedupCrossAndSortAllBoxes() {
       showToast('🔒 Đã khóa 1B! Đang TỰ ĐỘNG chạy liên hoàn Part 1 ➔ 10 & xuất File Word FULL...', 'success');
       await fetchDashboardSnapshot();
       await loadJobIntoStage5(targetJobKey, false);
+      if (typeof syncProgressiveStepGatesUI === 'function') syncProgressiveStepGatesUI();
+      focusMode1Panel('stage5StudioPanel');
       runStage5AutoAll(false, targetJobKey);
     } catch (e) {
       showToast('❌ Lỗi chốt hạ 1B: ' + e.message, 'error');
@@ -7254,7 +7792,10 @@ function dedupCrossAndSortAllBoxes() {
       return true;
     });
     if (!eligible.length) return [];
-    const alivePool = eligible.filter(k => k.status === 'ok' || k.status === 'idle');
+    const strictOkPool = eligible.filter(k => k.status === 'ok');
+    const alivePool = (isVisionOcr && strictOkPool.length > 0)
+      ? strictOkPool
+      : eligible.filter(k => k.status === 'ok' || k.status === 'idle');
     const basePool = alivePool.length ? alivePool : eligible;
 
     const laneTag = preferredLane || (isVisionOcr ? 'ocr' : (/^REV_|#P|#IMG_/i.test(String(excludeTaskId || '')) ? 'compose' : ''));
@@ -7887,6 +8428,8 @@ function dedupCrossAndSortAllBoxes() {
       playSuccessChime();
       await fetchDashboardSnapshot();
       await loadJobIntoCuration(res.jobKey, false);
+      if (typeof syncProgressiveStepGatesUI === 'function') syncProgressiveStepGatesUI();
+      focusMode1Panel('curationStationPanel');
       showToast('🎉 [' + res.jobKey + '] Gemini AI (' + (res.usedModel || 'Auto') + ') bóc xong ' + selectedTypes.length + ' danh sách trong ' + Math.max(1, Math.round((res.latencyMs || 1000) / 1000)) + 's — đã đổ xuống Bước 4!', 'success');
     } catch (e) {
       showToast('❌ Lỗi AI bóc danh sách: ' + e.message, 'error');
@@ -9366,7 +9909,7 @@ function dedupCrossAndSortAllBoxes() {
     const rec = {
       ts: Date.now(),
       timeVN: new Date().toLocaleString('vi-VN', { hour12: false }),
-      job: String(ev.job || '-').slice(0, 32),
+      job: String(ev.job || '-').trim().toUpperCase().replace(/\s+/g, '_').slice(0, 32),
       stage: String(ev.stage || 'APP').slice(0, 32),
       step: String(ev.step || '-').slice(0, 60),
       keyIdx: kIdx,
@@ -9420,6 +9963,31 @@ function dedupCrossAndSortAllBoxes() {
       ? bbEventsCache.filter(e => (e.job + ' ' + e.stage + ' ' + e.step + ' ' + e.gmail + ' ' + e.actualModel + ' ' + e.note).toLowerCase().includes(q))
       : bbEventsCache;
 
+    const kpiEl = document.getElementById('bbKpiStrip');
+    if (kpiEl) {
+      let totOk = 0, totRpm = 0, totRpd = 0, tot503 = 0, tot408 = 0, totDriveFb = 0, totChars = 0;
+      const accSet = new Set();
+      filtered.forEach(e => {
+        if (e.keyIdx >= 0) accSet.add(e.keyIdx);
+        if (e.stage === 'DRIVE_OCR_FB') totDriveFb++;
+        if (e.status === 'ok' && e.vendor !== 'sys') { totOk++; totChars += Number(e.chars || 0); }
+        else if (e.code === 429 && /per\s*day|daily|rpd/i.test(e.note || '')) totRpd++;
+        else if (e.code === 429) totRpm++;
+        else if (e.code === 503) tot503++;
+        else if (e.code === 408 || e.status === 'timeout') tot408++;
+      });
+      kpiEl.innerHTML =
+        '<span class="bb-kpi">Tổng Log: ' + filtered.length + '</span>' +
+        '<span class="bb-kpi ok">✅ AI 200 OK: ' + totOk + '</span>' +
+        '<span class="bb-kpi warn">🟡 429 RPM: ' + totRpm + '</span>' +
+        '<span class="bb-kpi err">🔴 429 RPD: ' + totRpd + '</span>' +
+        '<span class="bb-kpi warn">🟠 503: ' + tot503 + '</span>' +
+        '<span class="bb-kpi err">⏱️ 408 Timeout: ' + tot408 + '</span>' +
+        '<span class="bb-kpi drv">☁️ Drive OCR FB: ' + totDriveFb + '</span>' +
+        '<span class="bb-kpi">📝 Ký tự: ' + totChars.toLocaleString('vi-VN') + '</span>' +
+        '<span class="bb-kpi">👤 Acc đã dùng: ' + accSet.size + '</span>';
+    }
+
     const stBody = document.getElementById('bbStatsTbody');
     if (stBody) {
       const byAcc = {};
@@ -9427,31 +9995,43 @@ function dedupCrossAndSortAllBoxes() {
         if (e.keyIdx < 0 && e.vendor === 'sys') return;
         const accKey = (e.keyIdx >= 0 ? ('#' + (e.keyIdx + 1) + ' ') : '') + e.gmail;
         if (!byAcc[accKey]) {
-          byAcc[accKey] = { keyIdx: e.keyIdx, label: e.gmail, vendor: e.vendor, total: 0, ok: 0, fail: 0, sumMs: 0, models: new Set(), lastTime: '' };
+          byAcc[accKey] = { keyIdx: e.keyIdx, label: e.gmail, vendor: e.vendor, total: 0, ok: 0, rpm: 0, rpd: 0, s503: 0, t408: 0, other: 0, chars: 0, sumMs: 0, msCnt: 0, stages: new Set(), models: new Set(), lastTime: '' };
         }
         const a = byAcc[accKey];
         a.total++;
-        if (e.status === 'ok') a.ok++; else a.fail++;
-        if (e.latencyMs > 0) a.sumMs += e.latencyMs;
+        if (e.status === 'ok') { a.ok++; a.chars += Number(e.chars || 0); }
+        else if (e.code === 429 && /per\s*day|daily|rpd/i.test(e.note || '')) a.rpd++;
+        else if (e.code === 429) a.rpm++;
+        else if (e.code === 503) a.s503++;
+        else if (e.code === 408 || e.status === 'timeout') a.t408++;
+        else a.other++;
+        if (e.latencyMs > 0) { a.sumMs += e.latencyMs; a.msCnt++; }
+        if (e.stage) a.stages.add(e.stage.replace(/^APP\//, ''));
         if (e.actualModel) a.models.add(e.actualModel);
         a.lastTime = e.timeVN;
       });
       const rows = Object.values(byAcc).sort((a, b) => b.total - a.total);
       stBody.innerHTML = rows.length ? rows.map(a => {
-        const avgMs = a.total ? Math.round(a.sumMs / a.total) : 0;
-        const vTag = a.vendor === 'groq' ? '<span class="kh-badge-vendor groq">GROQ</span>' : '<span class="kh-badge-vendor aq">GEMINI</span>';
+        const avgMs = a.msCnt ? Math.round(a.sumMs / a.msCnt) : 0;
+        const vTag = a.vendor === 'groq' ? '<span class="kh-badge-vendor groq">GROQ</span>' : (a.vendor === 'drive' ? '<span class="kh-badge-vendor" style="background:#0284c7;color:#fff;">DRIVE</span>' : '<span class="kh-badge-vendor aq">GEMINI</span>');
         return '<tr>' +
           '<td><b>' + (a.keyIdx >= 0 ? ('#' + (a.keyIdx + 1)) : '—') + '</b></td>' +
           '<td><b>' + escCurHtml(a.label) + '</b></td>' +
           '<td>' + vTag + '</td>' +
           '<td><b>' + a.total + '</b></td>' +
           '<td style="color:#059669;font-weight:800;">' + a.ok + '</td>' +
-          '<td style="color:' + (a.fail ? '#dc2626' : '#64748b') + ';font-weight:800;">' + a.fail + '</td>' +
+          '<td style="color:' + (a.rpm ? '#ca8a04' : '#94a3b8') + ';font-weight:800;">' + a.rpm + '</td>' +
+          '<td style="color:' + (a.rpd ? '#dc2626' : '#94a3b8') + ';font-weight:800;">' + a.rpd + '</td>' +
+          '<td style="color:' + (a.s503 ? '#ea580c' : '#94a3b8') + ';font-weight:800;">' + a.s503 + '</td>' +
+          '<td style="color:' + (a.t408 ? '#991b1b' : '#94a3b8') + ';font-weight:800;">' + a.t408 + '</td>' +
+          '<td style="color:' + (a.other ? '#dc2626' : '#94a3b8') + ';font-weight:800;">' + a.other + '</td>' +
+          '<td style="font-size:10.5px;">' + a.chars.toLocaleString('vi-VN') + '</td>' +
           '<td>' + avgMs + 'ms</td>' +
-          '<td style="font-size:10.5px;">' + escCurHtml(Array.from(a.models).join(', ') || '—') + '</td>' +
-          '<td style="font-size:10.5px;white-space:nowrap;">' + escCurHtml(a.lastTime) + '</td>' +
+          '<td style="font-size:10px;">' + escCurHtml(Array.from(a.stages).join(', ')) + '</td>' +
+          '<td style="font-size:10px;">' + escCurHtml(Array.from(a.models).join(', ') || '—') + '</td>' +
+          '<td style="font-size:10px;white-space:nowrap;">' + escCurHtml(a.lastTime) + '</td>' +
         '</tr>';
-      }).join('') : '<tr><td colspan="9" style="text-align:center;color:#64748b;padding:18px;">Chưa có thống kê sử dụng Key nào — hãy chạy OCR hoặc Soạn Bài!</td></tr>';
+      }).join('') : '<tr><td colspan="15" style="text-align:center;color:#64748b;padding:18px;">Chưa có thống kê sử dụng Key nào — hãy chạy OCR hoặc Soạn Bài!</td></tr>';
     }
 
     const evBody = document.getElementById('bbEventsTbody');
@@ -9526,7 +10106,7 @@ function dedupCrossAndSortAllBoxes() {
   // 11. V5.1 PHASE 3 + 4 — FOCUS ACCORDION, STANDALONE SCOPE, CHỐNG BẢN QUYỀN & DÙNG CHUNG OCR
   // =========================================================================================
   let focusSingleMode = false;
-  const MODE1_PANEL_IDS = ['step12Panel', 'step3TrackerPanel', 'curationStationPanel', 'stage5StudioPanel'];
+  const MODE1_PANEL_IDS = ['step12Panel', 'curationStationPanel', 'stage5StudioPanel'];
 
   function toggleSinglePanelCollapse(panelId) {
     const el = document.getElementById(panelId);
@@ -9725,6 +10305,104 @@ function dedupCrossAndSortAllBoxes() {
     const c2 = document.getElementById('revStrictOriginalChk');
     if (c1) c1.checked = on;
     if (c2) c2.checked = on;
+  })();
+
+
+  // =========================================================================================
+  // 12. V6.1 PHASE 2 — TOP COMPACT TRACKER DOCK & STEP-GATED PROGRESSIVE WIZARD ENGINE
+  // =========================================================================================
+  const manualUnlockedSteps = new Set();
+
+  function toggleTopTrackerDockUI(forceHidden) {
+    const dock = document.getElementById('step3TrackerPanel');
+    const btn = document.getElementById('btnToggleTopTracker');
+    if (!dock) return;
+    const hide = (typeof forceHidden === 'boolean') ? forceHidden : !dock.classList.contains('dock-hidden');
+    dock.classList.toggle('dock-hidden', hide);
+    if (btn) btn.innerText = hide ? '👁️ Hiện Bảng' : '🙈 Ẩn Bảng';
+    SafeStorage.set('elt_v61_tracker_hidden', hide ? '1' : '0');
+  }
+
+  function manualUnlockStepGate(stepId) {
+    manualUnlockedSteps.add(stepId);
+    syncProgressiveStepGatesUI();
+    showToast('🔓 Đã mở sáng thủ công bước này!', 'info');
+  }
+
+  function unlockAllStepsManuallyUI() {
+    ['step2', 'step3', 'step4', 'step5'].forEach(s => manualUnlockedSteps.add(s));
+    syncProgressiveStepGatesUI();
+    showToast('🔓 Đã mở sáng toàn bộ 5 bước làm việc!', 'success');
+  }
+
+  function syncProgressiveStepGatesUI() {
+    const ws = gradeWorkspaces[currentGrade] || {};
+    const uRaw = (ws.unitName || document.getElementById('unitNameInput')?.value || 'UNIT 6').trim();
+    const safeU = uRaw.toUpperCase().replace(/[^A-Z0-9À-Ỹ_-]/g, '_');
+    const curJobKey = currentGrade + '_' + safeU;
+    const job = (cloudJobsIndex && cloudJobsIndex[curJobKey])
+      ? cloudJobsIndex[curJobKey]
+      : Object.values(cloudJobsIndex || {}).find(j => j.gradeCode === currentGrade);
+
+    const hasMainInput = Boolean((ws.mainFiles && ws.mainFiles.length) || ws.pdfFile || (ws.slotTexts && String(ws.slotTexts[1] || '').trim().length > 20));
+    const hasAuxOnly = !hasMainInput && [2,3,4,5,6,7].some(i => ws.slotTexts && String(ws.slotTexts[i] || '').trim().length > 10);
+    const ocrDone = Boolean((job && (job.fullOcrFileId || phaseToStep(job.phaseStatus) >= 3)) || ws.localPhase === 'ocr_done');
+    const ocrRunning = Boolean(ws.localPhase === 'ocr_running' || (job && job.ocrManifestSummary && job.ocrManifestSummary.doneBatches > 0));
+    const c = (job && job.completedCandidates) || {};
+    const hasAny1A = Boolean(c.wordform?.done || c.prep?.done || c.vocab?.done || (document.getElementById('curWfBox')?.value || '').trim().length > 30);
+    const hasLock1B = Boolean((job && (job.lockedFileIds?.master || phaseToStep(job.phaseStatus) >= 5)) || hasAuxOnly);
+    const hasWord = Boolean(job && job.wordExports && job.wordExports.teacherDocxUrl);
+
+    const step2Open = hasMainInput || ocrRunning || ocrDone || manualUnlockedSteps.has('step2');
+    const step3Open = ocrDone || hasAny1A || manualUnlockedSteps.has('step3');
+    const step4Open = hasAny1A || hasLock1B || manualUnlockedSteps.has('step4');
+    const step5Open = hasLock1B || hasWord || manualUnlockedSteps.has('step5');
+
+    const applyGate = (elId, isOpen, isCurrent) => {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.classList.toggle('v6-gated', !isOpen);
+      el.classList.toggle('v6-stage-active', Boolean(isOpen && isCurrent));
+    };
+
+    const currentActiveStep = hasWord ? 5 : (hasLock1B ? 5 : (hasAny1A ? 4 : (ocrDone ? 3 : ((hasMainInput || ocrRunning) ? 2 : 1))));
+    applyGate('ocrStageGateBox', step2Open, currentActiveStep === 2);
+    applyGate('directAiExtractBar', step3Open, currentActiveStep === 3);
+    applyGate('curationStationPanel', step4Open, currentActiveStep === 4);
+    applyGate('stage5StudioPanel', step5Open, currentActiveStep === 5);
+
+    const doneBanner = document.getElementById('ocrDoneNextBanner');
+    if (doneBanner) doneBanner.style.display = (ocrDone && !hasAny1A) ? 'flex' : 'none';
+
+    // Cập nhật 5 pill trên thanh Wizard Nav
+    const pillStates = [
+      { id: 'fPill_step1', open: true, done: hasMainInput || hasAuxOnly || ocrDone, cur: currentActiveStep === 1 },
+      { id: 'fPill_step2', open: step2Open, done: ocrDone, cur: currentActiveStep === 2 },
+      { id: 'fPill_step3', open: step3Open, done: hasAny1A, cur: currentActiveStep === 3 },
+      { id: 'fPill_step4', open: step4Open, done: hasLock1B, cur: currentActiveStep === 4 },
+      { id: 'fPill_step5', open: step5Open, done: hasWord, cur: currentActiveStep === 5 }
+    ];
+    pillStates.forEach(ps => {
+      const pEl = document.getElementById(ps.id);
+      if (!pEl) return;
+      pEl.classList.toggle('active', ps.cur);
+      pEl.classList.toggle('step-done', ps.done && !ps.cur);
+      pEl.classList.toggle('step-dim', !ps.open && !ps.done && !ps.cur);
+    });
+  }
+
+  // Đóng Popup Bàn So Sánh OCR bằng phím ESC & khởi tạo trạng thái TOP Tracker + Gates
+  document.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape') {
+      const bd = document.getElementById('ocrReviewModalBackdrop');
+      if (bd && bd.classList.contains('open')) closeOcrReviewDesk();
+    }
+  });
+  (function initV61Phase2UI() {
+    if (SafeStorage.get('elt_v61_tracker_hidden', '0') === '1') {
+      toggleTopTrackerDockUI(true);
+    }
+    setTimeout(syncProgressiveStepGatesUI, 120);
   })();
 
 </script>

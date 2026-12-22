@@ -1,0 +1,28 @@
+========================================================================
+ELT STUDIO 2027 V6.0.0 — HƯỚNG DẪN CẬP NHẬT GIAI ĐOẠN 1 (22/12/2026 15:24:11)
+========================================================================
+1. CẬP NHẬT WEB APP (15 GIÂY):
+   - Giải nén đè toàn bộ file trong ELT_SOAN_BAI_2027_V6_0_0_PHASE1.zip
+     vào thư mục dự án hiện tại.
+   - Bấm đúp 1_CLICK_DAY_LEN_GITHUB.bat -> chờ ~20 giây web lên V6.0.0.
+
+2. CẬP NHẬT BACKEND CODE.GS (30 GIÂY — BẮT BUỘC):
+   - Mở file rời Code_gs_V6_0_0_PHASE1.txt -> Ctrl+A -> Ctrl+C.
+   - Dán đè vào tab Google Apps Script (Code.gs) -> Ctrl+S.
+   - Triển khai -> Quản lý các bản triển khai -> bút chì -> Phiên bản mới -> Triển khai.
+
+3. 5 ĐIỂM NGHIỆM THU GIAI ĐOẠN 1 (V6.0.0):
+   - [1] Xóa Sạch: Bấm "🧹 Xóa Sạch (App + Drive)" -> xác nhận OK:
+         tiến độ về 0%, Smart Inbox trống, thư mục Drive bài cũ vào Thùng rác.
+   - [2] Tốc Độ OCR 10×: Nạp lại G9-unit 6 (56 trang) -> bấm chạy OCR:
+         * Trình duyệt bắn SONG SONG 6 ảnh/nhịp thẳng lên dàn key xanh Lite
+           (không còn 12 lần Timeout 408 như V5.1!).
+         * Lưu Checkpoint Drive B2_OCR chỉ ~2-3 giây/mẻ (thay vì 12 giây/mẻ).
+         * Tổng thời gian 10 mẻ rút từ 880s xuống khoảng 65–95 giây!
+   - [3] Chip Mẻ Live: Mẻ 1..10 tự đổi màu ⚪ -> 🟡 X/6 ảnh -> 🟢 K kt ✓.
+         Bấm thẳng vào chip xanh để xem/sửa (có đủ ảnh gốc DOCX, hết hộp đen!)
+         hoặc bấm nút "Drive" trên chip để mở thẳng file .TXT trên Drive.
+   - [4] Thư Mục Drive Sạch: Chỉ tạo B1_INPUTS & B2_OCR khi chạy OCR (không tạo
+         rỗng B3–B6 và bỏ hẳn thư mục chết 00_CUMULATIVE_MEMORY_Lx).
+   - [5] Blackbox Log 15 Cột: Bấm "📊 Log" xem dải KPI + bảng 15 cột từng Gmail/Groq.
+========================================================================

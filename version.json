@@ -1,14 +1,13 @@
 {
-    "version":  "4.0.0",
+    "version":  "4.1.0",
     "autoReloadWhenIdle":  true,
-    "note":  "V4.0.0: 100% Zero-NotebookLM (18+ Key AQ./AIza) + 2 Chế Độ (Soạn Bài Mới \u0026 Soạn Bài Ôn Tập) + Modal Cài Đặt 5 Tab + Cẩm Nang Full A-Z + What\u0027s New Auto-Updater + Fix sạch Drive 2027",
+    "note":  "V4.1.0: AI Key Hub Ma Trận Sống/Chết LIVE (Key × 5 Model) + Thanh đỉnh thin ngoài Home + Quản lý Gmail gắn kèm API Key + Ghim làn + 1-Click Zero-Git nhớ vĩnh viễn qua Windows Profile",
     "changelog":  [
-                      "🚀 Loại bỏ hoàn toàn NotebookLM — chạy trực tiếp 100% bằng dàn 18+ Gemini API Keys (hỗ trợ đầy đủ Key mới AQ. Vertex Express và AIza AI Studio).",
-                      "📘📝 Phân chia rõ 2 Chế Độ chính ngay đầu trang: (1) SOẠN BÀI MỚI (cho phép làm lẻ từng phần hoặc Full) và (2) SOẠN BÀI ÔN TẬP (8 chuyên đề + xuất Word Học Sinh/Giáo Viên có gạch chân thật).",
-                      "⚙️ Gom toàn bộ phần kỹ thuật (API Keys, GAS/Drive, Nhật ký, Xóa All, Cập nhật, Cẩm Nang Full A–Z) vào 1 nút ⚙️ Cài Đặt 5 Tab gọn đẹp, dễ mở rộng.",
-                      "🧹 Sửa triệt để lỗi dính thư mục Drive cũ (tự tách bạch thư mục 2027 + tự dọn link dán trùng) \u0026 bổ sung nút 🗑️ XÓA ALL (Clean Slate) 1 chạm.",
-                      "✨ Auto-Updater tức thì: Tự tải bản mới sau ~20s khi đẩy lên GitHub và tự bật bảng thông báo Có Gì Mới (What\u0027s New)."
+                      "🔑 Thanh đỉnh thin LIVE KEY BAR ngay ngoài màn hình Home (giống MedFlow): nhìn 1 phát thấy ngay bao nhiêu Key Sống / Đang chạy / 429 RPM / 429 RPD / 503 + nút Soi LIVE \u0026 ➕ Gmail+Key 1 chạm.",
+                      "📊 AI Key Hub V4.1 — Ma Trận Sống/Chết LIVE (Key × 5 Model: 3-Flash, 2.5-Flash, 2.5-Pro, 2.5-Lite, 3-Pro): hiển thị rõ trạng thái 🟢 Sống (ms), 🟠 503, 🟡 RPM, 🔴 RPD, ❌ 403/404 từng ô.",
+                      "📧 Quản lý Gmail + API Key (AQ. \u0026 AIza) trực quan: thêm lẻ hoặc dán hàng loạt 18 dòng từ Excel/Google Sheets, tự che ẩn email lịch sự (nguyenbinht*****@gmail.com), ghim làn Tự động / OCR / Soạn bài.",
+                      "⚡ 1_CLICK_DAY_LEN_GITHUB.bat nhớ vĩnh viễn Repo + Token vào Windows User Profile — từ nay về sau kể cả giải nén sang thư mục mới cũng chỉ 1-Click chạy thẳng, không bao giờ hỏi nhập lại!"
                   ],
-    "buildId":  "20261222_123222",
-    "updatedAtVN":  "22/12/2026 12:32:22"
+    "buildId":  "20261222_125058",
+    "updatedAtVN":  "22/12/2026 12:50:58"
 }

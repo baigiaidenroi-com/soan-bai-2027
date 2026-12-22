@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="ELT Studio V3">
   <link rel="manifest" href="./manifest.json">
-  <title>ELT Studio 2027 V4.0 — Soạn Bài Mới &amp; Ôn Tập (Zero-NLM)</title>
+  <title>ELT Studio 2027 V4.1 — AI Key Hub LIVE &amp; Soạn Bài 2 Chế Độ</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -365,6 +365,117 @@
       .settings-tabs-bar { gap:4px; padding:6px 8px; }
       .st-tab-btn { padding:5px 8px; font-size:11px; }
     }
+
+    /* V4.1: THANH ĐỈNH THIN LIVE KEY BAR + AI KEY HUB (MA TRẬN LIVE × GMAIL GIỐNG MEDFLOW) */
+    .top-live-key-strip {
+      display:flex; align-items:center; gap:6px; margin-top:6px; padding:4px 8px;
+      background:#020617; border:1px solid #334155; border-radius:8px;
+      font-size:11px; color:#e2e8f0; min-height:32px;
+    }
+    .top-live-key-strip.hidden-strip { display:none !important; }
+    .top-key-summary { display:inline-flex; align-items:center; gap:5px; flex:0 0 auto; font-weight:800; white-space:nowrap; }
+    .top-key-pills-scroll {
+      display:flex; align-items:center; gap:4px; overflow-x:auto; flex:1; min-width:0;
+      scrollbar-width:thin; padding:1px 0;
+    }
+    .tk-chip {
+      flex:0 0 auto; display:inline-flex; align-items:center; gap:4px;
+      padding:2px 7px; border-radius:999px; font-size:10.5px; font-weight:800;
+      background:#1e293b; border:1px solid #475569; color:#e2e8f0; cursor:pointer;
+      white-space:nowrap; transition:transform 0.1s;
+    }
+    .tk-chip:hover { border-color:#38bdf8; transform:translateY(-1px); }
+    .tk-chip.ok { background:#064e3b; border-color:#10b981; color:#a7f3d0; }
+    .tk-chip.busy { background:#1d4ed8; border-color:#fde047; color:#fde047; box-shadow:0 0 8px rgba(253,224,71,0.5); }
+    .tk-chip.rpm { background:#713f12; border-color:#eab308; color:#fef08a; }
+    .tk-chip.rpd { background:#7f1d1d; border-color:#ef4444; color:#fecaca; }
+    .tk-chip.s503 { background:#7c2d12; border-color:#f97316; color:#fed7aa; }
+    .tk-chip.err { background:#450a0a; border-color:#dc2626; color:#fca5a5; }
+    .tk-chip.idle { background:#1e293b; border-color:#64748b; color:#cbd5e1; }
+
+    /* AI KEY HUB MODAL (MEDFLOW STYLE) */
+    .keyhub-modal-box {
+      width:100%; max-width:1060px; max-height:92vh; background:#ffffff;
+      border-radius:16px; border:1.5px solid #cbd5e1; box-shadow:0 24px 60px rgba(15,23,42,0.42);
+      display:flex; flex-direction:column; overflow:hidden;
+    }
+    .keyhub-hdr {
+      padding:13px 18px; background:#ffffff; border-bottom:1.5px solid #e2e8f0;
+      display:flex; justify-content:space-between; align-items:center; gap:10px;
+    }
+    .keyhub-close-btn {
+      width:32px; height:32px; border-radius:999px; border:1.5px solid #fca5a5;
+      background:#fef2f2; color:#dc2626; font-weight:900; font-size:15px; cursor:pointer;
+      display:inline-flex; align-items:center; justify-content:center;
+    }
+    .keyhub-body { padding:14px 18px; overflow-y:auto; flex:1; background:#ffffff; }
+    .kh-mode-tabs { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:10px 0 12px 0; }
+    .kh-mode-tab {
+      padding:9px 14px; border-radius:10px; border:1.5px solid #cbd5e1;
+      background:#f8fafc; color:#1e293b; font-size:12.5px; font-weight:800; cursor:pointer; text-align:center;
+    }
+    .kh-mode-tab.active { background:#1e3a8a; color:#ffffff; border-color:#1e3a8a; box-shadow:0 4px 12px rgba(30,58,138,0.22); }
+    .kh-model-pills { display:flex; flex-wrap:wrap; gap:6px; margin:7px 0 10px 0; }
+    .kh-mpill {
+      display:inline-flex; align-items:center; gap:4px; padding:3px 10px; border-radius:999px;
+      font-size:11.5px; font-weight:800; border:1.5px solid #cbd5e1; background:#f8fafc; color:#334155;
+    }
+    .kh-mpill.ok { background:#ecfdf5; border-color:#10b981; color:#065f46; }
+    .kh-mpill.warn { background:#fffbeb; border-color:#f59e0b; color:#92400e; }
+    .kh-mpill.err { background:#fef2f2; border-color:#ef4444; color:#991b1b; }
+
+    .kh-matrix-wrap { max-height:420px; overflow:auto; border:1.5px solid #cbd5e1; border-radius:10px; }
+    table.kh-matrix-tbl { width:100%; border-collapse:collapse; font-size:12px; background:#fff; }
+    table.kh-matrix-tbl thead th {
+      position:sticky; top:0; z-index:2; background:#0f172a; color:#ffffff;
+      padding:8px 9px; text-align:center; font-weight:800; font-size:11.5px; border-bottom:2px solid #334155;
+    }
+    table.kh-matrix-tbl thead th:first-child { text-align:left; min-width:230px; }
+    table.kh-matrix-tbl tbody td {
+      padding:7px 8px; border-bottom:1px solid #e2e8f0; text-align:center; vertical-align:middle;
+    }
+    table.kh-matrix-tbl tbody td:first-child { text-align:left; font-weight:700; color:#0f172a; }
+    table.kh-matrix-tbl tbody tr:hover { background:#f8fafc; }
+    table.kh-matrix-tbl tfoot td {
+      position:sticky; bottom:0; background:#f1f5f9; font-weight:900; padding:8px;
+      border-top:2px solid #94a3b8; text-align:center; font-size:12px; color:#0f172a;
+    }
+    table.kh-matrix-tbl tfoot td:first-child { text-align:left; }
+
+    .kh-cell-ok { background:#ecfdf5; color:#065f46; font-weight:800; }
+    .kh-cell-rpm { background:#fefce8; color:#a16207; font-weight:800; }
+    .kh-cell-rpd { background:#fef2f2; color:#b91c1c; font-weight:800; }
+    .kh-cell-503 { background:#fff7ed; color:#c2410c; font-weight:800; }
+    .kh-cell-err { background:#fef2f2; color:#991b1b; font-weight:800; }
+    .kh-badge-vendor {
+      display:inline-block; padding:1px 6px; border-radius:4px; font-size:10px; font-weight:900;
+      color:#fff; background:#2563eb; margin-right:4px; vertical-align:middle;
+    }
+    .kh-badge-vendor.aq { background:#7c3aed; }
+    .kh-status-pill {
+      display:inline-flex; align-items:center; gap:5px; padding:3px 10px; border-radius:999px;
+      font-size:11px; font-weight:800; border:1.5px solid #bfdbfe; background:#eff6ff; color:#1d4ed8;
+    }
+    .kh-status-pill.ok { background:#ecfdf5; border-color:#10b981; color:#065f46; }
+    .kh-status-pill.busy { background:#1d4ed8; border-color:#fde047; color:#fde047; }
+    .kh-status-pill.warn { background:#fefce8; border-color:#eab308; color:#a16207; }
+    .kh-status-pill.err { background:#fef2f2; border-color:#ef4444; color:#b91c1c; }
+
+    .kh-filter-bar { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+    .kh-fbtn {
+      padding:4px 11px; border-radius:999px; border:1.5px solid #cbd5e1;
+      background:#f8fafc; color:#334155; font-size:11.5px; font-weight:800; cursor:pointer;
+    }
+    .kh-fbtn.active { background:#1e3a8a; color:#fff; border-color:#1e3a8a; }
+    .kh-add-row {
+      display:grid; grid-template-columns:1.1fr 1.4fr 1fr auto; gap:7px; align-items:center;
+      padding:9px 10px; background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:10px; margin-bottom:10px;
+    }
+    @media (max-width:760px) {
+      .kh-add-row { grid-template-columns:1fr; }
+      .kh-mode-tabs { grid-template-columns:1fr; }
+      .top-live-key-strip { flex-wrap:wrap; }
+    }
   </style></head>
 <body>
 <div id="toastBox"></div>
@@ -381,15 +492,25 @@
     <div class="row-between">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <strong style="font-size:15px;color:#38bdf8;">🚀 ELT STUDIO 2027</strong>
-        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 9px;border-radius:999px;font-size:10.5px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm để xem có gì mới & kiểm tra cập nhật">V4.0.0</span>
+        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 9px;border-radius:999px;font-size:10.5px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm để xem có gì mới & kiểm tra cập nhật">V4.1.0</span>
         <span id="stickyActiveJobBadge" style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:800;">Sẵn sàng</span>
         <span id="stickyLiveMsg" style="font-size:11px;color:#cbd5e1;">Chạy 100% trực tiếp 18+ Gemini API Keys (AQ. &amp; AIza) — Không cần NotebookLM</span>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+        <button type="button" class="btn btn-primary btn-sm" onclick="openAiKeyHubModal('matrix')" title="Mở AI Key Hub: Ma Trận Sống/Chết LIVE (Key × Model) & Quản lý Gmail + Key">🔑 AI Key Hub (<span id="keyCountBadge">0</span>)</button>
         <button type="button" class="btn btn-success btn-sm" id="btnResumeAllGlobal" onclick="triggerResumeAllJobs()" title="Quét Drive 2027 để khôi phục phần đã xong & chạy tiếp phần thiếu">♻️ Resume</button>
         <button type="button" class="btn btn-purple btn-sm" onclick="openSettingsModal('guide')" title="Mở Cẩm Nang Hướng Dẫn Sử Dụng Full A–Z">📖 Cẩm Nang</button>
-        <button type="button" class="btn btn-warn btn-sm" id="btnOpenSettingsMain" onclick="openSettingsModal('keys')" title="Mở Trung Tâm Cài Đặt: API Keys, GAS/Drive, Nhật ký, Xóa All, Cập nhật & Cẩm nang">⚙️ Cài Đặt (<span id="keyCountBadge">0</span> Key • <span id="topGasMiniDot">⏳</span>)</button>
+        <button type="button" class="btn btn-warn btn-sm" id="btnOpenSettingsMain" onclick="openSettingsModal('cloud')" title="Mở Trung Tâm Cài Đặt: API Keys, GAS/Drive, Nhật ký, Xóa All, Cập nhật & Cẩm nang">⚙️ Cài Đặt (<span id="topGasMiniDot">⏳</span>)</button>
         <button type="button" class="btn btn-dark btn-sm" id="btnHideStickyBar" onclick="toggleGlobalStickyBar(true)" title="Thu gọn thanh trên cùng">🙈</button>
+      </div>
+    </div>
+    <!-- THANH ĐỈNH THIN HIỂN THỊ DÀN KEY LIVE NGAY NGOÀI HOME (GIỐNG MEDFLOW STUDIO) -->
+    <div class="top-live-key-strip" id="topLiveKeyStrip">
+      <div class="top-key-summary" id="topKeySummaryText" onclick="openAiKeyHubModal('matrix')" style="cursor:pointer;" title="Bấm để mở Ma Trận Sống/Chết LIVE (Key × Model)">🔑 Chưa có Key</div>
+      <div class="top-key-pills-scroll" id="topKeyPillsScroll"></div>
+      <div style="display:flex;gap:4px;flex:0 0 auto;">
+        <button type="button" class="btn btn-purple btn-sm" id="btnTopSoiLive" onclick="runAiKeyHubLiveMatrixProbe()" title="Soi thật LIVE từng Key × 5 Model Gemini">🔬 Soi LIVE</button>
+        <button type="button" class="btn btn-dark btn-sm" onclick="openAiKeyHubModal('manage')" title="Thêm Gmail + API Key (AQ. / AIza)">➕ Gmail+Key</button>
       </div>
     </div>
     <div class="parallel-lanes" id="stickyParallelLanes" style="display:none;"></div>
@@ -420,7 +541,7 @@
       <div class="settings-modal-hdr">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <strong style="font-size:15px;color:#38bdf8;">⚙️ TRUNG TÂM CÀI ĐẶT &amp; KỸ THUẬT — ELT STUDIO 2027</strong>
-          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V4.0.0 • Zero-NLM</span>
+          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V4.1.0 • AI Key Hub LIVE</span>
         </div>
         <button type="button" class="btn btn-danger btn-sm" onclick="closeSettingsModal()">✖ Đóng (ESC)</button>
       </div>
@@ -432,19 +553,26 @@
         <button type="button" class="st-tab-btn" id="stTabBtn_guide" onclick="switchSettingsTab('guide')">📖 5. Cẩm Nang Full A–Z</button>
       </div>
       <div class="settings-modal-body">
-        <!-- TAB 1: API KEYS (AQ. & AIza) -->
+        <!-- TAB 1: API KEYS (AQ. & AIza + GMAIL) -->
         <div class="st-pane active" id="stPane_keys">
-          <div class="row-between" style="margin-bottom:6px;">
+          <div class="row-between" style="padding:10px 12px;background:#eff6ff;border:1.5px solid #93c5fd;border-radius:10px;margin-bottom:10px;">
             <div>
-              <strong style="font-size:13.5px;color:#0f172a;">🔑 Dàn Gemini API Keys (Hỗ trợ đầy đủ cả Key Vertex mới <code>AQ.</code> và AI Studio <code>AIza</code>):</strong>
-              <div style="font-size:11.5px;color:#475569;">Mỗi dòng 1 Key. Hệ thống tự phân biệt chuẩn <code>AQ.</code> (Vertex Express v1/v1beta1) và <code>AIza</code> (AI Studio), tự xoay vòng &amp; tự tạm nghỉ Key quá tải.</div>
+              <strong style="font-size:13.5px;color:#1e3a8a;">🔑 AI Key Hub — Ma Trận Sống/Chết LIVE (Key × Model) &amp; Quản Lý Gmail + Key</strong>
+              <div style="font-size:11.5px;color:#475569;">Quản lý từng tài khoản Gmail gắn kèm API Key (<code>AQ.</code> &amp; <code>AIza</code>), ghim làn OCR/Soạn bài và soi thật LIVE từng model giống MedFlow Studio.</div>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-dark btn-sm" onclick="cleanApiKeysInput()">✂️ Lọc Sạch Key</button>
-              <button type="button" class="btn btn-warn btn-sm" id="btnTestKeys" onclick="testAllApiKeysServer()">⚡ Test &amp; Dò Model Mới (Song Song)</button>
+              <button type="button" class="btn btn-purple btn-sm" onclick="closeSettingsModal();openAiKeyHubModal('matrix')">📊 Mở Ma Trận LIVE</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="closeSettingsModal();openAiKeyHubModal('manage')">⚙️ Quản Lý Gmail + Key</button>
             </div>
           </div>
-          <textarea id="apiKeysInput" style="height:125px;" oninput="parseApiKeysUI()" placeholder="Dán toàn bộ dàn API Key vào đây (mỗi dòng 1 Key: AQ.Ab8RN6... hoặc AIzaSy...)"></textarea>
+          <div class="row-between" style="margin-bottom:6px;">
+            <strong style="font-size:12.5px;color:#0f172a;">📋 Dán Nhanh Danh Sách (Hỗ trợ cả <code>gmail@gmail.com | AQ.xxx</code>, copy 2 cột Excel/Sheets, hoặc chỉ dán Key):</strong>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-dark btn-sm" onclick="cleanApiKeysInput()">✂️ Chuẩn Hóa</button>
+              <button type="button" class="btn btn-warn btn-sm" id="btnTestKeys" onclick="runAiKeyHubLiveMatrixProbe()">🔬 Soi Thật LIVE</button>
+            </div>
+          </div>
+          <textarea id="apiKeysInput" style="height:120px;" oninput="parseApiKeysUI()" placeholder="Ví dụ (mỗi dòng 1 tài khoản):&#10;nguyenbinh@gmail.com | AQ.Ab8RN6...&#10;leengoc@gmail.com | AIzaSy..."></textarea>
           <div class="chip-pool" id="apiKeysChipPool" style="margin-top:8px;"></div>
         </div>
 
@@ -520,7 +648,7 @@
         <div class="st-pane" id="stPane_updates">
           <div class="row-between" style="padding:11px 14px;background:#eff6ff;border:1.5px solid #93c5fd;border-radius:10px;">
             <div>
-              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V4.0.0</span></strong>
+              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V4.1.0</span></strong>
               <div id="stCurBuildMeta" style="font-size:11.5px;color:#475569;margin-top:2px;">Cơ chế Auto-Updater: Tự kiểm tra GitHub/Vercel mỗi 30 giây &amp; tự cập nhật tức thì khi rảnh, kèm popup báo Có Gì Mới.</div>
             </div>
             <div style="display:flex;gap:6px;">
@@ -625,6 +753,110 @@
           <button type="button" class="btn btn-purple btn-sm" onclick="closeWhatsNewModal();openSettingsModal('guide')">📖 Xem Cẩm Nang A–Z</button>
           <button type="button" class="btn btn-success btn-sm" onclick="closeWhatsNewModal()">✅ Đã Hiểu — Bắt Đầu Ngay</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- MODAL AI KEY HUB V4.1 — MA TRẬN SỐNG/CHẾT LIVE (KEY × MODEL) & QUẢN LÝ GMAIL + KEY (GIỐNG MEDFLOW) -->
+  <div class="modal-backdrop-v4" id="aiKeyHubModalBackdrop" onclick="if(event.target===this) closeAiKeyHubModal()">
+    <div class="keyhub-modal-box">
+      <div class="keyhub-hdr">
+        <strong style="font-size:16px;color:#0f172a;">🔑 AI Key Hub V4.1 — Ma Trận Sống/Chết LIVE (Key × Model)</strong>
+        <button type="button" class="keyhub-close-btn" onclick="closeAiKeyHubModal()" title="Đóng (ESC)">✕</button>
+      </div>
+      <div class="keyhub-body">
+        <div class="row-between" style="gap:8px;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <button type="button" class="btn btn-purple" id="btnKhSoiLive" onclick="runAiKeyHubLiveMatrixProbe()">🔬 Soi Thật LIVE (<span id="khSoiCountLabel">0 Key × 5 Model</span>)</button>
+            <button type="button" class="btn btn-dark btn-sm" id="btnKhToggleTopStrip" style="background:#fff;color:#0f172a;border:1.5px solid #cbd5e1;" onclick="toggleTopLiveKeyStrip()">🙈 Ẩn thanh đỉnh</button>
+          </div>
+          <span id="khLiveProbeStatus" style="font-size:11.5px;font-weight:700;color:#475569;">Bấm Soi Thật LIVE để đo thực tế từng Key × 5 Model Gemini.</span>
+        </div>
+
+        <div class="kh-mode-tabs">
+          <button type="button" class="kh-mode-tab active" id="khTabBtn_matrix" onclick="switchAiKeyHubTab('matrix')">📊 Ma Trận LIVE (Key × Model)</button>
+          <button type="button" class="kh-mode-tab" id="khTabBtn_manage" onclick="switchAiKeyHubTab('manage')">⚙️ Quản Lý &amp; Thêm Key (<span id="khManageTotalBadge">0</span>)</button>
+        </div>
+
+        <!-- TAB A: MA TRẬN LIVE (KEY × MODEL) -->
+        <div id="khPane_matrix">
+          <div style="font-size:12px;font-weight:800;color:#0f172a;" id="khMatrixTimestamp">🔬 Sức khỏe từng Model (Chưa soi lần nào):</div>
+          <div class="kh-model-pills" id="khModelHealthPills"></div>
+          <div style="font-size:11px;font-weight:700;color:#475569;margin-bottom:7px;">
+            ✅ Sống (200) &nbsp; 🟠 503 Quá tải tạm &nbsp; 🟡 429 Phút (RPM) &nbsp; 🔴 429 Ngày (RPD) &nbsp; ❌ 403/404 Lỗi
+          </div>
+          <div class="kh-matrix-wrap">
+            <table class="kh-matrix-tbl">
+              <thead>
+                <tr>
+                  <th>Key &amp; Tài khoản Gmail</th>
+                  <th>3-Flash</th>
+                  <th>2.5-Flash</th>
+                  <th>2.5-Pro</th>
+                  <th>2.5-Lite</th>
+                  <th>3-Pro</th>
+                  <th>Sống</th>
+                </tr>
+              </thead>
+              <tbody id="khMatrixTableBody">
+                <tr><td colspan="7" style="text-align:center;color:#64748b;padding:22px;">Chưa có API Key nào — chuyển sang tab <b>⚙️ Quản Lý &amp; Thêm Key</b> để dán Gmail + Key!</td></tr>
+              </tbody>
+              <tfoot id="khMatrixTableFoot"></tfoot>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB B: QUẢN LÝ & THÊM KEY (GMAIL + KEY + CHẾ ĐỘ LÀN) -->
+        <div id="khPane_manage" style="display:none;">
+          <div class="kh-add-row">
+            <input type="text" id="khNewGmailInput" placeholder="Gmail / Tên nhãn (vd: thaytien01@gmail.com)" style="font-family:inherit;">
+            <input type="text" id="khNewKeyInput" placeholder="Dán API Key (AQ.Ab8... hoặc AIzaSy...)">
+            <select id="khNewLaneSelect" class="grade-bind-sel" style="padding:7px 8px;font-size:12px;">
+              <option value="auto">⚡ Tự động toàn app</option>
+              <option value="ocr">✂️ Ghim OCR Vision</option>
+              <option value="compose">📝 Ghim Soạn Bài / Ôn Tập</option>
+            </select>
+            <button type="button" class="btn btn-success" onclick="addSingleKeyHubEntryUI()">➕ Thêm Key</button>
+          </div>
+
+          <div class="row-between" style="margin-bottom:8px;">
+            <div class="kh-filter-bar" id="khManageFilterBar" style="margin-bottom:0;"></div>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="toggleKhBulkImportBox()">📥 Dán Hàng Loạt (18 Gmail + Key)</button>
+              <button type="button" class="btn btn-dark btn-sm" onclick="exportKhGmailKeysClipboard()">📋 Copy Backup</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="removeDeadKeysFromHubUI()">🧹 Xóa Key Lỗi</button>
+            </div>
+          </div>
+
+          <div id="khBulkImportBox" style="display:none;margin-bottom:10px;padding:10px;background:#f8fafc;border:1.5px dashed #2563eb;border-radius:10px;">
+            <div style="font-size:11.5px;font-weight:800;color:#1e3a8a;margin-bottom:5px;">📥 Dán danh sách Gmail + API Key (hỗ trợ mọi kiểu: copy 2 cột từ Google Sheets/Excel, hoặc <code>gmail@gmail.com | AQ.xxx</code>, hoặc dòng trên Gmail / dòng dưới Key):</div>
+            <textarea id="khBulkPasteArea" style="height:105px;" placeholder="nguyenbinh@gmail.com | AQ.Ab8RN6...&#10;leengoc@gmail.com&#9;AIzaSy..."></textarea>
+            <div style="display:flex;justify-content:flex-end;gap:6px;margin-top:6px;">
+              <button type="button" class="btn btn-dark btn-sm" onclick="toggleKhBulkImportBox(false)">Đóng</button>
+              <button type="button" class="btn btn-success btn-sm" onclick="importBulkGmailKeysUI()">✅ Nhập &amp; Gộp Vào Dàn Key</button>
+            </div>
+          </div>
+
+          <div class="kh-matrix-wrap">
+            <table class="kh-matrix-tbl">
+              <thead>
+                <tr>
+                  <th style="text-align:left;">Tài khoản Gmail &amp; Hãng</th>
+                  <th>Chế độ Làn</th>
+                  <th>Trạng thái</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="khManageTableBody">
+                <tr><td colspan="4" style="text-align:center;color:#64748b;padding:20px;">Chưa có Key nào.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div style="padding:10px 18px;border-top:1px solid #e2e8f0;display:flex;justify-content:flex-end;background:#f8fafc;">
+        <button type="button" class="btn btn-dark btn-sm" style="background:#fff;color:#0f172a;border:1.5px solid #cbd5e1;padding:6px 18px;" onclick="closeAiKeyHubModal()">Đóng</button>
       </div>
     </div>
   </div>
@@ -1253,7 +1485,7 @@ let selectedPdfFile = null;
     6: '📥 Kéo thả <b>OLD STORY</b>',
     7: '📥 Kéo thả <b>PHONETICS</b>'
   };
-  const ELT_APP_VERSION = '4.0.0';
+  const ELT_APP_VERSION = '4.1.0';
   let eltDetectedNewVersion = '';
 
   const DEFAULT_V4_CHANGELOG = [
@@ -1484,17 +1716,143 @@ let selectedPdfFile = null;
   // =========================================================================================
   // 3. GIAI ĐOẠN 1 — API KEYS & NLM HEALTH CHECK
   // =========================================================================================
+  const KH_MATRIX_MODELS = [
+    { id: 'gemini-3-flash-preview', label: '3-Flash' },
+    { id: 'gemini-2.5-flash',       label: '2.5-Flash' },
+    { id: 'gemini-2.5-pro',         label: '2.5-Pro' },
+    { id: 'gemini-2.5-flash-lite',  label: '2.5-Lite' },
+    { id: 'gemini-3-pro-preview',   label: '3-Pro' }
+  ];
+  let khLastCheckedAtVN = '';
+  let khManageFilter = 'all';
+  let khCurrentTab = 'matrix';
+  let khIsProbingMatrix = false;
+
+  function maskGmailAddress(gmail) {
+    const s = String(gmail || '').trim();
+    if (!s) return '';
+    const at = s.indexOf('@');
+    if (at <= 0) return s.length > 18 ? (s.slice(0, 15) + '...') : s;
+    const local = s.slice(0, at);
+    const domain = s.slice(at);
+    if (local.length <= 4) return local.slice(0, 2) + '***' + domain;
+    const keep = Math.min(11, Math.max(4, local.length - 4));
+    return local.slice(0, keep) + '*****' + domain;
+  }
+
   function extractValidApiKeys(raw) {
     return [...new Set((String(raw || '').match(/(?:AQ\.[A-Za-z0-9_.-]{20,}|AIza[A-Za-z0-9_-]{20,})/g) || []).map(k => k.replace(/[.,;:]+$/, '')))];
   }
+
+  function parseGmailAndKeyEntries(raw) {
+    const keyRe = /(?:AQ\.[A-Za-z0-9_.-]{20,}|AIza[A-Za-z0-9_-]{20,})/g;
+    const emailRe = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/;
+    const lines = String(raw || '').replace(/\r\n/g, '\n').split('\n');
+    const entries = [];
+    const seen = new Set();
+    let pendingGmail = '';
+
+    for (let i = 0; i < lines.length; i++) {
+      const ln = lines[i].trim();
+      if (!ln) continue;
+      const foundKeys = (ln.match(keyRe) || []).map(k => k.replace(/[.,;:]+$/, ''));
+      const mEmail = ln.match(emailRe);
+      if (foundKeys.length > 0) {
+        let label = mEmail ? mEmail[0].toLowerCase() : pendingGmail;
+        if (!label) {
+          const beforeKey = ln.slice(0, ln.indexOf(foundKeys[0])).replace(/[|\t,:;—–-]+$/g, '').replace(/^#?\d+[.)]?\s*/, '').trim();
+          if (beforeKey.length >= 2 && beforeKey.length <= 45) label = beforeKey;
+        }
+        foundKeys.forEach(k => {
+          if (seen.has(k)) return;
+          seen.add(k);
+          entries.push({ key: k, gmail: label || '' });
+        });
+        pendingGmail = '';
+      } else if (mEmail) {
+        pendingGmail = mEmail[0].toLowerCase();
+      }
+    }
+    return entries;
+  }
+
+  function formatApiKeysStateToText() {
+    return apiKeysState.map(it => (it.gmail ? (it.gmail + ' | ') : '') + it.key).join('\n');
+  }
+
+  function saveKeyHubStorage() {
+    try {
+      const payload = apiKeysState.map(k => ({
+        key: k.key,
+        gmail: k.gmail || '',
+        lane: k.lane || 'auto',
+        status: k.status || 'idle',
+        fastModel: k.fastModel || '',
+        deepModel: k.deepModel || '',
+        endpointType: k.endpointType || '',
+        latencyMs: Number(k.latencyMs || 0),
+        shortErr: k.shortErr || '',
+        matrix: k.matrix || null,
+        liveCount: Number(k.liveCount || 0)
+      }));
+      SafeStorage.set('elt_v4_key_hub_v1', JSON.stringify({ checkedAtVN: khLastCheckedAtVN, items: payload }));
+      SafeStorage.set('elt_v2_api_keys', formatApiKeysStateToText());
+    } catch (e) {}
+  }
+
+  function loadKeyHubFromStorage() {
+    let loaded = false;
+    try {
+      const rawHub = SafeStorage.get('elt_v4_key_hub_v1', '');
+      if (rawHub) {
+        const parsed = JSON.parse(rawHub);
+        if (parsed && Array.isArray(parsed.items)) {
+          khLastCheckedAtVN = parsed.checkedAtVN || '';
+          apiKeysState = parsed.items.filter(x => x && x.key && x.key.length > 18).map(x => ({
+            key: x.key,
+            gmail: x.gmail || '',
+            lane: x.lane || 'auto',
+            masked: x.key.slice(0, 6) + '...' + x.key.slice(-4),
+            keyType: x.key.startsWith('AQ.') ? 'Vertex AQ.' : 'AI Studio',
+            status: x.status || 'idle',
+            fastModel: x.fastModel || '',
+            deepModel: x.deepModel || '',
+            endpointType: x.endpointType || '',
+            latencyMs: Number(x.latencyMs || 0),
+            shortErr: x.shortErr || '',
+            matrix: x.matrix || null,
+            liveCount: Number(x.liveCount || 0)
+          }));
+          loaded = true;
+        }
+      }
+    } catch (e) {}
+    if (!loaded) {
+      const legacyRaw = SafeStorage.get('elt_v2_api_keys', '');
+      if (legacyRaw) {
+        const ta = document.getElementById('apiKeysInput');
+        if (ta) ta.value = legacyRaw;
+        parseApiKeysUI();
+        return;
+      }
+    }
+    const ta = document.getElementById('apiKeysInput');
+    if (ta) ta.value = formatApiKeysStateToText();
+    const kb = document.getElementById('keyCountBadge');
+    if (kb) kb.innerText = apiKeysState.length;
+    renderApiKeyChips();
+  }
+
   function cleanApiKeysInput() {
     const ta = document.getElementById('apiKeysInput');
     if (!ta) return;
-    ta.value = extractValidApiKeys(ta.value).join('\n');
     parseApiKeysUI();
-    showToast('✅ Đã lọc sạch ' + apiKeysState.length + ' API Key!', 'success');
+    ta.value = formatApiKeysStateToText();
+    saveKeyHubStorage();
+    showToast('✅ Đã chuẩn hóa sạch ' + apiKeysState.length + ' tài khoản Gmail + API Key!', 'success');
   }
-function saveProbedKeysCache() {
+
+  function saveProbedKeysCache() {
     const map = {};
     apiKeysState.forEach(k => {
       if (k.status === 'ok' && k.fastModel && k.endpointType) {
@@ -1502,22 +1860,41 @@ function saveProbedKeysCache() {
       }
     });
     SafeStorage.set('elt_v2_keys_probe_cache', JSON.stringify(map));
+    saveKeyHubStorage();
   }
+
   function parseApiKeysUI() {
     const ta = document.getElementById('apiKeysInput');
     if (!ta) return;
-    SafeStorage.set('elt_v2_api_keys', ta.value);
     let cachedProbes = {};
     try { cachedProbes = JSON.parse(SafeStorage.get('elt_v2_keys_probe_cache', '{}') || '{}'); } catch (e) {}
     const old = {}; apiKeysState.forEach(x => { old[x.key] = x; });
-    apiKeysState = extractValidApiKeys(ta.value).map(k => {
-      if (old[k]) return old[k];
+    const parsedPairs = parseGmailAndKeyEntries(ta.value);
+    apiKeysState = parsedPairs.map(pair => {
+      const k = pair.key;
+      if (old[k]) {
+        if (pair.gmail) old[k].gmail = pair.gmail;
+        return old[k];
+      }
       const cp = cachedProbes[k];
-      return cp
-        ? { key:k, masked:k.slice(0,6)+'...'+k.slice(-4), keyType:k.startsWith('AQ.')?'Vertex':'AI Studio', status:'ok', fastModel:cp.fastModel, deepModel:cp.deepModel, endpointType:cp.endpointType, latencyMs:cp.latencyMs }
-        : { key:k, masked:k.slice(0,6)+'...'+k.slice(-4), keyType:k.startsWith('AQ.')?'Vertex':'AI Studio', status:'idle', endpointType:'' };
+      return {
+        key: k,
+        gmail: pair.gmail || '',
+        lane: 'auto',
+        masked: k.slice(0, 6) + '...' + k.slice(-4),
+        keyType: k.startsWith('AQ.') ? 'Vertex AQ.' : 'AI Studio',
+        status: cp ? 'ok' : 'idle',
+        fastModel: cp?.fastModel || '',
+        deepModel: cp?.deepModel || '',
+        endpointType: cp?.endpointType || '',
+        latencyMs: cp?.latencyMs || 0,
+        matrix: null,
+        liveCount: cp ? 1 : 0
+      };
     });
-    document.getElementById('keyCountBadge').innerText = apiKeysState.length;
+    const kb = document.getElementById('keyCountBadge');
+    if (kb) kb.innerText = apiKeysState.length;
+    saveKeyHubStorage();
     renderApiKeyChips();
   }
   const activeRunningKeysMap = {};
@@ -1567,6 +1944,8 @@ function saveProbedKeysCache() {
     if (!apiKeysState.length) {
       pool.innerHTML = '<span style="color:#dc2626;font-size:11px;font-weight:700;">⚠️ Chưa có API Key.</span>';
       renderOcrLiveKeyBar();
+      renderTopLiveKeyStrip();
+      if (document.getElementById('aiKeyHubModalBackdrop')?.classList.contains('open')) renderAiKeyHubModal();
       return;
     }
     const busyByIdx = {};
@@ -1594,6 +1973,8 @@ function saveProbedKeysCache() {
       return '<div class="chip ' + cls + '"><span>#' + (i+1) + ' <code>' + it.masked + '</code></span> ' + meta + ocrTag + link + ' <button class="btn btn-primary btn-sm" onclick="testSingleApiKeyServer(' + i + ')">⚡</button></div>';
     }).join('');
     renderOcrLiveKeyBar();
+    renderTopLiveKeyStrip();
+    if (document.getElementById('aiKeyHubModalBackdrop')?.classList.contains('open')) renderAiKeyHubModal();
   }
   function applyKeyProbe(t, r) {
     if (r && r.ok) {
@@ -6180,23 +6561,29 @@ function dedupCrossAndSortAllBoxes() {
       renderStickyParallelLanes();
     } catch (e) { if (!silentBg) showToast('❌ ' + e.message, 'error'); }
   }
-  function getApiKeysPayloadForRouter(excludeTaskId, retryOffset) {
-    parseApiKeysUI();
+  function getApiKeysPayloadForRouter(excludeTaskId, retryOffset, preferredLane) {
+    if (!apiKeysState.length) loadKeyHubFromStorage();
     const indexed = apiKeysState.map((k, idx) => ({ ...k, uiIndex: idx }));
-    const pool = indexed.filter(k => k.status === 'ok').length ? indexed.filter(k => k.status === 'ok') : indexed;
-    if (!pool.length) return [];
+    if (!indexed.length) return [];
+    const alivePool = indexed.filter(k => k.status === 'ok' || k.status === 'idle');
+    const basePool = alivePool.length ? alivePool : indexed;
+
+    const laneTag = preferredLane || (/^OCR3_|^RESCAN_/i.test(String(excludeTaskId || '')) ? 'ocr' : (/^REV_|#P|#IMG_/i.test(String(excludeTaskId || '')) ? 'compose' : ''));
+    const laneMatched = laneTag ? basePool.filter(k => k.lane === laneTag) : [];
+    const laneAuto = basePool.filter(k => !k.lane || k.lane === 'auto');
+    const laneRest = basePool.filter(k => k.lane && k.lane !== 'auto' && k.lane !== laneTag);
+    const pool = laneMatched.length ? laneMatched.concat(laneAuto, laneRest) : basePool;
+
     const busySet = new Set();
     Object.keys(activeRunningKeysMap).forEach(tid => {
       if (tid !== excludeTaskId && activeRunningKeysMap[tid]) busySet.add(activeRunningKeysMap[tid].keyIdx);
     });
     const startIdx = (s5GlobalKeyCursor + (retryOffset || 0)) % pool.length;
     let chosenPos = -1;
-    // Ưu tiên 1: Key rảnh và KHÔNG bị Cooldown chậm/lỗi
     for (let s = 0; s < pool.length; s++) {
       const pos = (startIdx + s) % pool.length;
       if (!busySet.has(pool[pos].uiIndex) && !isApiKeyInCooldown(pool[pos].uiIndex)) { chosenPos = pos; break; }
     }
-    // Ưu tiên 2: Key không bị Cooldown
     if (chosenPos === -1) {
       for (let s = 0; s < pool.length; s++) {
         const pos = (startIdx + s) % pool.length;
@@ -6210,7 +6597,6 @@ function dedupCrossAndSortAllBoxes() {
       const k = pool[(chosenPos + s) % pool.length];
       rotated.push({ key:k.key, uiIndex:k.uiIndex, pinFirst:(s === 0), fastModel:k.fastModel||'', deepModel:k.deepModel||'', endpointType:k.endpointType||'' });
     }
-    // Đẩy các Key đang Cooldown (ngoại trừ vị trí 0 đã chọn) xuống cuối danh sách dự phòng
     const head = rotated.slice(0, 1);
     const tailHealthy = rotated.slice(1).filter(k => !isApiKeyInCooldown(k.uiIndex));
     const tailCooled = rotated.slice(1).filter(k => isApiKeyInCooldown(k.uiIndex));
@@ -6640,7 +7026,7 @@ function dedupCrossAndSortAllBoxes() {
   // 7. BOOTSTRAP
   // =========================================================================================
   window.addEventListener('DOMContentLoaded', () => {
-    const sk = SafeStorage.get('elt_v2_api_keys', ''); if (sk && document.getElementById('apiKeysInput')) document.getElementById('apiKeysInput').value = sk; parseApiKeysUI();
+    loadKeyHubFromStorage(); if (SafeStorage.get('elt_v4_hide_top_key_strip', '0') === '1') toggleTopLiveKeyStrip(true);
     const sw = SafeStorage.get('elt_v2_webhook', ''); if (sw && document.getElementById('webhookUrlInput')) document.getElementById('webhookUrlInput').value = sw;
     const sd = SafeStorage.get('elt_v4_drive', ''); if (sd && document.getElementById('driveFolderUrlInput')) document.getElementById('driveFolderUrlInput').value = cleanDriveFolderUrlInput(sd);
     const sh = SafeStorage.get('elt_v3_student_header', ''); if (sh && document.getElementById('studentHeaderInput')) document.getElementById('studentHeaderInput').value = sh;
@@ -6651,7 +7037,7 @@ function dedupCrossAndSortAllBoxes() {
     setInterval(() => { if (!document.hidden) checkAppVersionUpdateNow(false); }, 30000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) checkAppVersionUpdateNow(false); });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') { closeSettingsModal(); closeWhatsNewModal(); }
+      if (e.key === 'Escape') { closeSettingsModal(); closeWhatsNewModal(); closeAiKeyHubModal(); }
     });
 
     if (SafeStorage.get('elt_v2_sticky_hidden', '0') === '1') toggleGlobalStickyBar(true);
@@ -7118,6 +7504,466 @@ function dedupCrossAndSortAllBoxes() {
     if (!txt) return showToast('⚠️ Chuyên đề này chưa có nội dung!', 'warn');
     try { await navigator.clipboard.writeText(txt); showToast('📋 Đã copy nội dung chuyên đề ' + reviewState.selectedMod.toUpperCase() + '!', 'success'); }
     catch (e) { showToast('⚠️ Hãy bôi đen copy trực tiếp trong khung.', 'warn'); }
+  }
+
+  // =========================================================================================
+  // 9. AI KEY HUB V4.1 — THANH ĐỈNH LIVE + MA TRẬN (KEY × MODEL) + QUẢN LÝ GMAIL + KEY
+  // =========================================================================================
+  function getKeyAggregateStatus(it, idx) {
+    let busyTag = '';
+    Object.values(activeRunningKeysMap).forEach(info => {
+      if (info && info.keyIdx === idx) {
+        const prefixG = (info.jobKey || '').split('_')[0] || 'JOB';
+        const tag = info.mode === 'ocr' ? (prefixG + ':' + info.partNum) : (prefixG + ':P' + info.partNum);
+        busyTag = busyTag ? (busyTag + '+' + tag) : tag;
+      }
+    });
+    if (busyTag) return { cls: 'busy', pillCls: 'busy', dot: '🔥', short: busyTag, label: 'Đang chạy ' + busyTag };
+    if (it.status === 'testing') return { cls: 'idle', pillCls: 'warn', dot: '⏳', short: 'Đang soi', label: 'Đang soi LIVE...' };
+    if (isApiKeyInCooldown(idx)) return { cls: 'rpm', pillCls: 'warn', dot: '❄️', short: 'Tạm nghỉ', label: 'Tạm nghỉ 60s' };
+
+    if (it.matrix && typeof it.matrix === 'object') {
+      const vals = KH_MATRIX_MODELS.map(m => it.matrix[m.id]).filter(Boolean);
+      const okCnt = vals.filter(v => v.status === 'ok').length;
+      if (okCnt > 0) return { cls: 'ok', pillCls: 'ok', dot: '🟢', short: okCnt + '/' + KH_MATRIX_MODELS.length, label: 'Sống (' + okCnt + '/' + KH_MATRIX_MODELS.length + ')' };
+      if (vals.some(v => v.status === '503')) return { cls: 's503', pillCls: 'warn', dot: '🟠', short: '503', label: '503 Quá tải' };
+      if (vals.some(v => v.status === 'rpm')) return { cls: 'rpm', pillCls: 'warn', dot: '🟡', short: 'RPM', label: '429 Phút (RPM)' };
+      if (vals.some(v => v.status === 'rpd')) return { cls: 'rpd', pillCls: 'err', dot: '🔴', short: 'RPD', label: '429 Ngày (RPD)' };
+      if (vals.length > 0) return { cls: 'err', pillCls: 'err', dot: '❌', short: 'Lỗi', label: it.shortErr || '403/404 Lỗi' };
+    }
+    if (it.status === 'ok') return { cls: 'ok', pillCls: 'ok', dot: '🟢', short: (it.fastModel || 'OK').replace('gemini-', '').replace('-preview', ''), label: 'Sống (' + (it.latencyMs || 0) + 'ms)' };
+    if (it.status === 'err') return { cls: 'err', pillCls: 'err', dot: '❌', short: 'Lỗi', label: it.shortErr || 'Lỗi Key' };
+    return { cls: 'idle', pillCls: '', dot: '🔵', short: 'Sẵn sàng', label: 'Sẵn sàng' };
+  }
+
+  function renderTopLiveKeyStrip() {
+    const sumEl = document.getElementById('topKeySummaryText');
+    const scrollEl = document.getElementById('topKeyPillsScroll');
+    const kb = document.getElementById('keyCountBadge');
+    if (kb) kb.innerText = String(apiKeysState.length);
+    if (!sumEl || !scrollEl) return;
+
+    if (!apiKeysState.length) {
+      sumEl.innerHTML = '<span style="color:#fde047;">🔑 Chưa nạp API Key</span>';
+      scrollEl.innerHTML = '<span style="color:#94a3b8;font-size:10.5px;">Bấm <b>➕ Gmail+Key</b> bên phải để thêm dàn 18 Key (AQ. / AIza) quản lý trực quan giống MedFlow.</span>';
+      return;
+    }
+
+    let okCnt = 0, busyCnt = 0, rpmCnt = 0, rpdCnt = 0, s503Cnt = 0, errCnt = 0;
+    const chipsHtml = apiKeysState.map((it, i) => {
+      const st = getKeyAggregateStatus(it, i);
+      if (st.cls === 'ok') okCnt++;
+      else if (st.cls === 'busy') { busyCnt++; okCnt++; }
+      else if (st.cls === 'rpm') rpmCnt++;
+      else if (st.cls === 'rpd') rpdCnt++;
+      else if (st.cls === 's503') s503Cnt++;
+      else if (st.cls === 'err') errCnt++;
+      const shortName = it.gmail ? it.gmail.split('@')[0].slice(0, 10) : ('Key#' + (i + 1));
+      const tip = '#' + (i + 1) + ' ' + (it.gmail || 'Chưa gắn Gmail') + ' (' + it.keyType + ': ' + it.masked + ') • ' + st.label + (it.fastModel ? (' • ' + it.fastModel) : '');
+      return '<span class="tk-chip ' + st.cls + '" title="' + escCurHtml(tip) + '" onclick="openAiKeyHubModal(\'matrix\')">' +
+        st.dot + ' #' + (i + 1) + ' ' + escCurHtml(shortName) + ' <span style="opacity:0.85;">' + escCurHtml(st.short) + '</span></span>';
+    }).join('');
+
+    const partsSum = ['<span style="color:#6ee7b7;">✅ ' + okCnt + '/' + apiKeysState.length + ' Sống</span>'];
+    if (busyCnt) partsSum.push('<span style="color:#fde047;">🔥 ' + busyCnt + '</span>');
+    if (rpmCnt) partsSum.push('<span style="color:#fde047;">🟡 ' + rpmCnt + ' RPM</span>');
+    if (rpdCnt) partsSum.push('<span style="color:#fca5a5;">🔴 ' + rpdCnt + ' RPD</span>');
+    if (s503Cnt) partsSum.push('<span style="color:#fdba74;">🟠 ' + s503Cnt + ' 503</span>');
+    if (errCnt) partsSum.push('<span style="color:#fca5a5;">❌ ' + errCnt + '</span>');
+
+    sumEl.innerHTML = '🔑 ' + partsSum.join(' • ');
+    scrollEl.innerHTML = chipsHtml;
+  }
+
+  function toggleTopLiveKeyStrip(forceHide) {
+    const strip = document.getElementById('topLiveKeyStrip');
+    const btn = document.getElementById('btnKhToggleTopStrip');
+    if (!strip) return;
+    const willHide = (typeof forceHide === 'boolean') ? forceHide : !strip.classList.contains('hidden-strip');
+    strip.classList.toggle('hidden-strip', willHide);
+    SafeStorage.set('elt_v4_hide_top_key_strip', willHide ? '1' : '0');
+    if (btn) btn.innerText = willHide ? '👁️ Hiện thanh đỉnh' : '🙈 Ẩn thanh đỉnh';
+  }
+
+  function openAiKeyHubModal(tabKey) {
+    const bk = document.getElementById('aiKeyHubModalBackdrop');
+    if (bk) bk.classList.add('open');
+    const hidden = document.getElementById('topLiveKeyStrip')?.classList.contains('hidden-strip');
+    const btn = document.getElementById('btnKhToggleTopStrip');
+    if (btn) btn.innerText = hidden ? '👁️ Hiện thanh đỉnh' : '🙈 Ẩn thanh đỉnh';
+    switchAiKeyHubTab(tabKey || khCurrentTab || 'matrix');
+  }
+
+  function closeAiKeyHubModal() {
+    document.getElementById('aiKeyHubModalBackdrop')?.classList.remove('open');
+  }
+
+  function switchAiKeyHubTab(tabKey) {
+    khCurrentTab = (tabKey === 'manage') ? 'manage' : 'matrix';
+    document.getElementById('khTabBtn_matrix')?.classList.toggle('active', khCurrentTab === 'matrix');
+    document.getElementById('khTabBtn_manage')?.classList.toggle('active', khCurrentTab === 'manage');
+    const pM = document.getElementById('khPane_matrix');
+    const pG = document.getElementById('khPane_manage');
+    if (pM) pM.style.display = (khCurrentTab === 'matrix') ? 'block' : 'none';
+    if (pG) pG.style.display = (khCurrentTab === 'manage') ? 'block' : 'none';
+    renderAiKeyHubModal();
+  }
+
+  function renderAiKeyHubModal() {
+    const n = apiKeysState.length;
+    const soiLbl = document.getElementById('khSoiCountLabel');
+    if (soiLbl) soiLbl.innerText = n + ' Key × ' + KH_MATRIX_MODELS.length + ' Model';
+    const mgBadge = document.getElementById('khManageTotalBadge');
+    if (mgBadge) mgBadge.innerText = String(n);
+
+    const tsEl = document.getElementById('khMatrixTimestamp');
+    if (tsEl) tsEl.innerText = khLastCheckedAtVN
+      ? ('🔬 Sức khỏe từng Model (Soi thật lúc ' + khLastCheckedAtVN + '):')
+      : ('🔬 Sức khỏe từng Model (Bấm "Soi Thật LIVE" để kiểm tra trực tiếp ' + n + ' Key × ' + KH_MATRIX_MODELS.length + ' Model):');
+
+    const modelLiveCounts = {};
+    KH_MATRIX_MODELS.forEach(m => { modelLiveCounts[m.id] = 0; });
+    apiKeysState.forEach(it => {
+      if (!it.matrix) return;
+      KH_MATRIX_MODELS.forEach(m => {
+        if (it.matrix[m.id]?.status === 'ok') modelLiveCounts[m.id]++;
+      });
+    });
+
+    const mPills = document.getElementById('khModelHealthPills');
+    if (mPills) {
+      mPills.innerHTML = KH_MATRIX_MODELS.map(m => {
+        const cnt = modelLiveCounts[m.id] || 0;
+        const cls = cnt > 0 ? 'ok' : (khLastCheckedAtVN ? 'err' : '');
+        const ico = cnt > 0 ? '✅' : (khLastCheckedAtVN ? '🔴' : '⚪');
+        return '<span class="kh-mpill ' + cls + '" title="' + m.id + '">' + ico + ' ' + m.label + ' (' + cnt + '/' + n + ')</span>';
+      }).join('');
+    }
+
+    const mBody = document.getElementById('khMatrixTableBody');
+    const mFoot = document.getElementById('khMatrixTableFoot');
+    if (mBody) {
+      if (!n) {
+        mBody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#64748b;padding:24px;">Chưa có API Key nào — chuyển sang tab <b>⚙️ Quản Lý &amp; Thêm Key</b> để thêm Gmail + API Key!</td></tr>';
+      } else {
+        mBody.innerHTML = apiKeysState.map((it, idx) => {
+          const dispEmail = it.gmail ? maskGmailAddress(it.gmail) : ('<span style="color:#94a3b8;font-style:italic;">Chưa gắn Gmail (' + it.masked + ')</span>');
+          const vBadge = '<span class="kh-badge-vendor' + (it.key.startsWith('AQ.') ? ' aq' : '') + '">' + (it.key.startsWith('AQ.') ? 'AQ.' : 'AIza') + '</span>';
+          let rowOk = 0;
+          const cellsHtml = KH_MATRIX_MODELS.map(m => {
+            const c = it.matrix ? it.matrix[m.id] : null;
+            if (!c) return '<td style="color:#94a3b8;">—</td>';
+            if (c.status === 'ok') { rowOk++; return '<td class="kh-cell-ok" title="' + m.id + ' • ' + (c.endpoint || '') + ' • ' + (c.latencyMs || 0) + 'ms">🟢 ' + (c.latencyMs ? (c.latencyMs + 'ms') : '200') + '</td>'; }
+            if (c.status === 'rpm') return '<td class="kh-cell-rpm" title="' + escCurHtml(c.err || '429 RPM') + '">🟡 RPM</td>';
+            if (c.status === 'rpd') return '<td class="kh-cell-rpd" title="' + escCurHtml(c.err || '429 RPD') + '">🔴 RPD</td>';
+            if (c.status === '503') return '<td class="kh-cell-503" title="' + escCurHtml(c.err || '503 Quá tải') + '">🟠 503</td>';
+            return '<td class="kh-cell-err" title="' + escCurHtml(c.err || 'Lỗi') + '">❌ ' + escCurHtml(c.label || 'Lỗi') + '</td>';
+          }).join('');
+          const sumCol = '<td style="font-weight:900;color:' + (rowOk > 0 ? '#059669' : '#dc2626') + ';">' + rowOk + '/' + KH_MATRIX_MODELS.length + '</td>';
+          return '<tr><td title="' + escCurHtml((it.gmail || '') + ' • ' + it.masked) + '"><b>#' + (idx + 1) + '</b> ' + vBadge + ' ' + dispEmail + '</td>' + cellsHtml + sumCol + '</tr>';
+        }).join('');
+      }
+    }
+    if (mFoot) {
+      mFoot.innerHTML = n ? ('<tr><td>TỔNG SỐNG (' + n + ' Key)</td>' +
+        KH_MATRIX_MODELS.map(m => {
+          const c = modelLiveCounts[m.id] || 0;
+          return '<td style="color:' + (c > 0 ? '#059669' : '#dc2626') + ';">' + c + '/' + n + '</td>';
+        }).join('') +
+        '<td style="color:#1d4ed8;">LIVE</td></tr>') : '';
+    }
+
+    const cntAq = apiKeysState.filter(k => k.key.startsWith('AQ.')).length;
+    const cntAiza = n - cntAq;
+    const cntOk = apiKeysState.filter((k, i) => ['ok', 'busy'].includes(getKeyAggregateStatus(k, i).cls)).length;
+    const cntBad = apiKeysState.filter((k, i) => ['err', 'rpd', 'rpm', 's503'].includes(getKeyAggregateStatus(k, i).cls)).length;
+
+    const fBar = document.getElementById('khManageFilterBar');
+    if (fBar) {
+      const filters = [
+        { id: 'all',  txt: 'Tất cả (' + n + ')' },
+        { id: 'aq',   txt: 'Vertex AQ. (' + cntAq + ')' },
+        { id: 'aiza', txt: 'AI Studio AIza (' + cntAiza + ')' },
+        { id: 'ok',   txt: 'Sống (' + cntOk + ')' },
+        { id: 'bad',  txt: 'Hết/Lỗi (' + cntBad + ')' }
+      ];
+      fBar.innerHTML = filters.map(f =>
+        '<button type="button" class="kh-fbtn' + (khManageFilter === f.id ? ' active' : '') + '" onclick="khManageFilter=\'' + f.id + '\';renderAiKeyHubModal();">' + f.txt + '</button>'
+      ).join('');
+    }
+
+    const gBody = document.getElementById('khManageTableBody');
+    if (gBody) {
+      const indexed = apiKeysState.map((it, idx) => ({ it, idx, st: getKeyAggregateStatus(it, idx) }));
+      const shown = indexed.filter(({ it, st }) => {
+        if (khManageFilter === 'aq') return it.key.startsWith('AQ.');
+        if (khManageFilter === 'aiza') return !it.key.startsWith('AQ.');
+        if (khManageFilter === 'ok') return st.cls === 'ok' || st.cls === 'busy';
+        if (khManageFilter === 'bad') return ['err', 'rpd', 'rpm', 's503'].includes(st.cls);
+        return true;
+      });
+      if (!shown.length) {
+        gBody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#64748b;padding:20px;">Không có Key nào khớp bộ lọc.</td></tr>';
+      } else {
+        gBody.innerHTML = shown.map(({ it, idx, st }) => {
+          const isAq = it.key.startsWith('AQ.');
+          const laneVal = it.lane || 'auto';
+          const laneOpts = [
+            { v: 'auto',    lb: '⚡ Tự động toàn app' },
+            { v: 'ocr',     lb: '✂️ Ghim OCR Vision' },
+            { v: 'compose', lb: '📝 Ghim Soạn Bài / Ôn Tập' }
+          ].map(o => '<option value="' + o.v + '"' + (laneVal === o.v ? ' selected' : '') + '>' + o.lb + '</option>').join('');
+          const gmailDisplay = it.gmail
+            ? ('<div style="font-size:12px;font-weight:800;color:#0f172a;margin-top:2px;">' + escCurHtml(maskGmailAddress(it.gmail)) + '</div>')
+            : ('<div style="font-size:11px;color:#94a3b8;font-style:italic;margin-top:2px;">(Chưa gắn Gmail — bấm ✏️ để thêm)</div>');
+          return '<tr>' +
+            '<td title="' + escCurHtml(it.gmail || '') + '">' +
+              '<div><b>#' + (idx + 1) + '</b> <span class="kh-badge-vendor' + (isAq ? ' aq' : '') + '">' + (isAq ? 'VERTEX AQ.' : 'GEMINI') + '</span> <code style="font-size:10.5px;color:#64748b;">' + escCurHtml(it.masked) + '</code></div>' +
+              gmailDisplay +
+            '</td>' +
+            '<td><select class="grade-bind-sel" style="padding:4px 7px;font-size:11.5px;" onchange="changeKeyHubLane(' + idx + ',this.value)">' + laneOpts + '</select></td>' +
+            '<td><span class="kh-status-pill ' + st.pillCls + '">' + st.dot + ' ' + escCurHtml(st.label) + '</span></td>' +
+            '<td style="white-space:nowrap;">' +
+              '<button type="button" class="btn btn-primary btn-sm" title="Soi LIVE 5 Model cho Key này" onclick="runSingleKeyMatrixProbe(' + idx + ')">⚡</button> ' +
+              '<button type="button" class="btn btn-dark btn-sm" title="Gắn / Sửa địa chỉ Gmail" onclick="editKeyHubGmail(' + idx + ')">✏️</button> ' +
+              '<button type="button" class="btn btn-danger btn-sm" title="Xóa Key này" onclick="deleteKeyHubEntry(' + idx + ')">🗑️</button>' +
+            '</td>' +
+          '</tr>';
+        }).join('');
+      }
+    }
+  }
+
+  function toggleKhBulkImportBox(forceOpen) {
+    const box = document.getElementById('khBulkImportBox');
+    if (!box) return;
+    const open = (typeof forceOpen === 'boolean') ? forceOpen : (box.style.display === 'none');
+    box.style.display = open ? 'block' : 'none';
+  }
+
+  function addSingleKeyHubEntryUI() {
+    const gInp = document.getElementById('khNewGmailInput');
+    const kInp = document.getElementById('khNewKeyInput');
+    const lSel = document.getElementById('khNewLaneSelect');
+    const gmail = (gInp?.value || '').trim().toLowerCase();
+    const rawKey = (kInp?.value || '').trim();
+    const extracted = extractValidApiKeys(rawKey);
+    if (!extracted.length) return showToast('⚠️ API Key không hợp lệ! Phải bắt đầu bằng AQ. hoặc AIza...', 'warn');
+    const k = extracted[0];
+    const lane = lSel?.value || 'auto';
+    const existing = apiKeysState.find(x => x.key === k);
+    if (existing) {
+      if (gmail) existing.gmail = gmail;
+      existing.lane = lane;
+      showToast('✅ Đã cập nhật Gmail & Làn cho Key đã có!', 'success');
+    } else {
+      apiKeysState.push({
+        key: k, gmail, lane,
+        masked: k.slice(0, 6) + '...' + k.slice(-4),
+        keyType: k.startsWith('AQ.') ? 'Vertex AQ.' : 'AI Studio',
+        status: 'idle', fastModel: '', deepModel: '', endpointType: '', latencyMs: 0, matrix: null, liveCount: 0
+      });
+      showToast('✅ Đã thêm Key #' + apiKeysState.length + (gmail ? (' (' + gmail + ')') : '') + '!', 'success');
+    }
+    if (gInp) gInp.value = '';
+    if (kInp) kInp.value = '';
+    const ta = document.getElementById('apiKeysInput');
+    if (ta) ta.value = formatApiKeysStateToText();
+    saveKeyHubStorage();
+    renderApiKeyChips();
+    renderAiKeyHubModal();
+  }
+
+  function importBulkGmailKeysUI() {
+    const area = document.getElementById('khBulkPasteArea');
+    const raw = (area?.value || '').trim();
+    if (!raw) return showToast('⚠️ Hãy dán danh sách Gmail + API Key trước!', 'warn');
+    const pairs = parseGmailAndKeyEntries(raw);
+    if (!pairs.length) return showToast('⚠️ Không tìm thấy API Key hợp lệ (AQ. hoặc AIza) trong nội dung vừa dán!', 'warn');
+    let added = 0, updated = 0;
+    pairs.forEach(p => {
+      const ex = apiKeysState.find(x => x.key === p.key);
+      if (ex) {
+        if (p.gmail && ex.gmail !== p.gmail) { ex.gmail = p.gmail; updated++; }
+      } else {
+        apiKeysState.push({
+          key: p.key, gmail: p.gmail || '', lane: 'auto',
+          masked: p.key.slice(0, 6) + '...' + p.key.slice(-4),
+          keyType: p.key.startsWith('AQ.') ? 'Vertex AQ.' : 'AI Studio',
+          status: 'idle', fastModel: '', deepModel: '', endpointType: '', latencyMs: 0, matrix: null, liveCount: 0
+        });
+        added++;
+      }
+    });
+    if (area) area.value = '';
+    toggleKhBulkImportBox(false);
+    const ta = document.getElementById('apiKeysInput');
+    if (ta) ta.value = formatApiKeysStateToText();
+    saveKeyHubStorage();
+    renderApiKeyChips();
+    renderAiKeyHubModal();
+    showToast('🎉 Đã nhập xong: thêm mới <b>' + added + '</b> Key' + (updated ? (', cập nhật Gmail cho <b>' + updated + '</b> Key') : '') + ' (Tổng: ' + apiKeysState.length + ' Key)!', 'success');
+  }
+
+  function changeKeyHubLane(idx, laneVal) {
+    if (!apiKeysState[idx]) return;
+    apiKeysState[idx].lane = laneVal || 'auto';
+    saveKeyHubStorage();
+    renderAiKeyHubModal();
+  }
+
+  function editKeyHubGmail(idx) {
+    const it = apiKeysState[idx];
+    if (!it) return;
+    const next = window.prompt('Nhập địa chỉ Gmail (hoặc tên nhãn) cho Key #' + (idx + 1) + ' (' + it.masked + '):', it.gmail || '');
+    if (next === null) return;
+    it.gmail = next.trim().toLowerCase();
+    const ta = document.getElementById('apiKeysInput');
+    if (ta) ta.value = formatApiKeysStateToText();
+    saveKeyHubStorage();
+    renderApiKeyChips();
+    renderAiKeyHubModal();
+  }
+
+  function deleteKeyHubEntry(idx) {
+    const it = apiKeysState[idx];
+    if (!it) return;
+    if (!window.confirm('Xóa Key #' + (idx + 1) + ' (' + (it.gmail || it.masked) + ') khỏi dàn Key?')) return;
+    apiKeysState.splice(idx, 1);
+    const ta = document.getElementById('apiKeysInput');
+    if (ta) ta.value = formatApiKeysStateToText();
+    saveKeyHubStorage();
+    renderApiKeyChips();
+    renderAiKeyHubModal();
+  }
+
+  function removeDeadKeysFromHubUI() {
+    const deadCount = apiKeysState.filter((k, i) => getKeyAggregateStatus(k, i).cls === 'err').length;
+    if (!deadCount) return showToast('✅ Không có Key nào đang ở trạng thái Lỗi cứng (403/Key sai)!', 'info');
+    if (!window.confirm('Xóa ' + deadCount + ' Key đang bị lỗi 403/không hợp lệ khỏi danh sách?')) return;
+    apiKeysState = apiKeysState.filter((k, i) => getKeyAggregateStatus(k, i).cls !== 'err');
+    const ta = document.getElementById('apiKeysInput');
+    if (ta) ta.value = formatApiKeysStateToText();
+    saveKeyHubStorage();
+    renderApiKeyChips();
+    renderAiKeyHubModal();
+    showToast('🧹 Đã dọn ' + deadCount + ' Key lỗi khỏi dàn Key!', 'success');
+  }
+
+  async function exportKhGmailKeysClipboard() {
+    const txt = formatApiKeysStateToText();
+    if (!txt) return showToast('⚠️ Chưa có Key để copy!', 'warn');
+    try { await navigator.clipboard.writeText(txt); showToast('📋 Đã copy trọn bộ ' + apiKeysState.length + ' dòng (Gmail | API Key) vào Clipboard!', 'success'); }
+    catch (e) { showToast('⚠️ Không truy cập được clipboard.', 'warn'); }
+  }
+
+  function applyMatrixProbeRowsToState(rows, checkedAtVN) {
+    if (checkedAtVN) khLastCheckedAtVN = checkedAtVN;
+    (rows || []).forEach(r => {
+      const it = apiKeysState[r.uiIndex];
+      if (!it) return;
+      it.matrix = r.cells || {};
+      it.liveCount = Number(r.liveCount || 0);
+      it.latencyMs = Number(r.latencyMs || 0);
+      if (r.liveCount > 0) {
+        it.status = 'ok';
+        it.fastModel = r.bestFastModel || it.fastModel;
+        it.deepModel = r.bestDeepModel || it.deepModel || it.fastModel;
+        it.endpointType = r.bestEndpoint || it.endpointType;
+        it.shortErr = '';
+      } else {
+        const vals = Object.values(it.matrix || {});
+        const has503 = vals.some(v => v.status === '503');
+        const hasRpm = vals.some(v => v.status === 'rpm');
+        const hasRpd = vals.some(v => v.status === 'rpd');
+        it.status = (has503 || hasRpm || hasRpd) ? 'warn' : 'err';
+        it.shortErr = has503 ? '503 Quá tải' : (hasRpm ? '429 RPM' : (hasRpd ? '429 RPD' : 'Lỗi 403/404'));
+      }
+    });
+    saveProbedKeysCache();
+    renderApiKeyChips();
+  }
+
+  async function runSingleKeyMatrixProbe(idx) {
+    const it = apiKeysState[idx];
+    if (!it) return;
+    it.status = 'testing';
+    renderApiKeyChips();
+    try {
+      const res = await callBackendWithTimeout({
+        action: 'probeKeyModelMatrix',
+        keys: [{ key: it.key, uiIndex: idx }],
+        models: KH_MATRIX_MODELS.map(m => m.id)
+      }, 45000);
+      if (res?.status !== 'success') throw new Error(res?.message || 'Lỗi soi LIVE');
+      applyMatrixProbeRowsToState(res.rows, res.checkedAtVN);
+      const r0 = res.rows?.[0];
+      showToast(r0 && r0.liveCount > 0
+        ? ('✅ Key #' + (idx + 1) + ' (' + (it.gmail || it.masked) + '): Sống ' + r0.liveCount + '/' + KH_MATRIX_MODELS.length + ' model (' + r0.bestFastModel + ')!')
+        : ('⚠️ Key #' + (idx + 1) + ' (' + (it.gmail || it.masked) + '): 0/' + KH_MATRIX_MODELS.length + ' model sống (' + (it.shortErr || 'Lỗi') + ')'), r0 && r0.liveCount > 0 ? 'success' : 'warn');
+    } catch (e) {
+      it.status = 'err'; it.shortErr = e.message;
+      renderApiKeyChips();
+      showToast('❌ Lỗi soi Key #' + (idx + 1) + ': ' + e.message, 'error');
+    }
+  }
+
+  async function runAiKeyHubLiveMatrixProbe() {
+    if (!apiKeysState.length) {
+      openAiKeyHubModal('manage');
+      return showToast('⚠️ Chưa có API Key! Hãy thêm Gmail + Key trước khi Soi LIVE.', 'warn');
+    }
+    if (khIsProbingMatrix) return showToast('⏳ Đang Soi Thật LIVE rồi, chờ vài giây nhé!', 'info');
+    khIsProbingMatrix = true;
+    const btns = ['btnKhSoiLive', 'btnTopSoiLive', 'btnTestKeys'].map(id => document.getElementById(id));
+    btns.forEach(b => { if (b) b.disabled = true; });
+    const stEl = document.getElementById('khLiveProbeStatus');
+    if (stEl) stEl.innerText = '🔥 Đang bắn kiểm tra thật song song ' + apiKeysState.length + ' Key × ' + KH_MATRIX_MODELS.length + ' Model...';
+
+    apiKeysState.forEach(it => { it.status = 'testing'; });
+    renderApiKeyChips();
+
+    try {
+      const chunkSize = 4;
+      const chunks = [];
+      for (let i = 0; i < apiKeysState.length; i += chunkSize) {
+        chunks.push(apiKeysState.slice(i, i + chunkSize).map((k, j) => ({ key: k.key, uiIndex: i + j })));
+      }
+      const models = KH_MATRIX_MODELS.map(m => m.id);
+      let doneChunks = 0;
+
+      await Promise.all(chunks.map(async (chunk) => {
+        try {
+          const res = await callBackendWithTimeout({
+            action: 'probeKeyModelMatrix',
+            keys: chunk,
+            models
+          }, 60000);
+          if (res?.status === 'success') {
+            applyMatrixProbeRowsToState(res.rows, res.checkedAtVN);
+          }
+        } catch (eC) {
+          chunk.forEach(c => {
+            if (apiKeysState[c.uiIndex]) {
+              apiKeysState[c.uiIndex].status = 'err';
+              apiKeysState[c.uiIndex].shortErr = eC.message;
+            }
+          });
+          renderApiKeyChips();
+        } finally {
+          doneChunks++;
+          if (stEl) stEl.innerText = '⏳ Đã soi xong ' + doneChunks + '/' + chunks.length + ' lô (' + apiKeysState.length + ' Key)...';
+        }
+      }));
+
+      const liveKeysCount = apiKeysState.filter(k => Number(k.liveCount || 0) > 0).length;
+      if (stEl) stEl.innerText = '✅ Soi LIVE xong lúc ' + (khLastCheckedAtVN || new Date().toLocaleTimeString('vi-VN', { hour12: false })) + ' — ' + liveKeysCount + '/' + apiKeysState.length + ' Key đang sống!';
+      showToast('🔬 Soi Thật LIVE hoàn tất: <b>' + liveKeysCount + '/' + apiKeysState.length + ' Key</b> đang sống trên Ma Trận ' + KH_MATRIX_MODELS.length + ' Model!', liveKeysCount > 0 ? 'success' : 'warn');
+    } finally {
+      khIsProbingMatrix = false;
+      btns.forEach(b => { if (b) b.disabled = false; });
+      renderApiKeyChips();
+    }
   }
 </script>
 </body>

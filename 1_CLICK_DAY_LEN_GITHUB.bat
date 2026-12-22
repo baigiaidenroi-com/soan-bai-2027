@@ -33,10 +33,24 @@ Write-Host "  Khong can cai Git for Windows | Chay thang qua GitHub API | Tu cap
 Write-Host "================================================================================" -ForegroundColor Cyan
 Write-Host ""
 
-$cfgPath = Join-Path $workDir ".github_deploy_config.json"
+$cfgPath       = Join-Path $workDir ".github_deploy_config.json"
+$globalCfgPath = Join-Path $env:USERPROFILE ".elt_soan_bai_2027_deploy.json"
 $cfg = $null
 if (Test-Path $cfgPath) {
   try { $cfg = Get-Content $cfgPath -Raw -Encoding UTF8 | ConvertFrom-Json } catch { $cfg = $null }
+}
+if ((-not $cfg -or -not $cfg.repo -or -not $cfg.token) -and (Test-Path $globalCfgPath)) {
+  try {
+    $cfg = Get-Content $globalCfgPath -Raw -Encoding UTF8 | ConvertFrom-Json
+    if ($cfg -and $cfg.repo -and $cfg.token) {
+      [System.IO.File]::WriteAllText($cfgPath, ($cfg | ConvertTo-Json -Depth 3), (New-Object System.Text.UTF8Encoding $false))
+      Write-Host "[AUTO 1-CLICK] Da tu dong nap Repo + Token da luu san tu Windows Profile!" -ForegroundColor Green
+    }
+  } catch { $cfg = $null }
+} elseif ($cfg -and $cfg.repo -and $cfg.token -and -not (Test-Path $globalCfgPath)) {
+  try {
+    [System.IO.File]::WriteAllText($globalCfgPath, ($cfg | ConvertTo-Json -Depth 3), (New-Object System.Text.UTF8Encoding $false))
+  } catch {}
 }
 
 function Parse-RepoSlug([string]$inputStr) {
@@ -71,13 +85,14 @@ if (-not $cfg -or -not $cfg.repo -or -not $cfg.token) {
   }
   $cfgJson = $cfg | ConvertTo-Json -Depth 3
   [System.IO.File]::WriteAllText($cfgPath, $cfgJson, (New-Object System.Text.UTF8Encoding $false))
-  Write-Host "[OK] Da luu cau hinh an toan vao .github_deploy_config.json (KHONG day len GitHub)." -ForegroundColor Green
+  try { [System.IO.File]::WriteAllText($globalCfgPath, $cfgJson, (New-Object System.Text.UTF8Encoding $false)) } catch {}
+  Write-Host "[OK] Da luu vinh vien vao thu muc & Windows Profile — tu lan sau chi can 1-Click!" -ForegroundColor Green
   Write-Host ""
 } else {
   $repoSlug = Parse-RepoSlug $cfg.repo
   $branchRaw = if ($cfg.branch) { $cfg.branch } else { "main" }
   Write-Host "[REPO DA LUU]  https://github.com/$repoSlug (nhanh: $branchRaw)" -ForegroundColor Cyan
-  Write-Host "(Muon doi Repo/Token khac: xoa file .github_deploy_config.json roi chay lai)" -ForegroundColor DarkGray
+  Write-Host "(1-Click Tu Dong: Da luu san Repo + Token — khong can nhap lai bao gio!)" -ForegroundColor DarkGray
   Write-Host ""
 }
 

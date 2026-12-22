@@ -7,7 +7,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "4.0.0",
+  VERSION: "4.1.0",
   DEFAULT_ROOT_FOLDER_ID: "",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
@@ -90,6 +90,7 @@ function handleClientRequest(payload) {
       // Giai đoạn 1: Health Check & AI Router & Cloud-Relay
       case "healthCheck":          return handleHealthCheck_(payload);
       case "testApiKeys":          return handleTestApiKeys_(payload);
+      case "probeKeyModelMatrix":  return handleProbeKeyModelMatrix_(payload);
       case "saveNlmAccounts":      return handleSaveNlmAccounts_(payload);
       case "setNlmGradeBinding":   return handleSetNlmGradeBinding_(payload);
       case "issueNlmPing":         return handleIssueNlmPing_();
@@ -5511,7 +5512,7 @@ function handleRunReviewModuleAi_(payload) {
 
   var prompt =
     "VAI TRÒ: Chuyên gia ra đề & soạn đề cương ôn tập Tiếng Anh THCS Việt Nam (Khối " + f.gradeCode + " — Mức trần: " + gCfg.targetCeiling + ").\n" +
-    "XƯNG HÔ: Luôn xưng "thầy", gọi "các bạn". Không lời chào mở đầu, không kết thúc xã giao.\n\n" +
+    "XƯNG HÔ: Luôn xưng \"thầy\", gọi \"các bạn\". Không lời chào mở đầu, không kết thúc xã giao.\n\n" +
     "CHUYÊN ĐỀ CẦN SOẠN: **" + spec.title + "**\n" +
     "YÊU CẦU NỘI DUNG: " + spec.desc + "\n" +
     (extraNote ? ("YÊU CẦU RIÊNG CỦA THẦY: " + extraNote + "\n") : "") +
@@ -5664,5 +5665,154 @@ function handleExportReviewWordDocx_(payload) {
       modulesIncluded: readyCount,
       exportedAt: Date.now()
     }
+  };
+}
+
+
+// =========================================================================================
+// 11. AI KEY HUB V4.1 — MA TRẬN SỐNG/CHẾT LIVE (KEY × MODEL) GIỐNG MEDFLOW STUDIO
+// =========================================================================================
+var ELT_MATRIX_DEFAULT_MODELS_ = [
+  "gemini-3-flash-preview",
+  "gemini-2.5-flash",
+  "gemini-2.5-pro",
+  "gemini-2.5-flash-lite",
+  "gemini-3-pro-preview"
+];
+
+function classifyProbeCellResponse_(resp, endpointUsed, elapsedMs) {
+  if (!resp) return { status: "err", code: 0, label: "Mất mạng", endpoint: endpointUsed, latencyMs: elapsedMs, err: "No response" };
+  var code = resp.getResponseCode();
+  var bodyTxt = "";
+  try { bodyTxt = resp.getContentText() || ""; } catch (e) {}
+  var data = {};
+  try { data = JSON.parse(bodyTxt); } catch (eJ) {}
+
+  if (code === 200 && data.candidates && data.candidates.length) {
+    return { status: "ok", code: 200, label: "Sống", endpoint: endpointUsed, latencyMs: elapsedMs, err: "" };
+  }
+  var errMsg = (data.error && data.error.message) ? String(data.error.message) : ("HTTP " + code);
+  if (code === 503 || /overloaded|unavailable|temporarily/i.test(errMsg)) {
+    return { status: "503", code: 503, label: "503", endpoint: endpointUsed, latencyMs: elapsedMs, err: errMsg.slice(0, 80) };
+  }
+  if (code === 429 || /RESOURCE_EXHAUSTED|quota|rate limit/i.test(errMsg)) {
+    var isDaily = /per\s*day|daily|RPD|GenerateRequestsPerDay|RequestsPerDay/i.test(errMsg);
+    return { status: isDaily ? "rpd" : "rpm", code: 429, label: isDaily ? "RPD" : "RPM", endpoint: endpointUsed, latencyMs: elapsedMs, err: errMsg.slice(0, 80) };
+  }
+  if (code === 404 || /not found|is not supported|deprecated/i.test(errMsg)) {
+    return { status: "404", code: 404, label: "404", endpoint: endpointUsed, latencyMs: elapsedMs, err: errMsg.slice(0, 80) };
+  }
+  return { status: "err", code: code, label: String(code || "Lỗi"), endpoint: endpointUsed, latencyMs: elapsedMs, err: errMsg.slice(0, 80) };
+}
+
+function handleProbeKeyModelMatrix_(payload) {
+  var t0 = Date.now();
+  var models = (Array.isArray(payload.models) && payload.models.length)
+    ? payload.models.slice(0, 6)
+    : ELT_MATRIX_DEFAULT_MODELS_.slice();
+  var keyItems = (Array.isArray(payload.keys) ? payload.keys : []).map(function(it, idx) {
+    if (typeof it === "string") return { key: it.trim(), uiIndex: idx };
+    return { key: String(it.key || "").trim(), uiIndex: (typeof it.uiIndex === "number" ? it.uiIndex : idx) };
+  }).filter(function(x) { return x.key.length > 18; });
+
+  if (!keyItems.length) {
+    return { status: "success", models: models, rows: [], checkedAtVN: getVietnamTimeNowStr_(), latencyMs: 0 };
+  }
+
+  var pingBody = JSON.stringify({
+    contents: [{ role: "user", parts: [{ text: "OK" }] }],
+    generationConfig: { maxOutputTokens: 4, temperature: 0 }
+  });
+
+  // Lượt 1: Bắn song song tất cả (Key x Model) trên endpoint chính (AQ. -> vertex v1, AIza -> aistudio v1beta)
+  var reqs = [];
+  var metaList = [];
+  keyItems.forEach(function(kObj, kPos) {
+    var isV = kObj.key.indexOf("AQ.") === 0;
+    var ep = isV ? "vertex" : "aistudio";
+    models.forEach(function(mName, mPos) {
+      reqs.push({
+        url: buildGeminiEndpointUrl_(kObj.key, mName, ep),
+        method: "post",
+        contentType: "application/json",
+        payload: pingBody,
+        muteHttpExceptions: true
+      });
+      metaList.push({ kPos: kPos, mPos: mPos, key: kObj.key, isV: isV, model: mName, ep: ep });
+    });
+  });
+
+  var tReq1 = Date.now();
+  var resps1 = [];
+  try { resps1 = UrlFetchApp.fetchAll(reqs); } catch (e1) { resps1 = []; }
+  var elapsed1 = Date.now() - tReq1;
+
+  var cellGrid = keyItems.map(function() { return {}; });
+  var retryReqs = [];
+  var retryMeta = [];
+
+  metaList.forEach(function(mt, i) {
+    var cell = classifyProbeCellResponse_(resps1[i], mt.ep, elapsed1);
+    cellGrid[mt.kPos][mt.model] = cell;
+    // Với Key AQ. Vertex: model preview đôi khi nằm ở v1beta1 hoặc aistudio -> thử dự phòng song song 1 lượt duy nhất nếu 404/403
+    if (mt.isV && (cell.status === "404" || cell.code === 404 || cell.code === 400)) {
+      retryReqs.push({
+        url: buildGeminiEndpointUrl_(mt.key, mt.model, "vertex_v1beta1"),
+        method: "post",
+        contentType: "application/json",
+        payload: pingBody,
+        muteHttpExceptions: true
+      });
+      retryMeta.push({ kPos: mt.kPos, model: mt.model, ep: "vertex_v1beta1" });
+    }
+  });
+
+  if (retryReqs.length) {
+    var tReq2 = Date.now();
+    var resps2 = [];
+    try { resps2 = UrlFetchApp.fetchAll(retryReqs); } catch (e2) { resps2 = []; }
+    var elapsed2 = Date.now() - tReq2;
+    retryMeta.forEach(function(rm, j) {
+      var c2 = classifyProbeCellResponse_(resps2[j], rm.ep, elapsed2);
+      if (c2.status === "ok" || (c2.status !== "404" && cellGrid[rm.kPos][rm.model].status === "404")) {
+        cellGrid[rm.kPos][rm.model] = c2;
+      }
+    });
+  }
+
+  var rows = keyItems.map(function(kObj, kPos) {
+    var cells = cellGrid[kPos];
+    var liveModels = [];
+    var firstEp = "";
+    models.forEach(function(mName) {
+      if (cells[mName] && cells[mName].status === "ok") {
+        liveModels.push(mName);
+        if (!firstEp) firstEp = cells[mName].endpoint;
+      }
+    });
+    var rankedLive = rankGeminiModels_(liveModels);
+    var bestFast = rankedLive.fastCandidates[0] || liveModels[0] || "";
+    var bestDeep = rankedLive.deepCandidates[0] || bestFast;
+    var bestEp = (bestFast && cells[bestFast] && cells[bestFast].endpoint) || firstEp || (kObj.key.indexOf("AQ.") === 0 ? "vertex" : "aistudio");
+    return {
+      uiIndex: kObj.uiIndex,
+      keyMasked: kObj.key.slice(0, 6) + "..." + kObj.key.slice(-4),
+      keyType: kObj.key.indexOf("AQ.") === 0 ? "Vertex AQ." : "AI Studio",
+      liveCount: liveModels.length,
+      totalModels: models.length,
+      bestFastModel: bestFast,
+      bestDeepModel: bestDeep,
+      bestEndpoint: bestEp,
+      latencyMs: (bestFast && cells[bestFast]) ? cells[bestFast].latencyMs : elapsed1,
+      cells: cells
+    };
+  });
+
+  return {
+    status: "success",
+    models: models,
+    rows: rows,
+    checkedAtVN: getVietnamTimeNowStr_(),
+    latencyMs: Date.now() - t0
   };
 }

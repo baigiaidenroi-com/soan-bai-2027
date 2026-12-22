@@ -1,0 +1,9 @@
+{
+  "name": "ELT Master Studio V3 — OCR 3 Tầng & Soạn Giáo Án Tự Động",
+  "short_name": "ELT Studio V3",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#0f172a",
+  "lang": "vi"
+}

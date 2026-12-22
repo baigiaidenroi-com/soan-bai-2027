@@ -1,0 +1,103 @@
+================================================================================
+  HƯỚNG DẪN CÀI ĐẶT FULL A–Z: ELT MASTER STUDIO V3.0.0-FINAL
+  (REPO GITHUB MỚI • 1-CLICK AUTO UPDATER PC & MOBILE • VERCEL • APPS SCRIPT)
+================================================================================
+
+PHẦN 1 — CHUẨN BỊ THƯ MỤC SẠCH TRÊN MÁY TÍNH WINDOWS
+1. Tạo 1 thư mục MỚI HOÀN TOÀN (tách biệt hẳn bản cũ), ví dụ:
+   D:\ELT_Master_Studio_V3
+2. Giải nén toàn bộ 10 file trong gói `ELT_Master_Studio_V3_FINAL.zip` vào thẳng
+   thư mục đó (KHÔNG lồng thêm thư mục con). Kiểm tra thấy ngay ngoài cùng có:
+   - index.html
+   - Code.gs
+   - version.json
+   - vercel.json
+   - manifest.json
+   - .gitignore
+   - 1_CLICK_DAY_LEN_GITHUB.bat
+   - 1_CLICK_GOM_FULL_CODE_MOI_DU_AN.bat
+   - PROGRESS_LOG.md
+   - HUONG_DAN_FULL_A_Z_GITHUB_VERCEL_GAS_V3.txt
+
+PHẦN 2 — CÀI GIT FOR WINDOWS (CHỈ LÀM 1 LẦN NẾU MÁY CHƯA CÓ GIT)
+1. Tải tại: https://git-scm.com/download/win -> Bấm Next liên tục cho tới Finish.
+2. Mở thử PowerShell gõ `git --version`: hiện phiên bản (vd: git version 2.4x) là xong.
+
+PHẦN 3 — TẠO REPO GITHUB MỚI HOÀN TOÀN (TRÁNH XUNG ĐỘT BẢN CŨ)
+1. Đăng nhập GitHub (tài khoản `baigiaidenroi-com`).
+2. Bấm dấu `+` góc phải trên -> chọn `New repository`.
+3. Repository name: đặt tên mới sạch sẽ, ví dụ: `elt-master-studio-v3`.
+4. Quyền hiển thị: chọn `Public` (hoặc `Private` đều dùng miễn phí trên Vercel).
+5. QUAN TRỌNG: KHÔNG tích ô `Add a README file`, KHÔNG thêm `.gitignore` hay `license`
+   (giữ Repo trống 100% để bước đẩy lần đầu ăn ngay không xung đột).
+6. Bấm `Create repository` -> Copy đường dẫn HTTPS dạng:
+   https://github.com/baigiaidenroi-com/elt-master-studio-v3.git
+
+PHẦN 4 — LẤY GITHUB PERSONAL ACCESS TOKEN (CHỈ CẦN NẾU GIT HỎI PASSWORD)
+(Nếu khi bấm đẩy Git hiện nút "Sign in with your browser", chỉ cần bấm nút đó là xong,
+ không cần tạo Token. Nếu muốn dự phòng sẵn Token `ghp_...`, làm 4 bước sau:)
+1. Góc phải trên GitHub bấm ảnh đại diện -> `Settings`.
+2. Kéo xuống cuối thanh menu bên trái -> chọn `Developer settings`.
+3. Chọn `Personal access tokens` -> `Tokens (classic)` -> `Generate new token (classic)`.
+4. Điền:
+   - Note: `ELT-Studio-V3-PC`
+   - Expiration: `No expiration` (hoặc 90 ngày)
+   - Tích chọn ô `repo` (toàn quyền đẩy code lên repo)
+   -> Bấm `Generate token` -> Copy chuỗi `ghp_...` lưu lại an toàn.
+
+PHẦN 5 — CHẠY 1-CLICK ĐẨY CODE LÊN REPO GITHUB MỚI
+1. Vào thư mục `D:\ELT_Master_Studio_V3`, bấm đúp `1_CLICK_DAY_LEN_GITHUB.bat`.
+2. Lần chạy ĐẦU TIÊN:
+   - Script tự cấu hình danh tính Git nếu máy chưa cài.
+   - Hiện dòng hỏi link Repo mới -> Dán link ở Phần 3 rồi bấm Enter.
+   - Nếu cửa sổ đăng nhập GitHub hiện lên: chọn `Sign in with your browser` (hoặc dán Token `ghp_...`).
+3. Xác nhận thành công: màn hình báo `[THANH CONG 100%]`. F5 lại trang Repo GitHub sẽ thấy đủ file.
+4. TỪ LẦN THỨ 2 TRỞ ĐI (khi có bản nâng cấp mới):
+   - Chỉ cần giải nén đè file mới vào thư mục -> Bấm đúp `1_CLICK_DAY_LEN_GITHUB.bat` -> Xong trong 5 giây!
+
+PHẦN 6 — KẾT NỐI VERCEL (CHẠY 0 ĐỒNG & AUTO-UPDATER TRÊN CẢ PC + MOBILE)
+1. Truy cập https://vercel.com -> Đăng nhập bằng tài khoản GitHub (`baigiaidenroi-com`).
+2. Bấm `Add New...` -> chọn `Project`.
+3. Tìm repo `elt-master-studio-v3` -> bấm `Import`.
+4. Giữ nguyên mặc định (`Framework Preset: Other`, `Root Directory: ./`) -> bấm `Deploy`.
+5. Chờ ~20 giây -> Vercel cấp link chính thức dạng:
+   https://elt-master-studio-v3.vercel.app
+6. CÀI NHƯ APP THẬT TRÊN ĐIỆN THOẠI (375×794):
+   - iPhone (Safari): mở link Vercel -> bấm nút Chia sẻ (ô vuông mũi tên lên) -> `Thêm vào MH chính`.
+   - Android (Chrome): mở link Vercel -> bấm dấu 3 chấm góc phải -> `Thêm vào màn hình chính` / `Cài đặt ứng dụng`.
+7. CƠ CHẾ AUTO-UPDATER PC & MOBILE:
+   - Mỗi lần bạn bấm `1_CLICK_DAY_LEN_GITHUB.bat`, `version.json` tự đổi `buildId`, Vercel tự deploy sau ~20s.
+   - Cả PC và Điện thoại tự quét mỗi 45 giây (hoặc ngay khi bật lại tab) với cờ chống cache (`no-store`):
+     * Nếu đang rảnh: tự dọn cache & tải lại bản mới trong 2 giây.
+     * Nếu đang chạy dở OCR / 10 Parts: KHÔNG tự reload làm mất việc mà chỉ bật thanh vàng trên cùng để bạn bấm `Cập Nhật Ngay (1-Click)` sau khi xong.
+   - Có thể bấm trực tiếp vào nhãn xanh `V3.0.0-FINAL` trên thanh đầu để kiểm tra cập nhật thủ công bất kỳ lúc nào.
+
+PHẦN 7 — TRIỂN KHAI BACKEND GOOGLE APPS SCRIPT (`Code.gs`) — 1 LẦN ĂN NGAY
+1. Tạo 1 dự án Google Apps Script MỚI tại https://script.google.com -> `Dự án mới` -> đặt tên `ELT_Master_Studio_V3_Server`.
+2. QUAN TRỌNG — BẬT DỊCH VỤ DRIVE API:
+   - Nhìn thanh bên trái mục `Dịch vụ` (Services) -> bấm dấu `+` -> chọn `Drive API` -> bấm `Thêm` (Add).
+3. Mở file `Code.gs` trong thư mục `D:\ELT_Master_Studio_V3` bằng Notepad -> `Ctrl + A` -> `Ctrl + C`.
+4. Quay lại trình soạn thảo Apps Script -> xóa sạch code mặc định -> `Ctrl + V` dán toàn bộ -> bấm Lưu (`Ctrl + S`).
+5. Cấp quyền 1 lần duy nhất:
+   - Trên thanh công cụ chọn hàm `setupEltMasterV2` -> bấm `Chạy` (Run).
+   - Chọn tài khoản Google -> `Nâng cao` (Advanced) -> `Đi tới ELT_Master_Studio_V3_Server (không an toàn)` -> `Cho phép` (Allow).
+   - Xem Nhật ký thực thi báo `KHỞI TẠO & CẤP ĐỦ 100% QUYỀN ELT MASTER STUDIO V3.0.0-FINAL!` và `Drive API OCR sẵn sàng: true`.
+6. Xuất bản Web App lấy link `.../exec`:
+   - Bấm `Triển khai` (Deploy) góc phải trên -> `Tùy chọn triển khai mới` (New deployment).
+   - Bấm bánh răng -> chọn `Ứng dụng web` (Web app).
+   - Thực thi dưới tư cách: `Tôi` (Me).
+   - Người có quyền truy cập: `Bất kỳ ai` (Anyone).
+   - Bấm `Triển khai` -> Copy đường dẫn `https://script.google.com/macros/s/.../exec`.
+   *(Lưu ý: Về sau nếu có sửa `Code.gs`, nhớ vào `Triển khai` -> `Quản lý các bản triển khai` -> bấm biểu tượng bút chì -> chọn `Phiên bản mới` -> `Triển khai` để giữ nguyên 1 link `/exec` duy nhất!)*
+
+PHẦN 8 — CẤU HÌNH TRÊN WEB APP V3 (CHỈ 1 PHÚT)
+1. Mở link Vercel (`https://elt-master-studio-v3.vercel.app`) -> bấm nút `⚙️ Key • NLM`.
+2. Ô 3: Dán link `.../exec` vừa lấy ở Phần 7 + link thư mục Google Drive gốc -> bấm `🩺 Test GS/Drive` thấy `✅ Code.gs V3.0.0-FINAL • OCR OK✓` là nối xong!
+3. Ô 1: Dán dàn 18 Gemini API Keys (`AIza...` / `AQ...`) -> bấm `✂️ Lọc` -> bấm `⚡ Test & Dò Model Mới`.
+4. Ô 2: Dán các link tab NotebookLM (`/u/0`, `/u/1`...) -> bấm `💾 Lưu` -> bấm `🔬 Test Acc NLM`.
+5. Dòng Header Bản Học Sinh: điền tên hiển thị in đầu trang Word Học Sinh (vd: `Thầy Tiến • Lớp Tiếng Anh`). Footer số trang căn giữa chạy hoàn toàn tự động.
+
+PHẦN 9 — XỬ LÝ NHANH LỖI THƯỜNG GẶP (NẾU CÓ)
+- Lỗi Git "rejected / fetch first" khi push lần đầu: do lúc tạo Repo lỡ tích thêm README -> mở cmd trong thư mục gõ `git push -u origin main --force` 1 lần duy nhất.
+- Lỗi Web App báo "Thiếu Drive API!": quay lại Phần 7 Bước 2 bật `Drive API` trong Apps Script rồi Deploy phiên bản mới.
+- Mở trên Điện thoại chưa thấy bản mới: bấm trực tiếp vào nhãn `V3.0.0-FINAL` màu xanh ở góc trên để ép tải mới ngay lập tức.

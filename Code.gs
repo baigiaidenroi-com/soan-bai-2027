@@ -7,9 +7,9 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "3.0.0-FINAL",
-  DEFAULT_ROOT_FOLDER_ID: "1_wbtH-e8bSWQimnsc1lBim2g65T-9OJX",
-  ROOT_FOLDER_NAME: "ELT_MASTER_STUDIO_ROOT",
+  VERSION: "4.0.0",
+  DEFAULT_ROOT_FOLDER_ID: "",
+  ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
   INDEX_FILE_NAME: "jobs_index.json",
   LEASE_MS: 3 * 60 * 1000, // 3 phút tự nhả khóa nếu tab NLM tắt/cúp điện
@@ -62,7 +62,7 @@ function doGet(e) {
   try { html = HtmlService.createHtmlOutputFromFile("Index"); }
   catch (err) { html = HtmlService.createHtmlOutputFromFile("index"); }
   return html
-    .setTitle("ELT Master Studio V3.0 FINAL — OCR 3 Tầng & Đa Nhiệm Song Song")
+    .setTitle("ELT Studio 2027 V4.0 — Soạn Bài Mới & Ôn Tập (Zero-NLM)")
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)
     .addMetaTag("viewport", "width=device-width, initial-scale=1");
 }
@@ -130,9 +130,13 @@ function handleClientRequest(payload) {
       case "rerunStage5ImagePromptOnly":return handleRerunStage5ImagePromptOnly_(payload);
       case "saveStage5ManualPart":      return handleSaveStage5ManualPart_(payload);
       case "exportStage5WordDocx":      return handleExportStage5WordDocx_(payload);
-      case "resetAllTestData":        return handleResetAllTestData_(payload);
-      case "resumeAllWithDriveAudit": return handleResumeAllWithDriveAudit_(payload);
-      case "clearSysLogs":            return handleClearSysLogs_();
+      case "extractCandidatesDirectAi": return handleExtractCandidatesDirectAi_(payload);
+      case "runReviewModuleAi":         return handleRunReviewModuleAi_(payload);
+      case "exportReviewWordDocx":      return handleExportReviewWordDocx_(payload);
+      case "loadReviewState":           return handleLoadReviewState_(payload);
+      case "resetAllTestData":          return handleResetAllTestData_(payload);
+      case "resumeAllWithDriveAudit":   return handleResumeAllWithDriveAudit_(payload);
+      case "clearSysLogs":              return handleClearSysLogs_();
 
       default:
         return { status: "error", message: "Action không hợp lệ: " + action };
@@ -149,10 +153,18 @@ function handleClientRequest(payload) {
 function extractDriveId_(str) {
   if (!str) return "";
   var s = String(str).trim();
-  var m1 = s.match(/\/folders\/([a-zA-Z0-9_-]{15,})/);
-  if (m1) return m1[1];
-  var m2 = s.match(/[?&]id=([a-zA-Z0-9_-]{15,})/);
-  if (m2) return m2[1];
+  var allFolders = s.match(/\/folders\/([a-zA-Z0-9_-]{15,})/g);
+  if (allFolders && allFolders.length) {
+    var lastF = allFolders[allFolders.length - 1];
+    var mLast = lastF.match(/\/folders\/([a-zA-Z0-9_-]{15,})/);
+    if (mLast) return mLast[1];
+  }
+  var allIds = s.match(/[?&]id=([a-zA-Z0-9_-]{15,})/g);
+  if (allIds && allIds.length) {
+    var lastI = allIds[allIds.length - 1];
+    var mLastI = lastI.match(/[?&]id=([a-zA-Z0-9_-]{15,})/);
+    if (mLastI) return mLastI[1];
+  }
   if (/^[a-zA-Z0-9_-]{18,}$/.test(s)) return s;
   return "";
 }
@@ -194,7 +206,9 @@ function readDriveTextByName_(folder, fileName) {
 
 function getRootFolder_(customUrlOrId) {
   var props = PropertiesService.getScriptProperties();
-  var targetId = extractDriveId_(customUrlOrId) || props.getProperty(ELT_V2.PROP_ROOT_ID) || ELT_V2.DEFAULT_ROOT_FOLDER_ID;
+  var prevRootId = props.getProperty(ELT_V2.PROP_ROOT_ID) || "";
+  var explicitId = extractDriveId_(customUrlOrId);
+  var targetId = explicitId || prevRootId || ELT_V2.DEFAULT_ROOT_FOLDER_ID;
   var root = null;
   if (targetId) {
     try {
@@ -206,7 +220,14 @@ function getRootFolder_(customUrlOrId) {
     var it = DriveApp.getFoldersByName(ELT_V2.ROOT_FOLDER_NAME);
     root = it.hasNext() ? it.next() : DriveApp.createFolder(ELT_V2.ROOT_FOLDER_NAME);
   }
-  props.setProperty(ELT_V2.PROP_ROOT_ID, root.getId());
+  var newRootId = root.getId();
+  if (prevRootId && prevRootId !== newRootId) {
+    // Đã đổi sang thư mục Drive mới -> Xóa sạch liên kết cache/index/sheet cũ để không bao giờ trộn data cũ!
+    props.deleteProperty(ELT_V2.PROP_INDEX_FILE_ID);
+    props.deleteProperty(ELT_V2.PROP_SHEET_ID);
+    CacheService.getScriptCache().remove(ELT_V2.CACHE_INDEX_JSON);
+  }
+  props.setProperty(ELT_V2.PROP_ROOT_ID, newRootId);
   return root;
 }
 
@@ -429,8 +450,8 @@ function getFallbackDynamicCandidates_(isVertexKey) {
     }
   } catch (e) {}
   var defaults = isVertexKey
-    ? ["gemini-3-flash-preview", "gemini-3-pro-preview", "gemini-3.0-flash", "gemini-2.5-flash", "gemini-2.5-pro", "gemini-2.5-flash-lite"]
-    : ["gemini-3-flash-preview", "gemini-3-pro-preview", "gemini-flash-latest", "gemini-pro-latest", "gemini-2.5-flash", "gemini-2.5-pro"];
+    ? ["gemini-2.5-flash", "gemini-2.5-pro", "gemini-3-flash-preview", "gemini-2.5-flash-lite", "gemini-3-pro-preview"]
+    : ["gemini-2.5-flash", "gemini-3-flash-preview", "gemini-2.5-pro", "gemini-flash-latest", "gemini-pro-latest", "gemini-3-pro-preview"];
   defaults.forEach(function(m) { if (list.indexOf(m) === -1) list.push(m); });
   if (isVertexKey) {
     list = list.filter(function(m) { return !/latest/i.test(m); });
@@ -4246,8 +4267,14 @@ function handleRunStage5SinglePart_(payload) {
   var aux = job.auxFileIds || {};
   var pIds = job.parts2AFileIds || {};
 
-  var lockedMaster = readDriveTextById_(lockedIds.master) || readDriveTextByName_(f.lock1B, prefix + "00_APPROVED_LOCKED_LISTS.txt");
-  if (!lockedMaster) return { status: "error", message: "Chưa khóa 3 danh sách vào Ngăn 1B! Hãy bấm Chốt ở Bước 4 trước." };
+  var lockedMaster = readDriveTextById_(lockedIds.master) || readDriveTextByName_(f.lock1B, prefix + "00_APPROVED_LOCKED_LISTS.txt") || "";
+  if (!lockedMaster && [7, 8, 9].indexOf(partNum) === -1) {
+    var fallback1A = readDriveTextByName_(f.cand1A, prefix + "CANDIDATES_WORDFORM.txt") + "\n" +
+      readDriveTextByName_(f.cand1A, prefix + "CANDIDATES_PREP.txt") + "\n" +
+      readDriveTextByName_(f.cand1A, prefix + "CANDIDATES_VOCAB.txt");
+    if (fallback1A.trim().length > 80) lockedMaster = fallback1A.trim();
+    else return { status: "error", message: "Chưa có danh sách từ vựng (1A/1B)! Hãy bấm AI Bóc 3 Danh Sách hoặc Chốt Bước 4 trước." };
+  }
 
   var p1Txt = readDriveTextById_(pIds[1]) || readDriveTextByName_(f.out2A, prefix + "PART_1.txt");
   var p2Txt = readDriveTextById_(pIds[2]) || readDriveTextByName_(f.out2A, prefix + "PART_2.txt");
@@ -4569,12 +4596,17 @@ function normalizeDecodingBulletLine_(rawLine) {
 function appendStyledParaDoc_(body, rawLine, fontSize, boldAll, colorHex, spaceBefore, fontFamily, opts) {
   opts = opts || {};
   var clean = String(rawLine || "").replace(/<br\s*\/?>/gi, "\n");
-  var boldRanges = [], plain = "", re = /\*\*(.+?)\*\*/g, lastIdx = 0, m;
+  var boldRanges = [], underRanges = [], plain = "", re = /\*\*(.+?)\*\*|<u>([\s\S]+?)<\/u>/gi, lastIdx = 0, m;
   while ((m = re.exec(clean)) !== null) {
     plain += clean.slice(lastIdx, m.index);
     var s = plain.length;
-    plain += m[1];
-    if (plain.length - 1 >= s) boldRanges.push([s, plain.length - 1]);
+    if (m[1] !== undefined) {
+      plain += m[1];
+      if (plain.length - 1 >= s) boldRanges.push([s, plain.length - 1]);
+    } else if (m[2] !== undefined) {
+      plain += m[2];
+      if (plain.length - 1 >= s) underRanges.push([s, plain.length - 1]);
+    }
     lastIdx = re.lastIndex;
   }
   plain += clean.slice(lastIdx);
@@ -4593,6 +4625,7 @@ function appendStyledParaDoc_(body, rawLine, fontSize, boldAll, colorHex, spaceB
       t.setBold(false);
       boldRanges.forEach(function(r) { try { if (r[1] < plain.length) t.setBold(r[0], r[1], true); } catch (ig) {} });
     }
+    underRanges.forEach(function(r) { try { if (r[1] < plain.length) t.setUnderline(r[0], r[1], true); } catch (ig) {} });
   }
   return p;
 }
@@ -4975,10 +5008,15 @@ function handleResetAllTestData_(payload) {
       } catch (eSh) {}
     }
 
-    // 4. Reset bộ chỉ mục & RAM Cache về trạng thái trắng (không tạo lại thư mục cho đến khi chạy bài mới)
+    // 4. Reset bộ chỉ mục & RAM Cache về trạng thái trắng sạch 100%
     props.deleteProperty(ELT_V2.PROP_INDEX_FILE_ID);
     props.deleteProperty("ELT_V2_NLM_GRADE_BINDINGS");
+    if (payload.wipeRootBinding) {
+      props.deleteProperty(ELT_V2.PROP_SHEET_ID);
+      props.deleteProperty(ELT_V2.PROP_ROOT_ID);
+    }
     cache.remove("ELT_V2_GRADE_BINDINGS_CACHE");
+    cache.remove(ELT_SYS_LOG_CACHE_KEY_);
     cache.put(ELT_V2.CACHE_INDEX_JSON, "{}", 21600);
     cache.remove(ELT_V2.CACHE_WAKEUP_TS);
 
@@ -5257,4 +5295,374 @@ function handleResumeAllWithDriveAudit_(payload) {
   } finally {
     lock.releaseLock();
   }
+}
+
+// =========================================================================================
+// 9. ELT STUDIO 2027 V4.0 — BÓC 3 DANH SÁCH TRỰC TIẾP BẰNG 18 GEMINI API KEYS (ZERO-NLM)
+// =========================================================================================
+function buildDirectExtractPromptV4_(listType, gradeCode, unitName, targetCeiling, radarTxt, ocrTxt, mustTxt, doneTxt, wfSrcTxt) {
+  var headerRule =
+    "VAI TRÒ: Chuyên gia biên soạn giáo án tiếng Anh THCS Việt Nam (Khối " + gradeCode + " — " + unitName + " — Trần năng lực: " + targetCeiling + ").\n" +
+    "TUYỆT ĐỐI KHÔNG lời chào, KHÔNG giải thích, KHÔNG markdown code block. Xuất thẳng danh sách sạch.\n" +
+    "QUY TẮC BẮT BUỘC:\n" +
+    "- Bảo toàn 100% từ trong MUST LIST phù hợp nhóm này và gắn dấu `*` ngay sau từ khóa (VD: `CULTURE*`).\n" +
+    "- LOẠI BỎ 100% mọi từ nằm trong DONE_VOCAB (đã học ở Unit trước).\n\n";
+
+  var ctxBlock =
+    "=== SMART VOCAB RADAR (ƯU TIÊN CAO) ===\n" + (radarTxt || "(Không có)").slice(0, 7500) + "\n\n" +
+    "=== TỪ BẮT BUỘC (MUST — GẮN *) ===\n" + (mustTxt || "(Không có)").slice(0, 3000) + "\n\n" +
+    "=== TỪ CŨ CẤM LẶP (DONE_VOCAB) ===\n" + (doneTxt || "(Không có)").slice(0, 3500) + "\n\n" +
+    (listType === "wordform" && wfSrcTxt ? ("=== NGUỒN WORD FORM RIÊNG ===\n" + wfSrcTxt.slice(0, 4500) + "\n\n") : "") +
+    "=== VĂN BẢN OCR GỐC CỦA UNIT ===\n" + (ocrTxt || "(Không có)").slice(0, 26000);
+
+  if (listType === "wordform") {
+    return headerRule +
+      "NHIỆM VỤ: Bóc trọn bộ **20–28 họ từ gốc WORD FORM** giá trị nhất (lấy 100% từ trong Nguồn Word Form & MUST phù hợp, bổ sung thêm từ giàu phái sinh trong OCR, sắp xếp A–Z).\n" +
+      "ĐỊNH DẠNG MỖI MỤC (đủ 5 dòng, KHÔNG bỏ dòng nào):\n" +
+      "1. ROOT_WORD* (pos) /IPA/ — [C/U nếu là danh từ] nghĩa tiếng Việt\n" +
+      "   - Phát sinh: deriv1 (pos), deriv2 (pos), deriv3 (pos)... (CHỈ gồm từ cùng gốc hình thái thông dụng, không gắn *)\n" +
+      "   - Đồng nghĩa: syn1, syn2\n" +
+      "   - Trái nghĩa: ant1, ant2 (để trống nếu không có)\n" +
+      "   - Ví dụ: Short natural sentence <=8 words with ROOT_WORD*. [Dịch tiếng Việt]\n\n" + ctxBlock;
+  }
+  if (listType === "prep") {
+    return headerRule +
+      "NHIỆM VỤ: Bóc **20–26 cụm PREPOSITIONS & PHRASAL VERBS** trọng tâm nhất của Unit, chia ĐÚNG 2 mục `A. PREPOSITIONS` và `B. PHRASAL VERBS` (chỉ đưa True Phrasal Verbs vào B), sắp xếp A–Z từng mục.\n" +
+      "QUY TẮC VIẾT HOA: CHỈ viết IN HOA duy nhất GIỚI TỪ / TIỂU TỪ mục tiêu (VD: `AT an early age*`, `BY chance`, `prepare FOR*`, `look UP TO`), các từ khác viết thường 100%.\n" +
+      "ĐỊNH DẠNG MỖI MỤC:\n" +
+      "A. PREPOSITIONS\n" +
+      "1. phrase PREP* /IPA/ — nghĩa tiếng Việt\n" +
+      "   - Đồng nghĩa: syn1, syn2\n" +
+      "   - Trái nghĩa: ant1, ant2\n" +
+      "   - Ví dụ: Short sentence with phrase PREP*. [Dịch tiếng Việt]\n\n" +
+      "B. PHRASAL VERBS\n" +
+      "1. verb PARTICLE* /IPA/ — nghĩa tiếng Việt\n" +
+      "   - Đồng nghĩa: syn1, syn2\n" +
+      "   - Trái nghĩa: ant1, ant2\n" +
+      "   - Ví dụ: Short sentence with verb PARTICLE*. [Dịch tiếng Việt]\n\n" + ctxBlock;
+  }
+  return headerRule +
+    "NHIỆM VỤ: Bóc **46–52 từ/cụm VOCABULARY** đắt giá nhất của Unit, chia ĐÚNG 3 CHỦ ĐỀ (`CHỦ ĐỀ 1:`, `CHỦ ĐỀ 2:`, `CHỦ ĐỀ 3:`), ưu tiên ≥75% ở dạng Collocation 2–4 từ tự nhiên, KHÔNG lặp các từ đã là Word Form/Prep thuần túy, sắp xếp A–Z trong từng Chủ đề.\n" +
+    "ĐỊNH DẠNG MỖI MỤC:\n" +
+    "CHỦ ĐỀ 1: [TÊN CHỦ ĐỀ TIẾNG VIỆT]\n" +
+    "1. KEYWORD COLLOCATION* (pos) /IPA/ — nghĩa tiếng Việt\n" +
+    "   - Đồng nghĩa: syn1, syn2\n" +
+    "   - Trái nghĩa: ant1, ant2\n" +
+    "   - Ví dụ: Short natural sentence with KEYWORD COLLOCATION*. [Dịch tiếng Việt]\n\n" + ctxBlock;
+}
+
+function handleExtractCandidatesDirectAi_(payload) {
+  var jobKey = String(payload.jobKey || "").trim();
+  var gradeCode = String(payload.gradeCode || (jobKey ? jobKey.split("_")[0] : "L6")).toUpperCase();
+  var unitName = String(payload.unitName || (jobKey ? jobKey.slice(gradeCode.length + 1) : "UNIT_5")).trim();
+  var f = getUnitFolders_(payload.driveFolderUrl || "", gradeCode, unitName);
+  jobKey = f.unitKey;
+  var prefix = "[" + jobKey + "]_";
+  var gCfg = ELT_V2.GRADES[f.gradeCode];
+
+  var ocrTxt = readDriveTextByName_(f.ready0B, prefix + "01_SRC_UNIT_FULL_OCR.txt");
+  if (!ocrTxt || ocrTxt.trim().length < 40) {
+    return { status: "error", message: "Chưa có dữ liệu OCR trong Ngăn 0B cho [" + jobKey + "]! Hãy chạy Bước 1–2 (OCR) trước." };
+  }
+  var radarTxt = readDriveTextByName_(f.ready0B, prefix + "00_SMART_VOCAB_RADAR.txt");
+  if (!radarTxt) {
+    try { radarTxt = buildAndSaveSmartVocabRadar_(f, prefix, f.gradeCode); } catch (eR) {}
+  }
+  var mustTxt = stripAuxHeader_(readDriveTextByName_(f.ready0B, prefix + "02_MUST_LIST.txt"));
+  var doneTxt = stripAuxHeader_(readDriveTextByName_(f.ready0B, prefix + "03_DONE_VOCAB_EXCLUDE.txt"));
+  var wfSrcTxt = stripAuxHeader_(readDriveTextByName_(f.ready0B, prefix + "04_WORDFORM_SOURCE.txt"));
+
+  var selectedTypes = Array.isArray(payload.selectedTypes) && payload.selectedTypes.length
+    ? payload.selectedTypes.filter(function(t) { return ["wordform", "prep", "vocab"].indexOf(t) !== -1; })
+    : ["wordform", "prep", "vocab"];
+  var apiKeys = payload.apiKeys || [];
+  if (!apiKeys.length) return { status: "error", message: "Chưa nạp Gemini API Key (AQ. hoặc AIza) trong ⚙️ Cài Đặt!" };
+
+  var outContents = {};
+  var usedModels = [];
+  var savedIds = {};
+  var completedMap = {};
+  var t0 = Date.now();
+
+  selectedTypes.forEach(function(typ, idxT) {
+    var prompt = buildDirectExtractPromptV4_(typ, f.gradeCode, f.safeUnit, gCfg.targetCeiling, radarTxt, ocrTxt, mustTxt, doneTxt, wfSrcTxt);
+    var resAi = callGeminiWithRotation_(shiftApiKeysForSubCall_(apiKeys, idxT), "fast", prompt, 16384, {
+      fastFail: true, noThink: true, preferStableFast: true, temperature: 0.2, maxTotalMs: 55000
+    });
+    var cleanText = sanitizeNlmCandidateTextServer_(resAi.text || "");
+    var saved = upsertTextFile_(f.cand1A, prefix + "CANDIDATES_" + typ.toUpperCase() + ".txt", cleanText);
+    outContents[typ] = cleanText;
+    savedIds[typ] = saved.id;
+    completedMap[typ] = { done: true, chars: cleanText.length, savedAt: Date.now(), model: resAi.usedModel };
+    if (resAi.usedModel && usedModels.indexOf(resAi.usedModel) === -1) usedModels.push(resAi.usedModel);
+    appendSysLog_("AI-1A", jobKey, "✅ Gemini AI (" + resAi.usedModel + ") bóc xong " + typ.toUpperCase() + " (" + cleanText.length + "kt)");
+  });
+
+  var lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    var idx = getJobsIndex_(true);
+    var job = idx[jobKey] || {
+      jobKey: jobKey, gradeCode: f.gradeCode, unitName: f.safeUnit, targetCeiling: gCfg.targetCeiling,
+      unitFolderUrl: f.unitFolder.getUrl(), ready0BUrl: f.ready0B.getUrl(),
+      candidateFileIds: {}, completedCandidates: {}, lockedFileIds: {}
+    };
+    if (!job.candidateFileIds) job.candidateFileIds = {};
+    if (!job.completedCandidates) job.completedCandidates = {};
+    selectedTypes.forEach(function(typ) {
+      job.candidateFileIds[typ] = savedIds[typ];
+      job.completedCandidates[typ] = completedMap[typ];
+    });
+    job.phaseStatus = "PHASE_1_DONE_CURATION";
+    job.assignedAccSlot = "Gemini AI Direct";
+    job.checkpointDetail = "✅ Gemini AI đã bóc xong (" + selectedTypes.join(", ").toUpperCase() + ") — Đã đổ xuống Bước 4 Duyệt!";
+    job.updatedAt = Date.now();
+    idx[jobKey] = job;
+    saveJobsIndex_(idx);
+    syncJobToMonitorSheet_(job);
+  } finally {
+    lock.releaseLock();
+  }
+
+  return {
+    status: "success",
+    jobKey: jobKey,
+    selectedTypes: selectedTypes,
+    contents: outContents,
+    usedModel: usedModels.join(", "),
+    latencyMs: Date.now() - t0
+  };
+}
+
+// =========================================================================================
+// 10. CHẾ ĐỘ 2 — SOẠN BÀI ÔN TẬP (REVIEW EXAM & STUDY GUIDE STUDIO + XUẤT WORD 2 BẢN)
+// =========================================================================================
+var REVIEW_MODULE_SPECS_ = {
+  phonetics:  { title: "PHẦN 1 — PHÁT ÂM & TRỌNG ÂM (PHONETICS & STRESS)", desc: "Tổng hợp quy tắc trọng tâm + 20 câu MCQ (10 Phát âm có gạch chân <u>...</u> + 10 Trọng âm)" },
+  wordform:   { title: "PHẦN 2 — TỪ LOẠI (WORD FORM MASTER)", desc: "Bảng tổng hợp họ từ trọng tâm + 20 câu chia dạng từ có gợi ý trong ngoặc đơn" },
+  vocab:      { title: "PHẦN 3 — TỪ VỰNG & COLLOCATIONS", desc: "25 câu trắc nghiệm từ vựng, cụm cố định, đồng nghĩa (CLOSEST) & trái nghĩa (OPPOSITE)" },
+  prep:       { title: "PHẦN 4 — GIỚI TỪ & CỤM ĐỘNG TỪ (PREP & PHRASAL VERBS)", desc: "Bảng tóm tắt cụm trọng tâm + 20 câu điền giới từ / phrasal verb" },
+  grammar:    { title: "PHẦN 5 — NGỮ PHÁP & BIẾN ĐỔI CÂU (GRAMMAR & TRANSFORMATION)", desc: "Tóm tắt công thức + 15 câu chia động từ/tìm lỗi sai + 15 câu viết lại câu đồng nghĩa" },
+  reading:    { title: "PHẦN 6 — ĐỌC ĐIỀN TỪ & ĐỌC HIỂU (CLOZE & READING)", desc: "1 bài Cloze Test (6–8 chỗ trống) + 1 bài Đọc hiểu (6 câu MCQ) sát chủ đề tài liệu ôn tập" },
+  writing:    { title: "PHẦN 7 — SẮP XẾP & VIẾT CÂU HOÀN CHỈNH (WRITING)", desc: "10 câu sắp xếp từ thành câu hoàn chỉnh + 10 câu viết câu theo từ gợi ý" },
+  mock_test:  { title: "PHẦN 8 — ĐỀ THI THỬ TỔNG HỢP (FULL MOCK TEST 40 CÂU)", desc: "Đề kiểm tra hoàn chỉnh 40 câu chuẩn cấu trúc thi học kỳ / tuyển sinh 10 TP.HCM" }
+};
+
+function getReviewFolders_(customDriveUrl, gradeCode, reviewName) {
+  var root = getRootFolder_(customDriveUrl);
+  var gCode = ELT_V2.GRADES[gradeCode] ? gradeCode : "L8";
+  var gFolder = ensureSubFolder_(root, ELT_V2.GRADES[gCode].folderName);
+  var safeRev = String(reviewName || "ON_TAP_TONG_HOP").trim().replace(/[^a-zA-Z0-9À-ỹ_-]/g, "_").replace(/_+/g, "_").toUpperCase();
+  if (safeRev.indexOf("REV_") !== 0) safeRev = "REV_" + safeRev;
+  var revKey = gCode + "_" + safeRev;
+  var rFolder = ensureSubFolder_(gFolder, revKey);
+  return {
+    root: root,
+    revFolder: rFolder,
+    ready0B: ensureSubFolder_(rFolder, "0B_OCR_READY_FOR_NLM"),
+    outRev: ensureSubFolder_(rFolder, "2A_REVIEW_OUTPUTS"),
+    word2B: ensureSubFolder_(rFolder, "2B_FINAL_WORD_EXPORT"),
+    gradeCode: gCode,
+    safeRev: safeRev,
+    revKey: revKey
+  };
+}
+
+function handleLoadReviewState_(payload) {
+  var f = getReviewFolders_(payload.driveFolderUrl || "", payload.gradeCode, payload.reviewName);
+  var prefix = "[" + f.revKey + "]_";
+  var modules = {};
+  Object.keys(REVIEW_MODULE_SPECS_).forEach(function(mk) {
+    modules[mk] = readDriveTextByName_(f.outRev, prefix + "REVIEW_" + mk.toUpperCase() + ".txt") || "";
+  });
+  var ocrTxt = readDriveTextByName_(f.ready0B, prefix + "01_SRC_UNIT_FULL_OCR.txt") || "";
+  return {
+    status: "success",
+    revKey: f.revKey,
+    revFolderUrl: f.revFolder.getUrl(),
+    hasOcrSource: ocrTxt.length > 40,
+    ocrChars: ocrTxt.length,
+    modules: modules
+  };
+}
+
+function handleRunReviewModuleAi_(payload) {
+  var gradeCode = String(payload.gradeCode || "L8").toUpperCase();
+  var reviewName = String(payload.reviewName || "ON_TAP_GIUA_KY").trim();
+  var modKey = String(payload.moduleKey || "grammar").toLowerCase().trim();
+  var spec = REVIEW_MODULE_SPECS_[modKey];
+  if (!spec) return { status: "error", message: "Chuyên đề ôn tập không hợp lệ: " + modKey };
+
+  var f = getReviewFolders_(payload.driveFolderUrl || "", gradeCode, reviewName);
+  var prefix = "[" + f.revKey + "]_";
+  var gCfg = ELT_V2.GRADES[f.gradeCode];
+
+  // Lấy nguồn OCR: từ chính thư mục ôn tập, hoặc từ 1 job đã OCR sẵn trong Drive, hoặc text dán trực tiếp
+  var sourceTxt = String(payload.inlineSourceText || "").trim();
+  if (!sourceTxt && payload.linkedJobKey) {
+    var idx = getJobsIndex_(false);
+    var lj = idx[String(payload.linkedJobKey)];
+    if (lj && lj.fullOcrFileId) sourceTxt = readDriveTextById_(lj.fullOcrFileId);
+  }
+  if (!sourceTxt) {
+    sourceTxt = readDriveTextByName_(f.ready0B, prefix + "01_SRC_UNIT_FULL_OCR.txt") || "";
+  }
+  var extraNote = String(payload.extraInstruction || "").trim();
+
+  var prompt =
+    "VAI TRÒ: Chuyên gia ra đề & soạn đề cương ôn tập Tiếng Anh THCS Việt Nam (Khối " + f.gradeCode + " — Mức trần: " + gCfg.targetCeiling + ").\n" +
+    "XƯNG HÔ: Luôn xưng "thầy", gọi "các bạn". Không lời chào mở đầu, không kết thúc xã giao.\n\n" +
+    "CHUYÊN ĐỀ CẦN SOẠN: **" + spec.title + "**\n" +
+    "YÊU CẦU NỘI DUNG: " + spec.desc + "\n" +
+    (extraNote ? ("YÊU CẦU RIÊNG CỦA THẦY: " + extraNote + "\n") : "") +
+    "\nQUY TẮC ĐỊNH DẠNG BẮT BUỘC (ĐỂ XUẤT WORD 2 BẢN HỌC SINH / GIÁO VIÊN SẠCH ĐẸP):\n" +
+    "1. Chia ĐÚNG 2 khối rõ ràng bằng 2 dòng phân cách chính xác sau:\n" +
+    "   `=== PHẦN HỌC SINH ===`\n" +
+    "   (Gồm: Tóm tắt kiến thức cực gọn nếu cần + Toàn bộ câu hỏi bài tập, TUYỆT ĐỐI KHÔNG lộ đáp án ở khối này!)\n" +
+    "   `=== ĐÁP ÁN & GIẢI THÍCH ===`\n" +
+    "   (Gồm: Đáp án chuẩn 100% từng câu + Giải thích ngắn gọn sắc bén bằng tiếng Việt, chỉ rõ mẹo/bẫy thi)\n" +
+    "2. RIÊNG CÂU PHÁT ÂM (gạch chân chữ cái): BẮT BUỘC bọc chữ cái gạch chân bằng thẻ `<u>...</u>` (ví dụ: `1. A. h<u>ea</u>d   B. br<u>ea</u>d   C. m<u>ea</u>t   D. d<u>ea</u>d`) để hệ thống in gạch chân thật trong MS Word!\n" +
+    "3. Không dùng ký tự LaTeX `$`, không dùng code block bao ngoài toàn bài. Dùng bảng Markdown chuẩn nếu trình bày bảng lý thuyết.\n\n" +
+    (sourceTxt
+      ? ("=== TÀI LIỆU NGUỒN ÔN TẬP (ĐÃ OCR — BÁM SÁT 100%) ===\n" + sourceTxt.slice(0, 26000))
+      : ("=== TÀI LIỆU NGUỒN ===\n(Soạn chuẩn bám sát chương trình SGK tiếng Anh " + f.gradeCode + " hiện hành tại TP.HCM — chủ đề: " + reviewName + ")"));
+
+  var aiRes = callGeminiWithRotation_(payload.apiKeys || [], "deep", prompt, 16384, {
+    fastFail: true, maxTotalMs: 58000
+  });
+  var finalTxt = sanitizeStage5TextG2_(7, aiRes.text || "");
+  var saved = upsertTextFile_(f.outRev, prefix + "REVIEW_" + modKey.toUpperCase() + ".txt", finalTxt);
+  appendSysLog_("REVIEW", f.revKey, "✅ Soạn xong " + modKey.toUpperCase() + " (" + finalTxt.length + "kt • " + aiRes.usedModel + ")");
+
+  return {
+    status: "success",
+    revKey: f.revKey,
+    moduleKey: modKey,
+    content: finalTxt,
+    fileUrl: saved.url,
+    usedModel: aiRes.usedModel,
+    usedEndpoint: aiRes.usedEndpoint || "",
+    usedKeyIndex: aiRes.usedKeyIndex,
+    latencyMs: aiRes.latencyMs
+  };
+}
+
+function renderReviewDoc_(doc, revTitle, gradeCode, targetCeiling, modulesOrder, modulesMap, isStudentVersion, studentHeaderTitle) {
+  var body = doc.getBody();
+  body.clear();
+  body.setMarginTop(36).setMarginBottom(36).setMarginLeft(38).setMarginRight(38);
+  var tsLabel = Utilities.formatDate(new Date(), "GMT+7", "dd/MM/yyyy HH:mm");
+  var customHeader = String(studentHeaderTitle || "").trim();
+
+  try {
+    var hdr = doc.getHeader() || doc.addHeader(); hdr.clear();
+    var hdrText = isStudentVersion
+      ? (customHeader ? (customHeader + " • " + revTitle) : (gradeCode + " — " + revTitle))
+      : ("BỘ ÔN TẬP GIÁO VIÊN • " + gradeCode + " — " + revTitle + " (" + tsLabel + ")");
+    var hp = hdr.appendParagraph(hdrText);
+    hp.setAlignment(DocumentApp.HorizontalAlignment.RIGHT);
+    hp.editAsText().setFontFamily("Arial").setFontSize(9).setForegroundColor("#475569");
+  } catch (eH) {}
+
+  try {
+    var ftr = doc.getFooter() || doc.addFooter(); ftr.clear();
+    var ftrText = isStudentVersion ? "[[ELT_PAGE_NUM_CENTER]]" : ("Bản Giáo Viên • " + gradeCode + " — " + revTitle);
+    var fp = ftr.appendParagraph(ftrText);
+    fp.setAlignment(DocumentApp.HorizontalAlignment.CENTER);
+    fp.editAsText().setFontFamily("Arial").setFontSize(9).setForegroundColor("#475569");
+  } catch (eF) {}
+
+  appendStyledParaDoc_(body,
+    gradeCode + " — " + revTitle + " | " + (isStudentVersion ? "BỘ ĐỀ ÔN TẬP HỌC SINH" : "BỘ ÔN TẬP GIÁO VIÊN (FULL ĐÁP ÁN & GIẢI THÍCH)"),
+    14, true, "#0f172a", 0, "Arial", { align: DocumentApp.HorizontalAlignment.CENTER, spaceAfter: 2 });
+  appendStyledParaDoc_(body, "Mức độ mục tiêu: " + targetCeiling, 10, false, "#475569", 0, "Arial", { align: DocumentApp.HorizontalAlignment.CENTER, spaceAfter: 8 });
+
+  var rendered = 0;
+  modulesOrder.forEach(function(mk) {
+    var raw = String(modulesMap[mk] || "").trim();
+    if (!raw) return;
+    var textToRender = raw;
+    if (isStudentVersion) {
+      textToRender = raw.replace(/===\s*ĐÁP ÁN[\s\S]*$/gi, "").replace(/===\s*PHẦN HỌC SINH\s*===/gi, "").trim();
+    } else {
+      textToRender = raw.replace(/===\s*PHẦN HỌC SINH\s*===/gi, "").trim();
+    }
+    if (!textToRender) return;
+    if (rendered > 0) body.appendPageBreak();
+    rendered++;
+    var spec = REVIEW_MODULE_SPECS_[mk] || { title: mk.toUpperCase() };
+    appendStyledParaDoc_(body, spec.title, 12, true, "#1e3a8a", 4, "Arial", { spaceAfter: 5 });
+
+    var lines = textToRender.split("\n"), i = 0;
+    while (i < lines.length) {
+      var rawL = lines[i], trimmed = rawL.trim();
+      if (!trimmed || /^```/.test(trimmed) || /^---+$/.test(trimmed)) { i++; continue; }
+      if (isMarkdownTableRow_(rawL)) {
+        var tblLines = [];
+        while (i < lines.length && isMarkdownTableRow_(lines[i])) { tblLines.push(lines[i].trim()); i++; }
+        appendMarkdownTableToDoc_(body, tblLines, 7);
+        continue;
+      }
+      if (/^===\s*ĐÁP ÁN/i.test(trimmed)) {
+        appendStyledParaDoc_(body, "ĐÁP ÁN & GIẢI THÍCH CHI TIẾT", 11.5, true, "#059669", 8, "Arial", { spaceAfter: 3 });
+      } else if (/^#{1,3}\s+/.test(trimmed)) {
+        appendStyledParaDoc_(body, trimmed.replace(/^#{1,3}\s+/, ""), 11.5, true, "#0f172a", 5, "Arial", { spaceAfter: 2 });
+      } else {
+        appendStyledParaDoc_(body, trimmed, 11, false, "#0f172a", 0, "Arial", { spaceAfter: 2, lineSpacing: 1.06 });
+      }
+      i++;
+    }
+  });
+  doc.saveAndClose();
+}
+
+function handleExportReviewWordDocx_(payload) {
+  var gradeCode = String(payload.gradeCode || "L8").toUpperCase();
+  var reviewName = String(payload.reviewName || "ON_TAP_GIUA_KY").trim();
+  var f = getReviewFolders_(payload.driveFolderUrl || "", gradeCode, reviewName);
+  var prefix = "[" + f.revKey + "]_";
+  var gCfg = ELT_V2.GRADES[f.gradeCode];
+
+  var modulesOrder = ["phonetics", "wordform", "vocab", "prep", "grammar", "reading", "writing", "mock_test"];
+  var clientMods = payload.modulesMap || {};
+  var modulesMap = {};
+  var readyCount = 0;
+  modulesOrder.forEach(function(mk) {
+    var txt = String(clientMods[mk] || "").trim() || readDriveTextByName_(f.outRev, prefix + "REVIEW_" + mk.toUpperCase() + ".txt") || "";
+    if (txt.length > 20) {
+      modulesMap[mk] = txt;
+      upsertTextFile_(f.outRev, prefix + "REVIEW_" + mk.toUpperCase() + ".txt", txt);
+      readyCount++;
+    }
+  });
+  if (!readyCount) return { status: "error", message: "Chưa có chuyên đề ôn tập nào để xuất Word!" };
+
+  var stuHeader = String(payload.studentHeaderTitle || "").trim();
+  var cleanTitle = reviewName.replace(/_/g, " ").toUpperCase();
+
+  var tDoc = DocumentApp.create(prefix + "ON_TAP_GIAO_VIEN");
+  var tDocId = tDoc.getId();
+  try { DriveApp.getFileById(tDocId).moveTo(f.word2B); } catch (eM) {}
+  renderReviewDoc_(tDoc, cleanTitle, f.gradeCode, gCfg.targetCeiling, modulesOrder, modulesMap, false, stuHeader);
+  var teacherDocx = exportDocToDocxFile_(tDocId, f.word2B, prefix + "ON_TAP_GIAO_VIEN.docx", false);
+
+  var sDoc = DocumentApp.create("TMP_REV_STU_" + f.revKey);
+  var sDocId = sDoc.getId();
+  renderReviewDoc_(sDoc, cleanTitle, f.gradeCode, gCfg.targetCeiling, modulesOrder, modulesMap, true, stuHeader);
+  var studentDocx = exportDocToDocxFile_(sDocId, f.word2B, prefix + "ON_TAP_HOC_SINH.docx", true);
+  try { DriveApp.getFileById(sDocId).setTrashed(true); } catch (eTr) {}
+
+  appendSysLog_("REVIEW", f.revKey, "📄 Đã xuất 2 file Word Ôn tập (" + readyCount + " chuyên đề) vào Ngăn 2B!");
+  return {
+    status: "success",
+    revKey: f.revKey,
+    wordExports: {
+      teacherDocUrl: "https://docs.google.com/document/d/" + tDocId + "/edit",
+      teacherDocxUrl: teacherDocx.downloadUrl,
+      studentDocxUrl: studentDocx.downloadUrl,
+      folder2BUrl: f.word2B.getUrl(),
+      modulesIncluded: readyCount,
+      exportedAt: Date.now()
+    }
+  };
 }

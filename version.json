@@ -1,7 +1,14 @@
 {
-    "version":  "3.0.0-FINAL",
+    "version":  "4.0.0",
     "autoReloadWhenIdle":  true,
-    "note":  "Bản chính thức V3.0.0-FINAL (Hoàn tất 4/4 Giai đoạn: OCR 3 Tầng + Bàn So Sánh Zero-Lag 0ms + RESUME theo Mẻ/Trang + Giám sát 18 Key trực tiếp + Mobile 375x794 + Word Học Sinh có số trang căn giữa)",
-    "buildId":  "20261222_120355",
-    "updatedAtVN":  "22/12/2026 12:03:55"
+    "note":  "V4.0.0: 100% Zero-NotebookLM (18+ Key AQ./AIza) + 2 Chế Độ (Soạn Bài Mới \u0026 Soạn Bài Ôn Tập) + Modal Cài Đặt 5 Tab + Cẩm Nang Full A-Z + What\u0027s New Auto-Updater + Fix sạch Drive 2027",
+    "changelog":  [
+                      "🚀 Loại bỏ hoàn toàn NotebookLM — chạy trực tiếp 100% bằng dàn 18+ Gemini API Keys (hỗ trợ đầy đủ Key mới AQ. Vertex Express và AIza AI Studio).",
+                      "📘📝 Phân chia rõ 2 Chế Độ chính ngay đầu trang: (1) SOẠN BÀI MỚI (cho phép làm lẻ từng phần hoặc Full) và (2) SOẠN BÀI ÔN TẬP (8 chuyên đề + xuất Word Học Sinh/Giáo Viên có gạch chân thật).",
+                      "⚙️ Gom toàn bộ phần kỹ thuật (API Keys, GAS/Drive, Nhật ký, Xóa All, Cập nhật, Cẩm Nang Full A–Z) vào 1 nút ⚙️ Cài Đặt 5 Tab gọn đẹp, dễ mở rộng.",
+                      "🧹 Sửa triệt để lỗi dính thư mục Drive cũ (tự tách bạch thư mục 2027 + tự dọn link dán trùng) \u0026 bổ sung nút 🗑️ XÓA ALL (Clean Slate) 1 chạm.",
+                      "✨ Auto-Updater tức thì: Tự tải bản mới sau ~20s khi đẩy lên GitHub và tự bật bảng thông báo Có Gì Mới (What\u0027s New)."
+                  ],
+    "buildId":  "20261222_123222",
+    "updatedAtVN":  "22/12/2026 12:32:22"
 }

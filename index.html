@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="ELT Studio V3">
   <link rel="manifest" href="./manifest.json">
-  <title>ELT Master Studio V3.0 FINAL — OCR 3 Tầng &amp; Bàn So Sánh Zero-Lag</title>
+  <title>ELT Studio 2027 V4.0 — Soạn Bài Mới &amp; Ôn Tập (Zero-NLM)</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -279,6 +279,92 @@
       }
       .mobile-quick-nav button:active { background:#2563eb; border-color:#fde047; color:#fde047; }
     }
+
+    /* V4.0: 2-MODE SWITCHER + SETTINGS MODAL 5 TABS + WHAT'S NEW + REVIEW STUDIO */
+    .mode-switcher-bar { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px; }
+    .mode-tab-btn {
+      padding:12px 16px; border-radius:12px; border:2px solid #cbd5e1; background:#ffffff;
+      cursor:pointer; text-align:left; transition:all 0.15s ease; display:flex; align-items:center; gap:11px;
+    }
+    .mode-tab-btn:hover { border-color:#3b82f6; background:#f8fafc; }
+    .mode-tab-btn .m-ico { font-size:24px; line-height:1; }
+    .mode-tab-btn strong { display:block; font-size:14.5px; color:#0f172a; }
+    .mode-tab-btn span { display:block; font-size:11.5px; color:#475569; font-weight:600; margin-top:2px; }
+    .mode-tab-btn.active-new { background:#eff6ff; border-color:#2563eb; box-shadow:0 4px 14px rgba(37,99,235,0.16); }
+    .mode-tab-btn.active-new strong { color:#1d4ed8; }
+    .mode-tab-btn.active-review { background:#f5f3ff; border-color:#7c3aed; box-shadow:0 4px 14px rgba(124,58,237,0.16); }
+    .mode-tab-btn.active-review strong { color:#6d28d9; }
+
+    .modal-backdrop-v4 {
+      display:none; position:fixed; inset:0; z-index:9900;
+      background:rgba(15,23,42,0.72); backdrop-filter:blur(3px);
+      align-items:center; justify-content:center; padding:12px;
+    }
+    .modal-backdrop-v4.open { display:flex; }
+    .settings-modal-box {
+      width:100%; max-width:1080px; max-height:92vh; background:#ffffff;
+      border-radius:14px; border:2px solid #334155; box-shadow:0 20px 50px rgba(0,0,0,0.4);
+      display:flex; flex-direction:column; overflow:hidden;
+    }
+    .settings-modal-hdr {
+      background:#0f172a; color:#f8fafc; padding:12px 16px;
+      display:flex; justify-content:space-between; align-items:center; gap:10px;
+    }
+    .settings-tabs-bar {
+      display:flex; gap:6px; flex-wrap:wrap; padding:8px 14px;
+      background:#f1f5f9; border-bottom:1.5px solid #cbd5e1;
+    }
+    .st-tab-btn {
+      padding:7px 12px; border-radius:8px; border:1.5px solid #cbd5e1;
+      background:#ffffff; color:#334155; font-size:12px; font-weight:800; cursor:pointer;
+    }
+    .st-tab-btn.active { background:#1d4ed8; color:#ffffff; border-color:#1e3a8a; }
+    .settings-modal-body { padding:16px; overflow-y:auto; flex:1; }
+    .st-pane { display:none; }
+    .st-pane.active { display:block; }
+
+    .guide-acc { border:1.5px solid #cbd5e1; border-radius:9px; margin-bottom:8px; overflow:hidden; background:#fff; }
+    .guide-acc summary {
+      padding:10px 13px; font-size:13px; font-weight:800; color:#0f172a;
+      background:#f8fafc; cursor:pointer; list-style:none;
+    }
+    .guide-acc[open] summary { background:#eff6ff; color:#1d4ed8; border-bottom:1px solid #bfdbfe; }
+    .guide-acc .guide-body { padding:11px 14px; font-size:12.5px; line-height:1.6; color:#1e293b; }
+    .guide-acc .guide-body ul { margin:5px 0; padding-left:20px; }
+
+    .whatsnew-box {
+      width:100%; max-width:560px; background:#fff; border-radius:14px;
+      border:2.5px solid #2563eb; box-shadow:0 18px 45px rgba(0,0,0,0.4); overflow:hidden;
+    }
+    .whatsnew-list { margin:10px 0; padding-left:18px; font-size:13px; line-height:1.65; color:#0f172a; }
+    .whatsnew-list li { margin-bottom:6px; }
+
+    .direct-ai-bar {
+      margin-top:9px; padding:10px 13px; border-radius:9px;
+      background:#ecfdf5; border:1.5px solid #10b981;
+      display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;
+    }
+    .review-mod-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:10px; }
+    .review-mod-card {
+      border:1.5px solid #cbd5e1; border-radius:9px; padding:9px 10px; background:#f8fafc;
+      cursor:pointer; display:flex; align-items:flex-start; gap:7px; font-size:11.5px;
+    }
+    .review-mod-card.checked { border-color:#7c3aed; background:#f5f3ff; }
+    .review-mod-card.done { border-color:#10b981; background:#ecfdf5; }
+    .review-mod-card.running { border-color:#d97706; background:#fef9c3; }
+    .review-mod-card input[type="checkbox"] { width:auto; margin-top:2px; cursor:pointer; }
+    .review-mod-card strong { display:block; font-size:12px; color:#0f172a; }
+    .review-mod-card span { display:block; font-size:10.5px; color:#475569; margin-top:2px; }
+
+    @media (max-width:960px) { .review-mod-grid { grid-template-columns:repeat(2,1fr); } }
+    @media (max-width:600px) {
+      .mode-switcher-bar { grid-template-columns:1fr; gap:6px; }
+      .mode-tab-btn { padding:9px 11px; }
+      .review-mod-grid { grid-template-columns:1fr; }
+      .settings-modal-box { max-height:95vh; border-radius:10px; }
+      .settings-tabs-bar { gap:4px; padding:6px 8px; }
+      .st-tab-btn { padding:5px 8px; font-size:11px; }
+    }
   </style></head>
 <body>
 <div id="toastBox"></div>
@@ -290,103 +376,267 @@
     <button type="button" class="btn btn-warn btn-sm" onclick="applyAppHardReloadNow()">🔄 Cập Nhật Ngay (1-Click)</button>
   </div>
 
-<!-- THANH TIẾN TRÌNH CỐ ĐỊNH ĐA LÀN SONG SONG (MỖI KHỐI LỚP 1 LÀN RIÊNG BIỆT) -->
+<!-- THANH HEADER TINH GỌN V4.0 (MỌI KỸ THUẬT ẨN GỌN TRONG ⚙️ CÀI ĐẶT) -->
   <div class="sticky-bar" id="globalStickyBar">
     <div class="row-between">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <strong style="font-size:14.5px;color:#38bdf8;">🚀 ELT MASTER STUDIO V3.0 — OCR 3 TẦNG</strong>
-        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:900;cursor:pointer;" onclick="checkAppVersionUpdateNow(true)" title="Bấm để kiểm tra bản cập nhật mới từ GitHub/Vercel">V3.0.0-FINAL</span>
-        <span id="stickyActiveJobBadge" style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:800;">Chờ nạp bài</span>
-        <span id="stickyLiveMsg" style="font-size:11px;color:#cbd5e1;">Mỗi Khối có kho 7 file & 1 Acc NotebookLM độc lập</span>
+        <strong style="font-size:15px;color:#38bdf8;">🚀 ELT STUDIO 2027</strong>
+        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 9px;border-radius:999px;font-size:10.5px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm để xem có gì mới & kiểm tra cập nhật">V4.0.0</span>
+        <span id="stickyActiveJobBadge" style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:800;">Sẵn sàng</span>
+        <span id="stickyLiveMsg" style="font-size:11px;color:#cbd5e1;">Chạy 100% trực tiếp 18+ Gemini API Keys (AQ. &amp; AIza) — Không cần NotebookLM</span>
       </div>
-      <div style="display:flex;gap:5px;flex-wrap:wrap;">
-        <button class="btn btn-primary btn-sm" onclick="runFullHealthCheck()">🩺 Kiểm Tra All</button>
-        <button class="btn btn-success btn-sm" id="btnResumeAllGlobal" onclick="triggerResumeAllJobs()" title="Quét toàn bộ file Drive của các lớp, kế thừa phần đã xong và tự chạy tiếp phần còn thiếu">♻️ RESUME FOR ALL</button>
-        <button class="btn btn-purple btn-sm" onclick="openIdleNlmAccount()">⚡ Mở NLM</button>
-        <button class="btn btn-danger btn-sm" id="btnResetAll" onclick="resetAllTestEnvironment()">🗑️ RESET ALL</button>
-        <button class="btn btn-dark btn-sm" id="btnToggleSysLog" onclick="toggleSysLogPanel()" title="Mở/Đóng Nhật Ký Hợp Nhất (App + NotebookLM + Server) để copy chẩn đoán">🧾 Log (<span id="sysLogErrBadge" style="color:#6ee7b7;">0</span>)</button>
-        <button class="btn btn-warn btn-sm" onclick="toggleConfigDrawer()">⚙️ Key (<span id="keyCountBadge">0</span>) • NLM (<span id="accCountBadge">0</span>)</button>
-        <button class="btn btn-dark btn-sm" id="btnHideStickyBar" onclick="toggleGlobalStickyBar(true)" title="Ẩn khung theo dõi đa luồng để giải phóng toàn bộ màn hình làm việc">🙈 Ẩn Khung</button>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+        <button type="button" class="btn btn-success btn-sm" id="btnResumeAllGlobal" onclick="triggerResumeAllJobs()" title="Quét Drive 2027 để khôi phục phần đã xong & chạy tiếp phần thiếu">♻️ Resume</button>
+        <button type="button" class="btn btn-purple btn-sm" onclick="openSettingsModal('guide')" title="Mở Cẩm Nang Hướng Dẫn Sử Dụng Full A–Z">📖 Cẩm Nang</button>
+        <button type="button" class="btn btn-warn btn-sm" id="btnOpenSettingsMain" onclick="openSettingsModal('keys')" title="Mở Trung Tâm Cài Đặt: API Keys, GAS/Drive, Nhật ký, Xóa All, Cập nhật & Cẩm nang">⚙️ Cài Đặt (<span id="keyCountBadge">0</span> Key • <span id="topGasMiniDot">⏳</span>)</button>
+        <button type="button" class="btn btn-dark btn-sm" id="btnHideStickyBar" onclick="toggleGlobalStickyBar(true)" title="Thu gọn thanh trên cùng">🙈</button>
       </div>
     </div>
-    <!-- CÁC LÀN TIẾN TRÌNH SONG SONG THEO TỪNG KHỐI (L6 / L7 / L8 / L9) -->
-    <div class="parallel-lanes" id="stickyParallelLanes"></div>
+    <div class="parallel-lanes" id="stickyParallelLanes" style="display:none;"></div>
   </div>
-  <button type="button" id="btnShowStickyBarFloat" onclick="toggleGlobalStickyBar(false)" style="display:none;position:fixed;top:8px;right:14px;z-index:950;background:#0f172a;color:#fde047;border:1.5px solid #38bdf8;border-radius:999px;padding:6px 13px;font-size:11.5px;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,0.38);">👁️ Hiện Tiến Độ Đa Luồng (<span id="floatLanesCount">0</span>)</button>
+  <button type="button" id="btnShowStickyBarFloat" onclick="toggleGlobalStickyBar(false)" style="display:none;position:fixed;top:8px;right:14px;z-index:950;background:#0f172a;color:#fde047;border:1.5px solid #38bdf8;border-radius:999px;padding:6px 13px;font-size:11.5px;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,0.38);">👁️ Hiện Thanh Đầu (<span id="floatLanesCount">0</span>)</button>
 
-  <!-- NGĂN CẤU HÌNH (GỌN, THU ĐÓNG 1 CHẠM) -->
+  <!-- BỘ CHUYỂN ĐỔI 2 CHỨC NĂNG CHÍNH (1. SOẠN BÀI MỚI | 2. SOẠN BÀI ÔN TẬP) -->
+  <div class="mode-switcher-bar" id="mainModeSwitcher">
+    <button type="button" class="mode-tab-btn active-new" id="modeTabBtn_new" onclick="switchAppMainMode('new')">
+      <span class="m-ico">📘</span>
+      <div>
+        <strong>1. SOẠN BÀI MỚI (UNIT MỚI / TỪNG PHẦN LẺ)</strong>
+        <span>OCR 3 Tầng ≤15tr ➔ AI bóc WF/Prep/Vocab (không cần NLM) ➔ Duyệt &amp; Trả Bài TSV ➔ 10 Parts &amp; Word GV/HS</span>
+      </div>
+    </button>
+    <button type="button" class="mode-tab-btn" id="modeTabBtn_review" onclick="switchAppMainMode('review')">
+      <span class="m-ico">📝</span>
+      <div>
+        <strong>2. SOẠN BÀI ÔN TẬP (ĐỀ CƯƠNG / BỘ ĐỀ KIỂM TRA)</strong>
+        <span>Nạp 1 loạt file hoặc dùng OCR có sẵn ➔ Chọn đúng chuyên đề muốn ôn hôm nay ➔ Xuất Word Học Sinh &amp; Giáo Viên</span>
+      </div>
+    </button>
+  </div>
 
-    <div class="panel" style="padding:10px 14px;">
-    <div id="configDrawer" style="padding:10px;background:#f8fafc;border-radius:10px;border:1px solid #cbd5e1;">
-      <div class="grid-3">
-        <div>
-          <div class="row-between" style="margin-bottom:4px;">
-            <label style="margin:0;">1. Dàn Gemini API Keys (AIza & AQ.):</label>
-            <div style="display:flex;gap:4px;">
-              <button class="btn btn-dark btn-sm" onclick="cleanApiKeysInput()">✂️ Lọc</button>
-              <button class="btn btn-warn btn-sm" id="btnTestKeys" onclick="testAllApiKeysServer()">⚡ Test & Dò Model Mới</button>
+  <!-- MODAL TRUNG TÂM CÀI ĐẶT & KỸ THUẬT (5 TAB KHOA HỌC — BẤM 1 PHÁT MỞ RA) -->
+  <div class="modal-backdrop-v4" id="settingsModalBackdrop" onclick="if(event.target===this) closeSettingsModal()">
+    <div class="settings-modal-box">
+      <div class="settings-modal-hdr">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <strong style="font-size:15px;color:#38bdf8;">⚙️ TRUNG TÂM CÀI ĐẶT &amp; KỸ THUẬT — ELT STUDIO 2027</strong>
+          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V4.0.0 • Zero-NLM</span>
+        </div>
+        <button type="button" class="btn btn-danger btn-sm" onclick="closeSettingsModal()">✖ Đóng (ESC)</button>
+      </div>
+      <div class="settings-tabs-bar">
+        <button type="button" class="st-tab-btn active" id="stTabBtn_keys" onclick="switchSettingsTab('keys')">🔑 1. API Keys (AQ. &amp; AIza)</button>
+        <button type="button" class="st-tab-btn" id="stTabBtn_cloud" onclick="switchSettingsTab('cloud')">☁️ 2. Kết Nối GAS, Drive &amp; Word</button>
+        <button type="button" class="st-tab-btn" id="stTabBtn_system" onclick="switchSettingsTab('system')">🧹 3. Hệ Thống, Log (<span id="sysLogErrBadge" style="color:#059669;">0</span>) &amp; Xóa All</button>
+        <button type="button" class="st-tab-btn" id="stTabBtn_updates" onclick="switchSettingsTab('updates')">🚀 4. Phiên Bản &amp; Có Gì Mới</button>
+        <button type="button" class="st-tab-btn" id="stTabBtn_guide" onclick="switchSettingsTab('guide')">📖 5. Cẩm Nang Full A–Z</button>
+      </div>
+      <div class="settings-modal-body">
+        <!-- TAB 1: API KEYS (AQ. & AIza) -->
+        <div class="st-pane active" id="stPane_keys">
+          <div class="row-between" style="margin-bottom:6px;">
+            <div>
+              <strong style="font-size:13.5px;color:#0f172a;">🔑 Dàn Gemini API Keys (Hỗ trợ đầy đủ cả Key Vertex mới <code>AQ.</code> và AI Studio <code>AIza</code>):</strong>
+              <div style="font-size:11.5px;color:#475569;">Mỗi dòng 1 Key. Hệ thống tự phân biệt chuẩn <code>AQ.</code> (Vertex Express v1/v1beta1) và <code>AIza</code> (AI Studio), tự xoay vòng &amp; tự tạm nghỉ Key quá tải.</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-dark btn-sm" onclick="cleanApiKeysInput()">✂️ Lọc Sạch Key</button>
+              <button type="button" class="btn btn-warn btn-sm" id="btnTestKeys" onclick="testAllApiKeysServer()">⚡ Test &amp; Dò Model Mới (Song Song)</button>
             </div>
           </div>
-          <textarea id="apiKeysInput" oninput="parseApiKeysUI()" placeholder="Mỗi dòng 1 Key (AIza... hoặc AQ...)"></textarea>
-          <div class="chip-pool" id="apiKeysChipPool"></div>
+          <textarea id="apiKeysInput" style="height:125px;" oninput="parseApiKeysUI()" placeholder="Dán toàn bộ dàn API Key vào đây (mỗi dòng 1 Key: AQ.Ab8RN6... hoặc AIzaSy...)"></textarea>
+          <div class="chip-pool" id="apiKeysChipPool" style="margin-top:8px;"></div>
         </div>
 
-        <div>
-          <div class="row-between" style="margin-bottom:4px;">
-            <label style="margin:0;">2. Dàn Acc NotebookLM Đa Nhiệm:</label>
-            <div style="display:flex;gap:4px;">
-              <button class="btn btn-primary btn-sm" onclick="syncOnlyOnlineNlmAccounts()" title="Xóa link Offline cũ và chỉ lưu các Acc đang sáng xanh">🧹 Giữ Acc Online</button>
-              <button class="btn btn-dark btn-sm" onclick="saveNlmAccountsConfig()">💾 Lưu</button>
-              <button class="btn btn-success btn-sm" id="btnTestNlm" onclick="testAllNlmAccountsCloud()">🔬 Test Acc NLM</button>
+        <!-- TAB 2: KẾT NỐI GAS, DRIVE & WORD -->
+        <div class="st-pane" id="stPane_cloud">
+          <div class="row-between" style="margin-bottom:8px;">
+            <strong style="font-size:13.5px;color:#0f172a;">☁️ Kết nối Backend Google Apps Script &amp; Thư mục Google Drive 2027 (Tách biệt 100% app cũ):</strong>
+            <button type="button" class="btn btn-primary btn-sm" onclick="testBackendHealth(true)">🩺 Test GAS &amp; Drive Ngay</button>
+          </div>
+          <label>1. Link Web App Google Apps Script (kết thúc bằng <code>/exec</code>):</label>
+          <input type="text" id="webhookUrlInput" placeholder="https://script.google.com/macros/s/.../exec" oninput="saveWebhookUrl(this.value)" style="margin-bottom:10px;">
+          <label>2. Link thư mục Google Drive gốc MỚI (ví dụ thư mục <code>app SOAN BAI 2027</code> — tự làm sạch nếu lỡ dán trùng 2 lần):</label>
+          <input type="text" id="driveFolderUrlInput" value="" placeholder="Dán link https://drive.google.com/drive/folders/... của thư mục 2027 mới" oninput="saveDriveUrl(this.value)" style="margin-bottom:10px;">
+          <div id="backendStatusBox" style="font-size:12px;background:#eff6ff;padding:10px;border-radius:8px;border:1.5px solid #93c5fd;margin-bottom:12px;">⏳ Chưa kiểm tra kết nối. Hãy dán link /exec và link Drive 2027 rồi bấm Test!</div>
+
+          <div style="padding-top:10px;border-top:1.5px dashed #cbd5e1;">
+            <strong style="font-size:13px;color:#1e3a8a;">📄 Tùy chỉnh Header &amp; Footer File Word Bản Học Sinh:</strong>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;">
+              <label style="margin:0;white-space:nowrap;">🏷️ Dòng Header góc phải trên:</label>
+              <input type="text" id="studentHeaderInput" value="Thầy Tiến • Lớp Tiếng Anh" placeholder="Ví dụ: Thầy Tiến • Lớp 9B" oninput="saveStudentHeaderTitle(this.value)" style="max-width:320px;font-weight:700;">
+              <span style="background:#ecfdf5;color:#065f46;border:1px solid #10b981;padding:4px 10px;border-radius:6px;font-weight:700;font-size:11.5px;">✅ Footer: Tự động đánh SỐ TRANG căn giữa (OOXML PAGE field chuẩn MS Word)</span>
             </div>
           </div>
-          <textarea id="nlmAccountsInput" oninput="parseNlmAccountsUI()" placeholder="Dán link NotebookLM từng Acc..."></textarea>
-          <div class="chip-pool" id="nlmAccountsChipPool"></div>
         </div>
 
-        <div>
-          <div class="row-between" style="margin-bottom:4px;">
-            <label style="margin:0;">3. Google Apps Script (.../exec) & Drive Root:</label>
-            <button class="btn btn-primary btn-sm" onclick="testBackendHealth()">🩺 Test GS/Drive</button>
+        <!-- TAB 3: HỆ THỐNG, LOG & XÓA ALL -->
+        <div class="st-pane" id="stPane_system">
+          <div style="padding:12px;border-radius:10px;background:#fef2f2;border:1.5px solid #fca5a5;margin-bottom:12px;">
+            <div class="row-between">
+              <div>
+                <strong style="color:#991b1b;font-size:13.5px;">🗑️ XÓA ALL MỌI THỨ (CLEAN SLATE — LÀM SẠCH 100% APP &amp; DRIVE 2027)</strong>
+                <div style="font-size:11.5px;color:#7f1d1d;margin-top:2px;">Dùng khi muốn xóa sạch mọi bài cũ, rác bộ nhớ đệm IndexedDB và bảng theo dõi để bắt đầu mới tinh.</div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-danger btn-sm" id="btnResetAll" onclick="resetAllTestEnvironment(false)">🗑️ XÓA ALL Dữ Liệu Bài (Giữ Key &amp; Link)</button>
+                <button type="button" class="btn btn-dark btn-sm" onclick="resetAllTestEnvironment(true)">💣 XÓA TRẮNG 100% (Cả Cấu Hình Trình Duyệt)</button>
+              </div>
+            </div>
           </div>
-          <input type="text" id="webhookUrlInput" placeholder="Link https://script.google.com/macros/s/.../exec" oninput="saveWebhookUrl(this.value)" style="margin-bottom:6px;">
-          <input type="text" id="driveFolderUrlInput" value="https://drive.google.com/drive/folders/1_wbtH-e8bSWQimnsc1lBim2g65T-9OJX?usp=drive_link" oninput="saveDriveUrl(this.value)" style="margin-bottom:6px;">
-          <div id="backendStatusBox" style="font-size:11.5px;background:#eff6ff;padding:8px;border-radius:7px;border:1px solid #93c5fd;">⏳ Đang kiểm tra Backend...</div>
+
+          <div style="padding:10px 12px;border-radius:9px;background:#f8fafc;border:1.5px solid #cbd5e1;margin-bottom:12px;">
+            <strong style="font-size:12.5px;color:#0f172a;">⚙️ Tham số Kỹ thuật OCR 3 Tầng (Tự áp dụng cho cả Soạn Bài Mới &amp; Ôn Tập):</strong>
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:12px;">
+              <span>✂️ Chia mẻ OCR: <input type="number" id="chunkPagesInput" value="15" min="5" max="15" onchange="onChunkSizeChanged()" style="width:48px;padding:2px 5px;display:inline-block;font-weight:800;"> tr/mẻ (tối đa 15)</span>
+              <label style="margin:0;display:inline-flex;align-items:center;gap:4px;cursor:pointer;"><input type="checkbox" id="forceOcrAllImagesChk" checked> 🔍 OCR Thông Minh (Bảng &amp; Gạch Chân &lt;u&gt;)</label>
+              <label style="margin:0;display:inline-flex;align-items:center;gap:4px;cursor:pointer;"><input type="checkbox" id="enhanceHandPhotoChk" checked> 📷 Tăng nét ảnh chụp</label>
+              <label style="margin:0;display:inline-flex;align-items:center;gap:4px;cursor:pointer;"><input type="checkbox" id="autoSplitSpreadChk" checked> 📖 Tự tách trang đôi</label>
+              <label style="margin:0;display:inline-flex;align-items:center;gap:4px;cursor:pointer;"><input type="checkbox" id="autoOpenReviewAfterOcrChk"> 🔎 Tự mở So Sánh sau OCR</label>
+              <label style="margin:0;display:inline-flex;align-items:center;gap:4px;cursor:pointer;"><input type="checkbox" id="autoRunDirectAiAfterOcrChk" checked> ⚡ Tự chạy AI bóc danh sách ngay sau OCR</label>
+            </div>
+          </div>
+
+          <div class="panel-dark" id="sysLogPanel" style="padding:10px 12px;border-radius:10px;border:1px solid #334155;">
+            <div class="row-between">
+              <div>
+                <strong style="color:#38bdf8;font-size:12.5px;">🧾 NHẬT KÝ HỆ THỐNG HỢP NHẤT (APP + OCR + AI + SERVER)</strong>
+                <span id="sysLogSummaryBadge" style="font-size:11px;color:#94a3b8;margin-left:8px;">0 dòng</span>
+              </div>
+              <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary btn-sm" onclick="setSysLogFilter('all')">Tất cả</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="setSysLogFilter('err')">⚠️ Chỉ Lỗi</button>
+                <button type="button" class="btn btn-warn btn-sm" onclick="setSysLogFilter('ocr')">✂️ OCR</button>
+                <button type="button" class="btn btn-purple btn-sm" onclick="setSysLogFilter('ai')">⚡ AI</button>
+                <button type="button" class="btn btn-success btn-sm" onclick="copyFullDiagnosticLog()">📋 Copy Full Log</button>
+                <button type="button" class="btn btn-dark btn-sm" onclick="clearAllSysLogsUI()">🧹 Xóa Log</button>
+              </div>
+            </div>
+            <div class="syslog-box" id="sysLogConsoleBox">Chưa có sự kiện nào được ghi nhận.</div>
+          </div>
+        </div>
+
+        <!-- TAB 4: PHIÊN BẢN & CÓ GÌ MỚI (AUTO-UPDATER) -->
+        <div class="st-pane" id="stPane_updates">
+          <div class="row-between" style="padding:11px 14px;background:#eff6ff;border:1.5px solid #93c5fd;border-radius:10px;">
+            <div>
+              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V4.0.0</span></strong>
+              <div id="stCurBuildMeta" style="font-size:11.5px;color:#475569;margin-top:2px;">Cơ chế Auto-Updater: Tự kiểm tra GitHub/Vercel mỗi 30 giây &amp; tự cập nhật tức thì khi rảnh, kèm popup báo Có Gì Mới.</div>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="checkAppVersionUpdateNow(true)">🔄 Kiểm Tra Bản Mới Ngay</button>
+              <button type="button" class="btn btn-warn btn-sm" onclick="applyAppHardReloadNow()">⚡ Ép Tải Lại Xóa Cache</button>
+            </div>
+          </div>
+          <div style="margin-top:12px;padding:12px 15px;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:10px;">
+            <strong style="font-size:13.5px;color:#059669;">✨ CÓ GÌ MỚI TRONG PHIÊN BẢN MỚI NHẤT (NEW UPDATES):</strong>
+            <ul class="whatsnew-list" id="settingsChangelogList"></ul>
+          </div>
+        </div>
+
+        <!-- TAB 5: CẨM NANG HƯỚNG DẪN SỬ DỤNG FULL A–Z -->
+        <div class="st-pane" id="stPane_guide">
+          <div style="margin-bottom:10px;display:flex;gap:8px;align-items:center;">
+            <input type="text" id="guideSearchInput" placeholder="🔍 Tìm nhanh tính năng, nút bấm, lỗi thường gặp (vd: AQ, OCR, SAHI, Ôn tập, Word, Xóa All...)" oninput="filterGuideSections(this.value)" style="font-family:inherit;">
+          </div>
+          <div id="guideAccordionWrap">
+            <details class="guide-acc" open>
+              <summary>1️⃣ Tổng Quan 2 Chế Độ Chính (Soạn Bài Mới vs Soạn Bài Ôn Tập)</summary>
+              <div class="guide-body">
+                <ul>
+                  <li><b>📘 Chế độ 1 — SOẠN BÀI MỚI:</b> Dùng khi dạy Unit mới cho Lớp 6–9. Bạn có thể chạy <b>Full quy trình</b> (OCR 3 Tầng → AI Gemini bóc 3 danh sách WF/Prep/Vocab → Duyệt &amp; Trạm Trả Bài TSV → Studio 10 Parts → Xuất Word GV + HS) <b>HOẶC chỉ tick chọn làm 1 phần lẻ hôm nay</b> (vd: hôm nay chỉ làm Word Form, ngày mai chỉ làm Ngữ pháp P7 hoặc Phát âm P8) mà không ép nạp đủ 7 file.</li>
+                  <li><b>📝 Chế độ 2 — SOẠN BÀI ÔN TẬP:</b> Dùng để tạo Đề cương / Bộ đề kiểm tra Giữa kỳ, Cuối kỳ, Tuyển sinh 10. Chỉ cần nạp 1 loạt file đề/tài liệu ôn tập (hoặc chọn lại nguồn OCR đã có), tick các chuyên đề muốn soạn trong 8 chuyên đề ôn tập rồi bấm <b>AI Biên Soạn</b> → <b>Xuất 2 bản Word</b> (Học Sinh sạch không đáp án + Giáo Viên có đáp án &amp; giải thích chi tiết).</li>
+                </ul>
+              </div>
+            </details>
+            <details class="guide-acc">
+              <summary>2️⃣ Cài Đặt 1 Lần Duy Nhất Trong ⚙️ Cài Đặt (API Key AQ. / AIza, GAS &amp; Drive 2027)</summary>
+              <div class="guide-body">
+                <ul>
+                  <li><b>Tab 1 (API Keys):</b> Dán toàn bộ dàn 18+ Key Google Gemini (hỗ trợ đầy đủ cả Key Vertex Express mới bắt đầu bằng <code>AQ.</code> và Key AI Studio <code>AIza...</code>). Bấm <b>✂️ Lọc Sạch Key</b> rồi bấm <b>⚡ Test &amp; Dò Model Mới</b> để hệ thống khóa sẵn model nhanh nhất.</li>
+                  <li><b>Tab 2 (GAS &amp; Drive):</b> Dán link Web App Google Apps Script (<code>.../exec</code>) và link thư mục Google Drive gốc mới (<code>app SOAN BAI 2027</code>) → bấm <b>🩺 Test GAS &amp; Drive</b>. Nếu thấy xanh <code>Code.gs V4.0.0 • OCR OK✓</code> là xong.</li>
+                  <li><b>Header &amp; Footer Word Học Sinh:</b> Nhập tên Thầy/Lớp vào ô Header (góc phải trên trang in). Chân trang (Footer) tự động đánh <b>số trang căn giữa</b> chuẩn MS Word.</li>
+                </ul>
+              </div>
+            </details>
+            <details class="guide-acc">
+              <summary>3️⃣ Lõi OCR 3 Tầng, Bàn So Sánh Zero-Lag 0ms &amp; Cắt Dải SAHI</summary>
+              <div class="guide-body">
+                <ul>
+                  <li><b>Chia mẻ an toàn ≤ 15 trang:</b> Kéo thả 1 hoặc nhiều file PDF, DOCX, TXT, ảnh chụp vào Ô 1. Hệ thống tự lập Kế Hoạch Chia Mẻ, lưu Checkpoint từng mẻ lên Drive (<code>01_OCR_MANIFEST.json</code> &amp; <code>01_OCR_BATCH_*.json</code>) — mất mạng không mất công.</li>
+                  <li><b>Giữ nguyên gạch chân phát âm <code>&lt;u&gt;</code> &amp; bảng biểu:</b> Trang PDF văn bản sạch đi qua thuật toán đọc cột XY-Cut++; trang scan, đề phát âm có gạch chân, trang có bảng/ảnh tự động sang AI Vision xoay 18 Key song song; trang quá dài bị cụt tự động cắt dải <b>SAHI</b> ghép lại không mất chữ.</li>
+                  <li><b>Bàn So Sánh OCR Zero-Lag (🔎 Mở Bàn So Sánh OCR):</b> Hiện ảnh gốc tức thì (0ms từ IndexedDB) bên trái và văn bản tô vàng gạch đỏ chữ <code>&lt;u&gt;</code> bên phải. Dùng bộ lọc <b>⚠️ Trang nghi ngờ (&lt;85%)</b>, phím tắt <code>Alt + ← / →</code> để lướt nhanh, bấm <b>🔄 Quét lại 1 trang / 🧩 Cắt dải SAHI / 📷 Tăng nét ảnh</b> rồi bấm <b>💾 Lưu đè Trang này lên Drive</b>.</li>
+                </ul>
+              </div>
+            </details>
+            <details class="guide-acc">
+              <summary>4️⃣ Quy Trình Soạn Bài Mới (Không Cần NotebookLM — 100% Gemini API)</summary>
+              <div class="guide-body">
+                <ul>
+                  <li><b>Bước 1–2:</b> Chọn Khối (L6/L7/L8/L9), nhập Unit, kéo thả file vào Ô 1 (và các ô phụ 2–7 nếu có) → bấm <b>🚀 CHẠY OCR</b>.</li>
+                  <li><b>Bóc 3 Danh Sách Trực Tiếp (Zero-NLM):</b> Sau khi OCR xong (hoặc bất cứ lúc nào đã có dữ liệu 0B), tick chọn nhóm cần bóc (Word Form / Prep / Vocab) rồi bấm <b>⚡ AI Bóc Danh Sách Trực Tiếp</b> — 18 Key Gemini chạy song song và tự đổ thẳng xuống Bước 4 (không cần mở bất kỳ tab NotebookLM nào!).</li>
+                  <li><b>Bước 4 (Trạm Duyệt &amp; Trạm Trả Bài TSV):</b> Kiểm tra Scorecard, bấm <b>🔧 FIX</b> từng khung nếu cần, bấm <b>💾 CHỐT FIX 3 KHUNG</b> để mở <b>Trạm Trả Bài TSV 6 cột</b> dán thẳng vào Google Sheets, hoặc bấm <b>✅ CHỐT HẠ</b> để tự chạy Part 1–10 &amp; xuất Word.</li>
+                  <li><b>Bước 5–6 (Studio 10 Parts &amp; Xuất Word):</b> Có thể chạy Auto 1→10 hoặc bấm chọn riêng từng Tab Part (vd: chỉ chạy P1 Word Form, hoặc chỉ chạy P7 Grammar, hoặc chỉ chạy lại riêng từng Image Prompt ở P6/P7/P8/P10) rồi bấm <b>📄 Xuất Word FULL</b>.</li>
+                </ul>
+              </div>
+            </details>
+            <details class="guide-acc">
+              <summary>5️⃣ Quy Trình Soạn Bài Ôn Tập (Chế Độ 2)</summary>
+              <div class="guide-body">
+                <ul>
+                  <li>Chuyển sang tab <b>📝 2. SOẠN BÀI ÔN TẬP</b> ở ngay đầu trang.</li>
+                  <li>Chọn Khối lớp + đặt tên đợt ôn (vd: <code>ON_TAP_GIUA_KY_1</code>). Kéo thả 1 loạt file đề cương/tài liệu để OCR 3 Tầng, hoặc chọn kế thừa nguồn OCR của 1 bài đã có sẵn trên Drive, hoặc để trống cho AI soạn theo chuẩn SGK.</li>
+                  <li>Tick chọn các chuyên đề muốn soạn trong 8 chuyên đề (Phát âm &amp; Trọng âm, Word Form, Từ vựng, Giới từ, Ngữ pháp &amp; Biến đổi câu, Đọc hiểu, Viết câu, Đề thi thử 40 câu).</li>
+                  <li>Bấm <b>🚀 AI Biên Soạn Bộ Ôn Tập</b> → xem trước/chỉnh sửa từng chuyên đề → bấm <b>📄 Xuất 2 File Word Ôn Tập</b> (Bản Học Sinh sạch + Bản Giáo Viên kèm đáp án &amp; giải thích).</li>
+                </ul>
+              </div>
+            </details>
+            <details class="guide-acc">
+              <summary>6️⃣ Nút ♻️ Resume, 🗑️ Xóa All, Phím Tắt &amp; Tự Cập Nhật 1-Click PC/Mobile</summary>
+              <div class="guide-body">
+                <ul>
+                  <li><b>♻️ Resume:</b> Quét toàn bộ thư mục Drive 2027, tự nhận diện các mẻ OCR/danh sách/Parts đã làm xong để chạy nối tiếp phần thiếu.</li>
+                  <li><b>🗑️ Xóa All (Tab 3 Cài Đặt):</b> 1 chạm đưa các thư mục bài cũ vào Thùng rác Drive, xóa bộ nhớ đệm ảnh IndexedDB và làm sạch toàn bộ giao diện (giữ nguyên API Key &amp; link kết nối, hoặc chọn Xóa Trắng 100%).</li>
+                  <li><b>Phím tắt nhanh:</b> <code>ESC</code> đóng Cài Đặt • <code>Alt + ← / →</code> chuyển trang Bàn So Sánh OCR • <code>Ctrl + Shift + D</code> kiểm tra trùng &amp; MUST*.</li>
+                  <li><b>Cập nhật 1-Click PC &amp; Điện thoại:</b> Chỉ cần bấm đúp <code>1_CLICK_DAY_LEN_GITHUB.bat</code> trên máy tính → sau 20 giây, cả PC và Điện thoại tự động tải bản mới và hiện bảng <b>Có Gì Mới</b>.</li>
+                </ul>
+              </div>
+            </details>
+          </div>
         </div>
       </div>
-      <div style="margin-top:8px;padding-top:8px;border-top:1px dashed #cbd5e1;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11.5px;">
-        <label style="margin:0;white-space:nowrap;color:#1e3a8a;">🏷️ Header Bản Học Sinh (Tên Thầy / Lớp):</label>
-        <input type="text" id="studentHeaderInput" value="Thầy Tiến • Lớp Tiếng Anh" placeholder="Ví dụ: Thầy Tiến • Lớp 9B" oninput="saveStudentHeaderTitle(this.value)" style="max-width:300px;font-weight:700;color:#0f172a;">
-        <span style="background:#ecfdf5;color:#065f46;border:1px solid #10b981;padding:3px 9px;border-radius:6px;font-weight:700;font-size:11px;">📄 Footer Bản Học Sinh: Tự động in SỐ TRANG căn giữa (trường PAGE chuẩn Word)</span>
+    </div>
+  </div>
+
+  <!-- POPUP TỰ ĐỘNG HIỂN THỊ "CÓ GÌ MỚI" SAU KHI AUTO-UPDATE -->
+  <div class="modal-backdrop-v4" id="whatsNewModalBackdrop" onclick="if(event.target===this) closeWhatsNewModal()">
+    <div class="whatsnew-box">
+      <div style="background:#0f172a;color:#fff;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <strong style="font-size:15px;color:#fde047;" id="whatsNewModalTitle">🎉 ĐÃ CẬP NHẬT LÊN PHIÊN BẢN MỚI!</strong>
+          <div style="font-size:11px;color:#94a3b8;margin-top:2px;" id="whatsNewModalTime"></div>
+        </div>
+        <button type="button" class="btn btn-dark btn-sm" onclick="closeWhatsNewModal()">✖</button>
+      </div>
+      <div style="padding:14px 16px;">
+        <div style="font-size:12.5px;font-weight:800;color:#1e3a8a;">✨ Những nâng cấp nổi bật trong bản này:</div>
+        <ul class="whatsnew-list" id="whatsNewModalList"></ul>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
+          <button type="button" class="btn btn-purple btn-sm" onclick="closeWhatsNewModal();openSettingsModal('guide')">📖 Xem Cẩm Nang A–Z</button>
+          <button type="button" class="btn btn-success btn-sm" onclick="closeWhatsNewModal()">✅ Đã Hiểu — Bắt Đầu Ngay</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- GÓC NHẬT KÝ HỢP NHẤT (APP + NOTEBOOKLM + SERVER) — COPY 1 CHẠM ĐỂ CHẨN ĐOÁN -->
-  <div class="panel panel-dark" id="sysLogPanel" style="display:none;padding:11px 14px;border-color:#38bdf8;">
-    <div class="row-between">
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <strong style="color:#38bdf8;font-size:13px;">🧾 NHẬT KÝ HỆ THỐNG HỢP NHẤT (APP + NOTEBOOKLM + SERVER)</strong>
-        <span id="sysLogSummaryBadge" style="font-size:11px;color:#94a3b8;">0 dòng</span>
-      </div>
-      <div style="display:flex;gap:5px;flex-wrap:wrap;">
-        <button type="button" class="btn btn-primary btn-sm" onclick="setSysLogFilter('all')">Tất cả</button>
-        <button type="button" class="btn btn-danger btn-sm" onclick="setSysLogFilter('err')">⚠️ Chỉ Lỗi</button>
-        <button type="button" class="btn btn-purple btn-sm" onclick="setSysLogFilter('nlm')">🤖 NLM</button>
-        <button type="button" class="btn btn-warn btn-sm" onclick="setSysLogFilter('ocr')">✂️ OCR</button>
-        <button type="button" class="btn btn-success btn-sm" onclick="copyFullDiagnosticLog()">📋 Copy Full Log + Snapshot (Paste cho AI)</button>
-        <button type="button" class="btn btn-dark btn-sm" onclick="clearAllSysLogsUI()">🧹 Xóa Log</button>
-      </div>
-    </div>
-    <div class="syslog-box" id="sysLogConsoleBox">Chưa có sự kiện nào được ghi nhận.</div>
-  </div>
-
+  <!-- ================= KHỐI CHẾ ĐỘ 1: SOẠN BÀI MỚI ================= -->
+  <div id="modeNewLessonWrap">
   <!-- GIAI ĐOẠN 2: CHỌN KHỐI LỚP & NẠP 7 NGUỒN -->
   <div class="panel" id="step12Panel">
     <div class="row-between">
       <div>
-        <h2>🎯 BƯỚC 1–2: CHỌN KHỐI LỚP & NẠP 7 NGUỒN (HYBRID OCR ➔ NGĂN 0B)</h2>
-        <div style="font-size:12px;color:#475569;">Đẩy xong vào 0B, các Acc NotebookLM đang mở ở trạng thái 🟢 READY sẽ tự động chia nhau nhận việc song song!</div>
+        <h2>📘 BƯỚC 1–2: CHỌN KHỐI LỚP &amp; NẠP NGUỒN (OCR 3 TẦNG ➔ NGĂN 0B)</h2>
+        <div style="font-size:12px;color:#475569;">Không bắt buộc nạp đủ 7 ô — nạp file nguồn chính (hoặc chỉ riêng phần muốn soạn), OCR xong hệ thống chạy thẳng bằng 18 API Key Gemini (Zero-NLM).</div>
       </div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <button class="btn btn-purple btn-sm" onclick="loadCumulativeFromSheets()">📥 Nạp Kho DONE_VOCAB & OLD_STORY Cũ</button>
@@ -412,14 +662,10 @@
     </div>
     <input type="file" id="bulkFileInput" multiple accept=".pdf,.docx,.txt,.png,.jpg,.jpeg,.webp" style="display:none;" onchange="handleBulkFiles(this.files)">
 
-    <div class="row-between" style="margin-top:6px;font-size:11px;color:#334155;background:#f8fafc;padding:5px 9px;border-radius:7px;border:1px solid #cbd5e1;">
+    <div class="row-between" style="margin-top:6px;font-size:11.5px;color:#334155;background:#f8fafc;padding:6px 10px;border-radius:7px;border:1px solid #cbd5e1;">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-        <span>✂️ Chia mẻ OCR: <input type="number" id="chunkPagesInput" value="15" min="5" max="15" onchange="onChunkSizeChanged()" style="width:44px;padding:1px 4px;display:inline-block;font-weight:800;"> tr/mẻ (tối đa 15)</span>
-        <label style="margin:0;font-size:11px;display:inline-flex;align-items:center;gap:4px;cursor:pointer;" title="Phân loại bảo thủ: tự đẩy trang scan, bảng biểu, hình ảnh và đề phát âm có gạch chân sang Vision AI"><input type="checkbox" id="forceOcrAllImagesChk" checked> 🔍 OCR Thông Minh (Bảng &amp; Gạch Chân)</label>
-        <label style="margin:0;font-size:11px;display:inline-flex;align-items:center;gap:4px;cursor:pointer;" title="Khử bóng râm và tăng nét dịu ảnh chụp điện thoại, bảo toàn 100% nét gạch chân mảnh"><input type="checkbox" id="enhanceHandPhotoChk" checked> 📷 Tăng nét ảnh chụp</label>
-        <label style="margin:0;font-size:11px;display:inline-flex;align-items:center;gap:4px;cursor:pointer;" title="Tự tìm rãnh gáy sách ở ảnh chụp mở 2 trang để cắt đôi Trái/Phải"><input type="checkbox" id="autoSplitSpreadChk" checked> 📖 Tự tách trang đôi</label>
-        <label style="margin:0;font-size:11px;display:inline-flex;align-items:center;gap:4px;cursor:pointer;" title="Tự động mở Bàn So Sánh Trực Quan Zero-Lag ngay khi chạy xong OCR"><input type="checkbox" id="autoOpenReviewAfterOcrChk"> 🔎 Tự mở So Sánh sau OCR</label>
-        <span id="slotBadge_1" style="font-weight:800;color:#d97706;">Chưa nạp</span>
+        <span id="slotBadge_1" style="font-weight:800;color:#d97706;">Chưa nạp nguồn chính</span>
+        <span style="font-size:11px;color:#64748b;">(Tùy chỉnh chia mẻ ≤15tr &amp; bộ lọc OCR nằm trong <b>⚙️ Cài Đặt ➔ Hệ Thống</b>)</span>
       </div>
       <div style="display:flex;gap:5px;flex-wrap:wrap;">
         <button type="button" class="btn btn-primary btn-sm" onclick="openOcrReviewDeskForCurrentGrade()">🔎 Mở Bàn So Sánh OCR</button>
@@ -477,15 +723,26 @@
       <div class="row-between">
         <div>
           <strong id="pipelineStatusTitle" style="color:#fde047;font-size:13px;">⚡ Sẵn sàng: Chọn Khối Lớp, nạp nguồn rồi bấm Khởi Chạy</strong>
-          <div id="pipelineStatusSub" style="font-size:11.5px;color:#cbd5e1;">Cắt PDF ➔ Hybrid OCR ➔ Lưu 0B ➔ Acc NotebookLM tự động nhận việc & bóc 3 danh sách vào 1A</div>
+          <div id="pipelineStatusSub" style="font-size:11.5px;color:#cbd5e1;">OCR 3 Tầng ≤15tr/mẻ ➔ Lưu Checkpoint 0B ➔ Chạy thẳng 18 Key Gemini AI (Không dùng NotebookLM)</div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button class="btn btn-warn" id="btnResumeChunk" onclick="startStage2Pipeline(true)">♻️ Resume Phần Thiếu</button>
-          <button class="btn btn-success" id="btnStartPipeline" style="padding:8px 15px;font-size:12.5px;" onclick="startStage2Pipeline(false)">🚀 BẮT ĐẦU CẮT PDF, OCR & ĐẨY SANG NLM</button>
+          <button class="btn btn-success" id="btnStartPipeline" style="padding:8px 15px;font-size:12.5px;" onclick="startStage2Pipeline(false)">🚀 BẮT ĐẦU OCR 3 TẦNG &amp; LƯU DRIVE</button>
         </div>
       </div>
       <div class="progress-wrap"><div class="progress-fill" id="ocrProgressFill"></div></div>
-      <div class="ocr-live-key-bar" id="ocrLiveKeyBar">🔑 Đang khởi tạo bảng giám sát 18 API Key thời gian thực...</div>
+      <div class="ocr-live-key-bar" id="ocrLiveKeyBar">🔑 Mở ⚙️ Cài Đặt để nạp dàn API Key (AQ. / AIza)</div>
+    </div>
+
+    <!-- THANH BÓC TÁCH TRỰC TIẾP BẰNG GEMINI AI (ZERO-NLM — CHỌN LẺ TỪNG PHẦN HOẶC FULL 3 LIST) -->
+    <div class="direct-ai-bar" id="directAiExtractBar">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;">
+        <strong style="color:#065f46;">⚡ BÓC DANH SÁCH TRỰC TIẾP (ZERO-NLM):</strong>
+        <label style="margin:0;display:inline-flex;align-items:center;gap:4px;cursor:pointer;"><input type="checkbox" id="chkDirectWf" checked> 1️⃣ Word Form</label>
+        <label style="margin:0;display:inline-flex;align-items:center;gap:4px;cursor:pointer;"><input type="checkbox" id="chkDirectPrep" checked> 2️⃣ Prep &amp; Phr.V</label>
+        <label style="margin:0;display:inline-flex;align-items:center;gap:4px;cursor:pointer;"><input type="checkbox" id="chkDirectVocab" checked> 3️⃣ Vocabulary</label>
+      </div>
+      <button type="button" class="btn btn-success" id="btnRunDirectAi1A" onclick="runDirectAiExtractionV4()">⚡ AI BÓC CÁC PHẦN ĐÃ CHỌN ➔ BƯỚC 4</button>
     </div>
   </div>
 
@@ -499,7 +756,7 @@
       <div style="display:flex;gap:5px;flex-wrap:wrap;">
         <button type="button" class="btn btn-primary btn-sm" onclick="reloadOcrReviewDeskFromDrive()">🔄 Tải lại từ Drive</button>
         <button type="button" class="btn btn-success btn-sm" id="btnOcrRevSaveAll" onclick="saveAllDirtyOcrPagesToDrive()">💾 Lưu tất cả trang đã sửa (<span id="ocrRevDirtyCount">0</span>)</button>
-        <button type="button" class="btn btn-purple btn-sm" onclick="pushReviewedOcrToNlm()" title="Cập nhật xong OCR và yêu cầu NotebookLM nạp lại nguồn mới nhất để lọc lại 3 danh sách">🚀 Lưu &amp; Đẩy lại NLM</button>
+        <button type="button" class="btn btn-purple btn-sm" onclick="pushReviewedOcrToDirectAi()" title="Lưu xong bản OCR đã sửa và gọi ngay Gemini AI bóc lại danh sách">⚡ Lưu &amp; Bóc Lại Bằng AI</button>
         <button type="button" class="btn btn-dark btn-sm" onclick="closeOcrReviewDesk()">✖ Đóng</button>
       </div>
     </div>
@@ -584,14 +841,14 @@
 <!-- BƯỚC 3: TIẾN TRÌNH XỬ LÝ TỰ ĐỘNG TRỰC QUAN -->
   <div class="panel panel-dark" id="step3TrackerPanel">
     <div class="row-between">
-      <strong style="color:#38bdf8;font-size:13.5px;">📡 BƯỚC 3 — TIẾN TRÌNH XỬ LÝ TỰ ĐỘNG (LIVE TRACKER: OCR ➔ NLM ➔ DUYỆT ➔ 10 PARTS ➔ WORD)</strong>
+      <strong style="color:#38bdf8;font-size:13.5px;">📡 BƯỚC 3 — BẢNG THEO DÕI CÁC BÀI (OCR ➔ AI 3 LIST ➔ DUYỆT ➔ 10 PARTS ➔ WORD)</strong>
       <span id="pollClockLabel" style="font-size:11px;color:#94a3b8;">Đang đồng bộ...</span>
     </div>
     <div class="table-scroll-x"><table class="monitor">
       <thead>
         <tr>
           <th>Unit / Lớp</th>
-          <th>Acc NLM</th>
+          <th>Động Cơ AI</th>
           <th>Chuỗi Mốc Hoàn Thành Trực Quan</th>
           <th>Trạng Thái Hiện Tại</th>
           <th>Thao Tác</th>
@@ -607,7 +864,7 @@
   <div class="panel" id="curationStationPanel">
     <div class="row-between" style="padding-bottom:10px;border-bottom:1.5px solid #e2e8f0;">
       <div>
-        <h2>📋 BƯỚC 4 — TRẠM DUYỆT 3 DANH SÁCH (AUTO ĐỔ TỪ NLM • CHỈNH SỬA LẦN CUỐI)</h2>
+        <h2>📋 BƯỚC 4 — TRẠM DUYỆT 3 DANH SÁCH (AUTO TỪ GEMINI AI • CHỈNH SỬA LẦN CUỐI)</h2>
         <div id="curationActiveBanner" style="font-size:12px;color:#475569;margin-top:2px;">
           Khi NotebookLM bóc xong đủ 3 danh sách, dữ liệu sẽ tự động làm sạch và đổ thẳng vào đây để bạn kiểm tra lần cuối.
         </div>
@@ -820,14 +1077,104 @@
 
     <div id="stage5WordExportBox" style="display:none;margin-top:10px;padding:10px 14px;border-radius:9px;background:#ecfdf5;border:1.5px solid #10b981;font-size:12.5px;font-weight:700;color:#065f46;"></div>
   </div>
+  </div><!-- END #modeNewLessonWrap -->
+
+  <!-- ================= KHỐI CHẾ ĐỘ 2: SOẠN BÀI ÔN TẬP (ĐỀ CƯƠNG & BỘ ĐỀ KIỂM TRA) ================= -->
+  <div id="modeReviewWrap" style="display:none;">
+    <div class="panel" id="reviewSetupPanel" style="border-top:5px solid #7c3aed;">
+      <div class="row-between">
+        <div>
+          <h2 style="color:#5b21b6;">📝 CHẾ ĐỘ 2 — SOẠN BÀI ÔN TẬP (ĐỀ CƯƠNG GIỮA KỲ / CUỐI KỲ / TUYỂN SINH 10)</h2>
+          <div style="font-size:12px;color:#475569;margin-top:2px;">Nạp 1 loạt file đề/tài liệu để OCR 3 Tầng (hoặc chọn nguồn OCR có sẵn) ➔ Tick đúng chuyên đề muốn soạn hôm nay ➔ Xuất Word 2 bản Học Sinh &amp; Giáo Viên.</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <label style="margin:0;">🎓 Khối:</label>
+          <select id="revGradeSelect" class="grade-bind-sel" style="padding:5px 9px;font-size:12px;" onchange="onReviewGradeChanged()">
+            <option value="L6">🟢 Lớp 6</option>
+            <option value="L7">🔵 Lớp 7</option>
+            <option value="L8" selected>🟣 Lớp 8</option>
+            <option value="L9">🟠 Lớp 9 / Tuyển sinh 10</option>
+          </select>
+          <label style="margin:0;">🏷️ Tên đợt ôn:</label>
+          <input type="text" id="revTitleInput" value="ON_TAP_GIUA_KY_1" style="width:190px;font-weight:800;color:#5b21b6;">
+          <button type="button" class="btn btn-dark btn-sm" onclick="loadReviewStateFromDriveUI()">🔄 Tải lại từ Drive</button>
+        </div>
+      </div>
+
+      <div style="margin-top:11px;padding:11px 13px;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:10px;">
+        <div class="row-between" style="margin-bottom:7px;">
+          <strong style="font-size:13px;color:#0f172a;">1️⃣ NẠP TÀI LIỆU NGUỒN ÔN TẬP (Tùy chọn — thả nhiều file PDF/DOCX/Ảnh, kế thừa bài đã OCR, hoặc dán text)</strong>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <select id="revLinkedJobSelect" class="grade-bind-sel" style="padding:4px 8px;font-size:11.5px;">
+              <option value="">— Không dùng nguồn OCR bài cũ (Dùng file thả bên dưới / Chuẩn SGK) —</option>
+            </select>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openReviewOcrDeskUI()">🔎 Mở Bàn So Sánh OCR</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="clearReviewFilesUI()">🧹 Xóa file ôn tập</button>
+          </div>
+        </div>
+        <div class="bulk-drop" id="revBulkDropZone" style="border-color:#7c3aed;background:#f5f3ff;color:#5b21b6;margin-top:4px;" onclick="document.getElementById('revFileInput').click()" ondragover="onZoneDragOver(event,'revBulkDropZone')" ondragleave="onZoneDragLeave('revBulkDropZone')" ondrop="onReviewBulkDrop(event)">
+          📥 THẢ 1 HOẶC NHIỀU FILE ÔN TẬP VÀO ĐÂY (PDF, DOCX, TXT, ẢNH CHỤP ĐỀ THI) — Tự chạy OCR 3 Tầng ≤ 15 trang/mẻ
+        </div>
+        <input type="file" id="revFileInput" multiple accept=".pdf,.docx,.txt,.png,.jpg,.jpeg,.webp" style="display:none;" onchange="handleReviewFiles(this.files)">
+        <div id="revFilesPlanBox" style="display:none;margin-top:7px;padding:7px 10px;background:#fff;border:1px solid #c4b5fd;border-radius:7px;font-size:11.5px;color:#5b21b6;"></div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;">
+          <button type="button" class="btn btn-purple btn-sm" id="btnRunReviewOcr" onclick="runReviewOcrPipelineUI()">✂️ Chạy OCR 3 Tầng Cho File Ôn Tập</button>
+          <span id="revOcrStatusTag" style="font-size:11.5px;font-weight:700;color:#475569;">Chưa nạp file ôn tập (hoặc có thể cho AI soạn thẳng theo SGK).</span>
+        </div>
+        <textarea id="revInlineSourceBox" style="margin-top:8px;height:66px;" placeholder="(Tùy chọn) Dán nhanh danh sách từ vựng / cấu trúc / trích đoạn đề cương cần bám sát..."></textarea>
+      </div>
+
+      <div style="margin-top:12px;">
+        <div class="row-between">
+          <strong style="font-size:13px;color:#0f172a;">2️⃣ TICK CHỌN CHUYÊN ĐỀ MUỐN SOẠN HÔM NAY (Chạy lẻ 1 chuyên đề hay Full 8 chuyên đề đều được):</strong>
+          <div style="display:flex;gap:5px;">
+            <button type="button" class="btn btn-dark btn-sm" onclick="setAllReviewModulesChecked(true)">☑️ Chọn Hết</button>
+            <button type="button" class="btn btn-dark btn-sm" onclick="setAllReviewModulesChecked(false)">☐ Bỏ Hết</button>
+          </div>
+        </div>
+        <div class="review-mod-grid" id="reviewModulesGrid"></div>
+      </div>
+
+      <div style="margin-top:10px;">
+        <label>💬 Yêu cầu riêng của Thầy cho đợt ôn tập này (tùy chọn):</label>
+        <input type="text" id="revExtraInstructionInput" placeholder="Ví dụ: Tập trung Unit 4–5–6 Global Success, tăng cường bẫy thi tuyển sinh 10 TP.HCM, ưu tiên câu ngắn dễ in 2 cột...">
+      </div>
+
+      <div style="margin-top:11px;padding:10px 14px;background:#0f172a;color:#fff;border-radius:10px;" class="row-between">
+        <div>
+          <strong id="revLiveStatusText" style="color:#fde047;font-size:13px;">⚡ Sẵn sàng biên soạn Bộ Ôn Tập (Xoay 18 API Key AQ. &amp; AIza)</strong>
+          <div id="revLiveStatusSub" style="font-size:11.5px;color:#cbd5e1;">Mỗi chuyên đề tự tách rành mạch: Phần Học Sinh sạch 100% + Phần Đáp Án &amp; Giải Thích chi tiết.</div>
+        </div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-success" id="btnRunReviewSelected" onclick="runSelectedReviewModulesUI()">🚀 AI BIÊN SOẠN CHUYÊN ĐỀ ĐÃ CHỌN</button>
+          <button type="button" class="btn btn-purple" id="btnExportReviewWord" onclick="exportReviewWordDocxUI()">📄 XUẤT WORD ÔN TẬP (HS + GV)</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="reviewWorkspacePanel" style="border-top:4px solid #059669;">
+      <div class="row-between" style="margin-bottom:8px;">
+        <strong id="revEditorTitle" style="font-size:13.5px;color:#065f46;">📝 Nội dung chuyên đề đang chọn</strong>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-purple btn-sm" id="btnToggleRevPreview" onclick="toggleReviewRichPreview()">👁️ Xem Trước (Có gạch chân &lt;u&gt;)</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="runSingleReviewModuleUI(reviewState.selectedMod)">↻ Soạn Lại Chuyên Đề Này</button>
+          <button type="button" class="btn btn-dark btn-sm" onclick="copyCurrentReviewModuleText()">📋 Copy Chuyên Đề Này</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;" id="revModuleTabsBar"></div>
+      <textarea id="revModuleEditor" class="part-editor-box" style="height:320px;" oninput="reviewState.modulesData[reviewState.selectedMod]=this.value;renderReviewModulesUI();" placeholder="Chọn 1 chuyên đề rồi bấm 🚀 AI Biên Soạn..."></textarea>
+      <div id="revModuleRichPreview" class="ocr-rev-preview" style="display:none;max-height:460px;"></div>
+      <div id="revWordExportBox" style="display:none;margin-top:10px;padding:10px 14px;border-radius:9px;background:#ecfdf5;border:1.5px solid #10b981;font-size:12.5px;font-weight:700;color:#065f46;"></div>
+    </div>
+  </div><!-- END #modeReviewWrap -->
 </div>
 <!-- THANH ĐIỀU HƯỚNG NHANH CHO ĐIỆN THOẠI (375×794) -->
 <nav class="mobile-quick-nav" id="mobileQuickNav" aria-label="Điều hướng nhanh di động">
-  <button type="button" onclick="scrollToSection('step12Panel')">📥 Nạp</button>
+  <button type="button" onclick="switchAppMainMode('new')">📘 Bài Mới</button>
+  <button type="button" onclick="switchAppMainMode('review')">📝 Ôn Tập</button>
   <button type="button" onclick="openOcrReviewDeskForCurrentGrade()">🔎 So Sánh</button>
-  <button type="button" onclick="scrollToSection('step3TrackerPanel')">📡 Theo Dõi</button>
-  <button type="button" onclick="scrollToSection('curationStationPanel')">📋 Duyệt</button>
-  <button type="button" onclick="scrollToSection('stage5StudioPanel')">⚡ 10P</button>
+  <button type="button" onclick="openSettingsModal('guide')">📖 Cẩm Nang</button>
+  <button type="button" onclick="openSettingsModal('keys')">⚙️ Cài Đặt</button>
 </nav>
 
 <script>
@@ -906,42 +1253,85 @@ let selectedPdfFile = null;
     6: '📥 Kéo thả <b>OLD STORY</b>',
     7: '📥 Kéo thả <b>PHONETICS</b>'
   };
-  const ELT_APP_VERSION = '3.0.0-FINAL';
+  const ELT_APP_VERSION = '4.0.0';
   let eltDetectedNewVersion = '';
+
+  const DEFAULT_V4_CHANGELOG = [
+    '🚀 Chạy 100% Zero-NotebookLM: Dùng thẳng 18+ Gemini API Keys (hỗ trợ đầy đủ cả Key mới AQ. và AIza) để OCR & bóc danh sách.',
+    '📘📝 Phân chia rõ 2 Chế Độ: (1) SOẠN BÀI MỚI (cho phép làm lẻ từng phần hoặc Full) & (2) SOẠN BÀI ÔN TẬP (8 chuyên đề + xuất Word Học Sinh/Giáo Viên).',
+    '⚙️ Gom toàn bộ phần kỹ thuật (API Keys, GAS/Drive, Nhật ký, Xóa All, Cập nhật, Cẩm Nang Full A–Z) vào 1 nút ⚙️ Cài Đặt gọn gàng, dễ mở rộng.',
+    '🧹 Khắc phục triệt để lỗi dính dữ liệu thư mục cũ & bổ sung nút 🗑️ XÓA ALL (Clean Slate) dọn sạch 100% chỉ 1 chạm.',
+    '✨ Auto-Updater tức thì: Tự động cập nhật ngay khi có bản mới trên GitHub/Vercel & tự hiện bảng thông báo Có Gì Mới (What\'s New).'
+  ];
+
+  function renderChangelogIntoSettings(ver, updatedAtVN, changelogArr) {
+    const lbl = document.getElementById('stCurVersionLabel');
+    if (lbl) lbl.innerText = 'V' + (ver || ELT_APP_VERSION);
+    const meta = document.getElementById('stCurBuildMeta');
+    if (meta && updatedAtVN) meta.innerText = 'Cập nhật gần nhất (Giờ VN): ' + updatedAtVN + ' • Tự động kiểm tra bản mới mỗi 30 giây & tự tải lại khi rảnh.';
+    const ul = document.getElementById('settingsChangelogList');
+    const items = (Array.isArray(changelogArr) && changelogArr.length) ? changelogArr : DEFAULT_V4_CHANGELOG;
+    if (ul) ul.innerHTML = items.map(x => '<li>' + escCurHtml(x) + '</li>').join('');
+  }
+
+  function showWhatsNewModal(ver, updatedAtVN, changelogArr) {
+    const bk = document.getElementById('whatsNewModalBackdrop');
+    const ttl = document.getElementById('whatsNewModalTitle');
+    const tm = document.getElementById('whatsNewModalTime');
+    const ul = document.getElementById('whatsNewModalList');
+    const items = (Array.isArray(changelogArr) && changelogArr.length) ? changelogArr : DEFAULT_V4_CHANGELOG;
+    if (ttl) ttl.innerText = '🎉 ĐÃ TỰ ĐỘNG CẬP NHẬT LÊN PHIÊN BẢN V' + (ver || ELT_APP_VERSION) + '!';
+    if (tm) tm.innerText = updatedAtVN ? ('Bản phát hành lúc: ' + updatedAtVN + ' (Giờ Việt Nam)') : 'Bản cập nhật mới nhất từ GitHub/Vercel';
+    if (ul) ul.innerHTML = items.map(x => '<li>' + escCurHtml(x) + '</li>').join('');
+    if (bk) bk.classList.add('open');
+  }
+  function closeWhatsNewModal() {
+    document.getElementById('whatsNewModalBackdrop')?.classList.remove('open');
+  }
 
   async function checkAppVersionUpdateNow(isManual) {
     try {
       const resp = await fetch('./version.json?t=' + Date.now(), { cache: 'no-store' });
       if (!resp.ok) return;
       const data = await resp.json();
-      const remoteVer = String(data.version || '').trim();
+      const remoteVer = String(data.version || ELT_APP_VERSION).trim();
       const remoteBuild = String(data.buildId || '').trim();
       const remoteSig = remoteVer + (remoteBuild ? ('#' + remoteBuild) : '');
+      const changelogArr = Array.isArray(data.changelog) && data.changelog.length ? data.changelog : (data.note ? [data.note] : DEFAULT_V4_CHANGELOG);
+      renderChangelogIntoSettings(remoteVer, data.updatedAtVN || '', changelogArr);
+
       const localBootSig = window.__ELT_BOOT_SIG || '';
       if (!window.__ELT_BOOT_SIG) {
         window.__ELT_BOOT_SIG = remoteSig || ELT_APP_VERSION;
         const badge = document.getElementById('appVersionBadge');
-        if (badge && remoteVer) badge.innerText = 'V' + remoteVer;
-        if (isManual) showToast('✅ Bạn đang chạy bản mới nhất: <b>V' + (remoteVer || ELT_APP_VERSION) + '</b>!', 'success');
+        if (badge) badge.innerText = 'V' + remoteVer;
+        const lastSeenSig = SafeStorage.get('elt_v4_last_seen_sig', '');
+        if (lastSeenSig !== remoteSig) {
+          SafeStorage.set('elt_v4_last_seen_sig', remoteSig);
+          showWhatsNewModal(remoteVer, data.updatedAtVN || '', changelogArr);
+        }
+        if (isManual) showToast('✅ Bạn đang ở phiên bản mới nhất: <b>V' + remoteVer + '</b>!', 'success');
         return;
       }
+
       if (remoteSig && remoteSig !== localBootSig) {
         eltDetectedNewVersion = remoteVer || remoteSig;
-        const isBusyNow = Boolean(isPipelineRunning || stage5AutoRunning || (ocrTaskQueue && ocrTaskQueue.length > 0));
+        const isBusyNow = Boolean(isPipelineRunning || stage5AutoRunning || reviewState.running || (ocrTaskQueue && ocrTaskQueue.length > 0));
         const banner = document.getElementById('autoUpdateBanner');
         const msgEl = document.getElementById('autoUpdateBannerMsg');
-        const note = data.note ? (' — ' + data.note) : '';
-        if (msgEl) msgEl.innerHTML = '🚀 Đã có bản cập nhật mới <b>V' + (remoteVer || ELT_APP_VERSION) + '</b>' + note + (isBusyNow ? ' (Đang chạy dở việc — bấm cập nhật sau khi xong!)' : '');
+        const firstNote = changelogArr[0] || data.note || '';
+        if (msgEl) msgEl.innerHTML = '🚀 Có bản mới <b>V' + remoteVer + '</b>: ' + escCurHtml(firstNote) + (isBusyNow ? ' (Đang chạy dở việc — bấm cập nhật ngay khi xong!)' : '');
         if (banner) banner.style.display = 'flex';
-        if (!isBusyNow && !isManual && data.autoReloadWhenIdle !== false) {
-          showToast('🔄 Tự động cập nhật lên bản mới <b>V' + remoteVer + '</b> sau 2 giây...', 'info');
-          setTimeout(() => applyAppHardReloadNow(), 2000);
+        if (!isBusyNow && data.autoReloadWhenIdle !== false) {
+          showToast('🔄 Phát hiện bản mới <b>V' + remoteVer + '</b> — đang tự động cập nhật ngay lập tức...', 'success');
+          setTimeout(() => applyAppHardReloadNow(), 900);
         }
       } else if (isManual) {
-        showToast('✅ Đã kiểm tra GitHub/Vercel: Đang ở bản mới nhất <b>V' + (remoteVer || ELT_APP_VERSION) + '</b>!', 'success');
+        showToast('✅ Đã kiểm tra GitHub/Vercel: Đang ở bản mới nhất <b>V' + remoteVer + '</b>!', 'success');
       }
     } catch (e) {
-      if (isManual) showToast('ℹ️ Chế độ chạy file nội bộ (chưa deploy Vercel) — phiên bản hiện tại: V' + ELT_APP_VERSION, 'info');
+      renderChangelogIntoSettings(ELT_APP_VERSION, '', DEFAULT_V4_CHANGELOG);
+      if (isManual) showToast('ℹ️ Chế độ chạy nội bộ — phiên bản hiện tại: V' + ELT_APP_VERSION, 'info');
     }
   }
 
@@ -1034,7 +1424,18 @@ let selectedPdfFile = null;
     SafeStorage.set('elt_v2_sticky_hidden', willHide ? '1' : '0');
   }
   function saveWebhookUrl(v) { SafeStorage.set('elt_v2_webhook', (v || '').trim()); }
-  function saveDriveUrl(v) { SafeStorage.set('elt_v2_drive', (v || '').trim()); }
+  function cleanDriveFolderUrlInput(raw) {
+    const s = String(raw || '').trim();
+    const matches = s.match(/https?:\/\/drive\.google\.com\/drive\/(?:u\/\d+\/)?folders\/[A-Za-z0-9_-]{15,}[^\s"']*/gi);
+    if (matches && matches.length) return matches[matches.length - 1];
+    return s;
+  }
+  function saveDriveUrl(v) {
+    const clean = cleanDriveFolderUrlInput(v);
+    const inp = document.getElementById('driveFolderUrlInput');
+    if (inp && clean !== v) inp.value = clean;
+    SafeStorage.set('elt_v4_drive', clean);
+  }
   function saveStudentHeaderTitle(v) { SafeStorage.set('elt_v3_student_header', (v || '').trim()); }
 
   const keyCooldownUntilMap = {};
@@ -1084,7 +1485,7 @@ let selectedPdfFile = null;
   // 3. GIAI ĐOẠN 1 — API KEYS & NLM HEALTH CHECK
   // =========================================================================================
   function extractValidApiKeys(raw) {
-    return [...new Set((String(raw || '').match(/(?:AQ\.[A-Za-z0-9_-]{20,}|AIza[A-Za-z0-9_-]{20,})/g) || []))];
+    return [...new Set((String(raw || '').match(/(?:AQ\.[A-Za-z0-9_.-]{20,}|AIza[A-Za-z0-9_-]{20,})/g) || []).map(k => k.replace(/[.,;:]+$/, '')))];
   }
   function cleanApiKeysInput() {
     const ta = document.getElementById('apiKeysInput');
@@ -1257,7 +1658,7 @@ function parseNlmAccountsUI() {
         url: u
       };
     });
-    document.getElementById('accCountBadge').innerText = nlmAccountsState.length;
+    const _accB = document.getElementById('accCountBadge'); if (_accB) _accB.innerText = '0';
     renderNlmChips();
   }
   function findHeartbeatForAccount(acc) {
@@ -1394,24 +1795,39 @@ function buildGradeBindSelectHtml(workerKey, nbId) {
     } catch (e) { showToast('❌ ' + e.message, 'error'); }
     finally { if (btn) btn.disabled = false; }
   }
-  async function testBackendHealth() {
+  async function testBackendHealth(isManualClick) {
     const box = document.getElementById('backendStatusBox');
+    const dot = document.getElementById('topGasMiniDot');
+    const drvUrl = cleanDriveFolderUrlInput(document.getElementById('driveFolderUrlInput')?.value || '');
+    if (document.getElementById('driveFolderUrlInput') && drvUrl) document.getElementById('driveFolderUrlInput').value = drvUrl;
     try {
-      const res = await callBackend({ action:'healthCheck', driveFolderUrl:document.getElementById('driveFolderUrlInput')?.value || '' });
+      const res = await callBackend({ action:'healthCheck', driveFolderUrl: drvUrl });
       if (res?.status === 'success') {
         if (res.webAppUrl && /\/exec$/i.test(res.webAppUrl)) {
           const whInp = document.getElementById('webhookUrlInput');
-          if (whInp && whInp.value.trim() !== res.webAppUrl) {
-            whInp.value = res.webAppUrl;
-            saveWebhookUrl(res.webAppUrl);
-          }
+          if (whInp && whInp.value.trim() !== res.webAppUrl) { whInp.value = res.webAppUrl; saveWebhookUrl(res.webAppUrl); }
         }
-        box.innerHTML = '✅ <b>Code.gs V' + res.version + '</b> • ' + (res.driveApiOcrReady ? '<b style="color:#059669;">OCR OK✓</b>' : '<b style="color:#dc2626;">Thiếu Drive API!</b>') +
-          '<br><a href="' + res.rootFolderUrl + '" target="_blank" style="color:#1d4ed8;font-weight:700;">📂 Drive Root↗</a> • <a href="' + res.sheetUrl + '" target="_blank" style="color:#059669;font-weight:700;">📊 Sheets↗</a>';
+        if (res.rootFolderUrl && !drvUrl) {
+          const dInp = document.getElementById('driveFolderUrlInput');
+          if (dInp) { dInp.value = res.rootFolderUrl; saveDriveUrl(res.rootFolderUrl); }
+        }
+        if (dot) dot.innerText = res.driveApiOcrReady ? 'GAS✓' : '⚠️Drive';
+        if (box) {
+          box.innerHTML = '✅ <b>Code.gs V' + res.version + '</b> • ' + (res.driveApiOcrReady ? '<b style="color:#059669;">OCR OK✓</b>' : '<b style="color:#dc2626;">Thiếu Drive API!</b>') +
+            '<br><a href="' + res.rootFolderUrl + '" target="_blank" style="color:#1d4ed8;font-weight:700;">📂 Thư Mục Drive 2027 ↗</a> • <a href="' + res.sheetUrl + '" target="_blank" style="color:#059669;font-weight:700;">📊 Bảng Theo Dõi Sheets ↗</a>';
+        }
+        if (isManualClick) {
+          showToast('✅ Đã kết nối sạch vào Google Apps Script V' + res.version + ' & Drive 2027!', 'success');
+          await fetchDashboardSnapshot();
+        }
         return true;
       }
       throw new Error(res?.message || 'Lỗi kết nối');
-    } catch (e) { if (box) box.innerHTML = '❌ ' + e.message; return false; }
+    } catch (e) {
+      if (dot) dot.innerText = '❌GAS';
+      if (box) box.innerHTML = '❌ ' + escCurHtml(e.message) + '<br><span style="color:#475569;font-size:11px;">(Hãy dán link Web App .../exec ở ô 1 phía trên rồi bấm Test lại!)</span>';
+      return false;
+    }
   }
   async function runFullHealthCheck() {
     showToast('🩺 Đang kiểm tra cả 3 cột...', 'info');
@@ -1633,12 +2049,11 @@ function countLoadedSlotsInWorkspace(ws) {
     if (fltCnt) fltCnt.innerText = String(lanes.length || 1);
 
     if (!lanes.length) {
-      const ws = gradeWorkspaces[currentGrade];
-      const g = GRADE_CONFIGS[currentGrade];
-      const prog = computeJobGranularProgress(null, ws);
-      container.innerHTML = buildSingleLaneHtml(currentGrade + '_' + ws.unitName.toUpperCase().replace(/\s+/g, '_'), g, prog, '');
+      container.style.display = 'none';
+      container.innerHTML = '';
       return;
     }
+    container.style.display = 'flex';
 
     container.innerHTML = lanes.map(item => {
       const g = GRADE_CONFIGS[item.gradeCode] || GRADE_CONFIGS.L6;
@@ -3049,6 +3464,8 @@ async function parseDocxOrderedTextAndImages(arrayBuf) {
 
       if (task.autoOpenReview || suspectPagesTotal > 0) {
         openOcrReviewDesk(jobKey, suspectPagesTotal > 0 ? 'suspect' : 'all');
+      } else if (document.getElementById('autoRunDirectAiAfterOcrChk')?.checked) {
+        await runDirectAiExtractionV4(jobKey);
       }
     } catch (e) {
       ws.localPhase = 'err';
@@ -3653,14 +4070,14 @@ function renderJobsTable() {
 
       return '<tr>' +
         '<td><strong style="color:#fde047;">' + j.jobKey + '</strong>' + driveLink + nlmLink + '<div style="font-size:10.5px;color:#34d399;">' + (j.targetCeiling||'') + '</div></td>' +
-        '<td style="font-size:11px;">' + (j.assignedAccSlot ? ('<span style="color:#6ee7b7;font-weight:700;">' + j.assignedAccSlot + '</span>') : '⏳ Chờ NLM') + '</td>' +
+        '<td style="font-size:11px;"><span style="color:#6ee7b7;font-weight:700;">⚡ Gemini AI</span></td>' +
         '<td>' + milestones + '</td>' +
         '<td style="font-size:11.5px;">' + (j.checkpointDetail || '') + '</td>' +
         '<td style="white-space:nowrap;">' +
           '<button class="btn btn-dark btn-sm" ' + ((ocrDone || (msOcr && msOcr.doneBatches > 0)) ? '' : 'disabled') + ' title="Mở Bàn So Sánh Trực Quan Zero-Lag đối chiếu Ảnh gốc ↔ Văn bản OCR" onclick="openOcrReviewDesk(\'' + j.jobKey + '\', \'all\')">🔎 So Sánh OCR</button> ' +
           '<button class="btn ' + (st === 4 ? 'btn-success' : 'btn-primary') + ' btn-sm" ' + (canCurate ? '' : 'disabled') + ' onclick="loadJobIntoCuration(\'' + j.jobKey + '\', false)">📥 Duyệt</button> ' +
           '<button class="btn btn-purple btn-sm" ' + (lockDone ? '' : 'disabled') + ' onclick="loadJobIntoStage5(\'' + j.jobKey + '\')">⚡ 10 Parts</button> ' +
-          '<button class="btn btn-primary btn-sm" title="Xóa 1A cũ, tạo Smart Radar mới, tự thay nguồn NLM & lọc lại từ đầu" onclick="triggerRerunRadarNlm(\'' + j.jobKey + '\')">🔄 Lọc Lại</button> ' +
+          '<button class="btn btn-primary btn-sm" title="Chạy trực tiếp 18 API Key Gemini để bóc lại 3 danh sách (WF/Prep/Vocab) — Không cần NLM" onclick="runDirectAiExtractionV4(\'' + j.jobKey + '\')">⚡ AI Bóc 3 List</button> ' +
           '<button class="btn btn-warn btn-sm" title="Chạy tiếp / Nhả Lease" onclick="resumeOrReleaseJob(\'' + j.jobKey + '\')">♻️</button> ' +
           '<button class="btn btn-danger btn-sm" onclick="controlJobAction(\'delete\',\'' + j.jobKey + '\')">🗑</button>' +
         '</td></tr>';
@@ -5988,15 +6405,11 @@ function dedupCrossAndSortAllBoxes() {
   }  
   
   
-  async function resetAllTestEnvironment() {
-    const ok = window.confirm(
-      '⚠️ RESET ALL (CHẾ ĐỘ TEST MỚI)\n\n' +
-      '• Đưa toàn bộ thư mục con trong "APP soan bai" (00_SYSTEM, KHOI_6..9) vào Thùng rác Drive (giữ nguyên file app SOAN BAI).\n' +
-      '• Xóa trắng toàn bộ tiến trình trên App & các dòng dữ liệu cũ trong bảng theo dõi.\n' +
-      '• GIỮ NGUYÊN dàn API Key và Link Acc NotebookLM của bạn.\n\n' +
-      'Bạn chắc chắn muốn làm mới hoàn toàn?'
-    );
-    if (!ok) return;
+  async function resetAllTestEnvironment(wipeAllConfig) {
+    const msgConfirm = wipeAllConfig
+      ? '💣 XÓA TRẮNG 100% TOÀN BỘ APP & CẤU HÌNH?\n\n• Đưa toàn bộ thư mục con trong Drive 2027 vào Thùng rác.\n• Xóa sạch toàn bộ dữ liệu bài làm, ảnh đệm IndexedDB, API Keys và link GAS/Drive đã lưu trên trình duyệt này.\n\nBạn chắc chắn muốn xóa trắng hoàn toàn?'
+      : '🗑️ XÓA ALL DỮ LIỆU BÀI LÀM (CLEAN SLATE)?\n\n• Đưa toàn bộ thư mục con trong Drive 2027 (00_SYSTEM, KHOI_6..9) vào Thùng rác Drive.\n• Xóa trắng toàn bộ tiến trình, bảng theo dõi, bộ nhớ đệm ảnh IndexedDB và dữ liệu Chế độ Ôn Tập.\n• GIỮ NGUYÊN dàn API Key (AQ./AIza) và link GAS/Drive 2027 của bạn.\n\nBạn chắc chắn muốn làm sạch toàn bộ?';
+    if (!window.confirm(msgConfirm)) return;
 
     const btn = document.getElementById('btnResetAll');
     if (btn) btn.disabled = true;
@@ -6004,7 +6417,7 @@ function dedupCrossAndSortAllBoxes() {
 
     try {
       const driveFolderUrl = (document.getElementById('driveFolderUrlInput')?.value || '').trim();
-      const res = await callBackend({ action: 'resetAllTestData', driveFolderUrl });
+      const res = await callBackend({ action: 'resetAllTestData', driveFolderUrl: cleanDriveFolderUrlInput(driveFolderUrl), wipeRootBinding: Boolean(wipeAllConfig) });
       if (res?.status !== 'success') throw new Error(res?.message || 'Lỗi reset server');
 
       // 1. Reset toàn bộ trạng thái JS trong bộ nhớ
@@ -6083,7 +6496,16 @@ function dedupCrossAndSortAllBoxes() {
 
       const badge = document.getElementById('stickyActiveJobBadge'); if (badge) badge.innerText = 'Sẵn sàng bài mới';
       setStepperActive(1, 'Kéo thả 7 file', '✅ Đã RESET ALL sạch sẽ — sẵn sàng cho phiên test mới!', 0);
-      showToast('✅ Đã xóa ' + (res.trashedFoldersCount || 0) + ' thư mục con trong Drive & làm sạch 100% App!', 'success');
+      if (wipeAllConfig) {
+        try { localStorage.clear(); } catch (eLs) {}
+        showToast('💣 Đã xóa trắng 100% Drive & trình duyệt — đang tải lại sạch sẽ...', 'success');
+        setTimeout(() => window.location.reload(), 1200);
+        return;
+      }
+      clearReviewFilesUI(true);
+      reviewState.modulesData = {};
+      renderReviewModulesUI();
+      showToast('✅ Đã XÓA ALL sạch sẽ (' + (res.trashedFoldersCount || 0) + ' thư mục con trong Drive 2027 + bộ nhớ đệm App)!', 'success');
     } catch (e) {
       showToast('❌ Lỗi RESET ALL: ' + e.message, 'error');
     } finally {
@@ -6218,14 +6640,19 @@ function dedupCrossAndSortAllBoxes() {
   // 7. BOOTSTRAP
   // =========================================================================================
   window.addEventListener('DOMContentLoaded', () => {
-    const sk = SafeStorage.get('elt_v2_api_keys', ''); if (sk) document.getElementById('apiKeysInput').value = sk; parseApiKeysUI();
-    const sa = SafeStorage.get('elt_v2_nlm_accs', DEFAULT_NLM_URLS); document.getElementById('nlmAccountsInput').value = sa || DEFAULT_NLM_URLS; parseNlmAccountsUI();
-    const sw = SafeStorage.get('elt_v2_webhook', ''); if (sw) document.getElementById('webhookUrlInput').value = sw;
-    const sd = SafeStorage.get('elt_v2_drive', ''); if (sd) document.getElementById('driveFolderUrlInput').value = sd;
+    const sk = SafeStorage.get('elt_v2_api_keys', ''); if (sk && document.getElementById('apiKeysInput')) document.getElementById('apiKeysInput').value = sk; parseApiKeysUI();
+    const sw = SafeStorage.get('elt_v2_webhook', ''); if (sw && document.getElementById('webhookUrlInput')) document.getElementById('webhookUrlInput').value = sw;
+    const sd = SafeStorage.get('elt_v4_drive', ''); if (sd && document.getElementById('driveFolderUrlInput')) document.getElementById('driveFolderUrlInput').value = cleanDriveFolderUrlInput(sd);
     const sh = SafeStorage.get('elt_v3_student_header', ''); if (sh && document.getElementById('studentHeaderInput')) document.getElementById('studentHeaderInput').value = sh;
+    const savedMode = SafeStorage.get('elt_v4_mode', 'new');
+    switchAppMainMode(savedMode);
+    renderReviewModulesUI();
     checkAppVersionUpdateNow(false);
-    setInterval(() => { if (!document.hidden) checkAppVersionUpdateNow(false); }, 45000);
+    setInterval(() => { if (!document.hidden) checkAppVersionUpdateNow(false); }, 30000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) checkAppVersionUpdateNow(false); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeSettingsModal(); closeWhatsNewModal(); }
+    });
 
     if (SafeStorage.get('elt_v2_sticky_hidden', '0') === '1') toggleGlobalStickyBar(true);
     renderGradeSelector();
@@ -6257,6 +6684,441 @@ function dedupCrossAndSortAllBoxes() {
     fetchDashboardSnapshot();
     scheduleNextPoll();
   });
+
+  // =========================================================================================
+  // 8. ELT STUDIO 2027 V4.0 — MODE SWITCHER, SETTINGS MODAL 5 TABS, DIRECT AI & MODE 2 ÔN TẬP
+  // =========================================================================================
+  let currentMainMode = 'new';
+  function switchAppMainMode(mode) {
+    currentMainMode = (mode === 'review') ? 'review' : 'new';
+    SafeStorage.set('elt_v4_mode', currentMainMode);
+    const wNew = document.getElementById('modeNewLessonWrap');
+    const wRev = document.getElementById('modeReviewWrap');
+    const bNew = document.getElementById('modeTabBtn_new');
+    const bRev = document.getElementById('modeTabBtn_review');
+    if (wNew) wNew.style.display = (currentMainMode === 'new') ? 'block' : 'none';
+    if (wRev) wRev.style.display = (currentMainMode === 'review') ? 'block' : 'none';
+    if (bNew) bNew.className = 'mode-tab-btn' + (currentMainMode === 'new' ? ' active-new' : '');
+    if (bRev) bRev.className = 'mode-tab-btn' + (currentMainMode === 'review' ? ' active-review' : '');
+    if (currentMainMode === 'review') populateReviewLinkedJobsSelect();
+  }
+
+  function openSettingsModal(tabKey) {
+    const bk = document.getElementById('settingsModalBackdrop');
+    if (bk) bk.classList.add('open');
+    switchSettingsTab(tabKey || 'keys');
+  }
+  function closeSettingsModal() {
+    document.getElementById('settingsModalBackdrop')?.classList.remove('open');
+  }
+  function switchSettingsTab(tabKey) {
+    const tabs = ['keys', 'cloud', 'system', 'updates', 'guide'];
+    const target = tabs.includes(tabKey) ? tabKey : 'keys';
+    tabs.forEach(t => {
+      const btn = document.getElementById('stTabBtn_' + t);
+      const pane = document.getElementById('stPane_' + t);
+      if (btn) btn.classList.toggle('active', t === target);
+      if (pane) pane.classList.toggle('active', t === target);
+    });
+    if (target === 'system') renderSysLogConsole();
+  }
+
+  function filterGuideSections(q) {
+    const kw = stripVietnameseAccents(q || '').trim();
+    const accs = document.querySelectorAll('#guideAccordionWrap details.guide-acc');
+    accs.forEach(el => {
+      const txt = stripVietnameseAccents(el.innerText || '');
+      const match = !kw || txt.includes(kw);
+      el.style.display = match ? 'block' : 'none';
+      if (kw && match) el.open = true;
+    });
+  }
+
+  renderSysLogConsole = function() {
+    const merged = getMergedSysLogs();
+    const errCount = merged.filter(r => r.level === 'err' || /❌|⛔|lỗi|fail|timeout|nan/i.test(r.msg)).length;
+    const badge = document.getElementById('sysLogErrBadge');
+    if (badge) {
+      badge.innerText = errCount > 0 ? (errCount + ' lỗi') : String(merged.length);
+      badge.style.color = errCount > 0 ? '#dc2626' : '#059669';
+    }
+    const filtered = merged.filter(r => {
+      if (sysLogFilter === 'err') return r.level === 'err' || /❌|⛔|⚠️|lỗi|fail|timeout/i.test(r.msg);
+      if (sysLogFilter === 'ocr') return /^OCR|RESUME/i.test(r.src) || /\bOCR\b|Mẻ \d+/i.test(r.msg);
+      if (sysLogFilter === 'ai') return /^AI|REVIEW|FIX-BOX/i.test(r.src);
+      return true;
+    });
+    const sumEl = document.getElementById('sysLogSummaryBadge');
+    if (sumEl) sumEl.innerText = 'Đang hiện ' + filtered.length + '/' + merged.length + ' dòng (Lỗi: ' + errCount + ')';
+    const box = document.getElementById('sysLogConsoleBox');
+    if (!box) return;
+    if (!filtered.length) { box.innerHTML = '<div style="color:#64748b;">Không có dòng log nào khớp bộ lọc.</div>'; return; }
+    box.innerHTML = filtered.map(r => {
+      const isErr = r.level === 'err' || /❌|⛔|lỗi|fail|timeout/i.test(r.msg);
+      const isWarn = !isErr && (r.level === 'warn' || /⚠️|🔁/i.test(r.msg));
+      const isOk = !isErr && !isWarn && (r.level === 'ok' || /✅|🎉|🚀/i.test(r.msg));
+      const cls = isErr ? 'err' : (isWarn ? 'warn' : (isOk ? 'ok' : ''));
+      return '<div class="syslog-row ' + cls + '">[' + escCurHtml(r.t) + '] [' + escCurHtml(r.src) + '] [' + escCurHtml(r.job || '-') + '] ' + escCurHtml(r.msg) + '</div>';
+    }).join('');
+  };
+
+  async function runDirectAiExtractionV4(explicitJobKey) {
+    const keys = getApiKeysPayloadForRouter('DIRECT_1A');
+    if (!keys.length) {
+      openSettingsModal('keys');
+      return showToast('⚠️ Hãy dán dàn Gemini API Keys (AQ. hoặc AIza) trong ⚙️ Cài Đặt trước!', 'warn');
+    }
+    const selectedTypes = [];
+    if (document.getElementById('chkDirectWf')?.checked) selectedTypes.push('wordform');
+    if (document.getElementById('chkDirectPrep')?.checked) selectedTypes.push('prep');
+    if (document.getElementById('chkDirectVocab')?.checked) selectedTypes.push('vocab');
+    if (!selectedTypes.length) return showToast('⚠️ Hãy tick chọn ít nhất 1 danh sách (Word Form / Prep / Vocab)!', 'warn');
+
+    const unitRaw = (document.getElementById('unitNameInput')?.value || gradeWorkspaces[currentGrade]?.unitName || 'UNIT 5').trim();
+    const safeU = unitRaw.toUpperCase().replace(/[^A-Z0-9À-Ỹ_-]/g, '_');
+    const jobKey = explicitJobKey || (currentGrade + '_' + safeU);
+    const gradeCode = jobKey.split('_')[0] || currentGrade;
+    const unitName = jobKey.slice(gradeCode.length + 1) || safeU;
+    const driveFolderUrl = cleanDriveFolderUrlInput(document.getElementById('driveFolderUrlInput')?.value || '');
+
+    const btn = document.getElementById('btnRunDirectAi1A');
+    if (btn) { btn.disabled = true; btn.innerText = '⏳ AI đang bóc (' + selectedTypes.join(', ').toUpperCase() + ')...'; }
+    showToast('⚡ [' + jobKey + '] Đang chạy Gemini AI trực tiếp (Zero-NLM) bóc: <b>' + selectedTypes.join(', ').toUpperCase() + '</b>...', 'info');
+    try {
+      const res = await callBackendWithTimeout({
+        action: 'extractCandidatesDirectAi',
+        jobKey, gradeCode, unitName, driveFolderUrl,
+        selectedTypes,
+        apiKeys: keys
+      }, 150000);
+      if (res?.status !== 'success') throw new Error(res?.message || 'Lỗi AI bóc danh sách');
+      playSuccessChime();
+      await fetchDashboardSnapshot();
+      await loadJobIntoCuration(res.jobKey, false);
+      showToast('🎉 [' + res.jobKey + '] Gemini AI (' + (res.usedModel || 'Auto') + ') bóc xong ' + selectedTypes.length + ' danh sách trong ' + Math.max(1, Math.round((res.latencyMs || 1000) / 1000)) + 's — đã đổ xuống Bước 4!', 'success');
+    } catch (e) {
+      showToast('❌ Lỗi AI bóc danh sách: ' + e.message, 'error');
+    } finally {
+      if (btn) { btn.disabled = false; btn.innerText = '⚡ AI BÓC CÁC PHẦN ĐÃ CHỌN ➔ BƯỚC 4'; }
+    }
+  }
+
+  async function pushReviewedOcrToDirectAi() {
+    if (!ocrReviewState.jobKey) return;
+    if (ocrReviewState.pages.some(p => p.dirty)) await saveAllDirtyOcrPagesToDrive();
+    await runDirectAiExtractionV4(ocrReviewState.jobKey);
+  }
+
+  const REVIEW_MODULES_META = [
+    { key:'phonetics', icon:'🔤', title:'Phát âm & Trọng âm', desc:'Quy tắc + 20 MCQ (gạch chân <u>)', checked:true },
+    { key:'wordform',  icon:'🧩', title:'Từ loại (Word Form)', desc:'Bảng họ từ + 20 câu chia từ', checked:true },
+    { key:'vocab',     icon:'📚', title:'Từ vựng & Collocations', desc:'25 MCQ từ vựng, đồng/trái nghĩa', checked:true },
+    { key:'prep',      icon:'🔗', title:'Giới từ & Phrasal Verbs', desc:'Tóm tắt cụm + 20 câu điền từ', checked:false },
+    { key:'grammar',   icon:'📐', title:'Ngữ pháp & Biến đổi câu', desc:'Công thức + 30 câu tổng hợp', checked:true },
+    { key:'reading',   icon:'📖', title:'Đọc điền & Đọc hiểu', desc:'Cloze Test + Reading MCQ', checked:false },
+    { key:'writing',   icon:'✍️', title:'Sắp xếp & Viết câu', desc:'20 câu viết lại & sắp xếp', checked:false },
+    { key:'mock_test', icon:'🏆', title:'Đề Thi Thử 40 Câu', desc:'Full đề chuẩn kiểm tra / TS10', checked:false }
+  ];
+
+  const reviewState = {
+    files: [],
+    selectedMod: 'phonetics',
+    checkedMods: { phonetics:true, wordform:true, vocab:true, prep:false, grammar:true, reading:false, writing:false, mock_test:false },
+    modulesData: {},
+    modulesStatus: {},
+    richPreview: false,
+    running: false,
+    lastRevKey: ''
+  };
+
+  function getActiveReviewKey() {
+    const g = (document.getElementById('revGradeSelect')?.value || 'L8').toUpperCase();
+    let r = (document.getElementById('revTitleInput')?.value || 'ON_TAP_GIUA_KY_1').trim().replace(/[^a-zA-Z0-9À-ỹ_-]/g, '_').replace(/_+/g, '_').toUpperCase();
+    if (!r.startsWith('REV_')) r = 'REV_' + r;
+    return { gradeCode: g, reviewName: r, revKey: g + '_' + r };
+  }
+
+  function populateReviewLinkedJobsSelect() {
+    const sel = document.getElementById('revLinkedJobSelect');
+    if (!sel) return;
+    const curVal = sel.value;
+    const jobs = Object.values(cloudJobsIndex || {}).filter(j => j.fullOcrFileId).sort((a, b) => a.jobKey.localeCompare(b.jobKey));
+    sel.innerHTML = '<option value="">— Không dùng nguồn bài cũ (Dùng file thả bên dưới / Chuẩn SGK) —</option>' +
+      jobs.map(j => '<option value="' + escCurHtml(j.jobKey) + '">🔗 Kế thừa OCR của [' + escCurHtml(j.jobKey) + ']</option>').join('');
+    if (curVal && jobs.some(j => j.jobKey === curVal)) sel.value = curVal;
+  }
+
+  function onReviewGradeChanged() {
+    populateReviewLinkedJobsSelect();
+  }
+
+  function renderReviewModulesUI() {
+    const grid = document.getElementById('reviewModulesGrid');
+    if (grid) {
+      grid.innerHTML = REVIEW_MODULES_META.map(m => {
+        const isChk = Boolean(reviewState.checkedMods[m.key]);
+        const st = reviewState.modulesStatus[m.key] || (reviewState.modulesData[m.key]?.trim().length > 40 ? 'done' : '');
+        const cls = ['review-mod-card', isChk ? 'checked' : '', st].filter(Boolean).join(' ');
+        const icoSt = st === 'running' ? ' ⏳' : (st === 'done' ? ' ✅' : (st === 'err' ? ' ❌' : ''));
+        return '<label class="' + cls + '">' +
+          '<input type="checkbox" ' + (isChk ? 'checked' : '') + ' onchange="reviewState.checkedMods[\'' + m.key + '\']=this.checked;renderReviewModulesUI();">' +
+          '<div onclick="selectReviewModuleTab(\'' + m.key + '\')"><strong>' + m.icon + ' ' + m.title + icoSt + '</strong><span>' + m.desc + '</span></div>' +
+        '</label>';
+      }).join('');
+    }
+    const tabsBar = document.getElementById('revModuleTabsBar');
+    if (tabsBar) {
+      tabsBar.innerHTML = REVIEW_MODULES_META.map(m => {
+        const hasTxt = Boolean(reviewState.modulesData[m.key]?.trim().length > 40);
+        const sel = (reviewState.selectedMod === m.key);
+        const btnCls = sel ? 'btn-purple' : (hasTxt ? 'btn-success' : 'btn-dark');
+        return '<button type="button" class="btn ' + btnCls + ' btn-sm" onclick="selectReviewModuleTab(\'' + m.key + '\')">' + m.icon + ' ' + m.title + (hasTxt ? ' ✓' : '') + '</button>';
+      }).join('');
+    }
+    const curMeta = REVIEW_MODULES_META.find(m => m.key === reviewState.selectedMod) || REVIEW_MODULES_META[0];
+    const ttl = document.getElementById('revEditorTitle');
+    if (ttl) ttl.innerText = '📝 Đang mở chuyên đề: ' + curMeta.icon + ' ' + curMeta.title;
+    const ed = document.getElementById('revModuleEditor');
+    const pv = document.getElementById('revModuleRichPreview');
+    const txt = reviewState.modulesData[reviewState.selectedMod] || '';
+    if (ed && ed.value !== txt) ed.value = txt;
+    if (pv && reviewState.richPreview) pv.innerHTML = renderOcrPreviewSafeHtml(txt);
+  }
+
+  function selectReviewModuleTab(modKey) {
+    reviewState.selectedMod = modKey;
+    renderReviewModulesUI();
+  }
+
+  function setAllReviewModulesChecked(val) {
+    REVIEW_MODULES_META.forEach(m => { reviewState.checkedMods[m.key] = Boolean(val); });
+    renderReviewModulesUI();
+  }
+
+  function toggleReviewRichPreview() {
+    reviewState.richPreview = !reviewState.richPreview;
+    const ed = document.getElementById('revModuleEditor');
+    const pv = document.getElementById('revModuleRichPreview');
+    const btn = document.getElementById('btnToggleRevPreview');
+    if (ed) ed.style.display = reviewState.richPreview ? 'none' : 'block';
+    if (pv) {
+      pv.style.display = reviewState.richPreview ? 'block' : 'none';
+      if (reviewState.richPreview) pv.innerHTML = renderOcrPreviewSafeHtml(reviewState.modulesData[reviewState.selectedMod] || '');
+    }
+    if (btn) btn.innerText = reviewState.richPreview ? '✏️ Quay Lại Ô Sửa Text' : '👁️ Xem Trước (Có gạch chân <u>)';
+  }
+
+  function onReviewBulkDrop(e) {
+    e.preventDefault(); e.stopPropagation();
+    onZoneDragLeave('revBulkDropZone');
+    if (e.dataTransfer?.files?.length) handleReviewFiles(e.dataTransfer.files);
+  }
+
+  async function handleReviewFiles(fileList) {
+    const arr = Array.from(fileList || []);
+    if (!arr.length) return;
+    for (const file of arr) {
+      const dupKey = file.name + '::' + file.size;
+      if (reviewState.files.some(x => x.dupKey === dupKey)) continue;
+      if (/\.pdf$/i.test(file.name)) {
+        const buf = await file.arrayBuffer();
+        const pdfDoc = await PDFLib.PDFDocument.load(buf, { ignoreEncryption: true });
+        reviewState.files.push({ dupKey, kind:'pdf', name:file.name, file, pageCount: pdfDoc.getPageCount() });
+      } else if (/\.(png|jpe?g|webp)$/i.test(file.name)) {
+        reviewState.files.push({ dupKey, kind:'image', name:file.name, file, pageCount: 1 });
+      } else if (/\.docx$/i.test(file.name) && window.JSZip) {
+        const parsed = await parseDocxOrderedTextAndImages(await file.arrayBuffer());
+        reviewState.files.push({ dupKey, kind:'docx', name:file.name, file, text: parsed.text || '', docxImages: parsed.images || [], pageCount: Math.max(1, (parsed.images?.length || 0) + 1) });
+      } else {
+        const txt = await extractLocalFileText(file, false);
+        reviewState.files.push({ dupKey, kind:'txt', name:file.name, file, text: txt, pageCount: 1 });
+      }
+    }
+    const plan = rebuildBatchPlanForWorkspace({ mainFiles: reviewState.files });
+    const totalP = reviewState.files.reduce((a, b) => a + (b.pageCount || 1), 0);
+    const box = document.getElementById('revFilesPlanBox');
+    if (box) {
+      box.style.display = 'block';
+      box.innerHTML = '<b>📋 Đã nạp ' + reviewState.files.length + ' file ôn tập (' + totalP + ' trang ➔ ' + plan.length + ' mẻ ≤' + getSafeChunkSizeV3() + 'tr):</b> ' +
+        reviewState.files.map(f => '<span style="background:#f5f3ff;border:1px solid #c4b5fd;border-radius:5px;padding:1px 6px;margin-right:4px;">' + escCurHtml(f.name) + '</span>').join('');
+    }
+    const st = document.getElementById('revOcrStatusTag');
+    if (st) st.innerText = '✅ Sẵn sàng OCR ' + reviewState.files.length + ' file (' + totalP + ' trang) — bấm nút ✂️ Chạy OCR 3 Tầng!';
+  }
+
+  function clearReviewFilesUI(silent) {
+    reviewState.files = [];
+    const fi = document.getElementById('revFileInput'); if (fi) fi.value = '';
+    const box = document.getElementById('revFilesPlanBox'); if (box) { box.style.display = 'none'; box.innerHTML = ''; }
+    const st = document.getElementById('revOcrStatusTag'); if (st) st.innerText = 'Chưa nạp file ôn tập.';
+    if (!silent) showToast('🧹 Đã xóa danh sách file nguồn Ôn Tập!', 'info');
+  }
+
+  async function runReviewOcrPipelineUI() {
+    if (!reviewState.files.length) return showToast('⚠️ Hãy kéo thả ít nhất 1 file tài liệu ôn tập vào khung tím ở trên!', 'warn');
+    const info = getActiveReviewKey();
+    const task = {
+      jobKey: info.revKey,
+      gradeCode: info.gradeCode,
+      unitName: info.reviewName,
+      isResume: false,
+      driveFolderUrl: cleanDriveFolderUrlInput(document.getElementById('driveFolderUrlInput')?.value || ''),
+      chunkPages: getSafeChunkSizeV3(),
+      forceOcr: Boolean(document.getElementById('forceOcrAllImagesChk')?.checked),
+      enhanceHandPhoto: Boolean(document.getElementById('enhanceHandPhotoChk')?.checked),
+      autoSplitSpread: Boolean(document.getElementById('autoSplitSpreadChk')?.checked),
+      autoOpenReview: false,
+      mainFiles: reviewState.files.slice(),
+      pdfFile: null, docxImages: [], slotTexts: { 1:'',2:'',3:'',4:'',5:'',6:'',7:'' }
+    };
+    const st = document.getElementById('revOcrStatusTag');
+    const btn = document.getElementById('btnRunReviewOcr');
+    if (btn) btn.disabled = true;
+    if (st) st.innerText = '⏳ Đang chạy OCR 3 Tầng cho bộ tài liệu ôn tập [' + info.revKey + ']...';
+    const oldAuto = document.getElementById('autoRunDirectAiAfterOcrChk')?.checked;
+    if (document.getElementById('autoRunDirectAiAfterOcrChk')) document.getElementById('autoRunDirectAiAfterOcrChk').checked = false;
+    try {
+      await runSingleOcrTask(task);
+      reviewState.lastRevKey = info.revKey;
+      if (st) st.innerText = '✅ Đã OCR xong 100% nguồn ôn tập [' + info.revKey + '] và lưu vào Drive 0B! Có thể bấm 🔎 So Sánh OCR hoặc 🚀 AI Biên Soạn ngay.';
+      populateReviewLinkedJobsSelect();
+    } finally {
+      if (document.getElementById('autoRunDirectAiAfterOcrChk')) document.getElementById('autoRunDirectAiAfterOcrChk').checked = Boolean(oldAuto);
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  function openReviewOcrDeskUI() {
+    const linked = document.getElementById('revLinkedJobSelect')?.value || '';
+    const info = getActiveReviewKey();
+    const target = linked || reviewState.lastRevKey || info.revKey;
+    openOcrReviewDesk(target, 'all');
+  }
+
+  async function loadReviewStateFromDriveUI() {
+    const info = getActiveReviewKey();
+    try {
+      const res = await callBackend({
+        action: 'loadReviewState',
+        gradeCode: info.gradeCode,
+        reviewName: info.reviewName,
+        driveFolderUrl: cleanDriveFolderUrlInput(document.getElementById('driveFolderUrlInput')?.value || '')
+      });
+      if (res?.status !== 'success') throw new Error(res?.message || 'Lỗi tải dữ liệu ôn tập');
+      reviewState.modulesData = res.modules || {};
+      reviewState.lastRevKey = res.revKey;
+      renderReviewModulesUI();
+      const st = document.getElementById('revOcrStatusTag');
+      if (st) st.innerText = res.hasOcrSource ? ('✅ Đã có nguồn OCR trên Drive (' + res.ocrChars + ' ký tự)') : 'Chưa có nguồn OCR cho đợt ôn này.';
+      showToast('✅ Đã tải dữ liệu đợt ôn [' + res.revKey + '] từ Drive!', 'success');
+    } catch (e) { showToast('❌ ' + e.message, 'error'); }
+  }
+
+  async function runSingleReviewModuleUI(modKey) {
+    const keys = getApiKeysPayloadForRouter('REV_' + modKey);
+    if (!keys.length) {
+      openSettingsModal('keys');
+      return showToast('⚠️ Hãy nạp ít nhất 1 Gemini API Key (AQ. / AIza) trong ⚙️ Cài Đặt!', 'warn');
+    }
+    const info = getActiveReviewKey();
+    reviewState.modulesStatus[modKey] = 'running';
+    reviewState.selectedMod = modKey;
+    renderReviewModulesUI();
+    const stTxt = document.getElementById('revLiveStatusText');
+    const meta = REVIEW_MODULES_META.find(m => m.key === modKey);
+    if (stTxt) stTxt.innerText = '🔥 Đang biên soạn chuyên đề: ' + (meta ? meta.title : modKey) + '...';
+    try {
+      const res = await callBackendWithTimeout({
+        action: 'runReviewModuleAi',
+        gradeCode: info.gradeCode,
+        reviewName: info.reviewName,
+        moduleKey: modKey,
+        linkedJobKey: document.getElementById('revLinkedJobSelect')?.value || '',
+        inlineSourceText: document.getElementById('revInlineSourceBox')?.value || '',
+        extraInstruction: document.getElementById('revExtraInstructionInput')?.value || '',
+        driveFolderUrl: cleanDriveFolderUrlInput(document.getElementById('driveFolderUrlInput')?.value || ''),
+        apiKeys: keys
+      }, 95000);
+      if (res?.status !== 'success') throw new Error(res?.message || 'Lỗi biên soạn chuyên đề');
+      reviewState.modulesData[modKey] = res.content;
+      reviewState.modulesStatus[modKey] = 'done';
+      reviewState.lastRevKey = res.revKey;
+      if (typeof res.usedKeyIndex === 'number') syncHealedKeyFromServer(res.usedKeyIndex, res.usedModel, res.usedEndpoint);
+      if (stTxt) stTxt.innerText = '✅ Xong chuyên đề ' + (meta ? meta.title : modKey) + ' (' + res.content.length + ' kt • ' + res.usedModel + ')';
+      renderReviewModulesUI();
+      return true;
+    } catch (e) {
+      reviewState.modulesStatus[modKey] = 'err';
+      if (stTxt) stTxt.innerText = '❌ Lỗi chuyên đề ' + (meta ? meta.title : modKey) + ': ' + e.message;
+      renderReviewModulesUI();
+      showToast('❌ Lỗi biên soạn ' + modKey + ': ' + e.message, 'error');
+      return false;
+    }
+  }
+
+  async function runSelectedReviewModulesUI() {
+    const picked = REVIEW_MODULES_META.filter(m => reviewState.checkedMods[m.key]).map(m => m.key);
+    if (!picked.length) return showToast('⚠️ Hãy tick chọn ít nhất 1 chuyên đề ôn tập!', 'warn');
+    if (reviewState.running) return showToast('⏳ Đang chạy biên soạn rồi, đợi xong nhé!', 'warn');
+    reviewState.running = true;
+    const btn = document.getElementById('btnRunReviewSelected');
+    if (btn) btn.disabled = true;
+    let okCnt = 0;
+    try {
+      for (const mk of picked) {
+        if (await runSingleReviewModuleUI(mk)) okCnt++;
+      }
+      if (okCnt > 0) {
+        playSuccessChime();
+        showToast('🎉 Đã soạn xong ' + okCnt + '/' + picked.length + ' chuyên đề Ôn Tập! Bấm <b>📄 XUẤT WORD ÔN TẬP (HS + GV)</b> để tải file .docx!', 'success');
+      }
+    } finally {
+      reviewState.running = false;
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  async function exportReviewWordDocxUI() {
+    const info = getActiveReviewKey();
+    const btn = document.getElementById('btnExportReviewWord');
+    if (btn) btn.disabled = true;
+    showToast('📄 Đang xuất 2 file Word Ôn Tập (Bản Học Sinh sạch + Bản Giáo Viên có đáp án)...', 'info');
+    try {
+      const stuHdr = (document.getElementById('studentHeaderInput')?.value || SafeStorage.get('elt_v3_student_header', 'Thầy Tiến • Lớp Tiếng Anh')).trim();
+      const res = await callBackendWithTimeout({
+        action: 'exportReviewWordDocx',
+        gradeCode: info.gradeCode,
+        reviewName: info.reviewName,
+        modulesMap: reviewState.modulesData,
+        studentHeaderTitle: stuHdr,
+        driveFolderUrl: cleanDriveFolderUrlInput(document.getElementById('driveFolderUrlInput')?.value || '')
+      }, 95000);
+      if (res?.status !== 'success') throw new Error(res?.message || 'Lỗi xuất Word Ôn Tập');
+      const exp = res.wordExports;
+      const box = document.getElementById('revWordExportBox');
+      if (box && exp) {
+        box.style.display = 'block';
+        box.innerHTML = '🎉 <b>ĐÃ XUẤT XONG BỘ ÔN TẬP (' + exp.modulesIncluded + ' chuyên đề • Header tùy chỉnh + Số trang căn giữa + Gạch chân thật):</b><br><div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;">' +
+          '<a href="' + exp.studentDocxUrl + '" target="_blank" class="btn btn-primary btn-sm" style="text-decoration:none;">⬇️ Tải Bản Học Sinh (.docx)</a>' +
+          '<a href="' + exp.teacherDocxUrl + '" target="_blank" class="btn btn-success btn-sm" style="text-decoration:none;">⬇️ Tải Bản Giáo Viên + Đáp Án (.docx)</a>' +
+          '<a href="' + exp.teacherDocUrl + '" target="_blank" class="btn btn-purple btn-sm" style="text-decoration:none;">📝 Mở Google Docs ↗</a>' +
+          '<a href="' + exp.folder2BUrl + '" target="_blank" class="btn btn-dark btn-sm" style="text-decoration:none;">📂 Thư Mục 2B ↗</a></div>';
+      }
+      playSuccessChime();
+      showToast('🎉 Xuất thành công 2 file Word Ôn Tập vào Ngăn 2B!', 'success');
+    } catch (e) {
+      showToast('❌ Lỗi xuất Word Ôn Tập: ' + e.message, 'error');
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  async function copyCurrentReviewModuleText() {
+    const txt = (reviewState.modulesData[reviewState.selectedMod] || '').trim();
+    if (!txt) return showToast('⚠️ Chuyên đề này chưa có nội dung!', 'warn');
+    try { await navigator.clipboard.writeText(txt); showToast('📋 Đã copy nội dung chuyên đề ' + reviewState.selectedMod.toUpperCase() + '!', 'success'); }
+    catch (e) { showToast('⚠️ Hãy bôi đen copy trực tiếp trong khung.', 'warn'); }
+  }
 </script>
 </body>
 </html>

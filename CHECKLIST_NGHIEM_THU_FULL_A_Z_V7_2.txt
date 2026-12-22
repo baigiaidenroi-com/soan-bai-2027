@@ -1,0 +1,91 @@
+================================================================================
+ELT STUDIO 2027 V7.2.0 FINAL — HƯỚNG DẪN CẬP NHẬT & CHECKLIST NGHIỆM THU A–Z
+Thời gian đóng gói: 22/12/2026 17:49:54 (GMT+7)
+Thư mục Google Drive gốc đã khóa cứng:
+https://drive.google.com/drive/folders/1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0
+================================================================================
+
+PHẦN A — CẬP NHẬT 1 LẦN TRỌN BỘ (45 GIÂY)
+--------------------------------------------------------------------------------
+[ ] 1. Giải nén đè toàn bộ file trong `ELT_SOAN_BAI_2027_V7_2_0_FINAL.zip`
+       vào thư mục dự án hiện tại trên máy tính.
+[ ] 2. Bấm đúp `1_CLICK_DAY_LEN_GITHUB.bat` -> chờ ~20 giây trang web tự lên
+       nhãn xanh `V7.2.0`.
+[ ] 3. Mở file rời `Code_gs_V7_2_0_FULL.txt` -> Ctrl+A -> Ctrl+C -> dán đè vào
+       `Code.gs` trên Google Apps Script -> Ctrl+S.
+[ ] 4. Trên Apps Script: Triển khai -> Quản lý các bản triển khai -> biểu tượng
+       bút chì -> Phiên bản: chọn "Phiên bản mới" -> bấm Triển khai.
+[ ] 5. Vào Web App -> mở `⚙️ Cài Đặt` -> tab Kết Nối GAS/Drive -> kiểm tra ô
+       Link Drive đã tự điền sẵn `1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0` -> bấm
+       `🩺 Test GAS & Drive Ngay` -> xác nhận hiện `✅ Code.gs V7.2.0 • OCR OK✓`.
+
+PHẦN B — CHECKLIST KIỂM THỬ TOÀN DIỆN TỪ BƯỚC 1 ĐẾN BƯỚC 6 (TRIAL CLEAN)
+--------------------------------------------------------------------------------
+1. GIAO DIỆN LAPTOP FULL-SCREEN & TOP COMMAND BAR:
+[ ] Màn hình bung 100% chiều ngang laptop, cỡ chữ to dễ đọc, 5 bước có 5 màu
+    viền phân tách rõ ràng (B1 Xanh dương, B2 Xanh ngọc, B3 Tím chàm, B4 Cam,
+    B5-6 Tím đậm).
+[ ] Thanh đỉnh TOP chỉ còn 1 khối thống nhất (KHÔNG còn thanh lặp thứ 2).
+[ ] Thử bấm `🙈 Ẩn Bảng` (thu gọn riêng Bảng Theo Dõi) và `⬆️ Ẩn TOP` (thu cả
+    TOP Bar về 1 nút nổi góc phải) -> bấm hiện lại hoạt động mượt.
+[ ] Mở `🔑 Key Hub` -> bấm `🔬 Soi LIVE` 1 lượt để nạp đầy đủ model xanh Lite
+    + Flash + Groq (kiểm tra chấm tròn xanh trên TOP Bar).
+
+2. THỬ XÓA TAY FOLDER DRIVE & NÚT `✨ Mẻ Mới`:
+[ ] Nếu trong thư mục Drive gốc đang có bài test cũ `L9_UNIT_6`, thử XÓA TAY
+    thư mục đó trên Drive (hoặc bấm `🧹 Xóa Sạch (App + Drive)`).
+[ ] Bấm nút `✨ Mẻ Mới` trên TOP Bar -> giao diện trắng sạch hoàn toàn, sẵn sàng
+    nạp phiên mới (bài cũ trên Drive không bị đụng nếu dùng Mẻ Mới).
+
+3. BƯỚC 1–2 (SMART INBOX + 6 MẺ PHỤ + CHECKLIST TICK AUTO-SCROLL + OCR 99.5%):
+[ ] Thả cùng lúc cả 7 file (Nguồn chính + MUST + DONE + WORDFORM + NGỮ PHÁP +
+    OLD STORY + PHÁT ÂM) vào khung Smart Inbox -> xác nhận tự chia đúng Ô 1–7,
+    ô `4. WORDFORM` hiện thêm nhãn `+ 🖼️ 1 ảnh sẽ OCR` (chính là Exercise 7!).
+[ ] Bấm `🚀 BẮT ĐẦU OCR 3 TẦNG & LƯU DRIVE`:
+    [ ] Mở hộp Checklist Bước 2: thấy rõ 6 Mẻ Phụ (Mẻ Phụ 1..6) + 10 Mẻ Chính,
+        đánh tick `✅ / ⏳ / ⬜` gọn trong 1 hộp cuộn dọc, tự auto-scroll xuống
+        đúng mẻ đang chạy `⏳`.
+    [ ] Thử bấm `⏸ Tạm Dừng` -> máy dừng êm sau lượt ảnh đang chạy; bấm
+        `▶ Tiếp Tục` -> chạy nối tiếp không mất dữ liệu.
+    [ ] Khi Mẻ Phụ 3 (WORDFORM) xong `✅`, bấm nút `📂 Drive` ngay trên dòng đó:
+        xác nhận file `04_WORDFORM_SOURCE.txt` chứa ĐỦ CẢ 10 câu Exercise 7!
+    [ ] Khi Mẻ 1..10 xong `✅`, bấm thử `👁️ Xem` trên Mẻ 1 (Trang 4): xác nhận
+        khung pastel chữ nét chuẩn, KHÔNG còn lỗi `D. carrots D. old` hay hộp
+        ảnh đen trống!
+    [ ] Mở thư mục Drive `1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0`: xác nhận toàn bộ
+        nằm gọn trong `KHOI_9/L9_UNIT_6/B1_INPUTS` và `B2_OCR` (không còn thư
+        mục chết `00_CUMULATIVE_MEMORY_L9` và chưa tạo rỗng B3–B6).
+
+4. BƯỚC 3 (PANEL RIÊNG + FULL-CORPUS RADAR 100% + CHUẨN 25/50/20):
+[ ] Xong Bước 2 -> Bước 3 tự sáng đèn nổi bật. Bấm `⚡ CHẠY RADAR 100% & BÓC 3
+    LIST SONG SONG ➔ BƯỚC 4`:
+    [ ] Thanh KPI hiện tổng số ký tự quét đủ 100% (VD: ~120K+ ký tự, KHÔNG bị
+        cắt ở 26K).
+    [ ] Bản đồ phủ MUST hiện đủ `21/21` chip màu (`🟦 WF`, `🟩 VOC`, `🟧 PREP`,
+        không còn chip đỏ `🔴 THIẾU`).
+    [ ] 3 thẻ chạy song song và trả đúng số lượng:
+        * 1️⃣ WORD FORM: Đúng 25 gốc (`1. MUST STUDY: 15` + `2. BỔ SUNG: 10`),
+          KHÔNG có từ vô nghĩa (`FAMILY-ORIENTED`), có `(Nx)` tần suất thật.
+        * 2️⃣ VOCABULARY: Đúng 50 cụm ≤3 từ, chia 3 Chủ đề cân bằng `17/17/16`
+          (mỗi Chủ đề tách `1. MUST STUDY` + `2. BỔ SUNG`), KHÔNG có từ đơn
+          đứng 1 mình, KHÔNG trùng Word Form & DONE, có `(Nx)`.
+        * 3️⃣ PREP & PHRASAL VERBS: Đúng 20 cụm (`1. MUST STUDY: 15` + `2. BỔ
+          SUNG: 5`), mọi cụm Adj+Prep bắt đầu bằng `BE` (`BE accustomed TO*`),
+          có `(Nx)`, không trùng DONE.
+
+5. BƯỚC 4 (1 NÚT CHỐT DUY NHẤT + SỬA TAY + TRẠM TRẢ BÀI LINH HOẠT):
+[ ] Thử sửa tay 1 vài chữ ở 3 khung Bước 4 (tự auto-save nháp IndexedDB sau 1.5s).
+[ ] Bấm duy nhất nút `🔒 CHỐT & KHÓA BƯỚC 4 (LƯU DRIVE B4)`:
+    [ ] Không tự ép chạy Bước 5; tự mở Trạm Trả Bài & nạp sẵn 65 từ MUST STUDY.
+    [ ] Sửa/thêm/xóa tay tự do trong 3 ô Trả Bài (hoặc bấm `📋 Nạp Full 95 Từ`).
+    [ ] Bấm `🚀 CHỐT NHÓM TỪ TRẢ BÀI ➔ TẠO TSV`: kiểm tra dòng `BE accustomed TO*`
+        đã tự chuyển thành Cột C `be accustomed ...` | Cột D `TO`, không dính `(Nx)`.
+
+6. BƯỚC 5–6 (STUDIO 10 PARTS + CHỌN FULL/MUST + XUẤT WORD GV/HS):
+[ ] Chọn `📚 Nguồn từ`: `📦 Full (25/50/20)` hoặc `⭐ Chỉ MUST STUDY (15/35/15)`.
+[ ] Bấm chạy Bước 5 -> kiểm tra nút `⏸ Tạm Dừng` / `⏹ Dừng` hoạt động tốt.
+[ ] Kiểm tra Part 1, 2, 3 & File Word xuất ra: nhãn `(14x)` / `[Bù SGK]` đã tự
+    động ẩn sạch đẹp trên bản Word giáo viên & học sinh!
+[ ] Bấm `📊 Log` trên TOP Bar: xác nhận KPI + bảng 15 cột thống kê đầy đủ mọi
+    lượt OCR, Bước 3, Bước 5 & thao tác người dùng, tải được `.CSV` & `.TXT`.
+================================================================================

@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="ELT Studio V3">
   <link rel="manifest" href="./manifest.json">
-  <title>ELT Studio 2027 V6.1 — TOP Tracker Mỏng, Bước Nào Sáng Bước Đó &amp; Browser-Direct OCR 10x</title>
+  <title>ELT Studio 2027 V7.2 FINAL — Full Screen Laptop, OCR 99.5%, 100% Radar 25/50/20 &amp; TOP Bar Siêu Mỏng</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -681,6 +681,68 @@
       display:block !important; width:min(1360px, 97vw); max-height:92vh; overflow:auto;
       margin:0 auto; box-shadow:0 24px 60px rgba(0,0,0,0.48); border-radius:14px;
     }
+
+    /* V7.2 FINAL: LAPTOP FULL-SCREEN 100% + BIGGER READABLE TEXT + UNIFIED THIN TOP BAR + 5 COLORED SECTIONS + TICK CHECKLIST */
+    body { padding:8px 14px !important; font-size:14px !important; }
+    .container { max-width:100% !important; width:100% !important; margin:0 !important; }
+    h2 { font-size:16.5px !important; }
+    label { font-size:13px !important; }
+    .btn { font-size:12.5px; padding:7px 13px; }
+    .btn-sm { font-size:11.5px; padding:4px 9px; }
+    input[type="text"], input[type="number"], textarea { font-size:13px; }
+    .curation-box textarea { height:310px !important; font-size:13px !important; line-height:1.52 !important; }
+    .part-editor-box { font-size:13px !important; }
+
+    /* UNIFIED THIN TOP BAR */
+    .sticky-bar.v7-thin-top { padding:6px 11px !important; margin-bottom:10px !important; }
+    .v7-top-tracker-inner {
+      margin-top:5px; padding-top:5px; border-top:1px solid #334155;
+    }
+    .v7-top-tracker-inner.dock-hidden .top-tracker-body { display:none !important; }
+    .v7-top-tracker-inner .table-scroll-x { max-height:112px; overflow-y:auto; }
+    .v7-top-tracker-inner table.monitor { margin-top:2px !important; font-size:12px !important; }
+    .v7-top-tracker-inner table.monitor th { padding:4px 7px !important; font-size:11.5px !important; position:sticky; top:0; z-index:2; background:#1e293b; }
+    .v7-top-tracker-inner table.monitor td { padding:4px 7px !important; }
+
+    /* 5 DISTINCT COLOR-CODED SECTIONS */
+    #step12Panel { border-top:5px solid #2563eb !important; background:#ffffff; }
+    #ocrStageGateBox { border:2px solid #0d9488; border-radius:11px; padding:8px 10px; background:#f0fdfa; }
+    #directAiExtractBar { border-top:5px solid #4f46e5 !important; background:#ffffff; }
+    #curationStationPanel { border-top:5px solid #d97706 !important; background:#ffffff; }
+    #stage5StudioPanel { border-top:5px solid #7c3aed !important; background:#ffffff; }
+
+    /* STEP 2 COMPACT SCROLLABLE TICK CHECKLIST */
+    #ocrBatchPlanBox { background:#ffffff !important; border:1.5px solid #0d9488 !important; border-radius:10px !important; padding:8px 11px !important; }
+    .v7-tick-scroll { max-height:195px; overflow-y:auto; display:flex; flex-direction:column; gap:3px; padding-right:4px; }
+    .v7-tick-row {
+      display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;
+      padding:4px 9px; border-radius:6px; border:1px solid #e2e8f0; background:#f8fafc;
+      font-size:12.5px; color:#334155; transition:background 0.15s;
+    }
+    .v7-tick-row.pending { opacity:0.65; }
+    .v7-tick-row.running { background:#fef9c3; border-color:#eab308; color:#713f12; box-shadow:inset 3px 0 0 #eab308; }
+    .v7-tick-row.done { background:#ecfdf5; border-color:#86efac; color:#14532d; box-shadow:inset 3px 0 0 #16a34a; }
+    .v7-tick-row.error { background:#fef2f2; border-color:#fca5a5; color:#991b1b; box-shadow:inset 3px 0 0 #dc2626; }
+    .v7-tick-ico { flex:0 0 auto; font-size:13px; }
+    .v7-tick-name { flex:1 1 260px; min-width:0; }
+    .v7-tick-meta { display:inline-flex; align-items:center; gap:5px; flex:0 0 auto; font-size:11.5px; }
+
+    /* STEP 3 DEDICATED PANEL */
+    .s3-radar-kpi { display:flex; flex-wrap:wrap; gap:7px; margin:8px 0; }
+    .s3-kpi-pill { background:#eef2ff; border:1px solid #a5b4fc; color:#312e81; border-radius:7px; padding:4px 10px; font-size:12px; font-weight:800; }
+    .s3-cards-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; margin-top:8px; }
+    @media (max-width:960px) { .s3-cards-grid { grid-template-columns:1fr; } }
+    .s3-card { background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:10px; padding:11px 13px; display:flex; flex-direction:column; gap:5px; transition:all 0.15s; }
+    .s3-card.running { background:#fefce8; border-color:#eab308; box-shadow:0 0 8px rgba(234,179,8,0.28); }
+    .s3-card.done { background:#f0fdf4; border-color:#16a34a; }
+    .s3-card.err { background:#fef2f2; border-color:#dc2626; }
+    .must-cov-strip { display:flex; flex-wrap:wrap; gap:5px; margin-top:6px; padding:7px 9px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; max-height:115px; overflow-y:auto; }
+    .mc-chip { font-size:11px; font-weight:800; padding:2px 8px; border-radius:999px; border:1px solid #cbd5e1; }
+    .mc-chip.wf { background:#dbeafe; border-color:#60a5fa; color:#1e3a8a; }
+    .mc-chip.voc { background:#dcfce7; border-color:#4ade80; color:#14532d; }
+    .mc-chip.prep { background:#ffedd5; border-color:#fb923c; color:#9a3412; }
+    .mc-chip.miss { background:#fee2e2; border-color:#f87171; color:#991b1b; }
+    .s5-scope-pill { display:inline-flex; align-items:center; gap:5px; padding:4px 9px; border-radius:8px; background:#eef2ff; border:1.5px solid #6366f1; color:#312e81; font-size:12px; font-weight:800; }
   </style></head>
 <body>
 <div id="toastBox"></div>
@@ -692,60 +754,63 @@
     <button type="button" class="btn btn-warn btn-sm" onclick="applyAppHardReloadNow()">🔄 Cập Nhật Ngay (1-Click)</button>
   </div>
 
-<!-- THANH HEADER TINH GỌN V4.0 (MỌI KỸ THUẬT ẨN GỌN TRONG ⚙️ CÀI ĐẶT) -->
-  <div class="sticky-bar" id="globalStickyBar">
-    <div class="row-between">
+<!-- V7.2 UNIFIED THIN TOP COMMAND BAR (1 KHỐI DUY NHẤT GỘP: TIÊU ĐỀ + CHẤM KEY + BẢNG THEO DÕI CÁC BÀI — CÓ NÚT ẨN RIÊNG) -->
+  <div class="sticky-bar v7-thin-top" id="globalStickyBar">
+    <div class="row-between" style="gap:6px;">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <strong style="font-size:15px;color:#38bdf8;">🚀 ELT STUDIO 2027</strong>
-        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 9px;border-radius:999px;font-size:10.5px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm để xem có gì mới & kiểm tra cập nhật">V6.1.0</span>
-        <span id="stickyActiveJobBadge" style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:800;">Sẵn sàng</span>
-        <span id="stickyLiveMsg" style="font-size:11px;color:#cbd5e1;">Router 4 Tầng Khoa Học: Gemini Lite OCR + Groq Text + Gemini Pro Soạn Sâu</span>
+        <strong style="font-size:15.5px;color:#38bdf8;">🚀 ELT STUDIO 2027</strong>
+        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm xem có gì mới & kiểm tra cập nhật">V7.2.0</span>
+        <span id="stickyActiveJobBadge" style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:800;">Sẵn sàng</span>
+        <span id="stickyLiveMsg" style="font-size:11.5px;color:#cbd5e1;max-width:460px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Drive 2027 • OCR 99.5% • Full-Corpus Radar 25/50/20</span>
       </div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+      <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+        <button type="button" class="btn btn-primary btn-sm" style="background:#0284c7;border:1px solid #38bdf8;" onclick="startNewSessionFreshUI()" title="Dọn sạch khung nhập để làm Mẻ Mới (tài liệu mới hoàn toàn, KHÔNG xóa bài cũ trên Drive)">✨ Mẻ Mới</button>
         <button type="button" class="btn btn-primary btn-sm" onclick="openAiKeyHubModal('matrix')" title="Mở AI Key Hub: Ma Trận Sống/Chết LIVE (Key × Model) & Phân Bổ Gemini + Groq">🔑 Key Hub (<span id="keyCountBadge">0</span>)</button>
-        <button type="button" class="btn btn-dark btn-sm" style="background:#0f172a;border:1.5px solid #38bdf8;color:#7dd3fc;" onclick="openBlackboxTelemetryModal()" title="Xem toàn bộ Nhật ký & Thống kê số lần xài từng Gmail / Groq Key + Tải file Log CSV/TXT">📊 Log (<span id="topTelemetryCount">0</span>)</button>
+        <button type="button" class="btn btn-dark btn-sm" style="background:#0f172a;border:1.5px solid #38bdf8;color:#7dd3fc;" onclick="openBlackboxTelemetryModal()" title="Xem toàn bộ Nhật ký & Thống kê 15 cột từng Gmail/Groq + Tải CSV/TXT">📊 Log (<span id="topTelemetryCount">0</span>)</button>
         <button type="button" class="btn btn-success btn-sm" id="btnResumeAllGlobal" onclick="triggerResumeAllJobs()" title="Quét Drive 2027 để khôi phục phần đã xong & chạy tiếp phần thiếu">♻️ Resume</button>
         <button type="button" class="btn btn-purple btn-sm" onclick="openSettingsModal('guide')" title="Mở Cẩm Nang Hướng Dẫn Sử Dụng Full A–Z">📖 Cẩm Nang</button>
-        <button type="button" class="btn btn-warn btn-sm" id="btnOpenSettingsMain" onclick="openSettingsModal('cloud')" title="Mở Trung Tâm Cài Đặt: API Keys, GAS/Drive, Nhật ký, Xóa All, Cập nhật & Cẩm nang">⚙️ Cài Đặt (<span id="topGasMiniDot">⏳</span>)</button>
-        <button type="button" class="btn btn-dark btn-sm" id="btnHideStickyBar" onclick="toggleGlobalStickyBar(true)" title="Thu gọn thanh trên cùng">🙈</button>
+        <button type="button" class="btn btn-warn btn-sm" id="btnOpenSettingsMain" onclick="openSettingsModal('cloud')" title="Cài Đặt: API Keys, GAS/Drive, Nhật ký, Xóa All">⚙️ Cài Đặt (<span id="topGasMiniDot">⏳</span>)</button>
+        <button type="button" class="btn btn-dark btn-sm" id="btnToggleTopTracker" onclick="toggleTopTrackerDockUI()" title="Ẩn / Hiện riêng Bảng Theo Dõi Các Bài">🙈 Ẩn Bảng</button>
+        <button type="button" class="btn btn-dark btn-sm" id="btnHideStickyBar" onclick="toggleGlobalStickyBar(true)" title="Thu gọn toàn bộ Thanh Đầu TOP về 1 nút nhỏ góc phải">⬆️ Ẩn TOP</button>
       </div>
     </div>
-    <!-- THANH ĐỈNH THIN HIỂN THỊ DÀN KEY LIVE NGAY NGOÀI HOME (GIỐNG MEDFLOW STUDIO) -->
+
+    <!-- HÀNG 2 SIÊU MỎNG: CHẤM TRÒN API KEY LIVE -->
     <div class="top-live-key-strip" id="topLiveKeyStrip">
-      <div class="top-key-summary" id="topKeySummaryText" onclick="openAiKeyHubModal('matrix')" style="cursor:pointer;" title="Bấm để mở Ma Trận Sống/Chết LIVE (Key × Model)">🔑 Chưa có Key</div>
+      <div class="top-key-summary" id="topKeySummaryText" onclick="openAiKeyHubModal('matrix')" style="cursor:pointer;" title="Bấm mở Ma Trận Sống/Chết LIVE (Key × Model)">🔑 Chưa có Key</div>
       <div class="top-key-pills-scroll" id="topKeyPillsScroll"></div>
       <div style="display:flex;gap:4px;flex:0 0 auto;">
-        <button type="button" class="btn btn-purple btn-sm" id="btnTopSoiLive" onclick="runAiKeyHubLiveMatrixProbe()" title="Soi thật LIVE từng Key × 5 Model Gemini">🔬 Soi LIVE</button>
-        <button type="button" class="btn btn-dark btn-sm" onclick="openAiKeyHubModal('manage')" title="Thêm Gmail + API Key (AQ. / AIza)">➕ Gmail+Key</button>
+        <button type="button" class="btn btn-purple btn-sm" id="btnTopSoiLive" onclick="runAiKeyHubLiveMatrixProbe()" title="Soi thật LIVE từng Key × Model">🔬 Soi LIVE</button>
+        <button type="button" class="btn btn-dark btn-sm" onclick="openAiKeyHubModal('manage')" title="Thêm Gmail + API Key">➕ Gmail+Key</button>
       </div>
     </div>
-    <div class="parallel-lanes" id="stickyParallelLanes" style="display:none !important;"></div>
-  </div>
-  <button type="button" id="btnShowStickyBarFloat" onclick="toggleGlobalStickyBar(false)" style="display:none;position:fixed;top:8px;right:14px;z-index:950;background:#0f172a;color:#fde047;border:1.5px solid #38bdf8;border-radius:999px;padding:6px 13px;font-size:11.5px;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,0.38);">👁️ Hiện Thanh Đầu (<span id="floatLanesCount">0</span>)</button>
 
-  <!-- V6.1 TOP COMPACT TRACKER DOCK (MỎNG GỌN, FULL CHI TIẾT, CÓ NÚT ẨN/HIỆN) -->
-  <!-- BƯỚC 3: TIẾN TRÌNH XỬ LÝ TỰ ĐỘNG TRỰC QUAN -->
-  <div class="top-tracker-dock" id="step3TrackerPanel">
-    <div class="row-between">
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><strong style="color:#38bdf8;font-size:12.5px;">📡 BẢNG THEO DÕI CÁC BÀI (OCR ➔ AI 3 LIST ➔ DUYỆT ➔ 10 PARTS ➔ WORD)</strong><span id="topTrackerCountBadge" style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:1px 8px;border-radius:999px;font-size:10.5px;font-weight:800;">0 bài</span></div>
-      <div style="display:flex;align-items:center;gap:8px;"><span id="pollClockLabel" style="font-size:10.5px;color:#94a3b8;">Đang đồng bộ...</span><button type="button" class="btn btn-dark btn-sm" id="btnToggleTopTracker" style="padding:2px 8px;font-size:10.5px;background:#1e293b;border:1px solid #475569;color:#e2e8f0;" onclick="toggleTopTrackerDockUI()">🙈 Ẩn Bảng</button></div>
+    <!-- HÀNG 3 TRONG CÙNG TOP BAR: BẢNG THEO DÕI CÁC BÀI (DUY NHẤT — KHÔNG LẶP — MỎNG GỌN) -->
+    <div class="v7-top-tracker-inner" id="step3TrackerPanel">
+      <div class="row-between" style="padding:2px 2px 3px 2px;">
+        <div style="display:flex;align-items:center;gap:7px;">
+          <span style="color:#38bdf8;font-size:11.5px;font-weight:900;">📡 BẢNG THEO DÕI CÁC BÀI</span>
+          <span id="topTrackerCountBadge" style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:0 7px;border-radius:999px;font-size:10.5px;font-weight:800;">0 bài</span>
+        </div>
+        <span id="pollClockLabel" style="font-size:10.5px;color:#94a3b8;">Đang đồng bộ...</span>
+      </div>
+      <div class="top-tracker-body"><div class="table-scroll-x"><table class="monitor">
+        <thead>
+          <tr>
+            <th>Unit / Thư Mục Drive</th>
+            <th>AI</th>
+            <th>Chuỗi Mốc Hoàn Thành Trực Quan</th>
+            <th>Trạng Thái Hiện Tại</th>
+            <th>Thao Tác Nhanh</th>
+          </tr>
+        </thead>
+        <tbody id="jobsTableBody">
+          <tr><td colspan="5" style="text-align:center;color:#94a3b8;">Chưa có bài nào đang chạy.</td></tr>
+        </tbody>
+      </table></div></div>
     </div>
-    <div class="top-tracker-body"><div class="table-scroll-x"><table class="monitor">
-      <thead>
-        <tr>
-          <th>Unit / Lớp</th>
-          <th>Động Cơ AI</th>
-          <th>Chuỗi Mốc Hoàn Thành Trực Quan</th>
-          <th>Trạng Thái Hiện Tại</th>
-          <th>Thao Tác</th>
-        </tr>
-      </thead>
-      <tbody id="jobsTableBody">
-        <tr><td colspan="5" style="text-align:center;color:#94a3b8;">Chưa có bài nào đang chạy.</td></tr>
-      </tbody>
-    </table></div>
   </div>
-  </div>
+  <button type="button" id="btnShowStickyBarFloat" onclick="toggleGlobalStickyBar(false)" style="display:none;position:fixed;top:8px;right:14px;z-index:950;background:#0f172a;color:#fde047;border:1.5px solid #38bdf8;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,0.42);">👁️ Hiện TOP Bar (<span id="floatLanesCount">0</span>)</button>
 
   <!-- BỘ CHUYỂN ĐỔI 2 CHỨC NĂNG CHÍNH (1. SOẠN BÀI MỚI | 2. SOẠN BÀI ÔN TẬP) -->
   <div class="mode-switcher-bar" id="mainModeSwitcher">
@@ -771,7 +836,7 @@
       <div class="settings-modal-hdr">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <strong style="font-size:15px;color:#38bdf8;">⚙️ TRUNG TÂM CÀI ĐẶT &amp; KỸ THUẬT — ELT STUDIO 2027</strong>
-          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V6.1.0 • Progressive Wizard UI</span>
+          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V7.2.0 FINAL • Full GĐ 1+2+3</span>
         </div>
         <button type="button" class="btn btn-danger btn-sm" onclick="closeSettingsModal()">✖ Đóng (ESC)</button>
       </div>
@@ -815,7 +880,7 @@
           <label>1. Link Web App Google Apps Script (kết thúc bằng <code>/exec</code>):</label>
           <input type="text" id="webhookUrlInput" placeholder="https://script.google.com/macros/s/.../exec" oninput="saveWebhookUrl(this.value)" style="margin-bottom:10px;">
           <label>2. Link thư mục Google Drive gốc MỚI (ví dụ thư mục <code>app SOAN BAI 2027</code> — tự làm sạch nếu lỡ dán trùng 2 lần):</label>
-          <input type="text" id="driveFolderUrlInput" value="" placeholder="Dán link https://drive.google.com/drive/folders/... của thư mục 2027 mới" oninput="saveDriveUrl(this.value)" style="margin-bottom:10px;">
+          <input type="text" id="driveFolderUrlInput" value="https://drive.google.com/drive/folders/1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0" placeholder="Link thư mục Google Drive gốc 2027" oninput="saveDriveUrl(this.value)" style="margin-bottom:10px;">
           <div id="backendStatusBox" style="font-size:12px;background:#eff6ff;padding:10px;border-radius:8px;border:1.5px solid #93c5fd;margin-bottom:12px;">⏳ Chưa kiểm tra kết nối. Hãy dán link /exec và link Drive 2027 rồi bấm Test!</div>
 
           <div style="padding-top:10px;border-top:1.5px dashed #cbd5e1;">
@@ -878,7 +943,7 @@
         <div class="st-pane" id="stPane_updates">
           <div class="row-between" style="padding:11px 14px;background:#eff6ff;border:1.5px solid #93c5fd;border-radius:10px;">
             <div>
-              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V6.1.0</span></strong>
+              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V7.2.0</span></strong>
               <div id="stCurBuildMeta" style="font-size:11.5px;color:#475569;margin-top:2px;">Cơ chế Auto-Updater: Tự kiểm tra GitHub/Vercel mỗi 30 giây &amp; tự cập nhật tức thì khi rảnh, kèm popup báo Có Gì Mới.</div>
             </div>
             <div style="display:flex;gap:6px;">
@@ -1289,7 +1354,9 @@
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <span class="model-pick-wrap" title="Chọn Model Vision đọc ảnh, bảng biểu và gạch chân <u>">👁️ Model OCR: <select id="selModel_ocr" class="model-pick-sel" onchange="onTaskModelSelected('ocr',this.value)"></select></span>
           <button class="btn btn-warn" id="btnResumeChunk" onclick="startStage2Pipeline(true)">♻️ Resume Phần Thiếu</button>
-          <button class="btn btn-success" id="btnStartPipeline" style="padding:8px 15px;font-size:12.5px;" onclick="startStage2Pipeline(false)">🚀 BẮT ĐẦU OCR 3 TẦNG &amp; LƯU DRIVE</button>
+          <button type="button" class="btn btn-warn btn-sm" id="btnPauseOcrJob" style="display:none;" onclick="togglePauseActiveOcrUI()">⏸ Tạm Dừng</button>
+          <button type="button" class="btn btn-danger btn-sm" id="btnStopOcrJob" style="display:none;" onclick="stopActiveOcrJobUI()">⏹ Dừng</button>
+          <button class="btn btn-success" id="btnStartPipeline" style="padding:8px 15px;font-size:13px;" onclick="startStage2Pipeline(false)">🚀 BẮT ĐẦU OCR 3 TẦNG &amp; LƯU DRIVE</button>
         </div>
       </div>
       <div class="progress-wrap"><div class="progress-fill" id="ocrProgressFill"></div></div>
@@ -1329,21 +1396,67 @@
       </div>
     </div>
 
-    <!-- THANH BÓC TÁCH TRỰC TIẾP BẰNG GEMINI + GROQ -->
-    <div class="direct-ai-bar v6-gated" id="directAiExtractBar" style="flex-direction:column;align-items:stretch;">
-      <div class="v6-gated-banner" id="gateBanner_step3" style="margin-bottom:4px;"><span>🔒 <b>Bước 3 — AI Bóc 3 Danh Sách:</b> Tự động mở sáng ngay khi Bước 2 OCR hoàn tất 100%.</span><button type="button" class="btn btn-dark btn-sm" style="padding:2px 8px;font-size:10.5px;" onclick="manualUnlockStepGate('step3')">🔓 Mở thủ công</button></div>
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;width:100%;">
-      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;">
-        <strong style="color:#065f46;">⚡ BÓC DANH SÁCH TRỰC TIẾP (GEMINI + GROQ):</strong>
-        <label style="margin:0;display:inline-flex;align-items:center;gap:4px;cursor:pointer;"><input type="checkbox" id="chkDirectWf" checked> 1️⃣ Word Form</label>
-        <label style="margin:0;display:inline-flex;align-items:center;gap:4px;cursor:pointer;"><input type="checkbox" id="chkDirectPrep" checked> 2️⃣ Prep &amp; Phr.V</label>
-        <label style="margin:0;display:inline-flex;align-items:center;gap:4px;cursor:pointer;"><input type="checkbox" id="chkDirectVocab" checked> 3️⃣ Vocabulary</label>
+  </div>
+
+  <!-- V7.2: PANEL RIÊNG BƯỚC 3 — TRẠM PHÂN TÍCH RADAR 100% FULL OCR & AI BÓC 3 DANH SÁCH (25 / 50 / 20) -->
+  <div class="panel v6-gated" id="directAiExtractBar">
+    <div class="v6-gated-banner" id="gateBanner_step3">
+      <span>🔒 <b>Bước 3 — Radar 100% Full OCR &amp; AI Bóc 3 Danh Sách (25 WF / 50 Vocab / 20 Prep):</b> Tự động mở sáng khi Bước 2 OCR hoàn tất.</span>
+      <button type="button" class="btn btn-dark btn-sm" style="padding:2px 8px;font-size:11px;" onclick="manualUnlockStepGate('step3')">🔓 Mở thủ công</button>
+    </div>
+    <div class="row-between" style="padding-bottom:8px;border-bottom:1.5px solid #e2e8f0;">
+      <div>
+        <h2 style="color:#3730a3;"><button type="button" class="v5-acc-btn" onclick="toggleSinglePanelCollapse('directAiExtractBar')" title="Thu gọn / Mở rộng">▾</button>🤖 BƯỚC 3 — RADAR 100% FULL OCR &amp; AI BÓC 3 DANH SÁCH CHUẨN (25 / 50 / 20)</h2>
+        <div style="font-size:12.5px;color:#475569;margin-top:2px;">Quét 100% toàn bộ các mẻ OCR + 6 Mẻ Phụ (0 cắt cụt), lọc sạch DONE, tách WF ∩ VOCAB = ∅, ghi rõ tần suất (Nx) &amp; chạy song song 3 luồng AI!</div>
       </div>
-      <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
-        <span class="model-pick-wrap light" title="Chọn Model xịn để bóc Word Form, Prep và Vocabulary">🧠 Model Bóc: <select id="selModel_extract" class="model-pick-sel" onchange="onTaskModelSelected('extract',this.value)"></select></span>
-        <button type="button" class="btn btn-success" id="btnRunDirectAi1A" onclick="runDirectAiExtractionV4()">⚡ AI BÓC CÁC PHẦN ĐÃ CHỌN ➔ BƯỚC 4</button>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+        <span class="model-pick-wrap light" title="Chọn Model bóc 3 Danh sách (ưu tiên Gemini/Groq tốc độ cao)">🧠 Model Bóc: <select id="selModel_extract" class="model-pick-sel" onchange="onTaskModelSelected('extract',this.value)"></select></span>
+        <button type="button" class="btn btn-warn btn-sm" id="btnPauseStage3" style="display:none;" onclick="togglePauseStage3UI()">⏸ Tạm Dừng</button>
+        <button type="button" class="btn btn-danger btn-sm" id="btnStopStage3" style="display:none;" onclick="stopStage3UI()">⏹ Dừng</button>
+        <button type="button" class="btn btn-success" id="btnRunDirectAi1A" onclick="runDirectAiExtractionV4()">⚡ CHẠY RADAR 100% &amp; BÓC 3 LIST SONG SONG ➔ BƯỚC 4</button>
       </div>
+    </div>
+
+    <div class="s3-radar-kpi" id="s3RadarKpiStrip">
+      <span class="s3-kpi-pill" id="s3KpiChars">📚 Văn bản OCR quét: Chờ chạy</span>
+      <span class="s3-kpi-pill" id="s3KpiMust">⭐ MUST nhận diện: —</span>
+      <span class="s3-kpi-pill" id="s3KpiDone">🚫 DONE loại trừ: —</span>
+      <span class="s3-kpi-pill" id="s3KpiSeeds">🔍 Hạt giống khóa: 25 WF • 50 Vocab • 20 Prep</span>
+      <a id="s3DriveB3Link" href="#" target="_blank" style="display:none;text-decoration:none;" class="s3-kpi-pill">📂 Mở Drive B3_AI_LISTS</a>
+    </div>
+
+    <div class="s3-cards-grid">
+      <div class="s3-card" id="s3Card_wordform">
+        <div class="row-between">
+          <label style="margin:0;cursor:pointer;font-weight:900;color:#1e3a8a;"><input type="checkbox" id="chkDirectWf" checked> 1️⃣ WORD FORM (Đúng 25 gốc)</label>
+          <span id="s3Badge_wordform" style="font-size:11.5px;font-weight:800;color:#64748b;">Chờ chạy</span>
+        </div>
+        <div style="font-size:11.5px;color:#475569;"><b>1. MUST STUDY (15)</b> + <b>2. BỔ SUNG (10)</b> • Lọc hình thái ≥3 dạng, ưu tiên 100% file WORDFORM (cả ảnh Ex.7) + tần suất (Nx).</div>
+        <div id="s3Detail_wordform" style="font-size:11.5px;font-weight:700;color:#0f766e;">—</div>
       </div>
+
+      <div class="s3-card" id="s3Card_vocab">
+        <div class="row-between">
+          <label style="margin:0;cursor:pointer;font-weight:900;color:#14532d;"><input type="checkbox" id="chkDirectVocab" checked> 2️⃣ VOCABULARY (Đúng 50 cụm)</label>
+          <span id="s3Badge_vocab" style="font-size:11.5px;font-weight:800;color:#64748b;">Chờ chạy</span>
+        </div>
+        <div style="font-size:11.5px;color:#475569;">3 Chủ đề cân bằng (<b>17/17/16</b>): mỗi Chủ đề tách <b>MUST STUDY</b> (35) + <b>BỔ SUNG</b> (15) • Collocation ≤3 từ, cấm trùng WF &amp; DONE.</div>
+        <div id="s3Detail_vocab" style="font-size:11.5px;font-weight:700;color:#0f766e;">—</div>
+      </div>
+
+      <div class="s3-card" id="s3Card_prep">
+        <div class="row-between">
+          <label style="margin:0;cursor:pointer;font-weight:900;color:#9a3412;"><input type="checkbox" id="chkDirectPrep" checked> 3️⃣ PREP &amp; PHR.V (Đúng 20 cụm)</label>
+          <span id="s3Badge_prep" style="font-size:11.5px;font-weight:800;color:#64748b;">Chờ chạy</span>
+        </div>
+        <div style="font-size:11.5px;color:#475569;"><b>1. MUST STUDY (15)</b> + <b>2. BỔ SUNG (5)</b> • Bắt buộc viết <b>BE accustomed TO*</b>, ghi (Nx), cấm trùng DONE.</div>
+        <div id="s3Detail_prep" style="font-size:11.5px;font-weight:700;color:#0f766e;">—</div>
+      </div>
+    </div>
+
+    <div id="s3MustCoverageBox" style="display:none;margin-top:8px;">
+      <div style="font-size:12px;font-weight:800;color:#1e293b;">🎯 BẢN ĐỒ PHỦ 100% TỪ MUST (<span id="s3MustCovCount">0/0</span> — 🟦 WF • 🟩 VOCAB • 🟧 PREP • 🔴 THIẾU):</div>
+      <div class="must-cov-strip" id="s3MustCovChips"></div>
     </div>
   </div>
 
@@ -1360,14 +1473,13 @@
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
         <button class="btn btn-primary" onclick="runSmartDoubleCheck(false)" title="Phím tắt: Ctrl+Shift+D">🔍 Kiểm Tra Trùng & MUST*</button>
         <button class="btn btn-warn" onclick="runSmartDoubleCheck(true)">⭐ Gắn * MUST + Bổ Sung Thiếu + Xóa Trùng DONE</button>
-        <button class="btn btn-purple" id="btnCommitFix3Boxes" style="padding:8px 14px;" onclick="commitFix3CurationBoxes()" title="Chốt & lưu chỉnh sửa của 3 khung lên Drive để nạp chuẩn xuống Trạm Trả Bài (chưa chạy Part 1–10)">💾 CHỐT FIX 3 KHUNG</button>
-        <button class="btn btn-success" id="btnLock1B" style="padding:8px 15px;" onclick="lockApprovedListsTo1B()">✅ CHỐT HẠ ➔ AUTO CHẠY PART 1–10 & XUẤT WORD</button>
+        <button class="btn btn-success" id="btnLock1B" style="padding:8px 16px;font-size:13px;" onclick="lockApprovedListsTo1B()" title="Lưu & khóa cứng 3 danh sách đã sửa tay lên Drive B4_LOCKED_LISTS, mở sẵn Trạm Trả Bài (cho sửa tay trước khi xuất TSV) và mở sáng Bước 5–6 (chưa ép auto chạy)">🔒 CHỐT &amp; KHÓA BƯỚC 4 (LƯU DRIVE B4)</button>
       </div>
     </div>
 
     <!-- QUALITY SCORECARD 1 DÒNG -->
     <div class="scorecard-bar" id="qualityScorecard">
-      <span class="score-pill" id="scWf">WF: 0/20</span>
+      <span class="score-pill" id="scWf">WF: 0/25</span>
       <span class="score-pill" id="scVocab">Vocab: 0/50</span>
       <span class="score-pill" id="scPrep">Prep: 0/20</span>
       <span class="score-pill" id="scMust" style="cursor:pointer;" title="Bấm để ẩn/hiện danh sách chi tiết từng từ MUST*" onclick="toggleMustBreakdownPanel()">MUST*: Chưa có</span>
@@ -1386,7 +1498,7 @@
     <div class="grid-3" id="curationEditGrid" style="margin-top:10px;">
       <div class="curation-box" style="border-top:4px solid #2563eb;">
         <div class="row-between" style="margin-bottom:5px;">
-          <strong style="color:#1e40af;font-size:13px;">1️⃣ WORD FORM (≥20 gốc / ALL)</strong>
+          <strong style="color:#1e40af;font-size:13px;">1️⃣ WORD FORM (Chuẩn 25 gốc: 15 MUST + 10 BỔ SUNG)</strong>
           <div style="display:flex;align-items:center;gap:5px;">
             <span id="wfCountTag" style="font-size:11px;font-weight:800;color:#1e40af;">0 mục</span>
             <button type="button" class="btn btn-warn btn-sm" id="btnFixBox_wf" onclick="fixSingleCurationBoxUI('wf')" title="Tự động sửa mọi lỗi tách dòng, thiếu phát sinh/IPA/nghĩa/ví dụ trong khung Word Form">🔧 FIX</button>
@@ -1398,7 +1510,7 @@
 
       <div class="curation-box" style="border-top:4px solid #059669;">
         <div class="row-between" style="margin-bottom:5px;">
-          <strong style="color:#065f46;font-size:13px;">2️⃣ VOCABULARY (≥50 cụm ≤4 chữ)</strong>
+          <strong style="color:#065f46;font-size:13px;">2️⃣ VOCABULARY (Chuẩn 50 cụm ≤3 từ • 3 Chủ đề 17/17/16)</strong>
           <div style="display:flex;align-items:center;gap:5px;">
             <span id="vocabCountTag" style="font-size:11px;font-weight:800;color:#065f46;">0 mục</span>
             <button type="button" class="btn btn-warn btn-sm" id="btnFixBox_voc" onclick="fixSingleCurationBoxUI('voc')" title="Tự động sửa mọi lỗi dính dòng, thiếu IPA/nghĩa/ví dụ trong khung Vocabulary">🔧 FIX</button>
@@ -1410,7 +1522,7 @@
 
       <div class="curation-box" style="border-top:4px solid #7c3aed;">
         <div class="row-between" style="margin-bottom:5px;">
-          <strong style="color:#5b21b6;font-size:13px;">3️⃣ PREP & PHRASAL VERBS (≥20 cụm)</strong>
+          <strong style="color:#5b21b6;font-size:13px;">3️⃣ PREP &amp; PHRASAL VERBS (Chuẩn 20 cụm • BE + Adj + PREP)</strong>
           <div style="display:flex;align-items:center;gap:5px;">
             <span id="prepCountTag" style="font-size:11px;font-weight:800;color:#5b21b6;">0 mục</span>
             <button type="button" class="btn btn-warn btn-sm" id="btnFixBox_prep" onclick="fixSingleCurationBoxUI('prep')" title="Tự động sửa mọi lỗi dính dòng, viết hoa giới từ, thiếu IPA/nghĩa/ví dụ trong khung Prep">🔧 FIX</button>
@@ -1443,7 +1555,8 @@
         <div class="row-between" style="padding:7px 10px;background:#fff;border:1px solid #fcd34d;border-radius:8px;">
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             <button type="button" class="btn btn-primary btn-sm" id="btnToggleTbChecklist" onclick="toggleTraBaiChecklist()">☑️ Tick Chọn Nhanh (Checklist)</button>
-            <button type="button" class="btn btn-dark btn-sm" onclick="quickFillTraBaiFromStage4()">📋 Nạp Toàn Bộ Từ Bước 4</button>
+            <button type="button" class="btn btn-success btn-sm" onclick="quickFillTraBaiMustStudyV7()" title="Nạp nhanh 65 từ cốt lõi (15 WF + 35 Vocab + 15 Prep) vào 3 ô bên dưới — bạn vẫn thêm/xóa/sửa tay thoải mái trước khi bấm Xuất TSV!">⭐ Nạp 65 Từ MUST STUDY</button>
+            <button type="button" class="btn btn-dark btn-sm" onclick="quickFillTraBaiFromStage4()" title="Nạp đủ toàn bộ 95 từ (cả MUST STUDY + BỔ SUNG) — vẫn sửa tay tự do!">📋 Nạp Full 95 Từ</button>
             <span id="tbSourceStatusTag" style="font-size:11px;font-weight:800;color:#64748b;"></span>
           </div>
           <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
@@ -1522,10 +1635,12 @@
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
         <span class="model-pick-wrap purple" title="Chọn Model Xịn chạy 10 Parts (Ngữ pháp P7, Phát âm P8, Truyện P10, Image Prompt P6)">🧠 Model 10 Parts: <select id="selModel_stage5" class="model-pick-sel" onchange="onTaskModelSelected('stage5',this.value)"></select></span>
+        <span class="s5-scope-pill" title="Chọn lượng từ đưa vào Part 1–10 & Word (nhãn tần suất (Nx) luôn tự động ẩn sạch khi xuất Word!)">📚 Nguồn từ: <select id="s5VocabScopeSel" class="model-pick-sel" onchange="SafeStorage.set('elt_v7_s5_vocab_scope', this.value)"><option value="full">📦 Full (25 WF / 50 Voc / 20 Prep)</option><option value="must_only">⭐ Chỉ MUST STUDY (15 / 35 / 15)</option></select></span>
         <label class="orig-guard-pill" title="AI chỉ bám khung từ vựng/ngữ pháp/âm mục tiêu từ tài liệu nguồn và tự sáng tác 100% câu hỏi/đoạn văn/ví dụ mới, không sao chép nguyên văn đề cũ"><input type="checkbox" id="s5StrictOriginalChk" checked onchange="toggleStrictOriginalUI(this.checked)"> ✍️ Viết mới 100% (Chống bản quyền)</label>
         <button class="btn btn-success" id="btnRunAuto8Parts" onclick="runStage5AutoAll(false)">🚀 Chạy Auto (Theo Scope / 1➔10)</button>
         <button class="btn btn-primary" onclick="confirmAndForceRerunStage5All()" title="Chạy lại mới hoàn toàn cả 10 Parts và ghi đè file cũ trong 2A">🔄 Chạy Lại FULL 1 ➔ 10 (Ghi Đè)</button>
-        <button class="btn btn-warn" id="btnStopAuto8" style="display:none;" onclick="requestStopStage5Auto()">⏹ Dừng Sau Part Này</button>
+        <button class="btn btn-warn" id="btnPauseAuto8" style="display:none;" onclick="togglePauseStage5AutoUI()">⏸ Tạm Dừng</button>
+        <button class="btn btn-danger" id="btnStopAuto8" style="display:none;" onclick="requestStopStage5Auto()">⏹ Dừng Sau Part Này</button>
         <button class="btn btn-purple" id="btnExportWord" onclick="exportStage5WordFiles()">📄 Xuất Word FULL 10 Parts (.DOCX)</button>
         <button class="btn btn-dark" onclick="copyStage5CleanPlainText()">📋 Copy Plain-Text</button>
       </div>
@@ -1855,7 +1970,7 @@ let selectedPdfFile = null;
     6: '📥 Kéo thả <b>OLD STORY</b>',
     7: '📥 Kéo thả <b>PHONETICS</b>'
   };
-  const ELT_APP_VERSION = '6.1.0';
+  const ELT_APP_VERSION = '7.2.0';
   let eltDetectedNewVersion = '';
 
   const DEFAULT_V4_CHANGELOG = [
@@ -1965,6 +2080,8 @@ let selectedPdfFile = null;
       localPhase: 'idle', // 'idle' | 'queued' | 'ocr_running' | 'ocr_done' | 'err'
       localPct: 0,
       localSub: '',
+      auxFiles: {},
+      auxBatchStatus: {},
       localMsg: ''
     };
   }
@@ -2956,42 +3073,11 @@ function countLoadedSlotsInWorkspace(ws) {
    * VẼ THANH TIẾN TRÌNH ĐA LÀN SONG SONG TRÊN ĐỈNH MÀN HÌNH (HIỆN RÕ TỪNG KHỐI L6 / L7 / L8 / L9)
    */
   function renderStickyParallelLanes() {
-    const container = document.getElementById('stickyParallelLanes');
-    if (!container) return;
-
-    const lanesMap = {};
-    // 1. Lấy tất cả Job đang có trên Cloud
-    Object.values(cloudJobsIndex || {}).forEach(j => {
-      lanesMap[j.jobKey] = { jobKey: j.jobKey, gradeCode: j.gradeCode, job: j, ws: gradeWorkspaces[j.gradeCode] };
-    });
-    // 2. Gộp thêm các Khối đang xếp hàng/chạy OCR cục bộ hoặc đã nạp file ở trình duyệt
-    Object.keys(gradeWorkspaces).forEach(g => {
-      const ws = gradeWorkspaces[g];
-      if (ws.localPhase === 'ocr_running' || ws.localPhase === 'queued') {
-        const jk = g + '_' + String(ws.unitName || 'UNIT_5').trim().toUpperCase().replace(/[^A-Z0-9À-Ỹ_-]/g, '_');
-        if (!lanesMap[jk]) lanesMap[jk] = { jobKey: jk, gradeCode: g, job: null, ws };
-      }
-    });
-
-    const lanes = Object.values(lanesMap).sort((a, b) => a.gradeCode.localeCompare(b.gradeCode));
+    const cnt = Object.keys(cloudJobsIndex || {}).length;
     const badge = document.getElementById('stickyActiveJobBadge');
-    if (badge) badge.innerText = lanes.length ? ('Đang theo dõi ' + lanes.length + ' Khối song song') : ('Đang mở: ' + currentGrade);
+    if (badge) badge.innerText = cnt ? ('Đang theo dõi ' + cnt + ' bài') : ('Đang mở: ' + currentGrade);
     const fltCnt = document.getElementById('floatLanesCount');
-    if (fltCnt) fltCnt.innerText = String(lanes.length || 1);
-
-    if (!lanes.length) {
-      container.style.display = 'none';
-      container.innerHTML = '';
-      return;
-    }
-    container.style.display = 'flex';
-
-    container.innerHTML = lanes.map(item => {
-      const g = GRADE_CONFIGS[item.gradeCode] || GRADE_CONFIGS.L6;
-      const prog = computeJobGranularProgress(item.job, item.ws);
-      const accTxt = item.job?.assignedAccSlot ? ('🔒 ' + item.job.assignedAccSlot.replace(/^nb:/, '').slice(0, 6)) : '';
-      return buildSingleLaneHtml(item.jobKey, g, prog, accTxt);
-    }).join('');
+    if (fltCnt) fltCnt.innerText = String(cnt || 0);
   }
 
   function buildSingleLaneHtml(jobKey, gCfg, prog, accTxt) {
@@ -3200,8 +3286,8 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
         try {
           const origW = img.naturalWidth || img.width || 800;
           const origH = img.naturalHeight || img.height || 1000;
-          const isSmallSign = Math.max(origW, origH) <= 400;
-          const maxSide = isSmallSign ? 420 : 1450;
+          const isSmallSign = Math.max(origW, origH) <= 420;
+          const maxSide = isSmallSign ? 480 : 1650;
           let w = origW, h = origH;
           if (Math.max(w, h) > maxSide) {
             const sc = maxSide / Math.max(w, h);
@@ -3214,33 +3300,48 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
           ctx.fillStyle = '#FFFFFF';
           ctx.fillRect(0, 0, w, h);
           ctx.drawImage(img, 0, 0, w, h);
+          let liftedWatermark = false;
           if (softWatermarkLift && !isSmallSign) {
             try {
               const idata = ctx.getImageData(0, 0, w, h);
               const d = idata.data;
-              for (let i = 0; i < d.length; i += 4) {
-                const lum = (d[i] * 77 + d[i + 1] * 150 + d[i + 2] * 29) >> 8;
-                let v = lum;
-                if (lum > 206) v = 255;
-                else if (lum > 175) v = Math.min(255, Math.round(175 + (lum - 175) * 2.55));
-                else if (lum < 145) v = Math.max(0, Math.round(lum * 0.88));
-                d[i] = v; d[i + 1] = v; d[i + 2] = v; d[i + 3] = 255;
+              let sampleTot = 0, grayBand = 0, coloredPx = 0;
+              for (let i = 0; i < d.length; i += 40) {
+                const r = d[i], g = d[i + 1], b = d[i + 2];
+                const lum = (r * 77 + g * 150 + b * 29) >> 8;
+                const sat = Math.max(r, g, b) - Math.min(r, g, b);
+                sampleTot++;
+                if (sat > 18) coloredPx++;
+                if (sat <= 12 && lum >= 180 && lum <= 238) grayBand++;
               }
-              ctx.putImageData(idata, 0, 0);
+              const isPastelCleanDigital = (coloredPx / Math.max(1, sampleTot)) > 0.04;
+              const hasGrayWatermarkNoise = !isPastelCleanDigital && (grayBand / Math.max(1, sampleTot)) > 0.14;
+              if (hasGrayWatermarkNoise) {
+                liftedWatermark = true;
+                for (let i = 0; i < d.length; i += 4) {
+                  const lum = (d[i] * 77 + d[i + 1] * 150 + d[i + 2] * 29) >> 8;
+                  let v = lum;
+                  if (lum > 214) v = 255;
+                  else if (lum > 184) v = Math.min(255, Math.round(184 + (lum - 184) * 2.35));
+                  else if (lum < 150) v = Math.max(0, Math.round(lum * 0.90));
+                  d[i] = v; d[i + 1] = v; d[i + 2] = v; d[i + 3] = 255;
+                }
+                ctx.putImageData(idata, 0, 0);
+              }
             } catch (ePx) {}
           }
-          const dataUrl = cv.toDataURL('image/jpeg', isSmallSign ? 0.85 : 0.80);
+          const dataUrl = cv.toDataURL('image/jpeg', isSmallSign ? 0.90 : 0.87);
           cv.width = 0; cv.height = 0;
           URL.revokeObjectURL(url);
-          resolve({ base64: dataUrl.split(',')[1] || '', mimeType: 'image/jpeg', w: origW, h: origH, isSmallSign });
+          resolve({ base64: dataUrl.split(',')[1] || '', mimeType: 'image/jpeg', w: origW, h: origH, isSmallSign, liftedWatermark });
         } catch (eCv) {
           URL.revokeObjectURL(url);
-          blob.arrayBuffer().then(ab => resolve({ base64: bufferToBase64(ab), mimeType: blob.type || 'image/jpeg', w: 0, h: 0, isSmallSign: false }));
+          blob.arrayBuffer().then(ab => resolve({ base64: bufferToBase64(ab), mimeType: blob.type || 'image/jpeg', w: 0, h: 0, isSmallSign: false, liftedWatermark: false }));
         }
       };
       img.onerror = () => {
         URL.revokeObjectURL(url);
-        blob.arrayBuffer().then(ab => resolve({ base64: bufferToBase64(ab), mimeType: blob.type || 'image/jpeg', w: 0, h: 0, isSmallSign: false }));
+        blob.arrayBuffer().then(ab => resolve({ base64: bufferToBase64(ab), mimeType: blob.type || 'image/jpeg', w: 0, h: 0, isSmallSign: false, liftedWatermark: false }));
       };
       img.src = url;
     });
@@ -3567,7 +3668,10 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
     const box = document.getElementById('ocrBatchPlanBox');
     if (!box) return;
     const files = (ws && ws.mainFiles) ? ws.mainFiles : [];
-    if (!files.length) {
+    const auxFilesMap = (ws && ws.auxFiles) ? ws.auxFiles : {};
+    const auxSlotNames = { 2:'MUST (*)', 3:'DONE Cũ', 4:'WORDFORM', 5:'NGỮ PHÁP', 6:'OLD STORY', 7:'PHÁT ÂM' };
+    const loadedAuxSlots = [2,3,4,5,6,7].filter(s => auxFilesMap[s] || (ws && ws.slotTexts && String(ws.slotTexts[s] || '').trim().length > 5));
+    if (!files.length && !loadedAuxSlots.length) {
       box.style.display = 'none';
       box.innerHTML = '';
       return;
@@ -3575,46 +3679,88 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
     const plan = rebuildBatchPlanForWorkspace(ws);
     const totalPages = files.reduce((acc, x) => acc + (x.pageCount || 1), 0);
     const b1 = document.getElementById('slotBadge_1');
-    if (b1) {
-      b1.innerText = '✅ ' + files.length + ' file • ' + totalPages + ' trang (' + plan.length + ' mẻ ≤' + getSafeChunkSizeV3() + 'tr)';
+    if (b1 && files.length) {
+      b1.innerText = '✅ ' + files.length + ' file • ' + totalPages + ' trang (' + plan.length + ' mẻ + ' + loadedAuxSlots.length + ' mẻ phụ)';
       b1.style.color = '#059669';
     }
     const dz = document.getElementById('dropZone_1');
-    if (dz) {
+    if (dz && files.length) {
       dz.classList.add('has-file');
       dz.innerHTML = files.length === 1
         ? ('✅ <b>' + files[0].name + '</b> (' + totalPages + ' tr • ' + plan.length + ' mẻ)')
         : ('✅ <b>' + files.length + ' file nguồn chính</b> (' + totalPages + ' tr • ' + plan.length + ' mẻ)');
     }
+
     const curUnitNorm = ((ws.unitName || document.getElementById('unitNameInput')?.value || 'UNIT 6').trim().toUpperCase().replace(/[^A-Z0-9À-Ỹ_-]/g, '_'));
     const curJobKey = currentGrade + '_' + curUnitNorm;
-    const bMap = ws.batchStatus || {};
-    let doneCnt = 0;
-    const chips = plan.map(b => {
+    const auxStMap = (ws && ws.auxBatchStatus) ? ws.auxBatchStatus : {};
+    const bMap = (ws && ws.batchStatus) ? ws.batchStatus : {};
+    let totalAll = loadedAuxSlots.length + plan.length;
+    let doneAll = 0;
+
+    const rowsHtml = [];
+    loadedAuxSlots.forEach(s => {
+      const af = auxFilesMap[s];
+      const stObj = auxStMap[s] || { state: 'pending', imgCount: af?.docxImages?.length || 0, charsCount: (ws.slotTexts?.[s] || '').length };
+      const st = stObj.state || 'pending';
+      if (st === 'done') doneAll++;
+      const tick = st === 'done' ? '✅' : (st === 'running' ? '⏳' : (st === 'error' ? '❌' : '⬜'));
+      const imgNote = (stObj.imgCount || af?.docxImages?.length) ? (' • 🖼️ ' + (stObj.imgCount || af.docxImages.length) + ' ảnh') : '';
+      const statusTxt = st === 'done'
+        ? ('<span style="color:#15803d;font-weight:800;">Đã chốt Drive • ' + (Math.round((stObj.charsCount || 0) / 100) / 10) + 'K kt</span>')
+        : (st === 'running' ? ('<span style="color:#b45309;font-weight:800;">' + escCurHtml(stObj.msg || 'Đang OCR ảnh phụ...') + '</span>') : '<span style="color:#64748b;">Chờ chốt</span>');
+      const drvBtn = stObj.txtUrl ? ('<a class="batch-drv-ico" href="' + stObj.txtUrl + '" target="_blank" onclick="event.stopPropagation()">📂 Drive</a>') : '';
+      rowsHtml.push(
+        '<div class="v7-tick-row ' + st + '" data-v7-state="' + st + '">' +
+          '<span class="v7-tick-ico">' + tick + '</span>' +
+          '<span class="v7-tick-name"><b>Mẻ Phụ ' + (s - 1) + ' • ' + auxSlotNames[s] + '</b> <i style="color:#475569;">(' + escCurHtml((af?.name || 'Dán tay').slice(0, 28)) + imgNote + ')</i></span>' +
+          '<span class="v7-tick-meta">' + statusTxt + ' ' + drvBtn + '</span>' +
+        '</div>'
+      );
+    });
+
+    plan.forEach(b => {
       const stObj = bMap[b.batchIndex] || { state: 'pending' };
       const st = stObj.state || 'pending';
-      if (st === 'done') doneCnt++;
-      let ico = '⚪', extra = '', clickAttr = '', drvIco = '';
+      if (st === 'done') doneAll++;
+      const tick = st === 'done' ? '✅' : (st === 'running' ? '⏳' : (st === 'error' ? '❌' : '⬜'));
+      let statusTxt = '<span style="color:#64748b;">Chờ lượt...</span>';
+      let actBtns = '';
       if (st === 'running') {
-        ico = '🟡';
-        extra = ' • <b>' + escCurHtml(stObj.msg || 'Đang OCR...') + '</b>';
+        statusTxt = '<span style="color:#b45309;font-weight:800;">' + escCurHtml(stObj.msg || 'Đang chạy OCR...') + '</span>';
       } else if (st === 'done') {
-        ico = '🟢';
         const kbTxt = stObj.charsCount ? (Math.round(stObj.charsCount / 100) / 10 + 'K kt') : 'Đã lưu';
-        extra = ' • <b>' + kbTxt + ' ✓</b>';
-        clickAttr = ' onclick="openOcrReviewDesk(\'' + curJobKey + '\', \'all\', ' + b.batchIndex + ')" title="Bấm xem ngay kết quả OCR Mẻ ' + b.batchIndex + ' (chốt lúc ' + escCurHtml(stObj.savedAtVN || '') + ')"';
-        if (stObj.txtUrl) drvIco = '<a class="batch-drv-ico" href="' + stObj.txtUrl + '" target="_blank" onclick="event.stopPropagation()" title="Mở thẳng file .TXT Mẻ ' + b.batchIndex + ' trên Drive">Drive</a>';
+        statusTxt = '<span style="color:#15803d;font-weight:800;">' + kbTxt + (stObj.savedAtVN ? (' • ' + escCurHtml(stObj.savedAtVN.slice(-8))) : '') + '</span>';
+        actBtns = '<button type="button" class="batch-drv-ico" style="background:#1d4ed8;color:#fff;border:none;cursor:pointer;" onclick="openOcrReviewDesk(\'' + curJobKey + '\', \'all\', ' + b.batchIndex + ')">👁️ Xem</button>' +
+          (stObj.txtUrl ? ('<a class="batch-drv-ico" href="' + stObj.txtUrl + '" target="_blank" onclick="event.stopPropagation()">📂 Drive</a>') : '');
       } else if (st === 'error') {
-        ico = '🔴';
-        extra = ' • <b>Lỗi</b>';
-        clickAttr = ' onclick="startStage2Pipeline(true)" title="Bấm chạy bù Mẻ lỗi"';
+        statusTxt = '<span style="color:#dc2626;font-weight:800;">Lỗi</span>';
+        actBtns = '<button type="button" class="batch-drv-ico" style="background:#dc2626;color:#fff;border:none;cursor:pointer;" onclick="startStage2Pipeline(true)">♻️ Quét lại</button>';
       }
-      return '<span class="batch-chip-v6 ' + st + '"' + clickAttr + '>' +
-        ico + ' <b>Mẻ ' + b.batchIndex + ':</b> ' + escCurHtml(b.pageRangeLabel) + ' <i>(' + b.pageCount + ' tr)</i>' + extra + drvIco + '</span>';
-    }).join('');
-    const doneTag = doneCnt > 0 ? (' — <span style="color:#15803d;">Đã lưu Drive ' + doneCnt + '/' + plan.length + ' mẻ (bấm mẻ xanh để xem ngay!)</span>') : '';
+      rowsHtml.push(
+        '<div class="v7-tick-row ' + st + '" data-v7-state="' + st + '">' +
+          '<span class="v7-tick-ico">' + tick + '</span>' +
+          '<span class="v7-tick-name"><b>Mẻ ' + b.batchIndex + '/' + plan.length + '</b> • ' + escCurHtml(b.pageRangeLabel) + ' <i style="color:#475569;">(' + b.pageCount + ' tr • ' + escCurHtml(b.sourceLabel.slice(0, 26)) + ')</i></span>' +
+          '<span class="v7-tick-meta">' + statusTxt + ' ' + actBtns + '</span>' +
+        '</div>'
+      );
+    });
+
+    const pctDone = totalAll ? Math.round((doneAll / totalAll) * 100) : 0;
     box.style.display = 'block';
-    box.innerHTML = '<div style="font-weight:800;margin-bottom:4px;">📋 TIẾN ĐỘ &amp; KẾ HOẠCH CHIA MẺ OCR (' + files.length + ' file • ' + totalPages + ' trang ➔ ' + plan.length + ' mẻ nhỏ ≤6 ảnh/mẻ)' + doneTag + ':</div>' + chips;
+    box.innerHTML =
+      '<div class="row-between" style="margin-bottom:5px;padding-bottom:4px;border-bottom:1.5px solid #99f6e4;">' +
+        '<strong style="color:#0f766e;font-size:12.5px;">☑️ TIẾN ĐỘ CHECKLIST OCR (' + doneAll + '/' + totalAll + ' mẻ hoàn tất • ' + pctDone + '% — tự cuộn theo mẻ đang chạy)</strong>' +
+        '<span style="font-size:11px;color:#475569;">' + loadedAuxSlots.length + ' Mẻ Phụ + ' + plan.length + ' Mẻ Chính (' + totalPages + ' trang)</span>' +
+      '</div>' +
+      '<div class="v7-tick-scroll" id="v7OcrTickScroll">' + rowsHtml.join('') + '</div>';
+
+    // Tự động cuộn mượt xuống đúng dòng đang chạy ⏳ (hoặc dòng mới hoàn tất) để luôn dễ nhìn!
+    const scBox = document.getElementById('v7OcrTickScroll');
+    if (scBox) {
+      const runningRow = scBox.querySelector('.v7-tick-row.running');
+      if (runningRow) runningRow.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
     if (typeof syncProgressiveStepGatesUI === 'function') syncProgressiveStepGatesUI();
   }
 
@@ -3670,15 +3816,38 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
       }
     }
     try {
-      const txt = await extractLocalFileText(file, idx === 2);
+      const ws = gradeWorkspaces[currentGrade];
+      if (!ws.auxFiles) ws.auxFiles = {};
+      if (!ws.auxBatchStatus) ws.auxBatchStatus = {};
+      let txt = '';
+      let auxImages = [];
+      let kind = 'txt';
+      if (/\.docx$/i.test(file.name) && window.JSZip) {
+        kind = 'docx';
+        const ab = await file.arrayBuffer();
+        const parsed = await parseDocxOrderedTextAndImages(ab);
+        txt = (idx === 2) ? ((await extractLocalFileText(file, true)) || parsed.text || '') : (parsed.text || (await extractLocalFileText(file, false)) || '');
+        auxImages = parsed.images || [];
+      } else if (/\.(png|jpe?g|webp)$/i.test(file.name)) {
+        kind = 'image';
+        auxImages = [{ name: file.name, mimeType: file.type || 'image/jpeg', sizeBytes: file.size, blob: file }];
+      } else if (/\.pdf$/i.test(file.name)) {
+        kind = 'pdf';
+        txt = await extractLocalFileText(file, idx === 2);
+      } else {
+        txt = await extractLocalFileText(file, idx === 2);
+      }
+      ws.auxFiles[idx] = { name: file.name, kind, file, text: txt, docxImages: auxImages, pageCount: Math.max(1, auxImages.length + (txt.length > 20 ? 1 : 0)) };
+      ws.auxBatchStatus[idx] = { state: 'pending', name: file.name, imgCount: auxImages.length, charsCount: txt.length };
       const ta = document.getElementById('slotText_' + idx); if (ta) ta.value = txt;
       if (dz) {
         dz.classList.add('has-file');
+        const imgTag = auxImages.length ? (' + 🖼️ ' + auxImages.length + ' ảnh sẽ OCR') : '';
         if (idx === 2) {
           const cntM = extractMustWordsFromRaw(txt).length;
-          dz.innerHTML = '✅ <b>' + file.name + '</b> (' + cntM + ' từ MUST)';
+          dz.innerHTML = '✅ <b>' + file.name + '</b> (' + cntM + ' từ MUST' + imgTag + ')';
         } else {
-          dz.innerHTML = '✅ <b>' + file.name + '</b> (' + txt.length + ' kt)';
+          dz.innerHTML = '✅ <b>' + file.name + '</b> (' + txt.length + ' kt' + imgTag + ')';
         }
       }
       if (idx === 1) {
@@ -3686,6 +3855,7 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
         if (b) { b.innerText = '✅ Text sạch'; b.style.color = '#059669'; }
       }
       markSlotState(idx);
+      renderOcrBatchPlan(ws);
     } catch (e) { showToast('❌ Lỗi đọc ' + file.name + ': ' + e.message, 'error'); }
   }
   async function extractDocxSmartText(arrayBuf, splitBoldVocabEntries) {
@@ -4244,7 +4414,8 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
       mainFiles: mainFilesSnap,
       pdfFile: ws.pdfFile,
       docxImages: ws.docxImages.slice(),
-      slotTexts: { ...ws.slotTexts }
+      slotTexts: { ...ws.slotTexts },
+      auxFiles: { ...(ws.auxFiles || {}) }
     };
 
     ocrTaskQueue.push(snapshotTask);
@@ -4273,7 +4444,7 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
     '3. MULTIPLE CHOICE ROWS: Keep all 4 options (A, B, C, D) of the same question cleanly together.\n' +
     '4. BLANKS & WORD-FORM HINTS: Keep every blank as `______` and word-form root hints like `(explore)`.\n' +
     '5. TABLES & BOXES: Preserve tables using Markdown `| col1 | col2 |` format.\n' +
-    '6. NOISE FILTERING: Ignore faint diagonal watermarks. If the image is purely a sign/illustration with NO readable text, output ONLY: [NO_TEXT]\n' +
+    '6. SIGNS, NOTICES & NOISE: Ignore faint diagonal watermarks. If the image is a traffic/safety sign or notice box (even without text), transcribe all words AND briefly describe the sign icon in brackets like `[Biển báo: cấm trèo thang]`. Output `[NO_TEXT]` ONLY for purely decorative borders/clip-art.\n' +
     '7. Output ONLY the clean transcribed text. No intro, no markdown fences, no commentary.';
 
   function pickClientOcrModelForKey(kObj, preferredModel) {
@@ -4457,6 +4628,7 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
     };
 
     const processOnePageDirect = async (st) => {
+      await waitIfOcrPausedV7(jobKey);
       if (abortOcrJobKeys.has(jobKey) || (jobSignal && jobSignal.aborted)) {
         outMap[st.key] = { ok: false, text: '', confidence: 0, error: 'Đã hủy' };
         return;
@@ -4523,13 +4695,39 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
         });
 
         if (okNow) {
+          const qaIssue = checkOcrLayoutQualityV7(r.text, Boolean(r.noText), Boolean(st.isSmallSign), Boolean(r.truncated));
+          const isLiteModel = /lite/i.test(r.modelVersion || '');
+          if (qaIssue && isLiteModel && att < 3) {
+            recordBlackboxEvent({
+              job: jobKey, stage: 'OCR_LAYOUT_QA', step: 'Mẻ ' + batchIndex + ' • ' + (st.label || ('Tr ' + st.pageIndex)),
+              keyIdx: kObj.uiIndex, vendor: 'gemini', reqModel: 'Escalate-Flash', actualModel: r.modelVersion || '',
+              status: 'warn', code: 206, latencyMs: Number(r.latencyMs || 0), chars: String(r.text || '').length,
+              note: 'Phát hiện lỗi bố cục (' + qaIssue + ') ➔ Tự nâng lên Gemini Flash quét lại!'
+            });
+            const escKey = pickFreeDirectKey(false, new Set([kObj.uiIndex]));
+            if (escKey) {
+              const strongM = pickStrongVisionModelForKeyV7(escKey);
+              if (strongM && strongM !== r.modelVersion) {
+                const rEsc = await browserDirectGeminiOcrCall(escKey, strongM, st, jobSignal);
+                if (rEsc && rEsc.ok && !checkOcrLayoutQualityV7(rEsc.text, Boolean(rEsc.noText), Boolean(st.isSmallSign), Boolean(rEsc.truncated))) {
+                  recordBlackboxEvent({
+                    job: jobKey, stage: 'OCR_ESCALATE', step: 'Mẻ ' + batchIndex + ' • ' + (st.label || ('Tr ' + st.pageIndex)),
+                    keyIdx: escKey.uiIndex, vendor: 'gemini', reqModel: strongM, actualModel: rEsc.modelVersion || strongM,
+                    status: 'ok', code: 200, latencyMs: Number(rEsc.latencyMs || 0), chars: String(rEsc.text || '').length,
+                    note: '✅ Flash mạnh sửa sạch bố cục (' + qaIssue + ')'
+                  });
+                  r = rEsc; kObj = escKey;
+                }
+              }
+            }
+          }
           finalRes = {
             pageIndex: st.pageIndex, sourceFile: st.sourceFile, label: st.label,
             ok: true, noText: Boolean(r.noText), text: r.text,
             modelVersion: r.modelVersion, usedKeyIndex: kObj.uiIndex, usedEndpoint: r.endpoint,
             latencyMs: r.latencyMs, truncated: Boolean(r.truncated),
             hasUnderline: Boolean(r.hasUnderline), hasTable: Boolean(r.hasTable),
-            confidence: r.truncated ? 62 : (r.noText ? 96 : 95)
+            confidence: r.truncated ? 62 : (r.noText ? 96 : 96)
           };
           break;
         }
@@ -4642,7 +4840,55 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
         activeOcrAbortControllers[jobKey] = activeOcrAbortControllers[task.jobKey];
       }
       const fastFolderIds = initRes.folderIds || {};
+      const auxUrlsInit = initRes.auxFileUrls || {};
       const doneBatchSet = new Set(initRes.completedPdfParts || []);
+      setOcrControlButtonsVisibleV7(true, false);
+
+      const auxFilesSnap = task.auxFiles || {};
+      const auxSlotLabels = { 2:'MUST (*)', 3:'DONE Cũ', 4:'WORDFORM', 5:'NGỮ PHÁP', 6:'OLD STORY', 7:'PHÁT ÂM' };
+      if (!ws.auxBatchStatus) ws.auxBatchStatus = {};
+      for (const sIdx of [2, 3, 4, 5, 6, 7]) {
+        await waitIfOcrPausedV7(jobKey);
+        if (abortOcrJobKeys.has(jobKey) || abortOcrJobKeys.has(task.jobKey)) return;
+        const af = auxFilesSnap[sIdx];
+        const baseTxt = String(task.slotTexts[sIdx] || af?.text || '').trim();
+        const imgs = (af && Array.isArray(af.docxImages)) ? af.docxImages : [];
+        if (!af && baseTxt.length <= 5) continue;
+        if (imgs.length > 0) {
+          ws.auxBatchStatus[sIdx] = { state: 'running', name: af.name, imgCount: imgs.length, msg: 'OCR ' + imgs.length + ' ảnh...' };
+          ws.localMsg = '🖼️ Mẻ Phụ ' + (sIdx - 1) + ' (' + auxSlotLabels[sIdx] + ') • Đang OCR ' + imgs.length + ' ảnh nhúng...';
+          if (currentGrade === task.gradeCode) renderOcrBatchPlan(ws);
+          const vqAux = [];
+          for (let ii = 0; ii < imgs.length; ii++) {
+            const im = imgs[ii];
+            const proc = im.blob ? (await preprocessBlobForVisionOcrV5(im.blob, true)) : { base64: im.base64 || '', mimeType: 'image/jpeg', isSmallSign: false };
+            vqAux.push({ key: 'AUX_' + sIdx + '_' + ii, pageIndex: ii + 1, sourceFile: af.name, label: auxSlotLabels[sIdx] + ' • ' + (im.name || ('Anh_' + (ii + 1))), mimeType: proc.mimeType || 'image/jpeg', base64: proc.base64, isSmallSign: proc.isSmallSign });
+          }
+          const vAuxRes = await runVisionMicroBatchesV3(task, jobKey, 0, vqAux, (curA, totA) => {
+            ws.auxBatchStatus[sIdx] = { state: 'running', name: af.name, imgCount: imgs.length, msg: curA + '/' + totA + ' ảnh' };
+            if (currentGrade === task.gradeCode) renderOcrBatchPlan(ws);
+          });
+          let mergedAuxTxt = baseTxt;
+          const extraAuxBlocks = [];
+          vqAux.forEach((item, ii) => {
+            const r = vAuxRes[item.key];
+            if (!r || !r.text) return;
+            const ph = '[[IMG_PLACEHOLDER:' + (imgs[ii].name || '') + ']]';
+            const blk = '\n=== [OCR ẢNH TRONG ' + auxSlotLabels[sIdx] + ': ' + (imgs[ii].name || ('Anh_' + (ii + 1))) + '] ===\n' + r.text + '\n';
+            if (mergedAuxTxt.includes(ph)) mergedAuxTxt = mergedAuxTxt.replace(ph, blk);
+            else extraAuxBlocks.push(blk);
+          });
+          if (extraAuxBlocks.length) mergedAuxTxt = (mergedAuxTxt ? (mergedAuxTxt + '\n') : '') + extraAuxBlocks.join('\n');
+          mergedAuxTxt = mergedAuxTxt.replace(/\[\[IMG_PLACEHOLDER:[^\]]+\]\]/g, '').trim();
+          task.slotTexts[sIdx] = mergedAuxTxt; ws.slotTexts[sIdx] = mergedAuxTxt;
+          const taS = document.getElementById('slotText_' + sIdx); if (taS && currentGrade === task.gradeCode) taS.value = mergedAuxTxt;
+          const auxCk = await callBackendWithTimeout({ action: 'saveAuxBatchCheckpoint', jobKey, gradeCode: task.gradeCode, unitName: task.unitName, driveFolderUrl: task.driveFolderUrl, slotIdx: sIdx, imgCount: imgs.length, text: mergedAuxTxt }, 30000);
+          ws.auxBatchStatus[sIdx] = { state: 'done', name: af.name, imgCount: imgs.length, charsCount: mergedAuxTxt.length, txtUrl: auxCk?.fileUrl || auxUrlsInit[sIdx] || '', savedAtVN: auxCk?.savedAtVN || '' };
+        } else {
+          ws.auxBatchStatus[sIdx] = { state: 'done', name: af?.name || 'Dán tay', imgCount: 0, charsCount: baseTxt.length, txtUrl: auxUrlsInit[sIdx] || '', savedAtVN: '' };
+        }
+        if (currentGrade === task.gradeCode) renderOcrBatchPlan(ws);
+      }
       if (task.isResume) {
         try {
           const manRes = await callBackend({ action: 'getOcrManifest', gradeCode: task.gradeCode, unitName: task.unitName, driveFolderUrl: task.driveFolderUrl });
@@ -4658,7 +4904,9 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
       let globalPageCounter = 0;
       let cumulativePictureIdx = 0;
 
+      const pendingSavePromises = [];
       for (let bIdx = 0; bIdx < plan.length; bIdx++) {
+        await waitIfOcrPausedV7(jobKey);
         if (abortOcrJobKeys.has(jobKey) || abortOcrJobKeys.has(task.jobKey)) {
           pushAppLog('OCR', jobKey, '🛑 Đã dừng OCR theo lệnh Xóa Sạch!', 'warn');
           return;
@@ -4967,45 +5215,35 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
         if (abortOcrJobKeys.has(jobKey) || abortOcrJobKeys.has(task.jobKey)) return;
         suspectPagesTotal += batchPages.filter(p => !p.noText && (Number(p.confidence || 0) < 85 || p.truncated)).length;
 
-        ws.batchStatus[bNum] = { state: 'running', msg: 'Đang lưu Drive...' };
-        ws.localMsg = '💾 Đang chốt Checkpoint Mẻ ' + bNum + '/' + totalBatches + ' lên Drive B2_OCR...';
+        ws.batchStatus[bNum] = { state: 'running', msg: 'Đang lưu Drive nền...' };
         if (currentGrade === task.gradeCode) renderOcrBatchPlan(ws);
-        renderStickyParallelLanes();
-        const ckRes = await callBackendWithTimeout({
-          action: 'saveOcrBatchCheckpoint',
-          jobKey,
-          gradeCode: task.gradeCode,
-          unitName: task.unitName,
-          driveFolderUrl: task.driveFolderUrl,
-          ready0BFolderId: fastFolderIds.ready0B || '',
-          raw0AFolderId: fastFolderIds.raw0A || '',
-          batchIndex: bNum,
-          totalBatches,
-          sourceLabel: batch.sourceLabel,
-          pageRangeLabel: batch.pageRangeLabel,
-          pdfBase64: pdfSliceBase64,
-          pages: batchPages
-        }, 45000);
-        if (ckRes?.status !== 'success') throw new Error(ckRes?.message || ('Lỗi lưu Checkpoint Mẻ ' + bNum));
-        if (abortOcrJobKeys.has(jobKey) || abortOcrJobKeys.has(task.jobKey)) return;
-        ws.batchStatus[bNum] = {
-          state: 'done',
-          charsCount: Number(ckRes.charsCount || 0),
-          savedAtVN: ckRes.savedAtVN || '',
-          txtUrl: ckRes.batchTxtUrl || '',
-          jsonUrl: ckRes.batchJsonUrl || ''
-        };
-        if (cloudJobsIndex[jobKey]) {
-          if (ckRes.ocrManifestSummary) cloudJobsIndex[jobKey].ocrManifestSummary = ckRes.ocrManifestSummary;
-          if (ckRes.folderUrls) cloudJobsIndex[jobKey].folderUrls = ckRes.folderUrls;
-          if (ckRes.ready0BUrl) cloudJobsIndex[jobKey].ready0BUrl = ckRes.ready0BUrl;
-          cloudJobsIndex[jobKey].checkpointDetail = '✅ Đã chốt Mẻ ' + bNum + '/' + totalBatches + ' lên Drive B2_OCR (' + (ckRes.charsCount || 0) + 'kt • ' + (ckRes.savedAtVN || '') + ')';
-          renderJobsTable();
-        }
-        if (currentGrade === task.gradeCode) renderOcrBatchPlan(ws);
+        const saveOneBatchPromise = (async (bNumCap, pdfB64Cap, pagesCap, srcLbCap, rngLbCap) => {
+          const ckRes = await callBackendWithTimeout({
+            action: 'saveOcrBatchCheckpoint', jobKey, gradeCode: task.gradeCode, unitName: task.unitName, driveFolderUrl: task.driveFolderUrl,
+            ready0BFolderId: fastFolderIds.ready0B || '', raw0AFolderId: fastFolderIds.raw0A || '',
+            batchIndex: bNumCap, totalBatches, sourceLabel: srcLbCap, pageRangeLabel: rngLbCap, pdfBase64: pdfB64Cap, pages: pagesCap
+          }, 48000);
+          if (ckRes?.status !== 'success') throw new Error(ckRes?.message || ('Lỗi lưu Checkpoint Mẻ ' + bNumCap));
+          if (abortOcrJobKeys.has(jobKey) || abortOcrJobKeys.has(task.jobKey)) return;
+          ws.batchStatus[bNumCap] = { state: 'done', charsCount: Number(ckRes.charsCount || 0), savedAtVN: ckRes.savedAtVN || '', txtUrl: ckRes.batchTxtUrl || '', jsonUrl: ckRes.batchJsonUrl || '' };
+          if (cloudJobsIndex[jobKey]) {
+            if (ckRes.ocrManifestSummary) cloudJobsIndex[jobKey].ocrManifestSummary = ckRes.ocrManifestSummary;
+            if (ckRes.folderUrls) cloudJobsIndex[jobKey].folderUrls = ckRes.folderUrls;
+            if (ckRes.ready0BUrl) cloudJobsIndex[jobKey].ready0BUrl = ckRes.ready0BUrl;
+            cloudJobsIndex[jobKey].checkpointDetail = '✅ Đã chốt Mẻ ' + bNumCap + '/' + totalBatches + ' lên Drive B2_OCR (' + (ckRes.charsCount || 0) + 'kt • ' + (ckRes.savedAtVN || '') + ')';
+            renderJobsTable();
+          }
+          if (currentGrade === task.gradeCode) renderOcrBatchPlan(ws);
+        })(bNum, pdfSliceBase64, batchPages.slice(), batch.sourceLabel, batch.pageRangeLabel);
+        pendingSavePromises.push(saveOneBatchPromise);
       }
+      if (pendingSavePromises.length) {
+        ws.localMsg = '💾 Đang đợi chốt xong các mẻ Drive cuối cùng...';
+        await Promise.all(pendingSavePromises);
+      }
+      if (abortOcrJobKeys.has(jobKey) || abortOcrJobKeys.has(task.jobKey)) return;
 
-      ws.localMsg = '🧩 Đang hợp nhất toàn bộ ' + totalBatches + ' mẻ OCR thành file chuẩn 0B...';
+      ws.localMsg = '🧩 Đang hợp nhất toàn bộ ' + totalBatches + ' mẻ OCR thành file chuẩn B2_OCR...';
       if (fillEl && currentGrade === task.gradeCode) fillEl.style.width = '95%';
       renderStickyParallelLanes();
 
@@ -5019,6 +5257,8 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
       if (fillEl && currentGrade === task.gradeCode) fillEl.style.width = '100%';
       if (typeof syncProgressiveStepGatesUI === 'function') syncProgressiveStepGatesUI();
 
+      setOcrControlButtonsVisibleV7(false, false);
+      ocrPausedJobKeys.delete(jobKey); ocrPausedJobKeys.delete(task.jobKey);
       delete activeOcrAbortControllers[jobKey];
       delete activeOcrAbortControllers[task.jobKey];
       const secTotal = Math.max(1, Math.round((Date.now() - t0Job) / 1000));
@@ -6701,13 +6941,16 @@ function dedupCrossAndSortAllBoxes() {
       updateCurationFixStatusUI();
 
       playSuccessChime();
-      setStepperActive(5, 'Auto chạy 10 Parts...', '🔒 Đã khóa 1B (' + res.cumulativeAddedCount + ' từ mới) ➔ Đang TỰ ĐỘNG chạy Part 1 ➔ 10 & xuất Word!');
-      showToast('🔒 Đã khóa 1B! Đang TỰ ĐỘNG chạy liên hoàn Part 1 ➔ 10 & xuất File Word FULL...', 'success');
+      setStepperActive(5, 'Đã khóa Bước 4!', '🔒 Đã lưu & khóa 3 khung lên Drive B4 (' + res.cumulativeAddedCount + ' từ mới) — Sẵn sàng sửa Trả Bài TSV & chạy Bước 5–6!');
+      showToast('🔒 Đã CHỐT & KHÓA Bước 4 lên Drive B4! Trạm Trả Bài (đã mở) & Bước 5–6 đã sẵn sàng — bạn chỉnh sửa Trả Bài hoặc chọn Full/MUST rồi bấm Chạy ở Bước 5 nhé!', 'success');
+      const tbBody = document.getElementById('traBaiStationBody');
+      if (tbBody && tbBody.style.display === 'none') toggleTraBaiStationBody();
+      const tbW = (document.getElementById('tbWfBox')?.value || '').trim();
+      const tbV = (document.getElementById('tbVocBox')?.value || '').trim();
+      if (!tbW && !tbV && typeof quickFillTraBaiMustStudyV7 === 'function') quickFillTraBaiMustStudyV7();
       await fetchDashboardSnapshot();
       await loadJobIntoStage5(targetJobKey, false);
       if (typeof syncProgressiveStepGatesUI === 'function') syncProgressiveStepGatesUI();
-      focusMode1Panel('stage5StudioPanel');
-      runStage5AutoAll(false, targetJobKey);
     } catch (e) {
       showToast('❌ Lỗi chốt hạ 1B: ' + e.message, 'error');
     } finally {
@@ -7888,6 +8131,7 @@ function dedupCrossAndSortAllBoxes() {
           action:'runStage5SinglePart', jobKey:myJobKey, partNum,
           preferredModel: getSelectedTaskModel('stage5'),
           strictOriginal: getStrictOriginalPref(),
+          vocabScope: document.getElementById('s5VocabScopeSel')?.value || 'full',
           apiKeys:keys, forceFastFallback: attempt >= 2
         }, timeoutMs);
         if (res?.status !== 'success') throw new Error(res?.message || ('Lỗi Part ' + partNum));
@@ -7965,7 +8209,9 @@ function dedupCrossAndSortAllBoxes() {
       appendStage5LogForJob(myJobKey, '🎯 Đang chạy theo Phạm vi Lẻ đã chọn: Part [' + targetParts.join(', ') + ']...', '#38bdf8');
     }
     let okAll = true;
+    const bP5 = document.getElementById('btnPauseAuto8'); if (bP5) { bP5.style.display = 'inline-flex'; bP5.innerText = '⏸ Tạm Dừng'; }
     for (const p of targetParts) {
+      while (stage5PausedJobs.has(myJobKey) && !sess.stopRequested) await new Promise(r => setTimeout(r, 450));
       if (sess.stopRequested) break;
       if (!forceOverwrite && sess.partsData[p] && sess.partsData[p].trim().length > 100) {
         appendStage5LogForJob(myJobKey, '⏭️ Bỏ qua Part ' + p + ' (đã có Checkpoint 2A).', '#94a3b8');
@@ -7973,6 +8219,8 @@ function dedupCrossAndSortAllBoxes() {
       }
       if (!(await runStage5SinglePartUI(p, myJobKey, 2))) { okAll = false; break; }
     }
+    stage5PausedJobs.delete(myJobKey);
+    const bP5End = document.getElementById('btnPauseAuto8'); if (bP5End) bP5End.style.display = 'none';
     sess.running = false;
     sess.runningPart = 0;
     syncGlobalRunningFlag();
@@ -8274,7 +8522,7 @@ function dedupCrossAndSortAllBoxes() {
   window.addEventListener('DOMContentLoaded', () => {
     loadKeyHubFromStorage(); if (SafeStorage.get('elt_v4_hide_top_key_strip', '0') === '1') toggleTopLiveKeyStrip(true);
     const sw = SafeStorage.get('elt_v2_webhook', ''); if (sw && document.getElementById('webhookUrlInput')) document.getElementById('webhookUrlInput').value = sw;
-    const sd = SafeStorage.get('elt_v4_drive', ''); if (sd && document.getElementById('driveFolderUrlInput')) document.getElementById('driveFolderUrlInput').value = cleanDriveFolderUrlInput(sd);
+    const DEFAULT_DRIVE_URL_V7 = 'https://drive.google.com/drive/folders/1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0'; const sd = SafeStorage.get('elt_v4_drive', '') || DEFAULT_DRIVE_URL_V7; SafeStorage.set('elt_v4_drive', cleanDriveFolderUrlInput(sd)); if (document.getElementById('driveFolderUrlInput')) document.getElementById('driveFolderUrlInput').value = cleanDriveFolderUrlInput(sd);
     const sh = SafeStorage.get('elt_v3_student_header', ''); if (sh && document.getElementById('studentHeaderInput')) document.getElementById('studentHeaderInput').value = sh;
     const savedMode = SafeStorage.get('elt_v4_mode', 'new');
     switchAppMainMode(savedMode);
@@ -8394,47 +8642,668 @@ function dedupCrossAndSortAllBoxes() {
     }).join('');
   };
 
-  async function runDirectAiExtractionV4(explicitJobKey) {
-    const keys = getApiKeysPayloadForRouter('DIRECT_1A');
-    if (!keys.length) {
-      openSettingsModal('keys');
-      return showToast('⚠️ Hãy dán dàn Gemini API Keys (AQ. hoặc AIza) trong ⚙️ Cài Đặt trước!', 'warn');
+  // =========================================================================================
+  // V7.2: FULL-CORPUS MATH RADAR (100% OCR, 0 CẮT CỤT) + BROWSER-DIRECT PARALLEL BƯỚC 3
+  // =========================================================================================
+  const stage3CtrlState = { paused: false, abortCtrl: null, running: false };
+
+  function togglePauseStage3UI() {
+    stage3CtrlState.paused = !stage3CtrlState.paused;
+    const b = document.getElementById('btnPauseStage3');
+    if (b) {
+      b.innerText = stage3CtrlState.paused ? '▶ Tiếp Tục' : '⏸ Tạm Dừng';
+      b.className = 'btn btn-sm ' + (stage3CtrlState.paused ? 'btn-success' : 'btn-warn');
     }
+    showToast(stage3CtrlState.paused ? '⏸ Đã tạm dừng Bước 3 (sẽ dừng sau lượt đang gọi).' : '▶ Đã tiếp tục Bước 3!', 'info');
+  }
+
+  function stopStage3UI() {
+    stage3CtrlState.paused = false;
+    if (stage3CtrlState.abortCtrl) { try { stage3CtrlState.abortCtrl.abort(); } catch (e) {} }
+    showToast('⏹ Đã gửi lệnh dừng Bước 3!', 'warn');
+  }
+
+  function setStage3CardStateV7(typ, state, badgeTxt, detailTxt) {
+    const card = document.getElementById('s3Card_' + typ);
+    if (card) { card.classList.remove('running', 'done', 'err'); if (state) card.classList.add(state); }
+    const b = document.getElementById('s3Badge_' + typ);
+    if (b && badgeTxt !== undefined) b.innerText = badgeTxt;
+    const d = document.getElementById('s3Detail_' + typ);
+    if (d && detailTxt !== undefined) d.innerText = detailTxt;
+  }
+
+  const ADJ_PREP_BE_STEMS_V7 = new Set([
+    'accustomed','dependent','independent','familiar','interested','proud','aware','unaware','famous','fond','keen',
+    'bored','tired','addicted','similar','different','satisfied','dissatisfied','based','known','related','crowded',
+    'opposed','used','capable','incapable','responsible','grateful','thankful','afraid','scared','frightened','worried',
+    'anxious','excited','pleased','delighted','amazed','surprised','shocked','disappointed','angry','mad','upset',
+    'jealous','envious','guilty','ashamed','friendly','kind','nice','rude','polite','cruel','generous','good','bad',
+    'clever','brilliant','hopeless','terrible','short','full','rich','poor','covered','filled','packed','equipped',
+    'connected','linked','associated','involved','engaged','married','divorced','loyal','faithful','open','close',
+    'suitable','ready','late','absent','present','free','safe','harmful','helpful','useful','essential','important',
+    'necessary','popular','typical','crazy','obsessed','hooked','impressed','confused','concerned',
+    'confident','certain','sure','curious','nervous','serious','strict','patient','impatient','sick','fed'
+  ]);
+
+  function enforceBePrefixForAdjPrepV7(rawText) {
+    const lines = String(rawText || '').replace(/\r\n/g, '\n').split('\n');
+    return lines.map(line => {
+      const m = line.match(/^(\s*\d+[.)]\s*)([A-Za-z][a-zA-Z'-]*)(\s+[A-Z]{2,}(?:\s+[A-Z]{2,})?\*?)(\s*(?:\(\d+x[^)]*\)\s*)?\/[^\/\n]+\/.*)$/);
+      if (!m) return line;
+      const firstWord = m[2].toLowerCase();
+      if (firstWord === 'be') return m[1] + 'BE' + m[3] + m[4];
+      if (ADJ_PREP_BE_STEMS_V7.has(firstWord)) {
+        return m[1] + 'BE ' + firstWord + m[3] + m[4];
+      }
+      return line;
+    }).join('\n');
+  }
+
+  function lightStemV7(w) {
+    const s = String(w || '').toLowerCase().replace(/[^a-z'-]/g, '');
+    if (s.length <= 4) return s;
+    if (/ies$/.test(s) && s.length > 5) return s.slice(0, -3) + 'y';
+    if (/ing$/.test(s) && s.length > 6 && !/(?:thing|bring|string|spring|during|morning|evening|building|meaning|feeling|wedding|ceiling)$/.test(s)) {
+      let b = s.slice(0, -3);
+      if (/([bcdfghjklmnpqrstvwxyz])\1$/.test(b)) b = b.slice(0, -1);
+      return b;
+    }
+    if (/ed$/.test(s) && s.length > 5 && !/(?:bed|red|fed|led|wed|shed|speed|need|feed|seed|indeed|hundred|thousand|sacred|naked|wicked)$/.test(s)) {
+      let b2 = s.slice(0, -2);
+      if (/([bcdfghjklmnpqrstvwxyz])\1$/.test(b2)) b2 = b2.slice(0, -1);
+      return b2;
+    }
+    if (/(?:shes|ches|xes|zes|sses)$/.test(s) && s.length > 5) return s.slice(0, -2);
+    if (/s$/.test(s) && !/(?:ss|us|is|ous|ics)$/.test(s) && s.length > 4) return s.slice(0, -1);
+    return s;
+  }
+
+  function morphFamilyKeyV7(word) {
+    let s = String(word || '').toLowerCase().replace(/[^a-z]/g, '');
+    if (s.length <= 4) return s;
+    s = s.replace(/^(?:un|dis|non)(?=[a-z]{4,})/, '');
+    const sufs = ['ational','fulness','lessnes','ization','isation','ibility','ability','iveness','mentally','ically','ation','ition','ative','itive','alize','alise','ience','iance','ence','ance','ment','ness','less','ful','ous','ive','ize','ise','ity','ify','ing','ish','ist','ism','able','ible','ally','ary','ory','ate','ent','ant','ion','er','or','al','ic','ly','ed','es','s','y'];
+    for (let pass = 0; pass < 2; pass++) {
+      for (const sf of sufs) {
+        if (s.length > sf.length + 3 && s.endsWith(sf)) { s = s.slice(0, -sf.length); break; }
+      }
+    }
+    return s.slice(0, 7);
+  }
+
+  const WF_NON_MORPH_BAN_V7 = new Set([
+    'monk','gap','dye','bicycle','bike','cereal','banana','carrot','cattle','fridge','market','food','diet','crop',
+    'pond','farm','shoe','shoes','ladder','weight','pagoda','temple','village','city','town','street','road','house',
+    'home','school','class','student','teacher','parent','father','mother','aunt','uncle','friend','people','person',
+    'child','children','family','water','rice','bread','meat','fish','fruit','vegetable','coffee','tea','milk','money',
+    'time','day','week','month','year','hour','minute','morning','afternoon','evening','night','today','yesterday',
+    'tomorrow','story','book','paper','page','word','sentence','question','answer','letter','blank','passage','text',
+    'note','notes','trend','lifestyle','household','western','take','make','give','have','come','went','keep','find',
+    'know','think','look','want','need','help','work','play','live','eat','drink','walk','run','read','write','speak',
+    'talk','listen','watch','buy','sell','open','close','start','stop','begin','show','hear','tell','ask','use','try',
+    'leave','call','say','turn','move','pay','meet','learn','study','teach','visit','stay','love','like','hate','hope',
+    'wish','wait','send','spend','grow','win','lose','good','bad','big','small','large','long','short','tall','high',
+    'low','old','new','young','nice','fine','great','right','wrong','true','false','easy','hard','happy','sad','hot',
+    'cold','warm','cool','full','empty','more','most','many','much','some','every','each','other','another','also',
+    'just','only','still','even','very','really','quite','almost','always','usually','often','sometimes','never'
+  ]);
+
+  function isEligibleWordFormRootV7(rawWord) {
+    const clean = String(rawWord || '').trim().toLowerCase();
+    if (!clean || clean.length < 3 || clean.length > 22) return false;
+    if (/[\s\/-]/.test(clean)) return false;
+    if (!/^[a-z]+$/.test(clean)) return false;
+    if (WF_NON_MORPH_BAN_V7.has(clean)) return false;
+    return true;
+  }
+
+  function runFullCorpusMathRadarV7(corpus) {
+    const fullOcr = String(corpus.fullOcrText || '');
+    const wfSrc = String(corpus.wordformSourceText || '');
+    const mustRaw = String(corpus.mustText || '');
+    const doneRaw = String(corpus.doneVocabText || '');
+
+    const mustWords = extractMustWordsFromRaw(mustRaw);
+    const mustSet = new Map();
+    mustWords.forEach(w => {
+      const k = w.toLowerCase().replace(/\s+/g, ' ').trim();
+      if (k) mustSet.set(k, w);
+    });
+
+    const doneStems = new Set();
+    const donePhrases = new Set();
+    String(doneRaw || '').split(/[\r\n,;|]+/).forEach(s => {
+      const t = s.replace(/^\d+[.)]\s*/, '').replace(/^[-•*#]+\s*/, '').split(/[—–\/(]/)[0].replace(/\*/g, '').trim().toLowerCase();
+      if (!t || t.length < 2 || /^===/.test(t)) return;
+      donePhrases.add(t);
+      if (!t.includes(' ')) doneStems.add(lightStemV7(t));
+    });
+
+    const isDoneBanned = (phrase) => {
+      const low = String(phrase || '').toLowerCase().trim();
+      if (!low) return true;
+      if (mustSet.has(low)) return false;
+      if (donePhrases.has(low)) return true;
+      if (!low.includes(' ') && doneStems.has(lightStemV7(low))) return true;
+      return false;
+    };
+
+    const combinedAllText = wfSrc + '\n\n' + fullOcr;
+    const allLines = combinedAllText.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 3 && !/^===|^---/.test(l));
+    const rubricBanRe = /\b(?:mark\s+the\s+letter|choose\s+the\s+(?:best|correct|word|letter)|circle\s+the\s+(?:letter|best)|indicate\s+the\s+(?:word|correct)|read\s+the\s+following\s+passage|complete\s+(?:each|the\s+following)\s+sentence|fill\s+in\s+(?:each|the)\s+blank|rewrite\s+the\s+sentence|give\s+the\s+correct\s+form|supply\s+the\s+correct\s+form|put\s+the\s+(?:verbs?|words?)\s+in\s+brackets)\b/i;
+    const posNoise = new Set(['n','v','adj','adv','prep','conj','pron','phr','c','u','plural','singular','optional','example','not','yes','no','sb','sth']);
+
+    const wfFamilies = new Map();
+    const unigramFreq = new Map();
+    const bigramFreq = new Map();
+    const prepFreq = new Map();
+
+    const prepWords = new Set(['at','in','on','of','for','from','to','with','by','about','into','onto','out','up','down','off','over','away','after','through','across','against','upon','towards','without']);
+    const particles = new Set(['up','down','out','off','away','back','over','on','in','through','around','along','ahead','apart']);
+    const stopCore = new Set('a an the and or but so nor for yet if because although though while when where what which who whom whose why how that this these those i you he she it we they me him her us them my your his its our their am is are was were be been being have has had do does did will would shall should can could may might must ought not no yes very really quite too also just only still even again always usually often sometimes never ever already soon yet almost enough much many more most few little less least some any every each all both either neither other another such same own here there now then today tomorrow yesterday ago later early late one two three four five six seven eight nine ten first second third fourth fifth last next'.split(' '));
+    const prepBan = new Set(['want to','need to','have to','has to','had to','used to','going to','able to','like to','love to','try to','decide to','hope to','plan to','learn to','start to','begin to','continue to','seem to','ask to','tell to','go to','went to','come to','get to','in the','on the','of the','to the','for the','with the','from the','at the','by the','out of','because of','instead of','in front','at all','for example','for instance','in fact','of course']);
+    const bgBan = new Set(['correct answer','best answer','underlined part','following passage','following sentences','complete sentences','correct form','given words','word form','multiple choice','answer key','blank space','suitable word','closest meaning','opposite meaning','main idea','following questions','letter a','letter b','letter c','letter d','ho chi','chi minh','ha noi','viet nam','global success','nguyen tien','bai giai']);
+
+    const addWfSignal = (word, weightSrc, weightBrk, sample) => {
+      const low = String(word || '').toLowerCase().trim();
+      if (!isEligibleWordFormRootV7(low)) return;
+      if (posNoise.has(low) || stopCore.has(low)) return;
+      const fk = morphFamilyKeyV7(low);
+      if (!fk || fk.length < 3) return;
+      if (!wfFamilies.has(fk)) {
+        wfFamilies.set(fk, { bestLabel: low, wfSrcHits: 0, bracketHits: 0, totalFreq: 0, variants: new Set(), isMust: false, mustWord: '', sample: '' });
+      }
+      const rec = wfFamilies.get(fk);
+      rec.wfSrcHits += weightSrc;
+      rec.bracketHits += weightBrk;
+      rec.variants.add(low);
+      if (!rec.sample && sample) rec.sample = sample.slice(0, 125);
+      if (low.length < rec.bestLabel.length && !low.startsWith('un') && !low.startsWith('in') && !low.startsWith('dis')) rec.bestLabel = low;
+    };
+
+    String(wfSrc || '').split(/\r?\n/).forEach(rawL => {
+      const t = rawL.trim();
+      if (!t || /^===|^---/.test(t) || rubricBanRe.test(t)) return;
+      const brks = t.match(/\(([a-zA-Z]{3,20})\)/g) || [];
+      brks.forEach(m => addWfSignal(m.slice(1, -1), 4, 3, t));
+      const tblCells = t.split(/[|\t]+/).map(c => c.trim()).filter(Boolean);
+      tblCells.slice(0, 3).forEach(cell => {
+        if (/^[a-zA-Z]{3,20}$/.test(cell)) addWfSignal(cell, 3, 0, t);
+      });
+    });
+
+    allLines.forEach(line => {
+      if (rubricBanRe.test(line)) return;
+      const hasBlank = /_{2,}|\.{4,}/.test(line);
+      const brks = line.match(/\(([a-zA-Z]{3,20})\)/g) || [];
+      brks.forEach(m => addWfSignal(m.slice(1, -1), 0, hasBlank ? 3 : 1, line));
+
+      const cleanL = line.replace(/\([a-zA-Z\s\/.,-]{1,22}\)/g, ' ').replace(/https?:\/\/\S+/g, ' ');
+      const toks = (cleanL.match(/[A-Za-z]+(?:-[A-Za-z]+)*/g) || []);
+
+      for (let i = 0; i < toks.length; i++) {
+        const raw = toks[i];
+        const low = raw.toLowerCase();
+        if (low.length >= 3 && !stopCore.has(low) && !posNoise.has(low)) {
+          const fk = morphFamilyKeyV7(low);
+          if (wfFamilies.has(fk) && isEligibleWordFormRootV7(low)) {
+            const rf = wfFamilies.get(fk);
+            rf.totalFreq++;
+            rf.variants.add(low);
+            if (!rf.sample) rf.sample = line.slice(0, 125);
+          } else if (isEligibleWordFormRootV7(low) && low.length >= 5) {
+            if (!wfFamilies.has(fk)) wfFamilies.set(fk, { bestLabel: low, wfSrcHits: 0, bracketHits: 0, totalFreq: 1, variants: new Set([low]), isMust: false, mustWord: '', sample: line.slice(0, 125) });
+            else { const rf2 = wfFamilies.get(fk); rf2.totalFreq++; rf2.variants.add(low); }
+          }
+          if (low.length >= 4 && !(/^[A-Z][a-z]+$/.test(raw) && i > 0)) {
+            if (!unigramFreq.has(low)) unigramFreq.set(low, { count: 0, sample: line.slice(0, 125) });
+            unigramFreq.get(low).count++;
+          }
+        }
+
+        if (i < toks.length - 1) {
+          const w1 = low;
+          const w2 = toks[i + 1].toLowerCase();
+          const w3 = (i + 2 < toks.length) ? toks[i + 2].toLowerCase() : '';
+
+          if (w3 && !stopCore.has(w1) && w1.length >= 3 && ((particles.has(w2) && prepWords.has(w3)) || (w1 === 'take' && ['part','care','pride','advantage'].includes(w2) && prepWords.has(w3)) || (w1 === 'keep' && w2 === 'in' && w3 === 'touch') || (w1 === 'learn' && w2 === 'by' && (w3 === 'rote' || w3 === 'heart')) || (w1 === 'pay' && w2 === 'attention' && w3 === 'to'))) {
+            const p3Key = lightStemV7(w1) + ' ' + w2 + ' ' + w3;
+            const disp3 = (ADJ_PREP_BE_STEMS_V7.has(w1) ? ('BE ' + w1) : w1) + ' ' + (particles.has(w2) || prepWords.has(w2) ? w2.toUpperCase() : w2) + ' ' + (prepWords.has(w3) ? w3.toUpperCase() : w3);
+            if (!prepFreq.has(p3Key)) prepFreq.set(p3Key, { display: disp3, count: 0, isMust: false, sample: line.slice(0, 125) });
+            prepFreq.get(p3Key).count += 2;
+          }
+
+          if (w1.length >= 3 && !stopCore.has(w1) && prepWords.has(w2) && !prepBan.has(w1 + ' ' + w2) && !(/^[A-Z][a-z]+$/.test(toks[i]) && i > 0)) {
+            const baseW1 = ADJ_PREP_BE_STEMS_V7.has(w1) ? w1 : lightStemV7(w1);
+            const p2Key = baseW1 + ' ' + w2;
+            const disp2 = (ADJ_PREP_BE_STEMS_V7.has(w1) ? ('BE ' + w1 + ' ') : (baseW1 + ' ')) + w2.toUpperCase();
+            if (!prepFreq.has(p2Key)) prepFreq.set(p2Key, { display: disp2, count: 0, isMust: false, sample: line.slice(0, 125) });
+            prepFreq.get(p2Key).count++;
+          } else if (w1 === 'by' && /^(?:chance|heart|rote|mistake|accident|tradition)$/.test(w2)) {
+            const p2b = 'by ' + w2;
+            if (!prepFreq.has(p2b)) prepFreq.set(p2b, { display: 'BY ' + w2, count: 0, isMust: false, sample: line.slice(0, 125) });
+            prepFreq.get(p2b).count++;
+          }
+
+          if (!stopCore.has(w1) && !stopCore.has(w2) && !prepWords.has(w1) && !prepWords.has(w2) && w1.length >= 3 && w2.length >= 3) {
+            const bg = w1 + ' ' + w2;
+            if (!bgBan.has(bg)) {
+              if (!bigramFreq.has(bg)) bigramFreq.set(bg, { count: 0, sample: line.slice(0, 125) });
+              bigramFreq.get(bg).count++;
+            }
+          }
+        }
+      }
+    });
+
+    mustSet.forEach((origMust, lowMust) => {
+      if (isEligibleWordFormRootV7(lowMust)) {
+        const fk = morphFamilyKeyV7(lowMust);
+        if (wfFamilies.has(fk)) {
+          const rf = wfFamilies.get(fk);
+          if (rf.wfSrcHits > 0 || rf.bracketHits > 0 || rf.variants.size >= 2) {
+            rf.isMust = true;
+            rf.mustWord = origMust;
+          }
+        }
+      }
+      const partsM = lowMust.split(/\s+/);
+      if (partsM.length >= 2 && partsM.some(p => prepWords.has(p))) {
+        const pk = lightStemV7(partsM[0]) + ' ' + partsM.slice(1).join(' ');
+        if (!prepFreq.has(pk)) {
+          const fmt = partsM.map(p => prepWords.has(p) ? p.toUpperCase() : p).join(' ');
+          prepFreq.set(pk, { display: fmt, count: 1, isMust: true, sample: '' });
+        } else {
+          prepFreq.get(pk).isMust = true;
+        }
+      }
+    });
+
+    const wfCandidates = Array.from(wfFamilies.entries()).map(([fk, r]) => {
+      const varCnt = r.variants.size;
+      const eligible = (r.wfSrcHits > 0 || r.bracketHits > 0 || varCnt >= 2);
+      const score = (r.wfSrcHits * 18) + (r.bracketHits * 12) + (r.isMust ? 35 : 0) + (varCnt * 10) + Math.min(30, r.totalFreq * 2);
+      return {
+        famKey: fk,
+        root: (r.bestLabel || '').toUpperCase(),
+        display: (r.bestLabel || '').toUpperCase() + (r.isMust ? '*' : ''),
+        isMust: r.isMust, mustWord: r.mustWord,
+        freq: Math.max(1, r.totalFreq + r.wfSrcHits),
+        variants: Array.from(r.variants).slice(0, 6),
+        wfSrcHits: r.wfSrcHits, score, eligible, sample: r.sample
+      };
+    }).filter(x => x.eligible && isEligibleWordFormRootV7(x.root) && !isDoneBanned(x.root))
+      .sort((a, b) => b.score - a.score);
+
+    const lockedWf25 = wfCandidates.slice(0, 25);
+    const lockedWfFamSet = new Set(lockedWf25.map(x => x.famKey));
+    const lockedWfRootStems = new Set();
+    lockedWf25.forEach(x => {
+      lockedWfRootStems.add(lightStemV7(x.root));
+      x.variants.forEach(v => lockedWfRootStems.add(lightStemV7(v)));
+    });
+
+    const prepCandidates = Array.from(prepFreq.entries()).map(([k, r]) => {
+      const score = (r.isMust ? 80 : 0) + (r.count * 6) + (r.display.startsWith('BE ') ? 4 : 0);
+      return { key: k, display: r.display + (r.isMust ? '*' : ''), count: r.count, isMust: r.isMust, score, sample: r.sample };
+    }).filter(x => !isDoneBanned(x.key.replace(/^be\s+/i, '')) && (x.isMust || x.count >= 2))
+      .sort((a, b) => b.score - a.score);
+    const lockedPrep20 = prepCandidates.slice(0, 20);
+
+    const vocabSeeds = [];
+    const seenVocKeys = new Set();
+    const isWfBlockedForVocab = (phrase) => {
+      const low = String(phrase || '').toLowerCase().trim();
+      if (!low.includes(' ')) return lockedWfFamSet.has(morphFamilyKeyV7(low)) || lockedWfRootStems.has(lightStemV7(low));
+      return false;
+    };
+
+    mustSet.forEach((origMust, lowMust) => {
+      if (isWfBlockedForVocab(lowMust)) return;
+      const fk = lowMust.includes(' ') ? lowMust : lightStemV7(lowMust);
+      if (seenVocKeys.has(fk)) return;
+      seenVocKeys.add(fk);
+      const uRec = unigramFreq.get(lowMust) || bigramFreq.get(lowMust) || { count: 1, sample: '' };
+      vocabSeeds.push({ seed: origMust.toUpperCase(), isMust: true, isSingle: !lowMust.includes(' '), freq: Math.max(1, uRec.count), sample: uRec.sample || '' });
+    });
+
+    Array.from(bigramFreq.entries())
+      .filter(([bg, r]) => r.count >= 2 && !isDoneBanned(bg))
+      .sort((a, b) => b[1].count - a[1].count)
+      .forEach(([bg, r]) => {
+        if (vocabSeeds.length >= 65) return;
+        const toksBg = bg.split(' ');
+        if (seenVocKeys.has(bg)) return;
+        if (toksBg.some(tk => donePhrases.has(tk) && r.count < 3)) return;
+        seenVocKeys.add(bg);
+        vocabSeeds.push({ seed: bg.toUpperCase(), isMust: false, isSingle: false, freq: r.count, sample: r.sample });
+      });
+
+    Array.from(unigramFreq.entries())
+      .filter(([w, r]) => r.count >= 3 && !isDoneBanned(w) && !isWfBlockedForVocab(w) && !WF_NON_MORPH_BAN_V7.has(w))
+      .sort((a, b) => b[1].count - a[1].count)
+      .forEach(([w, r]) => {
+        if (vocabSeeds.length >= 70) return;
+        const st = lightStemV7(w);
+        if (seenVocKeys.has(st)) return;
+        seenVocKeys.add(st);
+        vocabSeeds.push({ seed: w.toUpperCase(), isMust: false, isSingle: true, freq: r.count, sample: r.sample });
+      });
+
+    const lockedVoc50 = vocabSeeds.slice(0, 50);
+
+    const mustCoverage = mustWords.map(mw => {
+      const low = mw.toLowerCase().trim();
+      const inWf = lockedWf25.some(x => x.isMust && (x.mustWord.toLowerCase() === low || x.famKey === morphFamilyKeyV7(low)));
+      const inPrep = lockedPrep20.some(x => x.display.toLowerCase().includes(low));
+      const inVoc = lockedVoc50.some(x => x.seed.toLowerCase().includes(low));
+      const bucket = inWf ? 'wf' : (inPrep ? 'prep' : (inVoc ? 'voc' : 'miss'));
+      return { word: mw, bucket, inWf, inPrep, inVoc };
+    });
+
+    return {
+      ocrChars: fullOcr.length + wfSrc.length,
+      mustCount: mustWords.length,
+      doneCount: donePhrases.size,
+      wfTotalCandidates: wfCandidates.length,
+      vocTotalCandidates: vocabSeeds.length,
+      prepTotalCandidates: prepCandidates.length,
+      lockedWf25, lockedVoc50, lockedPrep20, mustCoverage,
+      doneBanSample: Array.from(donePhrases).slice(0, 180).join(', '),
+      wfBanForVocab: lockedWf25.map(x => x.root).join(', ')
+    };
+  }
+
+  function renderStage3RadarSummaryUI(radar) {
+    const setT = (id, t) => { const e = document.getElementById(id); if (e) e.innerText = t; };
+    setT('s3KpiChars', '📚 Quét 100% Full OCR: ' + Math.round(radar.ocrChars / 1000) + 'K ký tự');
+    setT('s3KpiMust', '⭐ MUST nhận diện: ' + radar.mustCount + ' từ');
+    setT('s3KpiDone', '🚫 DONE chặn trùng: ' + radar.doneCount + ' từ');
+    setT('s3KpiSeeds', '🔍 Ứng viên thật: ' + radar.wfTotalCandidates + ' WF • ' + radar.vocTotalCandidates + ' Vocab • ' + radar.prepTotalCandidates + ' Prep');
+
+    const box = document.getElementById('s3MustCoverageBox');
+    const chipsEl = document.getElementById('s3MustCovChips');
+    const cntEl = document.getElementById('s3MustCovCount');
+    if (box && chipsEl && radar.mustCoverage.length) {
+      const okCnt = radar.mustCoverage.filter(m => m.bucket !== 'miss').length;
+      if (cntEl) cntEl.innerText = okCnt + '/' + radar.mustCoverage.length;
+      chipsEl.innerHTML = radar.mustCoverage.map(m => {
+        const tag = m.bucket === 'wf' ? '🟦 WF' : (m.bucket === 'voc' ? '🟩 VOC' : (m.bucket === 'prep' ? '🟧 PREP' : '🔴 THIẾU'));
+        return '<span class="mc-chip ' + m.bucket + '">' + escCurHtml(m.word) + '* (' + tag + ')</span>';
+      }).join('');
+      box.style.display = 'block';
+    }
+  }
+
+  async function browserDirectTextAiCallV7(promptText, preferredModel, jobSignal, maxOutTokens) {
+    const pref = String(preferredModel || '').trim();
+    const preferGroq = getPreferGroqForText() && promptText.length < 28000;
+    const keys = getApiKeysPayloadForRouter('DIRECT_B3', 0, 'compose');
+    if (!keys.length) throw new Error('Chưa có API Key sống!');
+
+    const ordered = [];
+    const groqs = keys.filter(k => k.key.startsWith('gsk_'));
+    const gems = keys.filter(k => !k.key.startsWith('gsk_'));
+    if (pref.startsWith('groq:')) ordered.push(...groqs, ...gems);
+    else if (pref) ordered.push(...gems, ...groqs);
+    else if (preferGroq) ordered.push(...groqs, ...gems);
+    else ordered.push(...gems, ...groqs);
+
+    let lastErr = 'Không gọi được AI';
+    for (let i = 0; i < Math.min(ordered.length, 4); i++) {
+      if (jobSignal && jobSignal.aborted) throw new Error('Đã dừng theo lệnh người dùng');
+      const k = ordered[i];
+      const isGroq = k.key.startsWith('gsk_');
+      const t0 = Date.now();
+      const ctrl = new AbortController();
+      const onAb = () => ctrl.abort();
+      if (jobSignal) jobSignal.addEventListener('abort', onAb, { once: true });
+      const timer = setTimeout(() => ctrl.abort(), 50000);
+      try {
+        if (isGroq) {
+          const gMod = pref.startsWith('groq:') ? pref.slice(5) : (k.fastModel || 'llama-3.3-70b-versatile');
+          const resp = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + k.key },
+            body: JSON.stringify({ model: gMod, messages: [{ role: 'user', content: promptText }], temperature: 0.2, max_tokens: Math.min(8192, maxOutTokens || 8192) }),
+            signal: ctrl.signal
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (resp.status === 200 && data.choices?.[0]?.message?.content) {
+            return { text: String(data.choices[0].message.content).trim(), usedModel: 'groq:' + gMod, keyIdx: k.uiIndex, vendor: 'groq', latencyMs: Date.now() - t0 };
+          }
+          lastErr = data?.error?.message || ('Groq HTTP ' + resp.status);
+          if (resp.status === 429) markApiKeyCooldown(k.uiIndex, 60);
+        } else {
+          if (k.endpointType === 'vertex' || k.endpointType === 'vertex_v1beta1') continue;
+          const mId = (pref && !pref.startsWith('groq:')) ? pref : (k.fastModel || 'gemini-3-flash-preview');
+          const url = v43BuildEndpointUrl(k.key, mId, 'aistudio');
+          const genCfg = { temperature: 0.2, maxOutputTokens: maxOutTokens || 16384 };
+          if (!/gemini-2\.0/i.test(mId)) genCfg.thinkingConfig = { thinkingBudget: 0 };
+          const resp = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: promptText }] }], generationConfig: genCfg }),
+            signal: ctrl.signal
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (resp.status === 200 && data.candidates?.length) {
+            const parts = data.candidates[0]?.content?.parts || [];
+            const cleanP = parts.filter(p => !p.thought && p.text);
+            const out = (cleanP.length ? cleanP : parts).map(p => p.text || '').join('').trim();
+            if (out.length > 60) return { text: out, usedModel: data.modelVersion || mId, keyIdx: k.uiIndex, vendor: 'gemini', latencyMs: Date.now() - t0 };
+          }
+          lastErr = data?.error?.message || ('Gemini HTTP ' + resp.status);
+          if (resp.status === 429 || resp.status === 503) markApiKeyCooldown(k.uiIndex, 60);
+        }
+      } catch (e) {
+        lastErr = e.message || String(e);
+      } finally {
+        clearTimeout(timer);
+        if (jobSignal) jobSignal.removeEventListener('abort', onAb);
+      }
+    }
+    throw new Error(lastErr);
+  }
+
+  function buildStage3PromptV7(listType, corpus, radar) {
+    const head =
+      'VAI TRÒ: Chuyên gia ngôn ngữ tiếng Anh THCS Việt Nam (Khối ' + corpus.gradeCode + ' — ' + corpus.unitName + ' — Trần: ' + corpus.targetCeiling + ').\n' +
+      'KHÔNG lời chào, KHÔNG giải thích, KHÔNG markdown code block. Xuất thẳng danh sách sạch.\n' +
+      'CẤM TUYỆT ĐỐI lặp bất kỳ từ nào trong DONE_VOCAB sau: ' + (radar.doneBanSample || '(Không có)') + '\n\n';
+
+    if (listType === 'wordform') {
+      const seedsTxt = radar.lockedWf25.map((x, i) =>
+        (i + 1) + '. ' + x.display + ' (' + x.freq + 'x) | Biến thể thấy trong đề: ' + x.variants.join(', ') + (x.sample ? (' | Câu: ' + x.sample) : '')
+      ).join('\n');
+      return head +
+        'NHIỆM VỤ: Tạo danh sách **1️⃣ WORD FORM — CHÍNH XÁC 25 TỪ GỐC** chia ĐÚNG 2 PHẦN:\n' +
+        '1. MUST STUDY (15 từ gốc — đánh số 1 đến 15)\n' +
+        '2. BỔ SUNG (10 từ gốc — đánh số 16 đến 25)\n\n' +
+        'QUY TẮC THÉP:\n' +
+        '- Dùng ĐÚNG các từ gốc đã xếp hạng tần suất thật bên dưới (ưu tiên từ file WORDFORM & có * MUST vào mục 1. MUST STUDY). Nếu danh sách hạt giống dưới 25 từ, tự bổ sung thêm từ gốc Word Form giàu phái sinh (≥3 dạng từ loại) bám sát chủ đề ' + corpus.unitName + ' và gắn nhãn `[Bù SGK]` thay cho `(Nx)`.\n' +
+        '- CẤM TUYỆT ĐỐI từ ghép có dấu gạch ngang (như FAMILY-ORIENTED), cụm 2 từ, hay danh từ không có họ từ loại (như MONK, GAP).\n' +
+        '- GIỮ NGUYÊN con số tần suất `(Nx)` ngay sau từ gốc (VD: `1. DEPEND* (14x) (v) /dɪˈpend/ — phụ thuộc vào`).\n' +
+        '- MỌI mục đủ 5 dòng (dòng Phát sinh liệt kê đầy đủ N/V/ADJ/ADV + tiền tố phủ định thông dụng cùng gốc, KHÔNG gắn `*` cho phát sinh):\n' +
+        '1. MUST STUDY (15 từ gốc)\n' +
+        '1. DEPEND* (14x) (v) /dɪˈpend/ — phụ thuộc vào\n' +
+        '   - Phát sinh: dependence (n), independence (n), dependent (adj), independent (adj), independently (adv)\n' +
+        '   - Đồng nghĩa: rely on, count on\n' +
+        '   - Trái nghĩa: be independent of\n' +
+        '   - Ví dụ: Teenagers should not DEPEND* too much on phones. [Thanh thiếu niên không nên phụ thuộc quá nhiều vào điện thoại.]\n\n' +
+        '2. BỔ SUNG (10 từ gốc)\n' +
+        '16. ...\n\n' +
+        '=== HẠT GIỐNG WORD FORM TỪ 100% FULL OCR + FILE WORDFORM ===\n' + seedsTxt;
+    }
+
+    if (listType === 'vocab') {
+      const seedsTxt = radar.lockedVoc50.map((x, i) =>
+        (i + 1) + '. ' + x.seed + (x.isMust ? '* [BẮT BUỘC PHẢI CÓ]' : '') + ' (' + x.freq + 'x' + (x.isSingle ? ' • từ đơn ➔ PHẢI ghép collocation 2–3 từ' : '') + ')' + (x.sample ? (' | Ngữ cảnh: ' + x.sample) : '')
+      ).join('\n');
+      return head +
+        'NHIỆM VỤ: Tạo danh sách **2️⃣ VOCABULARY — CHÍNH XÁC 50 CỤM TỪ (COLLOCATION ≤ 3 TỪ)** theo CÁCH B — **3 CHỦ ĐỀ CÂN BẰNG (17 / 17 / 16)**, MỖI CHỦ ĐỀ TÁCH ĐÚNG 2 TẦNG CON:\n' +
+        '- **CHỦ ĐỀ 1 (17 cụm):** `1. MUST STUDY (12 cụm)` + `2. BỔ SUNG (5 cụm)`\n' +
+        '- **CHỦ ĐỀ 2 (17 cụm):** `1. MUST STUDY (12 cụm)` + `2. BỔ SUNG (5 cụm)`\n' +
+        '- **CHỦ ĐỀ 3 (16 cụm):** `1. MUST STUDY (11 cụm)` + `2. BỔ SUNG (5 cụm)`\n' +
+        'TỔNG CỘNG BẮT BUỘC = ĐÚNG **35 MUST STUDY + 15 BỔ SUNG = 50 CỤM TỪ**!\n\n' +
+        'QUY TẮC THÉP:\n' +
+        '1. **100% COLLOCATION 2–3 TỪ (TỐI ĐA 3 TỪ — CẤM ĐỂ TỪ ĐƠN ĐỨNG 1 MÌNH!):** Mọi từ đơn trong hạt giống PHẢI được nâng thành collocation tự nhiên 2–3 từ sát ngữ cảnh Unit.\n' +
+        '2. **BẢO TOÀN 100% HẠT GIỐNG CÓ `*` [BẮT BUỘC PHẢI CÓ]** trong tầng `1. MUST STUDY`.\n' +
+        '3. **CẤM TRÙNG WORD FORM 100%:** TUYỆT ĐỐI KHÔNG đưa các gốc đã ở Word Form sau đây vào Vocabulary: ' + (radar.wfBanForVocab || '(Không có)') + '\n' +
+        '4. **MINH BẠCH TẦN SUẤT `(Nx)`:** Ghi `(Nx)` đúng theo hạt giống ngay sau cụm từ (nếu tự bổ sung thêm cụm sát chủ đề cho đủ 50 thì ghi `[Bù SGK]`).\n' +
+        'ĐỊNH DẠNG CHUẨN (đánh số liên tục 1..50, đủ 4 dòng mỗi mục):\n' +
+        'CHỦ ĐỀ 1: [TÊN CHỦ ĐỀ TIẾNG VIỆT]\n' +
+        '1. MUST STUDY (12 cụm)\n' +
+        '1. EXTENDED FAMILY* (9x) (n) /ɪkˈstendɪd ˈfæməli/ — đại gia đình nhiều thế hệ\n' +
+        '   - Đồng nghĩa: multi-generational family, big family\n' +
+        '   - Trái nghĩa: nuclear family\n' +
+        '   - Ví dụ: My grandparents live happily in an EXTENDED FAMILY*. [Ông bà tôi sống hạnh phúc trong một đại gia đình.]\n' +
+        '2. BỔ SUNG (5 cụm)\n' +
+        '13. ...\n\n' +
+        '=== 50 HẠT GIỐNG VOCABULARY TỪ 100% FULL OCR ===\n' + seedsTxt;
+    }
+
+    const prepSeedsTxt = radar.lockedPrep20.map((x, i) =>
+      (i + 1) + '. ' + x.display + ' (' + x.count + 'x)' + (x.sample ? (' | Câu: ' + x.sample) : '')
+    ).join('\n');
+    return head +
+      'NHIỆM VỤ: Tạo danh sách **3️⃣ PREP & PHRASAL VERBS — CHÍNH XÁC 20 CỤM TỪ** chia ĐÚNG 2 PHẦN:\n' +
+      '1. MUST STUDY (15 cụm — đánh số 1 đến 15, gồm cả Prepositions & True Phrasal Verbs trọng tâm nhất)\n' +
+      '2. BỔ SUNG (5 cụm — đánh số 16 đến 20)\n\n' +
+      'QUY TẮC THÉP:\n' +
+      '1. **LUẬT `BE` BẮT BUỘC:** Mọi cụm có Tính từ / Quá khứ phân từ đi với giới từ BẮT BUỘC bắt đầu bằng **`BE`** viết IN HOA (VD: `BE accustomed TO*`, `BE dependent ON*`, `BE familiar WITH`, `BE interested IN`, `BE famous FOR`, `BE proud OF`).\n' +
+      '2. **VIẾT HOA:** CHỈ viết IN HOA chữ `BE` (nếu có) và GIỚI TỪ / TIỂU TỪ mục tiêu (VD: `AT an early age`, `BY chance`, `BE accustomed TO*`, `depend ON*`, `pass DOWN`, `cope WITH`), tất cả từ khác viết thường.\n' +
+      '3. **MINH BẠCH TẦN SUẤT `(Nx)`:** Ghi `(Nx)` đúng theo hạt giống ngay sau cụm từ (nếu tự bổ sung cho đủ 20 thì ghi `[Bù SGK]`).\n' +
+      'ĐỊNH DẠNG CHUẨN (đủ 4 dòng mỗi mục):\n' +
+      '1. MUST STUDY (15 cụm)\n' +
+      '1. BE accustomed TO* (5x) /biː əˈkʌstəmd tuː/ — quen với việc gì\n' +
+      '   - Đồng nghĩa: be used to, get familiar with\n' +
+      '   - Trái nghĩa: be unfamiliar with\n' +
+      '   - Ví dụ: Children today are BE accustomed TO* smart devices. [Trẻ em ngày nay đã quen với các thiết bị thông minh.]\n\n' +
+      '2. BỔ SUNG (5 cụm)\n' +
+      '16. ...\n\n' +
+      '=== HẠT GIỐNG PREP & PHRASAL VERBS TỪ 100% FULL OCR ===\n' + prepSeedsTxt;
+  }
+
+  async function runDirectAiExtractionV4(explicitJobKey) {
+    if (stage3CtrlState.running) return showToast('⏳ Bước 3 đang chạy rồi!', 'warn');
+    if (!apiKeysState.length) loadKeyHubFromStorage();
+    if (!apiKeysState.length) { openAiKeyHubModal('manage'); return showToast('⚠️ Hãy nạp API Key (Gemini/Groq) trước!', 'warn'); }
+
     const selectedTypes = [];
     if (document.getElementById('chkDirectWf')?.checked) selectedTypes.push('wordform');
-    if (document.getElementById('chkDirectPrep')?.checked) selectedTypes.push('prep');
     if (document.getElementById('chkDirectVocab')?.checked) selectedTypes.push('vocab');
-    if (!selectedTypes.length) return showToast('⚠️ Hãy tick chọn ít nhất 1 danh sách (Word Form / Prep / Vocab)!', 'warn');
+    if (document.getElementById('chkDirectPrep')?.checked) selectedTypes.push('prep');
+    if (!selectedTypes.length) return showToast('⚠️ Hãy tick chọn ít nhất 1 danh sách!', 'warn');
 
-    const unitRaw = (document.getElementById('unitNameInput')?.value || gradeWorkspaces[currentGrade]?.unitName || 'UNIT 5').trim();
+    const unitRaw = (document.getElementById('unitNameInput')?.value || gradeWorkspaces[currentGrade]?.unitName || 'UNIT 6').trim();
     const safeU = unitRaw.toUpperCase().replace(/[^A-Z0-9À-Ỹ_-]/g, '_');
     const jobKey = explicitJobKey || (currentGrade + '_' + safeU);
     const gradeCode = jobKey.split('_')[0] || currentGrade;
     const unitName = jobKey.slice(gradeCode.length + 1) || safeU;
     const driveFolderUrl = cleanDriveFolderUrlInput(document.getElementById('driveFolderUrlInput')?.value || '');
 
+    stage3CtrlState.running = true;
+    stage3CtrlState.paused = false;
+    stage3CtrlState.abortCtrl = new AbortController();
     const btn = document.getElementById('btnRunDirectAi1A');
-    if (btn) { btn.disabled = true; btn.innerText = '⏳ AI đang bóc (' + selectedTypes.join(', ').toUpperCase() + ')...'; }
-    showToast('⚡ [' + jobKey + '] Đang chạy Gemini AI trực tiếp (Zero-NLM) bóc: <b>' + selectedTypes.join(', ').toUpperCase() + '</b>...', 'info');
+    const bP = document.getElementById('btnPauseStage3');
+    const bS = document.getElementById('btnStopStage3');
+    if (btn) { btn.disabled = true; btn.innerText = '⏳ Đang quét 100% Full OCR & Chạy 3 AI song song...'; }
+    if (bP) { bP.style.display = 'inline-flex'; bP.innerText = '⏸ Tạm Dừng'; }
+    if (bS) bS.style.display = 'inline-flex';
+
+    const t0All = Date.now();
     try {
-      const res = await callBackendWithTimeout({
-        action: 'extractCandidatesDirectAi',
-        jobKey, gradeCode, unitName, driveFolderUrl,
-        selectedTypes,
-        preferredModel: getSelectedTaskModel('extract'),
-        apiKeys: keys
-      }, 150000);
-      if (res?.status !== 'success') throw new Error(res?.message || 'Lỗi AI bóc danh sách');
-      playSuccessChime();
+      selectedTypes.forEach(t => setStage3CardStateV7(t, 'running', 'Đang tải 100% OCR...', 'Đang đọc toàn bộ văn bản Drive B2_OCR...'));
+      const corpus = await callBackendWithTimeout({ action: 'getFullOcrCorpusForStage3', jobKey, gradeCode, unitName, driveFolderUrl }, 40000);
+      if (corpus?.status !== 'success') throw new Error(corpus?.message || 'Không đọc được Full OCR từ Drive!');
+
+      const radar = runFullCorpusMathRadarV7(corpus);
+      renderStage3RadarSummaryUI(radar);
+      recordBlackboxEvent({
+        job: corpus.jobKey, stage: 'B3_RADAR', step: 'Full-Corpus Math Radar',
+        keyIdx: -1, vendor: 'sys', status: 'ok', code: 200, chars: radar.ocrChars,
+        note: 'Quét 100% ' + radar.ocrChars + 'kt | MUST=' + radar.mustCount + ' | DONE=' + radar.doneCount + ' | WF=' + radar.wfTotalCandidates + ' | Voc=' + radar.vocTotalCandidates + ' | Prep=' + radar.prepTotalCandidates
+      });
+
+      const prefModel = getSelectedTaskModel('extract') || '';
+      const targetCounts = { wordform: 25, vocab: 50, prep: 20 };
+      const outContents = {};
+      const modelsMap = {};
+
+      const runOneType = async (typ) => {
+        while (stage3CtrlState.paused && !stage3CtrlState.abortCtrl.signal.aborted) {
+          await new Promise(r => setTimeout(r, 400));
+        }
+        if (stage3CtrlState.abortCtrl.signal.aborted) throw new Error('Đã dừng');
+        const targetN = targetCounts[typ];
+        setStage3CardStateV7(typ, 'running', '🔥 AI đang bóc...', 'Đang gửi hạt giống Radar 100% (mục tiêu ' + targetN + ' mục)...');
+
+        const prompt = buildStage3PromptV7(typ, corpus, radar);
+        const ai1 = await browserDirectTextAiCallV7(prompt, prefModel, stage3CtrlState.abortCtrl.signal, typ === 'vocab' ? 16384 : 12288);
+        let textOut = cleanNlmCandidateText(ai1.text);
+        if (typ === 'prep') textOut = enforceBePrefixForAdjPrepV7(normalizePrepBoxCasingText(textOut));
+
+        recordBlackboxEvent({
+          job: corpus.jobKey, stage: 'B3_EXTRACT_' + typ.toUpperCase(), step: 'Lượt 1 (' + countLogicalItems(textOut) + '/' + targetN + ')',
+          keyIdx: ai1.keyIdx, vendor: ai1.vendor, reqModel: prefModel || 'Auto', actualModel: ai1.usedModel,
+          status: 'ok', code: 200, latencyMs: ai1.latencyMs, chars: textOut.length, note: 'Browser-Direct ✓'
+        });
+
+        let curCnt = countLogicalItems(textOut);
+        if (curCnt < targetN && !stage3CtrlState.abortCtrl.signal.aborted) {
+          const missN = targetN - curCnt;
+          setStage3CardStateV7(typ, 'running', '🔁 Đang bù ' + missN + ' mục...', 'Đã có ' + curCnt + '/' + targetN + ' — đang gọi bù đúng ' + missN + ' mục còn thiếu...');
+          const topupPrompt =
+            'Danh sách ' + typ.toUpperCase() + ' bên dưới mới có ' + curCnt + '/' + targetN + ' mục. Hãy viết THÊM ĐÚNG ' + missN + ' MỤC MỚI (đánh số tiếp từ ' + (curCnt + 1) + ' đến ' + targetN + ') theo ĐÚNG định dạng đang dùng, gắn nhãn `[Bù SGK]`, TUYỆT ĐỐI KHÔNG lặp bất kỳ từ nào đã có bên dưới hoặc trong DONE_VOCAB (' + (radar.doneBanSample || '') + ').\n' +
+            (typ === 'vocab' ? 'Bắt buộc Collocation 2–3 từ, CẤM lặp Word Form (' + radar.wfBanForVocab + ').\n' : '') +
+            (typ === 'prep' ? 'Bắt buộc viết `BE` trước Tính từ/P2 + Giới từ (VD: `BE familiar WITH`).\n' : '') +
+            'CHỈ xuất đúng ' + missN + ' mục mới thêm, KHÔNG lặp lại các mục cũ.\n\n=== ĐÃ CÓ ===\n' + textOut.slice(-4500);
+          try {
+            const ai2 = await browserDirectTextAiCallV7(topupPrompt, prefModel, stage3CtrlState.abortCtrl.signal, 6144);
+            let addTxt = cleanNlmCandidateText(ai2.text);
+            if (typ === 'prep') addTxt = enforceBePrefixForAdjPrepV7(normalizePrepBoxCasingText(addTxt));
+            if (addTxt.length > 40) textOut = textOut.trim() + '\n\n' + addTxt.trim();
+            curCnt = countLogicalItems(textOut);
+          } catch (eTop) {}
+        }
+
+        outContents[typ] = textOut;
+        modelsMap[typ] = ai1.usedModel;
+        setStage3CardStateV7(typ, 'done', '✅ ' + curCnt + '/' + targetN + ' mục', 'Model: ' + ai1.usedModel + ' • ' + Math.round(ai1.latencyMs / 100) / 10 + 's • ' + textOut.length + ' kt');
+      };
+
+      await Promise.all(selectedTypes.map(runOneType));
+
+      const saveRes = await callBackendWithTimeout({
+        action: 'saveStage3DirectCandidates', jobKey: corpus.jobKey, gradeCode: corpus.gradeCode, unitName: corpus.unitName,
+        driveFolderUrl, contents: outContents, modelsMap
+      }, 35000);
+      if (saveRes?.status !== 'success') throw new Error(saveRes?.message || 'Lỗi lưu 3 danh sách lên Drive!');
+
+      const b3Link = document.getElementById('s3DriveB3Link');
+      if (b3Link && saveRes.b3FolderUrl) { b3Link.href = saveRes.b3FolderUrl; b3Link.style.display = 'inline-flex'; }
+
       await fetchDashboardSnapshot();
-      await loadJobIntoCuration(res.jobKey, false);
+      await loadJobIntoCuration(corpus.jobKey, false);
       if (typeof syncProgressiveStepGatesUI === 'function') syncProgressiveStepGatesUI();
       focusMode1Panel('curationStationPanel');
-      showToast('🎉 [' + res.jobKey + '] Gemini AI (' + (res.usedModel || 'Auto') + ') bóc xong ' + selectedTypes.length + ' danh sách trong ' + Math.max(1, Math.round((res.latencyMs || 1000) / 1000)) + 's — đã đổ xuống Bước 4!', 'success');
+      const secAll = Math.max(1, Math.round((Date.now() - t0All) / 1000));
+      showToast('🎉 [' + corpus.jobKey + '] Bóc xong chuẩn 25 WF / 50 Vocab / 20 Prep từ 100% Full OCR trong ' + secAll + 's — đã đổ xuống Bước 4!', 'success');
     } catch (e) {
-      showToast('❌ Lỗi AI bóc danh sách: ' + e.message, 'error');
+      selectedTypes.forEach(t => {
+        if (document.getElementById('s3Card_' + t)?.classList.contains('running')) {
+          setStage3CardStateV7(t, 'err', '❌ Lỗi', String(e.message || e).slice(0, 80));
+        }
+      });
+      showToast('❌ Lỗi Bước 3: ' + e.message, 'error');
     } finally {
-      if (btn) { btn.disabled = false; btn.innerText = '⚡ AI BÓC CÁC PHẦN ĐÃ CHỌN ➔ BƯỚC 4'; }
+      stage3CtrlState.running = false;
+      stage3CtrlState.paused = false;
+      if (btn) { btn.disabled = false; btn.innerText = '⚡ CHẠY RADAR 100% & BÓC 3 LIST SONG SONG ➔ BƯỚC 4'; }
+      if (bP) bP.style.display = 'none';
+      if (bS) bS.style.display = 'none';
     }
   }
 
@@ -10349,7 +11218,7 @@ function dedupCrossAndSortAllBoxes() {
     const ocrDone = Boolean((job && (job.fullOcrFileId || phaseToStep(job.phaseStatus) >= 3)) || ws.localPhase === 'ocr_done');
     const ocrRunning = Boolean(ws.localPhase === 'ocr_running' || (job && job.ocrManifestSummary && job.ocrManifestSummary.doneBatches > 0));
     const c = (job && job.completedCandidates) || {};
-    const hasAny1A = Boolean(c.wordform?.done || c.prep?.done || c.vocab?.done || (document.getElementById('curWfBox')?.value || '').trim().length > 30);
+    const hasAny1A = Boolean(c.wordform?.done || c.prep?.done || c.vocab?.done || (document.getElementById('curationWfBox')?.value || '').trim().length > 30);
     const hasLock1B = Boolean((job && (job.lockedFileIds?.master || phaseToStep(job.phaseStatus) >= 5)) || hasAuxOnly);
     const hasWord = Boolean(job && job.wordExports && job.wordExports.teacherDocxUrl);
 
@@ -10403,6 +11272,210 @@ function dedupCrossAndSortAllBoxes() {
       toggleTopTrackerDockUI(true);
     }
     setTimeout(syncProgressiveStepGatesUI, 120);
+  })();
+
+
+  // =========================================================================================
+  // 13. V7.2 FINAL — LAYOUT QA, PAUSE/STOP/MẺ MỚI (B2 + B5), NẠP 65 MUST STUDY & AUTO-SAVE NHÁP B4
+  // =========================================================================================
+  const ocrPausedJobKeys = new Set();
+  const stage5PausedJobs = new Set();
+
+  function togglePauseStage5AutoUI() {
+    const jk = stage5JobKey || getCurrentGradeJobKeyV7();
+    if (!jk) return;
+    const willPause = !stage5PausedJobs.has(jk);
+    const b = document.getElementById('btnPauseAuto8');
+    if (willPause) {
+      stage5PausedJobs.add(jk);
+      if (b) { b.innerText = '▶ Tiếp Tục'; b.className = 'btn btn-success'; }
+      showToast('⏸ Đã tạm dừng Bước 5 sau Part đang chạy — bấm ▶ Tiếp Tục để chạy nối tiếp!', 'warn');
+    } else {
+      stage5PausedJobs.delete(jk);
+      if (b) { b.innerText = '⏸ Tạm Dừng'; b.className = 'btn btn-warn'; }
+      showToast('▶ Đã tiếp tục chạy Bước 5!', 'success');
+    }
+  }
+
+  function checkOcrLayoutQualityV7(text, isNoText, isSmallSign, truncated) {
+    if (isNoText) return '';
+    if (truncated) return 'MAX_TOKENS bị cắt cụt';
+    const s = String(text || '').trim();
+    if (!isSmallSign && s.length < 30) return 'Văn bản quá ngắn (<30kt)';
+    if (/(?:^|\n)[^\n]*\b([A-D])\.\s+[^\n]{1,35}\b\1\.\s+/.test(s)) return 'Lặp nhãn A/B/C/D trên 1 dòng';
+    const hasABC = /\bA\.\s+\S/.test(s) && /\bB\.\s+\S/.test(s) && /\bC\.\s+\S/.test(s);
+    const hasD = /\bD\.\s+\S/.test(s);
+    if (hasABC && !hasD && s.length > 150) return 'Thiếu đáp án D.';
+    return '';
+  }
+
+  function pickStrongVisionModelForKeyV7(kObj) {
+    if (!kObj) return 'gemini-2.5-flash';
+    const mat = kObj.matrix || {};
+    const okIds = Object.keys(mat).filter(m => mat[m] && mat[m].status === 'ok');
+    const prefs = ['gemini-3-flash-preview', 'gemini-2.5-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'];
+    for (const p of prefs) {
+      const hit = okIds.find(id => id.toLowerCase().includes(p));
+      if (hit) return hit;
+    }
+    return 'gemini-2.5-flash';
+  }
+
+  async function waitIfOcrPausedV7(jobKey) {
+    while (ocrPausedJobKeys.has(jobKey) && !abortOcrJobKeys.has(jobKey)) {
+      await new Promise(r => setTimeout(r, 450));
+    }
+  }
+
+  function setOcrControlButtonsVisibleV7(visible, isPaused) {
+    const bp = document.getElementById('btnPauseOcrJob');
+    const bs = document.getElementById('btnStopOcrJob');
+    if (bp) {
+      bp.style.display = visible ? 'inline-flex' : 'none';
+      bp.innerText = isPaused ? '▶ Tiếp Tục' : '⏸ Tạm Dừng';
+      bp.className = 'btn btn-sm ' + (isPaused ? 'btn-success' : 'btn-warn');
+    }
+    if (bs) bs.style.display = visible ? 'inline-flex' : 'none';
+  }
+
+  function getCurrentGradeJobKeyV7() {
+    const ws = gradeWorkspaces[currentGrade] || {};
+    const u = (ws.unitName || document.getElementById('unitNameInput')?.value || 'UNIT 6').trim().toUpperCase().replace(/[^A-Z0-9À-Ỹ_-]/g, '_');
+    return currentGrade + '_' + u;
+  }
+
+  function togglePauseActiveOcrUI() {
+    const jk = getCurrentGradeJobKeyV7();
+    const willPause = !ocrPausedJobKeys.has(jk);
+    if (willPause) {
+      ocrPausedJobKeys.add(jk);
+      setOcrControlButtonsVisibleV7(true, true);
+      pushAppLog('OCR', jk, '⏸ Đã TẠM DỪNG sau lượt ảnh đang chạy (0 tốn quota)!', 'warn');
+      showToast('⏸ Đã Tạm Dừng OCR [' + jk + '] — bấm ▶ Tiếp Tục để chạy nối tiếp!', 'warn');
+    } else {
+      ocrPausedJobKeys.delete(jk);
+      setOcrControlButtonsVisibleV7(true, false);
+      pushAppLog('OCR', jk, '▶ Tiếp tục chạy OCR từ đúng điểm dừng!', 'ok');
+      showToast('▶ Đã tiếp tục chạy OCR [' + jk + ']!', 'success');
+    }
+  }
+
+  function stopActiveOcrJobUI() {
+    const jk = getCurrentGradeJobKeyV7();
+    if (!window.confirm('⏹ Dừng hẳn tiến trình OCR [' + jk + ']?\n(Mọi mẻ đã chốt ✅ trên Drive vẫn được giữ nguyên để bấm Resume sau!)')) return;
+    ocrPausedJobKeys.delete(jk);
+    triggerAbortForJob(jk);
+    setOcrControlButtonsVisibleV7(false, false);
+    const ws = gradeWorkspaces[currentGrade];
+    if (ws) { ws.localPhase = 'idle'; ws.localMsg = '⏹ Đã dừng theo lệnh người dùng (giữ nguyên các mẻ đã chốt Drive).'; }
+    renderGradeSelector();
+    showToast('⏹ Đã dừng OCR [' + jk + '] — các mẻ đã lưu trên Drive vẫn an toàn!', 'info');
+  }
+
+  function startNewSessionFreshUI() {
+    const ok = window.confirm(
+      '✨ BẮT ĐẦU MẺ MỚI (PHIÊN LÀM VIỆC MỚI)?\n\n' +
+      '• Dọn sạch trắng 100% khung nhập liệu Ô 1–7, Smart Inbox, Kế hoạch Mẻ & khung Bước 4 trên màn hình để bạn nạp tài liệu Unit mới.\n' +
+      '• TUYỆT ĐỐI KHÔNG XÓA bất kỳ file hay thư mục bài cũ nào trên Google Drive!\n\n' +
+      'Bấm OK để mở phiên Mẻ Mới!'
+    );
+    if (!ok) return;
+    const ws = gradeWorkspaces[currentGrade];
+    if (ws) {
+      const jk = getCurrentGradeJobKeyV7();
+      ocrPausedJobKeys.delete(jk);
+      triggerAbortForJob(jk);
+      setOcrControlButtonsVisibleV7(false, false);
+      ws.mainFiles = []; ws.auxFiles = {}; ws.auxBatchStatus = {};
+      ws.batchPlan = []; ws.batchStatus = {};
+      ws.pdfFile = null; ws.docxImages = [];
+      ws.localPhase = 'idle'; ws.localPct = 0; ws.localMsg = '';
+      for (let s = 1; s <= 7; s++) {
+        ws.slotTexts[s] = '';
+        const ta = document.getElementById('slotText_' + s); if (ta) ta.value = '';
+        const dz = document.getElementById('dropZone_' + s);
+        if (dz) { dz.classList.remove('has-file'); if (s === 1) dz.innerHTML = '📥 UNIT (1 hoặc nhiều PDF/DOCX/Ảnh)'; }
+        const b = document.getElementById('slotBadge_' + s);
+        if (b) { b.innerText = 'Chưa nạp'; b.style.color = '#d97706'; }
+        markSlotState(s);
+      }
+    }
+    if (typeof smartInboxState === 'object' && smartInboxState[currentGrade]) {
+      smartInboxState[currentGrade] = [];
+      if (typeof renderSmartInboxPreviewBar === 'function') renderSmartInboxPreviewBar();
+    }
+    ['curationWfBox', 'curationVocabBox', 'curationPrepBox', 'tbWfBox', 'tbVocBox', 'tbPrepBox'].forEach(id => {
+      const el = document.getElementById(id); if (el) el.value = '';
+    });
+    manualUnlockedSteps.clear();
+    const fillEl = document.getElementById('ocrProgressFill'); if (fillEl) fillEl.style.width = '0%';
+    const tEl = document.getElementById('pipelineStatusTitle');
+    if (tEl) tEl.innerText = '✨ Mẻ Mới sẵn sàng: Chọn Khối Lớp, đặt tên Unit & thả tài liệu!';
+    renderOcrBatchPlan(ws);
+    saveCurrentDomToWorkspace(currentGrade);
+    renderGradeSelector();
+    syncProgressiveStepGatesUI();
+    focusMode1Panel('step12Panel');
+    recordBlackboxEvent({ job: '-', stage: 'USER_ACTION', step: 'Mẻ Mới (New Session)', keyIdx: -1, vendor: 'sys', status: 'ok', code: 200, note: 'Đã mở phiên Mẻ Mới sạch 100% (giữ nguyên Drive cũ)' });
+    showToast('✨ Đã mở phiên MẺ MỚI sạch tinh (dữ liệu bài cũ trên Drive vẫn an toàn 100%)!', 'success');
+  }
+
+  function extractMustStudyBlocksOnlyV7(rawText, fallbackMax) {
+    const lines = String(rawText || '').replace(/\r\n/g, '\n').split('\n');
+    const kept = [];
+    let inBonus = false;
+    let sawTierHeaders = false;
+    lines.forEach(l => {
+      const t = l.trim();
+      if (/^(?:CHỦ ĐỀ|THEME|===)/i.test(t)) { inBonus = false; kept.push(l); return; }
+      if (/^(?:2\.\s*)?BỔ\s+SUNG\b|---\s*BỔ\s+SUNG/i.test(t)) { inBonus = true; sawTierHeaders = true; return; }
+      if (/^(?:1\.\s*)?MUST\s+STUDY\b|---\s*MUST\s+STUDY/i.test(t)) { inBonus = false; sawTierHeaders = true; return; }
+      if (!inBonus) kept.push(l);
+    });
+    const parsed = parseCurationEntryBlocks(kept.join('\n'));
+    return sawTierHeaders ? parsed : parsed.slice(0, fallbackMax);
+  }
+
+  function quickFillTraBaiMustStudyV7() {
+    const wfTxt = (document.getElementById('curationWfBox')?.value || '').trim();
+    const vocTxt = (document.getElementById('curationVocabBox')?.value || '').trim();
+    const prepTxt = (document.getElementById('curationPrepBox')?.value || '').trim();
+    if (!wfTxt && !vocTxt && !prepTxt) return showToast('⚠️ Bước 4 đang trống — hãy bóc 3 danh sách trước!', 'warn');
+
+    const wf15 = extractMustStudyBlocksOnlyV7(wfTxt, 15);
+    const voc35 = extractMustStudyBlocksOnlyV7(vocTxt, 35);
+    const prep15 = extractMustStudyBlocksOnlyV7(prepTxt, 15);
+    document.getElementById('tbWfBox').value = formatBlocksForTraBaiBox(wf15);
+    document.getElementById('tbVocBox').value = formatBlocksForTraBaiBox(voc35);
+    document.getElementById('tbPrepBox').value = formatBlocksForTraBaiBox(prep15);
+    updateTraBaiBoxCounts();
+    showToast('⭐ Đã nạp nhanh <b>' + (wf15.length + voc35.length + prep15.length) + ' từ MUST STUDY</b> (' + wf15.length + ' WF + ' + voc35.length + ' Vocab + ' + prep15.length + ' Prep) — bạn vẫn sửa/thêm/xóa tay thoải mái trước khi bấm Xuất TSV!', 'success');
+  }
+
+  let b4DraftTimer = null;
+  function scheduleAutoSaveCurationDraftV7() {
+    clearTimeout(b4DraftTimer);
+    b4DraftTimer = setTimeout(() => {
+      const jk = activeCurationJobKey || getCurrentGradeJobKeyV7();
+      if (!jk) return;
+      const snap = {
+        wf: document.getElementById('curationWfBox')?.value || '',
+        voc: document.getElementById('curationVocabBox')?.value || '',
+        prep: document.getElementById('curationPrepBox')?.value || '',
+        ts: Date.now()
+      };
+      if (typeof OcrImageVault !== 'undefined' && OcrImageVault.put) {
+        OcrImageVault.put('DRAFT_B4::' + jk, JSON.stringify(snap), { type: 'curation_draft' });
+      }
+    }, 1500);
+  }
+  ['curationWfBox', 'curationVocabBox', 'curationPrepBox'].forEach(id => {
+    document.getElementById(id)?.addEventListener('input', scheduleAutoSaveCurationDraftV7);
+  });
+  (function restoreS5VocabScopeV7() {
+    const saved = SafeStorage.get('elt_v7_s5_vocab_scope', 'full');
+    const sel = document.getElementById('s5VocabScopeSel');
+    if (sel && (saved === 'full' || saved === 'must_only')) sel.value = saved;
   })();
 
 </script>

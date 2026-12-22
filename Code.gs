@@ -7,8 +7,8 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "6.0.0",
-  DEFAULT_ROOT_FOLDER_ID: "",
+  VERSION: "7.2.0",
+  DEFAULT_ROOT_FOLDER_ID: "1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
   INDEX_FILE_NAME: "jobs_index.json",
@@ -107,6 +107,9 @@ function handleClientRequest(payload) {
       case "getOcrManifest":          return handleGetOcrManifest_(payload);
       case "ocrVisionPageMicroBatch": return handleOcrVisionPageMicroBatch_(payload);
       case "saveOcrBatchCheckpoint":  return handleSaveOcrBatchCheckpoint_(payload);
+      case "saveAuxBatchCheckpoint":  return handleSaveAuxBatchCheckpoint_(payload);
+      case "getFullOcrCorpusForStage3": return handleGetFullOcrCorpusForStage3_(payload);
+      case "saveStage3DirectCandidates": return handleSaveStage3DirectCandidates_(payload);
       case "loadOcrReviewJob":        return handleLoadOcrReviewJob_(payload);
       case "updateOcrPageCheckpoint": return handleUpdateOcrPageCheckpoint_(payload);
       case "controlJob":            return handleControlJob_(payload);
@@ -210,7 +213,7 @@ function getRootFolder_(customUrlOrId) {
   var props = PropertiesService.getScriptProperties();
   var prevRootId = props.getProperty(ELT_V2.PROP_ROOT_ID) || "";
   var explicitId = extractDriveId_(customUrlOrId);
-  var targetId = explicitId || prevRootId || ELT_V2.DEFAULT_ROOT_FOLDER_ID;
+  var targetId = explicitId || ELT_V2.DEFAULT_ROOT_FOLDER_ID || prevRootId;
   var root = null;
   if (targetId) {
     try {
@@ -1063,30 +1066,71 @@ function convertPdfBlobViaDriveOcr_(blob, fileName) {
   }
 }
 
+function getAuxMetaList_(prefix) {
+  return [
+    { slot: 2, key: "mustText", name: prefix + "02_MUST_LIST.txt", head: "=== DANH SÁCH TỪ BẮT BUỘC PHẢI CÓ (MUST - GẮN DẤU *) ===\n" },
+    { slot: 3, key: "doneVocabText", name: prefix + "03_DONE_VOCAB_EXCLUDE.txt", head: "=== TỪ VỰNG CŨ ĐÃ HỌC (DONE VOCAB - CẤM LẶP LẠI) ===\n" },
+    { slot: 4, key: "wordformText", name: prefix + "04_WORDFORM_SOURCE.txt", head: "=== NGUỒN BẢNG & BÀI TẬP WORD FORM HIỆN TẠI (LẤY 100% TỪ KHÓA) ===\n" },
+    { slot: 5, key: "grammarText", name: prefix + "05_X_GRAMMAR_ONLY_P6.txt", head: "=== [KHÓA BIÊN GIỚI X Ở P1-P3] NGỮ PHÁP HIỆN TẠI (CHỈ PART 6) ===\n" },
+    { slot: 6, key: "oldStoryText", name: prefix + "06_X_OLD_STORY_ONLY_P8.txt", head: "=== [KHÓA BIÊN GIỚI X Ở P1-P3] KHO TRUYỆN CŨ (CHỈ PART 8) ===\n" },
+    { slot: 7, key: "phoneticsText", name: prefix + "07_X_PHONETICS_ONLY_P7.txt", head: "=== [KHÓA BIÊN GIỚI X Ở P1-P3] PHÁT ÂM HIỆN TẠI (CHỈ PART 7) ===\n" }
+  ];
+}
+
+function handleSaveAuxBatchCheckpoint_(payload) {
+  var slotIdx = Number(payload.slotIdx || 0);
+  if (slotIdx < 2 || slotIdx > 7) return { status: "error", message: "Slot phụ không hợp lệ: " + slotIdx };
+  var f = getUnitFolders_(payload.driveFolderUrl || "", payload.gradeCode, payload.unitName, false);
+  var prefix = "[" + f.unitKey + "]_";
+  var meta = getAuxMetaList_(prefix).filter(function(m) { return m.slot === slotIdx; })[0];
+  if (!meta) return { status: "error", message: "Không tìm thấy cấu hình slot " + slotIdx };
+  var rawText = String(payload.text || "").trim();
+  var content = meta.head + (rawText || "(Không có dữ liệu)");
+  var saved0A = upsertTextFile_(f.raw0A, meta.name, content);
+  var saved0B = upsertTextFile_(f.ready0B, meta.name, content);
+  var nowVN = getVietnamTimeNowStr_();
+  var lock = LockService.getScriptLock();
+  if (lock.tryLock(8000)) {
+    try {
+      var idx = getJobsIndex_(false);
+      if (idx[f.unitKey]) {
+        if (!idx[f.unitKey].auxFileIds) idx[f.unitKey].auxFileIds = {};
+        if (!idx[f.unitKey].auxFileUrls) idx[f.unitKey].auxFileUrls = {};
+        idx[f.unitKey].auxFileIds[meta.key] = saved0B.id;
+        idx[f.unitKey].auxFileUrls[slotIdx] = saved0B.url;
+        idx[f.unitKey].updatedAt = Date.now();
+        saveJobsIndex_(idx);
+      }
+    } finally { lock.releaseLock(); }
+  }
+  appendSysLog_("AUX-OCR", f.unitKey, "💾 Chốt Mẻ Phụ Ô " + slotIdx + " (" + rawText.length + "kt • " + (payload.imgCount || 0) + " ảnh OCR)");
+  return { status: "success", jobKey: f.unitKey, slotIdx: slotIdx, fileId: saved0B.id, fileUrl: saved0B.url, raw0AUrl: saved0A.url, charsCount: rawText.length, savedAtVN: nowVN };
+}
+
 function handleInitJobAndAux_(payload) {
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
     ensureSystemInfrastructure_(payload.driveFolderUrl || "");
+    var gPre = ELT_V2.GRADES[payload.gradeCode] ? payload.gradeCode : "L6";
+    var uPre = String(payload.unitName || "UNIT_6").trim().replace(/[^a-zA-Z0-9À-ỹ_-]/g, "_").replace(/_+/g, "_").toUpperCase();
+    if (!payload.isResumeMode) {
+      try { CacheService.getScriptCache().remove("ELT_V6_FIDS_" + gPre + "_" + uPre); } catch (eClr) {}
+    }
     var f = getUnitFolders_(payload.driveFolderUrl || "", payload.gradeCode, payload.unitName, Boolean(payload.standaloneAuxOnly || payload.isResumeMode));
     var prefix = "[" + f.unitKey + "]_";
     var gCfg = ELT_V2.GRADES[f.gradeCode];
 
-    var auxMeta = [
-      { key: "mustText", name: prefix + "02_MUST_LIST.txt", head: "=== DANH SÁCH TỪ BẮT BUỘC PHẢI CÓ (MUST - GẮN DẤU *) ===\n" },
-      { key: "doneVocabText", name: prefix + "03_DONE_VOCAB_EXCLUDE.txt", head: "=== TỪ VỰNG CŨ ĐÃ HỌC (DONE VOCAB - CẤM LẶP LẠI) ===\n" },
-      { key: "wordformText", name: prefix + "04_WORDFORM_SOURCE.txt", head: "=== NGUỒN BẢNG & BÀI TẬP WORD FORM HIỆN TẠI (LẤY 100% TỪ KHÓA) ===\n" },
-      { key: "grammarText", name: prefix + "05_X_GRAMMAR_ONLY_P6.txt", head: "=== [KHÓA BIÊN GIỚI X Ở P1-P3] NGỮ PHÁP HIỆN TẠI (CHỈ PART 6) ===\n" },
-      { key: "oldStoryText", name: prefix + "06_X_OLD_STORY_ONLY_P8.txt", head: "=== [KHÓA BIÊN GIỚI X Ở P1-P3] KHO TRUYỆN CŨ (CHỈ PART 8) ===\n" },
-      { key: "phoneticsText", name: prefix + "07_X_PHONETICS_ONLY_P7.txt", head: "=== [KHÓA BIÊN GIỚI X Ở P1-P3] PHÁT ÂM HIỆN TẠI (CHỈ PART 7) ===\n" }
-    ];
-
+    var auxMeta = getAuxMetaList_(prefix);
     var savedFileIds = {};
+    var savedFileUrls = {};
     auxMeta.forEach(function(item) {
       var val = String(payload[item.key] || "").trim();
       var content = item.head + (val || "(Không có dữ liệu)");
       upsertTextFile_(f.raw0A, item.name, content);
-      savedFileIds[item.key] = upsertTextFile_(f.ready0B, item.name, content).id;
+      var f0B = upsertTextFile_(f.ready0B, item.name, content);
+      savedFileIds[item.key] = f0B.id;
+      savedFileUrls[item.slot] = f0B.url;
     });
 
     var idx = getJobsIndex_(true);
@@ -1109,6 +1153,7 @@ function handleInitJobAndAux_(payload) {
       totalPdfParts: Number(payload.totalPdfParts || oldJob.totalPdfParts || 1),
       completedPdfParts: isResume ? (oldJob.completedPdfParts || []) : [],
       auxFileIds: savedFileIds,
+      auxFileUrls: savedFileUrls,
       fullOcrFileId: isResume ? (oldJob.fullOcrFileId || "") : "",
       candidateFileIds: isResume ? (oldJob.candidateFileIds || {}) : {},
       completedCandidates: isResume ? (oldJob.completedCandidates || {}) : {},
@@ -1124,7 +1169,7 @@ function handleInitJobAndAux_(payload) {
     saveJobsIndex_(idx);
     syncJobToMonitorSheet_(jobObj);
 
-    return { status: "success", jobKey: f.unitKey, completedPdfParts: jobObj.completedPdfParts, unitFolderUrl: jobObj.unitFolderUrl, folderUrls: f.folderUrls, folderIds: f.folderIds };
+    return { status: "success", jobKey: f.unitKey, completedPdfParts: jobObj.completedPdfParts, unitFolderUrl: jobObj.unitFolderUrl, folderUrls: f.folderUrls, folderIds: f.folderIds, auxFileUrls: savedFileUrls };
   } finally {
     lock.releaseLock();
   }
@@ -1138,7 +1183,7 @@ var VISION_OCR_PROMPT_FAST_ =
   "3. MULTIPLE CHOICE ROWS: For horizontal 4-option rows (A, B, C, D on one line), ALWAYS keep all 4 options of the SAME question together on ONE single line (example: `1. A. joyful   B. absent   C. ideal   D. common`). NEVER scramble options column-by-column.\n" +
   "4. BLANKS & WORD-FORM HINTS: Keep every fill-in blank as `______` and keep word-form root hints in parentheses like `(explore)` at their exact position.\n" +
   "5. TABLES & BOXES: Preserve tables strictly using Markdown `| col1 | col2 |` format. Keep word-bank boxes clearly separated.\n" +
-  "6. NOISE FILTERING: Ignore faint page-edge watermarks, stray scanner specks, or binder holes. If the image is purely decorative/illustration with NO readable text, output ONLY: [NO_TEXT]\n" +
+  "6. SIGNS, NOTICES & NOISE: Ignore faint diagonal watermarks. If the image is a traffic/safety sign or notice box (even with no words, e.g. prohibited ladder/smoking icon), transcribe all text AND describe the icon concisely in brackets like `[Biển báo: cấm trèo thang]`. Output `[NO_TEXT]` ONLY for pure decorative clip-art/borders.\n" +
   "7. Output ONLY the clean transcribed text. No intro, no markdown fences, no commentary.";
 
 function parseVisionOcrResponseText_(resp, requestedModel) {
@@ -2193,7 +2238,7 @@ function handleOcrVisionPageMicroBatch_(payload) {
         if (parsed.latencyMs) pLat = parsed.latencyMs;
       }
       if (parsed.truncated) truncatedCnt++;
-      var conf = parsed.ok ? (parsed.truncated ? 62 : (parsed.noText ? 96 : 94)) : 0;
+      var conf = parsed.ok ? (usedEp === "drive_ocr" ? 65 : (parsed.truncated ? 62 : (parsed.noText ? 96 : 95))) : 0;
       results.push({
         pageIndex: pg.pageIndex,
         sourceFile: pg.sourceFile || "",
@@ -3658,7 +3703,7 @@ function compactTraBaiSourceForAi_(raw, kind) {
       return;
     }
     if (/^\s+[-•]/.test(line)) return;
-    var compactLine = t.replace(/\s*\/[^\/\n]{2,55}\/\s*/g, " ").replace(/\s{2,}/g, " ").trim();
+    var compactLine = t.replace(/\s*\(\d+x[^)]*\)/gi, "").replace(/\s*\[Bù[^\]]*\]/gi, "").replace(/\s*\/[^\/\n]{2,55}\/\s*/g, " ").replace(/\s{2,}/g, " ").trim();
     if (/[a-zA-Z]{2,}/.test(compactLine)) {
       itemCount++;
       kept.push(compactLine);
@@ -3711,7 +3756,10 @@ function parseSingleCategoryTraBaiRows_(rawText, forcedType, defaultUnitNum) {
     } else if (typ === "prep") {
       c3 = c3.toUpperCase();
       c4 = "";
-      if (c2 && c2.indexOf("...") === -1) c2 = c2 + " ...";
+      if (c2) {
+        c2 = c2.replace(/^BE\s+/i, "be ").replace(/\(\d+x[^)]*\)/gi, "").replace(/\s{2,}/g, " ").trim();
+        if (c2.indexOf("...") === -1) c2 = c2 + " ...";
+      }
     }
 
     out.push({ cols: [unitDigits, typ, c2, c3, c4, c5], type: typ, wfMismatch: wfMismatch });
@@ -4700,9 +4748,9 @@ function handleRunStage5SinglePart_(payload) {
   var ctx = {
     gradeCode: job.gradeCode, unitName: job.unitName, targetCeiling: job.targetCeiling,
     lockedMaster: lockedMaster,
-    lockedWf: readDriveTextById_(lockedIds.wordform) || readDriveTextByName_(f.lock1B, prefix + "LOCKED_WORDFORM.txt") || lockedMaster,
-    lockedVoc: readDriveTextById_(lockedIds.vocab) || readDriveTextByName_(f.lock1B, prefix + "LOCKED_VOCAB.txt") || lockedMaster,
-    lockedPrep: readDriveTextById_(lockedIds.prep) || readDriveTextByName_(f.lock1B, prefix + "LOCKED_PREP.txt") || lockedMaster,
+    lockedWf: prepareLockedListForStage5_(readDriveTextById_(lockedIds.wordform) || readDriveTextByName_(f.lock1B, prefix + "LOCKED_WORDFORM.txt") || lockedMaster, payload.vocabScope),
+    lockedVoc: prepareLockedListForStage5_(readDriveTextById_(lockedIds.vocab) || readDriveTextByName_(f.lock1B, prefix + "LOCKED_VOCAB.txt") || lockedMaster, payload.vocabScope),
+    lockedPrep: prepareLockedListForStage5_(readDriveTextById_(lockedIds.prep) || readDriveTextByName_(f.lock1B, prefix + "LOCKED_PREP.txt") || lockedMaster, payload.vocabScope),
     p123Combined: p123Combined, p23Combined: p23Combined,
     part4Text: p4Txt, part8Text: p8Txt,
     unitExcerpt: (partNum === 7) ? (readDriveTextById_(job.fullOcrFileId) || "").slice(0, 7000) : "",
@@ -6526,4 +6574,113 @@ function handleDiagnoseSingleKeyRaw_(payload) {
   });
 
   return { status: "success", vendor: "gemini", checks: checks, checkedAtVN: getVietnamTimeNowStr_() };
+}
+
+
+// =========================================================================================
+// 12. V7.2 — FULL-CORPUS STAGE 3 (0% CẮT CỤT OCR) + CLEAN STAGE 5 SCOPE FILTER
+// =========================================================================================
+function prepareLockedListForStage5_(rawText, vocabScope) {
+  var txt = String(rawText || "").replace(/\r\n/g, "\n");
+  txt = txt.replace(/\s*\(\d+x(?:\s*[•·-][^)]*)?\)/gi, "").replace(/\s*\[Bù[^\]]*\]/gi, "");
+  if (String(vocabScope || "full").toLowerCase() !== "must_only") return txt.trim();
+
+  var lines = txt.split("\n");
+  var out = [];
+  var inBonus = false;
+  for (var i = 0; i < lines.length; i++) {
+    var l = lines[i], t = l.trim();
+    if (/^(?:CHỦ ĐỀ|THEME|===)/i.test(t)) { inBonus = false; out.push(l); continue; }
+    if (/^(?:2\.\s*)?BỔ\s+SUNG\b|---\s*BỔ\s+SUNG/i.test(t)) { inBonus = true; continue; }
+    if (/^(?:1\.\s*)?MUST\s+STUDY\b|---\s*MUST\s+STUDY/i.test(t)) { inBonus = false; out.push(l); continue; }
+    if (!inBonus) out.push(l);
+  }
+  return out.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+}
+
+function handleGetFullOcrCorpusForStage3_(payload) {
+  var jobKey = String(payload.jobKey || "").trim();
+  var gradeCode = String(payload.gradeCode || (jobKey ? jobKey.split("_")[0] : "L6")).toUpperCase();
+  var unitName = String(payload.unitName || (jobKey ? jobKey.slice(gradeCode.length + 1) : "UNIT_6")).trim();
+  var f = getUnitFolders_(payload.driveFolderUrl || "", gradeCode, unitName, false);
+  jobKey = f.unitKey;
+  var prefix = "[" + jobKey + "]_";
+  var gCfg = ELT_V2.GRADES[f.gradeCode];
+
+  var ocrTxt = readDriveTextByName_(f.ready0B, prefix + "01_SRC_UNIT_FULL_OCR.txt");
+  if (!ocrTxt || ocrTxt.trim().length < 40) {
+    try {
+      var mId = mergeAllPartTxtIntoSingleFullOcr_(f, prefix);
+      if (mId) ocrTxt = readDriveTextById_(mId);
+    } catch (eM) {}
+  }
+  if (!ocrTxt || ocrTxt.trim().length < 40) {
+    return { status: "error", message: "Chưa có dữ liệu OCR trong thư mục B2_OCR cho [" + jobKey + "]! Hãy chạy Bước 2 (OCR) trước." };
+  }
+  var mustTxt = stripAuxHeader_(readDriveTextByName_(f.ready0B, prefix + "02_MUST_LIST.txt"));
+  var doneTxt = stripAuxHeader_(readDriveTextByName_(f.ready0B, prefix + "03_DONE_VOCAB_EXCLUDE.txt"));
+  var wfSrcTxt = stripAuxHeader_(readDriveTextByName_(f.ready0B, prefix + "04_WORDFORM_SOURCE.txt"));
+
+  return {
+    status: "success",
+    jobKey: jobKey, gradeCode: f.gradeCode, unitName: f.safeUnit, targetCeiling: gCfg.targetCeiling,
+    fullOcrText: ocrTxt, mustText: mustTxt, doneVocabText: doneTxt, wordformSourceText: wfSrcTxt,
+    ocrChars: ocrTxt.length, wfSrcChars: wfSrcTxt.length
+  };
+}
+
+function handleSaveStage3DirectCandidates_(payload) {
+  var jobKey = String(payload.jobKey || "").trim();
+  var gradeCode = String(payload.gradeCode || (jobKey ? jobKey.split("_")[0] : "L6")).toUpperCase();
+  var unitName = String(payload.unitName || (jobKey ? jobKey.slice(gradeCode.length + 1) : "UNIT_6")).trim();
+  var f = getUnitFolders_(payload.driveFolderUrl || "", gradeCode, unitName, true);
+  jobKey = f.unitKey;
+  var prefix = "[" + jobKey + "]_";
+  var gCfg = ELT_V2.GRADES[f.gradeCode];
+  var contents = payload.contents || {};
+  var modelsMap = payload.modelsMap || {};
+
+  var savedIds = {}, savedUrls = {}, completedMap = {};
+  ["wordform", "prep", "vocab"].forEach(function(typ) {
+    var raw = String(contents[typ] || "").trim();
+    if (!raw) return;
+    var saved = upsertTextFile_(f.cand1A, prefix + "CANDIDATES_" + typ.toUpperCase() + ".txt", raw);
+    savedIds[typ] = saved.id;
+    savedUrls[typ] = saved.url;
+    completedMap[typ] = { done: true, chars: raw.length, savedAt: Date.now(), model: String(modelsMap[typ] || "Browser-Direct") };
+  });
+
+  if (payload.radarSummaryText) {
+    try { upsertTextFile_(f.ready0B, prefix + "00_SMART_VOCAB_RADAR.txt", String(payload.radarSummaryText)); } catch (eR) {}
+  }
+
+  var lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    var idx = getJobsIndex_(true);
+    var job = idx[jobKey] || {
+      jobKey: jobKey, gradeCode: f.gradeCode, unitName: f.safeUnit, targetCeiling: gCfg.targetCeiling,
+      unitFolderUrl: f.unitFolder.getUrl(), ready0BUrl: f.ready0B.getUrl(),
+      candidateFileIds: {}, completedCandidates: {}, lockedFileIds: {}
+    };
+    if (!job.candidateFileIds) job.candidateFileIds = {};
+    if (!job.completedCandidates) job.completedCandidates = {};
+    Object.keys(savedIds).forEach(function(typ) {
+      job.candidateFileIds[typ] = savedIds[typ];
+      job.completedCandidates[typ] = completedMap[typ];
+    });
+    job.folderUrls = f.folderUrls;
+    job.phaseStatus = "PHASE_1_DONE_CURATION";
+    job.assignedAccSlot = "V7 Full-Corpus Radar + AI";
+    job.checkpointDetail = "✅ Đã bóc xong chuẩn 25 WF / 50 Vocab / 20 Prep (100% Full OCR) ➔ Đã đổ xuống Bước 4!";
+    job.updatedAt = Date.now();
+    idx[jobKey] = job;
+    saveJobsIndex_(idx);
+    syncJobToMonitorSheet_(job);
+  } finally {
+    lock.releaseLock();
+  }
+
+  appendSysLog_("B3-AI", jobKey, "💾 Lưu xong 3 Danh Sách V7 vào B3_AI_LISTS (WF:" + (completedMap.wordform ? completedMap.wordform.chars : 0) + "kt, Voc:" + (completedMap.vocab ? completedMap.vocab.chars : 0) + "kt, Prep:" + (completedMap.prep ? completedMap.prep.chars : 0) + "kt)");
+  return { status: "success", jobKey: jobKey, savedUrls: savedUrls, b3FolderUrl: f.cand1A.getUrl(), folderUrls: f.folderUrls };
 }

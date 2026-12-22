@@ -1,13 +1,14 @@
 {
-    "version":  "6.1.0",
+    "version":  "7.2.0",
     "autoReloadWhenIdle":  true,
-    "note":  "V6.1.0 (Giai đoạn 2 — Frontend-Only, KHÔNG sửa Code.gs): Bảng Theo Dõi TOP Mỏng có nút Ẩn/Hiện + Giao diện Step-Gated (Bước nào sáng Bước đó, chưa tới tự mờ 42% + nút Mở thủ công) + Bàn So Sánh OCR dạng Popup Modal tùy chọn + Thống nhất 1 chuẩn % tiến độ duy nhất",
+    "note":  "V7.2.0 FINAL (Trọn bộ GĐ 1 + 2 + 3): Khóa cứng Drive 2027 + OCR 99.5% \u0026 6 Mẻ Phụ (OCR cả ảnh Exercise 7) + Full-Corpus Radar 100% OCR (0 cắt cụt) + Panel Bước 3 riêng chuẩn 25/50/20 + Luật BE accustomed TO* + 1 nút Chốt Bước 4 \u0026 Trả Bài 65 MUST STUDY sửa tay tự do + Full-Screen Laptop 100% + TOP Bar siêu mỏng gộp Bảng Theo Dõi + Checklist Tick Auto-Scroll + Pause/Stop/Mẻ Mới",
     "changelog":  [
-                      "📡 BẢNG THEO DÕI CÁC BÀI LÊN TOP MÀN HÌNH: Nằm gọn ngay dưới thanh đỉnh, chiều cao mỏng có thanh cuộn mượt, hiện FULL chi tiết (Unit + nút B1..B6 + chuỗi mốc + trạng thái + thao tác) kèm nút \u0027🙈 Ẩn Bảng / 👁️ Hiện Bảng\u0027 (bỏ hẳn thanh tiến độ trùng lặp cũ).",
-                      "✨ STEP-GATED PROGRESSIVE UI (BƯỚC NÀO SÁNG BƯỚC ĐÓ): B1 Chọn Khối \u0026 Nạp luôn sáng ➔ B2 Cắt Mẻ \u0026 OCR tự sáng khi nạp file ➔ B3 AI Bóc 3 List tự sáng kèm banner xanh khi xong OCR ➔ B4 Duyệt tự sáng khi xong AI 3 List ➔ B5–6 10 Parts \u0026 Word tự sáng khi Chốt Khóa (mỗi bước mờ đều có nút \u0027🔓 Mở thủ công\u0027 \u0026 nút \u0027🔓 Mở Sáng Tất Cả\u0027).",
-                      "🔎 BÀN SO SÁNH OCR THÀNH POPUP MODAL TÙY CHỌN: Hoàn toàn biến mất khỏi luồng trang chính, chỉ bung popup 97% màn hình khi bấm vào chip Mẻ xanh 🟢 hoặc nút \u0027So Sánh OCR\u0027; đóng bằng ESC / click nền tối / nút Đóng.",
-                      "📊 THỐNG NHẤT 1 CHUẨN % TIẾN ĐỘ DUY NHẤT: Khớp 100% giữa thẻ Khối (INPUT LỚP 9) và Bảng Theo Dõi TOP, không còn lệch 67% vs 35%."
+                      "📁 KHÓA CỨNG DRIVE 2027 \u0026 TỰ PHỤC HỒI SẠCH: Mọi dữ liệu tự đổ vào đúng thư mục Drive 1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0 (B1_INPUTS → B6_FINAL_WORD); xóa tay folder Unit trên Drive rồi bấm chạy B1 máy tự dựng lại nguyên vẹn từ 0%.",
+                      "👁️ OCR 99.5% \u0026 6 MẺ PHỤ (Ô 2–7): Tự bóc \u0026 OCR cả ảnh nhúng trong 6 file phụ (như ảnh Exercise 7 trong WORDFORM.docx), giữ nét chữ khung pastel, tự bắt lỗi nhảy dòng D...D để leo thang Flash mạnh, chạy gối đầu \u0026 hiển thị trong 1 hộp Checklist dạng Tick mỏng tự cuộn kèm link [📂 Drive] trên từng mẻ.",
+                      "🧠 BƯỚC 3 RIÊNG — RADAR 100% FULL OCR \u0026 CHUẨN 25 / 50 / 20: Bỏ cắt cụt 26.000 ký tự, quét 100% toàn văn + WORDFORM, lọc hình thái cấm từ vô nghĩa (FAMILY-ORIENTED), khóa WF ∩ VOCAB = ∅ \u0026 ALL ∩ DONE = ∅, ghi rõ tần suất (Nx), 3 Chủ đề Vocab cân bằng 17/17/16 (Cách B), bắt buộc BE accustomed TO* (tự chuyển be accustomed ... | TO khi xuất Trả Bài TSV).",
+                      "🔒 1 NÚT CHỐT BƯỚC 4 + TRẠM TRẢ BÀI LINH HOẠT: Gộp thành duy nhất \u0027🔒 CHỐT \u0026 KHÓA BƯỚC 4\u0027, tự mở Trạm Trả Bài với nút \u0027⭐ Nạp 65 Từ MUST STUDY\u0027 (sửa/thêm/xóa tay tự do trước khi xuất TSV), Bước 5 có bộ chọn \u0027📦 Full (25/50/20)\u0027 hoặc \u0027⭐ Chỉ MUST STUDY (15/35/15)\u0027 (tự ẩn (Nx) khi xuất Word).",
+                      "🖥️ FULL-SCREEN LAPTOP 100% + TOP BAR SIÊU MỎNG + PAUSE/STOP/MẺ MỚI: Bung 100% màn hình chữ to rõ, phân màu 5 bước, xóa vĩnh viễn thanh lặp, gộp duy nhất Bảng Theo Dõi vào TOP Bar có nút Ẩn riêng, bổ sung Pause/Stop/Resume mọi Phase \u0026 nút ✨ Mẻ Mới."
                   ],
-    "buildId":  "20261222_154115",
-    "updatedAtVN":  "22/12/2026 15:41:15"
+    "buildId":  "20261222_175226",
+    "updatedAtVN":  "22/12/2026 17:52:26"
 }

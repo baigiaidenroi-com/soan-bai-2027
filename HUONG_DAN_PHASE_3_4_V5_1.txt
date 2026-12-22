@@ -1,0 +1,27 @@
+========================================================================
+ELT STUDIO 2027 V5.1.0 — HƯỚNG DẪN CẬP NHẬT ĐỢT 2 (PHASE 3 + 4 FINAL)
+Thời gian tạo gói: 22/12/2026 14:50:42 (GMT+7)
+========================================================================
+1. CẬP NHẬT WEB APP (15 GIÂY):
+   - Giải nén đè toàn bộ file trong ELT_SOAN_BAI_2027_V5_1_0_FINAL.zip
+     vào thư mục dự án hiện tại (trong file .zip đã có đủ 100% cả Code.gs).
+   - Bấm đúp 1_CLICK_DAY_LEN_GITHUB.bat -> chờ ~20 giây web lên V5.1.0.
+
+2. CẬP NHẬT BACKEND CODE.GS (30 GIÂY — BẮT BUỘC VÌ V5.1.0 CÓ SỬA CODE.GS):
+   - Mở file rời Code_gs_V5_1_0_FULL.txt (hoặc Code.gs trong .zip) -> Ctrl+A -> Ctrl+C.
+   - Dán đè vào tab Google Apps Script (Code.gs) -> Ctrl+S.
+   - Triển khai -> Quản lý các bản triển khai -> bút chì -> Phiên bản mới -> Triển khai.
+
+3. 4 TÍNH NĂNG MỚI ĐỢT 2 ĐỂ TEST NGAY:
+   - [1] Smart Inbox 2 Tầng: Thả nhiều file cùng lúc vào khung chung -> xem
+         thanh chip xanh hiển thị lý do nhận diện (Tên file / Nội dung) và thử
+         đổi nhanh Ô 1–7 ngay trên chip nếu muốn.
+   - [2] Chạy Lẻ Chuyên Đề (Standalone Scope): Chọn "Chỉ Ngữ Pháp (P7)" hoặc
+         "Chỉ Phát Âm (P8–9)", nạp duy nhất 1 file vào Ô 5 hoặc Ô 7 (không cần
+         Ô 1) -> bấm "⚡ Chạy Lẻ Theo Scope Đã Chọn ➔ Word".
+   - [3] Chống Bản Quyền & Dùng Chung OCR: Kiểm tra dấu tích xanh
+         "✍️ Viết mới ngữ liệu 100%" ở Bước 5–6 và Chế độ 2 Ôn Tập; thử bấm
+         "📥 Dùng Kho OCR Chế Độ 1" bên Chế độ 2 để lấy lại dữ liệu đã OCR.
+   - [4] Giao Diện Focus Accordion: Bấm nút "🎯 Tập Trung 1 Bước" ngay đầu
+         Chế độ 1 để chuyển mượt giữa 4 bước mà không phải cuộn trang dài.
+========================================================================

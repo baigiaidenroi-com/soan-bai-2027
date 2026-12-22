@@ -1,12 +1,13 @@
 {
-    "version":  "4.5.0",
+    "version":  "5.1.0",
     "autoReloadWhenIdle":  true,
-    "note":  "V4.5.0: Fix 2 lỗi gốc — (1) Ẩn sạch 100% Model 0 sống (chỉ giữ đúng 6 Model xanh), (2) Fix báo nhầm Free=0 do số 0 trong project_number, (3) Soi 2 pha Scout + nhịp êm chống nghẽn RPM + nút Soi lại Key RPM/503",
+    "note":  "V5.1.0 (Đợt 2 — Phase 3+4): Smart Inbox 2 Tầng + Chế Độ Chạy Lẻ Chuyên Đề + Bộ Lọc Header/Footer/Watermark \u0026 Viết Mới 100% + Dùng Chung Kho OCR + Dọn Sạch NLM + Giao Diện Focus Accordion",
     "changelog":  [
-                      "🎯 ẨN SẠCH 100% MODEL 0 SỐNG: Chỉ hiển thị các Model thực sự có ít nhất 1 Key 🟢 200 OK (như 4-Hydro, Helium, 3.5-Lite, 3.1-Lite, 3-Fl, gemma-4-26b) — ẩn toàn bộ các cột 0/21 khỏi Ma Trận, dải chip sức khỏe và 4 ô chọn Model.",
-                      "🔧 VÁ LỖI HIỂN THỊ NHẦM \u0027Free=0\u0027: Sửa lỗi regex bắt nhầm chữ số \u00270\u0027 trong mã project_number của Google thành Free=0 — hiển thị chuẩn xác 100% trạng thái 🟡 RPM (chạm trần phút) và ⚪ Free=0.",
-                      "⚡ SOI 2 PHA SCOUT + NHỊP ÊM CHỐNG NGHẼN RPM + NÚT \u0027♻️ Soi lại Key RPM/503\u0027: Dò 2 Key Scout rồi chỉ soi đúng các model sống trên dàn 21 Key (giảm 70% lượt bắn để tránh kích hoạt 429 vùng)."
+                      "🧠 SMART INBOX 2 TẦNG (TÊN FILE + NỘI DUNG 650 KÝ TỰ): Thả cả rổ file vào 1 khung duy nhất, máy tự phân bổ vào đúng Ô 1–7, hiện thanh chip cho đổi nhanh ô chỉ bằng 1 chạm (vẫn giữ nguyên nút up tay từng ô).",
+                      "🎯 CHẾ ĐỘ CHẠY LẺ CHUYÊN ĐỀ (STANDALONE SCOPE): Chọn Full Unit hoặc chạy lẻ riêng WordForm (P1), Ngữ pháp (P7), Phát âm (P8–9), Truyện (P10) — kể cả chỉ nạp 1 file chuyên đề không cần Ô 1 vẫn đi trọn quy trình ➔ Bước 5–6 ➔ Xuất Word.",
+                      "🛡️ CHỐNG BẢN QUYỀN \u0026 LỌC NHIỄU TỰ ĐỘNG: Tự động lọc dòng header/footer/số trang/SĐT/Zalo/watermark lặp trong file OCR + công tắc \u0027✍️ Viết mới ngữ liệu 100%\u0027 ở cả Chế độ 1 \u0026 2 + nút kéo kho OCR Chế độ 1 sang Chế độ 2 (0 tốn thêm OCR).",
+                      "✨ DỌN SẠCH 100% NLM \u0026 GIAO DIỆN FOCUS ACCORDION: Quét sạch tàn dư chữ NLM, thêm thanh Focus 4 bước \u0026 nút gập/mở từng khối cho màn hình thoáng gọn tuyệt đối trên cả PC lẫn Mobile."
                   ],
-    "buildId":  "20261222_135444",
-    "updatedAtVN":  "22/12/2026 13:54:44"
+    "buildId":  "20261222_145207",
+    "updatedAtVN":  "22/12/2026 14:52:07"
 }

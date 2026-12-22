@@ -1,0 +1,30 @@
+========================================================================
+ELT STUDIO 2027 V5.0.0 — HƯỚNG DẪN CẬP NHẬT ĐỢT 1 (PHASE 1 + 2)
+Thời gian tạo gói: 22/12/2026 14:39:38 (GMT+7)
+========================================================================
+1. CẬP NHẬT WEB APP (15 GIÂY):
+   - Giải nén đè toàn bộ file trong ELT_SOAN_BAI_2027_V5_0_0_PHASE1_2.zip
+     vào thư mục dự án hiện tại.
+   - Bấm đúp 1_CLICK_DAY_LEN_GITHUB.bat (tự nhận Token đã lưu, 0 cần gõ lại).
+   - Chờ ~20 giây, trang soan-bai-2027.vercel.app tự lên nhãn V5.0.0.
+
+2. CẬP NHẬT BACKEND CODE.GS (30 GIÂY — BẮT BUỘC):
+   - Mở file Code_gs_V5_0_0_PHASE1_2.txt -> Ctrl+A -> Ctrl+C.
+   - Dán đè vào tab Google Apps Script (Code.gs) -> Ctrl+S.
+   - Bấm Triển khai -> Quản lý các bản triển khai -> biểu tượng cây bút chì
+     -> Phiên bản: chọn "Phiên bản mới" -> bấm Triển khai.
+
+3. NGHIỆM THU 4 ĐIỂM MỚI QUAN TRỌNG NHẤT:
+   - [1] Thanh Key Đỉnh: Chỉ còn 1 hàng chấm tròn nhỏ gọn (xanh lá = Gemini,
+         ô vuông xanh ngọc chữ G = Groq, vàng = RPM). Rê chuột xem chi tiết.
+   - [2] AI Key Hub: Bấm "Soi Thật LIVE" 1 lần để cập nhật dàn Key (tự chữa
+         lỗi nhãn Free=0 cũ + dò thêm Groq Text & Groq Llama-4 Vision).
+         Kiểm tra dấu tích "Ưu tiên GROQ cho tác vụ Text nhanh".
+   - [3] Thử thả file "G9-unit 6 - LAM TESTING.docx":
+         * Thấy kế hoạch chia mẻ tự tách thành 10 mẻ nhỏ (6 ảnh/mẻ) thay vì 1/1.
+         * OCR chạy bằng Gemini Lite (0.8–1.5s/trang), KHÔNG đâm vào helium,
+           tẩy watermark xám & lưu Checkpoint lên Drive 0B sau MỖI mẻ 6 ảnh.
+         * Bước 3 có ngay hàng nút [0A] [0B] [1A] [1B] [2A] [2B] bấm mở Drive.
+   - [4] Nút "📊 Log" góc trên: Mở xem Bảng Thống Kê theo từng Gmail/Groq
+         và tải file CSV/TXT kiểm toán toàn bộ quy trình.
+========================================================================

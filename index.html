@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="ELT Studio V3">
   <link rel="manifest" href="./manifest.json">
-  <title>ELT Studio 2027 V4.5 — Ma Trận Gọn 100% Model Sống &amp; Soi Chống RPM</title>
+  <title>ELT Studio 2027 V5.1 — Smart Inbox 2 Tầng, Chạy Lẻ Chuyên Đề, Chống Bản Quyền &amp; Focus UI</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -519,6 +519,101 @@
 
     .kh-cell-nofree { background:#fef2f2; color:#991b1b; font-weight:800; font-size:11px; }
     .kh-usable-bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px; }
+
+    /* V5.0: ULTRA-THIN TOP KEY DOTS + BLACKBOX TELEMETRY MODAL + DIRECT DRIVE FOLDER LINKS */
+    .top-live-key-strip { min-height:26px !important; padding:3px 8px !important; margin-top:4px !important; }
+    .tk-dot-wrap { display:inline-flex; align-items:center; gap:5px; flex-wrap:nowrap; }
+    .tk-dot {
+      position:relative; width:11px; height:11px; border-radius:999px; flex:0 0 auto;
+      cursor:pointer; border:1.5px solid rgba(255,255,255,0.28); transition:transform 0.12s;
+      display:inline-flex; align-items:center; justify-content:center; font-size:7px; font-weight:900; color:#020617;
+    }
+    .tk-dot:hover { transform:scale(1.45); z-index:5; border-color:#ffffff; }
+    .tk-dot.ok { background:#10b981; box-shadow:0 0 5px rgba(16,185,129,0.7); }
+    .tk-dot.ok.groq { background:#06b6d4; border-radius:3px; box-shadow:0 0 5px rgba(6,182,212,0.8); }
+    .tk-dot.busy { background:#fde047; box-shadow:0 0 8px rgba(253,224,71,0.95); animation:pulseDotV5 0.9s infinite; }
+    .tk-dot.rpm { background:#eab308; }
+    .tk-dot.s503 { background:#f97316; }
+    .tk-dot.rpd { background:#ef4444; }
+    .tk-dot.err { background:#dc2626; opacity:0.75; }
+    .tk-dot.idle { background:#64748b; }
+    @keyframes pulseDotV5 { 0%,100% { transform:scale(1); } 50% { transform:scale(1.35); } }
+    .drv-mini-links { display:inline-flex; gap:3px; flex-wrap:wrap; margin-top:3px; }
+    .drv-mini-btn {
+      font-size:10px; font-weight:800; padding:1px 5px; border-radius:4px;
+      background:#1e293b; border:1px solid #38bdf8; color:#7dd3fc; text-decoration:none;
+    }
+    .drv-mini-btn:hover { background:#0284c7; color:#ffffff; }
+    .bb-modal-backdrop {
+      position:fixed; inset:0; background:rgba(2,6,23,0.76); z-index:9998;
+      display:none; align-items:center; justify-content:center; padding:14px;
+    }
+    .bb-modal-backdrop.open { display:flex; }
+    .bb-modal {
+      width:min(1120px, 98vw); max-height:92vh; background:#ffffff; border-radius:14px;
+      box-shadow:0 24px 60px rgba(0,0,0,0.45); display:flex; flex-direction:column; overflow:hidden;
+    }
+    .bb-head { background:#0f172a; color:#f8fafc; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .bb-body { padding:12px 16px; overflow-y:auto; flex:1; }
+    .bb-tbl { width:100%; border-collapse:collapse; font-size:11.5px; }
+    .bb-tbl th { background:#0f172a; color:#f8fafc; padding:6px 8px; text-align:left; position:sticky; top:0; z-index:2; }
+    .bb-tbl td { padding:5px 8px; border-bottom:1px solid #e2e8f0; vertical-align:top; }
+    .bb-tbl tr:hover { background:#f8fafc; }
+    .kh-groq-pref-bar {
+      display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;
+      padding:7px 10px; margin-bottom:8px; border-radius:8px;
+      background:#ecfeff; border:1.5px solid #06b6d4; color:#0e7490; font-size:11.5px; font-weight:800;
+    }
+
+    /* V5.1: FOCUS ACCORDION + SMART INBOX 2-TIER + STANDALONE SCOPE + ANTI-COPYRIGHT BAR */
+    .focus-nav-bar {
+      display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px;
+      padding:7px 11px; margin-bottom:10px; border-radius:10px;
+      background:#0f172a; border:1.5px solid #334155; color:#f8fafc;
+    }
+    .focus-nav-pills { display:flex; align-items:center; gap:5px; flex-wrap:wrap; }
+    .focus-pill {
+      padding:5px 11px; border-radius:999px; font-size:11.5px; font-weight:800;
+      background:#1e293b; border:1.5px solid #475569; color:#cbd5e1; cursor:pointer;
+      transition:all 0.14s;
+    }
+    .focus-pill:hover { border-color:#38bdf8; color:#ffffff; }
+    .focus-pill.active { background:#2563eb; border-color:#60a5fa; color:#ffffff; box-shadow:0 0 10px rgba(37,99,235,0.45); }
+    .panel.v5-collapsed > :not(.row-between:first-child) { display:none !important; }
+    .panel.v5-collapsed { padding-bottom:10px !important; opacity:0.92; }
+    .v5-acc-btn {
+      display:inline-flex; align-items:center; justify-content:center;
+      width:24px; height:24px; border-radius:6px; border:1px solid #cbd5e1;
+      background:#f8fafc; color:#334155; font-size:12px; font-weight:900;
+      cursor:pointer; margin-right:6px; flex:0 0 auto;
+    }
+    .panel-dark .v5-acc-btn { background:#1e293b; border-color:#475569; color:#e2e8f0; }
+    .smart-inbox-bar {
+      display:none; margin-top:7px; padding:8px 10px; border-radius:9px;
+      background:#f0fdf4; border:1.5px solid #86efac; font-size:11.5px; color:#14532d;
+    }
+    .smart-inbox-chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:5px; }
+    .smart-inbox-chip {
+      display:inline-flex; align-items:center; gap:5px; padding:3px 7px; border-radius:7px;
+      background:#ffffff; border:1px solid #4ade80; font-size:11px; color:#0f172a;
+    }
+    .smart-inbox-sel {
+      font-size:10.5px; font-weight:800; padding:2px 4px; border-radius:5px;
+      border:1px solid #94a3b8; background:#f8fafc; color:#1e3a8a; cursor:pointer;
+    }
+    .scope-mode-bar {
+      margin-top:8px; padding:9px 11px; border-radius:9px;
+      background:#fffbeb; border:1.5px solid #fcd34d; font-size:11.5px; color:#78350f;
+    }
+    .scope-preset-btn {
+      padding:3px 9px; border-radius:999px; font-size:11px; font-weight:800;
+      background:#ffffff; border:1.5px solid #f59e0b; color:#92400e; cursor:pointer;
+    }
+    .scope-preset-btn.active { background:#d97706; color:#ffffff; border-color:#b45309; }
+    .orig-guard-pill {
+      display:inline-flex; align-items:center; gap:5px; padding:4px 9px; border-radius:8px;
+      background:#ecfdf5; border:1.5px solid #10b981; color:#065f46; font-size:11.5px; font-weight:800; cursor:pointer;
+    }
   </style></head>
 <body>
 <div id="toastBox"></div>
@@ -535,12 +630,13 @@
     <div class="row-between">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <strong style="font-size:15px;color:#38bdf8;">🚀 ELT STUDIO 2027</strong>
-        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 9px;border-radius:999px;font-size:10.5px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm để xem có gì mới & kiểm tra cập nhật">V4.5.0</span>
+        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 9px;border-radius:999px;font-size:10.5px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm để xem có gì mới & kiểm tra cập nhật">V5.1.0</span>
         <span id="stickyActiveJobBadge" style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:800;">Sẵn sàng</span>
-        <span id="stickyLiveMsg" style="font-size:11px;color:#cbd5e1;">Chạy 100% trực tiếp 18+ Gemini API Keys (AQ. &amp; AIza) — Không cần NotebookLM</span>
+        <span id="stickyLiveMsg" style="font-size:11px;color:#cbd5e1;">Router 4 Tầng Khoa Học: Gemini Lite OCR + Groq Text + Gemini Pro Soạn Sâu</span>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-        <button type="button" class="btn btn-primary btn-sm" onclick="openAiKeyHubModal('matrix')" title="Mở AI Key Hub: Ma Trận Sống/Chết LIVE (Key × Model) & Quản lý Gmail + Key">🔑 AI Key Hub (<span id="keyCountBadge">0</span>)</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="openAiKeyHubModal('matrix')" title="Mở AI Key Hub: Ma Trận Sống/Chết LIVE (Key × Model) & Phân Bổ Gemini + Groq">🔑 Key Hub (<span id="keyCountBadge">0</span>)</button>
+        <button type="button" class="btn btn-dark btn-sm" style="background:#0f172a;border:1.5px solid #38bdf8;color:#7dd3fc;" onclick="openBlackboxTelemetryModal()" title="Xem toàn bộ Nhật ký & Thống kê số lần xài từng Gmail / Groq Key + Tải file Log CSV/TXT">📊 Log (<span id="topTelemetryCount">0</span>)</button>
         <button type="button" class="btn btn-success btn-sm" id="btnResumeAllGlobal" onclick="triggerResumeAllJobs()" title="Quét Drive 2027 để khôi phục phần đã xong & chạy tiếp phần thiếu">♻️ Resume</button>
         <button type="button" class="btn btn-purple btn-sm" onclick="openSettingsModal('guide')" title="Mở Cẩm Nang Hướng Dẫn Sử Dụng Full A–Z">📖 Cẩm Nang</button>
         <button type="button" class="btn btn-warn btn-sm" id="btnOpenSettingsMain" onclick="openSettingsModal('cloud')" title="Mở Trung Tâm Cài Đặt: API Keys, GAS/Drive, Nhật ký, Xóa All, Cập nhật & Cẩm nang">⚙️ Cài Đặt (<span id="topGasMiniDot">⏳</span>)</button>
@@ -566,7 +662,7 @@
       <span class="m-ico">📘</span>
       <div>
         <strong>1. SOẠN BÀI MỚI (UNIT MỚI / TỪNG PHẦN LẺ)</strong>
-        <span>OCR 3 Tầng ≤15tr ➔ AI bóc WF/Prep/Vocab (không cần NLM) ➔ Duyệt &amp; Trả Bài TSV ➔ 10 Parts &amp; Word GV/HS</span>
+        <span>OCR 3 Tầng ≤6 ảnh/mẻ ➔ Router 4 Tầng Gemini + Groq ➔ Chạy Full Unit hoặc Chạy Lẻ Chuyên Đề ➔ Xuất Word GV/HS</span>
       </div>
     </button>
     <button type="button" class="mode-tab-btn" id="modeTabBtn_review" onclick="switchAppMainMode('review')">
@@ -584,7 +680,7 @@
       <div class="settings-modal-hdr">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <strong style="font-size:15px;color:#38bdf8;">⚙️ TRUNG TÂM CÀI ĐẶT &amp; KỸ THUẬT — ELT STUDIO 2027</strong>
-          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V4.5.0 • Gọn 100% Model Sống</span>
+          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V5.1.0 • Smart Inbox + Focus UI</span>
         </div>
         <button type="button" class="btn btn-danger btn-sm" onclick="closeSettingsModal()">✖ Đóng (ESC)</button>
       </div>
@@ -691,7 +787,7 @@
         <div class="st-pane" id="stPane_updates">
           <div class="row-between" style="padding:11px 14px;background:#eff6ff;border:1.5px solid #93c5fd;border-radius:10px;">
             <div>
-              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V4.5.0</span></strong>
+              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V5.1.0</span></strong>
               <div id="stCurBuildMeta" style="font-size:11.5px;color:#475569;margin-top:2px;">Cơ chế Auto-Updater: Tự kiểm tra GitHub/Vercel mỗi 30 giây &amp; tự cập nhật tức thì khi rảnh, kèm popup báo Có Gì Mới.</div>
             </div>
             <div style="display:flex;gap:6px;">
@@ -741,11 +837,11 @@
               </div>
             </details>
             <details class="guide-acc">
-              <summary>4️⃣ Quy Trình Soạn Bài Mới (Không Cần NotebookLM — 100% Gemini API)</summary>
+              <summary>4️⃣ Quy Trình Soạn Bài Mới (Router 4 Tầng Gemini + Groq)</summary>
               <div class="guide-body">
                 <ul>
                   <li><b>Bước 1–2:</b> Chọn Khối (L6/L7/L8/L9), nhập Unit, kéo thả file vào Ô 1 (và các ô phụ 2–7 nếu có) → bấm <b>🚀 CHẠY OCR</b>.</li>
-                  <li><b>Bóc 3 Danh Sách Trực Tiếp (Zero-NLM):</b> Sau khi OCR xong (hoặc bất cứ lúc nào đã có dữ liệu 0B), tick chọn nhóm cần bóc (Word Form / Prep / Vocab) rồi bấm <b>⚡ AI Bóc Danh Sách Trực Tiếp</b> — 18 Key Gemini chạy song song và tự đổ thẳng xuống Bước 4 (không cần mở bất kỳ tab NotebookLM nào!).</li>
+                  <li><b>Bóc 3 Danh Sách Trực Tiếp (Gemini + Groq):</b> Sau khi OCR xong (hoặc bất cứ lúc nào đã có dữ liệu 0B), tick chọn nhóm cần bóc (Word Form / Prep / Vocab) rồi bấm <b>⚡ AI Bóc Danh Sách Trực Tiếp</b> — 18 Key Gemini chạy song song và tự đổ thẳng xuống Bước 4 (tự ưu tiên Groq Text tốc độ cao, tiết kiệm Quota Gemini!).</li>
                   <li><b>Bước 4 (Trạm Duyệt &amp; Trạm Trả Bài TSV):</b> Kiểm tra Scorecard, bấm <b>🔧 FIX</b> từng khung nếu cần, bấm <b>💾 CHỐT FIX 3 KHUNG</b> để mở <b>Trạm Trả Bài TSV 6 cột</b> dán thẳng vào Google Sheets, hoặc bấm <b>✅ CHỐT HẠ</b> để tự chạy Part 1–10 &amp; xuất Word.</li>
                   <li><b>Bước 5–6 (Studio 10 Parts &amp; Xuất Word):</b> Có thể chạy Auto 1→10 hoặc bấm chọn riêng từng Tab Part (vd: chỉ chạy P1 Word Form, hoặc chỉ chạy P7 Grammar, hoặc chỉ chạy lại riêng từng Image Prompt ở P6/P7/P8/P10) rồi bấm <b>📄 Xuất Word FULL</b>.</li>
                 </ul>
@@ -801,11 +897,80 @@
   </div>
 
 
+
+  <!-- MODAL V5.0: BLACKBOX TELEMETRY LOG & THỐNG KÊ TỪNG GMAIL / GROQ KEY -->
+  <div class="bb-modal-backdrop" id="blackboxTelemetryBackdrop" onclick="if(event.target===this)closeBlackboxTelemetryModal()">
+    <div class="bb-modal">
+      <div class="bb-head">
+        <div>
+          <div style="font-size:15px;font-weight:900;">📊 BLACKBOX TELEMETRY LOG — GIÁM SÁT TOÀN BỘ SỰ KIỆN &amp; KEY THEO TỪNG GMAIL</div>
+          <div style="font-size:11px;color:#94a3b8;margin-top:2px;">Lưu bền vững trong IndexedDB (tối đa 5.000 sự kiện) — ghi rõ Giai đoạn, Bước/Mẻ, Acc Gmail/Groq, Model thật, HTTP &amp; Độ trễ (ms)</div>
+        </div>
+        <button type="button" class="btn btn-danger btn-sm" onclick="closeBlackboxTelemetryModal()">✕ Đóng</button>
+      </div>
+      <div class="bb-body">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" id="bbTabBtn_stats" onclick="switchBlackboxTab('stats')">📈 Thống Kê Theo Gmail / Key</button>
+            <button type="button" class="btn btn-dark btn-sm" id="bbTabBtn_events" onclick="switchBlackboxTab('events')">📜 Nhật Ký Chi Tiết (<span id="bbEventsTotalBadge">0</span>)</button>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <input type="text" id="bbSearchFilter" placeholder="Lọc theo Job / Gmail / Model / Lỗi..." oninput="renderBlackboxTelemetryModal()" style="padding:5px 9px;border:1.5px solid #cbd5e1;border-radius:7px;font-size:11.5px;width:210px;">
+            <button type="button" class="btn btn-success btn-sm" onclick="downloadBlackboxLogFile('csv')">📥 Tải Log .CSV (Excel)</button>
+            <button type="button" class="btn btn-purple btn-sm" onclick="downloadBlackboxLogFile('txt')">📄 Tải Log .TXT</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="clearBlackboxTelemetryUI()">🗑️ Xóa Log</button>
+          </div>
+        </div>
+
+        <div id="bbPane_stats">
+          <div style="max-height:58vh;overflow:auto;border:1px solid #cbd5e1;border-radius:8px;">
+            <table class="bb-tbl">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Tài khoản Gmail / Nhãn</th>
+                  <th>Hãng</th>
+                  <th>Tổng lượt</th>
+                  <th>✅ Thành công</th>
+                  <th>⚠️ 429/503/Lỗi</th>
+                  <th>Tốc độ TB</th>
+                  <th>Các Model đã chạy</th>
+                  <th>Lần dùng gần nhất</th>
+                </tr>
+              </thead>
+              <tbody id="bbStatsTbody"><tr><td colspan="9" style="text-align:center;color:#64748b;padding:18px;">Chưa có dữ liệu gọi AI nào.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="bbPane_events" style="display:none;">
+          <div style="max-height:58vh;overflow:auto;border:1px solid #cbd5e1;border-radius:8px;">
+            <table class="bb-tbl">
+              <thead>
+                <tr>
+                  <th>Giờ VN</th>
+                  <th>Job</th>
+                  <th>Giai đoạn / Bước</th>
+                  <th>Key &amp; Gmail</th>
+                  <th>Model thực trả</th>
+                  <th>Trạng thái</th>
+                  <th>Độ trễ</th>
+                  <th>Chi tiết</th>
+                </tr>
+              </thead>
+              <tbody id="bbEventsTbody"><tr><td colspan="8" style="text-align:center;color:#64748b;padding:18px;">Chưa có sự kiện nào.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL AI KEY HUB V4.1 — MA TRẬN SỐNG/CHẾT LIVE (KEY × MODEL) & QUẢN LÝ GMAIL + KEY (GIỐNG MEDFLOW) -->
   <div class="modal-backdrop-v4" id="aiKeyHubModalBackdrop" onclick="if(event.target===this) closeAiKeyHubModal()">
     <div class="keyhub-modal-box">
       <div class="keyhub-hdr">
-        <strong style="font-size:16px;color:#0f172a;">🔑 AI Key Hub V4.5 — Chỉ Hiện Model Đang Sống (Gọn 100% + Chống RPM)</strong>
+        <strong style="font-size:16px;color:#0f172a;">🔑 AI Key Hub V5.1 — Phân Bổ Key Khoa Học (Gemini + Groq 4 Tầng)</strong>
         <button type="button" class="keyhub-close-btn" onclick="closeAiKeyHubModal()" title="Đóng (ESC)">✕</button>
       </div>
       <div class="keyhub-body">
@@ -823,6 +988,13 @@
           <button type="button" class="kh-mode-tab" id="khTabBtn_manage" onclick="switchAiKeyHubTab('manage')">⚙️ Quản Lý &amp; Thêm Key (<span id="khManageTotalBadge">0</span>)</button>
         </div>
 
+        <div class="kh-groq-pref-bar">
+          <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="checkbox" id="khPreferGroqTextChk" checked onchange="togglePreferGroqTextUI(this.checked)">
+            ⚡ Ưu tiên GROQ cho tác vụ Text nhanh (Bóc 3 List, FIX Khung, Trả Bài TSV, Part 1–5 &amp; 9) để tiết kiệm 100% Quota Gemini!
+          </label>
+          <span style="font-size:11px;font-weight:700;color:#155e75;">OCR: ưu tiên Gemini Lite 500 RPD (dự phòng Groq Vision) • Soạn sâu P6/7/8/10: Gemini 4-Hydro/Helium/3-Fl</span>
+        </div>
         <!-- TAB A: MA TRẬN LIVE (ALL DISCOVERED MODELS + GROQ) -->
         <div id="khPane_matrix">
           <div class="kh-usable-bar">
@@ -902,12 +1074,27 @@
 
   <!-- ================= KHỐI CHẾ ĐỘ 1: SOẠN BÀI MỚI ================= -->
   <div id="modeNewLessonWrap">
+  <!-- V5.1: THANH ĐIỀU HƯỚNG FOCUS ACCORDION (GỌN MẮT PC & MOBILE) -->
+  <div class="focus-nav-bar" id="mode1FocusNavBar">
+    <div class="focus-nav-pills">
+      <button type="button" class="focus-pill active" id="fPill_step12Panel" onclick="focusMode1Panel('step12Panel')">1️⃣ Nạp &amp; OCR</button>
+      <button type="button" class="focus-pill" id="fPill_step3TrackerPanel" onclick="focusMode1Panel('step3TrackerPanel')">2️⃣ Theo Dõi &amp; Drive</button>
+      <button type="button" class="focus-pill" id="fPill_curationStationPanel" onclick="focusMode1Panel('curationStationPanel')">3️⃣ Duyệt 3 List &amp; Trả Bài</button>
+      <button type="button" class="focus-pill" id="fPill_stage5StudioPanel" onclick="focusMode1Panel('stage5StudioPanel')">4️⃣ 10 Parts &amp; Xuất Word</button>
+    </div>
+    <div style="display:flex;gap:5px;align-items:center;">
+      <button type="button" class="btn btn-dark btn-sm" id="btnToggleFocusMode" style="background:#1e293b;border:1px solid #64748b;color:#e2e8f0;" onclick="toggleFocusSingleModeUI()">📂 Đang mở tất cả (Bấm để Tập Trung 1 Bước)</button>
+    </div>
+  </div>
   <!-- GIAI ĐOẠN 2: CHỌN KHỐI LỚP & NẠP 7 NGUỒN -->
   <div class="panel" id="step12Panel">
     <div class="row-between">
-      <div>
+      <div style="display:flex;align-items:flex-start;gap:4px;">
+        <button type="button" class="v5-acc-btn" onclick="toggleSinglePanelCollapse('step12Panel')" title="Thu gọn / Mở rộng mục này">▾</button>
+        <div>
         <h2>📘 BƯỚC 1–2: CHỌN KHỐI LỚP &amp; NẠP NGUỒN (OCR 3 TẦNG ➔ NGĂN 0B)</h2>
-        <div style="font-size:12px;color:#475569;">Không bắt buộc nạp đủ 7 ô — nạp file nguồn chính (hoặc chỉ riêng phần muốn soạn), OCR xong hệ thống chạy thẳng bằng 18 API Key Gemini (Zero-NLM).</div>
+        <div style="font-size:12px;color:#475569;">Nạp toàn bộ file vào khung chung (hoặc up lẻ từng ô 1–7). DOCX nhiều ảnh tự tách 6 ảnh/mẻ, tẩy watermark &amp; lưu Drive từng mẻ.</div>
+        </div>
       </div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <button class="btn btn-purple btn-sm" onclick="loadCumulativeFromSheets()">📥 Nạp Kho DONE_VOCAB & OLD_STORY Cũ</button>
@@ -922,15 +1109,16 @@
     <div class="stepper">
       <div class="step active" id="pStep_1"><strong>📥 B1: Nạp 7 Nguồn</strong><span id="pSub_1">Chờ kéo thả</span></div>
       <div class="step" id="pStep_2"><strong>✂️ B2: Cắt & OCR</strong><span id="pSub_2">Hybrid 0A ➔ 0B</span></div>
-      <div class="step" id="pStep_3"><strong>🤖 B3: NLM 3 List</strong><span id="pSub_3">WF / Vocab / Prep</span></div>
+      <div class="step" id="pStep_3"><strong>🤖 B3: AI 3 List</strong><span id="pSub_3">WF / Vocab / Prep</span></div>
       <div class="step" id="pStep_4"><strong>🧑‍🏫 B4: Duyệt 1B</strong><span id="pSub_4">Double-Check & Khóa</span></div>
       <div class="step" id="pStep_5"><strong>⚡ B5: 8 Parts</strong><span id="pSub_5">Giai đoạn 5</span></div>
       <div class="step" id="pStep_6"><strong>📄 B6: Xuất Word</strong><span id="pSub_6">Arial 11</span></div>
     </div>
 
     <div class="bulk-drop" id="bulkDropZone" onclick="document.getElementById('bulkFileInput').click()" ondragover="onZoneDragOver(event,'bulkDropZone')" ondragleave="onZoneDragLeave('bulkDropZone')" ondrop="onBulkDrop(event)">
-      ⚡ THẢ CÙNG LÚC NHIỀU FILE VÀO ĐÂY (PDF, DOCX, TXT, ẢNH CHỤP PNG/JPG) — Tự phân loại Ô 1–7 & lập kế hoạch chia mẻ OCR ≤ 15 trang
+      ⚡ SMART INBOX — THẢ CÙNG LÚC TẤT CẢ FILE VÀO ĐÂY (PDF, DOCX, TXT, ẢNH) — Tự quét Tên file + Nội dung phân bổ Ô 1–7 (vẫn đổi tay / up lẻ từng ô thoải mái!)
     </div>
+    <div class="smart-inbox-bar" id="smartInboxPreviewBar"></div>
     <input type="file" id="bulkFileInput" multiple accept=".pdf,.docx,.txt,.png,.jpg,.jpeg,.webp" style="display:none;" onchange="handleBulkFiles(this.files)">
 
     <div class="row-between" style="margin-top:6px;font-size:11.5px;color:#334155;background:#f8fafc;padding:6px 10px;border-radius:7px;border:1px solid #cbd5e1;">
@@ -994,7 +1182,7 @@
       <div class="row-between">
         <div>
           <strong id="pipelineStatusTitle" style="color:#fde047;font-size:13px;">⚡ Sẵn sàng: Chọn Khối Lớp, nạp nguồn rồi bấm Khởi Chạy</strong>
-          <div id="pipelineStatusSub" style="font-size:11.5px;color:#cbd5e1;">OCR 3 Tầng ≤15tr/mẻ ➔ Lưu Checkpoint 0B ➔ Chạy thẳng 18 Key Gemini AI (Không dùng NotebookLM)</div>
+          <div id="pipelineStatusSub" style="font-size:11.5px;color:#cbd5e1;">OCR 3 Tầng ≤15tr/mẻ ➔ Lưu Checkpoint 0B ➔ Router 4 Tầng: OCR Gemini Lite + Text Groq + Soạn Sâu Gemini Pro</div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <span class="model-pick-wrap" title="Chọn Model Vision đọc ảnh, bảng biểu và gạch chân <u>">👁️ Model OCR: <select id="selModel_ocr" class="model-pick-sel" onchange="onTaskModelSelected('ocr',this.value)"></select></span>
@@ -1006,10 +1194,37 @@
       <div class="ocr-live-key-bar" id="ocrLiveKeyBar">🔑 Mở ⚙️ Cài Đặt để nạp dàn API Key (AQ. / AIza)</div>
     </div>
 
-    <!-- THANH BÓC TÁCH TRỰC TIẾP BẰNG GEMINI AI (ZERO-NLM — CHỌN LẺ TỪNG PHẦN HOẶC FULL 3 LIST) -->
+    <!-- V5.1: CHẾ ĐỘ CHẠY LẺ CHUYÊN ĐỀ (STANDALONE SCOPE — FULL UNIT HOẶC CHỈ 1–2 PHẦN RIÊNG BIỆT) -->
+    <div class="scope-mode-bar" id="standaloneScopeBar">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+        <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+          <strong>🎯 PHẠM VI SOẠN:</strong>
+          <button type="button" class="scope-preset-btn active" id="scPre_full" onclick="applyScopePresetUI('full')">Full Unit (P1–10)</button>
+          <button type="button" class="scope-preset-btn" id="scPre_wf" onclick="applyScopePresetUI('wf')">Chỉ WordForm (P1)</button>
+          <button type="button" class="scope-preset-btn" id="scPre_grammar" onclick="applyScopePresetUI('grammar')">Chỉ Ngữ Pháp (P7)</button>
+          <button type="button" class="scope-preset-btn" id="scPre_phonetics" onclick="applyScopePresetUI('phonetics')">Chỉ Phát Âm (P8–9)</button>
+          <button type="button" class="scope-preset-btn" id="scPre_story" onclick="applyScopePresetUI('story')">Chỉ Truyện (P10)</button>
+        </div>
+        <button type="button" class="btn btn-purple btn-sm" id="btnRunStandaloneScope" onclick="runStandaloneScopePipelineUI()" title="Kể cả khi bạn CHỈ nạp 1 file Ngữ pháp (Ô 5) hoặc Phát âm (Ô 7) hoặc WordForm (Ô 4) mà không nạp Ô 1, vẫn chạy trọn quy trình ➔ Bước 5–6 ➔ Xuất Word!">⚡ Chạy Lẻ Theo Scope Đã Chọn ➔ Word</button>
+      </div>
+      <div id="scopePartsCheckRow" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:11px;font-weight:700;">
+        <label style="margin:0;cursor:pointer;"><input type="checkbox" class="scope-part-chk" value="1" checked onchange="onScopeCheckboxChanged()"> P1 WF</label>
+        <label style="margin:0;cursor:pointer;"><input type="checkbox" class="scope-part-chk" value="2" checked onchange="onScopeCheckboxChanged()"> P2 Prep</label>
+        <label style="margin:0;cursor:pointer;"><input type="checkbox" class="scope-part-chk" value="3" checked onchange="onScopeCheckboxChanged()"> P3 Vocab</label>
+        <label style="margin:0;cursor:pointer;"><input type="checkbox" class="scope-part-chk" value="4" checked onchange="onScopeCheckboxChanged()"> P4 Tree A</label>
+        <label style="margin:0;cursor:pointer;"><input type="checkbox" class="scope-part-chk" value="5" checked onchange="onScopeCheckboxChanged()"> P5 Tree B</label>
+        <label style="margin:0;cursor:pointer;"><input type="checkbox" class="scope-part-chk" value="6" checked onchange="onScopeCheckboxChanged()"> P6 3 Img</label>
+        <label style="margin:0;cursor:pointer;"><input type="checkbox" class="scope-part-chk" value="7" checked onchange="onScopeCheckboxChanged()"> P7 Grammar</label>
+        <label style="margin:0;cursor:pointer;"><input type="checkbox" class="scope-part-chk" value="8" checked onchange="onScopeCheckboxChanged()"> P8 Phonetics</label>
+        <label style="margin:0;cursor:pointer;"><input type="checkbox" class="scope-part-chk" value="9" checked onchange="onScopeCheckboxChanged()"> P9 Self-Check</label>
+        <label style="margin:0;cursor:pointer;"><input type="checkbox" class="scope-part-chk" value="10" checked onchange="onScopeCheckboxChanged()"> P10 Story</label>
+      </div>
+    </div>
+
+    <!-- THANH BÓC TÁCH TRỰC TIẾP BẰNG GEMINI + GROQ -->
     <div class="direct-ai-bar" id="directAiExtractBar">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;">
-        <strong style="color:#065f46;">⚡ BÓC DANH SÁCH TRỰC TIẾP (ZERO-NLM):</strong>
+        <strong style="color:#065f46;">⚡ BÓC DANH SÁCH TRỰC TIẾP (GEMINI + GROQ):</strong>
         <label style="margin:0;display:inline-flex;align-items:center;gap:4px;cursor:pointer;"><input type="checkbox" id="chkDirectWf" checked> 1️⃣ Word Form</label>
         <label style="margin:0;display:inline-flex;align-items:center;gap:4px;cursor:pointer;"><input type="checkbox" id="chkDirectPrep" checked> 2️⃣ Prep &amp; Phr.V</label>
         <label style="margin:0;display:inline-flex;align-items:center;gap:4px;cursor:pointer;"><input type="checkbox" id="chkDirectVocab" checked> 3️⃣ Vocabulary</label>
@@ -1030,6 +1245,7 @@
       </div>
       <div style="display:flex;gap:5px;flex-wrap:wrap;">
         <button type="button" class="btn btn-primary btn-sm" onclick="reloadOcrReviewDeskFromDrive()">🔄 Tải lại từ Drive</button>
+        <button type="button" class="btn btn-warn btn-sm" id="btnOcrRevRescanSuspects" onclick="rescanAllSuspectPagesInDeskUI()" title="Tự động quét lại bằng Vision AI toàn bộ các trang bị cờ vàng/đỏ nghi ngờ">⚡ Quét lại trang nghi ngờ</button>
         <button type="button" class="btn btn-success btn-sm" id="btnOcrRevSaveAll" onclick="saveAllDirtyOcrPagesToDrive()">💾 Lưu tất cả trang đã sửa (<span id="ocrRevDirtyCount">0</span>)</button>
         <button type="button" class="btn btn-purple btn-sm" onclick="pushReviewedOcrToDirectAi()" title="Lưu xong bản OCR đã sửa và gọi ngay Gemini AI bóc lại danh sách">⚡ Lưu &amp; Bóc Lại Bằng AI</button>
         <button type="button" class="btn btn-dark btn-sm" onclick="closeOcrReviewDesk()">✖ Đóng</button>
@@ -1116,7 +1332,7 @@
 <!-- BƯỚC 3: TIẾN TRÌNH XỬ LÝ TỰ ĐỘNG TRỰC QUAN -->
   <div class="panel panel-dark" id="step3TrackerPanel">
     <div class="row-between">
-      <strong style="color:#38bdf8;font-size:13.5px;">📡 BƯỚC 3 — BẢNG THEO DÕI CÁC BÀI (OCR ➔ AI 3 LIST ➔ DUYỆT ➔ 10 PARTS ➔ WORD)</strong>
+      <div style="display:flex;align-items:center;"><button type="button" class="v5-acc-btn" onclick="toggleSinglePanelCollapse('step3TrackerPanel')" title="Thu gọn / Mở rộng">▾</button><strong style="color:#38bdf8;font-size:13.5px;">📡 BƯỚC 3 — BẢNG THEO DÕI CÁC BÀI (OCR ➔ AI 3 LIST ➔ DUYỆT ➔ 10 PARTS ➔ WORD)</strong></div>
       <span id="pollClockLabel" style="font-size:11px;color:#94a3b8;">Đang đồng bộ...</span>
     </div>
     <div class="table-scroll-x"><table class="monitor">
@@ -1139,9 +1355,9 @@
   <div class="panel" id="curationStationPanel">
     <div class="row-between" style="padding-bottom:10px;border-bottom:1.5px solid #e2e8f0;">
       <div>
-        <h2>📋 BƯỚC 4 — TRẠM DUYỆT 3 DANH SÁCH (AUTO TỪ GEMINI AI • CHỈNH SỬA LẦN CUỐI)</h2>
+        <h2><button type="button" class="v5-acc-btn" onclick="toggleSinglePanelCollapse('curationStationPanel')" title="Thu gọn / Mở rộng">▾</button>📋 BƯỚC 4 — TRẠM DUYỆT 3 DANH SÁCH (AUTO TỪ GEMINI / GROQ • CHỈNH SỬA LẦN CUỐI)</h2>
         <div id="curationActiveBanner" style="font-size:12px;color:#475569;margin-top:2px;">
-          Khi NotebookLM bóc xong đủ 3 danh sách, dữ liệu sẽ tự động làm sạch và đổ thẳng vào đây để bạn kiểm tra lần cuối.
+          Sau khi AI (Gemini / Groq) bóc xong 3 danh sách, dữ liệu tự làm sạch và đổ thẳng vào đây để bạn kiểm tra lần cuối.
         </div>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -1301,14 +1517,15 @@
   <div class="panel" id="stage5StudioPanel" style="border-top:4px solid #7c3aed;">
     <div class="row-between" style="padding-bottom:10px;border-bottom:1.5px solid #e2e8f0;">
       <div>
-        <h2>⚡ BƯỚC 5–6 — STUDIO AUTO 10 PARTS (TAB RIÊNG TỪNG PART) & XUẤT WORD FULL</h2>
+        <h2><button type="button" class="v5-acc-btn" onclick="toggleSinglePanelCollapse('stage5StudioPanel')" title="Thu gọn / Mở rộng">▾</button>⚡ BƯỚC 5–6 — STUDIO AUTO 10 PARTS (TAB RIÊNG TỪNG PART) &amp; XUẤT WORD FULL</h2>
         <div id="stage5ActiveBanner" style="font-size:12px;color:#475569;margin-top:2px;">
           P1–P3: Bảng Chuẩn • P4–P5: Mindmap Tree A/B • P6: 3 Image Prompts • P7: Grammar • P8–P9: Phonetics + Self-Check • P10: Story 8A/8B + Comic
         </div>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
         <span class="model-pick-wrap purple" title="Chọn Model Xịn chạy 10 Parts (Ngữ pháp P7, Phát âm P8, Truyện P10, Image Prompt P6)">🧠 Model 10 Parts: <select id="selModel_stage5" class="model-pick-sel" onchange="onTaskModelSelected('stage5',this.value)"></select></span>
-        <button class="btn btn-success" id="btnRunAuto8Parts" onclick="runStage5AutoAll(false)">🚀 Chạy Auto Part 1 ➔ 10</button>
+        <label class="orig-guard-pill" title="AI chỉ bám khung từ vựng/ngữ pháp/âm mục tiêu từ tài liệu nguồn và tự sáng tác 100% câu hỏi/đoạn văn/ví dụ mới, không sao chép nguyên văn đề cũ"><input type="checkbox" id="s5StrictOriginalChk" checked onchange="toggleStrictOriginalUI(this.checked)"> ✍️ Viết mới 100% (Chống bản quyền)</label>
+        <button class="btn btn-success" id="btnRunAuto8Parts" onclick="runStage5AutoAll(false)">🚀 Chạy Auto (Theo Scope / 1➔10)</button>
         <button class="btn btn-primary" onclick="confirmAndForceRerunStage5All()" title="Chạy lại mới hoàn toàn cả 10 Parts và ghi đè file cũ trong 2A">🔄 Chạy Lại FULL 1 ➔ 10 (Ghi Đè)</button>
         <button class="btn btn-warn" id="btnStopAuto8" style="display:none;" onclick="requestStopStage5Auto()">⏹ Dừng Sau Part Này</button>
         <button class="btn btn-purple" id="btnExportWord" onclick="exportStage5WordFiles()">📄 Xuất Word FULL 10 Parts (.DOCX)</button>
@@ -1384,6 +1601,7 @@
             <select id="revLinkedJobSelect" class="grade-bind-sel" style="padding:4px 8px;font-size:11.5px;">
               <option value="">— Không dùng nguồn OCR bài cũ (Dùng file thả bên dưới / Chuẩn SGK) —</option>
             </select>
+            <button type="button" class="btn btn-success btn-sm" onclick="pullActiveMode1OcrToReviewUI()" title="Kéo thẳng kho OCR đã quét ở Chế độ 1 sang Chế độ 2 Ôn Tập (0 tốn thêm lượt OCR!)">📥 Dùng Kho OCR Chế Độ 1</button>
             <button type="button" class="btn btn-primary btn-sm" onclick="openReviewOcrDeskUI()">🔎 Mở Bàn So Sánh OCR</button>
             <button type="button" class="btn btn-danger btn-sm" onclick="clearReviewFilesUI()">🧹 Xóa file ôn tập</button>
           </div>
@@ -1412,7 +1630,10 @@
       </div>
 
       <div style="margin-top:10px;">
-        <label>💬 Yêu cầu riêng của Thầy cho đợt ôn tập này (tùy chọn):</label>
+        <div class="row-between" style="margin-bottom:4px;">
+          <label style="margin:0;">💬 Yêu cầu riêng của Thầy cho đợt ôn tập này (tùy chọn):</label>
+          <label class="orig-guard-pill" title="Tự sáng tác 100% câu hỏi/đoạn văn ôn tập mới bám đúng từ vựng & cấu trúc nguồn, không dính bản quyền đề gốc"><input type="checkbox" id="revStrictOriginalChk" checked onchange="toggleStrictOriginalUI(this.checked)"> ✍️ Viết mới ngữ liệu 100% (Chống bản quyền)</label>
+        </div>
         <input type="text" id="revExtraInstructionInput" placeholder="Ví dụ: Tập trung Unit 4–5–6 Global Success, tăng cường bẫy thi tuyển sinh 10 TP.HCM, ưu tiên câu ngắn dễ in 2 cột...">
       </div>
 
@@ -1530,11 +1751,11 @@ let selectedPdfFile = null;
     6: '📥 Kéo thả <b>OLD STORY</b>',
     7: '📥 Kéo thả <b>PHONETICS</b>'
   };
-  const ELT_APP_VERSION = '4.5.0';
+  const ELT_APP_VERSION = '5.1.0';
   let eltDetectedNewVersion = '';
 
   const DEFAULT_V4_CHANGELOG = [
-    '🚀 Chạy 100% Zero-NotebookLM: Dùng thẳng 18+ Gemini API Keys (hỗ trợ đầy đủ cả Key mới AQ. và AIza) để OCR & bóc danh sách.',
+    '🚀 Chạy 100% Router 4 Tầng: Gemini + Groq (hỗ trợ đầy đủ cả Key mới AQ. và AIza) để OCR & bóc danh sách.',
     '📘📝 Phân chia rõ 2 Chế Độ: (1) SOẠN BÀI MỚI (cho phép làm lẻ từng phần hoặc Full) & (2) SOẠN BÀI ÔN TẬP (8 chuyên đề + xuất Word Học Sinh/Giáo Viên).',
     '⚙️ Gom toàn bộ phần kỹ thuật (API Keys, GAS/Drive, Nhật ký, Xóa All, Cập nhật, Cẩm Nang Full A–Z) vào 1 nút ⚙️ Cài Đặt gọn gàng, dễ mở rộng.',
     '🧹 Khắc phục triệt để lỗi dính dữ liệu thư mục cũ & bổ sung nút 🗑️ XÓA ALL (Clean Slate) dọn sạch 100% chỉ 1 chạm.',
@@ -1735,24 +1956,78 @@ let selectedPdfFile = null;
         .then(r => r.json()).then(resolve).catch(reject);
     });
   }
+  function getPreferGroqForText() {
+    return SafeStorage.get('elt_v5_prefer_groq_text', '1') !== '0';
+  }
+
+  function togglePreferGroqTextUI(checked) {
+    SafeStorage.set('elt_v5_prefer_groq_text', checked ? '1' : '0');
+    showToast(checked ? '⚡ Đã BẬT ưu tiên GROQ cho tác vụ Text nhanh (tiết kiệm Quota Gemini)!' : '🔵 Đã tắt ưu tiên GROQ (dùng Gemini trước, Groq dự phòng).', 'info');
+  }
+
   function callBackendWithTimeout(payload, timeoutMs) {
     const ms = Number(timeoutMs || 55000);
+    const sendPayload = (payload && typeof payload === 'object' && payload.preferGroq === undefined)
+      ? { ...payload, preferGroq: getPreferGroqForText() }
+      : payload;
+    const act = String(sendPayload?.action || '');
+    const trackedActions = new Set([
+      'extractCandidatesDirectAi', 'fixSingleCurationBox', 'autoFillMissingMust',
+      'upgradeVocabCollocations', 'generateTraBaiTsv', 'runStage5SinglePart',
+      'rerunStage5ImagePromptOnly', 'runReviewModuleAi', 'saveOcrBatchCheckpoint',
+      'exportStage5WordDocx', 'exportReviewWordDocx'
+    ]);
+    const t0 = Date.now();
     return new Promise((resolve, reject) => {
       let settled = false;
       const timer = setTimeout(() => {
         if (settled) return;
         settled = true;
+        if (trackedActions.has(act) || act === 'ocrVisionPageMicroBatch') {
+          recordBlackboxEvent({
+            job: sendPayload?.jobKey || ((sendPayload?.gradeCode || '') + '_' + (sendPayload?.unitName || sendPayload?.reviewName || '')),
+            stage: act === 'ocrVisionPageMicroBatch' ? 'OCR' : act,
+            step: sendPayload?.partNum ? ('Part ' + sendPayload.partNum) : (sendPayload?.batchIndex ? ('Mẻ ' + sendPayload.batchIndex) : (sendPayload?.moduleKey || sendPayload?.boxType || act)),
+            keyIdx: -1, status: 'timeout', code: 408, latencyMs: Date.now() - t0,
+            note: 'Timeout quá ' + Math.round(ms / 1000) + 's'
+          });
+        }
         reject(new Error('Quá ' + Math.round(ms / 1000) + 's không phản hồi (Key chậm/treo)'));
       }, ms);
-      callBackend(payload).then(res => {
+      callBackend(sendPayload).then(res => {
         if (settled) return;
         settled = true;
         clearTimeout(timer);
+        if (trackedActions.has(act)) {
+          const ok = res?.status === 'success';
+          const kIdx = (typeof res?.usedKeyIndex === 'number') ? res.usedKeyIndex : -1;
+          if (kIdx >= 0 && apiKeysState[kIdx]) apiKeysState[kIdx].lastUsedAt = Date.now();
+          recordBlackboxEvent({
+            job: res?.jobKey || res?.revKey || sendPayload?.jobKey || ((sendPayload?.gradeCode || '') + '_' + (sendPayload?.unitName || sendPayload?.reviewName || '')),
+            stage: act,
+            step: sendPayload?.partNum ? ('Part ' + sendPayload.partNum) : (sendPayload?.batchIndex ? ('Mẻ ' + sendPayload.batchIndex + '/' + (sendPayload.totalBatches || '?')) : (sendPayload?.moduleKey || sendPayload?.boxType || act)),
+            keyIdx: kIdx,
+            vendor: res?.usedEndpoint === 'groq' ? 'groq' : (res?.usedModel ? 'gemini' : 'drive'),
+            reqModel: sendPayload?.preferredModel || 'Auto',
+            actualModel: res?.usedModel || '',
+            status: ok ? 'ok' : 'err',
+            code: ok ? 200 : 500,
+            latencyMs: Number(res?.latencyMs || (Date.now() - t0)),
+            chars: Number(res?.charsCount || res?.content?.length || res?.fixedContent?.length || 0),
+            note: ok ? (res?.savedAtVN ? ('Drive 0B ✓ ' + res.savedAtVN) : 'OK') : String(res?.message || 'Lỗi').slice(0, 140)
+          });
+        }
         resolve(res);
       }).catch(err => {
         if (settled) return;
         settled = true;
         clearTimeout(timer);
+        if (trackedActions.has(act)) {
+          recordBlackboxEvent({
+            job: sendPayload?.jobKey || '', stage: act, step: act, keyIdx: -1,
+            status: 'err', code: 0, latencyMs: Date.now() - t0, note: String(err.message || err).slice(0, 140)
+          });
+        }
         reject(err);
       });
     });
@@ -1877,6 +2152,29 @@ let selectedPdfFile = null;
     return apiKeysState.map(it => (it.gmail ? (it.gmail + ' | ') : '') + it.key).join('\n');
   }
 
+  const KH_SCHEMA_VER = 5;
+
+  function pickTierModelsFromMatrix(matrix) {
+    if (!matrix || typeof matrix !== 'object') return { ocrModel: '', fastModel: '', deepModel: '' };
+    const okIds = Object.keys(matrix).filter(m => matrix[m] && matrix[m].status === 'ok');
+    if (!okIds.length) return { ocrModel: '', fastModel: '', deepModel: '' };
+    const ocrPref = ['gemini-3.1-flash-lite', 'gemini-3.5-flash-lite', 'gemini-2.5-flash-lite', 'gemini-3-flash-preview', 'gemini-2.5-flash'];
+    const fastPref = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemma-4-26b-it', 'gemma-4-31b-it', 'gemini-3-flash-preview', 'gemini-2.5-flash-lite'];
+    const deepPref = ['gemini-4-hydrogen', 'helium', 'gemini-3-flash-preview', 'gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-2.5-flash', 'gemini-3.5-flash-lite'];
+    const findFirst = (prefs, noGemma) => {
+      for (const p of prefs) {
+        const hit = okIds.find(id => id.toLowerCase().includes(p));
+        if (hit && (!noGemma || !/^gemma/i.test(hit))) return hit;
+      }
+      return okIds.find(id => !noGemma || !/^gemma/i.test(id)) || okIds[0] || '';
+    };
+    return {
+      ocrModel: findFirst(ocrPref, true),
+      fastModel: findFirst(fastPref, false),
+      deepModel: findFirst(deepPref, true)
+    };
+  }
+
   function saveKeyHubStorage() {
     try {
       const payload = apiKeysState.map(k => ({
@@ -1885,6 +2183,7 @@ let selectedPdfFile = null;
         gmail: k.gmail || '',
         lane: k.lane || 'auto',
         status: k.status || 'idle',
+        ocrModel: k.ocrModel || '',
         fastModel: k.fastModel || '',
         deepModel: k.deepModel || '',
         endpointType: k.endpointType || '',
@@ -1892,10 +2191,12 @@ let selectedPdfFile = null;
         shortErr: k.shortErr || '',
         matrix: k.matrix || null,
         groqModel: k.groqModel || '',
+        groqVisionModel: k.groqVisionModel || '',
         groqCell: k.groqCell || null,
         liveCount: Number(k.liveCount || 0)
       }));
       SafeStorage.set('elt_v4_key_hub_v1', JSON.stringify({
+        schemaVer: KH_SCHEMA_VER,
         checkedAtVN: khLastCheckedAtVN,
         discoveredAllCount: khDiscoveredAllCount,
         matrixModels: KH_MATRIX_MODELS,
@@ -1908,10 +2209,13 @@ let selectedPdfFile = null;
   function loadKeyHubFromStorage() {
     let loaded = false;
     try {
+      const chkGroq = document.getElementById('khPreferGroqTextChk');
+      if (chkGroq) chkGroq.checked = getPreferGroqForText();
       const rawHub = SafeStorage.get('elt_v4_key_hub_v1', '');
       if (rawHub) {
         const parsed = JSON.parse(rawHub);
         if (parsed && Array.isArray(parsed.items)) {
+          const oldSchema = Number(parsed.schemaVer || 0) < KH_SCHEMA_VER;
           khLastCheckedAtVN = parsed.checkedAtVN || '';
           khDiscoveredAllCount = Number(parsed.discoveredAllCount || 0);
           if (Array.isArray(parsed.matrixModels) && parsed.matrixModels.length) {
@@ -1919,6 +2223,17 @@ let selectedPdfFile = null;
           }
           apiKeysState = parsed.items.filter(x => x && x.key && x.key.length > 18).map(x => {
             const v = detectKeyVendor(x.key);
+            let mat = x.matrix || null;
+            if (oldSchema && mat && typeof mat === 'object') {
+              Object.keys(mat).forEach(mId => {
+                const cell = mat[mId];
+                if (cell && cell.status === 'tier0' && cell.err && !/(?:quota\s+)?limit\s*[:=]\s*0\b|limit\s+is\s+0\b/i.test(cell.err)) {
+                  cell.status = 'rpm';
+                  cell.label = 'RPM';
+                }
+              });
+            }
+            const tiers = pickTierModelsFromMatrix(mat);
             return {
               key: x.key,
               vendor: x.vendor || v.vendor,
@@ -1927,17 +2242,21 @@ let selectedPdfFile = null;
               masked: x.key.slice(0, 6) + '...' + x.key.slice(-4),
               keyType: x.endpointType === 'vertex' ? 'Vertex AQ.' : v.keyType,
               status: x.status || 'idle',
-              fastModel: x.fastModel || '',
-              deepModel: x.deepModel || '',
+              ocrModel: tiers.ocrModel || x.ocrModel || '',
+              fastModel: tiers.fastModel || x.fastModel || '',
+              deepModel: tiers.deepModel || x.deepModel || '',
               endpointType: x.endpointType || '',
               latencyMs: Number(x.latencyMs || 0),
               shortErr: x.shortErr || '',
-              matrix: x.matrix || null,
+              matrix: mat,
               groqModel: x.groqModel || '',
+              groqVisionModel: x.groqVisionModel || '',
               groqCell: x.groqCell || null,
-              liveCount: Number(x.liveCount || 0)
+              liveCount: Number(x.liveCount || 0),
+              lastUsedAt: 0
             };
           });
+          if (oldSchema) saveKeyHubStorage();
           loaded = true;
         }
       }
@@ -2410,7 +2729,7 @@ function countLoadedSlotsInWorkspace(ws) {
       else if (ws.localPhase === 'queued') statusTag = '⏳ Đã xếp hàng OCR (' + loaded + '/7 file)';
       else if (activeJ) {
         const st = phaseToStep(activeJ.phaseStatus);
-        statusTag = st >= 6 ? '✅ Đã xuất Word' : (st === 5 ? '⚡ Đang chạy 10 Parts' : (st === 4 ? '📝 Chờ duyệt 1B' : (st === 3 ? '🤖 NLM đang bóc 3 List' : '⏳ Đang OCR')));
+        statusTag = st >= 6 ? '✅ Đã xuất Word' : (st === 5 ? '⚡ Đang chạy 10 Parts' : (st === 4 ? '📝 Chờ duyệt 1B' : (st === 3 ? '🤖 AI đang bóc 3 List' : '⏳ Đang OCR')));
       }
       const bKeys = Object.keys(cloudGradeBindings || {}).filter(k => cloudGradeBindings[k] === c);
       const boundAcc = bKeys.find(k => k.startsWith('nb:')) || bKeys[0] || '';
@@ -2444,7 +2763,7 @@ function countLoadedSlotsInWorkspace(ws) {
       const banner = document.getElementById('curationActiveBanner');
       if (banner) {
         banner.innerHTML = targetJob
-          ? ('⏳ Đang chọn <b>[' + targetJob.jobKey + ']</b> — NotebookLM đang bóc dữ liệu (' + (targetJob.checkpointDetail || 'Chưa xong 1A') + '). Không hiển thị nhầm bài của Khối khác!')
+          ? ('⏳ Đang chọn <b>[' + targetJob.jobKey + ']</b> — Hệ thống AI đang bóc dữ liệu (' + (targetJob.checkpointDetail || 'Chưa xong 1A') + '). Không hiển thị nhầm bài của Khối khác!')
           : ('⚪ Khối <b>' + gradeCode + '</b> chưa có dữ liệu duyệt 1A. Hãy nạp file và bấm Chạy ở Bước 1–2.');
       }
       evaluateCurationQuality();
@@ -2521,7 +2840,7 @@ function countLoadedSlotsInWorkspace(ws) {
       if (c.wordform?.done) nlmPct += 7;
       if (c.prep?.done) nlmPct += 7;
       if (c.vocab?.done) nlmPct += 7;
-      return { step: 3, pct: nlmPct, msg: '🤖 NLM: WF' + (c.wordform?.done?'✓':'○') + ' • Prep' + (c.prep?.done?'✓':'○') + ' • Voc' + (c.vocab?.done?'✓':'○') + ' — ' + (job.checkpointDetail || '').slice(0, 46) };
+      return { step: 3, pct: nlmPct, msg: '🤖 AI 3 List: WF' + (c.wordform?.done?'✓':'○') + ' • Prep' + (c.prep?.done?'✓':'○') + ' • Voc' + (c.vocab?.done?'✓':'○') + ' — ' + (job.checkpointDetail || '').slice(0, 46) };
     }
     return { step: 2, pct: 20, msg: job.checkpointDetail || 'Đang xử lý OCR...' };
   }
@@ -2569,7 +2888,7 @@ function countLoadedSlotsInWorkspace(ws) {
   }
 
   function buildSingleLaneHtml(jobKey, gCfg, prog, accTxt) {
-    const stepLabels = ['1.Nạp', '2.OCR', '3.NLM', '4.Duyệt', '5.10P', '6.Word'];
+    const stepLabels = ['1.Nạp', '2.OCR', '3.AI 3 List', '4.Duyệt', '5.10P', '6.Word'];
     const pills = stepLabels.map((lb, i) => {
       const n = i + 1;
       const cls = n < prog.step ? 'done' : (n === prog.step ? 'now' : '');
@@ -2668,25 +2987,96 @@ function onSlotDrop(e, idx) {
     if (mu) { document.getElementById('unitNameInput').value = 'UNIT ' + mu[1]; updateJobBanner(); }
   }
 
-async function handleBulkFiles(list) {
+const smartInboxState = {};
+
+  async function detectSlotSmart2Tier(file) {
+    const byName = detectSlotFromFilename(file.name);
+    if (byName !== 1) return { slot: byName, reason: 'Tên file' };
+    if (/\.(txt|docx)$/i.test(file.name) && file.size < 1200000) {
+      try {
+        const preview = (await extractLocalFileText(file, false)).slice(0, 650);
+        const low = stripVietnameseAccents(preview);
+        const ipaCount = (preview.match(/\/[^\/\n]{2,35}\//g) || []).length;
+        if (/\bmust\b|tu\s+bat\s+buoc/.test(low) || (ipaCount >= 4 && preview.length < 6000)) return { slot: 2, reason: 'Nội dung (MUST/IPA)' };
+        if (/done_vocab|tu\s+vung\s+cu|da\s+hoc\s+o\s+unit/.test(low)) return { slot: 3, reason: 'Nội dung (DONE)' };
+        if (/word\s*form|give\s+the\s+correct\s+form\s+of\s+the\s+word|bang\s+tu\s+loai/.test(low) && file.size < 250000) return { slot: 4, reason: 'Nội dung (WordForm)' };
+        if (/ngu\s+phap|grammar\s+master|present\s+perfect|reported\s+speech|conditional|wish\s+clause/.test(low) && file.size < 350000) return { slot: 5, reason: 'Nội dung (Ngữ pháp)' };
+        if (/old\s+story|tom\s+tat\s+cot\s+truyen|an\s+interesting\s+story/.test(low)) return { slot: 6, reason: 'Nội dung (Old Story)' };
+        if (/phat\s+am|phonetics|primary\s+stress|underlined\s+part\s+differs/.test(low) && file.size < 300000) return { slot: 7, reason: 'Nội dung (Phát âm)' };
+      } catch (ePeek) {}
+    }
+    return { slot: 1, reason: 'Nguồn chính' };
+  }
+
+  function renderSmartInboxPreviewBar() {
+    const bar = document.getElementById('smartInboxPreviewBar');
+    if (!bar) return;
+    const list = smartInboxState[currentGrade] || [];
+    if (!list.length) { bar.style.display = 'none'; bar.innerHTML = ''; return; }
+    const slotOpts = [
+      [1, 'Ô1 Nguồn chính'], [2, 'Ô2 MUST (*)'], [3, 'Ô3 DONE cũ'],
+      [4, 'Ô4 WordForm'], [5, 'Ô5 Ngữ pháp'], [6, 'Ô6 Old Story'], [7, 'Ô7 Phát âm']
+    ];
+    const chips = list.map((it, idx) => {
+      const optsHtml = slotOpts.map(([v, lb]) => '<option value="' + v + '"' + (it.slot === v ? ' selected' : '') + '>' + lb + '</option>').join('');
+      return '<span class="smart-inbox-chip"><b>' + escCurHtml(it.name.slice(0, 26)) + '</b> <span style="font-size:10px;color:#059669;">(' + escCurHtml(it.reason) + ')</span> ' +
+        '<select class="smart-inbox-sel" onchange="reassignSmartInboxFile(' + idx + ', Number(this.value))">' + optsHtml + '</select></span>';
+    }).join('');
+    bar.style.display = 'block';
+    bar.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">' +
+      '<strong>🧠 Smart Inbox 2 Tầng (' + list.length + ' file — tự quét Tên + Nội dung, bấm mũi tên để đổi Ô nếu muốn):</strong>' +
+      '<button type="button" class="btn btn-dark btn-sm" style="padding:2px 7px;font-size:10px;" onclick="smartInboxState[currentGrade]=[];renderSmartInboxPreviewBar()">Ẩn thanh này</button>' +
+    '</div><div class="smart-inbox-chips">' + chips + '</div>';
+  }
+
+  async function reassignSmartInboxFile(itemIdx, newSlot) {
+    const list = smartInboxState[currentGrade] || [];
+    const item = list[itemIdx];
+    if (!item || !item.file || item.slot === newSlot) return;
+    const oldSlot = item.slot;
+    const ws = gradeWorkspaces[currentGrade];
+    if (oldSlot === 1 && ws && Array.isArray(ws.mainFiles)) {
+      ws.mainFiles = ws.mainFiles.filter(x => x.name !== item.name);
+      rebuildBatchPlanForWorkspace(ws);
+      renderOcrBatchPlan(ws);
+    } else if (oldSlot >= 2 && oldSlot <= 7) {
+      const taOld = document.getElementById('slotText_' + oldSlot);
+      if (taOld) taOld.value = '';
+      markSlotState(oldSlot);
+    }
+    item.slot = newSlot;
+    item.reason = 'Đổi tay';
+    await assignFileToSlot(item.file, newSlot);
+    saveCurrentDomToWorkspace(currentGrade);
+    renderGradeSelector();
+    renderSmartInboxPreviewBar();
+    showToast('🔀 Đã chuyển <b>' + escCurHtml(item.name) + '</b> sang <b>Ô ' + newSlot + '</b>!', 'info');
+  }
+
+  async function handleBulkFiles(list) {
     const arr = Array.from(list || []);
     if (!arr.length) return;
     const slotNames = { 1:'Ô1 Nguồn chính', 2:'Ô2 MUST', 3:'Ô3 DONE', 4:'Ô4 WordForm', 5:'Ô5 Ngữ pháp', 6:'Ô6 Old Story', 7:'Ô7 Phát âm' };
-    // Tìm file nguồn chính (Ô 1) để tự chuyển sang đúng Khối lớp + Unit TRƯỚC khi nạp cả 7 file vào kho của Khối đó
     const mainFile = arr.find(f => detectSlotFromFilename(f.name) === 1);
     if (mainFile) autoDetectGradeAndUnit(mainFile.name);
     else arr.forEach(f => autoDetectGradeAndUnit(f.name));
 
+    if (!smartInboxState[currentGrade]) smartInboxState[currentGrade] = [];
     const routedLog = [];
     for (const f of arr) {
-      const targetSlot = detectSlotFromFilename(f.name);
-      await assignFileToSlot(f, targetSlot);
-      routedLog.push(slotNames[targetSlot]);
+      const det = await detectSlotSmart2Tier(f);
+      await assignFileToSlot(f, det.slot);
+      const existsIdx = smartInboxState[currentGrade].findIndex(x => x.name === f.name && x.size === f.size);
+      const rec = { file: f, name: f.name, size: f.size, slot: det.slot, reason: det.reason };
+      if (existsIdx >= 0) smartInboxState[currentGrade][existsIdx] = rec;
+      else smartInboxState[currentGrade].push(rec);
+      routedLog.push(slotNames[det.slot]);
     }
     saveCurrentDomToWorkspace(currentGrade);
     renderGradeSelector();
     renderStickyParallelLanes();
-    showToast('⚡ [' + currentGrade + '] Đã tự phân bổ ' + arr.length + ' file vào kho riêng ' + currentGrade + ': ' + routedLog.join(' • '), 'success');
+    renderSmartInboxPreviewBar();
+    showToast('⚡ [' + currentGrade + '] Smart Inbox đã phân bổ ' + arr.length + ' file: ' + routedLog.join(' • '), 'success');
   }
 
 
@@ -2695,7 +3085,61 @@ async function handleBulkFiles(list) {
     const wsCur = gradeWorkspaces[currentGrade];
     if (card) card.classList.toggle('ready', (idx === 1 && (Boolean(selectedPdfFile) || Boolean(wsCur && wsCur.mainFiles && wsCur.mainFiles.length))) || Boolean(ta && ta.value.trim().length > 2));
   }
-async function parseDocxOrderedTextAndImages(arrayBuf) {
+async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
+    return new Promise((resolve) => {
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const origW = img.naturalWidth || img.width || 800;
+          const origH = img.naturalHeight || img.height || 1000;
+          const isSmallSign = Math.max(origW, origH) <= 400;
+          const maxSide = isSmallSign ? 420 : 1450;
+          let w = origW, h = origH;
+          if (Math.max(w, h) > maxSide) {
+            const sc = maxSide / Math.max(w, h);
+            w = Math.max(1, Math.round(w * sc));
+            h = Math.max(1, Math.round(h * sc));
+          }
+          const cv = document.createElement('canvas');
+          cv.width = w; cv.height = h;
+          const ctx = cv.getContext('2d', { willReadFrequently: Boolean(softWatermarkLift && !isSmallSign) });
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          if (softWatermarkLift && !isSmallSign) {
+            try {
+              const idata = ctx.getImageData(0, 0, w, h);
+              const d = idata.data;
+              for (let i = 0; i < d.length; i += 4) {
+                const lum = (d[i] * 77 + d[i + 1] * 150 + d[i + 2] * 29) >> 8;
+                let v = lum;
+                if (lum > 206) v = 255;
+                else if (lum > 175) v = Math.min(255, Math.round(175 + (lum - 175) * 2.55));
+                else if (lum < 145) v = Math.max(0, Math.round(lum * 0.88));
+                d[i] = v; d[i + 1] = v; d[i + 2] = v; d[i + 3] = 255;
+              }
+              ctx.putImageData(idata, 0, 0);
+            } catch (ePx) {}
+          }
+          const dataUrl = cv.toDataURL('image/jpeg', isSmallSign ? 0.85 : 0.80);
+          cv.width = 0; cv.height = 0;
+          URL.revokeObjectURL(url);
+          resolve({ base64: dataUrl.split(',')[1] || '', mimeType: 'image/jpeg', w: origW, h: origH, isSmallSign });
+        } catch (eCv) {
+          URL.revokeObjectURL(url);
+          blob.arrayBuffer().then(ab => resolve({ base64: bufferToBase64(ab), mimeType: blob.type || 'image/jpeg', w: 0, h: 0, isSmallSign: false }));
+        }
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        blob.arrayBuffer().then(ab => resolve({ base64: bufferToBase64(ab), mimeType: blob.type || 'image/jpeg', w: 0, h: 0, isSmallSign: false }));
+      };
+      img.src = url;
+    });
+  }
+
+  async function parseDocxOrderedTextAndImages(arrayBuf) {
     const zip = await JSZip.loadAsync(arrayBuf);
     const relsXml = await zip.files['word/_rels/document.xml.rels']?.async('text');
     const docXml = await zip.files['word/document.xml']?.async('text');
@@ -2712,32 +3156,57 @@ async function parseDocxOrderedTextAndImages(arrayBuf) {
     const seenPaths = new Set();
     let orderedText = '';
 
+    const extractRunTextWithUnderline = (rNode) => {
+      let rTxt = '';
+      let isUnder = false;
+      for (let i = 0; i < rNode.childNodes.length; i++) {
+        const ch = rNode.childNodes[i], ln = ch.localName || '';
+        if (ln === 'rPr') {
+          const uEls = ch.getElementsByTagNameNS('*', 'u');
+          if (uEls && uEls.length) {
+            const val = (uEls[0].getAttribute('w:val') || uEls[0].getAttribute('val') || 'single').toLowerCase();
+            if (val && val !== 'none') isUnder = true;
+          }
+        } else if (ln === 't') rTxt += ch.textContent || '';
+        else if (ln === 'tab') rTxt += '\t';
+        else if (ln === 'br') rTxt += '\n';
+        else if (ln === 'drawing' || ln === 'pict') {
+          const blips = ch.getElementsByTagNameNS('*', 'blip');
+          const idatas = ch.getElementsByTagNameNS('*', 'imagedata');
+          const allImgs = Array.from(blips || []).concat(Array.from(idatas || []));
+          allImgs.forEach(imgN => {
+            const rId = imgN.getAttribute('r:embed') || imgN.getAttribute('r:id') || imgN.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'embed') || imgN.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id');
+            const mPath = rId ? rIdToPath[rId] : '';
+            if (mPath && /\.(png|jpe?g|gif|bmp|webp)$/i.test(mPath)) {
+              const imgFileName = mPath.split('/').pop();
+              rTxt += '\n[[IMG_PLACEHOLDER:' + imgFileName + ']]\n';
+              if (!seenPaths.has(mPath)) { seenPaths.add(mPath); orderedMediaPaths.push(mPath); }
+            }
+          });
+        }
+      }
+      if (isUnder && rTxt.trim().length > 0 && rTxt.trim().length <= 28 && /[a-zA-Z]/.test(rTxt) && !rTxt.includes('[[IMG_PLACEHOLDER')) {
+        return '<u>' + rTxt + '</u>';
+      }
+      return rTxt;
+    };
+
     if (docXml) {
       const dom = new DOMParser().parseFromString(docXml, 'application/xml');
       const body = dom.getElementsByTagNameNS('*', 'body')[0] || dom.documentElement;
       const lines = [];
       const walkParagraph = (pNode) => {
         let pBuf = '';
-        const walkNodes = (node) => {
-          const ln = node.localName || '';
-          if (ln === 't') pBuf += node.textContent || '';
-          else if (ln === 'tab') pBuf += '\t';
-          else if (ln === 'br') pBuf += '\n';
-          else if (ln === 'blip' || ln === 'imagedata') {
-            const rId = node.getAttribute('r:embed') || node.getAttribute('r:id') || node.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'embed') || node.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id');
-            const mPath = rId ? rIdToPath[rId] : '';
-            if (mPath && /\.(png|jpe?g|gif|bmp|webp)$/i.test(mPath)) {
-              const imgFileName = mPath.split('/').pop();
-              pBuf += '\n[[IMG_PLACEHOLDER:' + imgFileName + ']]\n';
-              if (!seenPaths.has(mPath)) { seenPaths.add(mPath); orderedMediaPaths.push(mPath); }
-            }
+        for (let i = 0; i < pNode.childNodes.length; i++) {
+          const ch = pNode.childNodes[i], ln = ch.localName || '';
+          if (ln === 'r') pBuf += extractRunTextWithUnderline(ch);
+          else if (ln === 'hyperlink' || ln === 'smartTag' || ln === 'ins') {
+            Array.from(ch.getElementsByTagNameNS('*', 'r')).forEach(rn => { pBuf += extractRunTextWithUnderline(rn); });
           }
-          if (node.childNodes) {
-            for (let i = 0; i < node.childNodes.length; i++) walkNodes(node.childNodes[i]);
-          }
-        };
-        walkNodes(pNode);
-        const clean = pBuf.trim();
+        }
+        let clean = pBuf.replace(/<\/u><u>/g, '').trim();
+        const dupM = clean.match(/^([A-Z &]{6,26})\1$/);
+        if (dupM) clean = dupM[1].trim();
         if (clean) lines.push(clean);
       };
 
@@ -2751,8 +3220,8 @@ async function parseDocxOrderedTextAndImages(arrayBuf) {
             for (let r = 0; r < rows.length; r++) {
               const cells = Array.from(rows[r].getElementsByTagNameNS('*', 'tc')).map(tc => {
                 let cTxt = '';
-                Array.from(tc.getElementsByTagNameNS('*', 't')).forEach(t => { cTxt += t.textContent || ''; });
-                return cTxt.replace(/\s+/g, ' ').trim();
+                Array.from(tc.getElementsByTagNameNS('*', 'r')).forEach(rn => { cTxt += extractRunTextWithUnderline(rn); });
+                return cTxt.replace(/<\/u><u>/g, '').replace(/\s+/g, ' ').trim();
               });
               if (cells.some(Boolean)) lines.push('| ' + cells.join(' | ') + ' |');
             }
@@ -2763,7 +3232,6 @@ async function parseDocxOrderedTextAndImages(arrayBuf) {
       orderedText = lines.join('\n').trim();
     }
 
-    // Gom thêm bất kỳ ảnh nào chưa thấy trong XML theo thứ tự số tự nhiên (1, 2, 3... chứ không phải 1, 10, 2)
     const allMedia = Object.keys(zip.files).filter(p => /^word\/media\//i.test(p)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
     const vectorCnt = allMedia.filter(p => /\.(emf|wmf)$/i.test(p)).length;
     allMedia.filter(p => /\.(png|jpe?g|gif|bmp|webp)$/i.test(p)).forEach(p => {
@@ -2777,7 +3245,7 @@ async function parseDocxOrderedTextAndImages(arrayBuf) {
       if (u8.byteLength < 1000) continue;
       const ext = p.split('.').pop().toLowerCase();
       const mime = ext === 'png' ? 'image/png' : (ext === 'gif' ? 'image/gif' : (ext === 'webp' ? 'image/webp' : 'image/jpeg'));
-      images.push({ name: p.split('/').pop(), mimeType: mime, base64: bufferToBase64(u8.buffer) });
+      images.push({ name: p.split('/').pop(), mimeType: mime, sizeBytes: u8.byteLength, blob: new Blob([u8], { type: mime }) });
     }
     return { text: orderedText, images, vectorCnt };
   }
@@ -2859,13 +3327,42 @@ async function parseDocxOrderedTextAndImages(arrayBuf) {
               entry: entry
             });
           }
+        } else if (entry.kind === 'docx') {
+          const imgs = entry.docxImages || [];
+          const docxImgsPerBatch = 6;
+          if (imgs.length > 0) {
+            for (let s = 0; s < imgs.length; s += docxImgsPerBatch) {
+              const sliceImgs = imgs.slice(s, s + docxImgsPerBatch);
+              const isLast = (s + docxImgsPerBatch >= imgs.length);
+              plan.push({
+                batchIndex: batchNo++,
+                kind: 'docx_img_batch',
+                sourceLabel: entry.name,
+                pageRangeLabel: 'Anh' + (s + 1) + '-' + (s + sliceImgs.length) + (isLast && entry.text ? '+Text' : ''),
+                pageCount: sliceImgs.length + (isLast && entry.text ? 1 : 0),
+                imgOffset: s,
+                sliceImages: sliceImgs,
+                includeDocText: Boolean(isLast && entry.text && entry.text.trim().length > 20),
+                entry: entry
+              });
+            }
+          } else {
+            plan.push({
+              batchIndex: batchNo++,
+              kind: 'docx',
+              sourceLabel: entry.name,
+              pageRangeLabel: 'DOCX-Text',
+              pageCount: 1,
+              entry: entry
+            });
+          }
         } else {
           plan.push({
             batchIndex: batchNo++,
             kind: entry.kind,
             sourceLabel: entry.name,
-            pageRangeLabel: entry.kind === 'docx' ? ('DOCX+' + (entry.docxImages?.length || 0) + 'Anh') : 'Text',
-            pageCount: Math.max(1, (entry.docxImages?.length || 0) + 1),
+            pageRangeLabel: 'Text',
+            pageCount: 1,
             entry: entry
           });
         }
@@ -3536,7 +4033,7 @@ async function parseDocxOrderedTextAndImages(arrayBuf) {
   }
 
   async function runVisionMicroBatchesV3(task, jobKey, batchIndex, visionTasks, onStepProgress) {
-    const microSize = 3;
+    const microSize = 2;
     const totalMicro = Math.ceil(visionTasks.length / microSize);
     const outMap = {};
 
@@ -3575,18 +4072,29 @@ async function parseDocxOrderedTextAndImages(arrayBuf) {
           pages: payloadPages,
           preferredModel: getSelectedTaskModel('ocr'),
           apiKeys: keysPayload
-        }, 80000);
+        }, 32000);
         if (resp?.status !== 'success') throw new Error(resp?.message || 'Lỗi micro-batch OCR');
         const resArr = resp.results || [];
         resArr.forEach(r => {
           if (typeof r.usedKeyIndex === 'number') {
+            if (apiKeysState[r.usedKeyIndex]) apiKeysState[r.usedKeyIndex].lastUsedAt = Date.now();
             recordOcrKeyMetric(r.usedKeyIndex, Boolean(r.ok), r.modelVersion || '');
-            if (r.ok && r.modelVersion && !/drive-ocr/i.test(r.modelVersion)) {
-              syncHealedKeyFromServer(r.usedKeyIndex, r.modelVersion, r.usedEndpoint || '');
-            } else if (!r.ok) {
-              markApiKeyCooldown(r.usedKeyIndex, 60);
-            }
+            if (!r.ok) markApiKeyCooldown(r.usedKeyIndex, 60);
           }
+          recordBlackboxEvent({
+            job: jobKey,
+            stage: 'OCR_VISION',
+            step: 'Mẻ ' + batchIndex + ' • ' + (r.label || ('Tr ' + r.pageIndex)),
+            keyIdx: (typeof r.usedKeyIndex === 'number') ? r.usedKeyIndex : -1,
+            vendor: r.usedEndpoint === 'groq' ? 'groq' : 'gemini',
+            reqModel: getSelectedTaskModel('ocr') || 'Auto-Lite',
+            actualModel: r.modelVersion || '',
+            status: r.ok ? 'ok' : 'err',
+            code: Number(r.httpCode || (r.ok ? 200 : 0)),
+            latencyMs: Number(r.latencyMs || resp.latencyMs || 0),
+            chars: String(r.text || '').length,
+            note: r.ok ? ((r.hasUnderline ? '<u>✓ ' : '') + (r.hasTable ? 'Table✓' : 'OK')) : String(r.error || 'Lỗi OCR').slice(0, 120)
+          });
         });
         return resArr;
       } finally {
@@ -3891,38 +4399,78 @@ async function parseDocxOrderedTextAndImages(arrayBuf) {
             delete pg.subKeys;
           }
 
-        } else if (batch.kind === 'docx' || batch.kind === 'txt') {
+        } else if (batch.kind === 'docx_img_batch') {
           const entry = batch.entry;
-          let fullDocTxt = String(entry.text || task.slotTexts[1] || '').trim();
-          const imgs = (entry.docxImages && entry.docxImages.length) ? entry.docxImages : [];
-          if (task.forceOcr && imgs.length > 0) {
-            const vq = imgs.map((im, i) => ({
-              key: 'DX_' + i, pageIndex: globalPageCounter + 1, sourceFile: entry.name,
-              label: im.name || ('Anh_' + (i + 1)), base64: im.base64
-            }));
+          const sliceImgs = batch.sliceImages || [];
+          const baseOffset = Number(batch.imgOffset || 0);
+          if (sliceImgs.length > 0) {
+            ws.localMsg = '🧼 Mẻ ' + bNum + '/' + totalBatches + ' • Đang nén JPEG & tẩy watermark xám (' + sliceImgs.length + ' ảnh)...';
+            renderStickyParallelLanes();
+            const vq = [];
+            for (let i = 0; i < sliceImgs.length; i++) {
+              const im = sliceImgs[i];
+              const proc = im.blob ? (await preprocessBlobForVisionOcrV5(im.blob, true)) : { base64: im.base64 || '', mimeType: 'image/jpeg', isSmallSign: false };
+              vq.push({
+                key: 'DXB_' + i,
+                pageIndex: baseOffset + i + 1,
+                sourceFile: entry.name,
+                label: (im.name || ('Anh_' + (baseOffset + i + 1))) + (proc.isSmallSign ? ' [Biển báo nhỏ]' : ''),
+                mimeType: proc.mimeType || 'image/jpeg',
+                base64: proc.base64,
+                isSmallSign: proc.isSmallSign
+              });
+            }
             const vRes = await runVisionMicroBatchesV3(task, jobKey, bNum, vq, (curM, totM) => {
-              ws.localMsg = '📝 Mẻ ' + bNum + '/' + totalBatches + ' • OCR ảnh trong DOCX lượt ' + curM + '/' + totM + '...';
+              ws.localMsg = '⚡ Mẻ ' + bNum + '/' + totalBatches + ' • OCR ảnh DOCX lượt ' + curM + '/' + totM + ' (Lite Vision)...';
               if (titleEl && currentGrade === task.gradeCode) titleEl.innerText = '[' + jobKey + '] ' + ws.localMsg;
               renderStickyParallelLanes();
             });
-            const extraBlocks = [];
-            imgs.forEach((im, i) => {
-              const r = vRes['DX_' + i];
-              if (!r || !r.text) return;
-              const ph = '[[IMG_PLACEHOLDER:' + im.name + ']]';
-              const blk = '\n=== [OCR HÌNH ẢNH: ' + im.name + '] ===\n' + r.text + '\n';
-              if (fullDocTxt.includes(ph)) fullDocTxt = fullDocTxt.replace(ph, blk);
-              else extraBlocks.push(blk);
+            vq.forEach((item, i) => {
+              const r = vRes[item.key] || {};
+              globalPageCounter++;
+              batchPages.push({
+                pageIndex: globalPageCounter,
+                sourceFile: entry.name,
+                localPage: baseOffset + i + 1,
+                mode: 'vision',
+                triageReason: item.isSmallSign ? 'Ảnh biển báo/thông báo nhỏ (≤400px)' : 'Ảnh scan trong DOCX (đã tẩy watermark xám)',
+                text: String(r.text || '').trim(),
+                modelVersion: r.modelVersion || 'vision-lite',
+                confidence: Number(r.confidence || (r.ok ? 94 : 0)),
+                truncated: Boolean(r.truncated),
+                hasUnderline: /<u>[^<]+<\/u>/i.test(r.text || ''),
+                hasTable: /\|[^|\n]+\|/.test(r.text || '')
+              });
             });
-            if (extraBlocks.length) fullDocTxt += '\n' + extraBlocks.join('\n');
           }
+          if (batch.includeDocText) {
+            const cleanDocText = String(entry.text || '').replace(/\[\[IMG_PLACEHOLDER:[^\]]+\]\]/g, '').replace(/\n{3,}/g, '\n\n').trim();
+            if (cleanDocText.length > 15) {
+              globalPageCounter++;
+              batchPages.push({
+                pageIndex: globalPageCounter,
+                sourceFile: entry.name,
+                localPage: globalPageCounter,
+                mode: 'digital',
+                triageReason: 'Văn bản gốc DOCX (đã giữ gạch chân <u> & bảng)',
+                text: cleanDocText,
+                modelVersion: 'docx-xml-u-v5',
+                confidence: 99,
+                truncated: false,
+                hasUnderline: /<u>[^<]+<\/u>/i.test(cleanDocText),
+                hasTable: /\|[^|\n]+\|/.test(cleanDocText)
+              });
+            }
+          }
+        } else if (batch.kind === 'docx' || batch.kind === 'txt') {
+          const entry = batch.entry;
+          const fullDocTxt = String(entry.text || task.slotTexts[1] || '').replace(/\[\[IMG_PLACEHOLDER:[^\]]+\]\]/g, '').trim();
           globalPageCounter++;
           batchPages.push({
             pageIndex: globalPageCounter, sourceFile: entry.name, localPage: 1,
-            mode: (task.forceOcr && imgs.length) ? 'vision' : 'digital',
-            triageReason: imgs.length ? ('DOCX + ' + imgs.length + ' ảnh nhúng') : 'Văn bản sạch',
-            text: fullDocTxt, modelVersion: imgs.length ? 'docx+vision-v3' : 'docx-text',
-            confidence: 96, truncated: false,
+            mode: 'digital', triageReason: 'Văn bản sạch DOCX/TXT',
+            text: fullDocTxt, modelVersion: 'docx-xml-u-v5',
+            confidence: 99, truncated: false,
             hasUnderline: /<u>[^<]+<\/u>/i.test(fullDocTxt),
             hasTable: /\|[^|\n]+\|/.test(fullDocTxt)
           });
@@ -3963,7 +4511,7 @@ async function parseDocxOrderedTextAndImages(arrayBuf) {
       const secTotal = Math.max(1, Math.round((Date.now() - t0Job) / 1000));
       ws.localPhase = 'ocr_done';
       ws.localPct = 38;
-      ws.localMsg = '✅ Xong ' + totalBatches + ' mẻ OCR 3 Tầng (' + secTotal + 's)! Acc NLM đang nhận việc...';
+      ws.localMsg = '✅ Xong ' + totalBatches + ' mẻ OCR 3 Tầng (' + secTotal + 's)! Đã làm sạch watermark & sẵn sàng chạy AI...';
       if (titleEl) titleEl.innerText = '🎉 [' + jobKey + '] Xong OCR 3 Tầng trong ' + secTotal + 's! (Bấm 🔎 Mở Bàn So Sánh để đối chiếu từng trang)';
       showToast('🚀 [' + jobKey + '] OCR 3 Tầng xong 100% (' + totalBatches + ' mẻ • ' + secTotal + 's' + (suspectPagesTotal ? (' • ⚠️ ' + suspectPagesTotal + ' trang nghi ngờ') : '') + ')!', 'success');
       await fetchDashboardSnapshot();
@@ -4570,12 +5118,19 @@ function renderJobsTable() {
         '<span class="ms-pill ' + (wordDone ? 'done' : '') + '">Word' + (wordDone ? '✓' : '') + '</span>' +
       '</div>';
 
-      const nlmLink = j.notebookUrl ? (' <a href="' + j.notebookUrl + '" target="_blank" style="color:#a78bfa;font-size:11px;">🔗NLM</a>') : '';
-      const driveLink = j.unitFolderUrl ? (' <a href="' + j.unitFolderUrl + '" target="_blank" style="color:#38bdf8;">📂</a>') : '';
+      const fu = j.folderUrls || {};
+      const fLinks = [];
+      if (fu.raw0A) fLinks.push('<a class="drv-mini-btn" href="' + fu.raw0A + '" target="_blank" title="Mở ngăn 0A_RAW_INPUTS">0A</a>');
+      if (fu.ready0B || j.ready0BUrl) fLinks.push('<a class="drv-mini-btn" href="' + (fu.ready0B || j.ready0BUrl) + '" target="_blank" title="Mở ngăn 0B_OCR_READY (chứa các mẻ OCR)">0B</a>');
+      if (fu.cand1A) fLinks.push('<a class="drv-mini-btn" href="' + fu.cand1A + '" target="_blank" title="Mở ngăn 1A_RAW_CANDIDATES">1A</a>');
+      if (fu.lock1B) fLinks.push('<a class="drv-mini-btn" href="' + fu.lock1B + '" target="_blank" title="Mở ngăn 1B_APPROVED_LOCKED">1B</a>');
+      if (fu.out2A) fLinks.push('<a class="drv-mini-btn" href="' + fu.out2A + '" target="_blank" title="Mở ngăn 2A_PARTS_OUTPUTS">2A</a>');
+      if (fu.word2B) fLinks.push('<a class="drv-mini-btn" href="' + fu.word2B + '" target="_blank" title="Mở ngăn 2B_FINAL_WORD_EXPORT">2B</a>');
+      const driveLink = j.unitFolderUrl ? (' <a href="' + j.unitFolderUrl + '" target="_blank" style="color:#38bdf8;" title="Mở thư mục gốc của bài này trên Drive">📂</a>') : '';
       const canCurate = Boolean(wfDone || vocDone || prDone || lockDone);
 
       return '<tr>' +
-        '<td><strong style="color:#fde047;">' + j.jobKey + '</strong>' + driveLink + nlmLink + '<div style="font-size:10.5px;color:#34d399;">' + (j.targetCeiling||'') + '</div></td>' +
+        '<td><strong style="color:#fde047;">' + j.jobKey + '</strong>' + driveLink + '<div style="font-size:10.5px;color:#34d399;">' + (j.targetCeiling||'') + '</div>' + (fLinks.length ? ('<div class="drv-mini-links">' + fLinks.join('') + '</div>') : '') + '</td>' +
         '<td style="font-size:11px;"><span style="color:#6ee7b7;font-weight:700;">⚡ Gemini AI</span></td>' +
         '<td>' + milestones + '</td>' +
         '<td style="font-size:11.5px;">' + (j.checkpointDetail || '') + '</td>' +
@@ -6692,45 +7247,58 @@ function dedupCrossAndSortAllBoxes() {
     const indexed = apiKeysState.map((k, idx) => ({ ...k, uiIndex: idx }));
     if (!indexed.length) return [];
     const isVisionOcr = /^OCR3_|^RESCAN_/i.test(String(excludeTaskId || ''));
-    const eligible = isVisionOcr ? indexed.filter(k => k.vendor !== 'groq' && !k.key.startsWith('gsk_')) : indexed;
+    const eligible = indexed.filter(k => {
+      if (k.status === 'no_free') return false;
+      const isGroq = k.vendor === 'groq' || k.key.startsWith('gsk_');
+      if (isVisionOcr && isGroq) return Boolean(k.groqVisionModel);
+      return true;
+    });
     if (!eligible.length) return [];
-    const usableOnly = eligible.filter(k => k.status !== 'no_free');
-    const alivePool = usableOnly.filter(k => k.status === 'ok' || k.status === 'idle');
-    const basePool = alivePool.length ? alivePool : (usableOnly.length ? usableOnly : eligible);
+    const alivePool = eligible.filter(k => k.status === 'ok' || k.status === 'idle');
+    const basePool = alivePool.length ? alivePool : eligible;
 
-    const laneTag = preferredLane || (/^OCR3_|^RESCAN_/i.test(String(excludeTaskId || '')) ? 'ocr' : (/^REV_|#P|#IMG_/i.test(String(excludeTaskId || '')) ? 'compose' : ''));
-    const laneMatched = laneTag ? basePool.filter(k => k.lane === laneTag) : [];
-    const laneAuto = basePool.filter(k => !k.lane || k.lane === 'auto');
-    const laneRest = basePool.filter(k => k.lane && k.lane !== 'auto' && k.lane !== laneTag);
-    const pool = laneMatched.length ? laneMatched.concat(laneAuto, laneRest) : basePool;
-
+    const laneTag = preferredLane || (isVisionOcr ? 'ocr' : (/^REV_|#P|#IMG_/i.test(String(excludeTaskId || '')) ? 'compose' : ''));
     const busySet = new Set();
     Object.keys(activeRunningKeysMap).forEach(tid => {
       if (tid !== excludeTaskId && activeRunningKeysMap[tid]) busySet.add(activeRunningKeysMap[tid].keyIdx);
     });
-    const startIdx = (s5GlobalKeyCursor + (retryOffset || 0)) % pool.length;
-    let chosenPos = -1;
-    for (let s = 0; s < pool.length; s++) {
-      const pos = (startIdx + s) % pool.length;
-      if (!busySet.has(pool[pos].uiIndex) && !isApiKeyInCooldown(pool[pos].uiIndex)) { chosenPos = pos; break; }
-    }
-    if (chosenPos === -1) {
-      for (let s = 0; s < pool.length; s++) {
-        const pos = (startIdx + s) % pool.length;
-        if (!isApiKeyInCooldown(pool[pos].uiIndex)) { chosenPos = pos; break; }
+
+    const scoreKey = (k) => {
+      let s = 0;
+      if (isApiKeyInCooldown(k.uiIndex)) s -= 10000;
+      if (busySet.has(k.uiIndex)) s -= 2000;
+      if (k.status === 'ok') s += 500;
+      if (laneTag && k.lane === laneTag) s += 200;
+      else if (!k.lane || k.lane === 'auto') s += 100;
+      const isGroq = k.vendor === 'groq' || k.key.startsWith('gsk_');
+      if (isVisionOcr) {
+        const tiers = pickTierModelsFromMatrix(k.matrix);
+        if (!isGroq && /lite/i.test(tiers.ocrModel || k.ocrModel || '')) s += 300;
+        if (isGroq) s -= 120;
       }
-    }
-    if (chosenPos === -1) chosenPos = startIdx;
-    s5GlobalKeyCursor = (chosenPos + 1) % pool.length;
+      const ageSec = Math.min(300, Math.floor((Date.now() - Number(k.lastUsedAt || 0)) / 1000));
+      s += ageSec;
+      return s;
+    };
+
+    const sorted = basePool.slice().sort((a, b) => scoreKey(b) - scoreKey(a));
+    const shift = Number(retryOffset || 0) % sorted.length;
     const rotated = [];
-    for (let s = 0; s < pool.length; s++) {
-      const k = pool[(chosenPos + s) % pool.length];
-      rotated.push({ key:k.key, uiIndex:k.uiIndex, pinFirst:(s === 0), fastModel:k.fastModel||'', deepModel:k.deepModel||'', endpointType:k.endpointType||'' });
+    for (let s = 0; s < sorted.length; s++) {
+      const k = sorted[(shift + s) % sorted.length];
+      const tiers = pickTierModelsFromMatrix(k.matrix);
+      rotated.push({
+        key: k.key,
+        uiIndex: k.uiIndex,
+        pinFirst: (s === 0),
+        ocrModel: tiers.ocrModel || k.ocrModel || '',
+        fastModel: tiers.fastModel || k.fastModel || '',
+        deepModel: tiers.deepModel || k.deepModel || '',
+        groqVisionModel: k.groqVisionModel || '',
+        endpointType: k.endpointType || ''
+      });
     }
-    const head = rotated.slice(0, 1);
-    const tailHealthy = rotated.slice(1).filter(k => !isApiKeyInCooldown(k.uiIndex));
-    const tailCooled = rotated.slice(1).filter(k => isApiKeyInCooldown(k.uiIndex));
-    return head.concat(tailHealthy, tailCooled);
+    return rotated;
   }
   async function runStage5SinglePartUI(partNum, forcedJobKey, maxRetries) {
     const myJobKey = forcedJobKey || stage5JobKey;
@@ -6778,6 +7346,7 @@ function dedupCrossAndSortAllBoxes() {
         const res = await callBackendWithTimeout({
           action:'runStage5SinglePart', jobKey:myJobKey, partNum,
           preferredModel: getSelectedTaskModel('stage5'),
+          strictOriginal: getStrictOriginalPref(),
           apiKeys:keys, forceFastFallback: attempt >= 2
         }, timeoutMs);
         if (res?.status !== 'success') throw new Error(res?.message || ('Lỗi Part ' + partNum));
@@ -6849,8 +7418,13 @@ function dedupCrossAndSortAllBoxes() {
     syncGlobalRunningFlag();
     if (stage5JobKey === myJobKey) renderStage5LivePanel(sess);
     appendStage5LogForJob(myJobKey, '🚀 KHỞI CHẠY ĐỘC LẬP PART 1 ➔ 10 cho [' + myJobKey + '] (Tự chọn Key rảnh & Auto-Retry)...', '#fde047');
+    const scopeParts = getSelectedScopePartsList();
+    const targetParts = (scopeParts.length > 0 && scopeParts.length < 10) ? scopeParts : [1,2,3,4,5,6,7,8,9,10];
+    if (targetParts.length < 10) {
+      appendStage5LogForJob(myJobKey, '🎯 Đang chạy theo Phạm vi Lẻ đã chọn: Part [' + targetParts.join(', ') + ']...', '#38bdf8');
+    }
     let okAll = true;
-    for (let p = 1; p <= 10; p++) {
+    for (const p of targetParts) {
       if (sess.stopRequested) break;
       if (!forceOverwrite && sess.partsData[p] && sess.partsData[p].trim().length > 100) {
         appendStage5LogForJob(myJobKey, '⏭️ Bỏ qua Part ' + p + ' (đã có Checkpoint 2A).', '#94a3b8');
@@ -7554,6 +8128,7 @@ function dedupCrossAndSortAllBoxes() {
         linkedJobKey: document.getElementById('revLinkedJobSelect')?.value || '',
         inlineSourceText: document.getElementById('revInlineSourceBox')?.value || '',
         extraInstruction: document.getElementById('revExtraInstructionInput')?.value || '',
+        strictOriginal: getStrictOriginalPref(),
         driveFolderUrl: cleanDriveFolderUrlInput(document.getElementById('driveFolderUrlInput')?.value || ''),
         preferredModel: getSelectedTaskModel('review'),
         apiKeys: keys
@@ -7694,35 +8269,39 @@ function dedupCrossAndSortAllBoxes() {
 
     if (!apiKeysState.length) {
       sumEl.innerHTML = '<span style="color:#fde047;">🔑 Chưa nạp API Key</span>';
-      scrollEl.innerHTML = '<span style="color:#94a3b8;font-size:10.5px;">Bấm <b>➕ Gmail+Key</b> bên phải để dán 1 phát cả dàn Gemini (AQ./AIza) + Groq (gsk_).</span>';
+      scrollEl.innerHTML = '<span style="color:#94a3b8;font-size:10.5px;">Bấm <b>➕ Gmail+Key</b> bên phải để dán hỗn hợp Gemini (AQ./AIza) + Groq (gsk_).</span>';
       return;
     }
 
-    let okCnt = 0, busyCnt = 0, rpmCnt = 0, rpdCnt = 0, s503Cnt = 0, errCnt = 0;
-    const chipsHtml = apiKeysState.map((it, i) => {
+    let okGem = 0, okGroq = 0, busyCnt = 0, rpmCnt = 0, rpdCnt = 0, s503Cnt = 0, errCnt = 0;
+    const dotsHtml = apiKeysState.map((it, i) => {
       const st = getKeyAggregateStatus(it, i);
-      if (st.cls === 'ok') okCnt++;
-      else if (st.cls === 'busy') { busyCnt++; okCnt++; }
+      const isGroq = (it.vendor === 'groq' || it.key.startsWith('gsk_'));
+      if (st.cls === 'ok') { if (isGroq) okGroq++; else okGem++; }
+      else if (st.cls === 'busy') { busyCnt++; if (isGroq) okGroq++; else okGem++; }
       else if (st.cls === 'rpm') rpmCnt++;
       else if (st.cls === 'rpd') rpdCnt++;
       else if (st.cls === 's503') s503Cnt++;
       else if (st.cls === 'err') errCnt++;
-      const isGroq = (it.vendor === 'groq' || it.key.startsWith('gsk_'));
-      const shortName = it.gmail ? it.gmail.split('@')[0].slice(0, 10) : (isGroq ? ('Groq#' + (i + 1)) : ('Key#' + (i + 1)));
-      const tip = '#' + (i + 1) + ' [' + (isGroq ? 'GROQ' : (it.endpointType || 'GEMINI')) + '] ' + (it.gmail || 'Chưa gắn Gmail') + ' (' + it.masked + ') • ' + st.label + (it.fastModel ? (' • ' + it.fastModel) : '');
-      return '<span class="tk-chip ' + st.cls + '" title="' + escCurHtml(tip) + '" onclick="openAiKeyHubModal(\'matrix\')">' +
-        st.dot + ' #' + (i + 1) + (isGroq ? ' [G]' : '') + ' ' + escCurHtml(shortName) + ' <span style="opacity:0.85;">' + escCurHtml(st.short) + '</span></span>';
+      const tip = '#' + (i + 1) + ' [' + (isGroq ? 'GROQ' : 'GEMINI') + '] ' + (it.gmail || it.masked) + ' • ' + st.label +
+        (it.ocrModel ? (' • OCR: ' + it.ocrModel) : '') +
+        (it.deepModel ? (' • Deep: ' + it.deepModel) : '') +
+        (it.groqModel ? (' • Text: ' + it.groqModel) : '') +
+        (it.groqVisionModel ? (' • Vis: ' + it.groqVisionModel) : '');
+      return '<span class="tk-dot ' + st.cls + (isGroq ? ' groq' : '') + '" title="' + escCurHtml(tip) + '" onclick="openAiKeyHubModal(\'matrix\')">' + (isGroq ? 'G' : '') + '</span>';
     }).join('');
 
-    const partsSum = ['<span style="color:#6ee7b7;">✅ ' + okCnt + '/' + apiKeysState.length + ' Sống</span>'];
-    if (busyCnt) partsSum.push('<span style="color:#fde047;">🔥 ' + busyCnt + '</span>');
-    if (rpmCnt) partsSum.push('<span style="color:#fde047;">🟡 ' + rpmCnt + ' RPM</span>');
-    if (rpdCnt) partsSum.push('<span style="color:#fca5a5;">🔴 ' + rpdCnt + ' RPD</span>');
-    if (s503Cnt) partsSum.push('<span style="color:#fdba74;">🟠 ' + s503Cnt + ' 503</span>');
-    if (errCnt) partsSum.push('<span style="color:#fca5a5;">❌ ' + errCnt + '</span>');
+    const totalOk = okGem + okGroq;
+    const partsSum = ['<span style="color:#6ee7b7;">● ' + totalOk + '/' + apiKeysState.length + '</span>'];
+    if (okGroq) partsSum.push('<span style="color:#22d3ee;">⚡' + okGroq + 'G</span>');
+    if (busyCnt) partsSum.push('<span style="color:#fde047;">🔥' + busyCnt + '</span>');
+    if (rpmCnt) partsSum.push('<span style="color:#fde047;">🟡' + rpmCnt + '</span>');
+    if (rpdCnt) partsSum.push('<span style="color:#fca5a5;">🔴' + rpdCnt + '</span>');
+    if (s503Cnt) partsSum.push('<span style="color:#fdba74;">🟠' + s503Cnt + '</span>');
+    if (errCnt) partsSum.push('<span style="color:#f87171;">✕' + errCnt + '</span>');
 
-    sumEl.innerHTML = '🔑 ' + partsSum.join(' • ');
-    scrollEl.innerHTML = chipsHtml;
+    sumEl.innerHTML = partsSum.join(' ');
+    scrollEl.innerHTML = '<div class="tk-dot-wrap">' + dotsHtml + '</div>';
   }
 
   function toggleTopLiveKeyStrip(forceHide) {
@@ -8131,9 +8710,11 @@ function dedupCrossAndSortAllBoxes() {
       it.liveCount = Number(r.liveCount || 0);
       it.latencyMs = Number(r.latencyMs || 0);
       if (r.liveCount > 0) {
+        const tiers = pickTierModelsFromMatrix(it.matrix);
         it.status = 'ok';
-        it.fastModel = r.bestFastModel || it.fastModel;
-        it.deepModel = r.bestDeepModel || it.deepModel || it.fastModel;
+        it.ocrModel = tiers.ocrModel || r.bestFastModel || it.ocrModel || '';
+        it.fastModel = tiers.fastModel || r.bestFastModel || it.fastModel;
+        it.deepModel = tiers.deepModel || r.bestDeepModel || it.deepModel || it.fastModel;
         it.endpointType = r.bestEndpoint || it.endpointType;
         it.shortErr = '';
       } else {
@@ -8158,6 +8739,7 @@ function dedupCrossAndSortAllBoxes() {
       it.vendor = 'groq';
       it.keyType = 'GROQ';
       it.groqModel = r.groqModel || '';
+      it.groqVisionModel = r.groqVisionModel || '';
       it.groqCell = r.groqCell || null;
       it.liveCount = Number(r.liveCount || 0);
       it.latencyMs = Number(r.latencyMs || 0);
@@ -8252,7 +8834,16 @@ function dedupCrossAndSortAllBoxes() {
         if (t.key === 'ocr' && o.isGemma) return;
         opts.push('<option value="' + escCurHtml(o.val) + '"' + (cur === o.val ? ' selected' : '') + '>' + escCurHtml(o.text) + '</option>');
       });
-      if (t.allowGroq && groqOptions.length) {
+      if (t.key === 'ocr') {
+        const groqVisSet = new Set();
+        groqList.forEach(k => {
+          if (k.groqVisionModel && !groqVisSet.has(k.groqVisionModel)) {
+            groqVisSet.add(k.groqVisionModel);
+            const vVal = 'groq:' + k.groqVisionModel;
+            opts.push('<option value="' + escCurHtml(vVal) + '"' + (cur === vVal ? ' selected' : '') + '>⚡ GROQ Vision: ' + escCurHtml(k.groqVisionModel) + '</option>');
+          }
+        });
+      } else if (t.allowGroq && groqOptions.length) {
         groqOptions.forEach(o => {
           opts.push('<option value="' + escCurHtml(o.val) + '"' + (cur === o.val ? ' selected' : '') + '>' + escCurHtml(o.text) + '</option>');
         });
@@ -8413,6 +9004,8 @@ function dedupCrossAndSortAllBoxes() {
       const d = JSON.parse(tL || '{}');
       const avail = (d.data || []).map(m => m.id).filter(id => id && !/whisper|guard|tts|audio|safeguard/i.test(id));
       const chosen = pref.find(p => avail.includes(p)) || avail[0] || 'llama-3.3-70b-versatile';
+      const visPref = ['meta-llama/llama-4-scout-17b-16e-instruct', 'meta-llama/llama-4-maverick-17b-128e-instruct'];
+      const chosenVis = visPref.find(p => avail.includes(p)) || avail.find(id => /llama-4|vision/i.test(id)) || '';
       const t1 = Date.now();
       const rP = await fetch('https://api.groq.com/openai/v1/chat/completions', {
         method: 'POST',
@@ -8425,7 +9018,7 @@ function dedupCrossAndSortAllBoxes() {
         uiIndex: idx, vendor: 'groq',
         liveCount: cell.status === 'ok' ? 1 : 0, totalModels: 1,
         bestFastModel: cell.status === 'ok' ? chosen : '', bestDeepModel: cell.status === 'ok' ? chosen : '',
-        bestEndpoint: 'groq', latencyMs: cell.latencyMs, groqModel: chosen, groqCell: cell
+        bestEndpoint: 'groq', latencyMs: cell.latencyMs, groqModel: chosen, groqVisionModel: cell.status === 'ok' ? chosenVis : '', groqCell: cell
       };
     } catch (e) {
       return { uiIndex: idx, vendor: 'groq', liveCount: 0, totalModels: 1, bestFastModel: '', bestDeepModel: '', bestEndpoint: 'groq', latencyMs: Date.now() - t0, groqModel: 'groq', groqCell: { status: 'err', code: 0, label: 'Mạng', endpoint: 'groq', latencyMs: 0, err: e.message } };
@@ -8715,6 +9308,425 @@ function dedupCrossAndSortAllBoxes() {
       renderApiKeyChips();
     }
   }
+
+  // =========================================================================================
+  // 10. BLACKBOX TELEMETRY LOG V5.0 (INDEXEDDB — 5.000 EVENTS + THỐNG KÊ TỪNG GMAIL + CSV/TXT)
+  // =========================================================================================
+  const BB_DB_NAME = 'ELT_V5_BlackboxTelemetryDB';
+  const BB_STORE_NAME = 'events';
+  const BB_MAX_EVENTS = 5000;
+  let bbEventsCache = [];
+  let bbDbPromise = null;
+  let bbActiveTab = 'stats';
+
+  function openBlackboxDb() {
+    if (bbDbPromise) return bbDbPromise;
+    bbDbPromise = new Promise((resolve) => {
+      if (!window.indexedDB) return resolve(null);
+      try {
+        const req = indexedDB.open(BB_DB_NAME, 1);
+        req.onupgradeneeded = (ev) => {
+          const db = ev.target.result;
+          if (!db.objectStoreNames.contains(BB_STORE_NAME)) {
+            db.createObjectStore(BB_STORE_NAME, { keyPath: 'id', autoIncrement: true });
+          }
+        };
+        req.onsuccess = (ev) => resolve(ev.target.result);
+        req.onerror = () => resolve(null);
+      } catch (e) { resolve(null); }
+    });
+    return bbDbPromise;
+  }
+
+  async function loadBlackboxEventsFromDb() {
+    const db = await openBlackboxDb();
+    if (!db) return;
+    try {
+      const tx = db.transaction(BB_STORE_NAME, 'readonly');
+      const req = tx.objectStore(BB_STORE_NAME).getAll();
+      req.onsuccess = () => {
+        const all = Array.isArray(req.result) ? req.result : [];
+        bbEventsCache = all.slice(-BB_MAX_EVENTS);
+        updateBlackboxCountersUI();
+      };
+    } catch (e) {}
+  }
+
+  function updateBlackboxCountersUI() {
+    const c = String(bbEventsCache.length);
+    const tEl = document.getElementById('topTelemetryCount');
+    if (tEl) tEl.innerText = c;
+    const bEl = document.getElementById('bbEventsTotalBadge');
+    if (bEl) bEl.innerText = c;
+  }
+
+  function recordBlackboxEvent(ev) {
+    const kIdx = (typeof ev.keyIdx === 'number') ? ev.keyIdx : -1;
+    const kObj = (kIdx >= 0 && apiKeysState[kIdx]) ? apiKeysState[kIdx] : null;
+    const rec = {
+      ts: Date.now(),
+      timeVN: new Date().toLocaleString('vi-VN', { hour12: false }),
+      job: String(ev.job || '-').slice(0, 32),
+      stage: String(ev.stage || 'APP').slice(0, 32),
+      step: String(ev.step || '-').slice(0, 60),
+      keyIdx: kIdx,
+      gmail: kObj ? (kObj.gmail || kObj.masked) : (ev.gmail || 'Hệ thống'),
+      vendor: ev.vendor || (kObj ? (kObj.vendor || 'gemini') : 'sys'),
+      reqModel: String(ev.reqModel || ''),
+      actualModel: String(ev.actualModel || ''),
+      status: String(ev.status || 'ok'),
+      code: Number(ev.code || 0),
+      latencyMs: Number(ev.latencyMs || 0),
+      chars: Number(ev.chars || 0),
+      note: String(ev.note || '').slice(0, 180)
+    };
+    bbEventsCache.push(rec);
+    if (bbEventsCache.length > BB_MAX_EVENTS) bbEventsCache.shift();
+    updateBlackboxCountersUI();
+    openBlackboxDb().then(db => {
+      if (!db) return;
+      try {
+        const tx = db.transaction(BB_STORE_NAME, 'readwrite');
+        tx.objectStore(BB_STORE_NAME).add(rec);
+      } catch (e) {}
+    });
+    if (document.getElementById('blackboxTelemetryBackdrop')?.classList.contains('open')) {
+      renderBlackboxTelemetryModal();
+    }
+  }
+
+  function openBlackboxTelemetryModal() {
+    document.getElementById('blackboxTelemetryBackdrop')?.classList.add('open');
+    renderBlackboxTelemetryModal();
+  }
+
+  function closeBlackboxTelemetryModal() {
+    document.getElementById('blackboxTelemetryBackdrop')?.classList.remove('open');
+  }
+
+  function switchBlackboxTab(tab) {
+    bbActiveTab = (tab === 'events') ? 'events' : 'stats';
+    document.getElementById('bbPane_stats').style.display = (bbActiveTab === 'stats') ? 'block' : 'none';
+    document.getElementById('bbPane_events').style.display = (bbActiveTab === 'events') ? 'block' : 'none';
+    document.getElementById('bbTabBtn_stats').className = 'btn btn-sm ' + (bbActiveTab === 'stats' ? 'btn-primary' : 'btn-dark');
+    document.getElementById('bbTabBtn_events').className = 'btn btn-sm ' + (bbActiveTab === 'events' ? 'btn-primary' : 'btn-dark');
+    renderBlackboxTelemetryModal();
+  }
+
+  function renderBlackboxTelemetryModal() {
+    updateBlackboxCountersUI();
+    const q = (document.getElementById('bbSearchFilter')?.value || '').trim().toLowerCase();
+    const filtered = q
+      ? bbEventsCache.filter(e => (e.job + ' ' + e.stage + ' ' + e.step + ' ' + e.gmail + ' ' + e.actualModel + ' ' + e.note).toLowerCase().includes(q))
+      : bbEventsCache;
+
+    const stBody = document.getElementById('bbStatsTbody');
+    if (stBody) {
+      const byAcc = {};
+      filtered.forEach(e => {
+        if (e.keyIdx < 0 && e.vendor === 'sys') return;
+        const accKey = (e.keyIdx >= 0 ? ('#' + (e.keyIdx + 1) + ' ') : '') + e.gmail;
+        if (!byAcc[accKey]) {
+          byAcc[accKey] = { keyIdx: e.keyIdx, label: e.gmail, vendor: e.vendor, total: 0, ok: 0, fail: 0, sumMs: 0, models: new Set(), lastTime: '' };
+        }
+        const a = byAcc[accKey];
+        a.total++;
+        if (e.status === 'ok') a.ok++; else a.fail++;
+        if (e.latencyMs > 0) a.sumMs += e.latencyMs;
+        if (e.actualModel) a.models.add(e.actualModel);
+        a.lastTime = e.timeVN;
+      });
+      const rows = Object.values(byAcc).sort((a, b) => b.total - a.total);
+      stBody.innerHTML = rows.length ? rows.map(a => {
+        const avgMs = a.total ? Math.round(a.sumMs / a.total) : 0;
+        const vTag = a.vendor === 'groq' ? '<span class="kh-badge-vendor groq">GROQ</span>' : '<span class="kh-badge-vendor aq">GEMINI</span>';
+        return '<tr>' +
+          '<td><b>' + (a.keyIdx >= 0 ? ('#' + (a.keyIdx + 1)) : '—') + '</b></td>' +
+          '<td><b>' + escCurHtml(a.label) + '</b></td>' +
+          '<td>' + vTag + '</td>' +
+          '<td><b>' + a.total + '</b></td>' +
+          '<td style="color:#059669;font-weight:800;">' + a.ok + '</td>' +
+          '<td style="color:' + (a.fail ? '#dc2626' : '#64748b') + ';font-weight:800;">' + a.fail + '</td>' +
+          '<td>' + avgMs + 'ms</td>' +
+          '<td style="font-size:10.5px;">' + escCurHtml(Array.from(a.models).join(', ') || '—') + '</td>' +
+          '<td style="font-size:10.5px;white-space:nowrap;">' + escCurHtml(a.lastTime) + '</td>' +
+        '</tr>';
+      }).join('') : '<tr><td colspan="9" style="text-align:center;color:#64748b;padding:18px;">Chưa có thống kê sử dụng Key nào — hãy chạy OCR hoặc Soạn Bài!</td></tr>';
+    }
+
+    const evBody = document.getElementById('bbEventsTbody');
+    if (evBody) {
+      const rev = filtered.slice().reverse().slice(0, 300);
+      evBody.innerHTML = rev.length ? rev.map(e => {
+        const stHtml = e.status === 'ok'
+          ? '<span style="color:#059669;font-weight:800;">✅ 200</span>'
+          : ('<span style="color:#dc2626;font-weight:800;">❌ ' + escCurHtml(String(e.code || e.status)) + '</span>');
+        return '<tr>' +
+          '<td style="white-space:nowrap;font-size:10.5px;">' + escCurHtml(e.timeVN) + '</td>' +
+          '<td><b>' + escCurHtml(e.job) + '</b></td>' +
+          '<td><b>' + escCurHtml(e.stage) + '</b><div style="font-size:10.5px;color:#475569;">' + escCurHtml(e.step) + '</div></td>' +
+          '<td>' + (e.keyIdx >= 0 ? ('<b>#' + (e.keyIdx + 1) + '</b> ') : '') + escCurHtml(e.gmail) + '</td>' +
+          '<td style="font-size:10.5px;"><code>' + escCurHtml(e.actualModel || e.reqModel || '—') + '</code></td>' +
+          '<td>' + stHtml + '</td>' +
+          '<td>' + (e.latencyMs ? (e.latencyMs + 'ms') : '—') + '</td>' +
+          '<td style="font-size:10.5px;">' + escCurHtml(e.note + (e.chars ? (' (' + e.chars + 'kt)') : '')) + '</td>' +
+        '</tr>';
+      }).join('') : '<tr><td colspan="8" style="text-align:center;color:#64748b;padding:18px;">Không có sự kiện nào khớp bộ lọc.</td></tr>';
+    }
+  }
+
+  function downloadBlackboxLogFile(fmt) {
+    if (!bbEventsCache.length) return showToast('⚠️ Chưa có dữ liệu Log để tải!', 'warn');
+    const tsFile = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+    let content = '', mime = 'text/plain;charset=utf-8', ext = 'txt';
+    if (fmt === 'csv') {
+      const escCsv = (s) => '"' + String(s ?? '').replace(/"/g, '""') + '"';
+      const head = ['Gio_VN','Job','Giai_Doan','Buoc','Key_Idx','Gmail','Hang','Model_Yeu_Cau','Model_Thuc','Trang_Thai','HTTP','Latency_ms','So_Ky_Tu','Ghi_Chu'].join(',');
+      const rows = bbEventsCache.map(e => [
+        e.timeVN, e.job, e.stage, e.step, (e.keyIdx >= 0 ? ('#' + (e.keyIdx + 1)) : ''), e.gmail, e.vendor,
+        e.reqModel, e.actualModel, e.status, e.code, e.latencyMs, e.chars, e.note
+      ].map(escCsv).join(','));
+      content = '\uFEFF' + head + '\n' + rows.join('\n');
+      mime = 'text/csv;charset=utf-8';
+      ext = 'csv';
+    } else {
+      content = bbEventsCache.map(e =>
+        '[' + e.timeVN + '] [' + e.job + '] [' + e.stage + ' | ' + e.step + '] ' +
+        (e.keyIdx >= 0 ? ('Key#' + (e.keyIdx + 1) + ' (' + e.gmail + ')') : e.gmail) +
+        ' • Model=' + (e.actualModel || e.reqModel || '-') + ' • Status=' + e.status + '(' + e.code + ') • ' + e.latencyMs + 'ms • ' + e.note
+      ).join('\n');
+    }
+    const blob = new Blob([content], { type: mime });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'ELT_Studio_Blackbox_Log_' + tsFile + '.' + ext;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    showToast('📥 Đã tải xuống file Blackbox Log (' + bbEventsCache.length + ' sự kiện)!', 'success');
+  }
+
+  async function clearBlackboxTelemetryUI() {
+    if (!window.confirm('Xóa toàn bộ ' + bbEventsCache.length + ' dòng Blackbox Telemetry Log trên máy này?')) return;
+    bbEventsCache = [];
+    const db = await openBlackboxDb();
+    if (db) {
+      try {
+        const tx = db.transaction(BB_STORE_NAME, 'readwrite');
+        tx.objectStore(BB_STORE_NAME).clear();
+      } catch (e) {}
+    }
+    renderBlackboxTelemetryModal();
+    showToast('🗑️ Đã xóa sạch Blackbox Log!', 'info');
+  }
+
+  loadBlackboxEventsFromDb();
+
+
+  // =========================================================================================
+  // 11. V5.1 PHASE 3 + 4 — FOCUS ACCORDION, STANDALONE SCOPE, CHỐNG BẢN QUYỀN & DÙNG CHUNG OCR
+  // =========================================================================================
+  let focusSingleMode = false;
+  const MODE1_PANEL_IDS = ['step12Panel', 'step3TrackerPanel', 'curationStationPanel', 'stage5StudioPanel'];
+
+  function toggleSinglePanelCollapse(panelId) {
+    const el = document.getElementById(panelId);
+    if (!el) return;
+    const isCol = el.classList.toggle('v5-collapsed');
+    const btn = el.querySelector('.v5-acc-btn');
+    if (btn) btn.innerText = isCol ? '▸' : '▾';
+  }
+
+  function focusMode1Panel(panelId) {
+    MODE1_PANEL_IDS.forEach(id => {
+      const el = document.getElementById(id);
+      const pill = document.getElementById('fPill_' + id);
+      if (pill) pill.classList.toggle('active', id === panelId);
+      if (!el) return;
+      if (focusSingleMode) {
+        const shouldCollapse = (id !== panelId);
+        el.classList.toggle('v5-collapsed', shouldCollapse);
+        const btn = el.querySelector('.v5-acc-btn');
+        if (btn) btn.innerText = shouldCollapse ? '▸' : '▾';
+      } else {
+        if (id === panelId) {
+          el.classList.remove('v5-collapsed');
+          const btn = el.querySelector('.v5-acc-btn');
+          if (btn) btn.innerText = '▾';
+        }
+      }
+    });
+    const target = document.getElementById(panelId);
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function toggleFocusSingleModeUI() {
+    focusSingleMode = !focusSingleMode;
+    const btn = document.getElementById('btnToggleFocusMode');
+    if (btn) {
+      btn.innerText = focusSingleMode
+        ? '🎯 Đang Tập Trung 1 Bước (Bấm để Mở Tất Cả)'
+        : '📂 Đang mở tất cả (Bấm để Tập Trung 1 Bước)';
+    }
+    if (!focusSingleMode) {
+      MODE1_PANEL_IDS.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('v5-collapsed');
+        const b = el.querySelector('.v5-acc-btn');
+        if (b) b.innerText = '▾';
+      });
+    } else {
+      const activePill = document.querySelector('.focus-pill.active');
+      const pid = activePill ? activePill.id.replace('fPill_', '') : 'step12Panel';
+      focusMode1Panel(pid);
+    }
+  }
+
+  function getStrictOriginalPref() {
+    return SafeStorage.get('elt_v51_strict_original', '1') !== '0';
+  }
+
+  function toggleStrictOriginalUI(checked) {
+    SafeStorage.set('elt_v51_strict_original', checked ? '1' : '0');
+    const c1 = document.getElementById('s5StrictOriginalChk');
+    const c2 = document.getElementById('revStrictOriginalChk');
+    if (c1) c1.checked = checked;
+    if (c2) c2.checked = checked;
+    showToast(checked ? '✍️ Đã BẬT chế độ Viết mới ngữ liệu 100% (Chống bản quyền đề gốc)!' : 'ℹ️ Đã tắt chế độ bắt buộc viết mới 100%.', 'info');
+  }
+
+  function getSelectedScopePartsList() {
+    const chks = Array.from(document.querySelectorAll('.scope-part-chk'));
+    return chks.filter(c => c.checked).map(c => Number(c.value)).filter(n => n >= 1 && n <= 10);
+  }
+
+  function applyScopePresetUI(preset) {
+    const map = {
+      full: [1,2,3,4,5,6,7,8,9,10],
+      wf: [1],
+      grammar: [7],
+      phonetics: [8, 9],
+      story: [10]
+    };
+    const picked = new Set(map[preset] || map.full);
+    document.querySelectorAll('.scope-part-chk').forEach(c => { c.checked = picked.has(Number(c.value)); });
+    document.querySelectorAll('.scope-preset-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('scPre_' + preset)?.classList.add('active');
+    showToast('🎯 Đã chọn phạm vi soạn: <b>Part ' + Array.from(picked).join(', ') + '</b>!', 'info');
+  }
+
+  function onScopeCheckboxChanged() {
+    document.querySelectorAll('.scope-preset-btn').forEach(b => b.classList.remove('active'));
+    const sel = getSelectedScopePartsList();
+    if (sel.length === 10) document.getElementById('scPre_full')?.classList.add('active');
+  }
+
+  async function runStandaloneScopePipelineUI() {
+    saveCurrentDomToWorkspace(currentGrade);
+    const ws = gradeWorkspaces[currentGrade];
+    const parts = getSelectedScopePartsList();
+    if (!parts.length) return showToast('⚠️ Hãy tích ít nhất 1 Part trong thanh Phạm Vi Soạn!', 'warn');
+    if (!apiKeysState.length) loadKeyHubFromStorage();
+    if (!apiKeysState.length) return openAiKeyHubModal('manage');
+
+    const unitName = (ws.unitName || 'UNIT 6').trim();
+    const safeUnit = unitName.toUpperCase().replace(/[^A-Z0-9À-Ỹ_-]/g, '_');
+    const jobKey = currentGrade + '_' + safeUnit;
+    const hasMain = Boolean((ws.mainFiles && ws.mainFiles.length) || ws.pdfFile || (ws.slotTexts[1] || '').trim().length > 20);
+    const hasAnyAux = [2,3,4,5,6,7].some(i => (ws.slotTexts[i] || '').trim().length > 10);
+
+    if (!hasMain && !hasAnyAux) {
+      return showToast('⚠️ Hãy nạp ít nhất 1 nguồn (Ô 1 chính hoặc 1 ô chuyên đề Ô 2–7 như Ngữ pháp/Phát âm/WordForm)!', 'warn');
+    }
+
+    if (hasMain) {
+      showToast('🚀 Có Nguồn Chính (Ô 1) ➔ Đang chạy OCR trước, sau đó dùng đúng Scope [P' + parts.join(',P') + '] ở Bước 5–6!', 'info');
+      return startStage2Pipeline(false);
+    }
+
+    const btn = document.getElementById('btnRunStandaloneScope');
+    if (btn) btn.disabled = true;
+    try {
+      showToast('🎯 Đang khởi tạo bài chạy lẻ [' + jobKey + '] từ nguồn chuyên đề đã nạp...', 'info');
+      const initRes = await callBackendWithTimeout({
+        action: 'initJobAndAux',
+        gradeCode: currentGrade,
+        unitName: unitName,
+        driveFolderUrl: cleanDriveFolderUrlInput(document.getElementById('driveFolderUrlInput')?.value || ''),
+        standaloneAuxOnly: true,
+        totalPdfParts: 0,
+        mustText: ws.slotTexts[2] || '',
+        doneVocabText: ws.slotTexts[3] || '',
+        wordformText: ws.slotTexts[4] || '',
+        grammarText: ws.slotTexts[5] || '',
+        oldStoryText: ws.slotTexts[6] || '',
+        phoneticsText: ws.slotTexts[7] || ''
+      }, 30000);
+      if (initRes?.status !== 'success') throw new Error(initRes?.message || 'Lỗi khởi tạo Job chạy lẻ');
+      await fetchDashboardSnapshot();
+      await loadJobIntoStage5(jobKey, false);
+      focusMode1Panel('stage5StudioPanel');
+      showToast('⚡ Đã lưu nguồn vào Drive & mở Bước 5–6 — Đang tự chạy Part [' + parts.join(', ') + ']!', 'success');
+      await runStage5AutoAll(false, jobKey);
+    } catch (e) {
+      showToast('❌ Lỗi Chạy Lẻ Chuyên Đề: ' + e.message, 'error');
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  function pullActiveMode1OcrToReviewUI() {
+    populateReviewLinkedJobsSelect();
+    const sel = document.getElementById('revLinkedJobSelect');
+    if (!sel) return;
+    const ws = gradeWorkspaces[currentGrade];
+    const safeUnit = ((ws && ws.unitName) || 'UNIT 6').trim().toUpperCase().replace(/[^A-Z0-9À-Ỹ_-]/g, '_');
+    const curKey = currentGrade + '_' + safeUnit;
+    const opts = Array.from(sel.options).map(o => o.value).filter(Boolean);
+    if (!opts.length) {
+      return showToast('⚠️ Chưa có bài nào hoàn tất OCR ở Chế độ 1 (hoặc bấm ♻️ Resume để đồng bộ từ Drive trước)!', 'warn');
+    }
+    const targetVal = opts.includes(curKey) ? curKey : opts[0];
+    sel.value = targetVal;
+    const gMatch = targetVal.match(/^(L[6-9])_/);
+    if (gMatch) {
+      const gSel = document.getElementById('revGradeSelect');
+      if (gSel) gSel.value = gMatch[1];
+    }
+    showToast('📥 Đã nối trực tiếp Kho OCR <b>[' + targetVal + ']</b> từ Chế độ 1 sang Chế độ 2 (0 tốn thêm lượt OCR)!', 'success');
+  }
+
+  async function rescanAllSuspectPagesInDeskUI() {
+    if (!ocrReviewState || !Array.isArray(ocrReviewState.pages)) return;
+    const suspects = ocrReviewState.pages.filter(p => Number(p.confidence || 0) < 85 || p.truncated || String(p.text || '').trim().length < 20);
+    if (!suspects.length) return showToast('✅ Tuyệt vời — không có trang nghi ngờ nào cần quét lại!', 'success');
+    const btn = document.getElementById('btnOcrRevRescanSuspects');
+    if (btn) btn.disabled = true;
+    let done = 0;
+    try {
+      for (const pg of suspects) {
+        selectOcrReviewPage(pg.pageIndex);
+        if (typeof rescanCurrentOcrPage === 'function') {
+          await rescanCurrentOcrPage();
+          done++;
+        }
+      }
+      showToast('⚡ Đã quét lại xong ' + done + '/' + suspects.length + ' trang nghi ngờ!', 'success');
+    } catch (e) {
+      showToast('⚠️ Quét lại dừng giữa chừng (' + done + '/' + suspects.length + '): ' + e.message, 'warn');
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  (function initV51Prefs() {
+    const on = getStrictOriginalPref();
+    const c1 = document.getElementById('s5StrictOriginalChk');
+    const c2 = document.getElementById('revStrictOriginalChk');
+    if (c1) c1.checked = on;
+    if (c2) c2.checked = on;
+  })();
+
 </script>
 </body>
 </html>

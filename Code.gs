@@ -7,7 +7,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "4.5.0",
+  VERSION: "5.1.0",
   DEFAULT_ROOT_FOLDER_ID: "",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
@@ -369,16 +369,31 @@ function getUnitFolders_(customDriveUrl, gradeCode, unitName) {
   var unitKey = gCode + "_" + safeUnit;
   var uFolder = ensureSubFolder_(gFolder, unitKey);
 
+  var raw0A = ensureSubFolder_(uFolder, "0A_RAW_INPUTS");
+  var ready0B = getSubFolderIfExists_(uFolder, "0B_OCR_READY") || getSubFolderIfExists_(uFolder, "0B_OCR_READY_FOR_NLM") || ensureSubFolder_(uFolder, "0B_OCR_READY");
+  var cand1A = ensureSubFolder_(uFolder, "1A_RAW_CANDIDATES");
+  var lock1B = ensureSubFolder_(uFolder, "1B_APPROVED_LOCKED");
+  var out2A = ensureSubFolder_(uFolder, "2A_PARTS_OUTPUTS");
+  var word2B = ensureSubFolder_(uFolder, "2B_FINAL_WORD_EXPORT");
   return {
     root: root,
     gradeFolder: gFolder,
     unitFolder: uFolder,
-    raw0A: ensureSubFolder_(uFolder, "0A_RAW_INPUTS"),
-    ready0B: ensureSubFolder_(uFolder, "0B_OCR_READY_FOR_NLM"),
-    cand1A: ensureSubFolder_(uFolder, "1A_RAW_CANDIDATES"),
-    lock1B: ensureSubFolder_(uFolder, "1B_APPROVED_LOCKED"),
-    out2A: ensureSubFolder_(uFolder, "2A_PARTS_OUTPUTS"),
-    word2B: ensureSubFolder_(uFolder, "2B_FINAL_WORD_EXPORT"),
+    raw0A: raw0A,
+    ready0B: ready0B,
+    cand1A: cand1A,
+    lock1B: lock1B,
+    out2A: out2A,
+    word2B: word2B,
+    folderUrls: {
+      unit: uFolder.getUrl(),
+      raw0A: raw0A.getUrl(),
+      ready0B: ready0B.getUrl(),
+      cand1A: cand1A.getUrl(),
+      lock1B: lock1B.getUrl(),
+      out2A: out2A.getUrl(),
+      word2B: word2B.getUrl()
+    },
     gradeCode: gCode,
     safeUnit: safeUnit,
     unitKey: unitKey
@@ -1059,8 +1074,11 @@ function handleInitJobAndAux_(payload) {
       priority: oldJob.priority || 0,
       unitFolderUrl: f.unitFolder.getUrl(),
       ready0BUrl: f.ready0B.getUrl(),
-      phaseStatus: "PHASE_1_SPLITTING_OCR",
-      checkpointDetail: "Đã lưu 6 nguồn phụ vào 0A & 0B. Đang nhận PDF chunk...",
+      folderUrls: f.folderUrls,
+      phaseStatus: payload.standaloneAuxOnly ? "PHASE_2_READY_FOR_8_PARTS" : "PHASE_1_SPLITTING_OCR",
+      checkpointDetail: payload.standaloneAuxOnly
+        ? "🎯 Chế độ Chạy Lẻ Chuyên Đề: Đã lưu nguồn chuyên đề vào 0A & 0B ➔ Sẵn sàng chạy thẳng Bước 5–6!"
+        : "✅ Đã lưu nguồn phụ vào 0A & 0B. Đang chạy OCR từng mẻ nhỏ...",
       totalPdfParts: Number(payload.totalPdfParts || oldJob.totalPdfParts || 1),
       completedPdfParts: isResume ? (oldJob.completedPdfParts || []) : [],
       auxFileIds: savedFileIds,
@@ -1079,7 +1097,7 @@ function handleInitJobAndAux_(payload) {
     saveJobsIndex_(idx);
     syncJobToMonitorSheet_(jobObj);
 
-    return { status: "success", jobKey: f.unitKey, completedPdfParts: jobObj.completedPdfParts, unitFolderUrl: jobObj.unitFolderUrl };
+    return { status: "success", jobKey: f.unitKey, completedPdfParts: jobObj.completedPdfParts, unitFolderUrl: jobObj.unitFolderUrl, folderUrls: f.folderUrls };
   } finally {
     lock.releaseLock();
   }
@@ -1131,9 +1149,91 @@ function parseVisionOcrResponseText_(resp, requestedModel) {
   return { ok: false, text: "", code: 200, modelVersion: requestedModel || "", finishReason: "", truncated: false, hasUnderline: false, hasTable: false };
 }
 
-function buildVisionOcrFetchReq_(kObj, mime, b64, useNoThink) {
-  var isV = kObj.key.indexOf("AQ.") === 0;
-  var model = kObj.fastModel || "gemini-3-flash-preview";
+function pickBestOcrModelForKey_(kObj, preferredModel) {
+  var pref = String(preferredModel || "").trim();
+  if (pref && pref.indexOf("groq:") !== 0) return pref;
+  if (kObj && kObj.ocrModel) return kObj.ocrModel;
+  var fm = String((kObj && kObj.fastModel) || "").trim();
+  if (fm && /lite|flash/i.test(fm) && !/helium|hydrogen|pro|carbon|neon/i.test(fm)) return fm;
+  return "gemini-3.1-flash-lite";
+}
+
+function ocrSinglePageViaGroqVision_(pageObj, groqKeys, preferredGroqModel, startOffset) {
+  if (!groqKeys || !groqKeys.length || !pageObj || !pageObj.base64) {
+    return { ok: false, text: "", code: 0, error: "Không có Groq Vision Key", modelVersion: "", truncated: false, hasUnderline: false, hasTable: false };
+  }
+  var mime = pageObj.mimeType || "image/jpeg";
+  var dataUrl = "data:" + mime + ";base64," + pageObj.base64;
+  var defaultVis = ["meta-llama/llama-4-scout-17b-16e-instruct", "meta-llama/llama-4-maverick-17b-128e-instruct"];
+  var maxTries = Math.min(groqKeys.length, 3);
+  var lastErr = "Groq Vision lỗi";
+  var lastCode = 0;
+
+  for (var s = 0; s < maxTries; s++) {
+    var g = groqKeys[(Number(startOffset || 0) + s) % groqKeys.length];
+    var mList = [];
+    if (preferredGroqModel) mList.push(preferredGroqModel);
+    if (g.groqVisionModel && mList.indexOf(g.groqVisionModel) === -1) mList.push(g.groqVisionModel);
+    defaultVis.forEach(function(m) { if (mList.indexOf(m) === -1) mList.push(m); });
+
+    for (var mi = 0; mi < Math.min(2, mList.length); mi++) {
+      var mId = mList[mi];
+      var t0 = Date.now();
+      try {
+        var resp = UrlFetchApp.fetch("https://api.groq.com/openai/v1/chat/completions", {
+          method: "post",
+          contentType: "application/json",
+          headers: { Authorization: "Bearer " + g.key },
+          payload: JSON.stringify({
+            model: mId,
+            messages: [{
+              role: "user",
+              content: [
+                { type: "text", text: VISION_OCR_PROMPT_FAST_ },
+                { type: "image_url", image_url: { url: dataUrl } }
+              ]
+            }],
+            temperature: 0,
+            max_tokens: 4096
+          }),
+          muteHttpExceptions: true
+        });
+        lastCode = resp.getResponseCode();
+        var body = resp.getContentText() || "";
+        var data = {};
+        try { data = JSON.parse(body); } catch (eJ) {}
+        if (lastCode === 200 && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) {
+          var vTxt = cleanOcrText_(String(data.choices[0].message.content || ""));
+          var isNoTxt = /^\[?\s*NO[_\s-]?TEXT\s*\]?$/i.test(vTxt);
+          var fr = String(data.choices[0].finish_reason || "stop").toUpperCase();
+          return {
+            ok: true,
+            noText: isNoTxt,
+            text: isNoTxt ? "" : vTxt,
+            code: 200,
+            modelVersion: "groq:" + mId,
+            usedKeyIndex: (typeof g.uiIndex === "number") ? g.uiIndex : s,
+            usedEndpoint: "groq",
+            latencyMs: Date.now() - t0,
+            finishReason: fr,
+            truncated: fr === "LENGTH",
+            hasUnderline: /<u>[^<]+<\/u>/i.test(vTxt),
+            hasTable: /\|[^|\n]+\|/.test(vTxt)
+          };
+        }
+        lastErr = (data.error && data.error.message) ? data.error.message : ("HTTP " + lastCode);
+        if (lastCode === 401 || lastCode === 403 || lastCode === 429 || lastCode === 413) break;
+      } catch (eNet) {
+        lastErr = eNet.message || String(eNet);
+        break;
+      }
+    }
+  }
+  return { ok: false, text: "", code: lastCode, error: lastErr.slice(0, 140), modelVersion: "", truncated: false, hasUnderline: false, hasTable: false };
+}
+
+function buildVisionOcrFetchReq_(kObj, mime, b64, useNoThink, preferredModel) {
+  var model = pickBestOcrModelForKey_(kObj, preferredModel);
   var ep = kObj.endpointType || "aistudio";
   var genCfg = { temperature: 0, maxOutputTokens: 4096 };
   if (useNoThink && !/gemini-2\.0/i.test(model)) genCfg.thinkingConfig = { thinkingBudget: 0 };
@@ -1259,7 +1359,7 @@ function handleUploadPdfChunk_(payload) {
       try { buildAndSaveSmartVocabRadar_(f, prefix, f.gradeCode); } catch (eRad) {}
       jobObj.fullOcrFileId = mergedId;
       jobObj.phaseStatus = "PHASE_1_WAITING_NLM";
-      jobObj.checkpointDetail = "✅ Đủ " + totalParts + "/" + totalParts + " phần OCR + Smart Radar 0B! Đang chờ Acc NLM...";
+      jobObj.checkpointDetail = "✅ Đủ " + totalParts + "/" + totalParts + " phần OCR + Smart Radar 0B! Sẵn sàng Bóc 3 Danh Sách AI.";
       CacheService.getScriptCache().put(ELT_V2.CACHE_WAKEUP_TS, String(Date.now()), 21600);
       syncJobToMonitorSheet_(jobObj);
     } else {
@@ -1276,6 +1376,36 @@ function handleUploadPdfChunk_(payload) {
   }
 }
 
+function stripRepeatedOcrNoiseLines_(rawText) {
+  var text = String(rawText || "").replace(/\r\n/g, "\n");
+  var lines = text.split("\n");
+  var freq = {};
+  var watermarkRe = /(?:^|\s)(?:zalo\s*[:.-]?\s*0?\d{8,}|(?:sdt|đt|hotline|liên hệ|lh)\s*[:.-]?\s*0\d{8,}|facebook\.com\/|fb\.com\/|dreamstime|shutterstock|vectorstock|istockphoto|alamy|gettyimages|bản quyền thuộc|sưu tầm và biên soạn|tài liệu lưu hành nội bộ|mua bản word|nhóm giáo viên)/i;
+  var pageNumRe = /^\s*(?:[-—–•*]*\s*)?(?:page|trang|tr\.?)\s*\d{1,3}(?:\s*\/\s*\d{1,3})?\s*(?:[-—–•*]*)?$/i;
+
+  lines.forEach(function(ln) {
+    var t = ln.trim();
+    if (!t || t.length < 8 || t.length > 95) return;
+    if (/^(?:===|---|\||\d+[.)]|Q\d|[A-D][.)]|Exercise|Part|Unit|Test\s+\d)/i.test(t)) return;
+    var norm = t.toLowerCase().replace(/\d+/g, "#").replace(/\s+/g, " ");
+    freq[norm] = (freq[norm] || 0) + 1;
+  });
+
+  var removedCount = 0;
+  var cleaned = [];
+  lines.forEach(function(ln) {
+    var t = ln.trim();
+    if (!t) { cleaned.push(""); return; }
+    if (pageNumRe.test(t) || watermarkRe.test(t)) { removedCount++; return; }
+    if (t.length >= 8 && t.length <= 95 && !/^(?:===|---|\||\d+[.)]|Q\d|[A-D][.)]|Exercise|Part|Unit|Test\s+\d)/i.test(t)) {
+      var norm = t.toLowerCase().replace(/\d+/g, "#").replace(/\s+/g, " ");
+      if (freq[norm] >= 3) { removedCount++; return; }
+    }
+    cleaned.push(ln);
+  });
+  return { text: cleaned.join("\n").replace(/\n{3,}/g, "\n\n").trim(), removedCount: removedCount };
+}
+
 function mergeAllPartTxtIntoSingleFullOcr_(f, prefix) {
   var partFiles = [];
   var batchTxtFiles = [];
@@ -1290,9 +1420,12 @@ function mergeAllPartTxtIntoSingleFullOcr_(f, prefix) {
   }
   if (batchTxtFiles.length) {
     batchTxtFiles.sort(function(a, b) { return a.getName().localeCompare(b.getName(), "vi", { numeric: true }); });
-    var mergedBatchText = batchTxtFiles.map(function(bf) { return bf.getBlob().getDataAsString("UTF-8"); }).join("\n\n");
-    var fullBatchFile = upsertTextFile_(f.ready0B, prefix + "01_SRC_UNIT_FULL_OCR.txt", mergedBatchText);
-    // Giữ lại các file 01_OCR_BATCH_*.json và 01_OCR_MANIFEST.json phục vụ Bàn So Sánh & Resume
+    var rawMergedBatch = batchTxtFiles.map(function(bf) { return bf.getBlob().getDataAsString("UTF-8"); }).join("\n\n");
+    var cleanedBatch = stripRepeatedOcrNoiseLines_(rawMergedBatch);
+    var fullBatchFile = upsertTextFile_(f.ready0B, prefix + "01_SRC_UNIT_FULL_OCR.txt", cleanedBatch.text);
+    if (cleanedBatch.removedCount > 0) {
+      appendSysLog_("CLEANER", f.unitKey, "🧹 Tự lọc bỏ " + cleanedBatch.removedCount + " dòng header/footer/watermark lặp trong OCR.");
+    }
     return fullBatchFile.id;
   }
   partFiles.sort(function(a, b) { return a.getName().localeCompare(b.getName(), "vi", { numeric: true }); });
@@ -1752,7 +1885,7 @@ function finalizeUnitOcrRecord_(f, totalParts, partIndex, fullFileId, ocrMethod,
     jobObj.totalPdfParts = totalParts;
     jobObj.fullOcrFileId = fullFileId;
     jobObj.phaseStatus = "PHASE_1_WAITING_NLM";
-    jobObj.checkpointDetail = "✅ Xong 100% OCR (" + ocrMethod + ") + Smart Radar 0B! Chờ Acc NLM...";
+    jobObj.checkpointDetail = "✅ Xong 100% OCR (" + ocrMethod + ") + Smart Radar 0B! Sẵn sàng Bóc 3 Danh Sách AI.";
     jobObj.updatedAt = Date.now();
     idx[f.unitKey] = jobObj;
     saveJobsIndex_(idx);
@@ -1837,7 +1970,7 @@ function handleFinalizeUnitOcrFile_(payload) {
   var prefix = "[" + f.unitKey + "]_";
   var fullFileId = mergeAllPartTxtIntoSingleFullOcr_(f, prefix);
   var fullLen = readDriveTextById_(fullFileId).length;
-  appendSysLog_("OCR", f.unitKey, "✅ Đã gộp xong 01_SRC_UNIT_FULL_OCR (" + fullLen + "kt) + Smart Radar ➔ Đẩy sang NLM!");
+  appendSysLog_("OCR", f.unitKey, "✅ Đã gộp xong 01_SRC_UNIT_FULL_OCR (" + fullLen + "kt) + Smart Radar ➔ Sẵn sàng Bóc 3 List AI!");
   return finalizeUnitOcrRecord_(f, 1, 1, fullFileId, "DOCX Text + Parallel Vision OCR", fullLen);
 }
 
@@ -1872,7 +2005,7 @@ function handleGetOcrManifest_(payload) {
   };
 }
 
-function ocrSinglePageWithFallback_(pageObj, liveKeys, startOffset) {
+function ocrSinglePageWithFallback_(pageObj, liveKeys, startOffset, groqKeys, preferredModel) {
   var mime = pageObj.mimeType || "image/jpeg";
   var b64 = pageObj.base64 || "";
   var label = pageObj.label || ("Trang " + (pageObj.pageIndex || 1));
@@ -1883,7 +2016,7 @@ function ocrSinglePageWithFallback_(pageObj, liveKeys, startOffset) {
   for (var step = 0; step < maxTries; step++) {
     var kObj = liveKeys[(startOffset + step) % liveKeys.length];
     var isV = kObj.key.indexOf("AQ.") === 0;
-    var model = kObj.fastModel || "gemini-3-flash-preview";
+    var model = pickBestOcrModelForKey_(kObj, preferredModel);
     var eps = [];
     if (kObj.endpointType) eps.push(kObj.endpointType);
     (isV ? ["aistudio", "vertex", "vertex_v1beta1"] : ["aistudio", "vertex"]).forEach(function(ep) {
@@ -1891,12 +2024,13 @@ function ocrSinglePageWithFallback_(pageObj, liveKeys, startOffset) {
     });
     var epLimit = kObj.endpointType ? 1 : eps.length;
     for (var e = 0; e < epLimit; e++) {
+      var tS = Date.now();
       try {
-        var req = buildVisionOcrFetchReq_({ key: kObj.key, fastModel: model, endpointType: eps[e] }, mime, b64, true);
+        var req = buildVisionOcrFetchReq_({ key: kObj.key, ocrModel: model, fastModel: model, endpointType: eps[e] }, mime, b64, true, preferredModel);
         var resp = UrlFetchApp.fetch(req.url, req);
         lastCode = resp.getResponseCode();
         if (lastCode === 400) {
-          var req2 = buildVisionOcrFetchReq_({ key: kObj.key, fastModel: model, endpointType: eps[e] }, mime, b64, false);
+          var req2 = buildVisionOcrFetchReq_({ key: kObj.key, ocrModel: model, fastModel: model, endpointType: eps[e] }, mime, b64, false, preferredModel);
           resp = UrlFetchApp.fetch(req2.url, req2);
           lastCode = resp.getResponseCode();
         }
@@ -1904,10 +2038,15 @@ function ocrSinglePageWithFallback_(pageObj, liveKeys, startOffset) {
         if (parsed.ok) {
           parsed.usedKeyIndex = (typeof kObj.uiIndex === "number") ? kObj.uiIndex : ((startOffset + step) % liveKeys.length);
           parsed.usedEndpoint = eps[e];
+          parsed.latencyMs = Date.now() - tS;
           return parsed;
         }
       } catch (err) {}
     }
+  }
+  if (groqKeys && groqKeys.length) {
+    var gRes = ocrSinglePageViaGroqVision_(pageObj, groqKeys, "", startOffset);
+    if (gRes.ok) return gRes;
   }
   if (typeof Drive !== "undefined" && Drive.Files) {
     try {
@@ -1927,43 +2066,72 @@ function handleOcrVisionPageMicroBatch_(payload) {
   var batchIndex = Number(payload.batchIndex || 1);
   var microIndex = Number(payload.microIndex || 1);
   var pages = (Array.isArray(payload.pages) ? payload.pages : []).filter(function(p) { return p && p.base64; });
-  var liveKeys = (Array.isArray(payload.apiKeys) ? payload.apiKeys : []).map(function(x) {
-    return (typeof x === "string") ? { key: x } : x;
-  }).filter(function(x) { return x && x.key && x.key.indexOf("gsk_") !== 0; });
+  var rawKeyObjs = (Array.isArray(payload.apiKeys) ? payload.apiKeys : []).map(function(x, i) {
+    return (typeof x === "string") ? { key: x, uiIndex: i } : x;
+  }).filter(function(x) { return x && x.key; });
+  var liveKeys = rawKeyObjs.filter(function(x) { return x.key.indexOf("gsk_") !== 0; });
+  var groqKeys = rawKeyObjs.filter(function(x) { return x.key.indexOf("gsk_") === 0; });
+  var prefRaw = String(payload.preferredModel || "").trim();
+  var wantGroqOcr = (prefRaw.indexOf("groq:") === 0) && groqKeys.length > 0;
+  var prefGroqVis = wantGroqOcr ? prefRaw.slice(5).trim() : "";
 
   var results = [];
   var parallelOk = 0, fallbackUsed = 0, truncatedCnt = 0;
 
-  if (pages.length && liveKeys.length) {
+  if (wantGroqOcr && pages.length) {
+    pages.forEach(function(pg, i) {
+      var parsed = ocrSinglePageViaGroqVision_(pg, groqKeys, prefGroqVis, batchIndex * 2 + microIndex + i);
+      if (!parsed.ok && liveKeys.length) {
+        fallbackUsed++;
+        parsed = ocrSinglePageWithFallback_(pg, liveKeys, batchIndex * 2 + microIndex + i, [], "");
+      }
+      if (parsed.truncated) truncatedCnt++;
+      results.push({
+        pageIndex: pg.pageIndex, sourceFile: pg.sourceFile || "", label: pg.label || ("Trang " + pg.pageIndex),
+        isSahiStrip: Boolean(pg.isSahiStrip), stripIndex: Number(pg.stripIndex || 0),
+        ok: Boolean(parsed.ok), noText: Boolean(parsed.noText),
+        text: parsed.ok ? (parsed.noText ? "" : parsed.text) : "",
+        modelVersion: parsed.modelVersion || "", usedKeyIndex: parsed.usedKeyIndex,
+        usedEndpoint: parsed.usedEndpoint || "groq", httpCode: parsed.code || (parsed.ok ? 200 : 0),
+        latencyMs: parsed.latencyMs || (Date.now() - t0),
+        finishReason: parsed.finishReason || "", truncated: Boolean(parsed.truncated),
+        hasUnderline: Boolean(parsed.hasUnderline), hasTable: Boolean(parsed.hasTable),
+        confidence: parsed.ok ? (parsed.truncated ? 62 : 92) : 0,
+        error: parsed.ok ? "" : (parsed.error || "Lỗi Groq Vision")
+      });
+    });
+  } else if (pages.length && liveKeys.length) {
     var reqMeta = pages.map(function(pg, i) {
-      var kObj = liveKeys[(batchIndex * 3 + microIndex + i) % liveKeys.length];
-      var isV = kObj.key.indexOf("AQ.") === 0;
-      var ocrModelPicked = String(payload.preferredModel || "").trim();
-      if (ocrModelPicked && ocrModelPicked.indexOf("groq:") === 0) ocrModelPicked = "";
+      var kObj = liveKeys[(batchIndex * 2 + microIndex + i) % liveKeys.length];
+      var chosenModel = pickBestOcrModelForKey_(kObj, prefRaw);
       return {
-        kObj: ocrModelPicked ? { key: kObj.key, uiIndex: kObj.uiIndex, fastModel: ocrModelPicked, endpointType: kObj.endpointType } : kObj,
-        model: ocrModelPicked || kObj.fastModel || "gemini-3-flash-preview",
+        kObj: { key: kObj.key, uiIndex: kObj.uiIndex, ocrModel: chosenModel, fastModel: chosenModel, endpointType: kObj.endpointType },
+        model: chosenModel,
         endpoint: kObj.endpointType || "aistudio",
-        uiIndex: (typeof kObj.uiIndex === "number") ? kObj.uiIndex : ((batchIndex * 3 + microIndex + i) % liveKeys.length)
+        uiIndex: (typeof kObj.uiIndex === "number") ? kObj.uiIndex : ((batchIndex * 2 + microIndex + i) % liveKeys.length)
       };
     });
     var reqs = pages.map(function(pg, i) {
-      return buildVisionOcrFetchReq_(reqMeta[i].kObj, pg.mimeType || "image/jpeg", pg.base64, true);
+      return buildVisionOcrFetchReq_(reqMeta[i].kObj, pg.mimeType || "image/jpeg", pg.base64, true, prefRaw);
     });
+    var tFetch = Date.now();
     var resps = [];
     try { resps = UrlFetchApp.fetchAll(reqs); } catch (eAll) { resps = []; }
+    var elapsedBatch = Date.now() - tFetch;
 
     pages.forEach(function(pg, i) {
       var parsed = parseVisionOcrResponseText_(resps[i], reqMeta[i].model);
       var usedKeyIdx = reqMeta[i].uiIndex;
       var usedEp = reqMeta[i].endpoint;
+      var pLat = elapsedBatch;
       if (parsed.ok) {
         parallelOk++;
       } else {
         fallbackUsed++;
-        parsed = ocrSinglePageWithFallback_(pg, liveKeys, batchIndex * 3 + microIndex + i + 1);
+        parsed = ocrSinglePageWithFallback_(pg, liveKeys, batchIndex * 2 + microIndex + i + 1, groqKeys, prefRaw);
         if (typeof parsed.usedKeyIndex === "number") usedKeyIdx = parsed.usedKeyIndex;
         if (parsed.usedEndpoint) usedEp = parsed.usedEndpoint;
+        if (parsed.latencyMs) pLat = parsed.latencyMs;
       }
       if (parsed.truncated) truncatedCnt++;
       var conf = parsed.ok ? (parsed.truncated ? 62 : (parsed.noText ? 95 : 94)) : 0;
@@ -1979,6 +2147,8 @@ function handleOcrVisionPageMicroBatch_(payload) {
         modelVersion: parsed.modelVersion || "",
         usedKeyIndex: usedKeyIdx,
         usedEndpoint: usedEp,
+        httpCode: parsed.code || (parsed.ok ? 200 : 0),
+        latencyMs: pLat,
         finishReason: parsed.finishReason || "",
         truncated: Boolean(parsed.truncated),
         hasUnderline: Boolean(parsed.hasUnderline),
@@ -1989,7 +2159,7 @@ function handleOcrVisionPageMicroBatch_(payload) {
     });
   } else {
     pages.forEach(function(pg, i) {
-      var parsed = ocrSinglePageWithFallback_(pg, liveKeys, i);
+      var parsed = ocrSinglePageWithFallback_(pg, liveKeys, i, groqKeys, prefRaw);
       results.push({
         pageIndex: pg.pageIndex,
         sourceFile: pg.sourceFile || "",
@@ -2000,6 +2170,10 @@ function handleOcrVisionPageMicroBatch_(payload) {
         noText: Boolean(parsed.noText),
         text: parsed.ok ? (parsed.noText ? "" : parsed.text) : "",
         modelVersion: parsed.modelVersion || "",
+        usedKeyIndex: parsed.usedKeyIndex,
+        usedEndpoint: parsed.usedEndpoint || "fallback",
+        httpCode: parsed.code || (parsed.ok ? 200 : 0),
+        latencyMs: parsed.latencyMs || (Date.now() - t0),
         finishReason: parsed.finishReason || "",
         truncated: Boolean(parsed.truncated),
         hasUnderline: Boolean(parsed.hasUnderline),
@@ -2126,11 +2300,14 @@ function handleSaveOcrBatchCheckpoint_(payload) {
       lowConfPages: allLowPages,
       updatedAtVN: nowVN
     };
+    jobObj.folderUrls = f.folderUrls;
+    jobObj.ready0BUrl = f.ready0B.getUrl();
     jobObj.phaseStatus = "PHASE_1_SPLITTING_OCR";
-    jobObj.checkpointDetail = "✅ Đã chốt Mẻ " + jobObj.completedPdfParts.length + "/" + totalBatches + " (" + pageRangeLabel + " • " + nowVN + ")";
+    jobObj.checkpointDetail = "✅ Đã chốt Mẻ " + jobObj.completedPdfParts.length + "/" + totalBatches + " lên Drive 0B (" + pageRangeLabel + " • " + nowVN + ")";
     jobObj.updatedAt = Date.now();
     idx[f.unitKey] = jobObj;
     saveJobsIndex_(idx);
+    syncJobToMonitorSheet_(jobObj);
   } finally {
     lock.releaseLock();
   }
@@ -3174,8 +3351,8 @@ function handleAutoFillMissingMust_(payload) {
     "   - Trái nghĩa: ant1, ant2\n" +
     "   - Ví dụ: Short natural sentence with phrase PREP*. [Dịch tiếng Việt]";
 
-  var aiRes = callGeminiWithRotation_(payload.apiKeys || [], "fast", prompt, 8192);
-  return { status: "success", filledText: aiRes.text, usedModel: aiRes.usedModel };
+  var aiRes = callGeminiWithRotation_(payload.apiKeys || [], "fast", prompt, 8192, { preferGroq: payload.preferGroq !== false });
+  return { status: "success", filledText: aiRes.text, usedModel: aiRes.usedModel, usedEndpoint: aiRes.usedEndpoint || "", usedKeyIndex: aiRes.usedKeyIndex, latencyMs: aiRes.latencyMs || 0 };
 }
 
 function handleUpgradeVocabCollocations_(payload) {
@@ -3214,7 +3391,7 @@ function handleUpgradeVocabCollocations_(payload) {
     (ocrExcerpt ? ("=== NGỮ CẢNH OCR GỐC CỦA UNIT ===\n" + ocrExcerpt) : "");
 
   var aiRes = callGeminiWithRotation_(payload.apiKeys || [], "deep", prompt, 16384, { fastFail: true, maxTotalMs: 55000 });
-  return { status: "success", upgradedVocab: aiRes.text, usedModel: aiRes.usedModel, latencyMs: aiRes.latencyMs };
+  return { status: "success", upgradedVocab: aiRes.text, usedModel: aiRes.usedModel, usedEndpoint: aiRes.usedEndpoint || "", usedKeyIndex: aiRes.usedKeyIndex, latencyMs: aiRes.latencyMs || 0 };
 }
 
 function handleFixSingleCurationBox_(payload) {
@@ -3291,7 +3468,8 @@ function handleFixSingleCurationBox_(payload) {
     noThink: true,
     preferStableFast: true,
     temperature: 0.15,
-    maxTotalMs: 55000
+    maxTotalMs: 55000,
+    preferGroq: payload.preferGroq !== false
   });
   appendSysLog_("FIX-BOX", jobKey || gradeCode, "🔧 Đã FIX sạch khung [" + boxType.toUpperCase() + "] (" + aiRes.text.length + "kt • " + aiRes.usedModel + ")");
   return {
@@ -3299,7 +3477,9 @@ function handleFixSingleCurationBox_(payload) {
     boxType: boxType,
     fixedContent: aiRes.text,
     usedModel: aiRes.usedModel,
-    latencyMs: aiRes.latencyMs
+    usedEndpoint: aiRes.usedEndpoint || "",
+    usedKeyIndex: aiRes.usedKeyIndex,
+    latencyMs: aiRes.latencyMs || 0
   };
 }
 
@@ -3449,7 +3629,7 @@ function handleGenerateTraBaiTsv_(payload) {
   var apiKeys = payload.apiKeys || [];
   var t0All = Date.now();
   var usedModels = [];
-  var subOpts = { fastFail: true, noThink: true, preferStableFast: true, temperature: 0.1, maxTotalMs: 32000 };
+  var subOpts = { fastFail: true, noThink: true, preferStableFast: true, temperature: 0.1, maxTotalMs: 32000, preferGroq: payload.preferGroq !== false };
 
   // Chạy 3 lượt độc lập theo đúng thứ tự: vocab -> wordform -> prep (nhanh, gọn, 0% cụt chữ cuối!)
   var jobsPlan = [
@@ -3544,8 +3724,9 @@ function callGeminiWithRotation_(apiKeysInput, tier, promptText, maxTokens, opts
   var keyObjs = allKeyObjs.filter(function(x) { return x.key.indexOf("gsk_") !== 0; });
   if (!keyObjs.length && !groqKeyObjs.length) throw new Error("Chưa có API Key (Gemini hoặc Groq)! Hãy mở 🔑 AI Key Hub để thêm.");
   var forcedPrefModel = String(opts.preferredModel || "").trim();
-  if (forcedPrefModel && forcedPrefModel.indexOf("groq:") === 0 && groqKeyObjs.length && !opts.geminiOnly) {
-    var exactGroqM = forcedPrefModel.slice(5).trim();
+  var preferGroqFirst = Boolean(opts.preferGroq) && !forcedPrefModel && groqKeyObjs.length > 0 && !opts.geminiOnly && String(promptText || "").length < 32000;
+  if ((preferGroqFirst || (forcedPrefModel && forcedPrefModel.indexOf("groq:") === 0)) && groqKeyObjs.length && !opts.geminiOnly) {
+    var exactGroqM = (forcedPrefModel && forcedPrefModel.indexOf("groq:") === 0) ? forcedPrefModel.slice(5).trim() : "";
     try {
       var pinnedGroq = groqKeyObjs.map(function(g) { return { key: g.key, uiIndex: g.uiIndex, fastModel: exactGroqM || g.fastModel }; });
       return callGroqWithRotation_(pinnedGroq, promptText, maxTokens || 8192, (typeof opts.temperature === "number") ? opts.temperature : 0.3);
@@ -4120,7 +4301,10 @@ function buildStage5SuperPrompt_(partNum, ctx) {
   var globalRule =
     "GLOBAL ROLE=Linguistics+ELT+Grammar+HSG+Data Expert. GRADE=" + ctx.gradeCode + " — " + ctx.unitName + " (" + ctx.targetCeiling + ").\n" +
     "BRAND=" + STAGE5_BRAND.site + " | TEACHER=" + STAGE5_BRAND.teacher + " | XƯNG HÔ BẮT BUỘC: luôn xưng \"" + STAGE5_BRAND.selfPronoun + "\", LUÔN gọi \"" + STAGE5_BRAND.studentPronoun + "\" (TUYỆT ĐỐI CẤM dùng \"em / các em / bạn lẻ / mình / tôi\").\n" +
-    "NO INTRO/OUTRO CHATTER. NO INVENTION. PRESERVE EXACT MUST (*). NEVER USE HTML/LATEX/$.\n\n";
+    "NO INTRO/OUTRO CHATTER. NO INVENTION. PRESERVE EXACT MUST (*). NEVER USE HTML/LATEX/$.\n" +
+    (ctx.strictOriginal && [7, 8, 10].indexOf(partNum) !== -1
+      ? "ORIGINALITY & ANTI-COPYRIGHT LOCK (MANDATORY): Use reference documents ONLY to extract target vocabulary, grammar points, and phonetic sounds. Author 100% BRAND-NEW original sentences, contexts, questions, and passages — NEVER copy verbatim questions/passages from reference exams or mention third-party source names/watermarks.\n\n"
+      : "\n");
   if (partNum === 1) {
     return globalRule +
       "NHIỆM VỤ: Xuất **PART 1 — WORD FORM (TỪ LOẠI)** — CHỈ XUẤT 1 DÒNG QUY TẮC + 1 BẢNG MARKDOWN ĐÚNG 8 CỘT (KHÔNG BÀI TẬP).\n" +
@@ -4329,8 +4513,11 @@ function handleRunStage5SinglePart_(payload) {
     var fallback1A = readDriveTextByName_(f.cand1A, prefix + "CANDIDATES_WORDFORM.txt") + "\n" +
       readDriveTextByName_(f.cand1A, prefix + "CANDIDATES_PREP.txt") + "\n" +
       readDriveTextByName_(f.cand1A, prefix + "CANDIDATES_VOCAB.txt");
+    var fallbackAux = stripAuxHeader_(readDriveTextById_(aux.wordformText) || readDriveTextByName_(f.ready0B, prefix + "04_WORDFORM_SOURCE.txt")) + "\n" +
+      stripAuxHeader_(readDriveTextById_(aux.mustText) || readDriveTextByName_(f.ready0B, prefix + "02_MUST_LIST.txt"));
     if (fallback1A.trim().length > 80) lockedMaster = fallback1A.trim();
-    else return { status: "error", message: "Chưa có danh sách từ vựng (1A/1B)! Hãy bấm AI Bóc 3 Danh Sách hoặc Chốt Bước 4 trước." };
+    else if (fallbackAux.trim().length > 20) lockedMaster = fallbackAux.trim();
+    else return { status: "error", message: "Chưa có danh sách từ vựng (1A/1B hoặc nguồn Ô 2/Ô 4)! Hãy nạp nguồn hoặc bấm AI Bóc 3 Danh Sách trước." };
   }
 
   var p1Txt = readDriveTextById_(pIds[1]) || readDriveTextByName_(f.out2A, prefix + "PART_1.txt");
@@ -4360,13 +4547,14 @@ function handleRunStage5SinglePart_(payload) {
     unitExcerpt: (partNum === 7) ? (readDriveTextById_(job.fullOcrFileId) || "").slice(0, 7000) : "",
     grammarText: (partNum === 7) ? stripAuxHeader_(readDriveTextById_(aux.grammarText) || readDriveTextByName_(f.ready0B, prefix + "05_X_GRAMMAR_ONLY_P6.txt")) : "",
     phoneticsText: (partNum === 8) ? stripAuxHeader_(readDriveTextById_(aux.phoneticsText) || readDriveTextByName_(f.ready0B, prefix + "07_X_PHONETICS_ONLY_P7.txt")) : "",
-    oldStoryText: (partNum === 10) ? stripAuxHeader_(readDriveTextById_(aux.oldStoryText) || readDriveTextByName_(f.ready0B, prefix + "06_X_OLD_STORY_ONLY_P8.txt")) : ""
+    oldStoryText: (partNum === 10) ? stripAuxHeader_(readDriveTextById_(aux.oldStoryText) || readDriveTextByName_(f.ready0B, prefix + "06_X_OLD_STORY_ONLY_P8.txt")) : "",
+    strictOriginal: payload.strictOriginal !== false
   };
 
   var apiKeys = payload.apiKeys || [];
   var fastFb = Boolean(payload.forceFastFallback);
   var s5Pref = String(payload.preferredModel || "").trim();
-  var stdOpts = { fastFail: true, preferStableFast: fastFb, noThink: fastFb, maxTotalMs: 55000, preferredModel: s5Pref };
+  var stdOpts = { fastFail: true, preferStableFast: fastFb, noThink: fastFb, maxTotalMs: 55000, preferredModel: s5Pref, preferGroq: (meta.tier === "fast" && payload.preferGroq !== false) };
   var imgSubOpts = { fastFail: true, preferStableFast: fastFb, noThink: fastFb, noContinue: true, maxTotalMs: 42000, preferredModel: s5Pref };
   var aiRes = null, finalText = "", storySaved = false, tStartAll = Date.now();
   if (partNum === 6) {
@@ -4427,7 +4615,7 @@ function handleRunStage5SinglePart_(payload) {
         }
       });
     };
-    var p9Opts = { fastFail: true, noThink: true, preferStableFast: true, noContinue: true, temperature: 0.1, maxTotalMs: 42000 };
+    var p9Opts = { fastFail: true, noThink: true, preferStableFast: true, noContinue: true, temperature: 0.1, maxTotalMs: 42000, preferGroq: payload.preferGroq !== false };
     ctx.part8Text = ex8.tableText;
     var r9 = callGeminiWithRotation_(apiKeys, "fast", buildStage5SuperPrompt_(9, ctx), 8192, p9Opts);
     collectValidP9Rows(r9.text);
@@ -5207,7 +5395,7 @@ function handleResumeAllWithDriveAudit_(payload) {
         if (unitKey.indexOf(gCode + "_") !== 0) continue;
         var safeUnit = unitKey.slice(gCode.length + 1);
         var prefix = "[" + unitKey + "]_";
-        var f0B = getSubFolderIfExists_(uFolder, "0B_OCR_READY_FOR_NLM");
+        var f0B = getSubFolderIfExists_(uFolder, "0B_OCR_READY") || getSubFolderIfExists_(uFolder, "0B_OCR_READY_FOR_NLM");
         var f1A = getSubFolderIfExists_(uFolder, "1A_RAW_CANDIDATES");
         var f1B = getSubFolderIfExists_(uFolder, "1B_APPROVED_LOCKED");
         var f2A = getSubFolderIfExists_(uFolder, "2A_PARTS_OUTPUTS");
@@ -5316,7 +5504,7 @@ function handleResumeAllWithDriveAudit_(payload) {
         }
         idx[unitKey] = {
           jobKey: unitKey, gradeCode: gCode, unitName: safeUnit, targetCeiling: gCfg.targetCeiling,
-          priority: oldJob.priority || 0, unitFolderUrl: uFolder.getUrl(), ready0BUrl: f0B ? f0B.getUrl() : "",
+          priority: oldJob.priority || 0, unitFolderUrl: uFolder.getUrl(), ready0BUrl: f0B ? f0B.getUrl() : "", folderUrls: { unit: uFolder.getUrl(), raw0A: (getSubFolderIfExists_(uFolder, "0A_RAW_INPUTS")||uFolder).getUrl(), ready0B: (f0B||uFolder).getUrl(), cand1A: (f1A||uFolder).getUrl(), lock1B: (f1B||uFolder).getUrl(), out2A: (f2A||uFolder).getUrl(), word2B: (f2B||uFolder).getUrl() },
           phaseStatus: phaseStatus, checkpointDetail: detail,
           totalPdfParts: (ocrManSum && ocrManSum.totalBatches) ? ocrManSum.totalBatches : (oldJob.totalPdfParts || 1),
           completedPdfParts: (ocrManSum && ocrManSum.doneBatchIndices && ocrManSum.doneBatchIndices.length) ? ocrManSum.doneBatchIndices : (fullOcr ? [1] : (oldJob.completedPdfParts || [])),
@@ -5445,7 +5633,7 @@ function handleExtractCandidatesDirectAi_(payload) {
   selectedTypes.forEach(function(typ, idxT) {
     var prompt = buildDirectExtractPromptV4_(typ, f.gradeCode, f.safeUnit, gCfg.targetCeiling, radarTxt, ocrTxt, mustTxt, doneTxt, wfSrcTxt);
     var resAi = callGeminiWithRotation_(shiftApiKeysForSubCall_(apiKeys, idxT), "fast", prompt, 16384, {
-      fastFail: true, noThink: true, preferStableFast: true, temperature: 0.2, maxTotalMs: 55000, preferredModel: String(payload.preferredModel || "").trim()
+      fastFail: true, noThink: true, preferStableFast: true, temperature: 0.2, maxTotalMs: 55000, preferredModel: String(payload.preferredModel || "").trim(), preferGroq: payload.preferGroq !== false
     });
     var cleanText = sanitizeNlmCandidateTextServer_(resAi.text || "");
     var saved = upsertTextFile_(f.cand1A, prefix + "CANDIDATES_" + typ.toUpperCase() + ".txt", cleanText);
@@ -5517,7 +5705,7 @@ function getReviewFolders_(customDriveUrl, gradeCode, reviewName) {
   return {
     root: root,
     revFolder: rFolder,
-    ready0B: ensureSubFolder_(rFolder, "0B_OCR_READY_FOR_NLM"),
+    ready0B: getSubFolderIfExists_(rFolder, "0B_OCR_READY") || getSubFolderIfExists_(rFolder, "0B_OCR_READY_FOR_NLM") || ensureSubFolder_(rFolder, "0B_OCR_READY"),
     outRev: ensureSubFolder_(rFolder, "2A_REVIEW_OUTPUTS"),
     word2B: ensureSubFolder_(rFolder, "2B_FINAL_WORD_EXPORT"),
     gradeCode: gCode,
@@ -5573,6 +5761,7 @@ function handleRunReviewModuleAi_(payload) {
     "CHUYÊN ĐỀ CẦN SOẠN: **" + spec.title + "**\n" +
     "YÊU CẦU NỘI DUNG: " + spec.desc + "\n" +
     (extraNote ? ("YÊU CẦU RIÊNG CỦA THẦY: " + extraNote + "\n") : "") +
+    (payload.strictOriginal !== false ? ("CHỐNG BẢN QUYỀN — VIẾT MỚI NGỮ LIỆU 100%: Chỉ bám khung chủ điểm, từ vựng, cấu trúc ngữ pháp và âm mục tiêu từ tài liệu nguồn; TUYỆT ĐỐI TỰ SÁNG TÁC 100% câu hỏi mới, ngữ cảnh mới và đoạn văn đọc hiểu mới, KHÔNG chép nguyên văn đề cũ hay tên nguồn sưu tầm.\n") : "") +
     "\nQUY TẮC ĐỊNH DẠNG BẮT BUỘC (ĐỂ XUẤT WORD 2 BẢN HỌC SINH / GIÁO VIÊN SẠCH ĐẸP):\n" +
     "1. Chia ĐÚNG 2 khối rõ ràng bằng 2 dòng phân cách chính xác sau:\n" +
     "   `=== PHẦN HỌC SINH ===`\n" +

@@ -7,7 +7,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "7.2.0",
+  VERSION: "7.3.0",
   DEFAULT_ROOT_FOLDER_ID: "1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
@@ -96,7 +96,7 @@ function handleClientRequest(payload) {
       case "setNlmGradeBinding":   return handleSetNlmGradeBinding_(payload);
       case "issueNlmPing":         return handleIssueNlmPing_();
       case "workerHeartbeat":      return handleWorkerHeartbeat_(payload);
-      case "getDashboardSnapshot": return handleGetDashboardSnapshot_();
+      case "getDashboardSnapshot": return handleGetDashboardSnapshot_(payload);
 
       // Giai đoạn 2: Ingestion & Hybrid OCR & Cumulative Memory
       case "getCumulativeMemory":  return handleGetCumulativeMemory_(payload);
@@ -213,7 +213,7 @@ function getRootFolder_(customUrlOrId) {
   var props = PropertiesService.getScriptProperties();
   var prevRootId = props.getProperty(ELT_V2.PROP_ROOT_ID) || "";
   var explicitId = extractDriveId_(customUrlOrId);
-  var targetId = explicitId || ELT_V2.DEFAULT_ROOT_FOLDER_ID || prevRootId;
+  var targetId = explicitId || prevRootId || ELT_V2.DEFAULT_ROOT_FOLDER_ID;
   var root = null;
   if (targetId) {
     try {
@@ -927,7 +927,8 @@ function handleWorkerHeartbeat_(payload) {
   };
 }
 
-function handleGetDashboardSnapshot_() {
+function handleGetDashboardSnapshot_(payload) {
+  if (payload && payload.driveFolderUrl) { try { getRootFolder_(payload.driveFolderUrl); } catch (eR) {} }
   var cache = CacheService.getScriptCache();
   var nowMs = Date.now();
   var hbMap = {};
@@ -1932,7 +1933,7 @@ function testSmartVocabRadarOnLatestJob() {
   var keys = Object.keys(idx).sort(function(a, b) { return (idx[b].updatedAt || 0) - (idx[a].updatedAt || 0); });
   if (!keys.length) { Logger.log("⚠️ Chưa có Job nào trên Drive!"); return; }
   var job = idx[keys[0]];
-  var f = getUnitFolders_("", job.gradeCode, job.unitName);
+  var f = getUnitFolders_((typeof payload !== "undefined" && payload && payload.driveFolderUrl) ? payload.driveFolderUrl : "", job.gradeCode, job.unitName);
   var prefix = "[" + f.unitKey + "]_";
   var t0 = Date.now();
   var radarTxt = buildAndSaveSmartVocabRadar_(f, prefix, job.gradeCode);
@@ -3127,7 +3128,7 @@ function handleCheckCandidateStepDone_(payload) {
   );
   var mapName = { wordform: "WORDFORM", prep: "PREP", vocab: "VOCAB" }[listType];
   if (!mapName) return { status: "success", alreadyDone: false, lostOwnership: lostOwner };
-  var f = getUnitFolders_("", job.gradeCode, job.unitName);
+  var f = getUnitFolders_((typeof payload !== "undefined" && payload && payload.driveFolderUrl) ? payload.driveFolderUrl : "", job.gradeCode, job.unitName);
   var m = findDriveFileMeta_(f.cand1A, "[" + jobKey + "]_CANDIDATES_" + mapName + ".txt");
   var exists = Boolean(m && isValid1ACandidateContent_(readDriveTextById_(m.id)));
   if (!lostOwner && !exists && leaseId) {
@@ -3172,7 +3173,7 @@ function handleReportWorkerProgress_(payload) {
       if (rawAuthErr && bindings[rawAuthErr]) { delete bindings[rawAuthErr]; bindChanged = true; }
       if (bindChanged) saveNlmGradeBindings_(bindings);
 
-      var fAudit = getUnitFolders_("", job.gradeCode, job.unitName);
+      var fAudit = getUnitFolders_((typeof payload !== "undefined" && payload && payload.driveFolderUrl) ? payload.driveFolderUrl : "", job.gradeCode, job.unitName);
       var allDoneNow = auditLive1ACandidatesOnDrive_(fAudit, jobKey, job, nowMs);
       var remMiss = ELT_STEP_ORDER_.filter(function(s) {
         return !(job.completedCandidates && job.completedCandidates[s] && job.completedCandidates[s].done);
@@ -3261,7 +3262,7 @@ function handleSaveCandidatePart_(payload) {
     var job = idx[jobKey];
     if (!job) return { status: "error", message: "Không tìm thấy Job: " + jobKey };
 
-    var f = getUnitFolders_("", job.gradeCode, job.unitName);
+    var f = getUnitFolders_((typeof payload !== "undefined" && payload && payload.driveFolderUrl) ? payload.driveFolderUrl : "", job.gradeCode, job.unitName);
     var fileName = "[" + jobKey + "]_CANDIDATES_" + listType.toUpperCase() + ".txt";
     var saved = upsertTextFile_(f.cand1A, fileName, content);
 
@@ -3343,7 +3344,7 @@ function handleLoadJobCandidates_(payload) {
   var job = idx[jobKey];
   if (!job) return { status: "error", message: "Không tìm thấy Job: " + jobKey };
 
-  var f = getUnitFolders_("", job.gradeCode, job.unitName);
+  var f = getUnitFolders_((typeof payload !== "undefined" && payload && payload.driveFolderUrl) ? payload.driveFolderUrl : "", job.gradeCode, job.unitName);
   var prefix = "[" + jobKey + "]_";
 
   // Thứ tự ưu tiên: Bản đã khóa 1B -> Bản đã CHỐT FIX 3 KHUNG -> Bản thô 1A từ NLM
@@ -3396,7 +3397,7 @@ function handleSaveFixedCurationLists_(payload) {
     var prep = String(payload.fixedPrep || "").trim();
     if (!wf && !voc && !prep) return { status: "error", message: "Cả 3 khung đang trống, chưa có dữ liệu để CHỐT FIX!" };
 
-    var f = getUnitFolders_("", job.gradeCode, job.unitName);
+    var f = getUnitFolders_((typeof payload !== "undefined" && payload && payload.driveFolderUrl) ? payload.driveFolderUrl : "", job.gradeCode, job.unitName);
     var prefix = "[" + jobKey + "]_";
     var nowMs = Date.now();
 
@@ -3485,7 +3486,7 @@ function handleLockApprovedLists_(payload) {
     var voc = String(payload.approvedVocab || "").trim();
     var prep = String(payload.approvedPrep || "").trim();
 
-    var f = getUnitFolders_("", job.gradeCode, job.unitName);
+    var f = getUnitFolders_((typeof payload !== "undefined" && payload && payload.driveFolderUrl) ? payload.driveFolderUrl : "", job.gradeCode, job.unitName);
     var prefix = "[" + jobKey + "]_";
 
     var masterContent =
@@ -3829,7 +3830,7 @@ function handleGenerateTraBaiTsv_(payload) {
     var idx = getJobsIndex_(false);
     var job = idx[jobKey];
     if (job) {
-      unitFolders = getUnitFolders_("", job.gradeCode, job.unitName);
+      unitFolders = getUnitFolders_((typeof payload !== "undefined" && payload && payload.driveFolderUrl) ? payload.driveFolderUrl : "", job.gradeCode, job.unitName);
       var p1Id = job.parts2AFileIds && job.parts2AFileIds[1];
       part1Ref = readDriveTextById_(p1Id) || readDriveTextByName_(unitFolders.out2A, "[" + jobKey + "]_PART_1.txt") || "";
     }
@@ -4682,7 +4683,7 @@ function handleLoadStage5JobState_(payload) {
   var job = idx[jobKey];
   if (!job) return { status: "error", message: "Không tìm thấy Job: " + jobKey };
 
-  var f = getUnitFolders_("", job.gradeCode, job.unitName);
+  var f = getUnitFolders_((typeof payload !== "undefined" && payload && payload.driveFolderUrl) ? payload.driveFolderUrl : "", job.gradeCode, job.unitName);
   var prefix = "[" + jobKey + "]_";
   var partsText = {};
   var pIds = job.parts2AFileIds || {};
@@ -4711,7 +4712,7 @@ function handleRunStage5SinglePart_(payload) {
   var job = idx[jobKey];
   if (!job) return { status: "error", message: "Không tìm thấy Job: " + jobKey };
 
-  var f = getUnitFolders_("", job.gradeCode, job.unitName);
+  var f = getUnitFolders_((typeof payload !== "undefined" && payload && payload.driveFolderUrl) ? payload.driveFolderUrl : "", job.gradeCode, job.unitName);
   var prefix = "[" + jobKey + "]_";
   var lockedIds = job.lockedFileIds || {};
   var aux = job.auxFileIds || {};
@@ -4904,7 +4905,7 @@ function handleSaveStage5ManualPart_(payload) {
   var idx = getJobsIndex_(false);
   var job = idx[jobKey];
   if (!job) return { status: "error", message: "Không tìm thấy Job: " + jobKey };
-  var f = getUnitFolders_("", job.gradeCode, job.unitName);
+  var f = getUnitFolders_((typeof payload !== "undefined" && payload && payload.driveFolderUrl) ? payload.driveFolderUrl : "", job.gradeCode, job.unitName);
   var saved = upsertTextFile_(f.out2A, "[" + jobKey + "]_PART_" + partNum + ".txt", content);
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
@@ -4930,7 +4931,7 @@ function handleRerunStage5ImagePromptOnly_(payload) {
   var idx = getJobsIndex_(false);
   var job = idx[jobKey];
   if (!job) return { status: "error", message: "Không tìm thấy Job: " + jobKey };
-  var f = getUnitFolders_("", job.gradeCode, job.unitName);
+  var f = getUnitFolders_((typeof payload !== "undefined" && payload && payload.driveFolderUrl) ? payload.driveFolderUrl : "", job.gradeCode, job.unitName);
   var prefix = "[" + jobKey + "]_";
   var lockedIds = job.lockedFileIds || {};
   var pIds = job.parts2AFileIds || {};
@@ -5359,7 +5360,7 @@ function handleExportStage5WordDocx_(payload) {
     var idx = getJobsIndex_(false);
     var job = idx[jobKey];
     if (!job) return { status: "error", message: "Không tìm thấy Job: " + jobKey };
-    var f = getUnitFolders_("", job.gradeCode, job.unitName);
+    var f = getUnitFolders_((typeof payload !== "undefined" && payload && payload.driveFolderUrl) ? payload.driveFolderUrl : "", job.gradeCode, job.unitName);
     var prefix = "[" + jobKey + "]_", partsMap = {}, readyCount = 0, pIds = job.parts2AFileIds || {};
     for (var p = 1; p <= 10; p++) {
       var txt = readDriveTextById_(pIds[p]) || readDriveTextByName_(f.out2A, prefix + "PART_" + p + ".txt") || "";

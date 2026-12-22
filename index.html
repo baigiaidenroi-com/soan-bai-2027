@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="ELT Studio V3">
   <link rel="manifest" href="./manifest.json">
-  <title>ELT Studio 2027 V7.2 FINAL — Full Screen Laptop, OCR 99.5%, 100% Radar 25/50/20 &amp; TOP Bar Siêu Mỏng</title>
+  <title>ELT Studio 2027 V7.3 FINAL — Multi-Task 4 Khối Độc Lập, Khóa Folder Drive, Radar 25/50/20 Đủ Nghĩa VN</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -743,6 +743,13 @@
     .mc-chip.prep { background:#ffedd5; border-color:#fb923c; color:#9a3412; }
     .mc-chip.miss { background:#fee2e2; border-color:#f87171; color:#991b1b; }
     .s5-scope-pill { display:inline-flex; align-items:center; gap:5px; padding:4px 9px; border-radius:8px; background:#eef2ff; border:1.5px solid #6366f1; color:#312e81; font-size:12px; font-weight:800; }
+
+    .v73-drive-lock-bar {
+      display:flex; align-items:center; gap:7px; flex-wrap:wrap;
+      margin-top:8px; padding:6px 10px; border-radius:9px;
+      background:#f0fdfa; border:1.5px solid #14b8a6; font-size:12.5px;
+    }
+    .ms-arr { color:#64748b; font-size:10px; font-weight:900; user-select:none; }
   </style></head>
 <body>
 <div id="toastBox"></div>
@@ -759,7 +766,7 @@
     <div class="row-between" style="gap:6px;">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <strong style="font-size:15.5px;color:#38bdf8;">🚀 ELT STUDIO 2027</strong>
-        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm xem có gì mới & kiểm tra cập nhật">V7.2.1</span>
+        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm xem có gì mới & kiểm tra cập nhật">V7.3.0</span>
         <span id="stickyActiveJobBadge" style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:800;">Sẵn sàng</span>
         <span id="stickyLiveMsg" style="font-size:11.5px;color:#cbd5e1;max-width:460px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Drive 2027 • OCR 99.5% • Full-Corpus Radar 25/50/20</span>
       </div>
@@ -836,7 +843,7 @@
       <div class="settings-modal-hdr">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <strong style="font-size:15px;color:#38bdf8;">⚙️ TRUNG TÂM CÀI ĐẶT &amp; KỸ THUẬT — ELT STUDIO 2027</strong>
-          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V7.2.1 FINAL • Clean Wipe + Guard</span>
+          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V7.3.0 FINAL • Multi-Task 4 Khối + Drive Lock</span>
         </div>
         <button type="button" class="btn btn-danger btn-sm" onclick="closeSettingsModal()">✖ Đóng (ESC)</button>
       </div>
@@ -943,7 +950,7 @@
         <div class="st-pane" id="stPane_updates">
           <div class="row-between" style="padding:11px 14px;background:#eff6ff;border:1.5px solid #93c5fd;border-radius:10px;">
             <div>
-              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V7.2.1</span></strong>
+              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V7.3.0</span></strong>
               <div id="stCurBuildMeta" style="font-size:11.5px;color:#475569;margin-top:2px;">Cơ chế Auto-Updater: Tự kiểm tra GitHub/Vercel mỗi 30 giây &amp; tự cập nhật tức thì khi rảnh, kèm popup báo Có Gì Mới.</div>
             </div>
             <div style="display:flex;gap:6px;">
@@ -1268,7 +1275,13 @@
       </div>
     </div>
 
-    <div class="grid-4" id="gradeSelectorGrid" style="margin-top:10px;"></div>
+    <div class="v73-drive-lock-bar">
+      <strong style="color:#0f766e;white-space:nowrap;">📂 Thư mục Drive lưu dữ liệu:</strong>
+      <input type="text" id="homeDriveFolderInput" value="https://drive.google.com/drive/folders/1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0" placeholder="Dán link https://drive.google.com/drive/folders/... để khóa nơi lưu 100%" oninput="saveDriveUrl(this.value)" style="flex:1;min-width:260px;font-size:12.5px;padding:5px 9px;">
+      <button type="button" class="btn btn-success btn-sm" onclick="applyHomeDriveFolderLockUI()" title="Khóa thư mục này làm kho lưu duy nhất cho mọi Khối lớp & đồng bộ Drive ngay">💾 Khóa Folder</button>
+      <a id="homeDriveOpenLink" href="https://drive.google.com/drive/folders/1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0" target="_blank" class="btn btn-dark btn-sm" style="text-decoration:none;">📂 Mở Drive ↗</a>
+    </div>
+    <div class="grid-4" id="gradeSelectorGrid" style="margin-top:8px;"></div>
     <div id="activeGradeBanner" style="margin-top:8px;padding:8px 12px;border-radius:8px;border:1.5px solid #059669;background:#ecfdf5;font-size:12.5px;font-weight:800;"></div>
 
     <div class="stepper">
@@ -1970,7 +1983,7 @@ let selectedPdfFile = null;
     6: '📥 Kéo thả <b>OLD STORY</b>',
     7: '📥 Kéo thả <b>PHONETICS</b>'
   };
-  const ELT_APP_VERSION = '7.2.1';
+  const ELT_APP_VERSION = '7.3.0';
   let eltDetectedNewVersion = '';
 
   const DEFAULT_V4_CHANGELOG = [
@@ -2082,6 +2095,10 @@ let selectedPdfFile = null;
       localSub: '',
       auxFiles: {},
       auxBatchStatus: {},
+      ocrTitle: '⚡ Sẵn sàng: Chọn Khối Lớp, nạp nguồn rồi bấm Khởi Chạy',
+      ocrSub: 'Browser-Direct OCR Song Song + 6 Mẻ Phụ ➔ Chốt Drive B2_OCR',
+      ocrDoneBannerText: '',
+      stage3Ui: null,
       localMsg: ''
     };
   }
@@ -2152,8 +2169,22 @@ let selectedPdfFile = null;
   function saveDriveUrl(v) {
     const clean = cleanDriveFolderUrlInput(v);
     const inp = document.getElementById('driveFolderUrlInput');
-    if (inp && clean !== v) inp.value = clean;
+    if (inp && inp.value !== clean) inp.value = clean;
+    const hInp = document.getElementById('homeDriveFolderInput');
+    if (hInp && hInp.value !== clean) hInp.value = clean;
+    const hLnk = document.getElementById('homeDriveOpenLink');
+    if (hLnk && clean) hLnk.href = clean;
     SafeStorage.set('elt_v4_drive', clean);
+  }
+  async function applyHomeDriveFolderLockUI() {
+    const hInp = document.getElementById('homeDriveFolderInput');
+    const clean = cleanDriveFolderUrlInput(hInp?.value || '');
+    if (!clean || !/drive\.google\.com\/drive\/.*folders\//i.test(clean)) {
+      return showToast('⚠️ Link thư mục Google Drive không hợp lệ! Hãy dán đúng link dạng https://drive.google.com/drive/folders/...', 'warn');
+    }
+    saveDriveUrl(clean);
+    showToast('🔄 Đang khóa thư mục Drive mới & đồng bộ Bảng Theo Dõi...', 'info');
+    await testBackendHealth(true);
   }
   function saveStudentHeaderTitle(v) { SafeStorage.set('elt_v3_student_header', (v || '').trim()); }
 
@@ -2166,14 +2197,18 @@ let selectedPdfFile = null;
     return Boolean(keyCooldownUntilMap[uiIndex] && Date.now() < keyCooldownUntilMap[uiIndex]);
   }
   function callBackend(payload) {
+    const activeDrive = cleanDriveFolderUrlInput(document.getElementById('homeDriveFolderInput')?.value || document.getElementById('driveFolderUrlInput')?.value || SafeStorage.get('elt_v4_drive', ''));
+    const finalPayload = (payload && typeof payload === 'object' && !payload.driveFolderUrl && activeDrive)
+      ? { ...payload, driveFolderUrl: activeDrive }
+      : payload;
     return new Promise((resolve, reject) => {
       if (typeof google !== 'undefined' && google.script && google.script.run) {
-        google.script.run.withSuccessHandler(resolve).withFailureHandler(e => reject(new Error(e.message || String(e)))).handleClientRequest(payload);
+        google.script.run.withSuccessHandler(resolve).withFailureHandler(e => reject(new Error(e.message || String(e)))).handleClientRequest(finalPayload);
         return;
       }
       const wh = (document.getElementById('webhookUrlInput')?.value || SafeStorage.get('elt_v2_webhook', '')).trim();
       if (!wh) return reject(new Error('Chưa dán link Google Apps Script (.../exec) vào ô số 3!'));
-      fetch(wh, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(payload) })
+      fetch(wh, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(finalPayload) })
         .then(r => r.json()).then(resolve).catch(reject);
     });
   }
@@ -2934,6 +2969,25 @@ function countLoadedSlotsInWorkspace(ws) {
     const g = GRADE_CONFIGS[gCode];
     const panel = document.getElementById('step12Panel');
     if (panel && g) { panel.style.borderColor = g.color; panel.style.borderTopWidth = '5px'; }
+
+    if (typeof renderSmartInboxPreviewBar === 'function') renderSmartInboxPreviewBar();
+    const tEl = document.getElementById('pipelineStatusTitle');
+    const sEl = document.getElementById('pipelineStatusSub');
+    const fEl = document.getElementById('ocrProgressFill');
+    const dBnr = document.getElementById('ocrDoneNextBanner');
+    const dTxt = document.getElementById('ocrDoneNextBannerText');
+    if (tEl) tEl.innerText = ws.ocrTitle || ('⚡ Sẵn sàng cho ' + gCode + ': Nạp nguồn rồi bấm Khởi Chạy');
+    if (sEl) sEl.innerText = ws.ocrSub || 'Browser-Direct OCR Song Song + 6 Mẻ Phụ ➔ Chốt Drive B2_OCR';
+    if (fEl) fEl.style.width = (ws.localPhase === 'ocr_done' ? 100 : (ws.localPct || 0)) + '%';
+    if (dBnr) dBnr.style.display = (ws.localPhase === 'ocr_done') ? 'flex' : 'none';
+    if (dTxt && ws.ocrDoneBannerText) dTxt.innerText = ws.ocrDoneBannerText;
+    const isThisGradeOcrRunning = ws.localPhase === 'ocr_running';
+    const curJk = gCode + '_' + String(ws.unitName || 'UNIT 5').trim().toUpperCase().replace(/[^A-Z0-9À-Ỹ_-]/g, '_');
+    if (typeof setOcrControlButtonsVisibleV7 === 'function') {
+      setOcrControlButtonsVisibleV7(isThisGradeOcrRunning, typeof ocrPausedJobKeys !== 'undefined' && ocrPausedJobKeys.has(curJk));
+    }
+    if (typeof renderStage3PanelForGradeV73 === 'function') renderStage3PanelForGradeV73(gCode);
+
     renderOcrBatchPlan(ws);
     updateJobBanner();
   }
@@ -4459,7 +4513,7 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
     return c.toDataURL('image/jpeg', 0.82);
   }
 
-  const MAX_CONCURRENT_OCR_GRADES = 2;
+  const MAX_CONCURRENT_OCR_GRADES = 4;
   let activeOcrCount = 0;
   const activeOcrJobKeys = new Set();
 
@@ -5015,7 +5069,7 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
         const pctBase = Math.round(12 + (bIdx / totalBatches) * 78);
         ws.localPct = pctBase;
         ws.localMsg = '✂️ Mẻ ' + bNum + '/' + totalBatches + ' (' + batch.sourceLabel + ' • ' + batch.pageRangeLabel + ')...';
-        if (titleEl && currentGrade === task.gradeCode) titleEl.innerText = '[' + jobKey + '] ' + ws.localMsg;
+        ws.ocrTitle = '[' + jobKey + '] ' + ws.localMsg; if (titleEl && currentGrade === task.gradeCode) titleEl.innerText = ws.ocrTitle;
         if (subEl && currentGrade === task.gradeCode) subEl.innerText = 'Đang chạy Tầng 1–2 Triage & XY-Cut++ ➔ Tầng 3 Vision Micro-Batch 3 trang/lượt';
         if (fillEl && currentGrade === task.gradeCode) fillEl.style.width = pctBase + '%';
         renderStickyParallelLanes();
@@ -5096,7 +5150,7 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
           if (visionQueue.length > 0) {
             const vResMap = await runVisionMicroBatchesV3(task, jobKey, bNum, visionQueue, (curM, totM, cnt) => {
               ws.localMsg = '⚡ Mẻ ' + bNum + '/' + totalBatches + ' • Vision lượt ' + curM + '/' + totM + ' (' + cnt + ' trang song song)...';
-              if (titleEl && currentGrade === task.gradeCode) titleEl.innerText = '[' + jobKey + '] ' + ws.localMsg;
+              ws.ocrTitle = '[' + jobKey + '] ' + ws.localMsg; if (titleEl && currentGrade === task.gradeCode) titleEl.innerText = ws.ocrTitle;
               renderStickyParallelLanes();
             });
 
@@ -5139,7 +5193,7 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
               pushAppLog('OCR', jobKey, '🧩 Phát hiện trang bị cụt MAX_TOKENS ➔ Tự cắt dải SAHI (' + sahiQueue.length + ' dải)...', 'warn');
               const sahiResMap = await runVisionMicroBatchesV3(task, jobKey, bNum, sahiQueue, (curM, totM) => {
                 ws.localMsg = '🧩 Mẻ ' + bNum + '/' + totalBatches + ' • Quét lại dải SAHI ' + curM + '/' + totM + '...';
-                if (titleEl && currentGrade === task.gradeCode) titleEl.innerText = '[' + jobKey + '] ' + ws.localMsg;
+                ws.ocrTitle = '[' + jobKey + '] ' + ws.localMsg; if (titleEl && currentGrade === task.gradeCode) titleEl.innerText = ws.ocrTitle;
                 renderStickyParallelLanes();
               });
               for (const pg of batchPages) {
@@ -5198,7 +5252,7 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
 
           const vResMap = await runVisionMicroBatchesV3(task, jobKey, bNum, visionQueue, (curM, totM, cnt) => {
             ws.localMsg = '📷 Mẻ ' + bNum + '/' + totalBatches + ' • OCR Ảnh chụp lượt ' + curM + '/' + totM + ' (' + cnt + ' ảnh)...';
-            if (titleEl && currentGrade === task.gradeCode) titleEl.innerText = '[' + jobKey + '] ' + ws.localMsg;
+            ws.ocrTitle = '[' + jobKey + '] ' + ws.localMsg; if (titleEl && currentGrade === task.gradeCode) titleEl.innerText = ws.ocrTitle;
             renderStickyParallelLanes();
           });
 
@@ -5239,7 +5293,7 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
             const vRes = await runVisionMicroBatchesV3(task, jobKey, bNum, vq, (curM, totM) => {
               ws.batchStatus[bNum] = { state: 'running', msg: curM + '/' + totM + ' ảnh' };
               ws.localMsg = '⚡ Mẻ ' + bNum + '/' + totalBatches + ' • Browser-Direct OCR ' + curM + '/' + totM + ' ảnh (Song song)...';
-              if (titleEl && currentGrade === task.gradeCode) titleEl.innerText = '[' + jobKey + '] ' + ws.localMsg;
+              ws.ocrTitle = '[' + jobKey + '] ' + ws.localMsg; if (titleEl && currentGrade === task.gradeCode) titleEl.innerText = ws.ocrTitle;
               if (currentGrade === task.gradeCode) renderOcrBatchPlan(ws);
               renderStickyParallelLanes();
             });
@@ -5353,7 +5407,7 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
       ws.localPhase = 'ocr_done';
       ws.localPct = 38;
       ws.localMsg = '✅ Xong ' + totalBatches + ' mẻ OCR 3 Tầng (' + secTotal + 's)! Đã làm sạch watermark & sẵn sàng chạy AI...';
-      if (titleEl) titleEl.innerText = '🎉 [' + jobKey + '] Xong OCR 3 Tầng trong ' + secTotal + 's! (Bấm 🔎 Mở Bàn So Sánh để đối chiếu từng trang)';
+      ws.ocrTitle = '🎉 [' + jobKey + '] Xong OCR 3 Tầng trong ' + secTotal + 's! (Bấm 🔎 Mở Bàn So Sánh để đối chiếu từng trang)'; ws.ocrDoneBannerText = '🎉 [' + jobKey + '] Đã hoàn tất 100% OCR & lưu Drive B2_OCR — Bước 3 (AI Bóc 3 Danh Sách) đã mở sáng!'; if (titleEl && currentGrade === task.gradeCode) titleEl.innerText = ws.ocrTitle;
       showToast('🚀 [' + jobKey + '] OCR 3 Tầng xong 100% (' + totalBatches + ' mẻ • ' + secTotal + 's' + (suspectPagesTotal ? (' • ⚠️ ' + suspectPagesTotal + ' trang nghi ngờ') : '') + ')!', 'success');
       await fetchDashboardSnapshot();
 
@@ -5959,15 +6013,22 @@ function renderJobsTable() {
       const suspectBadge = suspectCntRow > 0
         ? ('<span class="ms-pill suspect" title="Bấm để mở ngay các trang nghi ngờ trên Bàn So Sánh OCR" onclick="openOcrReviewDesk(\'' + j.jobKey + '\', \'suspect\')">⚠️ ' + suspectCntRow + ' trang</span>')
         : '';
+      const b3AllDone = Boolean(wfDone && prDone && vocDone);
+      const b3Running = Boolean(typeof stage3RunningGrades !== 'undefined' && stage3RunningGrades.has(j.gradeCode));
+      const b2Cls = ocrDone ? 'done' : 'now';
+      const b3Cls = b3AllDone ? 'done' : ((ocrDone || b3Running) ? 'now' : '');
+      const b4Cls = lockDone ? 'done' : (b3AllDone ? 'now' : '');
+      const b5Cls = (p2Done >= 10) ? 'done' : (lockDone ? 'now' : '');
+      const b6Cls = wordDone ? 'done' : ((p2Done >= 10) ? 'now' : '');
+      const b3Sub = 'B3 3List (' + ((wfDone?1:0)+(prDone?1:0)+(vocDone?1:0)) + '/3)';
       const milestones = '<div class="milestone-row">' +
-        '<span class="ms-pill ' + (ocrDone ? 'done' : 'now') + '">' + ocrLabel + '</span>' +
-        suspectBadge +
-        '<span class="ms-pill ' + (wfDone ? 'done' : (wfLock ? 'now' : '')) + '">WF' + (wfDone ? '✓' : wfLock) + '</span>' +
-        '<span class="ms-pill ' + (prDone ? 'done' : (prLock ? 'now' : '')) + '">Prep' + (prDone ? '✓' : prLock) + '</span>' +
-        '<span class="ms-pill ' + (vocDone ? 'done' : (vocLock ? 'now' : '')) + '">Vocab' + (vocDone ? '✓' : vocLock) + '</span>' +
-        '<span class="ms-pill ' + (lockDone ? 'done' : (st === 4 ? 'now' : '')) + '">Khóa 1B' + (lockDone ? '✓' : '') + '</span>' +
-        '<span class="ms-pill ' + (p2Done === 10 ? 'done' : (lockDone ? 'now' : '')) + '">10 Parts (' + p2Done + '/10)</span>' +
-        '<span class="ms-pill ' + (wordDone ? 'done' : '') + '">Word' + (wordDone ? '✓' : '') + '</span>' +
+        '<span class="ms-pill done">B1 Nạp✓</span><span class="ms-arr">➔</span>' +
+        '<span class="ms-pill ' + b2Cls + '">' + (b2Cls === 'now' ? '▶ ' : '') + ocrLabel.replace('OCR 0B', 'B2 OCR') + '</span>' +
+        suspectBadge + '<span class="ms-arr">➔</span>' +
+        '<span class="ms-pill ' + b3Cls + '">' + (b3Cls === 'now' ? '▶ ' : '') + (b3AllDone ? 'B3 3List✓' : (b3Running ? 'B3 Đang bóc...' : b3Sub)) + '</span><span class="ms-arr">➔</span>' +
+        '<span class="ms-pill ' + b4Cls + '">' + (b4Cls === 'now' ? '▶ B4 Duyệt' : (lockDone ? 'B4 Khóa✓' : 'B4 Duyệt')) + '</span><span class="ms-arr">➔</span>' +
+        '<span class="ms-pill ' + b5Cls + '">' + (b5Cls === 'now' ? '▶ ' : '') + 'B5 10P (' + p2Done + '/10)' + (p2Done >= 10 ? '✓' : '') + '</span><span class="ms-arr">➔</span>' +
+        '<span class="ms-pill ' + b6Cls + '">' + (b6Cls === 'now' ? '▶ B6 Word' : (wordDone ? 'B6 Word✓' : 'B6 Word')) + '</span>' +
       '</div>';
 
       const fu = j.folderUrls || {};
@@ -6317,7 +6378,7 @@ function renderJobsTable() {
     const t = String(line || '').trim();
     if (!t) return '';
     if (/^\d{1,3}$/.test(t) || /^[.,;:]+$/.test(t)) return '';
-    if (/^(chủ đề|theme|a\.|b\.|phần|===)/i.test(t) && !/^\d+[.)]/.test(t)) return '';
+    if (/^(?:===|---)|^(?:\d+[.)]\s*)?(?:chủ đề|theme|nhóm\s*\d*|phần\s*\d*|must\s+study|bổ\s+sung|a\.\s*preposition|b\.\s*phrasal)/i.test(t)) return '';
     if (/^\s*[-•]?\s*(?:phát sinh|đồng nghĩa|trái nghĩa|ví dụ|syn|ant|ex|s|a)\s*:/i.test(t)) return '';
     if (/^(?:\d+[.)]\s*)?(tạo bài kiểm tra|tạo bộ thẻ|thêm bài tập vận dụng|bạn có muốn tạo|generating a list|listing |refining |verifying )/i.test(t)) return '';
     if (/^\s+[-•]/.test(line)) return '';
@@ -6593,12 +6654,21 @@ function renderJobsTable() {
     const mustInDone = mustList.filter(m => doneSet.has(buildTermKey(m)));
     const needMust = mustList.filter(m => !doneSet.has(buildTermKey(m)));
 
+    const wfBlocksForMust = [];
+    let curWfBlk = null;
+    wfTxt.split('\n').forEach(ln => {
+      const hd = extractEntryHeadFromLine(ln);
+      if (hd) { curWfBlk = { head: hd, full: ln }; wfBlocksForMust.push(curWfBlk); }
+      else if (curWfBlk && /phát sinh/i.test(ln)) curWfBlk.full += ' ' + ln;
+    });
+
     needMust.forEach(m => {
       const mKey = buildTermKey(m);
+      const mFam = (!m.includes(' ') && typeof morphFamilyKeyV7 === 'function') ? morphFamilyKeyV7(m) : '';
       const esc = m.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const reWord = new RegExp('\\b' + esc + '\\b', 'i');
       const matchFn = h => reWord.test(h) || buildTermKey(h) === mKey;
-      const mWf = colHeads.wf.filter(matchFn);
+      const mWf = wfBlocksForMust.filter(b => reWord.test(b.full) || buildTermKey(b.head) === mKey || (mFam && mFam.length >= 4 && !b.head.includes(' ') && morphFamilyKeyV7(b.head) === mFam)).map(b => b.head);
       const mVoc = colHeads.voc.filter(matchFn);
       const mPrep = colHeads.prep.filter(matchFn);
       const allMatched = mWf.concat(mVoc, mPrep);
@@ -8626,7 +8696,7 @@ function dedupCrossAndSortAllBoxes() {
   window.addEventListener('DOMContentLoaded', () => {
     loadKeyHubFromStorage(); if (SafeStorage.get('elt_v4_hide_top_key_strip', '0') === '1') toggleTopLiveKeyStrip(true);
     const sw = SafeStorage.get('elt_v2_webhook', ''); if (sw && document.getElementById('webhookUrlInput')) document.getElementById('webhookUrlInput').value = sw;
-    const DEFAULT_DRIVE_URL_V7 = 'https://drive.google.com/drive/folders/1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0'; const sd = SafeStorage.get('elt_v4_drive', '') || DEFAULT_DRIVE_URL_V7; SafeStorage.set('elt_v4_drive', cleanDriveFolderUrlInput(sd)); if (document.getElementById('driveFolderUrlInput')) document.getElementById('driveFolderUrlInput').value = cleanDriveFolderUrlInput(sd);
+    const DEFAULT_DRIVE_URL_V7 = 'https://drive.google.com/drive/folders/1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0'; let sd = SafeStorage.get('elt_v4_drive', ''); if (!SafeStorage.get('elt_v73_drive_migrated', '') || !sd) { sd = DEFAULT_DRIVE_URL_V7; SafeStorage.set('elt_v73_drive_migrated', '1'); } sd = cleanDriveFolderUrlInput(sd) || DEFAULT_DRIVE_URL_V7; SafeStorage.set('elt_v4_drive', sd); if (document.getElementById('driveFolderUrlInput')) document.getElementById('driveFolderUrlInput').value = sd; if (document.getElementById('homeDriveFolderInput')) document.getElementById('homeDriveFolderInput').value = sd; const _hdLink = document.getElementById('homeDriveOpenLink'); if (_hdLink) _hdLink.href = sd;
     const sh = SafeStorage.get('elt_v3_student_header', ''); if (sh && document.getElementById('studentHeaderInput')) document.getElementById('studentHeaderInput').value = sh;
     const savedMode = SafeStorage.get('elt_v4_mode', 'new');
     switchAppMainMode(savedMode);
@@ -8750,6 +8820,35 @@ function dedupCrossAndSortAllBoxes() {
   // V7.2: FULL-CORPUS MATH RADAR (100% OCR, 0 CẮT CỤT) + BROWSER-DIRECT PARALLEL BƯỚC 3
   // =========================================================================================
   const stage3CtrlState = { paused: false, abortCtrl: null, running: false };
+  const stage3RunningGrades = new Set();
+
+  function renderStage3PanelForGradeV73(gCode) {
+    const ws = gradeWorkspaces[gCode];
+    const st = ws && ws.stage3Ui;
+    const setT = (id, t) => { const e = document.getElementById(id); if (e) e.innerText = t; };
+    if (!st) {
+      setT('s3KpiChars', '📚 Văn bản OCR quét: Chờ chạy (' + gCode + ')');
+      setT('s3KpiMust', '⭐ MUST nhận diện: —');
+      setT('s3KpiDone', '🚫 DONE loại trừ: —');
+      setT('s3KpiSeeds', '🔍 Hạt giống khóa: 25 WF • 50 Vocab • 20 Prep');
+      ['wordform', 'vocab', 'prep'].forEach(typ => {
+        const card = document.getElementById('s3Card_' + typ);
+        if (card) card.classList.remove('running', 'done', 'err');
+        setT('s3Badge_' + typ, 'Chờ chạy');
+        setT('s3Detail_' + typ, '—');
+      });
+      const cov = document.getElementById('s3MustCoverageBox'); if (cov) cov.style.display = 'none';
+      const lnk = document.getElementById('s3DriveB3Link'); if (lnk) lnk.style.display = 'none';
+      return;
+    }
+    if (st.radar) renderStage3RadarSummaryUI(st.radar);
+    ['wordform', 'vocab', 'prep'].forEach(typ => {
+      const c = (st.cards && st.cards[typ]) || {};
+      setStage3CardStateV7(typ, c.state || '', c.badge || 'Chờ chạy', c.detail || '—');
+    });
+    const lnk = document.getElementById('s3DriveB3Link');
+    if (lnk) { lnk.href = st.b3Url || '#'; lnk.style.display = st.b3Url ? 'inline-flex' : 'none'; }
+  }
 
   function togglePauseStage3UI() {
     stage3CtrlState.paused = !stage3CtrlState.paused;
@@ -9139,18 +9238,30 @@ function dedupCrossAndSortAllBoxes() {
     }
   }
 
-  async function browserDirectTextAiCallV7(promptText, preferredModel, jobSignal, maxOutTokens) {
+  function isStage3ListRichEnoughV7(typ, textOut) {
+    const s = String(textOut || '');
+    const itemsCnt = countLogicalItems(s);
+    if (itemsCnt < 8) return { ok: false, reason: 'Quá ít mục (' + itemsCnt + ')' };
+    const ipaCnt = (s.match(/\/[^\/\n]{2,50}\//g) || []).length;
+    const vnDashCnt = (s.match(/[—–]\s*[^\n]{2,}/g) || []).length;
+    const exCnt = (s.match(/Ví dụ\s*:/gi) || []).length;
+    const needMin = Math.max(5, Math.floor(itemsCnt * 0.65));
+    if (ipaCnt < needMin) return { ok: false, reason: 'Thiếu phiên âm IPA (' + ipaCnt + '/' + itemsCnt + ')' };
+    if (vnDashCnt < needMin) return { ok: false, reason: 'Thiếu nghĩa tiếng Việt (' + vnDashCnt + '/' + itemsCnt + ')' };
+    if (exCnt < needMin) return { ok: false, reason: 'Thiếu câu Ví dụ (' + exCnt + '/' + itemsCnt + ')' };
+    return { ok: true, reason: 'Đủ IPA + Nghĩa VN + Ví dụ (' + itemsCnt + ' mục)' };
+  }
+
+  async function browserDirectTextAiCallV7(promptText, preferredModel, jobSignal, maxOutTokens, forceGeminiOnly) {
     const pref = String(preferredModel || '').trim();
-    const preferGroq = getPreferGroqForText() && promptText.length < 28000;
     const keys = getApiKeysPayloadForRouter('DIRECT_B3', 0, 'compose');
     if (!keys.length) throw new Error('Chưa có API Key sống!');
 
     const ordered = [];
+    const gems = keys.filter(k => !k.key.startsWith('gsk_') && k.endpointType !== 'vertex' && k.endpointType !== 'vertex_v1beta1');
     const groqs = keys.filter(k => k.key.startsWith('gsk_'));
-    const gems = keys.filter(k => !k.key.startsWith('gsk_'));
-    if (pref.startsWith('groq:')) ordered.push(...groqs, ...gems);
-    else if (pref) ordered.push(...gems, ...groqs);
-    else if (preferGroq) ordered.push(...groqs, ...gems);
+    if (forceGeminiOnly) ordered.push(...gems, ...groqs);
+    else if (pref.startsWith('groq:')) ordered.push(...groqs, ...gems);
     else ordered.push(...gems, ...groqs);
 
     let lastErr = 'Không gọi được AI';
@@ -9165,7 +9276,7 @@ function dedupCrossAndSortAllBoxes() {
       const timer = setTimeout(() => ctrl.abort(), 50000);
       try {
         if (isGroq) {
-          const gMod = pref.startsWith('groq:') ? pref.slice(5) : (k.fastModel || 'llama-3.3-70b-versatile');
+          const rawGm = pref.startsWith('groq:') ? pref.slice(5) : (k.fastModel || 'llama-3.3-70b-versatile'); const gMod = /gpt-oss/i.test(rawGm) ? 'llama-3.3-70b-versatile' : rawGm;
           const resp = await fetch('https://api.groq.com/openai/v1/chat/completions', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + k.key },
@@ -9222,20 +9333,20 @@ function dedupCrossAndSortAllBoxes() {
       ).join('\n');
       return head +
         'NHIỆM VỤ: Tạo danh sách **1️⃣ WORD FORM — CHÍNH XÁC 25 TỪ GỐC** chia ĐÚNG 2 PHẦN:\n' +
-        '1. MUST STUDY (15 từ gốc — đánh số 1 đến 15)\n' +
-        '2. BỔ SUNG (10 từ gốc — đánh số 16 đến 25)\n\n' +
+        '=== NHÓM 1: MUST STUDY (15 từ gốc — đánh số 1 đến 15) ===\n' +
+        '=== NHÓM 2: BỔ SUNG (10 từ gốc — đánh số 16 đến 25) ===\n\n' +
         'QUY TẮC THÉP:\n' +
         '- Dùng ĐÚNG các từ gốc đã xếp hạng tần suất thật bên dưới (ưu tiên từ file WORDFORM & có * MUST vào mục 1. MUST STUDY). Nếu danh sách hạt giống dưới 25 từ, tự bổ sung thêm từ gốc Word Form giàu phái sinh (≥3 dạng từ loại) bám sát chủ đề ' + corpus.unitName + ' và gắn nhãn `[Bù SGK]` thay cho `(Nx)`.\n' +
         '- CẤM TUYỆT ĐỐI từ ghép có dấu gạch ngang (như FAMILY-ORIENTED), cụm 2 từ, hay danh từ không có họ từ loại (như MONK, GAP).\n' +
         '- GIỮ NGUYÊN con số tần suất `(Nx)` ngay sau từ gốc (VD: `1. DEPEND* (14x) (v) /dɪˈpend/ — phụ thuộc vào`).\n' +
         '- MỌI mục đủ 5 dòng (dòng Phát sinh liệt kê đầy đủ N/V/ADJ/ADV + tiền tố phủ định thông dụng cùng gốc, KHÔNG gắn `*` cho phát sinh):\n' +
-        '1. MUST STUDY (15 từ gốc)\n' +
+        '=== NHÓM 1: MUST STUDY (15 từ gốc) ===\n' +
         '1. DEPEND* (14x) (v) /dɪˈpend/ — phụ thuộc vào\n' +
         '   - Phát sinh: dependence (n), independence (n), dependent (adj), independent (adj), independently (adv)\n' +
         '   - Đồng nghĩa: rely on, count on\n' +
         '   - Trái nghĩa: be independent of\n' +
         '   - Ví dụ: Teenagers should not DEPEND* too much on phones. [Thanh thiếu niên không nên phụ thuộc quá nhiều vào điện thoại.]\n\n' +
-        '2. BỔ SUNG (10 từ gốc)\n' +
+        '=== NHÓM 2: BỔ SUNG (10 từ gốc) ===\n' +
         '16. ...\n\n' +
         '=== HẠT GIỐNG WORD FORM TỪ 100% FULL OCR + FILE WORDFORM ===\n' + seedsTxt;
     }
@@ -9246,23 +9357,23 @@ function dedupCrossAndSortAllBoxes() {
       ).join('\n');
       return head +
         'NHIỆM VỤ: Tạo danh sách **2️⃣ VOCABULARY — CHÍNH XÁC 50 CỤM TỪ (COLLOCATION ≤ 3 TỪ)** theo CÁCH B — **3 CHỦ ĐỀ CÂN BẰNG (17 / 17 / 16)**, MỖI CHỦ ĐỀ TÁCH ĐÚNG 2 TẦNG CON:\n' +
-        '- **CHỦ ĐỀ 1 (17 cụm):** `1. MUST STUDY (12 cụm)` + `2. BỔ SUNG (5 cụm)`\n' +
-        '- **CHỦ ĐỀ 2 (17 cụm):** `1. MUST STUDY (12 cụm)` + `2. BỔ SUNG (5 cụm)`\n' +
-        '- **CHỦ ĐỀ 3 (16 cụm):** `1. MUST STUDY (11 cụm)` + `2. BỔ SUNG (5 cụm)`\n' +
+        '- **CHỦ ĐỀ 1 (17 cụm):** `=== NHÓM 1: MUST STUDY (12 cụm) ===` + `=== NHÓM 2: BỔ SUNG (5 cụm) ===`\n' +
+        '- **CHỦ ĐỀ 2 (17 cụm):** `=== NHÓM 1: MUST STUDY (12 cụm) ===` + `=== NHÓM 2: BỔ SUNG (5 cụm) ===`\n' +
+        '- **CHỦ ĐỀ 3 (16 cụm):** `=== NHÓM 1: MUST STUDY (11 cụm) ===` + `=== NHÓM 2: BỔ SUNG (5 cụm) ===`\n' +
         'TỔNG CỘNG BẮT BUỘC = ĐÚNG **35 MUST STUDY + 15 BỔ SUNG = 50 CỤM TỪ**!\n\n' +
         'QUY TẮC THÉP:\n' +
         '1. **100% COLLOCATION 2–3 TỪ (TỐI ĐA 3 TỪ — CẤM ĐỂ TỪ ĐƠN ĐỨNG 1 MÌNH!):** Mọi từ đơn trong hạt giống PHẢI được nâng thành collocation tự nhiên 2–3 từ sát ngữ cảnh Unit.\n' +
         '2. **BẢO TOÀN 100% HẠT GIỐNG CÓ `*` [BẮT BUỘC PHẢI CÓ]** trong tầng `1. MUST STUDY`.\n' +
         '3. **CẤM TRÙNG WORD FORM 100%:** TUYỆT ĐỐI KHÔNG đưa các gốc đã ở Word Form sau đây vào Vocabulary: ' + (radar.wfBanForVocab || '(Không có)') + '\n' +
         '4. **MINH BẠCH TẦN SUẤT `(Nx)`:** Ghi `(Nx)` đúng theo hạt giống ngay sau cụm từ (nếu tự bổ sung thêm cụm sát chủ đề cho đủ 50 thì ghi `[Bù SGK]`).\n' +
-        'ĐỊNH DẠNG CHUẨN (đánh số liên tục 1..50, đủ 4 dòng mỗi mục):\n' +
+        'ĐỊNH DẠNG BẮT BUỘC (CẤM RÚT GỌN 1 DÒNG! MỌI MỤC PHẢI CÓ ĐỦ: TỪ LOẠI + /IPA/ + — NGHĨA TIẾNG VIỆT + ĐỒNG NGHĨA + TRÁI NGHĨA + VÍ DỤ + [DỊCH VN]):\n' +
         'CHỦ ĐỀ 1: [TÊN CHỦ ĐỀ TIẾNG VIỆT]\n' +
-        '1. MUST STUDY (12 cụm)\n' +
+        '=== NHÓM 1: MUST STUDY (12 cụm) ===\n' +
         '1. EXTENDED FAMILY* (9x) (n) /ɪkˈstendɪd ˈfæməli/ — đại gia đình nhiều thế hệ\n' +
         '   - Đồng nghĩa: multi-generational family, big family\n' +
         '   - Trái nghĩa: nuclear family\n' +
         '   - Ví dụ: My grandparents live happily in an EXTENDED FAMILY*. [Ông bà tôi sống hạnh phúc trong một đại gia đình.]\n' +
-        '2. BỔ SUNG (5 cụm)\n' +
+        '=== NHÓM 2: BỔ SUNG (5 cụm) ===\n' +
         '13. ...\n\n' +
         '=== 50 HẠT GIỐNG VOCABULARY TỪ 100% FULL OCR ===\n' + seedsTxt;
     }
@@ -9272,19 +9383,19 @@ function dedupCrossAndSortAllBoxes() {
     ).join('\n');
     return head +
       'NHIỆM VỤ: Tạo danh sách **3️⃣ PREP & PHRASAL VERBS — CHÍNH XÁC 20 CỤM TỪ** chia ĐÚNG 2 PHẦN:\n' +
-      '1. MUST STUDY (15 cụm — đánh số 1 đến 15, gồm cả Prepositions & True Phrasal Verbs trọng tâm nhất)\n' +
-      '2. BỔ SUNG (5 cụm — đánh số 16 đến 20)\n\n' +
+      '=== NHÓM 1: MUST STUDY (15 cụm — đánh số 1 đến 15, gồm cả Prepositions & True Phrasal Verbs trọng tâm nhất) ===\n' +
+      '=== NHÓM 2: BỔ SUNG (5 cụm — đánh số 16 đến 20) ===\n\n' +
       'QUY TẮC THÉP:\n' +
       '1. **LUẬT `BE` BẮT BUỘC:** Mọi cụm có Tính từ / Quá khứ phân từ đi với giới từ BẮT BUỘC bắt đầu bằng **`BE`** viết IN HOA (VD: `BE accustomed TO*`, `BE dependent ON*`, `BE familiar WITH`, `BE interested IN`, `BE famous FOR`, `BE proud OF`).\n' +
       '2. **VIẾT HOA:** CHỈ viết IN HOA chữ `BE` (nếu có) và GIỚI TỪ / TIỂU TỪ mục tiêu (VD: `AT an early age`, `BY chance`, `BE accustomed TO*`, `depend ON*`, `pass DOWN`, `cope WITH`), tất cả từ khác viết thường.\n' +
       '3. **MINH BẠCH TẦN SUẤT `(Nx)`:** Ghi `(Nx)` đúng theo hạt giống ngay sau cụm từ (nếu tự bổ sung cho đủ 20 thì ghi `[Bù SGK]`).\n' +
       'ĐỊNH DẠNG CHUẨN (đủ 4 dòng mỗi mục):\n' +
-      '1. MUST STUDY (15 cụm)\n' +
+      '=== NHÓM 1: MUST STUDY (15 cụm) ===\n' +
       '1. BE accustomed TO* (5x) /biː əˈkʌstəmd tuː/ — quen với việc gì\n' +
       '   - Đồng nghĩa: be used to, get familiar with\n' +
       '   - Trái nghĩa: be unfamiliar with\n' +
       '   - Ví dụ: Children today are BE accustomed TO* smart devices. [Trẻ em ngày nay đã quen với các thiết bị thông minh.]\n\n' +
-      '2. BỔ SUNG (5 cụm)\n' +
+      '=== NHÓM 2: BỔ SUNG (5 cụm) ===\n' +
       '16. ...\n\n' +
       '=== HẠT GIỐNG PREP & PHRASAL VERBS TỪ 100% FULL OCR ===\n' + prepSeedsTxt;
   }
@@ -9308,6 +9419,8 @@ function dedupCrossAndSortAllBoxes() {
     const driveFolderUrl = cleanDriveFolderUrlInput(document.getElementById('driveFolderUrlInput')?.value || '');
 
     stage3CtrlState.running = true;
+    stage3RunningGrades.add(gradeCode);
+    if (gradeWorkspaces[gradeCode]) gradeWorkspaces[gradeCode].stage3Ui = { radar: null, cards: {}, b3Url: '' };
     stage3CtrlState.paused = false;
     stage3CtrlState.abortCtrl = new AbortController();
     const btn = document.getElementById('btnRunDirectAi1A');
@@ -9324,7 +9437,8 @@ function dedupCrossAndSortAllBoxes() {
       if (corpus?.status !== 'success') throw new Error(corpus?.message || 'Không đọc được Full OCR từ Drive!');
 
       const radar = runFullCorpusMathRadarV7(corpus);
-      renderStage3RadarSummaryUI(radar);
+      if (gradeWorkspaces[gradeCode] && gradeWorkspaces[gradeCode].stage3Ui) gradeWorkspaces[gradeCode].stage3Ui.radar = radar;
+      if (currentGrade === gradeCode) renderStage3RadarSummaryUI(radar);
       recordBlackboxEvent({
         job: corpus.jobKey, stage: 'B3_RADAR', step: 'Full-Corpus Math Radar',
         keyIdx: -1, vendor: 'sys', status: 'ok', code: 200, chars: radar.ocrChars,
@@ -9345,9 +9459,24 @@ function dedupCrossAndSortAllBoxes() {
         setStage3CardStateV7(typ, 'running', '🔥 AI đang bóc...', 'Đang gửi hạt giống Radar 100% (mục tiêu ' + targetN + ' mục)...');
 
         const prompt = buildStage3PromptV7(typ, corpus, radar);
-        const ai1 = await browserDirectTextAiCallV7(prompt, prefModel, stage3CtrlState.abortCtrl.signal, typ === 'vocab' ? 16384 : 12288);
+        let ai1 = await browserDirectTextAiCallV7(prompt, prefModel, stage3CtrlState.abortCtrl.signal, typ === 'vocab' ? 16384 : 12288, true);
         let textOut = cleanNlmCandidateText(ai1.text);
         if (typ === 'prep') textOut = enforceBePrefixForAdjPrepV7(normalizePrepBoxCasingText(textOut));
+        const qCheck = isStage3ListRichEnoughV7(typ, textOut);
+        if (!qCheck.ok && !stage3CtrlState.abortCtrl.signal.aborted) {
+          setStage3CardStateV7(typ, 'running', '🔁 Tự sửa thiếu Nghĩa/IPA...', qCheck.reason + ' ➔ Đang gọi lại Gemini chuẩn đủ 4 dòng!');
+          recordBlackboxEvent({
+            job: corpus.jobKey, stage: 'B3_QA_RETRY', step: typ.toUpperCase(), keyIdx: ai1.keyIdx, vendor: ai1.vendor,
+            actualModel: ai1.usedModel, status: 'warn', code: 206, chars: textOut.length, note: 'Thiếu chất lượng (' + qCheck.reason + ') ➔ Retry Gemini!'
+          });
+          const strictRetryPrompt = prompt + '\n\n⚠️ CẢNH BÁO ĐỎ: Lượt trước bị từ chối vì ' + qCheck.reason + '. BẮT BUỘC viết ĐỦ 100% /IPA/ + — NGHĨA TIẾNG VIỆT + Đồng nghĩa + Trái nghĩa + Ví dụ [Dịch VN] cho TỪNG MỤC, CẤM rút gọn 1 dòng!';
+          try {
+            const aiRetry = await browserDirectTextAiCallV7(strictRetryPrompt, 'gemini-2.5-flash', stage3CtrlState.abortCtrl.signal, 16384, true);
+            let txtR = cleanNlmCandidateText(aiRetry.text);
+            if (typ === 'prep') txtR = enforceBePrefixForAdjPrepV7(normalizePrepBoxCasingText(txtR));
+            if (txtR.length > textOut.length) { textOut = txtR; ai1 = aiRetry; }
+          } catch (eQ) {}
+        }
 
         recordBlackboxEvent({
           job: corpus.jobKey, stage: 'B3_EXTRACT_' + typ.toUpperCase(), step: 'Lượt 1 (' + countLogicalItems(textOut) + '/' + targetN + ')',
@@ -9386,8 +9515,9 @@ function dedupCrossAndSortAllBoxes() {
       }, 35000);
       if (saveRes?.status !== 'success') throw new Error(saveRes?.message || 'Lỗi lưu 3 danh sách lên Drive!');
 
+      if (gradeWorkspaces[gradeCode] && gradeWorkspaces[gradeCode].stage3Ui) gradeWorkspaces[gradeCode].stage3Ui.b3Url = saveRes.b3FolderUrl || '';
       const b3Link = document.getElementById('s3DriveB3Link');
-      if (b3Link && saveRes.b3FolderUrl) { b3Link.href = saveRes.b3FolderUrl; b3Link.style.display = 'inline-flex'; }
+      if (b3Link && saveRes.b3FolderUrl && currentGrade === gradeCode) { b3Link.href = saveRes.b3FolderUrl; b3Link.style.display = 'inline-flex'; }
 
       await fetchDashboardSnapshot();
       await loadJobIntoCuration(corpus.jobKey, false);
@@ -9403,7 +9533,8 @@ function dedupCrossAndSortAllBoxes() {
       });
       showToast('❌ Lỗi Bước 3: ' + e.message, 'error');
     } finally {
-      stage3CtrlState.running = false;
+      stage3RunningGrades.delete(gradeCode);
+      stage3CtrlState.running = stage3RunningGrades.size > 0;
       stage3CtrlState.paused = false;
       if (btn) { btn.disabled = false; btn.innerText = '⚡ CHẠY RADAR 100% & BÓC 3 LIST SONG SONG ➔ BƯỚC 4'; }
       if (bP) bP.style.display = 'none';

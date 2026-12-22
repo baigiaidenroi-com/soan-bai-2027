@@ -766,7 +766,7 @@
     <div class="row-between" style="gap:6px;">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <strong style="font-size:15.5px;color:#38bdf8;">🚀 ELT STUDIO 2027</strong>
-        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm xem có gì mới & kiểm tra cập nhật">V7.3.0</span>
+        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm xem có gì mới & kiểm tra cập nhật">V7.3.1</span>
         <span id="stickyActiveJobBadge" style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:800;">Sẵn sàng</span>
         <span id="stickyLiveMsg" style="font-size:11.5px;color:#cbd5e1;max-width:460px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Drive 2027 • OCR 99.5% • Full-Corpus Radar 25/50/20</span>
       </div>
@@ -843,7 +843,7 @@
       <div class="settings-modal-hdr">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <strong style="font-size:15px;color:#38bdf8;">⚙️ TRUNG TÂM CÀI ĐẶT &amp; KỸ THUẬT — ELT STUDIO 2027</strong>
-          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V7.3.0 FINAL • Multi-Task 4 Khối + Drive Lock</span>
+          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V7.3.1 FINAL • Fix 400 Step 3 + OCR</span>
         </div>
         <button type="button" class="btn btn-danger btn-sm" onclick="closeSettingsModal()">✖ Đóng (ESC)</button>
       </div>
@@ -950,7 +950,7 @@
         <div class="st-pane" id="stPane_updates">
           <div class="row-between" style="padding:11px 14px;background:#eff6ff;border:1.5px solid #93c5fd;border-radius:10px;">
             <div>
-              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V7.3.0</span></strong>
+              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V7.3.1</span></strong>
               <div id="stCurBuildMeta" style="font-size:11.5px;color:#475569;margin-top:2px;">Cơ chế Auto-Updater: Tự kiểm tra GitHub/Vercel mỗi 30 giây &amp; tự cập nhật tức thì khi rảnh, kèm popup báo Có Gì Mới.</div>
             </div>
             <div style="display:flex;gap:6px;">
@@ -1983,7 +1983,7 @@ let selectedPdfFile = null;
     6: '📥 Kéo thả <b>OLD STORY</b>',
     7: '📥 Kéo thả <b>PHONETICS</b>'
   };
-  const ELT_APP_VERSION = '7.3.0';
+  const ELT_APP_VERSION = '7.3.1';
   let eltDetectedNewVersion = '';
 
   const DEFAULT_V4_CHANGELOG = [
@@ -2414,8 +2414,8 @@ let selectedPdfFile = null;
     if (!matrix || typeof matrix !== 'object') return { ocrModel: '', fastModel: '', deepModel: '' };
     const okIds = Object.keys(matrix).filter(m => matrix[m] && matrix[m].status === 'ok');
     if (!okIds.length) return { ocrModel: '', fastModel: '', deepModel: '' };
-    const ocrPref = ['gemini-3.1-flash-lite', 'gemini-3.5-flash-lite', 'gemini-2.5-flash-lite', 'gemini-3-flash-preview', 'gemini-2.5-flash'];
-    const fastPref = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemma-4-26b-it', 'gemma-4-31b-it', 'gemini-3-flash-preview', 'gemini-2.5-flash-lite'];
+    const ocrPref = ['gemini-3.1-flash-lite', 'gemini-2.5-flash-lite', 'gemini-2.5-flash', 'gemini-3-flash-preview', 'gemini-3.5-flash-lite'];
+    const fastPref = ['gemini-3.1-flash-lite', 'gemini-2.5-flash', 'gemini-3-flash-preview', 'gemini-2.5-flash-lite', 'gemini-3.5-flash-lite', 'gemma-4-26b-it', 'gemma-4-31b-it'];
     const deepPref = ['gemini-4-hydrogen', 'helium', 'gemini-3-flash-preview', 'gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-2.5-flash', 'gemini-3.5-flash-lite'];
     const findFirst = (prefs, noGemma) => {
       for (const p of prefs) {
@@ -4603,7 +4603,7 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
     const url = v43BuildEndpointUrl(kObj.key, modelId, ep);
     const makeBody = (withNoThink) => {
       const genCfg = { temperature: 0, maxOutputTokens: 4096 };
-      if (withNoThink && !/gemini-2\.0/i.test(modelId)) genCfg.thinkingConfig = { thinkingBudget: 0 };
+      if (withNoThink && !/gemini-2\.0|gemma|3\.5-flash-lite/i.test(modelId)) genCfg.thinkingConfig = { thinkingBudget: 0 };
       return JSON.stringify({
         contents: [{
           role: 'user',
@@ -4670,7 +4670,7 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
     };
 
     let r = await callOnce(true);
-    if (!r.ok && r.httpCode === 400 && /thinking|budget|unknown/i.test(r.error || '')) {
+    if (!r.ok && r.httpCode === 400) {
       r = await callOnce(false);
     }
     return r;
@@ -4814,8 +4814,8 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
         if (!okNow) {
           if (r && (r.httpCode === 429 || r.httpCode === 503 || r.httpCode === 408)) {
             markApiKeyCooldown(kObj.uiIndex, r.httpCode === 429 ? 65 : 40);
-          } else if (r && r.httpCode === 403) {
-            markApiKeyCooldown(kObj.uiIndex, 180);
+          } else if (r && (r.httpCode === 403 || r.httpCode === 400)) {
+            markApiKeyCooldown(kObj.uiIndex, r.httpCode === 403 ? 180 : 90);
           }
         }
         recordBlackboxEvent({
@@ -9252,31 +9252,59 @@ function dedupCrossAndSortAllBoxes() {
     return { ok: true, reason: 'Đủ IPA + Nghĩa VN + Ví dụ (' + itemsCnt + ' mục)' };
   }
 
-  async function browserDirectTextAiCallV7(promptText, preferredModel, jobSignal, maxOutTokens, forceGeminiOnly) {
+  function pickBestTextModelsForKeyV73(kObj, prefModel) {
+    const out = [];
+    const add = (m) => { if (m && !m.startsWith('groq:') && !out.includes(m)) out.push(m); };
+    if (prefModel && !prefModel.startsWith('groq:')) add(prefModel);
+    const mat = kObj && kObj.matrix;
+    if (mat && typeof mat === 'object') {
+      const okIds = Object.keys(mat).filter(id => mat[id] && mat[id].status === 'ok');
+      const order = ['gemini-2.5-flash', 'gemini-3-flash-preview', 'gemini-3.1-flash-lite', 'gemini-2.5-flash-lite', 'gemini-3.5-flash-lite', 'gemini-2.5-pro'];
+      order.forEach(p => {
+        const hit = okIds.find(id => id.toLowerCase().includes(p));
+        if (hit) add(hit);
+      });
+      okIds.filter(id => !/^gemma/i.test(id)).forEach(add);
+    }
+    if (kObj.fastModel && !/^gemma|3\.5-flash-lite/i.test(kObj.fastModel)) add(kObj.fastModel);
+    if (kObj.deepModel && !/^gemma/i.test(kObj.deepModel)) add(kObj.deepModel);
+    add('gemini-3.1-flash-lite');
+    add('gemini-2.5-flash');
+    add('gemini-3-flash-preview');
+    return out.slice(0, 3);
+  }
+
+  async function browserDirectTextAiCallV7(promptText, preferredModel, jobSignal, maxOutTokens, forceGeminiOnly, keyOffset) {
     const pref = String(preferredModel || '').trim();
     const keys = getApiKeysPayloadForRouter('DIRECT_B3', 0, 'compose');
     if (!keys.length) throw new Error('Chưa có API Key sống!');
 
-    const ordered = [];
-    const gems = keys.filter(k => !k.key.startsWith('gsk_') && k.endpointType !== 'vertex' && k.endpointType !== 'vertex_v1beta1');
+    const rawGems = keys.filter(k => !k.key.startsWith('gsk_') && k.endpointType !== 'vertex' && k.endpointType !== 'vertex_v1beta1');
     const groqs = keys.filter(k => k.key.startsWith('gsk_'));
+    const shift = Number(keyOffset || 0) % Math.max(1, rawGems.length);
+    const gems = rawGems.length > 1 ? rawGems.slice(shift).concat(rawGems.slice(0, shift)) : rawGems;
+
+    const ordered = [];
     if (forceGeminiOnly) ordered.push(...gems, ...groqs);
     else if (pref.startsWith('groq:')) ordered.push(...groqs, ...gems);
     else ordered.push(...gems, ...groqs);
 
     let lastErr = 'Không gọi được AI';
-    for (let i = 0; i < Math.min(ordered.length, 4); i++) {
+    const maxKeyTries = Math.min(ordered.length, 10);
+    for (let i = 0; i < maxKeyTries; i++) {
       if (jobSignal && jobSignal.aborted) throw new Error('Đã dừng theo lệnh người dùng');
       const k = ordered[i];
+      if (isApiKeyInCooldown(k.uiIndex)) continue;
       const isGroq = k.key.startsWith('gsk_');
       const t0 = Date.now();
       const ctrl = new AbortController();
       const onAb = () => ctrl.abort();
       if (jobSignal) jobSignal.addEventListener('abort', onAb, { once: true });
-      const timer = setTimeout(() => ctrl.abort(), 50000);
+      const timer = setTimeout(() => ctrl.abort(), 55000);
       try {
         if (isGroq) {
-          const rawGm = pref.startsWith('groq:') ? pref.slice(5) : (k.fastModel || 'llama-3.3-70b-versatile'); const gMod = /gpt-oss/i.test(rawGm) ? 'llama-3.3-70b-versatile' : rawGm;
+          const rawGm = pref.startsWith('groq:') ? pref.slice(5) : (k.fastModel || 'llama-3.3-70b-versatile');
+          const gMod = /gpt-oss/i.test(rawGm) ? 'llama-3.3-70b-versatile' : rawGm;
           const resp = await fetch('https://api.groq.com/openai/v1/chat/completions', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + k.key },
@@ -9288,31 +9316,55 @@ function dedupCrossAndSortAllBoxes() {
             return { text: String(data.choices[0].message.content).trim(), usedModel: 'groq:' + gMod, keyIdx: k.uiIndex, vendor: 'groq', latencyMs: Date.now() - t0 };
           }
           lastErr = data?.error?.message || ('Groq HTTP ' + resp.status);
+          recordBlackboxEvent({ job: getCurrentGradeJobKeyV7(), stage: 'B3_TRY_ERR', step: 'Groq Key#' + (k.uiIndex + 1), keyIdx: k.uiIndex, vendor: 'groq', actualModel: gMod, status: resp.status === 429 ? 'rpm' : 'err', code: resp.status, latencyMs: Date.now() - t0, note: String(lastErr).slice(0, 140) });
           if (resp.status === 429) markApiKeyCooldown(k.uiIndex, 60);
         } else {
-          if (k.endpointType === 'vertex' || k.endpointType === 'vertex_v1beta1') continue;
-          const mId = (pref && !pref.startsWith('groq:')) ? pref : (k.fastModel || 'gemini-3-flash-preview');
-          const url = v43BuildEndpointUrl(k.key, mId, 'aistudio');
-          const genCfg = { temperature: 0.2, maxOutputTokens: maxOutTokens || 16384 };
-          if (!/gemini-2\.0/i.test(mId)) genCfg.thinkingConfig = { thinkingBudget: 0 };
-          const resp = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: promptText }] }], generationConfig: genCfg }),
-            signal: ctrl.signal
-          });
-          const data = await resp.json().catch(() => ({}));
-          if (resp.status === 200 && data.candidates?.length) {
-            const parts = data.candidates[0]?.content?.parts || [];
-            const cleanP = parts.filter(p => !p.thought && p.text);
-            const out = (cleanP.length ? cleanP : parts).map(p => p.text || '').join('').trim();
-            if (out.length > 60) return { text: out, usedModel: data.modelVersion || mId, keyIdx: k.uiIndex, vendor: 'gemini', latencyMs: Date.now() - t0 };
+          const modelCandidates = pickBestTextModelsForKeyV73(k, pref);
+          let keyBroken = false;
+          for (let mIdx = 0; mIdx < modelCandidates.length && !keyBroken; mIdx++) {
+            const mId = modelCandidates[mIdx];
+            const url = v43BuildEndpointUrl(k.key, mId, 'aistudio');
+            // V7.3.1: KHÔNG gửi thinkingConfig & giới hạn maxOutputTokens an toàn 8192 cho dòng Lite/Gemma để triệt tiêu 100% HTTP 400!
+            const safeMaxTok = /lite|gemma|2\.0/i.test(mId) ? 8192 : Math.min(16384, maxOutTokens || 16384);
+            const resp = await fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [{ role: 'user', parts: [{ text: promptText }] }],
+                generationConfig: { temperature: 0.2, maxOutputTokens: safeMaxTok }
+              }),
+              signal: ctrl.signal
+            });
+            const data = await resp.json().catch(() => ({}));
+            if (resp.status === 200 && data.candidates?.length) {
+              const parts = data.candidates[0]?.content?.parts || [];
+              const cleanP = parts.filter(p => !p.thought && p.text);
+              const out = (cleanP.length ? cleanP : parts).map(p => p.text || '').join('').trim();
+              if (out.length > 60) {
+                if (apiKeysState[k.uiIndex]) apiKeysState[k.uiIndex].lastUsedAt = Date.now();
+                return { text: out, usedModel: data.modelVersion || mId, keyIdx: k.uiIndex, vendor: 'gemini', latencyMs: Date.now() - t0 };
+              }
+            }
+            lastErr = (data?.error?.message || ('Gemini HTTP ' + resp.status)) + ' [' + mId + ']';
+            recordBlackboxEvent({
+              job: getCurrentGradeJobKeyV7(), stage: 'B3_TRY_ERR', step: 'Key#' + (k.uiIndex + 1) + ' • ' + mId,
+              keyIdx: k.uiIndex, vendor: 'gemini', reqModel: mId, actualModel: mId,
+              status: resp.status === 429 ? 'rpm' : (resp.status === 503 ? '503' : 'err'),
+              code: resp.status, latencyMs: Date.now() - t0, note: String(lastErr).slice(0, 140)
+            });
+            if (resp.status === 429 || resp.status === 503) {
+              markApiKeyCooldown(k.uiIndex, 60);
+              keyBroken = true;
+            } else if (resp.status === 403 || resp.status === 401) {
+              markApiKeyCooldown(k.uiIndex, 180);
+              keyBroken = true;
+            }
+            // Nếu 400/404 -> thử tiếp model kế tiếp trên cùng Key (vd 3.5-lite 400 -> nhảy ngay sang 3.1-flash-lite hoặc 2.5-flash!)
           }
-          lastErr = data?.error?.message || ('Gemini HTTP ' + resp.status);
-          if (resp.status === 429 || resp.status === 503) markApiKeyCooldown(k.uiIndex, 60);
         }
       } catch (e) {
         lastErr = e.message || String(e);
+        recordBlackboxEvent({ job: getCurrentGradeJobKeyV7(), stage: 'B3_TRY_ERR', step: 'Key#' + (k.uiIndex + 1), keyIdx: k.uiIndex, vendor: isGroq ? 'groq' : 'gemini', status: 'err', code: 0, latencyMs: Date.now() - t0, note: String(lastErr).slice(0, 140) });
       } finally {
         clearTimeout(timer);
         if (jobSignal) jobSignal.removeEventListener('abort', onAb);
@@ -9320,7 +9372,6 @@ function dedupCrossAndSortAllBoxes() {
     }
     throw new Error(lastErr);
   }
-
   function buildStage3PromptV7(listType, corpus, radar) {
     const head =
       'VAI TRÒ: Chuyên gia ngôn ngữ tiếng Anh THCS Việt Nam (Khối ' + corpus.gradeCode + ' — ' + corpus.unitName + ' — Trần: ' + corpus.targetCeiling + ').\n' +
@@ -9459,7 +9510,8 @@ function dedupCrossAndSortAllBoxes() {
         setStage3CardStateV7(typ, 'running', '🔥 AI đang bóc...', 'Đang gửi hạt giống Radar 100% (mục tiêu ' + targetN + ' mục)...');
 
         const prompt = buildStage3PromptV7(typ, corpus, radar);
-        let ai1 = await browserDirectTextAiCallV7(prompt, prefModel, stage3CtrlState.abortCtrl.signal, typ === 'vocab' ? 16384 : 12288, true);
+        const streamOff = typ === 'wordform' ? 0 : (typ === 'vocab' ? 1 : 2);
+        let ai1 = await browserDirectTextAiCallV7(prompt, prefModel, stage3CtrlState.abortCtrl.signal, typ === 'vocab' ? 16384 : 12288, true, streamOff);
         let textOut = cleanNlmCandidateText(ai1.text);
         if (typ === 'prep') textOut = enforceBePrefixForAdjPrepV7(normalizePrepBoxCasingText(textOut));
         const qCheck = isStage3ListRichEnoughV7(typ, textOut);
@@ -9471,7 +9523,7 @@ function dedupCrossAndSortAllBoxes() {
           });
           const strictRetryPrompt = prompt + '\n\n⚠️ CẢNH BÁO ĐỎ: Lượt trước bị từ chối vì ' + qCheck.reason + '. BẮT BUỘC viết ĐỦ 100% /IPA/ + — NGHĨA TIẾNG VIỆT + Đồng nghĩa + Trái nghĩa + Ví dụ [Dịch VN] cho TỪNG MỤC, CẤM rút gọn 1 dòng!';
           try {
-            const aiRetry = await browserDirectTextAiCallV7(strictRetryPrompt, 'gemini-2.5-flash', stage3CtrlState.abortCtrl.signal, 16384, true);
+            const aiRetry = await browserDirectTextAiCallV7(strictRetryPrompt, 'gemini-2.5-flash', stage3CtrlState.abortCtrl.signal, 16384, true, streamOff + 3);
             let txtR = cleanNlmCandidateText(aiRetry.text);
             if (typ === 'prep') txtR = enforceBePrefixForAdjPrepV7(normalizePrepBoxCasingText(txtR));
             if (txtR.length > textOut.length) { textOut = txtR; ai1 = aiRetry; }
@@ -9494,7 +9546,7 @@ function dedupCrossAndSortAllBoxes() {
             (typ === 'prep' ? 'Bắt buộc viết `BE` trước Tính từ/P2 + Giới từ (VD: `BE familiar WITH`).\n' : '') +
             'CHỈ xuất đúng ' + missN + ' mục mới thêm, KHÔNG lặp lại các mục cũ.\n\n=== ĐÃ CÓ ===\n' + textOut.slice(-4500);
           try {
-            const ai2 = await browserDirectTextAiCallV7(topupPrompt, prefModel, stage3CtrlState.abortCtrl.signal, 6144);
+            const ai2 = await browserDirectTextAiCallV7(topupPrompt, prefModel, stage3CtrlState.abortCtrl.signal, 6144, true, streamOff + 2);
             let addTxt = cleanNlmCandidateText(ai2.text);
             if (typ === 'prep') addTxt = enforceBePrefixForAdjPrepV7(normalizePrepBoxCasingText(addTxt));
             if (addTxt.length > 40) textOut = textOut.trim() + '\n\n' + addTxt.trim();

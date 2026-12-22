@@ -1,13 +1,12 @@
 {
-    "version":  "7.3.0",
+    "version":  "7.3.1",
     "autoReloadWhenIdle":  true,
-    "note":  "V7.3.0 FINAL (Cập nhật cả Web + Code.gs): Ô nhập \u0026 khóa cứng Folder Drive ngay ngoài Bước 1 (fix 100% lỗi nhảy về folder cũ \u0026 lỗi mất Bảng Theo Dõi về 0 bài) + Fix VOCAB thiếu nghĩa VN \u0026 đếm chuẩn 25/50/20 + Fix báo thiếu MUST giả ở Word Form + Multi-task 4 Khối độc lập 100% + Chuỗi Mốc 6 bước rõ ràng",
+    "note":  "V7.3.1 HOTFIX (Frontend-Only, KHÔNG cần sửa lại Code.gs V7.3.0 \u0026 GIỮ NGUYÊN 100% OCR trên Drive): Triệt tiêu tận gốc lỗi HTTP 400 \u0027Request contains an invalid argument.\u0027 ở Bước 3 và OCR (do gửi thinkingConfig cho gemini-3.5-flash-lite / gemma-4), phân tán 3 luồng Bước 3 ra 3 Gmail khác nhau \u0026 tự đổi model khi gặp 400",
     "changelog":  [
-                      "📂 Ô NHẬP \u0026 KHÓA FOLDER DRIVE NGAY NGOÀI BƯỚC 1 + FIX MẤT BẢNG THEO DÕI (0 BÀI): Tự chuyển sang đúng thư mục Drive 1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0, thêm ô dán \u0026 khóa Link Drive ngay ngoài Bước 1, và sửa triệt để lỗi getRootFolder_ làm rơi Bảng Theo Dõi về \u00270 bài\u0027 sau Bước 3.",
-                      "🇻🇳 FIX TRIỆT ĐỂ CỘT VOCABULARY THIẾU NGHĨA TIẾNG VIỆT \u0026 BÁO THIẾU 20 MUST: Bước 3 ưu tiên Gemini Flash/Lite (16.384 tokens, cấm gpt-oss-120b), có bộ kiểm duyệt tự động bắt lỗi thiếu IPA/Nghĩa VN/Ví dụ để tự chạy lại, sửa tiêu đề nhóm để đếm đúng 25/50/20 và nhận diện MUST trong cả dòng Phát sinh Word Form.",
-                      "🚀 MULTI-TASK 4 KHỐI ĐỘC LẬP 100% (L6 | L7 | L8 | L9): Chạy song song cả 4 Khối cùng lúc; chuyển qua lại giữa các Khối tự đổi sạch Smart Inbox, Ô 1–7, Checklist B2, thanh OCR, Bước 3, Bước 4, Bước 5 không dính chéo nhau.",
-                      "📊 CHUỖI MỐC 6 BƯỚC TRỰC QUAN: Hiển thị rõ B1 Nạp✓ ➔ B2 OCR✓ ➔ B3 3List✓ ➔ ▶ B4 Duyệt ➔ B5 10P ➔ B6 Word."
+                      "🛠️ FIX TẬN GỐC HTTP 400 \u0027Request contains an invalid argument.\u0027 Ở BƯỚC 3: Gỡ bỏ thinkingConfig khỏi lệnh gọi Bước 3, giới hạn maxOutputTokens an toàn 8192 cho dòng Lite/Gemma, tự đổi model kế tiếp trên cùng Key (3.1-flash-lite / 2.5-flash / 3-flash) nếu gặp 400, xoay tối đa 10 Key và chia 3 luồng WF / Vocab / Prep chạy trên 3 Gmail khác nhau.",
+                      "🛠️ FIX 14 LỖI HTTP 400 CỦA Key#11 (gemini-3.5-flash-lite) TRONG OCR: Tự động thử lại không dùng thinkingConfig trên MỌI lỗi HTTP 400 và ưu tiên gemini-3.1-flash-lite / 2.5-flash trước 3.5-flash-lite.",
+                      "📊 GHI LOG CHI TIẾT MỌI LƯỢT THỬ BƯỚC 3: Nếu có lỗi key/model ở Bước 3 sẽ hiện rõ từng Gmail + Model + mã HTTP trong 📊 Blackbox Log."
                   ],
-    "buildId":  "20261222_183148",
-    "updatedAtVN":  "22/12/2026 18:31:48"
+    "buildId":  "20261222_184612",
+    "updatedAtVN":  "22/12/2026 18:46:12"
 }

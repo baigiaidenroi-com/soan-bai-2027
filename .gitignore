@@ -1,0 +1,10 @@
+# Không đẩy file cấu hình chứa Token, gói bàn giao hay tệp rác lên GitHub
+.github_deploy_config.json
+_BAN_GIAO_CHAT_MOI/
+*.zip
+*.rar
+*.7z
+*.bak
+_backup_*
+Thumbs.db
+.DS_Store

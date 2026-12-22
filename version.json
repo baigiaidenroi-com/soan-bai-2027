@@ -1,14 +1,12 @@
 {
-    "version":  "7.6.0",
+    "version":  "7.6.1",
     "autoReloadWhenIdle":  true,
-    "note":  "V7.6.0 FINAL (Cập nhật cả Web + Code.gs): Khóa Nguồn Bước 5–6 đúng 100% theo Bước 4 (bỏ dropdown 25/50/20 giả) + Hình nhánh ASCII Tree trục dọc chuẩn bản mẫu (Arial 10.5pt đậm gốc, giữ nguyên 100% nội dung) + Nâng cấp siêu sâu Prompt Ảnh P6 (3 Prompts) \u0026 P10C (12-Panel Comic) + Khung Xuất Word nổi bật ngay đầu Bước 5–6 + Khóa hiển thị 0 tràn viền + Fix triệt để P1/P2/P8/P9",
+    "note":  "V7.6.1 HOTFIX (Cập nhật Web + Code.gs): Triệt tiêu tận gốc lỗi 503 \u0027high demand\u0027 trên gemini-4-hydrogen làm khóa sạch cả dàn 10 API Key thành Cooldown ở Part 6/7/8/10 + Failover tức thì theo từng Model trên cùng 1 Key + Auto chạy tiếp các Part còn lại nếu 1 Part bị trục trặc",
     "changelog":  [
-                      "🔒 KHÓA NGUỒN BƯỚC 5–6 CHÍNH XÁC 100% THEO CHỐT BƯỚC 4: Xóa bỏ dropdown cố định \u002725/50/20\u0027 \u0026 \u002715/35/15\u0027, thay bằng nhãn sống hiển thị đúng số từ thực tế đã khóa ở Bước 4 (VD: 18 WF • 48 Vocab • 19 Prep = 85 từ).",
-                      "🌳 HÌNH NHÁNH ASCII TREE TRỤC DỌC CHUẨN BẢN MẪU (P4 \u0026 P5 + WORD .DOCX): Đồng bộ 1 trục dọc chính bên trái (`├── **BASE**`, `├── **[IN]**`, `├── **[CHỦ ĐỀ 1: ...]**`) + nhánh con `│   ├── ` / `│   └── ` + xuất Word font Arial 10.5pt sắc nét, tiêu đề căn giữa 14pt, giữ nguyên 100% nội dung hiện tại.",
-                      "🎨 SIÊU NÂNG CẤP ĐỘ SÂU \u0026 CHI TIẾT CHO PROMPT ẢNH P6 (3 PROMPTS) \u0026 P10C (12-PANEL COMIC): Truyền nghĩa nội bộ chống hiểu nhầm từ đồng âm (VD: DYE / NUCLEAR FAMILY), bắt buộc 4 lớp dàn dựng cảnh chi tiết cho TỪNG từ ở P6 và Character/Prop Bible + 6 lớp đạo diễn cho TỪNG khung hình 1–12 ở P10C (20.480 tokens).",
-                      "📄 KHUNG TIẾN ĐỘ \u0026 TẢI WORD NGAY ĐẦU BƯỚC 5–6 + KHÓA 0 TRÀN VIỀN: Đưa hộp tải Word lên ngay trên 10 tab kèm đồng hồ đếm ⏱ \u0026 tự chờ khi server bận, khóa box-sizing/overflow-x:clip chống tràn viền, ẩn khung raw thừa ở P6 \u0026 sửa cảnh báo giả IPA.",
-                      "🚀 FIX TRIỆT ĐỂ P1 CỤT 5/18, P2 DÍNH **, P8 TỪ GIẢ/TRÙNG \u0026 P9 LỖI 50Q: Cấm tuyệt đối gpt-oss-120b, ưu tiên Gemini cho toàn bộ P1–P10, tự viết tiếp nếu P1 thiếu gốc, tự sửa câu P8 lặp/từ giả, nâng cấp bộ đọc 50Q cho P9 + tăng timeout 135s \u0026 chống ghi đè ngược khi timeout."
+                      "🛡️ FIX TẬN GỐC LỖI COOLDOWN HÀNG LOẠT DO 503 (gemini-4-hydrogen): Khi 1 model bị quá tải 503 (\u0027high demand\u0027) hoặc hết quota 429, Code.gs chỉ tạm nghỉ ĐÚNG model đó (120s) hoặc cặp (Key × Model) đó (65s) — TUYỆT ĐỐI KHÔNG khóa cả API Key, và nhảy ngay sang gemini-3.1-flash-lite / gemini-3-flash-preview trên CÙNG Key trong chưa đầy 1 giây!",
+                      "⚡ ƯU TIÊN MODEL ỔN ĐỊNH \u0026 TỐC ĐỘ CAO CHO P6–P10: Chuyển gemini-3-flash-preview \u0026 gemini-3.1-flash-lite lên trước gemini-4-hydrogen/helium (kể cả Key đã soi cache cũ) + bật noThink cho 3 Prompt Ảnh P6 để chạy vèo 25–35s.",
+                      "🔄 AUTO KHÔNG NGẮT MẠCH CHUỖI 10 PARTS: Nếu 1 Part độc lập (VD P6) lỡ trục trặc, hệ thống vẫn chạy tiếp trọn vẹn P7 ➔ P8 ➔ P9 ➔ P10 thay vì dừng đột ngột giữa chừng."
                   ],
-    "buildId":  "20261222_211634",
-    "updatedAtVN":  "22/12/2026 21:16:34"
+    "buildId":  "20261222_213459",
+    "updatedAtVN":  "22/12/2026 21:34:59"
 }

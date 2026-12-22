@@ -7,7 +7,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "7.6.0",
+  VERSION: "7.6.1",
   DEFAULT_ROOT_FOLDER_ID: "1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
@@ -3984,21 +3984,31 @@ function callGeminiWithRotation_(apiKeysInput, tier, promptText, maxTokens, opts
       primaryModel = (tier === "deep" && !opts.preferStableFast) ? keyDeep : keyFast;
     }
     var liveRanked = rankGeminiModels_(cachedDiscovered);
+    var safeFastBackups = ["gemini-3.1-flash-lite", "gemini-3-flash-preview"];
     var rawCandidates = opts.preferStableFast
-      ? [keyFast, keyDeep].concat(liveRanked.fastCandidates.slice(0, 3))
-      : [primaryModel, keyFast, keyDeep].concat(liveRanked.deepCandidates.slice(0, 2), liveRanked.fastCandidates.slice(0, 2));
+      ? [keyFast].concat(safeFastBackups, [keyDeep], liveRanked.fastCandidates.slice(0, 3))
+      : [primaryModel, keyFast].concat(safeFastBackups, [keyDeep], liveRanked.deepCandidates.slice(0, 2), liveRanked.fastCandidates.slice(0, 2));
     var modelTries = [];
     if (forcedPrefModel && forcedPrefModel.indexOf("groq:") !== 0) {
       modelTries.push(forcedPrefModel);
     }
+    var keyTail = kObj.key.slice(-10);
     rawCandidates.forEach(function(m) {
       if (!m || modelTries.indexOf(m) !== -1) return;
       if (cache.get("ELT_V2_DEAD_MODEL_" + m)) return;
+      if (cache.get("ELT_V2_BUSY_MODEL_" + m)) return;
+      if (cache.get("ELT_V2_KM_CD_" + keyTail + "_" + m)) return;
       if (isV && /latest/i.test(m)) return;
       modelTries.push(m);
     });
-    if (!modelTries.length && primaryModel) modelTries.push(primaryModel);
-    if (fastFail && modelTries.length > 3) modelTries = modelTries.slice(0, 3);
+    // Nếu toàn bộ model ưu tiên đang bận -> vẫn giữ dự phòng an toàn 3.1-flash-lite / 3-flash-preview để không bỏ trống!
+    if (!modelTries.length) {
+      safeFastBackups.forEach(function(m) {
+        if (!cache.get("ELT_V2_DEAD_MODEL_" + m) && !cache.get("ELT_V2_KM_CD_" + keyTail + "_" + m) && modelTries.indexOf(m) === -1) modelTries.push(m);
+      });
+    }
+    if (!modelTries.length) { errorsSummary.push("K#" + (kObj.uiIndex + 1) + ":AllModelsCooldown"); continue; }
+    if (fastFail && modelTries.length > 4) modelTries = modelTries.slice(0, 4);
     var epOrder = [];
     if (epType) epOrder.push(epType);
     if (!fastFail || !kObj.endpointType) {
@@ -4091,13 +4101,21 @@ function callGeminiWithRotation_(apiKeysInput, tier, promptText, maxTokens, opts
             break;
           }
           if (/free\s*tier\s*is\s*not\s*available/i.test(errMsg)) {
-            cache.put(cdKey, "1", 600);
-            skipRestOfKey = true;
+            cache.put("ELT_V2_KM_CD_" + keyTail + "_" + curModel, "1", 600);
+            break; // Chỉ chặn model này trên Key này -> thử ngay model khác (3.1-flash-lite / 3-flash) trên CÙNG Key!
+          }
+          if (code === 503 || /high\s*demand|overloaded|unavailable|temporarily/i.test(errMsg)) {
+            // Lỗi quá tải 503 là lỗi CỦA RIÊNG MODEL (VD: gemini-4-hydrogen) -> KHÔNG khóa dàn Key! Khóa riêng model đó 120s & nhảy sang model kế tiếp ngay lập tức!
+            cache.put("ELT_V2_BUSY_MODEL_" + curModel, "1", 120);
             break;
           }
-          if (code === 429 || code >= 500 || /quota|RESOURCE_EXHAUSTED|overloaded|unavailable|deadline|timeout|INTERNAL/i.test(errMsg)) {
-            cache.put(cdKey, "1", 65);
-            skipRestOfKey = true;
+          if (code === 429 || /quota|RESOURCE_EXHAUSTED|rate\s*limit/i.test(errMsg)) {
+            // Quota trên AI Studio tính theo từng cặp (Key × Model) -> Chỉ tạm nghỉ cặp này 65s, thử tiếp model khác trên cùng Key!
+            cache.put("ELT_V2_KM_CD_" + keyTail + "_" + curModel, "1", 65);
+            break;
+          }
+          if (code >= 500 || /deadline|timeout|INTERNAL/i.test(errMsg)) {
+            cache.put("ELT_V2_KM_CD_" + keyTail + "_" + curModel, "1", 45);
             break;
           }
           if (code === 403 || /API_KEY_INVALID|API key not valid|PERMISSION_DENIED|UNAUTHENTICATED|SERVICE_BLOCKED/i.test(errMsg)) {
@@ -4882,7 +4900,7 @@ function handleRunStage5SinglePart_(payload) {
   var fastFb = Boolean(payload.forceFastFallback);
   var s5Pref = String(payload.preferredModel || "").trim();
   var stdOpts = { fastFail: true, preferStableFast: (fastFb || partNum <= 5 || partNum === 9), noThink: (partNum <= 5 || partNum === 9), maxTotalMs: 58000, preferredModel: s5Pref, preferGroq: false };
-  var imgSubOpts = { fastFail: true, preferStableFast: fastFb, noThink: fastFb, noContinue: true, maxTotalMs: 42000, preferredModel: s5Pref };
+  var imgSubOpts = { fastFail: true, preferStableFast: fastFb, noThink: true, noContinue: true, maxTotalMs: 48000, preferredModel: s5Pref, preferGroq: false };
   var aiRes = null, finalText = "", storySaved = false, tStartAll = Date.now();
   if (partNum === 6) {
     var inv6 = extractPlainInventoryP123_(p1Txt, p2Txt, p3Txt, ctx.lockedWf, ctx.lockedPrep, ctx.lockedVoc);
@@ -5452,7 +5470,7 @@ function extractAllSixImagePrompts_(partsMap, job) {
 }
 function buildExportQaSummary_(partsMap, imgPromptCount) {
   var p7Q = (String(partsMap[7] || "").match(/(?:^|\n)\s*(?:Q?\d{1,2}[.)])\s+[^\n]{8,}/g) || []).length;
-  var p8Rows = (String(partsMap[8] || "").match(/(?:^|\n)\|\s*Q?\d{1,2}\s*\|[^|\n]+\|[^|\n]+\|[^|\n]+\|[^|\n]+\|/g) || []).length;
+  var p8Rows = extractPart8Table50Q_(partsMap[8] || "").rows.length;
   var p9Rows = (String(partsMap[9] || "").match(/(?:^|\n)\|\s*Q?\d{1,2}\s*\|[^|\n]+\|[^|\n]+\|[^|\n]+\|[^|\n]+\|/g) || []).length;
   var p10Dec = (String(partsMap[10] || "").match(/(?:^|\n)\s*[-•*]\s+[^\n]{3,85}(?:=>|\bvs\.?\b)/gi) || []).length;
   return {

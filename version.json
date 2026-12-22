@@ -1,13 +1,11 @@
 {
-    "version":  "7.4.0",
+    "version":  "7.4.1",
     "autoReloadWhenIdle":  true,
-    "note":  "V7.4.0 FINAL (Trọn bộ V7.3.2 + Nâng cấp Lõi Radar High-ROI B1–B2+ — Frontend-Only, giữ nguyên Code.gs V7.3.0 \u0026 100% OCR trên Drive): Chặn tuyệt đối từ A1/A2 quá dễ (YOUNG PEOPLE, HAPPY LIFE, TIME TOGETHER, VIETNAMESE FAMILIES...), ưu tiên đáp án MCQ / Bài đọc / Từ ghép B1–B2+ \u0026 Collocation topical + Khóa dấu * chính xác 100% theo file MUST + Đối chiếu MUST gốc ➔ Collocation + Bảng đích danh Trùng DONE / Giao WF↔PREP \u0026 nút 1-click FIX TẤT CẢ",
+    "note":  "V7.4.1 FINAL (Frontend-Only — giữ nguyên Code.gs V7.3.0): Fix triệt để lỗi dính ô bảng DOCX tạo ra từ rác VNNANN / ANV / ANVNA ở Word Form + Sửa lại (Nx) đếm đúng số lần xuất hiện thật 100% (không cộng nhầm trọng số xếp hạng +4)",
     "changelog":  [
-                      "🎯 LÕI RADAR HIGH-ROI B1–B2+ (CHẶN SẠCH TỪ A1/A2 QUÁ DỄ): Phân vùng 100% Full OCR theo trọng số đề thi (Đáp án MCQ 4.5×, Bài đọc 3.2×, Câu điền từ/Đồng-Trái nghĩa 2.6×, Từ ghép gạch ngang B1+ +15, bỏ qua phần Ngữ âm gạch chân), áp dụng Bộ lọc Sàn CEFR theo Khối L6–L9 loại bỏ tận gốc cụm tầm thường (YOUNG PEOPLE, HAPPY LIFE, TIME TOGETHER, VIETNAMESE FAMILIES, MODERN LIFE, FREE TIME...) và chỉ tinh tuyển collocation topical \u0026 keyword đáp án thực sự đáng học.",
-                      "⭐ ĐỐI CHIẾU CHÍNH XÁC TỪ MUST GỐC ➔ COLLOCATION \u0026 CẤM GẮN NHẦM `*`: Mỗi chip hiển thị rõ từ đơn gốc trong file MUST kèm cụm đã tạo (extended ➔ EXTENDED FAMILY*, democratic ➔ DEMOCRACY*, lifestyle ➔ TRADITIONAL LIFESTYLE*); tự gỡ sạch 100% dấu * ngoài file MUST ngay từ Bước 3.",
-                      "🚨 BẢNG ĐÍCH DANH TRÙNG DONE / TRÙNG CHÉO / GIAO WF↔PREP + NÚT 🔧 FIX TẤT CẢ: Hiển thị rõ tên từng từ trùng (và phân biệt riêng cặp giao hợp lệ WF ↔ PREP), tự lọc DONE \u0026 bù đủ đúng 25 / 50 / 20 ngay tại Bước 3 và Bước 4.",
-                      "✨ CHUẨN HÓA ĐẸP PREP \u0026 PHRASAL VERBS: Giữ nguyên BE viết hoa đầu cụm (BE accustomed TO*, BE different FROM), giữ nguyên [Bù SGK], cấm lặp \u0027is BE / are BE\u0027 trong câu ví dụ và chặn cụm A1 quá dễ (look FOR, live IN, go TO...)."
+                      "🛠️ FIX TẬN GỐC LỖI TỪ RÁC VNNANN / ANV / ANVNA Ở WORD FORM: Sửa bộ đọc bảng DOCX tách riêng từng dòng trong ô bảng (`act ; action ; activity ; active` thay vì dính thành 1 chuỗi và dính cột từ loại `v n n a n n` thành `vnnann`), đồng thời thêm cổng chặn tuyệt đối chuỗi mã từ loại ghép \u0026 chuỗi không nguyên âm trong Radar.",
+                      "🔢 SỬA (Nx) HIỂN THỊ ĐÚNG 100% SỐ LẦN XUẤT HIỆN THẬT: Tách bạch hoàn toàn Số lần xuất hiện thật `(Nx)` khỏi Điểm xếp hạng ưu tiên (không còn cộng nhầm trọng số `+4` làm 1 lần thành `5x`)."
                   ],
-    "buildId":  "20261222_190325",
-    "updatedAtVN":  "22/12/2026 19:03:25"
+    "buildId":  "20261222_192004",
+    "updatedAtVN":  "22/12/2026 19:20:04"
 }

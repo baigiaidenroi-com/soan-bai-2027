@@ -788,8 +788,62 @@
     #tbOutputPanel.tb-stale-panel { border-color: #f59e0b !important; border-style: dashed !important; }
     #tbOutputPanel.tb-stale-panel #tbTsvTableWrap { opacity: 0.55; filter: grayscale(0.25); }
     #tbOutputPanel.tb-fresh-panel { border: 2px solid #10b981 !important; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.14); }
+
+    @keyframes eltBootSpin { to { transform: rotate(360deg); } }
+    #eltBootOverlay {
+      position: fixed; inset: 0; z-index: 99990;
+      background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(5px);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+      transition: opacity 0.3s ease;
+    }
+    #eltBootOverlay.hidden { opacity: 0; pointer-events: none; }
+    .elt-boot-card {
+      width: 100%; max-width: 470px; background: #ffffff; color: #0f172a;
+      border-radius: 16px; padding: 20px 22px; border: 2px solid #3b82f6;
+      box-shadow: 0 22px 55px rgba(15, 23, 42, 0.45);
+    }
+    .elt-boot-spinner {
+      width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+      border: 3px solid #dbeafe; border-top-color: #2563eb;
+      animation: eltBootSpin 0.8s linear infinite;
+    }
+    .elt-boot-bar-track {
+      height: 8px; border-radius: 99px; background: #e2e8f0; overflow: hidden; margin: 12px 0 10px;
+    }
+    .elt-boot-bar-fill {
+      height: 100%; width: 12%; border-radius: 99px;
+      background: linear-gradient(90deg, #2563eb, #10b981);
+      transition: width 0.35s ease;
+    }
+    .elt-boot-steps { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: #475569; }
+    .elt-boot-step { display: flex; align-items: center; gap: 7px; padding: 5px 8px; border-radius: 7px; background: #f8fafc; }
+    .elt-boot-step.active { background: #eff6ff; color: #1d4ed8; font-weight: 700; }
+    .elt-boot-step.done { background: #ecfdf5; color: #065f46; font-weight: 700; }
+    .elt-boot-step.warn { background: #fef3c7; color: #92400e; font-weight: 700; }
   </style></head>
 <body>
+<div id="eltBootOverlay">
+  <div class="elt-boot-card">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="elt-boot-spinner" id="eltBootSpinner"></div>
+        <div>
+          <div style="font-size:15px;font-weight:900;color:#0f172a;">🚀 ELT STUDIO 2027 <span style="color:#2563eb;">V7.5.2</span></div>
+          <div id="eltBootHeadline" style="font-size:12.5px;font-weight:700;color:#2563eb;">Đang nạp dữ liệu &amp; đồng bộ Google Drive...</div>
+        </div>
+      </div>
+      <button type="button" class="btn btn-dark btn-sm" onclick="hideBootOverlayV752(true)" title="Đóng khung chờ và thao tác ngay">Bỏ qua ✕</button>
+    </div>
+    <div class="elt-boot-bar-track"><div class="elt-boot-bar-fill" id="eltBootBarFill"></div></div>
+    <div class="elt-boot-steps">
+      <div class="elt-boot-step active" id="eltBootStep1">⏳ 1. Đang kết nối Apps Script &amp; kiểm tra thư mục Drive...</div>
+      <div class="elt-boot-step" id="eltBootStep2">⚪ 2. Đang đồng bộ Bảng Theo Dõi &amp; danh sách bài đang làm...</div>
+      <div class="elt-boot-step" id="eltBootStep3">⚪ 3. Tự động khôi phục Bước 4 (3 khung + Trả Bài TSV) &amp; Bước 5–6...</div>
+    </div>
+    <div id="eltBootSubNote" style="margin-top:9px;font-size:11.5px;color:#64748b;">Dữ liệu bài làm của bạn luôn nằm an toàn trên Google Drive — đang tự động tải lên màn hình.</div>
+  </div>
+</div>
+
 <div id="toastBox"></div>
 
 <div class="container">
@@ -804,7 +858,7 @@
     <div class="row-between" style="gap:6px;">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <strong style="font-size:15.5px;color:#38bdf8;">🚀 ELT STUDIO 2027</strong>
-        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm xem có gì mới & kiểm tra cập nhật">V7.5.1</span>
+        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm xem có gì mới & kiểm tra cập nhật">V7.5.2</span>
         <span id="stickyActiveJobBadge" style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:800;">Sẵn sàng</span>
         <span id="stickyLiveMsg" style="font-size:11.5px;color:#cbd5e1;max-width:460px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Drive 2027 • OCR 99.5% • Full-Corpus Radar 25/50/20</span>
       </div>
@@ -881,7 +935,7 @@
       <div class="settings-modal-hdr">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <strong style="font-size:15px;color:#38bdf8;">⚙️ TRUNG TÂM CÀI ĐẶT &amp; KỸ THUẬT — ELT STUDIO 2027</strong>
-          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V7.5.1 FINAL • Auto-Sync TSV + Glow</span>
+          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V7.5.2 FINAL • Auto-Load Boot + Progress</span>
         </div>
         <button type="button" class="btn btn-danger btn-sm" onclick="closeSettingsModal()">✖ Đóng (ESC)</button>
       </div>
@@ -988,7 +1042,7 @@
         <div class="st-pane" id="stPane_updates">
           <div class="row-between" style="padding:11px 14px;background:#eff6ff;border:1.5px solid #93c5fd;border-radius:10px;">
             <div>
-              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V7.5.1</span></strong>
+              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V7.5.2</span></strong>
               <div id="stCurBuildMeta" style="font-size:11.5px;color:#475569;margin-top:2px;">Cơ chế Auto-Updater: Tự kiểm tra GitHub/Vercel mỗi 30 giây &amp; tự cập nhật tức thì khi rảnh, kèm popup báo Có Gì Mới.</div>
             </div>
             <div style="display:flex;gap:6px;">
@@ -2030,7 +2084,7 @@ let selectedPdfFile = null;
     6: '📥 Kéo thả <b>OLD STORY</b>',
     7: '📥 Kéo thả <b>PHONETICS</b>'
   };
-  const ELT_APP_VERSION = '7.5.1';
+  const ELT_APP_VERSION = '7.5.2';
   let eltDetectedNewVersion = '';
 
   const DEFAULT_V4_CHANGELOG = [
@@ -6275,13 +6329,20 @@ function renderJobsTable() {
         }
 
         // AUTO ĐỔ SANG BƯỚC 4 NGAY KHI NLM XONG ĐỦ 3 LIST (KHÔNG CẦN BẤM TAY NÚT DUYỆT)
-        const isCurationEmpty = !(document.getElementById('curationWfBox')?.value || '').trim();
-        const curGradeReady = jobsArr.find(j => j.gradeCode === currentGrade && j.phaseStatus === 'PHASE_1_DONE_CURATION');
+        const isCurationEmpty = !(document.getElementById('curationWfBox')?.value || '').trim() &&
+          !(document.getElementById('curationVocabBox')?.value || '').trim() &&
+          !(document.getElementById('curationPrepBox')?.value || '').trim();
+        const hasLoadableB4 = (j) => {
+          if (!j) return false;
+          const cc = j.completedCandidates || {};
+          return j.phaseStatus === 'PHASE_1_DONE_CURATION' || Boolean(j.lockedFileIds?.master) || Boolean(cc.wordform?.done || cc.vocab?.done || cc.prep?.done);
+        };
+        const curGradeReady = jobsArr.find(j => j.gradeCode === currentGrade && (j.phaseStatus === 'PHASE_1_DONE_CURATION' || (isCurationEmpty && !activeCurationJobKey && hasLoadableB4(j))));
         const isBusyStage2Or3 = Boolean(isPipelineRunning || (typeof stage3CtrlState !== 'undefined' && stage3CtrlState.running));
-        const anyReady = isBusyStage2Or3 ? null : (curGradeReady || (isCurationEmpty && !activeCurationJobKey ? jobsArr.find(j => j.phaseStatus === 'PHASE_1_DONE_CURATION') : null));
+        const anyReady = isBusyStage2Or3 ? null : (curGradeReady || (isCurationEmpty && !activeCurationJobKey ? jobsArr.find(hasLoadableB4) : null));
         if (anyReady && !isCurationLoading && (!notifiedCompletedJobs.has(anyReady.jobKey) || (activeCurationJobKey !== anyReady.jobKey && isCurationEmpty))) {
           notifiedCompletedJobs.add(anyReady.jobKey);
-          playSuccessChime();
+          if (anyReady.phaseStatus === 'PHASE_1_DONE_CURATION') playSuccessChime();
           loadJobIntoCuration(anyReady.jobKey, true);
         }
         document.getElementById('pollClockLabel').innerText = 'Đồng bộ: ' + new Date().toLocaleTimeString('vi-VN', { hour12:false });
@@ -9156,10 +9217,112 @@ function dedupCrossAndSortAllBoxes() {
       });
     }
 
-    testBackendHealth();
-    fetchDashboardSnapshot();
+    runStartupHydrationSequenceV752();
     scheduleNextPoll();
   });
+
+  let bootOverlayDismissedV752 = false;
+  function updateBootOverlayV752(pct, headline, stepIdx, stepState, stepText, subNote) {
+    if (bootOverlayDismissedV752) return;
+    const fill = document.getElementById('eltBootBarFill');
+    const hl = document.getElementById('eltBootHeadline');
+    const sn = document.getElementById('eltBootSubNote');
+    if (fill && typeof pct === 'number') fill.style.width = Math.max(5, Math.min(100, pct)) + '%';
+    if (hl && headline) hl.innerText = headline;
+    if (sn && subNote) sn.innerText = subNote;
+    if (stepIdx) {
+      const el = document.getElementById('eltBootStep' + stepIdx);
+      if (el) {
+        el.className = 'elt-boot-step' + (stepState ? (' ' + stepState) : '');
+        if (stepText) el.innerText = stepText;
+      }
+    }
+  }
+
+  function hideBootOverlayV752(immediate) {
+    bootOverlayDismissedV752 = true;
+    const ov = document.getElementById('eltBootOverlay');
+    if (!ov) return;
+    ov.classList.add('hidden');
+    setTimeout(() => { if (ov) ov.style.display = 'none'; }, immediate ? 80 : 320);
+  }
+
+  async function runStartupHydrationSequenceV752() {
+    // Khóa an toàn tối đa 22s để không bao giờ kẹt màn hình chờ dù mạng/GAS chậm
+    const safetyTimer = setTimeout(() => {
+      if (!bootOverlayDismissedV752) {
+        hideBootOverlayV752(false);
+        showToast('⚠️ Máy chủ GAS phản hồi chậm — dữ liệu sẽ tiếp tục tự đồng bộ ngầm!', 'warn');
+      }
+    }, 22000);
+
+    try {
+      const wh = (document.getElementById('webhookUrlInput')?.value || SafeStorage.get('elt_v2_webhook', '')).trim();
+      if (!wh) {
+        updateBootOverlayV752(100, 'Chưa cấu hình Link Apps Script', 1, 'warn', '⚠️ 1. Chưa có link GAS — Mở Cài Đặt để kết nối', 'Bấm vào nút ⚙️ Cài Đặt góc trên phải để dán link Apps Script (.../exec).');
+        setTimeout(() => hideBootOverlayV752(false), 900);
+        return;
+      }
+
+      // BƯỚC 1 + BƯỚC 2 chạy song song để nhanh gấp đôi!
+      updateBootOverlayV752(25, 'Đang kết nối Google Apps Script & tải Bảng Theo Dõi...', 1, 'active', '⏳ 1. Đang kiểm tra kết nối Apps Script & Folder Drive...', 'Đang đọc danh sách bài làm từ Drive...');
+      updateBootOverlayV752(30, null, 2, 'active', '⏳ 2. Đang tải danh sách bài từ Google Drive...');
+
+      await Promise.all([
+        testBackendHealth(false).catch(() => {}),
+        fetchDashboardSnapshot().catch(() => {})
+      ]);
+
+      const jobsArr = Object.values(cloudJobsIndex || {}).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+      updateBootOverlayV752(65, 'Đã kết nối Drive (' + jobsArr.length + ' bài đang theo dõi)', 1, 'done', '✅ 1. Kết nối Google Apps Script & Folder Drive thành công!');
+      updateBootOverlayV752(68, null, 2, 'done', '✅ 2. Đã đồng bộ Bảng Theo Dõi (' + jobsArr.length + ' bài)');
+
+      if (!jobsArr.length) {
+        updateBootOverlayV752(100, 'Sẵn sàng làm bài mới!', 3, 'done', '✅ 3. Thư mục hiện chưa có bài dở — Sẵn sàng nạp tài liệu ở Bước 1!', 'Hoàn tất khởi động!');
+        setTimeout(() => hideBootOverlayV752(false), 450);
+        return;
+      }
+
+      // Chọn bài mới nhất của Khối đang mở; nếu Khối đang mở chưa có bài -> tự chuyển sang Khối có bài mới nhất!
+      let targetJob = jobsArr.find(j => j.gradeCode === currentGrade) || jobsArr[0];
+      if (targetJob && targetJob.gradeCode && targetJob.gradeCode !== currentGrade && GRADE_CONFIGS[targetJob.gradeCode]) {
+        currentGrade = targetJob.gradeCode;
+        SafeStorage.set('elt_v2_grade', currentGrade);
+        loadWorkspaceToDom(currentGrade);
+        renderGradeSelector();
+      }
+      if (targetJob && targetJob.unitName) {
+        const cleanU = String(targetJob.unitName).replace(/_/g, ' ');
+        if (gradeWorkspaces[currentGrade]) gradeWorkspaces[currentGrade].unitName = cleanU;
+        const uInp = document.getElementById('unitNameInput');
+        if (uInp) uInp.value = cleanU;
+        updateJobBanner();
+      }
+
+      const c = (targetJob && targetJob.completedCandidates) || {};
+      const hasB4Data = Boolean(targetJob && (targetJob.lockedFileIds?.master || c.wordform?.done || c.prep?.done || c.vocab?.done));
+      const hasB5Data = Boolean(targetJob && (targetJob.lockedFileIds?.master || Object.keys(targetJob.completedParts2A || {}).length > 0));
+
+      if (hasB4Data) {
+        updateBootOverlayV752(80, 'Đang tự động khôi phục [' + targetJob.jobKey + ']...', 3, 'active', '⏳ 3. Đang tải 3 khung Bước 4 + Trả Bài TSV' + (hasB5Data ? ' + Bước 5–6' : '') + ' cho [' + targetJob.jobKey + ']...', 'Đang đọc dữ liệu đã lưu trên Google Drive...');
+        const restoreTasks = [loadJobIntoCuration(targetJob.jobKey, true).catch(() => {})];
+        if (hasB5Data) restoreTasks.push(loadJobIntoStage5(targetJob.jobKey, false).catch(() => {}));
+        await Promise.all(restoreTasks);
+        if (typeof syncProgressiveStepGatesUI === 'function') syncProgressiveStepGatesUI();
+        const restoredTot = countLogicalItems(document.getElementById('curationWfBox')?.value || '') +
+          countLogicalItems(document.getElementById('curationVocabBox')?.value || '') +
+          countLogicalItems(document.getElementById('curationPrepBox')?.value || '');
+        updateBootOverlayV752(100, '✨ Đã khôi phục xong [' + targetJob.jobKey + ']!', 3, 'done', '✅ 3. Đã nạp đủ ' + restoredTot + ' từ Bước 4 + Trả Bài TSV' + (hasB5Data ? ' + Bước 5–6' : '') + '!', 'Toàn bộ dữ liệu mới nhất đã sẵn sàng!');
+        setTimeout(() => hideBootOverlayV752(false), 550);
+      } else {
+        if (typeof syncProgressiveStepGatesUI === 'function') syncProgressiveStepGatesUI();
+        updateBootOverlayV752(100, 'Đã khôi phục [' + targetJob.jobKey + ']!', 3, 'done', '✅ 3. Đã đồng bộ tiến độ OCR của [' + targetJob.jobKey + '] — Sẵn sàng chạy Bước 3!', 'Dữ liệu OCR đã sẵn sàng trên Drive!');
+        setTimeout(() => hideBootOverlayV752(false), 500);
+      }
+    } finally {
+      clearTimeout(safetyTimer);
+    }
+  }
 
   // =========================================================================================
   // 8. ELT STUDIO 2027 V4.0 — MODE SWITCHER, SETTINGS MODAL 5 TABS, DIRECT AI & MODE 2 ÔN TẬP

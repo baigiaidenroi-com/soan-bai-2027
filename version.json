@@ -1,12 +1,11 @@
 {
-    "version":  "7.5.1",
+    "version":  "7.5.2",
     "autoReloadWhenIdle":  true,
-    "note":  "V7.5.1 FINAL (Frontend-Only — KHÔNG cần sửa Code.gs V7.5.0): Bấm 🔒 CHỐT \u0026 KHÓA BƯỚC 4 tự động cập nhật \u0026 xuất lại bảng TSV Trả Bài mới nhất (xóa sạch ngay các từ bạn đã xóa như DEEP-ROOTED CULTURE, be accustomed TO...) + Hiệu ứng viền sáng xanh-vàng \u0026 huy hiệu \u0027✨ ĐÃ TỰ ĐỘNG CẬP NHẬT MỚI NHẤT LÚC HH:MM:SS\u0027 + Sửa lỗi tự điền nhầm Unit #: 9 thay vì 6 cho L9_UNIT_6",
+    "note":  "V7.5.2 FINAL (Frontend-Only — giữ nguyên Code.gs V7.5.0): Hiện màn hình tiến độ \u0027🚀 Đang nạp dữ liệu \u0026 đồng bộ Google Drive...\u0027 mỗi khi mở app / cập nhật phiên bản + Tự động khôi phục 100% dữ liệu bài đã Chốt Bước 4 (3 khung + Trả Bài TSV + Bước 5–6) lên màn hình ngay lập tức",
     "changelog":  [
-                      "⚡ TỰ ĐỘNG ĐỒNG BỘ \u0026 XUẤT LẠI TSV NGAY KHI BẤM \u0027🔒 CHỐT \u0026 KHÓA BƯỚC 4\u0027: Không còn giữ lại bảng TSV cũ chứa các từ bạn vừa xóa tay; ngay khi khóa Drive B4 xong, Trạm Trả Bài tự xóa bỏ từ đã xóa và tái tạo trọn bảng TSV mới nhất + ghi đè file .tsv trên Drive.",
-                      "✨ HIỆU ỨNG NỔI BẬT TRỰC QUAN 3 TRẠNG THÁI: (1) Sửa tay ở Bước 4 ➔ hiện cảnh báo vàng + làm mờ bảng TSV cũ; (2) Đang khóa Bước 4 ➔ viền Trạm Trả Bài nhấp nháy xanh dương \u0027🔄 Đang tự động cập nhật...\u0027; (3) Cập nhật xong ➔ hiệu ứng sáng viền xanh-vàng nổi bật kèm huy hiệu \u0027✨ ĐÃ TỰ ĐỘNG CẬP NHẬT MỚI NHẤT THEO BƯỚC 4 LÚC HH:MM:SS • MỚI NHẤT ✓\u0027.",
-                      "🔢 SỬA LỖI NHẦM SỐ UNIT Ở CỘT A TRẢ BÀI: Tự bóc chính xác số Unit 6 từ L9_UNIT_6 (hết lỗi lấy nhầm số 9 từ L9)."
+                      "🚀 MÀN HÌNH ĐANG NẠP DỮ LIỆU KHI MỞ APP / UPDATE VER: Hiển thị thanh tiến độ 3 bước trực quan (1. Kết nối GAS \u0026 Drive ➔ 2. Đồng bộ Bảng Theo Dõi ➔ 3. Khôi phục Bước 4 + Trả Bài TSV + Bước 5–6), kèm nút \u0027Bỏ qua ✕\u0027 để luôn biết app đang xử lý chứ không bị treo.",
+                      "♻️ TỰ ĐỘNG KHÔI PHỤC 100% DỮ LIỆU BÀI ĐÃ KHÓA BƯỚC 4 SAU KHI RELOAD / UPDATE: Sửa lỗi bỏ sót các bài đã sang trạng thái Đã khóa B4 (PHASE_2_READY_FOR_8_PARTS / PHASE_2_DONE) khiến Bước 4 bị trắng sau khi cập nhật phiên bản — nay tự đổ lại đủ 100% từ vựng, bảng TSV Trả Bài \u0026 Bước 5–6 ngay khi vừa mở app!"
                   ],
-    "buildId":  "20261222_201233",
-    "updatedAtVN":  "22/12/2026 20:12:33"
+    "buildId":  "20261222_201754",
+    "updatedAtVN":  "22/12/2026 20:17:53"
 }

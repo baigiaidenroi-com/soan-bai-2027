@@ -7,7 +7,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "4.4.0",
+  VERSION: "4.5.0",
   DEFAULT_ROOT_FOLDER_ID: "",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
@@ -5774,7 +5774,7 @@ function classifyProbeCellResponse_(resp, endpointUsed, elapsedMs) {
     return { status: "503", code: 503, label: "503", endpoint: endpointUsed, latencyMs: elapsedMs, err: errMsg.slice(0, 180) };
   }
   if (code === 429 || /RESOURCE_EXHAUSTED|quota|rate limit/i.test(errMsg)) {
-    var isZeroFree = /limit:\s*0\b|limit\s+0\b|free_tier.*0|quota\s+exceeded.*0/i.test(errMsg);
+    var isZeroFree = /(?:quota\s+)?limit\s*[:=]\s*0\b|limit\s+is\s+0\b|free_tier_requests\s*,\s*limit\s*[:=]\s*0\b/i.test(errMsg);
     if (isZeroFree) {
       return { status: "tier0", code: 429, label: "Free=0", endpoint: endpointUsed, latencyMs: elapsedMs, err: errMsg.slice(0, 180) };
     }

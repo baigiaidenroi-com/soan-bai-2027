@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="ELT Studio V3">
   <link rel="manifest" href="./manifest.json">
-  <title>ELT Studio 2027 V4.4 — Chỉ Hiện Model Dùng Được &amp; Quota LIVE</title>
+  <title>ELT Studio 2027 V4.5 — Ma Trận Gọn 100% Model Sống &amp; Soi Chống RPM</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -535,7 +535,7 @@
     <div class="row-between">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <strong style="font-size:15px;color:#38bdf8;">🚀 ELT STUDIO 2027</strong>
-        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 9px;border-radius:999px;font-size:10.5px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm để xem có gì mới & kiểm tra cập nhật">V4.4.0</span>
+        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 9px;border-radius:999px;font-size:10.5px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm để xem có gì mới & kiểm tra cập nhật">V4.5.0</span>
         <span id="stickyActiveJobBadge" style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:800;">Sẵn sàng</span>
         <span id="stickyLiveMsg" style="font-size:11px;color:#cbd5e1;">Chạy 100% trực tiếp 18+ Gemini API Keys (AQ. &amp; AIza) — Không cần NotebookLM</span>
       </div>
@@ -584,7 +584,7 @@
       <div class="settings-modal-hdr">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <strong style="font-size:15px;color:#38bdf8;">⚙️ TRUNG TÂM CÀI ĐẶT &amp; KỸ THUẬT — ELT STUDIO 2027</strong>
-          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V4.4.0 • Usable Models + Quota</span>
+          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V4.5.0 • Gọn 100% Model Sống</span>
         </div>
         <button type="button" class="btn btn-danger btn-sm" onclick="closeSettingsModal()">✖ Đóng (ESC)</button>
       </div>
@@ -691,7 +691,7 @@
         <div class="st-pane" id="stPane_updates">
           <div class="row-between" style="padding:11px 14px;background:#eff6ff;border:1.5px solid #93c5fd;border-radius:10px;">
             <div>
-              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V4.4.0</span></strong>
+              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V4.5.0</span></strong>
               <div id="stCurBuildMeta" style="font-size:11.5px;color:#475569;margin-top:2px;">Cơ chế Auto-Updater: Tự kiểm tra GitHub/Vercel mỗi 30 giây &amp; tự cập nhật tức thì khi rảnh, kèm popup báo Có Gì Mới.</div>
             </div>
             <div style="display:flex;gap:6px;">
@@ -805,13 +805,14 @@
   <div class="modal-backdrop-v4" id="aiKeyHubModalBackdrop" onclick="if(event.target===this) closeAiKeyHubModal()">
     <div class="keyhub-modal-box">
       <div class="keyhub-hdr">
-        <strong style="font-size:16px;color:#0f172a;">🔑 AI Key Hub V4.4 — Chỉ Hiện Model Dùng Được &amp; Quota LIVE</strong>
+        <strong style="font-size:16px;color:#0f172a;">🔑 AI Key Hub V4.5 — Chỉ Hiện Model Đang Sống (Gọn 100% + Chống RPM)</strong>
         <button type="button" class="keyhub-close-btn" onclick="closeAiKeyHubModal()" title="Đóng (ESC)">✕</button>
       </div>
       <div class="keyhub-body">
         <div class="row-between" style="gap:8px;">
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-            <button type="button" class="btn btn-purple" id="btnKhSoiLive" onclick="runAiKeyHubLiveMatrixProbe()">🔬 Soi Thật LIVE (<span id="khSoiCountLabel">0 Key × 5 Model</span>)</button>
+            <button type="button" class="btn btn-purple" id="btnKhSoiLive" onclick="runAiKeyHubLiveMatrixProbe()">🔬 Soi Thật LIVE (<span id="khSoiCountLabel">0 Key</span>)</button>
+            <button type="button" class="btn btn-warn btn-sm" id="btnKhRetryWarn" onclick="retryNonLiveKeysOnlyUI()" title="Chờ ~60 giây rồi bấm nút này để soi lại riêng các Key bị RPM/503 mà không đụng Key đã xanh">♻️ Soi lại Key RPM/503</button>
             <button type="button" class="btn btn-dark btn-sm" id="btnKhToggleTopStrip" style="background:#fff;color:#0f172a;border:1.5px solid #cbd5e1;" onclick="toggleTopLiveKeyStrip()">🙈 Ẩn thanh đỉnh</button>
           </div>
           <span id="khLiveProbeStatus" style="font-size:11.5px;font-weight:700;color:#475569;">Bấm Soi Thật LIVE để đo thực tế từng Key × 5 Model Gemini.</span>
@@ -1529,7 +1530,7 @@ let selectedPdfFile = null;
     6: '📥 Kéo thả <b>OLD STORY</b>',
     7: '📥 Kéo thả <b>PHONETICS</b>'
   };
-  const ELT_APP_VERSION = '4.4.0';
+  const ELT_APP_VERSION = '4.5.0';
   let eltDetectedNewVersion = '';
 
   const DEFAULT_V4_CHANGELOG = [
@@ -1786,11 +1787,16 @@ let selectedPdfFile = null;
 
   function isModelUsableAcrossKeys(modelId, geminiList) {
     if (!khLastCheckedAtVN) return true;
-    const anyProbed = geminiList.some(x => x.it.matrix && x.it.matrix[modelId]);
-    if (!anyProbed) return true;
-    return geminiList.some(x => {
+    const anyGreenAnywhere = KH_MATRIX_MODELS.some(m =>
+      geminiList.some(x => x.it.matrix && x.it.matrix[m.id] && x.it.matrix[m.id].status === 'ok')
+    );
+    if (anyGreenAnywhere) {
+      return geminiList.some(x => x.it.matrix && x.it.matrix[modelId] && x.it.matrix[modelId].status === 'ok');
+    }
+    const hasRealFreeQuota = Boolean(getKnownModelFreeQuotaTag(modelId));
+    return hasRealFreeQuota && geminiList.some(x => {
       const c = x.it.matrix && x.it.matrix[modelId];
-      return c && (c.status === 'ok' || c.status === 'rpm' || c.status === 'rpd' || c.status === '503');
+      return c && (c.status === 'rpm' || c.status === 'rpd' || c.status === '503');
     });
   }
 
@@ -7819,8 +7825,8 @@ function dedupCrossAndSortAllBoxes() {
     if (btnTogBlk) {
       btnTogBlk.style.display = hiddenBlockedCount > 0 ? 'inline-flex' : 'none';
       btnTogBlk.innerText = khShowBlockedModels
-        ? ('🙈 Ẩn ' + hiddenBlockedCount + ' Model bị khóa / Free=0')
-        : ('👁️ Hiện thêm ' + hiddenBlockedCount + ' Model bị khóa / Free=0');
+        ? ('🙈 Ẩn ' + hiddenBlockedCount + ' Model 0 sống (không dùng được)')
+        : ('👁️ Hiện thêm ' + hiddenBlockedCount + ' Model 0 sống');
     }
 
     const soiLbl = document.getElementById('khSoiCountLabel');
@@ -8340,7 +8346,7 @@ function dedupCrossAndSortAllBoxes() {
       return { status: '503', code: 503, label: '503', endpoint: ep, latencyMs: elapsedMs, err: errMsg.slice(0, 220) };
     }
     if (httpStatus === 429 || /RESOURCE_EXHAUSTED|quota|rate limit/i.test(errMsg)) {
-      if (/limit:\s*0\b|limit\s+0\b|free_tier.*0|quota\s+exceeded.*0/i.test(errMsg)) {
+      if (/(?:quota\s+)?limit\s*[:=]\s*0\b|limit\s+is\s+0\b|free_tier_requests\s*,\s*limit\s*[:=]\s*0\b/i.test(errMsg)) {
         return { status: 'tier0', code: 429, label: 'Free=0', endpoint: ep, latencyMs: elapsedMs, err: errMsg.slice(0, 220) };
       }
       const isDaily = /per\s*day|daily|\bRPD\b|RequestsPerDay|PerDay/i.test(errMsg);
@@ -8444,10 +8450,11 @@ function dedupCrossAndSortAllBoxes() {
         const sampleErr = vals.find(v => v.err) || vals[0];
         if (sampleErr && sampleErr.err) {
           let tip = '';
-          if (/reported as leaked|leaked/i.test(sampleErr.err)) tip = ' ➔ <b>Google đã KHÓA Key này do bị lộ công khai (leaked)! Hãy vào AI Studio xóa key này và tạo key mới (không chụp ảnh hay đẩy key lên GitHub).</b>';
+          if (/reported as leaked|leaked/i.test(sampleErr.err)) tip = ' ➔ <b>Google đã KHÓA Key này do bị lộ công khai (leaked)! Tạo key mới trên AI Studio.</b>';
           else if (/API_KEY_INVALID|API key not valid/i.test(sampleErr.err)) tip = ' ➔ <b>Key sai cú pháp hoặc đã bị xóa trên Google AI Studio.</b>';
-          else if (/has not been used|disabled|SERVICE_BLOCKED|PERMISSION_DENIED/i.test(sampleErr.err)) tip = ' ➔ <b>Project Google Cloud của key này chưa bật Generative Language API / Vertex AI API, hoặc key bị giới hạn quyền.</b>';
-          else if (/free\s*tier\s*is\s*not\s*available|billing|enable billing/i.test(sampleErr.err)) tip = ' ➔ <b>Project này bị Google khóa Free Tier (đòi Billing)! Hãy tạo dự án mới bằng nút "+ Create project" ngay trong AI Studio hoặc bấm 🧹 Xóa Key Lỗi để loại khỏi dàn Free.</b>';
+          else if (/free\s*tier\s*is\s*not\s*available|billing|enable billing/i.test(sampleErr.err)) tip = ' ➔ <b>Project bị khóa Free Tier (đòi Billing).</b>';
+          else if (/limit per minute for a region|requests per minute/i.test(sampleErr.err)) tip = ' ➔ <b>Chạm trần RPM vùng/phút (429 tạm thời hoặc Project bị bóp RPM). Chờ 60 giây rồi bấm "♻️ Soi lại Key RPM/503" để kiểm chứng lại!</b>';
+          else if (/has not been used|disabled|SERVICE_BLOCKED|PERMISSION_DENIED/i.test(sampleErr.err)) tip = ' ➔ <b>Project chưa bật API hoặc bị giới hạn quyền.</b>';
           hardErrs.push('<b>#' + (idx + 1) + ' (' + escCurHtml(it.gmail || it.masked) + ' • ' + escCurHtml(sampleErr.endpoint || '') + ')</b>: HTTP ' + sampleErr.code + ' — <code>' + escCurHtml(sampleErr.err) + '</code>' + tip);
         }
       }
@@ -8527,29 +8534,44 @@ function dedupCrossAndSortAllBoxes() {
     khLastCheckedAtVN = nowVN;
     if (document.getElementById('aiKeyHubModalBackdrop')?.classList.contains('open')) renderAiKeyHubModal();
 
-    // BƯỚC 3: Soi thật song song từng Key (3 Key cùng lúc) × ALL Models + tự đảo aistudio <-> vertex <-> vertex_v1beta1 nếu key AQ. báo 403/404!
-    const probeOneGeminiKey = async (uiIdx) => {
+    // BƯỚC 3 (V4.5 — 2-STAGE SCOUT + NHỊP ÊM CHỐNG 429 RPM!):
+    const sleepMs = (ms) => new Promise(r => setTimeout(r, ms));
+    const stElLive = document.getElementById('khLiveProbeStatus');
+
+    const probeOneGeminiKey = async (uiIdx, targetModelsList) => {
       const it = apiKeysState[uiIdx];
       const primaryEp = keyBestEp[uiIdx] || 'aistudio';
       const isAq = it.key.startsWith('AQ.');
-      const cells = {};
+      const cells = (it.matrix && typeof it.matrix === 'object') ? { ...it.matrix } : {};
+      let hitGlobalRpmOrNoFree = null;
 
-      await Promise.all(finalModels.map(async (mId) => {
-        let cell = await v43BrowserPingOneModel(it.key, mId, primaryEp);
-        if (cell.status !== 'ok' && (isAq || cell.status === 'cors' || cell.code === 403 || cell.code === 404)) {
-          const altEp = (primaryEp === 'aistudio') ? 'vertex' : 'aistudio';
-          const c2 = await v43BrowserPingOneModel(it.key, mId, altEp);
-          if (c2.status === 'ok' || (c2.status !== 'cors' && c2.status !== 'err' && cell.status === 'err') || (cell.status === 'cors' && c2.status !== 'cors')) {
-            cell = c2;
-          } else if (isAq && c2.code === 404 && altEp === 'vertex') {
-            const c3 = await v43BrowserPingOneModel(it.key, mId, 'vertex_v1beta1');
-            if (c3.status === 'ok' || (c3.status !== 'err' && cell.status === 'err')) cell = c3;
-          }
+      for (let mPos = 0; mPos < targetModelsList.length; mPos += 3) {
+        if (hitGlobalRpmOrNoFree) {
+          targetModelsList.slice(mPos).forEach(mId => { cells[mId] = { ...hitGlobalRpmOrNoFree }; });
+          break;
         }
-        cells[mId] = cell;
-      }));
+        const sliceM = targetModelsList.slice(mPos, mPos + 3);
+        await Promise.all(sliceM.map(async (mId) => {
+          let cell = await v43BrowserPingOneModel(it.key, mId, primaryEp);
+          if (cell.status !== 'ok' && cell.status !== 'no_free' && cell.status !== 'rpm' && cell.status !== 'rpd' && (isAq || cell.status === 'cors' || cell.code === 403 || cell.code === 404)) {
+            const altEp = (primaryEp === 'aistudio') ? 'vertex' : 'aistudio';
+            const c2 = await v43BrowserPingOneModel(it.key, mId, altEp);
+            if (c2.status === 'ok' || (c2.status !== 'cors' && c2.status !== 'err' && cell.status === 'err') || (cell.status === 'cors' && c2.status !== 'cors')) {
+              cell = c2;
+            }
+          }
+          cells[mId] = cell;
+        }));
+        const batchCells = sliceM.map(m => cells[m]).filter(Boolean);
+        if (batchCells.length >= 2 && batchCells.every(c => c.status === 'no_free')) {
+          hitGlobalRpmOrNoFree = batchCells[0];
+        } else if (batchCells.length >= 3 && batchCells.every(c => c.status === 'rpm' && /limit per minute for a region/i.test(c.err || ''))) {
+          hitGlobalRpmOrNoFree = batchCells[0];
+        }
+        if (mPos + 3 < targetModelsList.length && !hitGlobalRpmOrNoFree) await sleepMs(140);
+      }
 
-      const liveModels = finalModels.filter(m => cells[m] && cells[m].status === 'ok');
+      const liveModels = targetModelsList.filter(m => cells[m] && cells[m].status === 'ok');
       const rankedLive = v43RankModelsClient(liveModels);
       const bestFast = rankedLive[0] || liveModels[0] || '';
       const bestEp = (bestFast && cells[bestFast]?.endpoint) || primaryEp;
@@ -8558,7 +8580,7 @@ function dedupCrossAndSortAllBoxes() {
         vendor: 'gemini',
         keyType: isAq ? (bestEp === 'aistudio' ? 'AI Studio (AQ.)' : 'Vertex AQ.') : 'AI Studio',
         liveCount: liveModels.length,
-        totalModels: finalModels.length,
+        totalModels: targetModelsList.length,
         bestFastModel: bestFast,
         bestDeepModel: bestFast,
         bestEndpoint: bestEp,
@@ -8566,10 +8588,44 @@ function dedupCrossAndSortAllBoxes() {
         cells
       };
       applyMatrixProbeResultToState({ checkedAtVN: nowVN, discoveredAllCount: discArr.length, modelMeta, rows: [rowRes], groqRows: [] });
+      return liveModels;
     };
 
-    for (let i = 0; i < geminiIdx.length; i += 3) {
-      await Promise.all(geminiIdx.slice(i, i + 3).map(probeOneGeminiKey));
+    const discoveredLiveSet = new Set();
+    let scoutedCount = 0;
+    const probedSet = new Set();
+
+    const existingLiveModels = KH_MATRIX_MODELS.filter(m =>
+      apiKeysState.some(k => k.matrix && k.matrix[m.id] && k.matrix[m.id].status === 'ok')
+    ).map(m => m.id);
+
+    if (indices.length < apiKeysState.length && existingLiveModels.length > 0) {
+      existingLiveModels.forEach(m => discoveredLiveSet.add(m));
+    } else {
+      for (let s = 0; s < geminiIdx.length && scoutedCount < 2; s++) {
+        const idxScout = geminiIdx[s];
+        if (stElLive) stElLive.innerText = '🔎 Bước 1/2: Dò Scout tìm đúng Model sống trên Key #' + (idxScout + 1) + '...';
+        const lives = await probeOneGeminiKey(idxScout, finalModels);
+        probedSet.add(idxScout);
+        if (lives.length > 0) {
+          lives.forEach(m => discoveredLiveSet.add(m));
+          scoutedCount++;
+        }
+        await sleepMs(220);
+      }
+    }
+
+    const leanModels = discoveredLiveSet.size > 0
+      ? finalModels.filter(m => discoveredLiveSet.has(m) || /hydrogen|helium|3\.5-flash-lite|3\.1-flash-lite|gemini-3-flash|gemma-4-26b|gemma-4-31b/i.test(m))
+      : finalModels.filter(m => Boolean(getKnownModelFreeQuotaTag(m)));
+    const restTargetModels = leanModels.length ? leanModels : finalModels;
+
+    const remainingIdx = geminiIdx.filter(i => !probedSet.has(i));
+    for (let i = 0; i < remainingIdx.length; i += 2) {
+      const batch = remainingIdx.slice(i, i + 2);
+      if (stElLive) stElLive.innerText = '⚡ Bước 2/2: Đang soi êm ' + restTargetModels.length + ' Model dùng được cho Key #' + (batch[0] + 1) + (batch[1] !== undefined ? (' & #' + (batch[1] + 1)) : '') + ' (' + (probedSet.size + i + batch.length) + '/' + geminiIdx.length + ')...';
+      await Promise.all(batch.map(uiIdx => probeOneGeminiKey(uiIdx, restTargetModels)));
+      if (i + 2 < remainingIdx.length) await sleepMs(300);
     }
 
     // BƯỚC 4: Soi song song toàn bộ Key GROQ
@@ -8601,6 +8657,35 @@ function dedupCrossAndSortAllBoxes() {
     }
   }
 
+  async function retryNonLiveKeysOnlyUI() {
+    if (!apiKeysState.length) return openAiKeyHubModal('manage');
+    if (khIsProbingMatrix) return showToast('⏳ Đang soi rồi, chờ vài giây nhé!', 'info');
+    const targetIdx = [];
+    apiKeysState.forEach((k, i) => {
+      if (Number(k.liveCount || 0) <= 0 && k.status !== 'no_free') targetIdx.push(i);
+    });
+    if (!targetIdx.length) return showToast('✅ Tất cả Key hợp lệ đều đang xanh rồi (không có Key RPM/503 cần soi lại)!', 'success');
+    khIsProbingMatrix = true;
+    const btns = ['btnKhSoiLive', 'btnKhRetryWarn', 'btnTopSoiLive', 'btnTestKeys'].map(id => document.getElementById(id));
+    btns.forEach(b => { if (b) b.disabled = true; });
+    const stEl = document.getElementById('khLiveProbeStatus');
+    if (stEl) stEl.innerText = '♻️ Đang soi lại riêng ' + targetIdx.length + ' Key bị RPM/503 (giữ nguyên Key đã xanh)...';
+    targetIdx.forEach(i => { apiKeysState[i].status = 'testing'; });
+    renderApiKeyChips();
+    try {
+      await runDirectBrowserProbeForIndices(targetIdx);
+      const liveKeysCount = apiKeysState.filter(k => Number(k.liveCount || 0) > 0).length;
+      if (stEl) stEl.innerText = '✅ Soi lại xong lúc ' + khLastCheckedAtVN + ' — Tổng ' + liveKeysCount + '/' + apiKeysState.length + ' Key đang sống!';
+      showToast('♻️ Đã soi lại xong ' + targetIdx.length + ' Key — Tổng cộng <b>' + liveKeysCount + '/' + apiKeysState.length + ' Key sống</b>!', 'success');
+    } catch (e) {
+      showToast('❌ Lỗi soi lại: ' + e.message, 'error');
+    } finally {
+      khIsProbingMatrix = false;
+      btns.forEach(b => { if (b) b.disabled = false; });
+      renderApiKeyChips();
+    }
+  }
+
   async function runAiKeyHubLiveMatrixProbe() {
     if (!apiKeysState.length) {
       openAiKeyHubModal('manage');
@@ -8608,7 +8693,7 @@ function dedupCrossAndSortAllBoxes() {
     }
     if (khIsProbingMatrix) return showToast('⏳ Đang Soi Thật LIVE rồi, chờ vài giây nhé!', 'info');
     khIsProbingMatrix = true;
-    const btns = ['btnKhSoiLive', 'btnTopSoiLive', 'btnTestKeys'].map(id => document.getElementById(id));
+    const btns = ['btnKhSoiLive', 'btnKhRetryWarn', 'btnTopSoiLive', 'btnTestKeys'].map(id => document.getElementById(id));
     btns.forEach(b => { if (b) b.disabled = true; });
     const stEl = document.getElementById('khLiveProbeStatus');
     if (stEl) stEl.innerText = '🔥 Đang soi TRỰC TIẾP từ trình duyệt (tự dò ALL Models thật + Groq)...';

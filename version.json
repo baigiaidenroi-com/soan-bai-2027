@@ -1,12 +1,12 @@
 {
-    "version":  "4.4.0",
+    "version":  "4.5.0",
     "autoReloadWhenIdle":  true,
-    "note":  "V4.4.0: Tự ẩn 100% Model không được quyền xài (Free=0 / 403 / 404) — Chỉ hiện Model THỰC SỰ DÙNG ĐƯỢC + Hạn mức Quota RPD + Tự nhận diện Gemma-4 (14.4K RPD) + Tách rõ 🚫 Chặn Free khỏi 🟠 503",
+    "note":  "V4.5.0: Fix 2 lỗi gốc — (1) Ẩn sạch 100% Model 0 sống (chỉ giữ đúng 6 Model xanh), (2) Fix báo nhầm Free=0 do số 0 trong project_number, (3) Soi 2 pha Scout + nhịp êm chống nghẽn RPM + nút Soi lại Key RPM/503",
     "changelog":  [
-                      "🎯 CHỈ HIỆN MODEL THỰC SỰ DÙNG ĐƯỢC (TỰ ẨN MODEL BỊ KHÓA / FREE=0): Ma Trận LIVE và cả 4 ô chọn Model (OCR / Bóc / 10 Parts / Ôn Tập) tự động lọc bỏ toàn bộ các model không có quyền xài (Free=0, 403, 404), chỉ giữ lại đúng các model chạy được thật kèm hạn mức Quota (20 RPD / 500 RPD / 14.4K RPD).",
-                      "💎 TỰ DÒ ĐỦ CẢ GEMMA-4 (31B \u0026 26B — 14.4K RPD) + 3.5-LITE / 3.1-LITE (500 RPD) + 4-HYDRO / 3-FLASH (20 RPD) + GROQ: Quét tới 18 model thật và luôn chừa suất cho dòng Gemma-4 hạn mức khủng.",
-                      "🚫 TÁCH RÕ \u0027CHẶN FREE\u0027 KHỎI \u0027503 QUÁ TẢI\u0027: Các Project bị Google báo \u0027Free tier is not available\u0027 giờ hiện rõ 🚫 Chặn Free và tự động bị AI Router bỏ qua, không bao giờ làm chậm hay gây lỗi khi chạy bài."
+                      "🎯 ẨN SẠCH 100% MODEL 0 SỐNG: Chỉ hiển thị các Model thực sự có ít nhất 1 Key 🟢 200 OK (như 4-Hydro, Helium, 3.5-Lite, 3.1-Lite, 3-Fl, gemma-4-26b) — ẩn toàn bộ các cột 0/21 khỏi Ma Trận, dải chip sức khỏe và 4 ô chọn Model.",
+                      "🔧 VÁ LỖI HIỂN THỊ NHẦM \u0027Free=0\u0027: Sửa lỗi regex bắt nhầm chữ số \u00270\u0027 trong mã project_number của Google thành Free=0 — hiển thị chuẩn xác 100% trạng thái 🟡 RPM (chạm trần phút) và ⚪ Free=0.",
+                      "⚡ SOI 2 PHA SCOUT + NHỊP ÊM CHỐNG NGHẼN RPM + NÚT \u0027♻️ Soi lại Key RPM/503\u0027: Dò 2 Key Scout rồi chỉ soi đúng các model sống trên dàn 21 Key (giảm 70% lượt bắn để tránh kích hoạt 429 vùng)."
                   ],
-    "buildId":  "20261222_134535",
-    "updatedAtVN":  "22/12/2026 13:45:34"
+    "buildId":  "20261222_135444",
+    "updatedAtVN":  "22/12/2026 13:54:44"
 }

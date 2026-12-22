@@ -1,12 +1,13 @@
 {
-    "version":  "7.3.1",
+    "version":  "7.4.0",
     "autoReloadWhenIdle":  true,
-    "note":  "V7.3.1 HOTFIX (Frontend-Only, KHÔNG cần sửa lại Code.gs V7.3.0 \u0026 GIỮ NGUYÊN 100% OCR trên Drive): Triệt tiêu tận gốc lỗi HTTP 400 \u0027Request contains an invalid argument.\u0027 ở Bước 3 và OCR (do gửi thinkingConfig cho gemini-3.5-flash-lite / gemma-4), phân tán 3 luồng Bước 3 ra 3 Gmail khác nhau \u0026 tự đổi model khi gặp 400",
+    "note":  "V7.4.0 FINAL (Trọn bộ V7.3.2 + Nâng cấp Lõi Radar High-ROI B1–B2+ — Frontend-Only, giữ nguyên Code.gs V7.3.0 \u0026 100% OCR trên Drive): Chặn tuyệt đối từ A1/A2 quá dễ (YOUNG PEOPLE, HAPPY LIFE, TIME TOGETHER, VIETNAMESE FAMILIES...), ưu tiên đáp án MCQ / Bài đọc / Từ ghép B1–B2+ \u0026 Collocation topical + Khóa dấu * chính xác 100% theo file MUST + Đối chiếu MUST gốc ➔ Collocation + Bảng đích danh Trùng DONE / Giao WF↔PREP \u0026 nút 1-click FIX TẤT CẢ",
     "changelog":  [
-                      "🛠️ FIX TẬN GỐC HTTP 400 \u0027Request contains an invalid argument.\u0027 Ở BƯỚC 3: Gỡ bỏ thinkingConfig khỏi lệnh gọi Bước 3, giới hạn maxOutputTokens an toàn 8192 cho dòng Lite/Gemma, tự đổi model kế tiếp trên cùng Key (3.1-flash-lite / 2.5-flash / 3-flash) nếu gặp 400, xoay tối đa 10 Key và chia 3 luồng WF / Vocab / Prep chạy trên 3 Gmail khác nhau.",
-                      "🛠️ FIX 14 LỖI HTTP 400 CỦA Key#11 (gemini-3.5-flash-lite) TRONG OCR: Tự động thử lại không dùng thinkingConfig trên MỌI lỗi HTTP 400 và ưu tiên gemini-3.1-flash-lite / 2.5-flash trước 3.5-flash-lite.",
-                      "📊 GHI LOG CHI TIẾT MỌI LƯỢT THỬ BƯỚC 3: Nếu có lỗi key/model ở Bước 3 sẽ hiện rõ từng Gmail + Model + mã HTTP trong 📊 Blackbox Log."
+                      "🎯 LÕI RADAR HIGH-ROI B1–B2+ (CHẶN SẠCH TỪ A1/A2 QUÁ DỄ): Phân vùng 100% Full OCR theo trọng số đề thi (Đáp án MCQ 4.5×, Bài đọc 3.2×, Câu điền từ/Đồng-Trái nghĩa 2.6×, Từ ghép gạch ngang B1+ +15, bỏ qua phần Ngữ âm gạch chân), áp dụng Bộ lọc Sàn CEFR theo Khối L6–L9 loại bỏ tận gốc cụm tầm thường (YOUNG PEOPLE, HAPPY LIFE, TIME TOGETHER, VIETNAMESE FAMILIES, MODERN LIFE, FREE TIME...) và chỉ tinh tuyển collocation topical \u0026 keyword đáp án thực sự đáng học.",
+                      "⭐ ĐỐI CHIẾU CHÍNH XÁC TỪ MUST GỐC ➔ COLLOCATION \u0026 CẤM GẮN NHẦM `*`: Mỗi chip hiển thị rõ từ đơn gốc trong file MUST kèm cụm đã tạo (extended ➔ EXTENDED FAMILY*, democratic ➔ DEMOCRACY*, lifestyle ➔ TRADITIONAL LIFESTYLE*); tự gỡ sạch 100% dấu * ngoài file MUST ngay từ Bước 3.",
+                      "🚨 BẢNG ĐÍCH DANH TRÙNG DONE / TRÙNG CHÉO / GIAO WF↔PREP + NÚT 🔧 FIX TẤT CẢ: Hiển thị rõ tên từng từ trùng (và phân biệt riêng cặp giao hợp lệ WF ↔ PREP), tự lọc DONE \u0026 bù đủ đúng 25 / 50 / 20 ngay tại Bước 3 và Bước 4.",
+                      "✨ CHUẨN HÓA ĐẸP PREP \u0026 PHRASAL VERBS: Giữ nguyên BE viết hoa đầu cụm (BE accustomed TO*, BE different FROM), giữ nguyên [Bù SGK], cấm lặp \u0027is BE / are BE\u0027 trong câu ví dụ và chặn cụm A1 quá dễ (look FOR, live IN, go TO...)."
                   ],
-    "buildId":  "20261222_184612",
-    "updatedAtVN":  "22/12/2026 18:46:12"
+    "buildId":  "20261222_190325",
+    "updatedAtVN":  "22/12/2026 19:03:25"
 }

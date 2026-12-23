@@ -1,27 +1,24 @@
 // =========================================================================================
-// ELT MASTER STUDIO V3.0 FINAL — Code.gs (TRỌN BỘ 4 GIAI ĐOẠN HOÀN CHỈNH)
-// - GĐ1: 3-Tier Storage (Cache / Properties<1KB / Drive+Sheets) + Auto-Discovery AI Router
-// - GĐ2: Nạp 7 Nguồn + Hybrid OCR + Checkpoint từng chunk PDF + Auto-Load Cumulative Memory
-// - GĐ3: Lease-Lock 3 phút đa nhiệm nhiều Acc NLM + Cách ly tuyệt đối 3 nguồn X + Lưu ngăn 1A
-// - GĐ4: Tải 3 list 1A kèm MUST/DONE đúng Job + Khóa cứng ngăn 1B + Cộng dồn DONE_VOCAB Sheets
+// ELT STUDIO 2027 V7.8.0 FINAL — Code.gs (100% ZERO-NLM • PHASE 3 OOXML DOCX + PHASE 4 SHEETS)
+// - GĐ1: 3-Tier Storage (Cache / Properties<1KB / Drive+Sheets) + Auto-Discovery AI Key Hub
+// - GĐ2: Nạp 7 Nguồn + Hybrid OCR 3 Tầng + Checkpoint từng mẻ + Auto-Load Cumulative Memory
+// - GĐ3: Bóc 3 Danh Sách Trực Tiếp bằng Dàn API Keys (100% Zero-NLM, đã xóa sạch Lease-Lock)
+// - GĐ4: Trạm Duyệt & Trả Bài TSV + Đẩy 1-Click thẳng lên Google Sheet TraBaiVOCAB_Bank từng Khối
+// - GĐ5-6: Studio 10 Parts Browser-Direct + Đồng bộ Instant OOXML .DOCX (A4 Dọc + 6 Ảnh) lên Drive B6
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "7.6.1",
+  VERSION: "7.8.0",
   DEFAULT_ROOT_FOLDER_ID: "1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
   INDEX_FILE_NAME: "jobs_index.json",
-  LEASE_MS: 3 * 60 * 1000, // 3 phút tự nhả khóa nếu tab NLM tắt/cúp điện
 
   PROP_ROOT_ID: "ELT_V2_ROOT_ID",
   PROP_SHEET_ID: "ELT_V2_SHEET_ID",
   PROP_INDEX_FILE_ID: "ELT_V2_INDEX_FILE_ID",
-  PROP_NLM_ACCS: "ELT_V2_NLM_ACCS_JSON",
+  PROP_TRABAI_SHEETS: "ELT_V78_TRABAI_SHEETS_JSON",
 
-  CACHE_HB_MAP: "ELT_V2_NLM_HB_MAP",
-  CACHE_PING_TOKEN: "ELT_V2_NLM_PING_TOKEN",
-  CACHE_WAKEUP_TS: "ELT_V2_WAKEUP_TS",
   CACHE_INDEX_JSON: "ELT_V2_JOBS_INDEX_CACHE",
   CACHE_MODELS_DISCOVERED: "ELT_V2_MODELS_DISCOVERED",
 
@@ -92,10 +89,7 @@ function handleClientRequest(payload) {
       case "testApiKeys":          return handleTestApiKeys_(payload);
       case "probeKeyModelMatrix":  return handleProbeKeyModelMatrix_(payload);
       case "diagnoseSingleKeyRaw": return handleDiagnoseSingleKeyRaw_(payload);
-      case "saveNlmAccounts":      return handleSaveNlmAccounts_(payload);
-      case "setNlmGradeBinding":   return handleSetNlmGradeBinding_(payload);
-      case "issueNlmPing":         return handleIssueNlmPing_();
-      case "workerHeartbeat":      return handleWorkerHeartbeat_(payload);
+
       case "getDashboardSnapshot": return handleGetDashboardSnapshot_(payload);
 
       // Giai đoạn 2: Ingestion & Hybrid OCR & Cumulative Memory
@@ -114,11 +108,7 @@ function handleClientRequest(payload) {
       case "updateOcrPageCheckpoint": return handleUpdateOcrPageCheckpoint_(payload);
       case "controlJob":            return handleControlJob_(payload);
 
-      // Giai đoạn 3: Multi-Acc NotebookLM Lease-Lock & Candidate 1A
-      case "claimNextJob":         return handleClaimNextJob_(payload);
-      case "saveCandidatePart":    return handleSaveCandidatePart_(payload);
-      case "reportWorkerProgress":   return handleReportWorkerProgress_(payload);
-      case "checkCandidateStepDone": return handleCheckCandidateStepDone_(payload);
+      // Giai đoạn 3: 100% Zero-NLM Direct AI (xử lý qua getFullOcrCorpusForStage3 & saveStage3DirectCandidates)
 
       // Giai đoạn 4: Curation Station & Lock 1B + Cumulative Memory Sync
       case "loadJobCandidates":        return handleLoadJobCandidates_(payload);
@@ -128,13 +118,18 @@ function handleClientRequest(payload) {
       case "upgradeVocabCollocations": return handleUpgradeVocabCollocations_(payload);
       case "fixSingleCurationBox":     return handleFixSingleCurationBox_(payload);
       case "generateTraBaiTsv":        return handleGenerateTraBaiTsv_(payload);
+      case "saveGradeTraBaiSheetLinks":return handleSaveGradeTraBaiSheetLinks_(payload);
+      case "pushTraBaiTsvToGradeSheet":return handlePushTraBaiTsvToGradeSheet_(payload);
 
       // Giai đoạn 5: Auto 8 Parts (AI Router + X-Gatekeeper) & Export Word .docx
       case "loadStage5JobState":        return handleLoadStage5JobState_(payload);
+      case "getStage5ExecContext":      return handleGetStage5ExecContext_(payload);
+      case "saveStage5DirectResult":    return handleSaveStage5DirectResult_(payload);
       case "runStage5SinglePart":       return handleRunStage5SinglePart_(payload);
       case "rerunStage5ImagePromptOnly":return handleRerunStage5ImagePromptOnly_(payload);
       case "saveStage5ManualPart":      return handleSaveStage5ManualPart_(payload);
       case "exportStage5WordDocx":      return handleExportStage5WordDocx_(payload);
+      case "uploadClientDocxBundleToDrive": return handleUploadClientDocxBundleToDrive_(payload);
       case "extractCandidatesDirectAi": return handleExtractCandidatesDirectAi_(payload);
       case "runReviewModuleAi":         return handleRunReviewModuleAi_(payload);
       case "exportReviewWordDocx":      return handleExportReviewWordDocx_(payload);
@@ -282,7 +277,7 @@ function ensureSystemInfrastructure_(customUrlOrId) {
   }
 
   var tabs = [
-    { name: "0_Jobs_Monitor", headers: ["Job Key", "Khối Lớp", "Unit", "Mức Trần", "Acc NLM", "Trạng Thái Pha", "Checkpoint Chi Tiết", "Link Folder", "Cập Nhật"] },
+    { name: "0_Jobs_Monitor", headers: ["Job Key", "Khối Lớp", "Unit", "Mức Trần", "Nguồn Xử Lý", "Trạng Thái Pha", "Checkpoint Chi Tiết", "Link Folder", "Cập Nhật"] },
     { name: "1_Cumulative_DONE_VOCAB", headers: ["Khối Lớp", "Unit", "Từ Vựng Đã Học", "Thời Gian"] },
     { name: "2_Cumulative_OLD_STORY", headers: ["Khối Lớp", "Unit", "Tóm Tắt Cốt Truyện Part 8", "Thời Gian"] }
   ];
@@ -354,7 +349,7 @@ function syncJobToMonitorSheet_(jobObj) {
       jobObj.gradeCode,
       jobObj.unitName,
       jobObj.targetCeiling,
-      jobObj.assignedAccSlot || "Chờ Acc rảnh",
+      jobObj.assignedAccSlot || "Gemini Direct",
       jobObj.phaseStatus,
       jobObj.checkpointDetail,
       jobObj.unitFolderUrl || "",
@@ -661,140 +656,6 @@ function handleHealthCheck_(payload) {
   };
 }
 
-function handleSaveNlmAccounts_(payload) {
-  PropertiesService.getScriptProperties().setProperty(ELT_V2.PROP_NLM_ACCS, String(payload.accountsJson || "[]"));
-  return { status: "success", serverNowMs: Date.now() };
-}
-
-function handleIssueNlmPing_() {
-  var token = "PING_" + Date.now();
-  CacheService.getScriptCache().put(ELT_V2.CACHE_PING_TOKEN, token, 120);
-  return { status: "success", pingToken: token, serverNowMs: Date.now() };
-}
-
-function getNlmGradeBindings_() {
-  var cache = CacheService.getScriptCache();
-  var cached = cache.get("ELT_V2_GRADE_BINDINGS_CACHE");
-  if (cached) {
-    try { return JSON.parse(cached); } catch (e) {}
-  }
-  var raw = PropertiesService.getScriptProperties().getProperty("ELT_V2_NLM_GRADE_BINDINGS") || "{}";
-  cache.put("ELT_V2_GRADE_BINDINGS_CACHE", raw, 21600);
-  try { return JSON.parse(raw); } catch (e) { return {}; }
-}
-
-function saveNlmGradeBindings_(map) {
-  var str = JSON.stringify(map || {});
-  PropertiesService.getScriptProperties().setProperty("ELT_V2_NLM_GRADE_BINDINGS", str);
-  CacheService.getScriptCache().put("ELT_V2_GRADE_BINDINGS_CACHE", str, 21600);
-}
-
-function handleSetNlmGradeBinding_(payload) {
-  var lock = LockService.getScriptLock();
-  lock.waitLock(8000);
-  try {
-    var key = String(payload.workerKey || "").trim();
-    var nbId = String(payload.notebookId || "").trim();
-    var grade = String(payload.gradeCode || "").toUpperCase().trim();
-    var map = getNlmGradeBindings_();
-    var targetKey = nbId ? ("nb:" + nbId) : key;
-    if (!targetKey) return { status: "error", message: "Thiếu mã định danh Acc NLM" };
-
-    if (!grade || grade === "AUTO") {
-      delete map[targetKey];
-      if (key) delete map[key];
-    } else if (ELT_V2.GRADES[grade]) {
-      map[targetKey] = grade;
-      if (key) map[key] = grade;
-    }
-    saveNlmGradeBindings_(map);
-    return { status: "success", gradeBindings: map };
-  } finally {
-    lock.releaseLock();
-  }
-}
-
-function getBoundGradeForWorker_(bindings, workerKey, nbId) {
-  if (nbId && bindings["nb:" + nbId]) return bindings["nb:" + nbId];
-  if (workerKey && bindings[workerKey]) return bindings[workerKey];
-  return "";
-}
-
-function hasPendingNlmWorkForGrade_(idx, gradeCode) {
-  return Object.keys(idx || {}).some(function(k) {
-    var j = idx[k];
-    return j && j.gradeCode === gradeCode && (j.phaseStatus === "PHASE_1_WAITING_NLM" || j.phaseStatus === "PHASE_1_NLM_EXTRACTING");
-  });
-}
-function isWorkerAllowedForGrade_(bindings, workerKey, nbId, jobGrade, idx) {
-  var bound = getBoundGradeForWorker_(bindings, workerKey, nbId);
-  if (!bound) return true;
-  if (bound === String(jobGrade || "").toUpperCase()) return true;
-  // Nếu khối cũ của Acc này ĐÃ XONG HẾT Pha 1 NLM (rảnh tay) -> cho phép sang chạy phụ khối khác!
-  if (idx && !hasPendingNlmWorkForGrade_(idx, bound)) return true;
-  return false;
-}
-var ELT_STEP_ORDER_ = ["wordform", "prep", "vocab"];
-var ELT_STEP_SHORT_ = { wordform: "WF", prep: "Prep", vocab: "Voc" };
-
-function jobLockCacheKey_(jobKey) {
-  return "ELT_V4_JOBLOCK_" + jobKey;
-}
-function clearAllStepLocksForJob_(cache, jobKey) {
-  cache.remove("ELT_V2_LEASE_" + jobKey);
-  cache.remove(jobLockCacheKey_(jobKey));
-  ELT_STEP_ORDER_.forEach(function(st) {
-    cache.remove("ELT_V3_STEPLOCK_" + jobKey + "_" + st);
-  });
-}
-function isWorkerFailedOnJob_(job, workerSlot, nowMs) {
-  var fw = job && job.failedWorkers;
-  if (!fw || !workerSlot || !fw[workerSlot]) return false;
-  // Acc đã fail đủ 3 lần trên bài này sẽ nghỉ 10 phút để nhường tuyệt đối cho Acc khác
-  return (nowMs - Number(fw[workerSlot] || 0)) < 600000;
-}
-function cleanupStaleGradeBindings_(hbMap, nowMs, clearWaitingGradesMap) {
-  var bindings = getNlmGradeBindings_();
-  var changed = false;
-  Object.keys(bindings || {}).forEach(function(bk) {
-    // 1. Xóa vĩnh viễn mọi khóa cũ dạng authuser=* (thủ phạm gây tự chặn deadlock khi mở sổ mới!)
-    if (bk.indexOf("authuser=") === 0) {
-      delete bindings[bk];
-      changed = true;
-      return;
-    }
-    // 2. Xóa khóa của các sổ cũ đã đóng/ngừng gửi heartbeat > 90s (VD: 60f669, f5e344, ed408e)
-    var h = hbMap ? hbMap[bk] : null;
-    var alive = Boolean(h && h.workerKey === bk && (nowMs - (h.ts || 0) <= 90000));
-    if (!alive) {
-      delete bindings[bk];
-      changed = true;
-      return;
-    }
-    // 3. Khi bấm RESUME FOR ALL: giải phóng khóa cũ của những Khối đang cần Acc rảnh vào chạy bù ngay
-    if (clearWaitingGradesMap && clearWaitingGradesMap[bindings[bk]] && !h.activeJobKey) {
-      delete bindings[bk];
-      changed = true;
-    }
-  });
-  if (changed) saveNlmGradeBindings_(bindings);
-  return bindings;
-}
-
-function isGradeHeldByAnotherAliveAcc_(bindings, gradeCode, curSlot, hbMap, nowMs, jobObj) {
-  var g = String(gradeCode || "").toUpperCase();
-  if (!g) return false;
-  return Object.keys(bindings || {}).some(function(bk) {
-    // Chỉ xét khóa thật theo mã sổ nb:... (tuyệt đối bỏ qua authuser=* để không tự khóa chính mình!)
-    if (bk.indexOf("nb:") !== 0) return false;
-    if (bindings[bk] !== g || bk === curSlot) return false;
-    if (jobObj && isWorkerFailedOnJob_(jobObj, bk, nowMs)) return false;
-    var h = hbMap ? hbMap[bk] : null;
-    if (!h || h.workerKey !== bk || h.workerKey === curSlot) return false;
-    if (nowMs - (h.ts || 0) > 60000) return false;
-    return h.pageMode === "IN_NOTEBOOK" && h.hasChatBox && (h.canAcceptWork !== false || h.isWorkerBusy);
-  });
-}
 var ELT_SYS_LOG_CACHE_KEY_ = "ELT_V2_SYS_LOG_RING";
 
 function appendSysLogBatch_(entries) {
@@ -837,137 +698,23 @@ function handleClearSysLogs_() {
   return { status: "success", serverNowMs: Date.now() };
 }
 
-function isJobExclusiveLeaseAlive_(job, hbMap, cache, nowMs) {
-  if (!job || !job.assignedAccSlot) return false;
-  var ownerSlot = String(job.assignedAccSlot);
-  var leaseId = String(job.activeLeaseId || "");
-  var cacheTs = 0;
-  var cRaw = cache.get(jobLockCacheKey_(job.jobKey));
-  if (cRaw) {
-    try {
-      var cp = JSON.parse(cRaw);
-      if (!leaseId || cp.leaseId === leaseId) cacheTs = Number(cp.ts || 0);
-    } catch (e) {}
-  }
-  var claimedAt = Number(job.claimTimestamp || 0);
-  var lastAlive = Math.max(claimedAt, cacheTs);
-  var hb = hbMap ? hbMap[ownerSlot] : null;
-  // Nới hạn sống lên 150s/210s để tab nền Chrome bị bóp nhịp timer không bao giờ bị Watchdog cướp bài oan!
-  if (hb && leaseId && hb.activeLeaseId === leaseId && (nowMs - (hb.ts || 0) <= 150000)) return true;
-  if (hb && (hb.ts || 0) > (claimedAt + 25000) && hb.isWorkerBusy === false && !hb.activeLeaseId) return false;
-  return (nowMs - lastAlive) <= 210000;
-}
-function canWorkerClaimExclusiveJob_(job, workerSlot, nbId, bindings, hbMap, cache, nowMs, idx, isManual) {
-  if (!job) return false;
-  if (job.phaseStatus !== "PHASE_1_WAITING_NLM" && job.phaseStatus !== "PHASE_1_NLM_EXTRACTING") return false;
-  if (!isWorkerAllowedForGrade_(bindings, workerSlot, nbId, job.gradeCode, idx)) return false;
-  if (!isManual && isWorkerFailedOnJob_(job, workerSlot, nowMs)) return false;
-  if (job.phaseStatus === "PHASE_1_NLM_EXTRACTING" && job.assignedAccSlot && job.assignedAccSlot !== workerSlot) {
-    if (isJobExclusiveLeaseAlive_(job, hbMap, cache, nowMs)) return false;
-  }
-  var cRaw = cache.get(jobLockCacheKey_(job.jobKey));
-  if (cRaw) {
-    try {
-      var cp = JSON.parse(cRaw);
-      if (cp.workerKey && cp.workerKey !== workerSlot && (nowMs - Number(cp.ts || 0) <= 210000)) return false;
-    } catch (e) {}
-  }
-  if (!isManual && isGradeHeldByAnotherAliveAcc_(bindings, job.gradeCode, workerSlot, hbMap, nowMs, job)) return false;
-  return true;
-}
-function handleWorkerHeartbeat_(payload) {
-  var cache = CacheService.getScriptCache();
-  var lock = LockService.getScriptLock();
-  var locked = lock.tryLock(3000);
-  var nbId = String(payload.notebookId || "").trim();
-  var accSlot = String(payload.accSlot || "authuser=0").trim();
-  var slot = String(payload.workerKey || (nbId ? ("nb:" + nbId) : accSlot)).trim();
-  var activeJobKey = String(payload.activeJobKey || "").trim();
-  var activeStep = String(payload.activeStep || "").trim();
-  var activeLeaseId = String(payload.activeLeaseId || "").trim();
-  var isWorkerBusyFlag = Boolean(payload.isWorkerBusy || activeJobKey);
-  var canAcceptWork = (payload.canAcceptWork !== false);
-  var nowMs = Date.now();
-  var hbMap = {};
-  var bindings = getNlmGradeBindings_();
+function getGradeTraBaiSheetLinksMap_() {
   try {
-    try { hbMap = JSON.parse(cache.get(ELT_V2.CACHE_HB_MAP) || "{}"); } catch (e) {}
-    var hbObj = {
-      workerKey: slot, accSlot: accSlot, workerId: String(payload.workerId || slot), notebookId: nbId,
-      currentUrl: String(payload.currentUrl || ""), pageMode: String(payload.pageMode || "HOME_PAGE"),
-      isLoggedIn: Boolean(payload.isLoggedIn), hasAddSourceBtn: Boolean(payload.hasAddSourceBtn), hasChatBox: Boolean(payload.hasChatBox),
-      canAcceptWork: canAcceptWork, isWorkerBusy: isWorkerBusyFlag,
-      activeJobKey: activeJobKey, activeStep: activeStep, activeLeaseId: activeLeaseId,
-      statusText: String(payload.statusText || "Sẵn sàng"), pongToken: String(payload.pongToken || ""), ts: nowMs
-    };
-    hbMap[slot] = hbObj;
-    if (nbId) hbMap["nb:" + nbId] = hbObj;
-    hbMap[accSlot] = hbObj;
-    cache.put(ELT_V2.CACHE_HB_MAP, JSON.stringify(hbMap), 21600);
-    if (activeJobKey && activeLeaseId) {
-      cache.put(jobLockCacheKey_(activeJobKey), JSON.stringify({
-        workerKey: slot, leaseId: activeLeaseId, step: activeStep, ts: nowMs
-      }), 240);
-    }
-  } finally {
-    if (locked) lock.releaseLock();
-  }
-  if (Array.isArray(payload.clientLogs) && payload.clientLogs.length) {
-    appendSysLogBatch_(payload.clientLogs);
-  }
-  var idx = getJobsIndex_(false);
-  var hasWaiting = Object.keys(idx).some(function(k) {
-    return canWorkerClaimExclusiveJob_(idx[k], slot, nbId, bindings, hbMap, cache, nowMs, idx, false);
-  });
-  return {
-    status: "success", version: ELT_V2.VERSION, pingToken: cache.get(ELT_V2.CACHE_PING_TOKEN) || "",
-    resumeToken: cache.get("ELT_V2_RESUME_TOKEN") || "",
-    wakeupTs: Number(cache.get(ELT_V2.CACHE_WAKEUP_TS) || 0), hasWaitingJob: hasWaiting,
-    boundGrade: getBoundGradeForWorker_(bindings, slot, nbId), serverNowMs: nowMs
-  };
+    var raw = PropertiesService.getScriptProperties().getProperty(ELT_V2.PROP_TRABAI_SHEETS) || "{}";
+    return JSON.parse(raw) || {};
+  } catch (e) { return {}; }
 }
 
 function handleGetDashboardSnapshot_(payload) {
   if (payload && payload.driveFolderUrl) { try { getRootFolder_(payload.driveFolderUrl); } catch (eR) {} }
-  var cache = CacheService.getScriptCache();
   var nowMs = Date.now();
-  var hbMap = {};
-  try { hbMap = JSON.parse(cache.get(ELT_V2.CACHE_HB_MAP) || "{}"); } catch (e) {}
   var idx = getJobsIndex_(false);
-  var dirty = false;
-  Object.keys(idx || {}).forEach(function(k) {
-    var j = idx[k];
-    if (j && j.phaseStatus === "PHASE_1_NLM_EXTRACTING" && !isJobExclusiveLeaseAlive_(j, hbMap, cache, nowMs)) {
-      appendSysLog_("WATCHDOG", k, "⚠️ Hết hạn Lease của [" + j.assignedAccSlot + "] (>210s) ➔ Tự mở khóa giao Acc rảnh!");
-      j.phaseStatus = "PHASE_1_WAITING_NLM";
-      j.assignedAccSlot = "";
-      j.assignedWorkerId = "";
-      j.activeLeaseId = "";
-      j.stepLeases = {};
-      j.claimTimestamp = 0;
-      j.checkpointDetail = "⚡ Watchdog: Acc cũ mất kết nối ➔ Mở khóa để Acc rảnh kiểm tra Drive & chạy tiếp phần thiếu!";
-      j.updatedAt = nowMs;
-      clearAllStepLocksForJob_(cache, k);
-      dirty = true;
-    }
-  });
-  if (dirty) {
-    var lk = LockService.getScriptLock();
-    if (lk.tryLock(2500)) {
-      try {
-        saveJobsIndex_(idx);
-        cache.put(ELT_V2.CACHE_WAKEUP_TS, String(nowMs), 21600);
-      } finally { lk.releaseLock(); }
-    }
-  }
   return {
     status: "success",
     version: ELT_V2.VERSION,
     serverNowMs: nowMs,
-    activePingToken: cache.get(ELT_V2.CACHE_PING_TOKEN) || "",
-    heartbeatsMap: hbMap,
-    gradeBindings: getNlmGradeBindings_(),
     jobsIndex: idx,
+    gradeTraBaiSheets: getGradeTraBaiSheetLinksMap_(),
     sysLogs: getSysLogs_()
   };
 }
@@ -1433,7 +1180,6 @@ function handleUploadPdfChunk_(payload) {
       jobObj.fullOcrFileId = mergedId;
       jobObj.phaseStatus = "PHASE_1_WAITING_NLM";
       jobObj.checkpointDetail = "✅ Đủ " + totalParts + "/" + totalParts + " phần OCR + Smart Radar 0B! Sẵn sàng Bóc 3 Danh Sách AI.";
-      CacheService.getScriptCache().put(ELT_V2.CACHE_WAKEUP_TS, String(Date.now()), 21600);
       syncJobToMonitorSheet_(jobObj);
     } else {
       jobObj.phaseStatus = "PHASE_1_SPLITTING_OCR";
@@ -1898,7 +1644,7 @@ function generateSmartVocabRadarText_(ocrText, mustRaw, doneRaw, wfSrcRaw, grade
   out.push("====================================================================");
   out.push("SMART VOCAB RADAR — " + unitKey + " (KHỐI " + gradeCode + " | BẢN ĐỒ TẦN SUẤT & ĐỘ PHỦ THẬT)");
   out.push("Đã quét " + totalSections + " phân đoạn OCR | Bỏ qua " + skippedPhonLines + " dòng Ngữ âm/4 từ lẻ & " + skippedRubricLines + " dòng Lệnh đề | Đã chặn Sàn " + gradeCode + ", Tên riêng & " + Object.keys(doneSet).length + " từ DONE_VOCAB.");
-  out.push("CHỈ DẪN LỌC CHO NOTEBOOKLM: Ưu tiên tuyệt đối từ có * (MUST) và độ phủ đa đoạn (Phủ >=2 đoạn) bên dưới, đối chiếu ngữ cảnh trong OCR gốc để chọn từ khóa học thuật/thi cử đắt giá nhất, TUYỆT ĐỐI không chọn từ lệnh đề bài hay từ quá dễ.");
+  out.push("CHỈ DẪN LỌC CHO AI: Ưu tiên tuyệt đối từ có * (MUST) và độ phủ đa đoạn (Phủ >=2 đoạn) bên dưới, đối chiếu ngữ cảnh trong OCR gốc để chọn từ khóa học thuật/thi cử đắt giá nhất, TUYỆT ĐỐI không chọn từ lệnh đề bài hay từ quá dễ.");
   out.push("====================================================================\n");
 
   out.push("[1. TÍN HIỆU WORD FORM MẠNH — TỪ TRONG NGOẶC ĐỀ THI & HỌ BIẾN ĐỔI] (" + wfList.length + " mục)");
@@ -1962,7 +1708,6 @@ function finalizeUnitOcrRecord_(f, totalParts, partIndex, fullFileId, ocrMethod,
     jobObj.updatedAt = Date.now();
     idx[f.unitKey] = jobObj;
     saveJobsIndex_(idx);
-    CacheService.getScriptCache().put(ELT_V2.CACHE_WAKEUP_TS, String(Date.now()), 21600);
     syncJobToMonitorSheet_(jobObj);
     return { status: "success", jobKey: f.unitKey, partIndex: partIndex, totalParts: totalParts, ocrMethod: ocrMethod, charsCount: charsCount, phaseStatus: jobObj.phaseStatus };
   } finally {
@@ -2795,7 +2540,6 @@ function handleControlJob_(payload) {
 
       if (idx[jobKey]) delete idx[jobKey];
       cache.remove("ELT_V6_FIDS_" + jobKey);
-      clearAllStepLocksForJob_(cache, jobKey);
       saveJobsIndex_(idx);
       appendSysLog_("DELETE", jobKey, "🗑️ Đã xóa sạch Job" + (trashedDrive ? (" + đưa " + trashedItems + " thư mục Drive vào Thùng rác!") : " khỏi Index."));
       return { status: "success", jobsIndex: idx, trashedDrive: trashedDrive, trashedItems: trashedItems, deletedJobKey: jobKey };
@@ -2810,7 +2554,6 @@ function handleControlJob_(payload) {
       var lj = idx[jobKey];
       var lf = getUnitFolders_("", lj.gradeCode, lj.unitName);
       var all3Done = auditLive1ACandidatesOnDrive_(lf, jobKey, lj, Date.now());
-      clearAllStepLocksForJob_(cache, jobKey);
       lj.stepLeases = {};
       lj.failedWorkers = {};
       lj.handoffCount = 0;
@@ -2831,7 +2574,6 @@ function handleControlJob_(payload) {
       } else {
         lj.phaseStatus = "PHASE_1_WAITING_NLM";
         lj.checkpointDetail = "♻️ Đã nhả khóa Lease — sẵn sàng giao Acc NLM chạy phần còn thiếu!";
-        cache.put(ELT_V2.CACHE_WAKEUP_TS, String(Date.now()), 21600);
       }
       lj.updatedAt = Date.now();
       idx[jobKey] = lj;
@@ -2848,11 +2590,9 @@ function handleControlJob_(payload) {
           idx[k].activeLeaseId = "";
           idx[k].assignedAccSlot = "";
           idx[k].stepLeases = {};
-          clearAllStepLocksForJob_(cache, k);
         }
       });
       saveJobsIndex_(idx);
-      cache.put(ELT_V2.CACHE_WAKEUP_TS, String(Date.now()), 21600);
       return { status: "success", jobsIndex: idx };
     }
     if (sub === "rerunRadarNlm" && jobKey && idx[jobKey]) {
@@ -2884,7 +2624,6 @@ function handleControlJob_(payload) {
       rj.curationFixedAt = 0;
       rj.lockedFileIds = {};
       rj.lockedFileUrl = "";
-      clearAllStepLocksForJob_(cache, jobKey);
       rj.stepLeases = {};
       rj.failedWorkers = {};
       rj.handoffCount = 0;
@@ -2895,9 +2634,7 @@ function handleControlJob_(payload) {
       rj.checkpointDetail = "🔄 Đã xóa " + trashed1A + " file 1A & tạo Radar v" + rj.radarVersion + " (" + radarChars + " kt) — Chờ NLM tự thay nguồn & lọc lại!";
       rj.updatedAt = Date.now();
       idx[jobKey] = rj;
-      cache.remove("ELT_V2_LEASE_" + jobKey);
       saveJobsIndex_(idx);
-      cache.put(ELT_V2.CACHE_WAKEUP_TS, String(Date.now()), 21600);
       syncJobToMonitorSheet_(rj);
       return { status: "success", jobsIndex: idx, radarVersion: rj.radarVersion, radarChars: radarChars, trashed1A: trashed1A };
     }
@@ -2908,15 +2645,12 @@ function handleControlJob_(payload) {
 }
 
 // =========================================================================================
-// 5. GIAI ĐOẠN 3 — ĐIỀU PHỐI ĐA NHIỆM LEASE-LOCK & LƯU KẾT QUẢ ỨNG VIÊN VÀO NGĂN 1A
+// 5. GIAI ĐOẠN 3 — KIỂM ĐỊNH CHẤT LƯỢNG DANH SÁCH ỨNG VIÊN B3 (100% ZERO-NLM)
 // =========================================================================================
 
 function isValid1ACandidateContent_(txt) {
   var s = String(txt || "").trim();
   if (s.length < 180) return false;
-  if (/EXCLUDED FROM QUERY BY USER|trạng thái bị bỏ chọn|loại trừ khỏi truy vấn|vui lòng tích chọn|tích chọn \(bật\)|không có dữ liệu văn bản nào|không thể tự thao tác tích chọn|no sources selected/i.test(s)) {
-    return false;
-  }
   var ipaHits = (s.match(/\/[^\/\n]{2,40}\//g) || []).length;
   var numHits = (s.match(/(?:^|\n)\s*\d+[.)]\s*[A-Za-z]/g) || []).length;
   return ipaHits >= 3 || numHits >= 5;
@@ -2934,298 +2668,11 @@ function auditLive1ACandidatesOnDrive_(f, unitKey, jobObj, nowMs) {
       jobObj.candidateFileIds[pair[0]] = m.id;
       jobObj.completedCandidates[pair[0]] = { done: true, chars: content.length, savedAt: nowMs };
     } else {
-      // File 1A bị lỗi/rỗng/câu từ chối 0 nguồn -> Tự đưa vào thùng rác để NLM chạy lại sạch sẽ!
       try { DriveApp.getFileById(m.id).setTrashed(true); } catch (eTr) {}
     }
   });
   var c = jobObj.completedCandidates;
   return Boolean(c.wordform && c.wordform.done && c.prep && c.prep.done && c.vocab && c.vocab.done);
-}
-
-function extractPickedHeadwordsFrom1AOnDrive_(f, unitKey) {
-  var prefix = "[" + unitKey + "]_";
-  var seen = {}, out = [];
-  ["WORDFORM", "PREP", "VOCAB"].forEach(function(tag) {
-    var txt = readDriveTextByName_(f.cand1A, prefix + "CANDIDATES_" + tag + ".txt");
-    if (!txt) return;
-    txt.split("\n").forEach(function(line) {
-      var t = line.trim();
-      if (!t || /^\s+[-•]/.test(line)) return;
-      if (/^(?:chủ đề|theme|a\.|b\.|phần|===)/i.test(t) && !/^\d+[.)]/.test(t)) return;
-      if (/^[-•]?\s*(?:phát sinh|đồng nghĩa|trái nghĩa|ví dụ|syn|ant|ex)\s*:/i.test(t)) return;
-      var head = t.replace(/^\d+[.)]\s*/, "").replace(/^[-•*]\s*/, "").split(/[—–|/(]/)[0].replace(/\*/g, "").trim();
-      var k = head.toLowerCase();
-      if (/[a-zA-Z]{2,}/.test(head) && head.length <= 42 && !seen[k]) {
-        seen[k] = true;
-        out.push(head);
-      }
-    });
-  });
-  return out.slice(0, 65);
-}
-
-function handleClaimNextJob_(payload) {
-  var cache = CacheService.getScriptCache();
-  var nbId = String(payload.notebookId || "").trim();
-  if (!nbId && payload.notebookUrl) {
-    var mNb = String(payload.notebookUrl).match(/\/notebook\/([a-zA-Z0-9_-]{8,})/i);
-    if (mNb) nbId = mNb[1];
-  }
-  var rawAuthSlot = String(payload.accSlot || "").trim();
-  var accSlot = String(payload.workerKey || (nbId ? ("nb:" + nbId) : rawAuthSlot) || "authuser=0").trim();
-  var workerId = String(payload.workerId || accSlot).trim();
-  var notebookUrl = String(payload.notebookUrl || "").trim();
-  var isManual = Boolean(payload.isManualTrigger);
-
-  // BƯỚC 1: KHÓA NGUYÊN TỬ 1 JOB = 1 ACC ĐỘC QUYỀN + TỰ ĐỘNG KHÓA KHỐI + KIỂM TOÁN DRIVE 1A
-  var assigned = null, missingSteps = [], leaseId = "";
-  var lock = LockService.getScriptLock();
-  lock.waitLock(15000);
-  try {
-    var nowMs = Date.now();
-    var bindings = getNlmGradeBindings_();
-    var idx = getJobsIndex_(false);
-    var hbLive = {};
-    try { hbLive = JSON.parse(cache.get(ELT_V2.CACHE_HB_MAP) || "{}"); } catch (eHb) {}
-
-    var sortedKeys = Object.keys(idx).sort(function(a, b) {
-      var pa = Number(idx[a].priority || 0), pb = Number(idx[b].priority || 0);
-      if (pb !== pa) return pb - pa;
-      return String(a).localeCompare(String(b));
-    });
-
-    for (var k = 0; k < sortedKeys.length; k++) {
-      var cand = idx[sortedKeys[k]];
-      if (!canWorkerClaimExclusiveJob_(cand, accSlot, nbId, bindings, hbLive, cache, nowMs, idx, isManual)) continue;
-
-      // LUÔN QUÉT TRỰC TIẾP DRIVE 1A XEM THIẾU FILE NÀO MỚI GIAO CHẠY TIẾP!
-      var fCheck = getUnitFolders_("", cand.gradeCode, cand.unitName);
-      var all3Done = auditLive1ACandidatesOnDrive_(fCheck, cand.jobKey, cand, nowMs);
-      if (all3Done) {
-        cand.phaseStatus = "PHASE_1_DONE_CURATION";
-        cand.assignedAccSlot = "";
-        cand.activeLeaseId = "";
-        cand.stepLeases = {};
-        cand.checkpointDetail = "🎉 Drive ĐỦ 3/3 List hợp lệ trong 1A — Không cần chạy NLM!";
-        cand.updatedAt = nowMs;
-        idx[cand.jobKey] = cand;
-        saveJobsIndex_(idx);
-        clearAllStepLocksForJob_(cache, cand.jobKey);
-        syncJobToMonitorSheet_(cand);
-        continue;
-      }
-
-      missingSteps = ELT_STEP_ORDER_.filter(function(st) {
-        return !(cand.completedCandidates && cand.completedCandidates[st] && cand.completedCandidates[st].done);
-      });
-      if (!missingSteps.length) continue;
-
-      assigned = cand;
-      break;
-    }
-
-    if (!assigned || !missingSteps.length) {
-      return { status: "success", assignedJob: null, missingSteps: [], files: [] };
-    }
-
-    if (isManual && assigned.failedWorkers) delete assigned.failedWorkers[accSlot];
-
-    // TỰ ĐỘNG KHÓA KHỐI (AUTO GRADE-LOCK) theo mã sổ nb:... (tránh trùng authuser gây hiển thị "authus")
-    var bKey = nbId ? ("nb:" + nbId) : accSlot;
-    if (bindings[bKey] !== assigned.gradeCode) {
-      bindings[bKey] = assigned.gradeCode;
-      if (!nbId && rawAuthSlot) bindings[rawAuthSlot] = assigned.gradeCode;
-      saveNlmGradeBindings_(bindings);
-    }
-    appendSysLog_("SERVER", assigned.jobKey, "🔒 Giao độc quyền [" + accSlot.replace(/^nb:/, "").slice(0, 6) + "] (Khóa " + assigned.gradeCode + ") — Thiếu: " + missingSteps.join(","));
-
-    leaseId = "L_" + nowMs + "_" + Math.floor(Math.random() * 9000 + 1000);
-    assigned.assignedAccSlot = accSlot;
-    assigned.assignedWorkerId = workerId;
-    assigned.activeLeaseId = leaseId;
-    if (notebookUrl) assigned.notebookUrl = notebookUrl;
-    assigned.claimTimestamp = nowMs;
-    assigned.phaseStatus = "PHASE_1_NLM_EXTRACTING";
-    assigned.stepLeases = {};
-    assigned.stepLeases[missingSteps[0]] = { workerKey: accSlot, leaseId: leaseId, claimedAt: nowMs, lastAliveAt: nowMs };
-    var missLabels = missingSteps.map(function(s) { return ELT_STEP_SHORT_[s]; });
-    assigned.checkpointDetail = "🔒 Độc quyền [" + accSlot.replace(/^nb:/, "").slice(0, 6) + " • Tự khóa " + assigned.gradeCode + "] — Drive thiếu [" + missLabels.join(", ") + "]";
-    assigned.updatedAt = nowMs;
-    idx[assigned.jobKey] = assigned;
-    saveJobsIndex_(idx);
-
-    cache.put(jobLockCacheKey_(assigned.jobKey), JSON.stringify({
-      workerKey: accSlot, leaseId: leaseId, step: missingSteps[0], ts: nowMs
-    }), 140);
-    if (hbLive[accSlot]) {
-      hbLive[accSlot].isWorkerBusy = true;
-      hbLive[accSlot].activeJobKey = assigned.jobKey;
-      hbLive[accSlot].activeStep = missingSteps[0];
-      hbLive[accSlot].activeLeaseId = leaseId;
-      hbLive[accSlot].ts = nowMs;
-      cache.put(ELT_V2.CACHE_HB_MAP, JSON.stringify(hbLive), 21600);
-    }
-    syncJobToMonitorSheet_(assigned);
-  } finally {
-    lock.releaseLock();
-  }
-
-  // BƯỚC 2: ĐỌC 4 NGUỒN SẠCH + TỪ ĐÃ CÓ TRÊN DRIVE NGOÀI KHỐI LOCK
-  var f = getUnitFolders_("", assigned.gradeCode, assigned.unitName);
-  var prefix = "[" + f.unitKey + "]_";
-  var radarHeader = readDriveTextByName_(f.ready0B, prefix + "00_SMART_VOCAB_RADAR.txt");
-  if (!radarHeader || radarHeader.length < 80) {
-    try { radarHeader = buildAndSaveSmartVocabRadar_(f, prefix, assigned.gradeCode); } catch (eRad2) {}
-  }
-  var cleanFileNames = [
-    prefix + "02_MUST_LIST.txt",
-    prefix + "03_DONE_VOCAB_EXCLUDE.txt",
-    prefix + "04_WORDFORM_SOURCE.txt",
-    prefix + "01_SRC_UNIT_FULL_OCR.txt"
-  ];
-  var filesPayload = [];
-  cleanFileNames.forEach(function(fn) {
-    var content = readDriveTextByName_(f.ready0B, fn);
-    if (content && content.trim().length > 0) {
-      var srcTitle = fn.replace(/\.txt$/i, "");
-      if (fn === prefix + "01_SRC_UNIT_FULL_OCR.txt") {
-        if (radarHeader) content = radarHeader + "\n\n" + content;
-        if (Number(assigned.radarVersion || 1) > 1) {
-          srcTitle = prefix + "R" + assigned.radarVersion + "_01_SRC_UNIT_FULL_OCR";
-        }
-      }
-      filesPayload.push({ fileName: fn, sourceTitle: srcTitle, content: content, charsCount: content.length });
-    }
-  });
-  var alreadyPicked = extractPickedHeadwordsFrom1AOnDrive_(f, assigned.jobKey);
-
-  return {
-    status: "success",
-    assignedJob: assigned,
-    assignedStep: missingSteps[0] || "",
-    missingSteps: missingSteps,
-    leaseId: leaseId,
-    autoBoundGrade: assigned.gradeCode,
-    alreadyPicked: alreadyPicked,
-    files: filesPayload
-  };
-}
-
-function handleCheckCandidateStepDone_(payload) {
-  var jobKey = String(payload.jobKey || "").trim();
-  var listType = String(payload.listType || "").toLowerCase();
-  var accSlot = String(payload.workerKey || payload.accSlot || "").trim();
-  var leaseId = String(payload.leaseId || "").trim();
-  var idx = getJobsIndex_(false);
-  var job = idx[jobKey];
-  if (!job) return { status: "success", alreadyDone: true, lostOwnership: true };
-  if (job.phaseStatus === "PHASE_1_DONE_CURATION" || job.phaseStatus.indexOf("PHASE_2_") === 0) {
-    return { status: "success", alreadyDone: true, lostOwnership: false };
-  }
-  var lostOwner = Boolean(
-    (job.activeLeaseId && leaseId && job.activeLeaseId !== leaseId) ||
-    (job.assignedAccSlot && accSlot && job.assignedAccSlot !== accSlot)
-  );
-  var mapName = { wordform: "WORDFORM", prep: "PREP", vocab: "VOCAB" }[listType];
-  if (!mapName) return { status: "success", alreadyDone: false, lostOwnership: lostOwner };
-  var f = getUnitFolders_((typeof payload !== "undefined" && payload && payload.driveFolderUrl) ? payload.driveFolderUrl : "", job.gradeCode, job.unitName);
-  var m = findDriveFileMeta_(f.cand1A, "[" + jobKey + "]_CANDIDATES_" + mapName + ".txt");
-  var exists = Boolean(m && isValid1ACandidateContent_(readDriveTextById_(m.id)));
-  if (!lostOwner && !exists && leaseId) {
-    CacheService.getScriptCache().put(jobLockCacheKey_(jobKey), JSON.stringify({
-      workerKey: accSlot, leaseId: leaseId, step: listType, ts: Date.now()
-    }), 140);
-  }
-  return { status: "success", alreadyDone: exists, lostOwnership: lostOwner };
-}
-
-function handleReportWorkerProgress_(payload) {
-  var lock = LockService.getScriptLock();
-  lock.waitLock(10000);
-  var cache = CacheService.getScriptCache();
-  try {
-    var jobKey = String(payload.jobKey || "").trim();
-    var stepKey = String(payload.stepKey || "").toLowerCase().trim();
-    var leaseId = String(payload.leaseId || "").trim();
-    var senderKey = String(payload.workerKey || "").trim();
-    var idx = getJobsIndex_(false);
-    var job = idx[jobKey];
-    if (!job) return { status: "error", message: "Không tìm thấy Job " + jobKey };
-
-    if (job.activeLeaseId && leaseId && job.activeLeaseId !== leaseId) {
-      return { status: "success", ignoredStale: true };
-    }
-
-    var nowMs = Date.now();
-    job.updatedAt = nowMs;
-    if (payload.notebookUrl) job.notebookUrl = String(payload.notebookUrl);
-
-    if (payload.releaseOnError) {
-      // Sau khi Acc cũ thất bại đủ 3 lần: kiểm toán lại Drive 1A giữ nguyên phần đã xong, gỡ khóa Khối Acc cũ & giao Acc rảnh chạy tiếp!
-      var errSlot = senderKey || job.assignedAccSlot || "";
-      if (!job.failedWorkers) job.failedWorkers = {};
-      if (errSlot) job.failedWorkers[errSlot] = nowMs;
-
-      var rawAuthErr = String(payload.accSlot || "").trim();
-      var bindings = getNlmGradeBindings_();
-      var bindChanged = false;
-      if (errSlot && bindings[errSlot]) { delete bindings[errSlot]; bindChanged = true; }
-      if (rawAuthErr && bindings[rawAuthErr]) { delete bindings[rawAuthErr]; bindChanged = true; }
-      if (bindChanged) saveNlmGradeBindings_(bindings);
-
-      var fAudit = getUnitFolders_((typeof payload !== "undefined" && payload && payload.driveFolderUrl) ? payload.driveFolderUrl : "", job.gradeCode, job.unitName);
-      var allDoneNow = auditLive1ACandidatesOnDrive_(fAudit, jobKey, job, nowMs);
-      var remMiss = ELT_STEP_ORDER_.filter(function(s) {
-        return !(job.completedCandidates && job.completedCandidates[s] && job.completedCandidates[s].done);
-      }).map(function(s) { return ELT_STEP_SHORT_[s]; });
-
-      job.assignedAccSlot = "";
-      job.assignedWorkerId = "";
-      job.activeLeaseId = "";
-      job.stepLeases = {};
-      job.claimTimestamp = 0;
-      clearAllStepLocksForJob_(cache, jobKey);
-
-      if (allDoneNow) {
-        job.phaseStatus = "PHASE_1_DONE_CURATION";
-        job.checkpointDetail = "🎉 Drive đã đủ 3/3 List trong 1A! Bấm Duyệt trên App.";
-      } else {
-        job.phaseStatus = "PHASE_1_WAITING_NLM";
-        job.checkpointDetail = "🔄 [" + errSlot.replace(/^nb:/, "").slice(0, 6) + "] lỗi 3/3 lần ➔ Mở khóa cho Acc khác kiểm tra Drive & làm tiếp [" + remMiss.join(", ") + "]!";
-        cache.put(ELT_V2.CACHE_WAKEUP_TS, String(nowMs), 21600);
-      }
-      idx[jobKey] = job;
-      saveJobsIndex_(idx);
-      syncJobToMonitorSheet_(job);
-      appendSysLog_("FAILOVER", jobKey, "🔄 [" + errSlot.replace(/^nb:/, "").slice(0, 6) + "] fail 3/3 ➔ Mở khóa cho Acc khác làm tiếp [" + remMiss.join(",") + "]");
-      return { status: "success", releasedForFailover: true, remainingMissing: remMiss };
-    }
-
-    job.claimTimestamp = nowMs;
-    if (stepKey && job.assignedAccSlot) {
-      job.stepLeases = {};
-      job.stepLeases[stepKey] = { workerKey: job.assignedAccSlot, leaseId: job.activeLeaseId || leaseId, claimedAt: nowMs, lastAliveAt: nowMs };
-    }
-    if (payload.checkpointDetail) job.checkpointDetail = String(payload.checkpointDetail);
-    if (payload.phaseStatus) job.phaseStatus = String(payload.phaseStatus);
-    idx[jobKey] = job;
-    saveJobsIndex_(idx);
-    if (job.phaseStatus === "PHASE_1_DONE_CURATION" || job.phaseStatus.indexOf("PHASE_2_") === 0) {
-      job.assignedAccSlot = "";
-      job.activeLeaseId = "";
-      job.stepLeases = {};
-      clearAllStepLocksForJob_(cache, jobKey);
-      saveJobsIndex_(idx);
-      syncJobToMonitorSheet_(job);
-    } else if (job.assignedAccSlot && (job.activeLeaseId || leaseId)) {
-      cache.put(jobLockCacheKey_(jobKey), JSON.stringify({
-        workerKey: job.assignedAccSlot, leaseId: job.activeLeaseId || leaseId, step: stepKey, ts: nowMs
-      }), 140);
-    }
-    return { status: "success" };
-  } finally {
-    lock.releaseLock();
-  }
 }
 
 function sanitizeNlmCandidateTextServer_(raw) {
@@ -3240,91 +2687,6 @@ function sanitizeNlmCandidateTextServer_(raw) {
     cleaned.push(lines[i].replace(/\s+more_horiz\b/gi, ""));
   }
   return cleaned.join("\n").replace(/\n{3,}/g, "\n\n").trim();
-}
-
-function handleSaveCandidatePart_(payload) {
-  var lock = LockService.getScriptLock();
-  lock.waitLock(15000);
-  var cache = CacheService.getScriptCache();
-  try {
-    var jobKey = String(payload.jobKey || "").trim();
-    var listType = String(payload.listType || "").toLowerCase();
-    var content = sanitizeNlmCandidateTextServer_(payload.content || "");
-
-    if (ELT_STEP_ORDER_.indexOf(listType) === -1) {
-      return { status: "error", message: "listType không hợp lệ: " + listType };
-    }
-    if (!isValid1ACandidateContent_(content)) {
-      return { status: "error", message: "Từ chối lưu 1A: NotebookLM chưa bật nguồn (0 nguồn) hoặc trả lời chưa đủ chuẩn!" };
-    }
-
-    var idx = getJobsIndex_(true);
-    var job = idx[jobKey];
-    if (!job) return { status: "error", message: "Không tìm thấy Job: " + jobKey };
-
-    var f = getUnitFolders_((typeof payload !== "undefined" && payload && payload.driveFolderUrl) ? payload.driveFolderUrl : "", job.gradeCode, job.unitName);
-    var fileName = "[" + jobKey + "]_CANDIDATES_" + listType.toUpperCase() + ".txt";
-    var saved = upsertTextFile_(f.cand1A, fileName, content);
-
-    if (!job.candidateFileIds) job.candidateFileIds = {};
-    if (!job.completedCandidates) job.completedCandidates = {};
-
-    job.candidateFileIds[listType] = saved.id;
-    job.completedCandidates[listType] = {
-      done: true,
-      chars: content.length,
-      savedAt: Date.now()
-    };
-
-    var hasWf = Boolean(job.completedCandidates.wordform && job.completedCandidates.wordform.done);
-    var hasVoc = Boolean(job.completedCandidates.vocab && job.completedCandidates.vocab.done);
-    var hasPrep = Boolean(job.completedCandidates.prep && job.completedCandidates.prep.done);
-    var all3Done = (hasWf && hasVoc && hasPrep);
-
-    if (all3Done) {
-      job.phaseStatus = "PHASE_1_DONE_CURATION";
-      job.assignedAccSlot = "";
-      job.activeLeaseId = "";
-      job.stepLeases = {};
-      job.checkpointDetail = "🎉 Đủ 3/3 danh sách (WF + Prep + Vocab) trong 1A! Đang tự đổ xuống Bước 4.";
-      clearAllStepLocksForJob_(cache, jobKey);
-    } else {
-      var doneArr = [];
-      if (hasWf) doneArr.push("WF✓");
-      if (hasPrep) doneArr.push("Prep✓");
-      if (hasVoc) doneArr.push("Vocab✓");
-      var nextMissing = ELT_STEP_ORDER_.filter(function(s) { return !(job.completedCandidates[s] && job.completedCandidates[s].done); })[0] || "";
-      job.claimTimestamp = Date.now();
-      job.stepLeases = {};
-      if (nextMissing && job.assignedAccSlot) {
-        job.stepLeases[nextMissing] = { workerKey: job.assignedAccSlot, leaseId: job.activeLeaseId || "", claimedAt: job.claimTimestamp, lastAliveAt: job.claimTimestamp };
-      }
-      job.checkpointDetail = "✅ [" + (job.assignedAccSlot || "NLM").replace(/^nb:/, "").slice(0, 6) + "] đã lưu 1A: " + doneArr.join(" ") + (nextMissing ? (" ➔ Đang làm tiếp " + ELT_STEP_SHORT_[nextMissing] + "...") : "");
-      if (job.assignedAccSlot && job.activeLeaseId) {
-        cache.put(jobLockCacheKey_(jobKey), JSON.stringify({
-          workerKey: job.assignedAccSlot, leaseId: job.activeLeaseId, step: nextMissing, ts: Date.now()
-        }), 140);
-      }
-    }
-
-    job.updatedAt = Date.now();
-    idx[jobKey] = job;
-    saveJobsIndex_(idx);
-    syncJobToMonitorSheet_(job);
-    appendSysLog_("DRIVE-1A", jobKey, "✅ Lưu xong " + listType.toUpperCase() + " (" + content.length + "kt)" + (all3Done ? " — ĐỦ 3/3 LIST!" : ""));
-
-    return {
-      status: "success",
-      jobKey: jobKey,
-      listType: listType,
-      fileId: saved.id,
-      all3Done: all3Done,
-      phaseStatus: job.phaseStatus,
-      completedCandidates: job.completedCandidates
-    };
-  } finally {
-    lock.releaseLock();
-  }
 }
 
 // =========================================================================================
@@ -4204,17 +3566,45 @@ function sanitizeStage5TextG2_(partNum, rawText) {
   if (partNum === 4 || partNum === 5) {
     t = t.replace(/\s*\|\s*A\s*:\s*(?:—|–|-|none|n\/a|không có)?\s*(?=\n|$)/gi, "");
     t = t.replace(/=>\s*-{4,}/g, "=> _________");
+    // V7.7: Ép nhánh siêu gọn tiết kiệm giấy: ├── -> ├ , └── -> └ , │   -> │  , bỏ trục ngoài trước [CHỦ ĐỀ ...] & [IN]/[TO]...
+    t = t.split("\n").map(function(ln) {
+      var s = ln.replace(/├──\s*/g, "├ ").replace(/└──\s*/g, "└ ").replace(/├─\s*/g, "├ ").replace(/└─\s*/g, "└ ");
+      s = s.replace(/^│\s{2,3}(?=[├└│])/g, "│ ").replace(/^│\s{2,3}│\s{2,3}(?=[├└])/g, "│ │ ");
+      s = s.replace(/^\s{3,4}(?=[├└])/g, "  ");
+      if (/^[├└]\s*\*{0,2}\[(?:CHỦ ĐỀ|THEME|IN|TO|AT|ON|OF|FOR|FROM|WITH|BY|ABOUT|INTO|OUT|UP|DOWN|OFF|OVER|AFTER|THROUGH|PHRASAL VERBS)[^\]]*\]\*{0,2}\s*$/i.test(s.trim())) {
+        s = s.trim().replace(/^[├└]\s*/, "");
+      }
+      return s;
+    }).join("\n");
   }
   if (partNum === 7) {
     t = t.replace(/\(\s*USE\s*:\s*([^)]+)\)/gi, "($1)");
+    // V7.7: Dọn sạch rác prompt khỏi tiêu đề & nhánh Ngữ pháp + tự in đậm tiêu đề nhánh & công thức!
+    t = t.replace(/\s*\(MAX ADVANCED[^)]*\)/gi, "")
+         .replace(/\s*\(GOM 100%[^)]*\)/gi, "")
+         .replace(/I\.\s*MASTER GRAMMAR ASCII MINDMAP TREE/gi, "I. LÝ THUYẾT TRỌNG TÂM")
+         .replace(/\/HSG\s*(?:&|và)?\s*Traps/gi, "")
+         .replace(/([├└]──?\s*\*{0,2})NHÁNH\s*\d+\s*:\s*/gi, "$1");
+    t = t.split("\n").map(function(ln) {
+      var s = ln.replace(/├──\s*/g, "├ ").replace(/└──\s*/g, "└ ");
+      if (/^[├└]\s+(?:CORE FORMULAS|USES & SIGNALS|TRANSFORMATION MATRIX|EXAM TRAPS|NATURAL EXPRESSIONS)/i.test(s.trim()) && s.indexOf("**") === -1) {
+        s = s.replace(/^(\s*[├└]\s+)(.+)$/, "$1**$2**");
+      }
+      // Tự in đậm công thức ngữ pháp dạng `S + ...` hoặc chứa `⇔` nếu chưa có `**`
+      if (/(?:S\s*\+\s*[A-Za-z]|⇔)/.test(s) && s.indexOf("**") === -1 && !/^\s*Q?\d+[.)]/.test(s)) {
+        s = s.replace(/((?:S|It|There|What|How)\s*\+[^→.\n\[\]]+(?:⇔[^→.\n\[\]]+)?)/g, "**$1**");
+      }
+      return s;
+    }).join("\n");
   }
   if (partNum === 8) {
     t = t.split("\n").map(function(line) {
-      if (/(?:\|--|^\s*--)/.test(line)) {
+      if (/(?:\|--|^\s*--|^[│├└])/.test(line)) {
         return line
           .replace(/\|\s*Pattern\s*:[^|\n]+/gi, "")
           .replace(/\bPattern\s*:[^|\n]+\|\s*/gi, "")
           .replace(/\bFormula\s*:\s*/gi, "")
+          .replace(/├──\s*/g, "├ ").replace(/└──\s*/g, "└ ")
           .replace(/\s*\|\s*\|\s*/g, " | ")
           .replace(/\s{2,}/g, " ");
       }
@@ -4225,12 +3615,176 @@ function sanitizeStage5TextG2_(partNum, rawText) {
     t = t.split("\n").filter(function(line) {
       return !/^\s*(?:[-•*#━=\s]*)?GÓC GIẢI MÃ(?:\s+CẤU TRÚC DỄ NHẦM LẪN)?(?:\s*[:—–-]*\s*)?$/i.test(line);
     }).join("\n");
+    t = t.replace(/^(AN\s+INTERESTING\s+STORY\s*-\s*)\[([^\]]+)\]$/im, "$1$2");
     t = t.replace(/([A-Z0-9])\*(?=\s*\()/g, "$1");
     t = t.replace(/([^\s(\[])([A-Z]{2,})/g, function(m, prev, word) {
       return /[\u2600-\u27BF\uD83C-\uDBFF\uDC00-\uDFFF]/.test(prev) ? (prev + " " + word) : m;
     });
   }
   return t.replace(/\n{3,}/g, "\n\n").trim();
+}
+
+function enforceEightWordExamples_(partNum, tableText, apiKeys) {
+  if ([1, 2, 3].indexOf(partNum) === -1) return tableText;
+  var longRows = [];
+  String(tableText || "").split("\n").forEach(function(ln) {
+    if (!isMarkdownTableRow_(ln)) return;
+    var cells = ln.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(function(c) { return c.trim(); });
+    if (cells.length < 7 || /^no\.?$|^:?-{2,}:?$/i.test(cells[0])) return;
+    var exCell = cells[cells.length - 1] || "";
+    var enOnly = exCell.replace(/\[[^\]]*\]/g, "").trim();
+    var wCount = enOnly ? enOnly.split(/\s+/).filter(Boolean).length : 0;
+    if (wCount > 9) longRows.push(ln);
+  });
+  if (longRows.length < 4) return tableText;
+  try {
+    var fixP = "Shorten ONLY the English example sentence in the LAST column of these Markdown table rows to <=8 SIMPLE A1-A2 words (keeping the EXACT UPPERCASE keyword and accurate `[Vietnamese translation]` intact, preserving ALL other columns identically, NO bold `**` inside cells):\n" + longRows.slice(0, 35).join("\n");
+    var rSh = callGeminiWithRotation_(shiftApiKeysForSubCall_(apiKeys, 2), "fast", fixP, 8192, { fastFail: true, preferStableFast: true, noThink: true, noContinue: true, preferGroq: false });
+    var repMap = {};
+    sanitizeStage5TextG2_(partNum, rSh.text).split("\n").forEach(function(rl) {
+      if (!isMarkdownTableRow_(rl)) return;
+      var cs = rl.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(function(c) { return c.trim(); });
+      if (cs.length >= 7) repMap[(cs[0] + "|" + cs[1]).toLowerCase()] = rl;
+    });
+    if (Object.keys(repMap).length) {
+      return String(tableText || "").split("\n").map(function(ln) {
+        if (!isMarkdownTableRow_(ln)) return ln;
+        var cs = ln.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(function(c) { return c.trim(); });
+        var k = (cs[0] + "|" + cs[1]).toLowerCase();
+        return repMap[k] || ln;
+      }).join("\n");
+    }
+  } catch (eSh) {}
+  return tableText;
+}
+
+function enforceUniqueSemanticEmojisP10_(part8AText) {
+  var fallbackPool = [
+    "🔓","🎨","👨‍👩‍👧‍👦","⏳","🤝","🏛️","🧭","📜","⚔️","🛡️","🔥","🌊","🌿","🎯","⚡",
+    "💎","🏔️","🔔","🎭","🛶","🌙","☀️","🦅","🥁","👑","✨","⛩️","👘","🎐","🏮",
+    "🐉","📚","📝","💡","🔑","🚀","🌍","🏡","🍲","⚖️","🎓","💼","📱","🎧","🧩",
+    "🪜","🌉","⚙️","🧲","🔭","🧪","🌱","🕊️","🛡️","🎪","🏆","⏰","📌","🗺️","🪙"
+  ];
+  var bannedGeneric = { "🛑": 1, "⛔": 1, "🚫": 1, "🐒": 1 };
+  var kwHints = [
+    [/BREAK\s+INTO|LOCK|PRIVACY|PROTECT|SECRET/i, "🔐"],
+    [/DYE|FABRIC|PAINT|COLOR|ART/i, "🎨"],
+    [/EXTENDED\s+FAMILY|NUCLEAR\s+FAMILY|HOUSEHOLD|PARENT|FAMILY/i, "👨‍👩‍👧‍👦"],
+    [/GENERATION|TIME|DEADLINE|FAST-PACED|AGE|ANCIENT/i, "⏳"],
+    [/BOND|COMMUNITY|CLOSE-KNIT|TEAM|PROMISE|TOGETHER/i, "🤝"],
+    [/TEMPLE|MONK|PAGODA|SHRINE|HERITAGE|TRADITION|CUSTOM/i, "⛩️"],
+    [/FOOD|DISH|DIET|EAT|FRIED|MEAL|FUEL/i, "🍲"],
+    [/LEARN|EDUCATION|STUDY|NOTE|MEMORIS|WORD|SCHOOL/i, "📚"],
+    [/DEVICE|ONLINE|VIRTUAL|COMMUNICATION|ACCESS|INFO/i, "💻"],
+    [/RURAL|ECO|NATURE|BUFFALO|HORSE|CART/i, "🌿"],
+    [/BUILDING|HIGH-RISE|CITY|URBAN/i, "🏙️"],
+    [/OPPORTUNITY|SEIZE|TREND|POPULAR|PERFORMER|DANCE/i, "🎯"],
+    [/DEMOCRAT|EQUAL|VOTE|RIGHT|FAIR/i, "⚖️"],
+    [/WORK|EMPLOY|CAREER|PROFESSION|PAID/i, "💼"],
+    [/TRAVEL|PASS\s+DOWN|FOLLOW|JOURNEY|WAY/i, "🧭"]
+  ];
+  var used = {};
+  var poolIdx = 0;
+  var pickFresh = function(kw) {
+    for (var i = 0; i < kwHints.length; i++) {
+      if (kwHints[i][0].test(kw) && !used[kwHints[i][1]]) {
+        used[kwHints[i][1]] = true;
+        return kwHints[i][1];
+      }
+    }
+    while (poolIdx < fallbackPool.length) {
+      var cand = fallbackPool[poolIdx++];
+      if (!used[cand]) { used[cand] = true; return cand; }
+    }
+    return "🔹";
+  };
+  var emKwRe = /([\u2600-\u27BF\uD83C-\uDBFF][\uDC00-\uDFFF]?(?:\uFE0F|\u200D[\u2600-\u27BF\uD83C-\uDBFF][\uDC00-\uDFFF]?)*)\s+([A-Z][A-Z0-9\s'-]{1,36})(?=\s*\()/g;
+  return String(part8AText || "").replace(emKwRe, function(full, em, kw) {
+    if (!bannedGeneric[em] && !used[em]) {
+      used[em] = true;
+      return em + " " + kw;
+    }
+    return pickFresh(kw) + " " + kw;
+  });
+}
+
+function auditAndRandomizePhonetics50Q_(p9Rows, p8Text) {
+  // Kiểm tra chuẩn 3 âm giống + 1 âm khác & xáo trộn Fisher-Yates có ràng buộc (cân bằng A/B/C/D, cấm 3 câu liền kề giống đáp án, cấm chu kỳ!)
+  var parsed = (p9Rows || []).map(function(row, idx) {
+    var cells = String(row || "").replace(/^\|/, "").replace(/\|$/, "").split("|").map(function(c) { return c.trim(); });
+    if (cells.length !== 5) return { qn: idx + 1, valid31: false, opts: cells.slice(1), raw: row, oddIdx: -1 };
+    var qn = parseInt((cells[0].match(/\d+/) || [idx + 1])[0], 10);
+    var opts = cells.slice(1, 5);
+    var sounds = opts.map(function(o) {
+      var m = o.match(/\(([^()]{1,18})\)\s*$/);
+      return m ? m[1].toLowerCase().replace(/\s+/g, "") : "";
+    });
+    var freq = {};
+    sounds.forEach(function(s) { if (s) freq[s] = (freq[s] || 0) + 1; });
+    var keys = Object.keys(freq);
+    var oddIdx = -1;
+    var valid31 = (keys.length === 2) && ((freq[keys[0]] === 3 && freq[keys[1]] === 1) || (freq[keys[1]] === 3 && freq[keys[0]] === 1));
+    if (valid31) {
+      var oddSound = (freq[keys[0]] === 1) ? keys[0] : keys[1];
+      oddIdx = sounds.indexOf(oddSound);
+    }
+    return { qn: qn, valid31: valid31, opts: opts, oddIdx: oddIdx, raw: row };
+  });
+
+  // Tạo phân bổ vị trí đáp án mục tiêu cho 50 câu: mỗi chữ A/B/C/D xuất hiện 12-13 lần, cấm 3 câu liền giống nhau!
+  var n = parsed.length;
+  var targets = [];
+  for (var t = 0; t < n; t++) targets.push(t % 4);
+  for (var attempt = 0; attempt < 25; attempt++) {
+    for (var s = targets.length - 1; s > 0; s--) {
+      var r = Math.floor(Math.random() * (s + 1));
+      var tmp = targets[s]; targets[s] = targets[r]; targets[r] = tmp;
+    }
+    var badRun = false;
+    for (var c = 2; c < targets.length; c++) {
+      if (targets[c] === targets[c - 1] && targets[c] === targets[c - 2]) { badRun = true; break; }
+    }
+    if (!badRun) break;
+  }
+
+  var p9Out = [];
+  var p8RowsMap = {};
+  var validCount = 0;
+  var dist = [0, 0, 0, 0];
+
+  parsed.forEach(function(item, idx) {
+    if (!item.opts || item.opts.length !== 4) { p9Out.push(item.raw); return; }
+    var order = [0, 1, 2, 3];
+    for (var k = 3; k > 0; k--) {
+      var rk = Math.floor(Math.random() * (k + 1));
+      var tk = order[k]; order[k] = order[rk]; order[rk] = tk;
+    }
+    if (item.valid31 && item.oddIdx >= 0) {
+      validCount++;
+      var wantPos = targets[idx];
+      var curPos = order.indexOf(item.oddIdx);
+      if (curPos !== -1 && curPos !== wantPos) {
+        var sw = order[wantPos]; order[wantPos] = order[curPos]; order[curPos] = sw;
+      }
+      dist[wantPos]++;
+    }
+    var newP9Opts = order.map(function(oi) { return item.opts[oi]; });
+    var newP8Opts = newP9Opts.map(function(o) { return o.replace(/\s*\([^()]{1,18}\)\s*$/, "").trim(); });
+    p9Out.push("| Q" + item.qn + " | " + newP9Opts.join(" | ") + " |");
+    p8RowsMap[item.qn] = "| Q" + item.qn + " | " + newP8Opts.join(" | ") + " |";
+  });
+
+  // Đồng bộ chính xác thứ tự A/B/C/D đã xáo vào lại PART_8.txt để P8 và P9 khớp 100%!
+  var syncedP8 = String(p8Text || "").split("\n").map(function(ln) {
+    var mL = ln.trim().match(/^\|\s*\*{0,2}Q?(\d{1,2})\.?\*{0,2}\s*\|[^|\n]+\|[^|\n]+\|[^|\n]+\|[^|\n]+\|$/i);
+    if (mL) {
+      var qn = parseInt(mL[1], 10);
+      if (p8RowsMap[qn]) return p8RowsMap[qn];
+    }
+    return ln;
+  }).join("\n");
+
+  return { p9Rows: p9Out, syncedP8Text: syncedP8, valid31Count: validCount, dist: dist };
 }
 function generateLiteralPart8BFrom8A_(part8AText) {
   var lines = String(part8AText || "").split("\n");
@@ -4314,294 +3868,226 @@ function formatCleanUnitTitle_(unitName) {
   return String(unitName || "UNIT 5").replace(/_/g, " ").replace(/\s+/g, " ").trim().toUpperCase();
 }
 var STAGE5_A4_IMAGE_MASTER_LOCK_ =
-  "MASTER FULL-A4 LANDSCAPE & STARK B&W PRINT LOCK (NON-NEGOTIABLE):\n" +
-  "- EXACT CANVAS & ORIENTATION: Full ISO A4 Landscape page (297mm x 210mm, exact 1.414:1 / sqrt(2):1 horizontal aspect ratio — NEVER square, NEVER 4:3, NEVER portrait). Flat 2D straight-on upright frontal graphic (0-degree tilt, standing completely upright and square to the viewer; ZERO 3D desk/paper mockup, ZERO angled perspective, ZERO drop shadows).\n" +
+  "MASTER FULL-A4 LANDSCAPE & AIRY 1-BIT B&W PRINT LOCK (NON-NEGOTIABLE):\n" +
+  "- EXACT CANVAS & ORIENTATION: Full ISO A4 Landscape page (297mm x 210mm, exact 1.414:1 horizontal aspect ratio — NEVER square, NEVER 4:3, NEVER portrait). Flat 2D straight-on upright frontal graphic (0-degree tilt; ZERO 3D desk/paper mockup, ZERO angled perspective, ZERO drop shadows).\n" +
   "- READING FLOW: Strictly LEFT-TO-RIGHT, TOP-TO-BOTTOM across the entire A4 sheet (Western educational reading order — NEVER right-to-left).\n" +
-  "- 100% EDGE-TO-EDGE FULL-A4 UTILIZATION: Pack every frame, zone, panel, text block, and illustration edge-to-edge all the way to all 4 edges of the A4 canvas with razor-thin 0-1mm outer margins (ZERO thick blank outer border, ZERO wasted dead whitespace anywhere on the A4 sheet — ready to paste 1:1 full-page into MS Word).\n" +
-  "- STARK 2-TONE PURE BLACK & PURE WHITE INK ONLY (WORD-FORM GOLD STANDARD): Strictly ONLY two tones exist across the entire image: PURE SOLID WHITE (#FFFFFF) paper and PURE JET-BLACK (#000000) ink. ABSOLUTE ZERO GRAY BAN — strictly NO gray washes, NO gray fills on hair/clothes/buildings/skies/water/frames, NO soft grayscale gradients, NO screentone/halftone dots, NO pencil shading, NO color. Render all depth ONLY with bold variable-width black G-pen outlines, solid jet-black hair/accent fills with razor-sharp white anime highlight streaks, and crisp sparse pure-black line hatching.\n" +
-  "- MAXIMUM GIANT TEXT & OVERSIZED ART: Scale EVERY heading, keyword, label, formula, and manga illustration to the ABSOLUTE LARGEST LEGIBLE SIZE that cleanly fits its zone/panel (ultra-heavy, extra-bold condensed Impact/comic sans-serif lettering; huge edge-to-edge manga art with a crisp pure-white outline halo around text so ink lines never collide with letters).\n";
+  "- 100% EDGE-TO-EDGE FULL-A4 UTILIZATION: Razor-thin 0-1mm outer margins, ZERO thick blank borders, ZERO wasted dead whitespace anywhere on the A4 sheet.\n" +
+  "- STRICT 1-BIT PURE BLACK (#000000) & PURE WHITE (#FFFFFF) — LIGHT AIRY FINE-TO-MEDIUM INK (NOT DARK / NOT HEAVY): Strictly ONLY 2 tones exist across the entire image: PURE SOLID WHITE PAPER (#FFFFFF) and PURE JET-BLACK INK (#000000). ABSOLUTE ZERO gray fills, ZERO gray shading on hair/clothes/furniture/clouds/walls, ZERO screentone/halftone dots, ZERO color tint (ZERO cyan/blue/yellow/gold/beige). Ink with crisp airy 0.4pt-0.85pt G-pen & Maru-pen lines; keep 65-75% of every scene bright clean white paper; render dark hair with lively white highlight strands instead of heavy solid black blobs.\n" +
+  "- COLOSSAL GIANT TYPOGRAPHY (PRIORITY #1): Scale EVERY keyword, heading, formula, and bubble text to the ABSOLUTE LARGEST LEGIBLE SIZE (extra-bold condensed ALL-CAPS comic sans-serif with crisp pure-white halo so artwork never touches letters).\n";
 
 function buildPart6SubPrompt_(subType, ctx, inv) {
   var unitLabel = formatCleanUnitTitle_(ctx.unitName);
   var outputDiscipline =
-    "OUTPUT DISCIPLINE (ULTRA-DEEP PUBLICATION-GRADE PROMPT ARCHITECT — MANDATORY): Emit ONE complete, hyper-detailed, copy-paste-ready English image-generation prompt using the EXACT 8 numbered bracket headers (`[1. FORMAT & MEDIUM]` through `[8. FINAL RENDERING & TYPOGRAPHY QA CHECKLIST]`).\n" +
-    "- Preserve EVERY specification below, especially FULL ISO A4 LANDSCAPE (297x210mm, 1.414:1), 0-degree straight-on upright flat 2D left-to-right orientation, 100% edge-to-edge 0-1mm full-page utilization, STARK 2-TONE PURE #000000/#FFFFFF ZERO-GRAY contrast, MAXIMUM GIANT FONT SIZE & OVERSIZED ART, compact tight-fit title hub, ENGLISH-ONLY rule, and negative constraints.\n" +
-    "- **HYPER-DETAILED PER-ITEM VISUAL CHOREOGRAPHY (CRITICAL — NO LAZY 1-LINE CUES!):** In `[7. INPUT DATA]`, for **100% OF ALL APPROVED ENGLISH ITEMS** (ZERO omitting, ZERO merging, ZERO duplicating, ZERO inventing, ZERO item numbers like 1./2./3., ZERO IPA, ZERO Vietnamese, ZERO POS tags, ZERO grade codes L6–L9), write a **RICH, CONCRETE, UNAMBIGUOUS VISUAL DIRECTION** covering ALL 4 layers for EVERY SINGLE ITEM:\n" +
-    "  1) **Exact Typography & Line-Break Lock:** Exact spelling/casing (+ `*` if MUST) + 2-line giant stack plan for multi-word phrases so text fills 90–95% width.\n" +
-    "  2) **Camera Angle & Framing:** Specific shot (dramatic low-angle close-up, dynamic 3/4 action pose, expressive bust shot, split contrast inside panel).\n" +
-    "  3) **Concrete Character Action, Facial Expression & Recognizable Props:** Exact hand gesture, eye/mouth manga emotion, and unmistakable objects matching the EXACT internal meaning hint (e.g., for `DYE TRADITIONAL FABRIC` draw hands dipping woven silk cloth into a steaming indigo dye vat — NEVER anything unrelated; for `NUCLEAR FAMILY` draw smiling parents + 2 kids — NEVER a power plant!). Use `{internal concept only}` ONLY to draw the right meaning — STRICTLY NEVER print Vietnamese words!\n" +
-    "  4) **Pure B&W Manga Inking & Effect Cues:** Solid `#000000` hair/focal ink accents with white highlight streaks, crisp speed lines / shockwaves / lightbulb / sweat drop — ZERO gray wash.\n" +
-    "- End with `[8. FINAL RENDERING & TYPOGRAPHY QA CHECKLIST]` locking exact item count, exact letter-by-letter spelling check, crisp pure-white halo around all letters so ink never touches text, and strict 2-tone pure B&W verification.\n" +
-    "- Output ONLY the heading + the 8-section prompt. NO intro, NO commentary, NO markdown code fence.\n\n";
+    "OUTPUT DISCIPLINE (CRISP AIRY MANGA BURST INFOGRAPHIC ARCHITECT — MANDATORY): Emit ONE complete, hyper-detailed, copy-paste-ready English image-generation prompt using the EXACT 7 numbered bracket headers (`[1. FORMAT & MEDIUM]` through `[7. FINAL RENDERING & TYPOGRAPHY QA CHECKLIST]`).\n" +
+    "- Preserve EVERY specification below: FULL ISO A4 LANDSCAPE (297x210mm, 1.414:1), 0-degree flat 2D left-to-right, 0-1mm outer margins (0 dead space), STRICT 1-BIT PURE #000000/#FFFFFF ZERO-GRAY AIRY LIGHT LINEWORK (0.4-0.85pt G-pen/Maru-pen, bright clean white background — NOT dark/heavy!), compact starburst central hub (`BAIGIAIDENROI.COM` / `" + unitLabel + ": ...`), slanted black ribbon theme banners with bold white ALL-CAPS headers, and COLOSSAL 1.8x-2.2x GIANT EXTRA-BOLD ALL-CAPS keywords inside clean white rounded bubbles.\n" +
+    "- **HYPER-DETAILED PER-ITEM VISUAL CHOREOGRAPHY (NO LAZY 1-LINE CUES!):** In `[6. INPUT DATA]`, include **100% OF ALL APPROVED ENGLISH ITEMS** (ZERO omitting, ZERO merging, ZERO duplicating, ZERO inventing, ZERO item numbers like `1.`, `2.`, ZERO IPA, ZERO Vietnamese, ZERO POS tags, ZERO grade codes L6-L9). For EVERY item write: exact spelling/casing (+ `*` if MUST), concrete cheerful expressive school-life manga character pose/emotion & recognizable everyday props matching the `{internal concept only}` meaning (NEVER print Vietnamese; NEVER use color-trigger words like neon/hologram/glow/gold!).\n" +
+    "- Output ONLY the heading + the 7-section prompt. NO intro, NO commentary, NO markdown code fence.\n\n";
 
   if (subType === "WF") {
-    var wfN = inv.wfCount || 12;
+    var wfN = inv.wfCount || 15;
     var use4Rows = wfN >= 15;
     var tierSummary = "", tierRules = "", tierLabels = "";
     if (use4Rows) {
-      var r1 = Math.ceil(wfN / 4);
-      var r4 = Math.ceil(wfN / 4);
+      var r1 = Math.ceil(wfN / 4), r4 = Math.ceil(wfN / 4);
       var rem = Math.max(4, wfN - r1 - r4);
       var r2 = Math.ceil(rem / 2), r3 = Math.max(2, rem - r2);
       var r2L = Math.floor(r2 / 2), r2R = r2 - r2L;
       var r3L = Math.ceil(r3 / 2), r3R = r3 - r3L;
       tierSummary = "4 TIGHT INTERLOCKING ROWS — ROW 1 TOP (" + r1 + "), ROW 2 UPPER-MID (" + r2L + " Left + HUB + " + r2R + " Right), ROW 3 LOWER-MID (" + r3L + " Left + HUB + " + r3R + " Right), ROW 4 BOTTOM (" + r4 + ")";
       tierRules =
-        "  * **ROW 1 (TOP — " + r1 + " wide zones side-by-side, reading left-to-right):** Full top edge-to-edge width; bottom curved divider directly touches Row 2 and the top of the compact central hub.\n" +
-        "  * **ROW 2 (UPPER-MIDDLE — " + r2L + " Left + COMPACT CENTRAL HUB + " + r2R + " Right):** Zones expand inward until they directly hug the left/right edges of the central hub.\n" +
-        "  * **ROW 3 (LOWER-MIDDLE — " + r3L + " Left + COMPACT CENTRAL HUB + " + r3R + " Right):** Directly beneath Row 2, hugging the lower half of the central hub with ZERO empty gap.\n" +
-        "  * **ROW 4 (BOTTOM — " + r4 + " wide zones side-by-side, reading left-to-right):** Full bottom edge-to-edge width; top curved divider directly touches Row 3 and the bottom of the central hub.";
+        "  * **ROW 1 (TOP — " + r1 + " zones left-to-right):** Full top edge-to-edge width touching Row 2 and the top spikes of the starburst hub.\n" +
+        "  * **ROW 2 (UPPER-MID — " + r2L + " Left + STARBURST HUB + " + r2R + " Right):** Directly hugs the upper left/right spikes of the central hub.\n" +
+        "  * **ROW 3 (LOWER-MID — " + r3L + " Left + STARBURST HUB + " + r3R + " Right):** Directly beneath Row 2 hugging the lower half of the hub with zero dead space.\n" +
+        "  * **ROW 4 (BOTTOM — " + r4 + " zones left-to-right):** Full bottom edge-to-edge width touching Row 3 and the bottom spikes of the hub.";
       tierLabels = "**ROW 1 TOP**, **ROW 2 UPPER-MID (LEFT/RIGHT)**, **ROW 3 LOWER-MID (LEFT/RIGHT)**, and **ROW 4 BOTTOM**";
     } else {
-      var rowTop = Math.ceil(wfN * 0.35);
-      var rowBot = Math.ceil(wfN * 0.35);
-      var rowMid = Math.max(2, wfN - rowTop - rowBot);
-      var midL = Math.ceil(rowMid / 2);
-      var midR = Math.max(1, rowMid - midL);
-      tierSummary = "3 TIGHT INTERLOCKING ROWS — TOP ROW (" + rowTop + "), MIDDLE LEFT (" + midL + ") & MIDDLE RIGHT (" + midR + ") flanking the compact center hub, BOTTOM ROW (" + rowBot + ")";
+      var rowTop = Math.ceil(wfN * 0.35), rowBot = Math.ceil(wfN * 0.35);
+      var rowMid = Math.max(2, wfN - rowTop - rowBot), midL = Math.ceil(rowMid / 2), midR = Math.max(1, rowMid - midL);
+      tierSummary = "3 TIGHT INTERLOCKING ROWS — TOP (" + rowTop + "), MIDDLE (" + midL + " Left + HUB + " + midR + " Right), BOTTOM (" + rowBot + ")";
       tierRules =
-        "  * **TOP ROW (" + rowTop + " large zones side-by-side, reading left-to-right):** Spans the entire top width edge-to-edge; its lower curved divider directly touches the top edge of the central hub.\n" +
-        "  * **MIDDLE ROW (" + midL + " large zone(s) on the Left + COMPACT CENTRAL HUB + " + midR + " large zone(s) on the Right):** Left and right zones expand inward until they directly hug the left and right edges of the central hub.\n" +
-        "  * **BOTTOM ROW (" + rowBot + " large zones side-by-side, reading left-to-right):** Spans the entire bottom width edge-to-edge; its upper curved divider directly touches the bottom edge of the central hub.";
+        "  * **TOP ROW (" + rowTop + " zones left-to-right):** Spans full top edge-to-edge touching the top spikes of the hub.\n" +
+        "  * **MIDDLE ROW (" + midL + " Left + STARBURST HUB + " + midR + " Right):** Hugs both sides of the central hub tightly.\n" +
+        "  * **BOTTOM ROW (" + rowBot + " zones left-to-right):** Spans full bottom edge-to-edge touching the bottom spikes of the hub.";
       tierLabels = "**TOP ROW**, **MIDDLE LEFT**, **MIDDLE RIGHT**, and **BOTTOM ROW**";
     }
-    return "ROLE: Expert Monochrome Manga Word-Family Infographic Prompt Compiler.\n" +
-      STAGE5_A4_IMAGE_MASTER_LOCK_ + "\n" +
-      outputDiscipline +
+    return "ROLE: Expert Crisp Airy Manga Burst Word-Family Infographic Prompt Compiler.\n" +
+      STAGE5_A4_IMAGE_MASTER_LOCK_ + "\n" + outputDiscipline +
       "Start output with exact heading:\n### IMAGE PROMPT 1 — WORD FORM MINDMAP (100% ALL P1 ROOTS & DERIVATIVES)\n\n" +
-      "EXACT 7-SECTION TEMPLATE TO EMIT (assign 100% of ALL " + wfN + " root families cleanly into " + tierSummary + " in `[7. INPUT DATA]` — ZERO numbering before words, ENGLISH ONLY):\n\n" +
+      "EXACT 7-SECTION TEMPLATE TO EMIT (pack 100% of ALL " + wfN + " root families cleanly into " + tierSummary + " in `[6. INPUT DATA]` — ALL CAPS ENGLISH ONLY, ZERO numbers):\n\n" +
       "[1. FORMAT & MEDIUM]\n" +
-      "Create a high-resolution **FULL ISO A4 LANDSCAPE (297mm x 210mm, exact 1.414:1 horizontal aspect ratio)** monochrome Japanese manga-style Word Family Infographic, rendered as a **flat 2D straight-on upright frontal sheet (0-degree tilt, strictly reading left-to-right, top-to-bottom)**. Strictly **2-TONE PURE JET-BLACK INK (#000000) ON PURE SOLID WHITE PAPER (#FFFFFF) ONLY** — ABSOLUTE ZERO gray fills, ZERO gray shading, ZERO grayscale gradients, ZERO screentone/halftone, ZERO color, razor-sharp A4 photocopy-ready contrast. **100% EDGE-TO-EDGE CANVAS UTILIZATION — ALMOST ZERO DEAD WHITESPACE ANYWHERE** (razor-thin 0-1mm outer margins, every zone tightly interlocked edge-to-edge touching all 4 sides of the A4 sheet).\n\n" +
-      "[2. ART STYLE & INKING SPECIFICATION]\n" +
-      "Expressive, dynamic modern Japanese Shonen & Shojo school-life manga art inked with bold G-pen and Maru-pen pure-black lines, glossy solid jet-black hair/accent fills with sharp pure-white anime highlights, and crisp sparse pure-black parallel line hatching for clothing folds and depth (ZERO gray wash). Illustrations are HUGE BORDERLESS VIGNETTES that expand to fill 100% of the visual side of each zone right up to the curved dividing ink lines.\n\n" +
-      "[3. MACRO LAYOUT — TIGHT INTERLOCKING MULTI-ROW MOSAIC (ZERO EMPTY CENTER RING / ZERO LONG SPOKES)]\n" +
-      "- **ULTRA-COMPACT TIGHT-FIT CENTRAL HUB BOX:** Placed dead-center, kept AS SMALL AS POSSIBLE with a thick rounded pure-black border tightly hugging its 2 stacked bold lines (minimal 2mm inner padding): \"" + unitLabel + ": WORD FORM\" above a thin divider line and \"" + STAGE5_BRAND.site + "\" below (NO grade labels L6–L9).\n" +
-      "- **EXACT INTERLOCKING ARCHITECTURE (NO BICYCLE-WHEEL SPOKES!):** Pack all " + wfN + " word-family zones left-to-right into **FULL-WIDTH HORIZONTAL TIERS THAT DIRECTLY ABUT THE CENTRAL HUB AND ALL 4 OUTER EDGES OF THE A4 PAGE**:\n" +
-      tierRules + "\n" +
-      "- Single crisp curved organic pure-black ink lines cleanly separate neighboring zones like tightly interlocking puzzle territories — **STRICTLY FORBIDDEN to draw long radial wheel spokes or leave empty white corridors around the center box or outer page edges**.\n\n" +
-      "[4. MAXIMUM GIANT ENGLISH-ONLY TYPOGRAPHY & CLUSTER ANATOMY]\n" +
-      "Every single zone uses **ENGLISH WORDS ONLY** (ZERO item numbers like `1.`, `2.`, ZERO IPA, ZERO Vietnamese, ZERO POS tags `[n]/[v]/[adj]/[adv]`) so font size is **MAXIMIZED TO THE ABSOLUTE LARGEST LEGIBLE SCALE ON A4 PAPER**:\n" +
-      "1. **COLOSSAL ROOT WORD (TOP-LEFT OF ZONE):** MASSIVE, ultra-heavy extra-bold condensed ALL-CAPS Impact/comic display lettering in pure jet-black `#000000` (keep exact \"*\" asterisk if MUST) — make every ROOT word huge, dominant, and readable from across a room.\n" +
-      "2. **LARGE BOLD DERIVATIVE TREE (DIRECTLY BELOW ROOT):** Drop a crisp vertical pure-black ink stem on the left branching rightward with short bold arrows (↳) listing EVERY derivative in **LARGE, HEAVY, EXTRA-BOLD ALL-CAPS ENGLISH** (at least 60% the height of the root headline — NEVER tiny thin captions).\n" +
-      "3. **HUGE ROOT ILLUSTRATION (RIGHT / LOWER-RIGHT OF ZONE):** Directly beside and wrapping snugly around the text tree, draw ONE HUGE, expressive borderless pure black-and-white manga illustration of the ROOT's core meaning filling 100% of the zone's remaining space right up to the curved divider lines (ZERO separate drawings for derivatives).\n\n" +
-      "[5. AUTOMATIC VISUAL STORYTELLING ENGINE]\n" +
-      "For each root word, draw a bold, oversized, instantly recognizable manga vignette (dynamic action, dramatic close-up emotion, clear props, classic manga cues like sweat drops/sparkles/lightbulbs). Never let ink lines cross over letters; keep only a razor-thin clean white outline halo around text.\n\n" +
-      "[6. NEGATIVE CONSTRAINTS]\n" +
-      "STRICTLY ZERO gray fills, ZERO gray washes, ZERO screentone/halftone, ZERO color, ZERO thick blank outer margins, ZERO 3D desk/paper mockup, ZERO tilted perspective, ZERO right-to-left layout, ZERO long radial spokes, ZERO empty white ring/dead space around the central box, ZERO small/tiny text, ZERO numbers before words (NO `1.`, `2.`), ZERO Vietnamese, ZERO IPA symbols, ZERO POS tags ([n]/[v]/[adj]/[adv]), ZERO example sentences, ZERO grade codes (L6/L7/L8/L9).\n\n" +
-      "[7. INPUT DATA]\n" +
-      "- Compact Tight-Fit Central Hub: \"" + unitLabel + ": WORD FORM\" / \"" + STAGE5_BRAND.site + "\"\n" +
-      "- Organize 100% of ALL " + wfN + " root families below left-to-right into " + tierLabels + " (STRICTLY NO NUMBERS before words — format each as `• ROOT | ↳ DERIV_1, ↳ DERIV_2... | Huge pure B&W manga vignette cue`):\n\n" +
-      "=== 100% APPROVED P1 ENGLISH-ONLY INVENTORY ===\n" + inv.wfInv;
+      "Full ISO A4 Landscape (297mm x 210mm, exact 1.414:1), flat 2D straight-on upright (0-degree), strictly left-to-right, 0-1mm outer margins (100% canvas fill). STRICT 1-BIT PURE BLACK (#000000) & PURE WHITE (#FFFFFF) ONLY — light airy 0.4-0.85pt G-pen & Maru-pen ink on bright clean white paper, ZERO gray fills/shading, ZERO screentone/halftone, ZERO color tint.\n\n" +
+      "[2. ART STYLE — CRISP AIRY MANGA BURST INFOGRAPHIC]\n" +
+      "Cheerful, expressive modern Japanese school-life manga vignettes with bright clean white backgrounds, crisp light contours, crystal-clear facial emotions and everyday props next to each word cluster (render dark hair with lively white highlight strands — NEVER heavy dark black blobs).\n\n" +
+      "[3. MACRO LAYOUT — TIGHT MULTI-ROW BURST MOSAIC & COMPACT STARBURST HUB]\n" +
+      "- **COMPACT STARBURST CENTRAL HUB:** Dead-center sharp manga burst frame tightly hugging 2 bold lines: \"BAIGIAIDENROI.COM\" above \"" + unitLabel + ": WORD FORM\" (NO grade labels).\n" +
+      "- **INTERLOCKING HORIZONTAL TIERS (ZERO DEAD CORRIDORS / ZERO LONG SPOKES):**\n" + tierRules + "\n\n" +
+      "[4. COLOSSAL ENGLISH-ONLY TYPOGRAPHY & CLUSTER ANATOMY]\n" +
+      "- **COLOSSAL ROOT WORD (TOP-LEFT):** Ultra-heavy extra-bold condensed ALL-CAPS (`#000000`, keep `*` if MUST) inside a clean white rounded badge.\n" +
+      "- **LARGE BOLD ALL-CAPS DERIVATIVES (BELOW ROOT):** Crisp vertical black stem branching rightward (`↳`) listing EVERY derivative in **LARGE, HEAVY ALL-CAPS ENGLISH** (>=65% height of root — NEVER tiny).\n" +
+      "- **AIRY MANGA VIGNETTE (RIGHT SIDE):** One expressive bright pure-B&W drawing of the ROOT's core meaning filling the remaining space cleanly.\n\n" +
+      "[5. NEGATIVE CONSTRAINTS]\n" +
+      "ZERO gray fills/shading, ZERO screentone/halftone, ZERO color tint, ZERO dark muddy areas, ZERO blank outer borders, ZERO 3D mockup, ZERO numbers (`1.`, `2.`), ZERO Vietnamese, ZERO IPA, ZERO POS tags, ZERO grade codes.\n\n" +
+      "[6. INPUT DATA]\n" +
+      "- Central Starburst Hub: \"BAIGIAIDENROI.COM\" / \"" + unitLabel + ": WORD FORM\"\n" +
+      "- Organize 100% of ALL " + wfN + " root families left-to-right into " + tierLabels + " (format: `• ROOT | ↳ DERIV_1, ↳ DERIV_2... | Visual Cue: ...`):\n\n" +
+      "[7. FINAL RENDERING & TYPOGRAPHY QA CHECKLIST]\n" +
+      "- Confirm exact " + wfN + "/" + wfN + " roots & 100% derivatives in ALL CAPS, bright airy 1-bit `#000000/#FFFFFF` ink only, zero ink touching text.\n\n" +
+      "=== 100% APPROVED P1 INVENTORY ===\n" + inv.wfInv;
   }
 
   if (subType === "PREP") {
-    return "ROLE: Expert Monochrome Manga 2-Column Comic-Panel Prompt Compiler.\n" +
-      STAGE5_A4_IMAGE_MASTER_LOCK_ + "\n" +
-      outputDiscipline +
+    return "ROLE: Expert Crisp Airy Manga Burst 2-Group Infographic Prompt Compiler.\n" +
+      STAGE5_A4_IMAGE_MASTER_LOCK_ + "\n" + outputDiscipline +
       "Start output with exact heading:\n### IMAGE PROMPT 2 — PREPOSITIONS & PHRASAL VERBS MINDMAP (100% ALL P2A & P2B)\n\n" +
-      "EXACT 7-SECTION TEMPLATE TO EMIT (fill `[7. INPUT DATA]` with 100% of ALL Prepositions on the Left Half and 100% of ALL Phrasal Verbs on the Right Half — pick the single widest/most dynamic scene in each half for the Bottom Wide Panel, and pack all remaining items tightly left-to-right in the 3-column comic-panel grid; ZERO item numbers before phrases):\n\n" +
+      "EXACT 7-SECTION TEMPLATE TO EMIT (fill `[6. INPUT DATA]` with 100% ALL Prepositions on Left Half and 100% ALL Phrasal Verbs on Right Half — pick the best panoramic scene for the wide bottom strip; ZERO item numbers):\n\n" +
       "[1. FORMAT & MEDIUM]\n" +
-      "Create a high-resolution **FULL ISO A4 LANDSCAPE (297mm x 210mm, exact 1.414:1 horizontal aspect ratio)** monochrome Japanese manga-style 2-group comic-panel poster, rendered as a **flat 2D straight-on upright frontal sheet (0-degree tilt, strictly reading left-to-right, top-to-bottom)**. Strictly **2-TONE PURE JET-BLACK INK (#000000) ON PURE SOLID WHITE PAPER (#FFFFFF) ONLY** — ABSOLUTE ZERO gray fills, ZERO gray shading, ZERO grayscale gradients, ZERO screentone/halftone, ZERO color, razor-sharp A4 print contrast matching a crisp pure B&W ink woodcut/manga sheet. **100% EDGE-TO-EDGE FULL-A4 CANVAS UTILIZATION** (razor-thin 0-1mm outer margins & tight 2mm panel gutters, ALMOST ZERO WASTED WHITESPACE).\n\n" +
-      "[2. ART STYLE & INKING SPECIFICATION]\n" +
-      "Authentic modern Japanese Shonen & Shojo school-life manga comic panels drawn ONLY with crisp pure-black G-pen and Maru-pen ink lines: thick rounded outer group frames hugging the 4 A4 edges, thin crisp rounded comic-panel borders, bold jet-black character contours, glossy solid jet-black ink fills for dark hair (with sharp pure-white anime highlight streaks), and crisp sparse pure-black parallel line hatching for depth — STRICTLY ZERO gray tones on clothes, water, skies, or backgrounds.\n\n" +
-      "[3. MACRO LAYOUT — 2 SEPARATE FULL-BLEED GROUPS, TIGHT COMIC PANELS & ULTRA-COMPACT HUB]\n" +
-      "- Divided down the vertical centerline into TWO huge edge-to-edge rounded-corner pure-black outer frames separated by a razor-thin vertical gutter: LEFT HALF = `PREPOSITIONS`, RIGHT HALF = `PHRASAL VERBS`.\n" +
-      "- Inside EACH group frame (strictly reading left-to-right, top-to-bottom):\n" +
-      "  - Bold Compact Group Header: Huge chunky ALL-CAPS pure-black comic banner (`PREPOSITIONS` on left, `PHRASAL VERBS` on right) flanked by 3 short comic burst lines, tightly hugging the top border with zero wasted vertical margin.\n" +
-      "  - Tight Comic-Panel Grid: 3-column grid of rounded-corner comic panels packed tightly edge-to-edge with ultra-narrow white gutters.\n" +
-      "  - Wide Bottom Panorama Panel: One full-width panoramic comic panel spanning all 3 columns tightly at the bottom of each half.\n" +
-      "- **ULTRA-COMPACT TIGHT-FIT CENTRAL HUB BOX:** Placed neatly at the center seam overlapping the thin vertical gutter; kept AS SMALL AS POSSIBLE with thick rounded pure-black border TIGHTLY HUGGING its 2 bold lines (\"" + unitLabel + ": PREP & PHRASAL VERBS\" above and \"" + STAGE5_BRAND.site + "\" below — minimal 2mm padding, NO grade codes L6–L9).\n\n" +
-      "[4. MAXIMUM GIANT ENGLISH-ONLY TYPOGRAPHY & FULL-BLEED PANEL ART (CRITICAL)]\n" +
-      "- **GIANT OVERSIZED PANEL LABELS:** Inside the top strip of EVERY comic panel, print ONLY the English phrase in pure jet-black `#000000` at the **ABSOLUTE LARGEST POSSIBLE FONT SIZE** — the lettering MUST stretch across **90–95% OF THE PANEL'S FULL WIDTH** and occupy **24–30% OF THE PANEL'S HEIGHT** in ultra-heavy, extra-bold condensed Impact/comic sans-serif lettering! For longer 3-word phrases, stack tightly onto 2 giant lines rather than shrinking the font size.\n" +
-      "- **CRITICAL EMPHASIS RULE:** Preserve exact mixed-case capitalization (lowercase base words + GIGANTIC BOLD ALL-CAPS target preposition/particle, including leading prepositions, keep \"*\" if present — e.g., `AT an early age`, `BY chance`, `aim AT`, `distract FROM`, `clean OUT`, `look FORWARD TO`).\n" +
-      "- **HUGE FULL-BLEED PANEL ARTWORK:** Characters, gestures, and props MUST be drawn MASSIVE, filling 100% of the panel area right beneath the giant text up to all rounded borders — ZERO tiny drawings, ZERO dead empty margins.\n" +
-      "- STRICTLY ZERO item numbers (`1.`, `2.`), ZERO Vietnamese, ZERO IPA, ZERO POS tags, ZERO example sentences.\n\n" +
-      "[5. AUTOMATIC VISUAL STORYTELLING ENGINE]\n" +
-      "For every item, draw a huge, bold, stark pure black-and-white single-panel manga action scene showing the exact preposition/particle force using expressive body language, oversized clear props, and classic manga cues (sweat drops, wavy stress lines, lightbulb, speed lines, exclamation marks). Reserve the two wide bottom panels for energetic multi-character panoramic scenes.\n\n" +
-      "[6. NEGATIVE CONSTRAINTS]\n" +
-      "STRICTLY ZERO gray fills, ZERO gray washes, ZERO screentone/halftone, ZERO color, ZERO thick blank outer margins, ZERO 3D desk/paper mockup, ZERO tilted perspective, ZERO right-to-left reading order, ZERO small/weak/thin text, ZERO wasted empty whitespace, ZERO oversized title hub, ZERO numbers before phrases, ZERO Vietnamese text, ZERO IPA symbols, ZERO POS tags, NO blurry ink, NO cropped borders, NO grade codes (L6/L7/L8/L9).\n\n" +
-      "[7. INPUT DATA]\n" +
-      "- Compact Central Hub: \"" + unitLabel + ": PREP & PHRASAL VERBS\" / \"" + STAGE5_BRAND.site + "\"\n" +
-      "- Left Group Header: \"PREPOSITIONS\"\n" +
-      "  - Left Comic-Panel Grid (reading left-to-right, NO numbers before phrases): [List ALL Preposition grid items with exact mixed-case + huge vivid pure B&W action cue each]\n" +
-      "  - Left Bottom Wide Panel (1 item): [Best wide/group Preposition item + huge panoramic pure B&W scene]\n" +
-      "- Right Group Header: \"PHRASAL VERBS\"\n" +
-      "  - Right Comic-Panel Grid (reading left-to-right, NO numbers before phrases): [List ALL Phrasal Verb grid items with exact mixed-case + huge vivid pure B&W action cue each]\n" +
-      "  - Right Bottom Wide Panel (1 item): [Best wide/action Phrasal Verb item + huge panoramic pure B&W scene]\n\n" +
+      "Full ISO A4 Landscape (297mm x 210mm, exact 1.414:1), flat 2D straight-on upright (0-degree), strictly left-to-right, 0-1mm outer margins (100% canvas fill). STRICT 1-BIT PURE BLACK (#000000) & PURE WHITE (#FFFFFF) ONLY — light airy 0.4-0.85pt G-pen & Maru-pen linework on bright clean white paper, ZERO gray fills/shading, ZERO screentone/halftone, ZERO color tint.\n\n" +
+      "[2. ART STYLE — CRISP AIRY MANGA BURST INFOGRAPHIC]\n" +
+      "Cheerful expressive school-life manga comic vignettes with bright pure-white backgrounds, crisp light black ink contours, unmistakable action poses/props, and crisp white rounded speech/label bubbles.\n\n" +
+      "[3. MACRO LAYOUT — 2 FULL-BLEED SIDE-BY-SIDE GROUPS + COMPACT STARBURST HUB]\n" +
+      "- LEFT HALF: Slanted solid-black ribbon banner **`1. PREPOSITIONS`** hugging top edge; tight 3-column grid of airy manga vignettes.\n" +
+      "- RIGHT HALF: Slanted solid-black ribbon banner **`2. PHRASAL VERBS`** hugging top edge; tight grid + 1 full-width bottom panoramic vignette.\n" +
+      "- **COMPACT STARBURST HUB** overlapping the center seam tightly hugging 2 bold lines: \"BAIGIAIDENROI.COM\" / \"" + unitLabel + ": PREP & PHRASAL VERBS\" (NO grade codes).\n\n" +
+      "[4. COLOSSAL MIXED-CASE TYPOGRAPHY LOCK]\n" +
+      "- Inside every clean white rounded bubble, print ONLY the English phrase in `#000000` spanning **90-95% of bubble width** (stack onto 2 giant lines for 3-word phrases rather than shrinking!).\n" +
+      "- Preserve exact mixed-case: bold lowercase base words + **GIGANTIC EXTRA-BOLD ALL-CAPS preposition/particle** (keep `*` if MUST — e.g., `AT an early age`, `be dependent ON*`, `pass down THROUGH`).\n\n" +
+      "[5. NEGATIVE CONSTRAINTS]\n" +
+      "ZERO gray fills/shading, ZERO screentone/halftone, ZERO color tint, ZERO dark heavy blobs, ZERO blank borders, ZERO 3D mockup, ZERO numbers (`1.`, `2.`), ZERO Vietnamese, ZERO IPA, ZERO POS tags, ZERO grade codes.\n\n" +
+      "[6. INPUT DATA]\n" +
+      "- Central Starburst Hub: \"BAIGIAIDENROI.COM\" / \"" + unitLabel + ": PREP & PHRASAL VERBS\"\n" +
+      "- List 100% ALL Prepositions (Left Half) and 100% ALL Phrasal Verbs (Right Half) with concrete airy manga visual cues (NO numbers before phrases).\n\n" +
+      "[7. FINAL RENDERING & TYPOGRAPHY QA CHECKLIST]\n" +
+      "- Confirm 100% items included, exact ALL-CAPS preposition/particle emphasis, bright airy 1-bit pure B&W, zero ink crossing text.\n\n" +
       "=== 100% APPROVED P2 INVENTORY ===\n" + inv.prepInv;
   }
 
-  return "ROLE: Expert Monochrome Manga Bento Vocabulary Comic-Panel Prompt Compiler.\n" +
-    STAGE5_A4_IMAGE_MASTER_LOCK_ + "\n" +
-    outputDiscipline +
+  return "ROLE: Expert Crisp Airy Manga Burst Thematic Vocabulary Infographic Prompt Compiler.\n" +
+    STAGE5_A4_IMAGE_MASTER_LOCK_ + "\n" + outputDiscipline +
     "Start output with exact heading:\n### IMAGE PROMPT 3 — VOCABULARY MINDMAP (100% ALL P3 ITEMS BY THEMES)\n\n" +
-    "EXACT 7-SECTION TEMPLATE TO EMIT (distribute 100% of ALL " + (inv.vocCount || "listed") + " Vocabulary items across the 3 separate Theme Groups below — largest Theme in Zone 1 Top-Left, second Theme in Zone 2 Top-Right, third Theme in Zone 3 Bottom Strip; translate Vietnamese Theme names into crisp ALL-CAPS English with matching paired solid pure-black icons; ZERO item numbers before words):\n\n" +
+    "EXACT 7-SECTION TEMPLATE TO EMIT (distribute 100% ALL " + (inv.vocCount || "listed") + " Vocabulary items across 3 crisp Theme Zones — translate Vietnamese Theme names to crisp ALL-CAPS English; ZERO item numbers):\n\n" +
     "[1. FORMAT & MEDIUM]\n" +
-    "Create a high-resolution **FULL ISO A4 LANDSCAPE (297mm x 210mm, exact 1.414:1 horizontal aspect ratio)** monochrome Japanese manga-style thematic vocabulary comic-panel poster, rendered as a **flat 2D straight-on upright frontal sheet (0-degree tilt, strictly reading left-to-right, top-to-bottom)**. Strictly **2-TONE PURE JET-BLACK INK (#000000) ON PURE SOLID WHITE PAPER (#FFFFFF) ONLY** — ABSOLUTE ZERO gray fills, ZERO gray smudge, ZERO gray shading on walls/clothes/skies, ZERO soft grayscale gradients, ZERO screentone/halftone, ZERO color, razor-sharp A4 print contrast matching a pure B&W ink Word Form master sheet. **100% EDGE-TO-EDGE FULL-A4 CANVAS UTILIZATION** (razor-thin 0-1mm outer margins & ultra-narrow panel gutters, ALMOST ZERO WASTED WHITESPACE).\n\n" +
-    "[2. ART STYLE & INKING SPECIFICATION]\n" +
-    "Crisp modern Japanese Shonen & Shojo manga anthology comic-panel aesthetic drawn ONLY with pure-black G-pen and Maru-pen linework: thick rounded theme frames hugging all 4 A4 edges, thin crisp rounded panel borders, bold jet-black character contours, glossy solid jet-black ink fills for dark hair (with sharp pure-white anime highlight streaks) and dark accents, and crisp sparse pure-black parallel line hatching ONLY where needed — STRICTLY ZERO gray tones or halftone fills anywhere.\n\n" +
-    "[3. MACRO LAYOUT — 3 SEPARATE FULL-BLEED THEME GROUPS, TIGHT BENTO PANELS & ULTRA-COMPACT HUB]\n" +
-    "Organize the ENTIRE A4 page edge-to-edge into 3 tight, clearly separated rounded-corner pure-black Theme frames wrapping tightly around a compact lower-center hub (strictly reading left-to-right, top-to-bottom inside every zone):\n" +
-    "- Zone 1 (Top-Left, ~50% width, ~68% height): Thick rounded pure-black frame touching the top & left A4 edges, containing a tightly packed grid of rounded comic panels sized exactly to Zone 1's item count.\n" +
-    "- Zone 2 (Top-Right, ~50% width, ~68% height): Thick rounded pure-black frame touching the top & right A4 edges, containing a tightly packed grid of tall rounded comic panels sized exactly to Zone 2's item count.\n" +
-    "- Zone 3 (Bottom Strip, 100% full width, ~30% height): Thick rounded pure-black frame spanning the ENTIRE bottom edge-to-edge width with a tight horizontal row of rounded comic panels sized exactly to Zone 3's item count.\n" +
-    "- **ULTRA-COMPACT TIGHT-FIT CENTRAL-LOWER HUB BOX:** Nestled at the T-junction between all 3 Theme frames; kept AS SMALL AS POSSIBLE with thick rounded pure-black border TIGHTLY HUGGING its 2 bold lines (\"" + unitLabel + ": VOCABULARY\" above and \"" + STAGE5_BRAND.site + "\" below — minimal 2mm padding, NO grade codes L6–L9). All 3 zone borders contour tightly around this hub with ZERO wasted dead space.\n\n" +
-    "[4. MAXIMUM GIANT ENGLISH-ONLY LABELS & FULL-BLEED 1:1 PANEL ART (CRITICAL)]\n" +
-    "- Each Theme frame has a COLOSSAL bold condensed ALL-CAPS pure-black English header tightly hugging its top edge, flanked symmetrically by matching solid pure-black B&W thematic vector icons.\n" +
-    "- **GIANT OVERSIZED KEYWORD LABELS:** Inside the top strip of EVERY vocabulary comic panel, print ONLY the exact ALL-CAPS English keyword (+ \"*\" if MUST) in pure jet-black `#000000` at the **ABSOLUTE LARGEST POSSIBLE FONT SIZE** — the ultra-heavy condensed Impact lettering MUST span **90–95% OF THE PANEL'S FULL WIDTH** and occupy **24–30% OF THE PANEL'S HEIGHT**! For multi-word collocations, stack tightly onto 2 giant bold lines rather than shrinking the font.\n" +
-    "- **HUGE FULL-BLEED 1:1 ARTWORK:** Every pure black-and-white manga scene MUST be drawn MASSIVE, filling 100% of the rounded panel edge-to-edge right beneath the giant keyword with ZERO empty unused corners or tiny subjects.\n" +
-    "- STRICTLY ZERO item numbers (`1.`, `2.`), ZERO Vietnamese, ZERO IPA, ZERO POS tags, ZERO example sentences.\n\n" +
-    "[5. AUTOMATIC VISUAL STORYTELLING ENGINE]\n" +
-    "Generate a bold, oversized, stark pure B&W 1:1 manga panel for EVERY keyword: huge foreground objects or clean high-contrast mini-scenes for nouns/places; dramatic close-up teen manga expressions for adjectives/feelings; energetic oversized action poses with clear props for activities/verbs.\n\n" +
-    "[6. NEGATIVE CONSTRAINTS]\n" +
-    "STRICTLY ZERO gray fills, ZERO gray washes, ZERO screentone/halftone, ZERO color, ZERO thick blank outer margins, ZERO 3D desk/paper mockup, ZERO tilted perspective, ZERO right-to-left reading order, ZERO small/tiny/thin text, ZERO wasted empty whitespace, ZERO oversized hub box, ZERO numbers before keywords, ZERO Vietnamese text, ZERO IPA symbols, ZERO POS tags, NO blank panels, NO overlapping text and faces, NO misspelled labels, NO grade codes (L6/L7/L8/L9).\n\n" +
-    "[7. INPUT DATA]\n" +
-    "- Compact Central Hub: \"" + unitLabel + ": VOCABULARY\" / \"" + STAGE5_BRAND.site + "\"\n" +
-    "- Zone 1 (Top-Left Comic Grid, left-to-right) | Header: [ALL-CAPS ENGLISH THEME 1] | Flanking Icons: [paired pure-black B&W icon description] | Word List (100% ALL items, NO numbers before words + huge vivid pure B&W panel cue each)\n" +
-    "- Zone 2 (Top-Right Tall Comic Grid, left-to-right) | Header: [ALL-CAPS ENGLISH THEME 2] | Flanking Icons: [paired pure-black B&W icon description] | Word List (100% ALL items, NO numbers before words + huge vivid pure B&W panel cue each)\n" +
-    "- Zone 3 (Bottom Horizontal Comic Strip, left-to-right) | Header: [ALL-CAPS ENGLISH THEME 3] | Flanking Icons: [paired pure-black B&W icon description] | Word List (100% ALL items, NO numbers before words + huge vivid pure B&W panel cue each)\n\n" +
+    "Full ISO A4 Landscape (297mm x 210mm, exact 1.414:1), flat 2D straight-on upright (0-degree), strictly left-to-right, 0-1mm outer margins (100% full-page fill). STRICT 1-BIT PURE BLACK (#000000) & PURE WHITE (#FFFFFF) ONLY — light airy 0.4-0.85pt G-pen & Maru-pen linework on bright clean white paper, ZERO gray fills/shading, ZERO screentone/halftone, ZERO color tint.\n\n" +
+    "[2. ART STYLE — CRISP AIRY MANGA BURST INFOGRAPHIC]\n" +
+    "Energetic, friendly modern Japanese school-life manga infographic: expressive teen characters, super-clear everyday objects/actions on clean pure-white backgrounds, crisp slanted black ribbon headers with bold white ALL-CAPS titles, and clean white rounded bubbles for every keyword.\n\n" +
+    "[3. MACRO LAYOUT — 3 FULL-BLEED THEME ZONES + COMPACT STARBURST CENTRAL HUB]\n" +
+    "- **ZONE 1 (TOP-LEFT):** Slanted black ribbon **`1. [ENGLISH THEME 1]`** hugging top-left edge; tightly packed airy manga grid.\n" +
+    "- **ZONE 2 (TOP-RIGHT):** Slanted black ribbon **`2. [ENGLISH THEME 2]`** hugging top-right edge; tightly packed airy manga grid.\n" +
+    "- **ZONE 3 (BOTTOM FULL-WIDTH STRIP):** Slanted black ribbon **`3. [ENGLISH THEME 3]`** spanning 100% width below hub; tight horizontal rows edge-to-edge.\n" +
+    "- **COMPACT STARBURST HUB** nestled at the T-junction tightly hugging 2 bold lines: \"BAIGIAIDENROI.COM\" / \"" + unitLabel + ": VOCABULARY\" (NO grade codes).\n\n" +
+    "[4. COLOSSAL ALL-CAPS KEYWORDS IN CLEAN BUBBLES]\n" +
+    "- Print ONLY the exact **ALL-CAPS ENGLISH KEYWORD (+ `*` if MUST)** in ultra-heavy extra-bold condensed `#000000` spanning **90-95% of each bubble's width** (stack multi-word phrases onto 2 giant lines rather than shrinking font!).\n" +
+    "- ZERO item numbers (`1.`, `2.`), ZERO Vietnamese, ZERO IPA, ZERO POS tags, ZERO example sentences.\n\n" +
+    "[5. NEGATIVE CONSTRAINTS]\n" +
+    "ZERO gray fills/shading, ZERO screentone/halftone, ZERO color tint, ZERO heavy black blobs, ZERO blank borders, ZERO 3D mockup, ZERO numbers, ZERO Vietnamese/IPA/POS/grade codes.\n\n" +
+    "[6. INPUT DATA]\n" +
+    "- Central Starburst Hub: \"BAIGIAIDENROI.COM\" / \"" + unitLabel + ": VOCABULARY\"\n" +
+    "- Distribute 100% ALL items cleanly across Zone 1, Zone 2, Zone 3 with vivid airy manga visual cues (NO numbers before words).\n\n" +
+    "[7. FINAL RENDERING & TYPOGRAPHY QA CHECKLIST]\n" +
+    "- Confirm 100% count, ALL CAPS + exact `*`, bright airy 1-bit pure B&W, zero ink colliding with text, 100% A4 Landscape edge-to-edge fill.\n\n" +
     "=== 100% APPROVED P3 INVENTORY ===\n" + inv.vocInv;
 }
 
 function buildPart7ImagePromptSub_(ctx, part7Body) {
-  return "ROLE: Expert Educational Manga Infographic & Study-Sheet Prompt Architect. GRADE=" + ctx.gradeCode + " — " + formatCleanUnitTitle_(ctx.unitName) + " (" + ctx.targetCeiling + ").\n" +
+  return "ROLE: Expert Crisp Airy Manga Grammar Study-Poster Prompt Architect. GRADE=" + ctx.gradeCode + " — " + formatCleanUnitTitle_(ctx.unitName) + ".\n" +
     STAGE5_A4_IMAGE_MASTER_LOCK_ + "\n" +
-    "TASK: From the locked Grammar Master content below, write **ONE COMPLETE, DEEPLY DETAILED ENGLISH IMAGE-GENERATION PROMPT** for a **FULL ISO A4 LANDSCAPE (297mm x 210mm, exact 1.414:1)** Manga Grammar Study Poster strictly obeying EVERY layout, content, and stark B&W style lock:\n" +
-    "1. **100% PURE ENGLISH ONLY & ZERO-BRACKET LOCK (CRITICAL):**\n" +
-    "   - EVERY SINGLE WORD rendered on the poster MUST be **100% PURE ENGLISH** — STRICTLY ZERO Vietnamese words anywhere on the poster (NO Vietnamese translations under Natural Expressions, NO Vietnamese verbs inside Practice sentences!).\n" +
-    "   - In the Centerbox title, write the REAL clean ALL-CAPS English grammar topic name WITHOUT any literal square brackets `[ ]` (e.g., write `PRESENT PERFECT`, NEVER `[PRESENT PERFECT]`).\n" +
-    "2. FIXED FULL-BLEED A4 TOPOLOGY (EXACTLY 3 UPPER/MIDDLE SECTIONS + 1 COMPACT CENTERBOX + 1 BOTTOM PRACTICE BAND — 0-1mm OUTER MARGINS, 100% PAGE FILL):\n" +
-    "   - **STRICTLY DELETE / DO NOT INCLUDE ANY `SENTENCE TRANSFORMATION` BRANCH OR PANEL IN THE UPPER/MIDDLE AREA!**\n" +
-    "   - **COMPACT TIGHT-FIT CENTERBOX:** Thick rounded pure-black rectangle tightly hugging **EXACTLY TWO GIANT CENTERED BOLD LINES**: the clean ALL-CAPS English grammar topic name (NO brackets) and `" + STAGE5_BRAND.site + "`.\n" +
-    "   - **EXACTLY 3 SHORT PURE-BLACK CONNECTORS** radiating from the Centerbox to ONLY these **3 tightly packed full-width sections** (reading left-to-right):\n" +
-    "     (A) **TOP-LEFT — `FORMULAS & BASIC USES`:** Huge bold rounded header pill `FORMULAS & BASIC USES`; stacked crisp pure-black rounded boxes showing compact `+` formulas `(+)`, `(-)`, `(?)`, plus a clean `Signals:` box packed tightly with ZERO empty dead space; accompanied on the right edge by a large, crisp pure black-and-white Japanese manga male student giving a thumbs-up while holding a notebook (pure black ink contours & hatching ONLY, ZERO gray jacket/hair wash).\n" +
-    "     (B) **TOP-RIGHT — `NATURAL EXPRESSIONS`:** Huge bold rounded header pill `NATURAL EXPRESSIONS`; large extra-bold bullet list of 100% English fixed natural grammar expressions/frames + short English cues (ZERO Vietnamese); accompanied on the right by a large, crisp pure black-and-white Japanese manga female student raising her fist enthusiastically (ZERO gray wash).\n" +
-    "     (C) **EXPANDED MIDDLE / LARGEST MAIN KNOWLEDGE AREA — `CONFUSIONS`:** Spans 100% full A4 width edge-to-edge with huge bold header pill `CONFUSIONS` (plus a small crisp pure B&W thoughtful manga student tucked neatly on the far-left edge without blocking text). **FULL COVERAGE & ZERO-DUPLICATE LOCK:** List **100% ALL DISTINCT A↔B CONFUSIONS** from the locked grammar content (all valid non-duplicate pairs, neatly organized left-to-right into **3 crisp wide columns** with GIANT bold deep-black lettering and crisp divider rules). STRICTLY ZERO duplicate pairs, ZERO omissions, ZERO Vietnamese.\n" +
-    "3. **FULL-WIDTH HORIZONTAL BOTTOM BAND — `PRACTICE` (SPIRAL-NOTEBOOK PANEL, NOT CONNECTED TO CENTERBOX):**\n" +
-    "   - Full-width edge-to-edge bottom box touching the left, right, and bottom A4 margins with pure-black crisp notebook spiral rings along the top edge and centered giant bold header `PRACTICE`.\n" +
-    "   - Divided neatly left-to-right into **3 full-width columns (`1–5` | `6–10` | `11–15`)** containing **EXACTLY 15 PURE-ENGLISH SENTENCE TRANSFORMATION ITEMS**.\n" +
-    "   - **MANDATORY ITEM FORMAT (GENUINE PROMPT → TRANSFORMED ANSWER PAIR):** Every item #1 to #15 MUST print a clean 100% English original sentence AND a genuinely DIFFERENT transformed English answer sentence separated by `→` (NEVER repeat the exact same sentence on both sides of `→`, NEVER mix Vietnamese words!). Example: `1. I started learning English 5 years ago. → I have learned English for 5 years.`\n" +
-    "   - **15/15 ABSOLUTE STRUCTURAL UNIQUENESS LOCK:** EVERY SINGLE ONE of the 15 items MUST test a **100% UNIQUE, DISTINCT transformation structure/formula** — ZERO repeated patterns.\n" +
-    "4. **WORD-FORM STARK B&W CONTRAST & GIANT TEXT LOCK:** Full ISO A4 Landscape (`297mm x 210mm`, exact `1.414:1`), flat 2D straight-on upright (`0°`), reading strictly left-to-right, `0-1mm` edge-to-edge bleed. STRICTLY PURE SOLID WHITE `#FFFFFF` + PURE JET-BLACK `#000000` INK ONLY — ZERO gray fills, ZERO gray jackets/shading, ZERO gray spiral shadows, ZERO screentone, ZERO color. Make EVERY text line (headings, formulas, confusions, and all 15 practice items) **AS LARGE, BOLD, THICK, AND DEEP-BLACK AS POSSIBLE** for effortless A4 print legibility.\n" +
+    "TASK: From the locked Grammar content below, write **ONE COMPLETE, DEEPLY DETAILED ENGLISH IMAGE-GENERATION PROMPT** for a **FULL ISO A4 LANDSCAPE (297mm x 210mm, exact 1.414:1)** study poster strictly obeying EVERY lock:\n" +
+    "1. **100% PURE ENGLISH ONLY & MANDATORY ULTRA-SLIM TOP TITLE BAR:** ZERO Vietnamese words anywhere; print clean ALL-CAPS English grammar topic name WITHOUT literal `[ ]` brackets or grade codes.\n" +
+    "   - Place ONE **ULTRA-SLIM TOP-CENTER TITLE BAR (<=6% page height)** across the very top edge so the grammar topic is NEVER omitted: bold solid-black pill **`[CLEAN ALL-CAPS GRAMMAR TOPIC] — BAIGIAIDENROI.COM`**.\n" +
+    "2. **TEXT-MAXIMIZED LAYOUT — MINIATURE CORNER MANGA ACCENTS ONLY (<=8% AREA!):**\n" +
+    "   - STRICTLY FORBIDDEN: oversized figures eating 25-30% of the page! Draw ONLY **tiny, crisp pure-B&W manga head/bust corner icons (<=8% column width)** tucked tightly in the bottom-right corner of sections A & B and left corner of C so **>=90% of the entire A4 sheet is dedicated to COLOSSAL MAXIMUM-SIZE LEGIBLE TEXT**.\n" +
+    "   - Strictly 1-bit pure `#000000` ink on bright `#FFFFFF` paper (light 0.45-0.85pt G-pen lines, ZERO gray shading, ZERO color tint).\n" +
+    "3. **FIXED FULL-BLEED A4 TOPOLOGY (3 COMPACT UPPER/MID KNOWLEDGE SECTIONS + GENEROUS BOTTOM SPIRAL PRACTICE PANEL):**\n" +
+    "   - **NO `SENTENCE TRANSFORMATION` branch in upper/middle area!**\n" +
+    "   - **(A) TOP-LEFT (~28% height) — Black Ribbon `FORMULAS & BASIC USES`:** Giant extra-bold `+` formulas & concise verb lists filling 92% width + tiny corner thumbs-up student icon.\n" +
+    "   - **(B) TOP-RIGHT (~28% height) — Black Ribbon `NATURAL EXPRESSIONS`:** Giant bold pure-English fixed frames filling 92% width + tiny corner cheering student icon.\n" +
+    "   - **(C) MIDDLE FULL-WIDTH (~28% height) — Black Ribbon `CONFUSIONS`:** 100% ALL distinct A↔B confusion pairs neatly organized left-to-right into **3 wide crisp columns** with giant bold lettering + tiny corner thinking student icon.\n" +
+    "   - **(D) GENEROUS BOTTOM FULL-WIDTH BAND (~34% height) — `PRACTICE` (CRISP SPIRAL-NOTEBOOK PANEL):**\n" +
+    "     * Pure-black notebook spiral rings along top edge, giant centered header **`PRACTICE`**, divided left-to-right into **3 wide columns (`1–5 | 6–10 | 11–15`)** with **EXACTLY 15 UNIQUE 100% PURE-ENGLISH TRANSFORMATION ITEMS**.\n" +
+    "     * **STRICT 2-LINE SELF-CHECK TYPOGRAPHY LOCK FOR ALL 15 ITEMS (NON-NEGOTIABLE):**\n" +
+    "       - **LINE 1 (UPRIGHT QUESTION):** Bold legible sentence with the **CORE GRAMMAR KEYWORD / TRANSFORMATION PIVOT PRINTED IN ALL-CAPS** so students spot the grammar cue immediately (e.g., `1. She ENJOYS READING novels.`, `2. Let's VISIT the museum.`, `7. It is USELESS TO COMPLAIN now.`, `11. I PREFER CYCLING TO DRIVING.`).\n" +
+    "       - **LINE 2 (ANSWER DIRECTLY UNDERNEATH — INVERTED 180° UPSIDE-DOWN, REGULAR NON-BOLD, LEADING ARROW `→`):** Placed cleanly on the line BELOW Line 1 with generous whitespace gap, starting with a leading arrow **`→`** in front, printed in **REGULAR THIN/MEDIUM NON-BOLD FONT** (NEVER bold!), **ROTATED 180 DEGREES UPSIDE-DOWN** so students must flip the sheet upside-down to self-check, ALSO printing the transformed **CORE GRAMMAR KEYWORD IN ALL-CAPS** (e.g., inverted 180° non-bold: `→ She IS KEEN ON READING novels.`, `→ He SUGGESTED VISITING the museum.`, `→ It is NO USE COMPLAINING now.`, `→ I WOULD RATHER CYCLE THAN DRIVE.`).\n" +
     "NO intro/outro chatter. Start directly with exact heading:\n### IV. ONE FINAL GRAMMAR MINDMAP IMAGE PROMPT\n\n" +
     "=== LOCKED PART 7 GRAMMAR CONTENT ===\n" + String(part7Body || "").slice(0, 18000);
 }
 
 function buildPart8StepBImagePromptSub_(ctx, asciiTree) {
-  return "ROLE: Expert Phonetics Comic-Infographic Prompt Architect. GRADE=" + ctx.gradeCode + " — " + ctx.unitName + ".\n" +
-    STAGE5_A4_IMAGE_MASTER_LOCK_ + "\n" +
-    "TASK: Convert the EXACT Step A ASCII Tree below 1:1 into **ONE COMPLETE, DEEPLY DETAILED ENGLISH IMAGE-GENERATION PROMPT** for a **FULL ISO A4 LANDSCAPE (297mm x 210mm, exact 1.414:1)** study poster.\n" +
-    "ABSOLUTE FORMAT, CONTRAST & GIANT-SCALE LOCKS:\n" +
-    "1. **FULL-BLEED 2-GROUP COMIC-PANEL EDUCATIONAL INFOGRAPHIC** on ONE **ISO A4 Landscape (`297mm x 210mm`, exact `1.414:1`)** flat 2D straight-on upright (`0°`) page reading strictly **LEFT-TO-RIGHT, TOP-TO-BOTTOM**, with razor-thin `0-1mm` outer margins (100% canvas utilization, ZERO wasted border). STRICTLY FORBIDDEN: traditional radial mindmap, central-node web, circle-web, large empty center, long center-to-edge connectors, 3D paper mockup.\n" +
-    "2. **ULTRA-COMPACT TOP IDENTITY BAR ONLY:** `PHONETICS/PRONUNCIATION — " + STAGE5_BRAND.site + "` hugging the top edge tightly (minimal padding so >93% of the A4 page serves rules, giant text, and comic panels).\n" +
-    "3. **CLEAR FULL-BLEED 2-GROUP SPLIT (LEFT HALF = GROUP 1 | RIGHT HALF = GROUP 2, or TOP/BOTTOM if cleaner):** Group 1 and Group 2 each have a COLOSSAL bold ALL-CAPS Group Header (`SOUND GROUP 1: /.../` & `SOUND GROUP 2: /.../`) inside thick rounded pure-black outer frames touching the A4 edges, strictly housing ONLY their own rules (NEVER mix Group 1 and Group 2).\n" +
-    "4. **INSIDE EACH GROUP (TIGHT GIANT-TEXT CLUSTERS):** Each rule = one tight pure-black comic-panel cluster reading left-to-right with short bold local connectors; each rule's 3 examples = 3 large, bold mini comic-panel visual units pairing oversized expressive manga action/objects directly with the **GIANT EXACT CASING-LOCK WORD + IPA** (e.g., `Yam /jæm/`, `mUseum /mjuˈziːəm/`). Preserve 100% of every rule, letter pattern, condition, exception, and all 3 examples per rule from Step A (ZERO omissions, ZERO Vietnamese).\n" +
-    "5. **MAXIMUM GIANT TEXT & CASING LOCK:** TEXT = ABSOLUTE HIGHEST PRIORITY — ultra-heavy, extra-bold, maximum-size deep jet-black `#000000` sans-serif/Impact lettering sized as large as each panel allows; strict CASING LOCK (ONLY tested letters UPPERCASE, other letters lowercase, NO bolding partial letters). Clean pure-white outline halo around text so ink lines never collide with letters.\n" +
-    "6. **WORD-FORM STARK 2-TONE PURE B&W MANGA STYLE:** Strictly ONLY PURE SOLID WHITE `#FFFFFF` + PURE JET-BLACK `#000000` INK — **ABSOLUTE ZERO GRAY** (ZERO gray washes, ZERO gray clothing/hair/wall shading, ZERO screentone/halftone, ZERO color). Crisp bold G-pen outer contours, glossy solid jet-black hair accents with sharp pure-white anime highlight streaks, clean sparse pure-black parallel line hatching ONLY, oversized expressive manga drawings filling 100% of each visual panel.\n" +
+  return "ROLE: Expert Half-Page Phonetics Manga Infographic Prompt Architect. GRADE=" + ctx.gradeCode + " — " + ctx.unitName + ".\n" +
+    "TASK: Convert the EXACT Step A ASCII Tree below 1:1 into **ONE COMPLETE, COPY-PASTE-READY ENGLISH IMAGE-GENERATION PROMPT** engineered specifically for the **TOP HALF OF A STANDARD A4 PORTRAIT WORKSHEET (HORIZONTAL 3:2 / 1.5:1 ASPECT RATIO — 192mm wide x 128mm tall, UNROTATED)**.\n" +
+    "ABSOLUTE LOCKS:\n" +
+    "1. **EXACT 3:2 HORIZONTAL HALF-PAGE CANVAS (UNROTATED):** Flat 2D straight-on upright (`0°`), reading strictly **LEFT-TO-RIGHT, TOP-TO-BOTTOM**, razor-thin `0-1mm` margins (100% canvas fill). STRICTLY FORBIDDEN: vertical portrait, square, radial bicycle-wheel mindmap, 3D mockup.\n" +
+    "2. **STRICT 1-BIT PURE BLACK (#000000) & PURE WHITE (#FFFFFF) — LIGHT AIRY INK:** Crisp 0.45-0.9pt G-pen lines on bright clean pure-white background; ABSOLUTE ZERO gray fills/shading, ZERO screentone/halftone, ZERO color tint, ZERO Vietnamese text.\n" +
+    "3. **SLIM COMPACT TOP BANNER (<7% HEIGHT):** Crisp solid-black bar with bold pure-white text: `PHONETICS — BAIGIAIDENROI.COM`.\n" +
+    "4. **2 EQUAL SIDE-BY-SIDE HALVES (`SOUND GROUP 1` Left | `SOUND GROUP 2` Right):** Inside each half, stack clean horizontal rule rows (`RULE 1`, `RULE 2`...); each row displays a bold pill header + **3 crisp side-by-side visual tiles** pairing **COLOSSAL EXTRA-BOLD CASING-LOCK WORD + IPA** (e.g., `FLash /flæʃ/`, `reFLect /rɪˈflekt/`) directly above ONE bright airy pure-B&W mini manga illustration.\n" +
+    "5. **STRICT CASING LOCK:** Print ONLY the target tested letter(s) in UPPERCASE and all other letters in lowercase — preserve 100% of every rule and all 3 examples per rule from Step A.\n" +
     "NO intro/outro chatter. Start directly with exact heading:\n#### Step B: Image Prompt\n\n" +
     "=== EXACT STEP A ASCII TREE (MAP 1:1) ===\n" + asciiTree;
 }
 
-function extractPart8Table50Q_(part8Text) {
-  var src = String(part8Text || "").replace(/\r\n/g, "\n");
-  var sumM = src.match(/(?:^|\n)(?:#{1,4}\s*|\*{0,2})II\.\s*SUMMARY[\s\S]*?(?=(?:\n)(?:#{1,4}\s*|\*{0,2})III\.|$)/i);
-  var q50M = src.match(/(?:^|\n)(?:#{1,4}\s*|\*{0,2})V\.\s*[^\n]*50[^\n]*[\s\S]*$/i) || src.match(/(?:^|\n)(?:#{1,4}\s*|\*{0,2})V\.\s*[\s\S]*$/i);
-  var scanChunk = function(chunk) {
-    var out = [];
-    String(chunk || "").split("\n").forEach(function(l) {
-      var t = l.trim();
-      if (!t || t.charAt(0) !== "|") return;
-      var norm = t.replace(/\|+\s*$/, "|");
-      var cells = norm.replace(/^\|/, "").replace(/\|$/, "").split("|").map(function(c) {
-        return c.replace(/\*\*/g, "").replace(/`/g, "").trim();
-      });
-      if (cells.length !== 5) return;
-      var mNo = cells[0].match(/^Q?(\d{1,2})\.?$/i);
-      if (!mNo) return;
-      if ([1, 2, 3, 4].every(function(ci) { return cells[ci] && /[a-zA-Z]{2,}/.test(cells[ci]); })) {
-        var cleanOpts = [1, 2, 3, 4].map(function(ci) { return cells[ci].replace(/^[A-D][.)]\s*/i, "").trim(); });
-        out.push("| Q" + parseInt(mNo[1], 10) + " | " + cleanOpts.join(" | ") + " |");
-      }
-    });
-    return out;
-  };
-  var rows = q50M ? scanChunk(q50M[0]) : [];
-  if (rows.length < 10) rows = scanChunk(src);
-  return {
-    summaryText: sumM ? sumM[0].trim() : "",
-    rows: rows,
-    tableText: "| No. | A | B | C | D |\n| --- | --- | --- | --- | --- |\n" + rows.join("\n")
-  };
-}
-
-function findBadPart8Rows_(rows) {
-  var bad = [];
-  (rows || []).forEach(function(r) {
-    var cells = r.replace(/^\|/, "").replace(/\|$/, "").split("|").map(function(c) { return c.trim(); });
-    if (cells.length !== 5) { bad.push(r); return; }
-    var seen = {};
-    var hasDup = false;
-    for (var i = 1; i <= 4; i++) {
-      var w = cells[i].toLowerCase().replace(/[^a-z'-]/g, "");
-      if (!w || w.length < 2 || seen[w]) { hasDup = true; break; }
-      seen[w] = true;
-    }
-    if (hasDup) bad.push(r);
+function allocateUnique12PanelKeywords_(p23Inv) {
+  var rawList = [], seen = {};
+  String(p23Inv || "").split("\n").forEach(function(ln) {
+    var t = ln.trim();
+    if (!/^-\s+/.test(t)) return;
+    var clean = t.replace(/^-\s+/, "").replace(/\{[^}]*\}/g, "").trim();
+    if (!clean || clean.length < 2 || clean.length > 42) return;
+    var key = clean.replace(/\*/g, "").toLowerCase();
+    if (seen[key]) return;
+    seen[key] = true;
+    rawList.push(clean.toUpperCase());
   });
-  return bad;
+  var total = Math.min(36, rawList.length);
+  var picked = rawList.slice(0, total);
+  var perPanel = [];
+  for (var i = 0; i < 12; i++) perPanel.push([]);
+  for (var j = 0; j < picked.length; j++) {
+    perPanel[j % 12].push(picked[j]);
+  }
+  return perPanel.map(function(arr, idx) {
+    return "- Panel " + (idx + 1) + " (LOCKED UNIQUE KEYWORDS): " + (arr.length ? arr.join(" | ") : "(use 2 unique P2/P3 keywords)");
+  }).join("\n");
 }
 
 function buildPart10ComicSubPrompt_(ctx, part8AText, p23Inv) {
-  return "ROLE: Master Japanese Tankobon Shonen/Xianxia Manga 12-Panel Comic Director & Prompt Architect.\n" +
+  var panelAllocation = allocateUnique12PanelKeywords_(p23Inv);
+  return "ROLE: Master Clean High-Key Xianxia Action Manga 12-Panel Comic Director & Prompt Architect.\n" +
     STAGE5_A4_IMAGE_MASTER_LOCK_ + "\n" +
-    "TASK: Convert the EXACT written story below into **ONE COMPLETE, PUBLICATION-GRADE, PANEL-BY-PANEL (PANELS 1 TO 12) ENGLISH MANGA IMAGE-GENERATION PROMPT** on a **FULL ISO A4 LANDSCAPE (297mm x 210mm, exact 1.414:1)** sheet with **GIANT OVERSIZED CHARACTERS, MASSIVE BOLD SPEECH BUBBLES, AND STARK 2-TONE PURE BLACK & WHITE INK CONTRAST**:\n" +
-    "1. **FULL-A4 EDGE-TO-EDGE 3x4 GRID & LEFT-TO-RIGHT STORY FIDELITY LOCK:**\n" +
-    "   - **EXACT FORMAT:** Full **ISO A4 Landscape (`297mm x 210mm`, exact `1.414:1` horizontal ratio)**, **flat 2D straight-on upright frontal sheet (`0°` tilt)**, **100% edge-to-edge canvas utilization** (`0-1mm` outer margin, thin crisp pure-black panel borders, ultra-narrow 2mm white gutters). ZERO page title, ZERO header banner, ZERO printed panel numbers, ZERO outside captions, ZERO outside vocabulary lists.\n" +
-    "   - **STRICT WESTERN LEFT-TO-RIGHT, TOP-TO-BOTTOM PANEL SEQUENCE (3 ROWS x 4 COLUMNS):**\n" +
-    "     * Row 1 (Left ➔ Right): Panel 1 ➔ Panel 2 ➔ Panel 3 ➔ Panel 4\n" +
-    "     * Row 2 (Left ➔ Right): Panel 5 ➔ Panel 6 ➔ Panel 7 ➔ Panel 8\n" +
-    "     * Row 3 (Left ➔ Right): Panel 9 ➔ Panel 10 ➔ Panel 11 ➔ Panel 12\n" +
-    "   - 100% faithful to the written story (NO invented events/characters, NO changed twists/chronology/ending):\n" +
-    "     * Panels 1–3: Chinese mythology/xianxia opening & hook\n" +
-    "     * Panel 4: " + STAGE5_BRAND.teacher + " meta-interruption\n" +
-    "     * Panels 5–9: Escalating story complications & sharp plot twists\n" +
-    "     * Panels 10–11: Reality-manipulation climax with " + STAGE5_BRAND.teacher + "\n" +
-    "     * Panel 12: Unresolved suspenseful cliffhanger ending\n" +
-    "2. **OVERSIZED SHONEN/XIANXIA MANGA CHARACTER ARTISTRY (HUGE, BOLD, FULL-PANEL PRESENCE — ZERO CHIBI):**\n" +
-    "   - **Fill Every Panel Strongly:** Draw characters, expressive close-up faces, heroic/dramatic poses, hands, flowing xianxia robes, and key story props **HUGE AND PROMINENT** filling the full visual height/width of each panel cleanly beneath/beside the speech balloons (NEVER tiny distant figures lost in blank space).\n" +
-    "   - **Master G-Pen & Maru-Pen Inking:** Bold variable outer contours paired with crisp delicate inner linework (intense anime eyes with sharp white catchlights, sculpted features, flowing silk folds, sashes, talismans, key props). **STRICTLY FORBIDDEN:** chibi proportions, simple stick doodles, flat uniform wire-lines.\n" +
-    "   - **MAIN CHARACTER:** Dominant foreground focus with glossy unified solid jet-black `#000000` hair with sharp pure-white geometric sheen streaks.\n" +
-    "   - **SECONDARY CHARACTERS:** Refined matching proportions rendered with slightly lighter pure-black linework so the main character immediately pops.\n" +
-    "3. **STARK 2-TONE PURE BLACK & PURE WHITE INK CONTRAST (WORD-FORM GOLD STANDARD — ZERO GRAY):**\n" +
-    "   - **ONLY PURE SOLID WHITE PAPER (#FFFFFF) + PURE JET-BLACK INK (#000000).** STRICTLY ZERO color (dragon, fire, magic aura, water, food = pure black & white ink ONLY), ZERO gray fills, ZERO gray washes, ZERO halftone/screentone, ZERO muddy dark background walls.\n" +
-    "   - **CLEAN PURE-WHITE BACKGROUND FOR EXTREME CONTRAST:** Keep panel backgrounds clean pure solid white `#FFFFFF` (at most 0–1 crisp minimal pure-black outline cue when strictly needed for story clarity) so the **HUGE pure-black-ink characters, props, and GIANT speech bubbles** pop with maximum photocopy-ready A4 contrast.\n" +
-    "4. **CONTINUITY & BRAND LOCK:**\n" +
-    "   - Identical character faces, hairstyles, costumes, proportions, and key props across all 12 panels.\n" +
-    "   - **\"" + STAGE5_BRAND.teacher.toUpperCase() + "\"** (slightly chubby, ALWAYS wearing glasses, refined expressive manga art — NOT cartoonish chibi) & **`" + STAGE5_BRAND.site + "`** appear **ONLY in Panels 4, 10, 11** — strictly NEVER in any other panel.\n" +
-    "5. **GIANT MAXIMUM-SIZE KEYWORD SPEECH BUBBLES & VISUAL DEMONSTRATION LOCK (CRITICAL):**\n" +
-    "   - Every panel MUST feature 2–3 exact UPPERCASE target keywords strictly from APPROVED PART 2 + PART 3 (exact source spelling/form — ZERO outside vocabulary, ZERO synonyms, ZERO paraphrases, ZERO conjugations/derivatives).\n" +
-    "   - ALL 3 conditions mandatory for EVERY keyword: (a) printed in **COLOSSAL, EXTRA-BOLD, MAXIMUM-LEGIBILITY ALL-CAPS PURE-BLACK LETTERING** strictly inside a crisp pure-white speech/thought balloon with bold black outline (MAX **3–4 WORDS PER BALLOON** so letters stay HUGE on printed A4; split into 2–3 large natural bubbles per panel), (b) naturally spoken/thought by a character, AND (c) **THE SAME PANEL VISUALLY DEMONSTRATES THAT EXACT KEYWORD** through oversized character action, object, reaction, or situation.\n" +
-    "   - STRICTLY ZERO floating keyword labels, ZERO detached captions, ZERO vocabulary lists under/around panels.\n" +
-    "6. **ULTRA-DEEP OUTPUT STRUCTURE (MANGAKA PRODUCTION BIBLE — MAXIMUM VISUAL PRECISION, ZERO LAZY SUMMARIES):**\n" +
-    "   - **[SECTION A — MASTER CANVAS, 3x4 GRID & STARK 2-TONE INKING SPEC]:** Full ISO A4 Landscape (`297mm x 210mm`, `1.414:1`, `0°` upright flat 2D, `0-1mm` outer bleed, crisp pure-black `1.5pt` borders, tight `2mm` gutters, Row 1: P1–P4 | Row 2: P5–P8 | Row 3: P9–P12 reading strictly Left-to-Right), pure `#000000` G-pen/Maru-pen ink on `#FFFFFF` white paper ONLY (ZERO gray wash/screentone/color).\n" +
-    "   - **[SECTION B — LOCKED CHARACTER & SIGNATURE PROP CONTINUITY BIBLE]:** Lock EXACT visual identity for EVERY recurring character across all 12 panels: (1) Protagonist (exact age, hairstyle silhouette, jet-black `#000000` hair with sharp white geometric sheen, eyes, layered xianxia robe pattern, collar/sash emblem, signature artifact); (2) Companion / Antagonist (distinct silhouette & lighter pure-black linework so protagonist pops); (3) **MR. TIEN** (slightly chubby, ALWAYS wearing crisp glasses catching a sharp white anime glint, smart polo/jacket, warm witty expression, holding pointer/pen — strictly appearing ONLY in Panels 4, 10, 11 with `BaiGiaiDenRoi.com`).\n" +
-    "   - **[SECTION C — ULTRA-DETAILED PANEL-BY-PANEL DIRECTOR SCRIPT (PANELS 1 TO 12)]:** For **EVERY SINGLE PANEL from Panel 1 to Panel 12** (NEVER merge or abbreviate any panel!), explicitly write ALL 6 concrete production layers:\n" +
-    "     * `1. Camera & Framing:` Exact shot type & angle (extreme close-up / dynamic low-angle / Dutch tilt / over-the-shoulder / dramatic two-shot) filling 100% of the panel.\n" +
-    "     * `2. Character Pose, Expression & Props:` Specific hand gestures, eye/mouth manga expression, flowing silk sleeves/sash motion, and oversized story props matching Section B.\n" +
-    "     * `3. Visual Proof of Keywords:` Explicitly describe HOW the drawn physical action, object, or reaction inside THIS panel visually demonstrates EVERY target UPPERCASE keyword.\n" +
-    "     * `4. Giant Speech / Thought Balloons (Reading Order Left➔Right, Top➔Bottom):` Exact balloon position, tail direction pointing to speaker, and COLOSSAL extra-bold text (<=3–4 words per balloon, 2–3 balloons/panel, EXACT UPPERCASE P2+P3 keywords from the inventory — ZERO outside/conjugated forms).\n" +
-    "     * `5. Pure B&W Inking & Manga SFX:` Thick G-pen contours, solid `#000000` hair/shadow accents, crisp radial speed lines / impact bursts / qi swirl lines (strictly pure black & white ONLY).\n" +
-    "     * `6. Background:` Clean pure `#FFFFFF` white background (at most 1 crisp minimal pure-black spatial line cue).\n" +
-    "   - **[SECTION D — FINAL 12-PANEL QA LOCK]:** Confirm exact 3x4 grid, zero panel numbers/headers, zero gray/color, Mr. Tien + `BaiGiaiDenRoi.com` ONLY in Panels 4/10/11, and 100% exact spelling of every UPPERCASE keyword.\n" +
+    "TASK: Convert the EXACT written story below into **ONE COMPLETE, PUBLICATION-GRADE, PANEL-BY-PANEL (PANELS 1 TO 12) ENGLISH MANGA IMAGE-GENERATION PROMPT** on a **FULL ISO A4 LANDSCAPE (297mm x 210mm, exact 1.414:1)** sheet using our **CLEAN HIGH-KEY XIANXIA ACTION MANGA** style:\n" +
+    "1. **FULL-A4 EDGE-TO-EDGE 3x4 GRID (STRICT WESTERN LEFT-TO-RIGHT):**\n" +
+    "   - Full ISO A4 Landscape (`297mm x 210mm`, `1.414:1`), flat 2D straight-on (`0°`), `0-1mm` outer bleed, crisp `1.2pt` pure-black panel borders, tight `2mm` pure-white gutters. ZERO page title, ZERO header banner, ZERO printed panel numbers, ZERO outside captions.\n" +
+    "   - Row 1: P1➔P2➔P3➔P4 | Row 2: P5➔P6➔P7➔P8 | Row 3: P9➔P10➔P11➔P12.\n" +
+    "   - Story fidelity: Panels 1-3 opening & hook | Panel 4 MR. TIEN meta-interruption | Panels 5-9 escalating action & plot twists | Panels 10-11 MR. TIEN climax intervention | Panel 12 suspenseful cliffhanger.\n" +
+    "2. **MATURE SHONEN/MANHUA ACTION PROPORTIONS (1:6 - 1:6.5 — ZERO CHIBI / ZERO KID LOOK):**\n" +
+    "   - Draw protagonists, elders, and rivals with **mature 1:6 to 1:6.5 anime/manhua proportions**, sharp expressive features, heroic dynamic action poses, flowing xianxia robes, and cinematic camera angles (low-angle, Dutch tilt, dynamic foreshortening, close-up tension). STRICTLY FORBIDDEN: chibi big-head proportions, childish doodles, static straight-on eye-level poses.\n" +
+    "   - **MR. TIEN** (slightly chubby charismatic mentor wearing square glasses with sharp white anime glint, holding wooden pointer/chalkboard/megaphone stamped `BAIGIAIDENROI.COM`) appears **STRICTLY ONLY in Panels 4, 10, 11** — NEVER in any other panel.\n" +
+    "3. **HIGH-KEY 70/30 BRIGHT CLEAN BACKGROUND & STRICT 1-BIT PURE B&W (ZERO COLOR TINT / NOT DARK!):**\n" +
+    "   - Keep **65-75% of every panel clean pure white (#FFFFFF)**! Draw backgrounds with ONLY **1-3 minimalist fine black spatial lines** (a single curved pagoda roof, two clean cloud arcs, one horizon stroke) — STRICTLY FORBIDDEN: dark night skies, dense forests, heavy brick walls, dark solid-black background fills.\n" +
+    "   - **AIRY FINE-TO-MEDIUM INKING (`0.4pt-0.9pt` G-pen & Maru-pen):** Crisp variable action contours; render dark hair with lively white highlight strands instead of solid black blobs.\n" +
+    "   - **ZERO COLOR-TRIGGER BAN:** NEVER write `hologram`, `neon`, `glow`, `laser`, `gold`, `magic light`, or `digital screen` anywhere in the prompt (use `plain white paper scroll`, `white chalkboard`, `crisp black-line diagram`) so ZERO blue/cyan/yellow/gold tint EVER leaks! STRICTLY 1-bit `#000000` & `#FFFFFF` ONLY, ZERO gray wash, ZERO screentone.\n" +
+    "   - Include energetic **white-filled black-outlined hand-drawn comic SFX** (`SWOOSH!`, `BOOM!`, `ZAP!`, `CLANG!`, `CRASH!`) for comic punch without darkening the page.\n" +
+    "4. **ZERO-REPEAT 2-3 KEYWORDS PER PANEL + STRICT NATURAL ENGLISH CONJUGATION & GRAMMAR LOCK (CRITICAL):**\n" +
+    "   - You MUST use **100% OF THE PRE-ALLOCATED UNIQUE KEYWORDS** below across Panels 1–12 (2–3 per panel, **0% DUPLICATES** across all 12 panels).\n" +
+    "   - **MANDATORY GRAMMAR, TENSE, SUBJECT-VERB AGREEMENT & ARTICLE CONJUGATION LOCK (ZERO BROKEN ENGLISH!):** NEVER paste raw dictionary headwords uninflected into speech balloons! You MUST conjugate `BE` (`AM/IS/ARE/WAS/WERE`), conjugate verbs for proper tense/subject, add natural articles/possessives (`A/AN/THE/MY/THIS`), AND **STRIP ALL `*` ASTERISKS** inside speech balloons:\n" +
+    "     * `✗ YOU BE DEPENDENT ON* IT!` ➔ `✓ YOU ARE DEPENDENT ON IT!`\n" +
+    "     * `✗ SAVE THIS DYE FABRIC*!` ➔ `✓ WE DYE THIS FABRIC!`\n" +
+    "     * `✗ ADOPT LIFESTYLE* TODAY!` ➔ `✓ ADOPT A NEW LIFESTYLE!`\n" +
+    "     * `✗ I KEEP PROMISE*!` ➔ `✓ I KEEP MY PROMISE!`\n" +
+    "     * `✗ TURN OUT TO FAIL?!` ➔ `✓ IT TURNED OUT TO FAIL?!`\n" +
+    "   - Every conjugated keyword sits naturally inside a crisp pure-white rounded speech/thought balloon (2–3 bubbles/panel, max 4–6 words/bubble, **COLOSSAL EXTRA-BOLD ALL-CAPS `#000000`**, pointer tail to speaker, ZERO `*` marks) AND is visually proven by the character's action/props inside that exact panel.\n" +
+    "5. **OUTPUT STRUCTURE (MANGAKA PRODUCTION BIBLE):**\n" +
+    "   - `[SECTION A — MASTER CANVAS, 3x4 GRID & HIGH-KEY 1-BIT INKING SPEC]`\n" +
+    "   - `[SECTION B — LOCKED CHARACTER & PROP CONTINUITY BIBLE (1:6.5 PROPORTIONS)]`\n" +
+    "   - `[SECTION C — PANEL-BY-PANEL DIRECTOR SCRIPT (PANELS 1 TO 12)]`: For EVERY panel write Camera & Framing, Action & Visual Proof, Dialogue Balloons (using ALL locked unique keywords for that panel), and Airy Inking & White-Filled SFX.\n" +
+    "   - `[SECTION D — FINAL 12-PANEL QA LOCK]`\n" +
     "NO intro/outro chatter. Start directly with exact heading:\n### PART 10C — 12-PANEL COMIC IMAGE PROMPT\n\n" +
-    "=== WRITTEN STORY (PART 8A) ===\n" + String(part8AText || "").slice(0, 14000) +
-    "\n\n=== APPROVED P2 + P3 EXACT KEYWORDS ===\n" + p23Inv;
+    "=== PRE-ALLOCATED UNIQUE KEYWORDS PER PANEL (MUST USE 100%, ZERO REPEATS) ===\n" + panelAllocation +
+    "\n\n=== WRITTEN STORY (PART 8A) ===\n" + String(part8AText || "").slice(0, 12000);
 }
 function buildStage5SuperPrompt_(partNum, ctx) {
   var globalRule =
     "GLOBAL ROLE=Linguistics+ELT+Grammar+HSG+Data Expert. GRADE=" + ctx.gradeCode + " — " + ctx.unitName + " (" + ctx.targetCeiling + ").\n" +
     "BRAND=" + STAGE5_BRAND.site + " | TEACHER=" + STAGE5_BRAND.teacher + " | XƯNG HÔ BẮT BUỘC: luôn xưng \"" + STAGE5_BRAND.selfPronoun + "\", LUÔN gọi \"" + STAGE5_BRAND.studentPronoun + "\" (TUYỆT ĐỐI CẤM dùng \"em / các em / bạn lẻ / mình / tôi\").\n" +
     "NO INTRO/OUTRO CHATTER. NO INVENTION. PRESERVE EXACT MUST (*). NEVER USE HTML/LATEX/$.\n" +
+    "LUẬT CÂU VÍ DỤ SIÊU NGẮN (BẮT BUỘC CHO P1-P5): Mọi câu ví dụ tiếng Anh BẮT BUỘC **TỐI ĐA 8 TỪ (<=8 words)**, chỉ dùng từ vựng xung quanh thật ĐƠN GIẢN (A1-A2) để học sinh liếc 1 giây hiểu ngay nghĩa KEYWORD (VD: `Make a wise CHOICE today.` — CẤM câu dài 10-15 từ hay từ phụ học thuật khó!).\n" +
     (ctx.strictOriginal && [7, 8, 10].indexOf(partNum) !== -1
       ? "ORIGINALITY & ANTI-COPYRIGHT LOCK (MANDATORY): Use reference documents ONLY to extract target vocabulary, grammar points, and phonetic sounds. Author 100% BRAND-NEW original sentences, contexts, questions, and passages — NEVER copy verbatim questions/passages from reference exams or mention third-party source names/watermarks.\n\n"
       : "\n");
@@ -4609,137 +4095,147 @@ function buildStage5SuperPrompt_(partNum, ctx) {
     return globalRule +
       "NHIỆM VỤ: Xuất **PART 1 — WORD FORM (TỪ LOẠI)** — CHỈ XUẤT 1 DÒNG QUY TẮC + 1 BẢNG MARKDOWN ĐÚNG 8 CỘT (KHÔNG BÀI TẬP).\n" +
       "QUY TẮC CỨNG:\n" +
-      "- Dòng mở đầu: `• Quy tắc biên soạn: Bao gồm ĐỦ 100% tất cả họ từ gốc (ROOTS) đã phê duyệt ở 1B (KHÔNG cắt bớt bất kỳ gốc nào). Các từ phái sinh để trống ô No. và không gắn dấu *. Mọi ví dụ ngắn gọn (≤8 từ), chuẩn ngữ pháp, kèm IPA và [VN].`\n" +
+      "- Dòng mở đầu: `• Quy tắc biên soạn: Bao gồm ĐỦ 100% tất cả họ từ gốc đã phê duyệt. Các từ phát sinh viết IN HOA, để trống ô No. và không gắn dấu *. Mọi ví dụ siêu ngắn (<=8 từ, từ xung quanh đơn giản A1-A2), kèm IPA và [VN].`\n" +
       "- Bảng đúng 8 cột: `| No. | Từ vựng | Từ loại | IPA | Nghĩa tiếng Việt | ĐỒNG NGHĨA | TỪ TRÁI NGHĨA | Ví dụ |`\n" +
-      "- Từ gốc: đánh `No.` (1, 2, 3...), viết **IN HOA**, giữ nguyên `*` nếu là MUST. Loại họ từ tầm thường chỉ đổi từ loại giống hệt chính tả (VD: BEEF n → BEEF v).\n" +
-      "- Từ phái sinh ngay bên dưới từ gốc: CHỈ GỒM các từ CÙNG GỐC HÌNH THÁI trực tiếp (CẤM đưa từ đồng nghĩa khác gốc như ASTOUND vào cột Từ vựng), **để trống ô `No.`**, viết **IN HOA**, **KHÔNG gắn `*`**.\n" +
-      "- BẮT BUỘC hiển thị ĐẦY ĐỦ các từ loại (N, V, ADJ, ADV) VÀ các từ trái nghĩa/phủ định gắn tiền tố (PREFIX: un-, in-, im-, ir-, il-, dis-, mis-, non-...) nếu là từ THÔNG DỤNG, PHỔ BIẾN trong chương trình thi/HSG. TUYỆT ĐỐI KHÔNG liệt kê dạng từ loại hoặc từ trái nghĩa tiền tố hiếm gặp, ít dùng hoặc không tự nhiên.\n" +
-      "- Cột Nghĩa tiếng Việt ghi `[C/U]` khi là danh từ. Cột ĐỒNG NGHĨA / TỪ TRÁI NGHĨA viết `sentence case`, ≥2 từ tự nhiên đúng ngữ cảnh (nếu không có thì để TRỐNG — cấm ghi `—` hay `none`).\n" +
-      "- Cột Ví dụ: ≤8 từ, đủ S+V, tự nhiên, từ khóa IN HOA, kèm `[Dịch tiếng Việt]`.\n\n" +
+      "- Từ gốc: đánh `No.` (1, 2, 3...), viết **IN HOA**, giữ nguyên `*` nếu là MUST. Loại họ từ tầm thường chỉ đổi từ loại giống hệt chính tả.\n" +
+      "- Từ phát sinh ngay bên dưới từ gốc: CHỈ GỒM các từ CÙNG GỐC HÌNH THÁI trực tiếp, **để trống ô `No.`**, viết **IN HOA 100%**, **KHÔNG gắn `*`**.\n" +
+      "- BẮT BUỘC hiển thị đầy đủ các từ loại thông dụng (N, V, ADJ, ADV) và trái nghĩa tiền tố phổ biến (un-/in-/im-/dis-...). Không in đậm `**` trong ô bảng.\n" +
+      "- Cột Nghĩa tiếng Việt ghi `[C/U]` khi là danh từ. Cột ĐỒNG NGHĨA / TỪ TRÁI NGHĨA viết `sentence case`, >=2 từ tự nhiên (không có để TRỐNG — cấm `—`).\n" +
+      "- Cột Ví dụ: **<=8 từ**, đơn giản dễ hiểu, đủ S+V, từ khóa IN HOA, kèm `[Dịch tiếng Việt]`.\n\n" +
       "=== NGUỒN WORD FORM ĐÃ KHÓA (1B) ===\n" + ctx.lockedWf;
   }
   if (partNum === 2) {
     return globalRule +
       "NHIỆM VỤ: Xuất **PART 2 — PREPOSITIONS & PHRASAL VERBS** gồm ĐÚNG 2 BẢNG MARKDOWN:\n" +
-      "### A. PREPOSITIONS (GIỚI TỪ — 10 CỤM CHUẨN)\n" +
+      "### A. PREPOSITIONS\n" +
       "| No. | Giới từ | Cụm từ | IPA | Nghĩa tiếng Việt | ĐỒNG NGHĨA | TỪ TRÁI NGHĨA | Ví dụ |\n" +
-      "### B. PHRASAL VERBS (CỤM ĐỘNG TỪ — 10 CỤM CHUẨN THỰC SỰ)\n" +
+      "### B. PHRASAL VERBS\n" +
       "| No. | Cụm từ | IPA | Nghĩa tiếng Việt | ĐỒNG NGHĨA | TỪ TRÁI NGHĨA | Ví dụ |\n" +
       "QUY TẮC CỨNG:\n" +
-      "- Bắt buộc dùng 100% nguồn 1B đã phê duyệt. B chỉ gồm **TRUE PHRASAL VERBS** (loại bỏ `go blank`, `go snorkeling`).\n" +
+      "- Dùng 100% nguồn 1B đã phê duyệt. Không in đậm `**` trong ô bảng.\n" +
       "- Cột `Giới từ` ở 2A viết chữ thường (`for`, `with`, `in`, `of`...).\n" +
-      "- Trong `Cụm từ` và `Ví dụ`: CHỈ viết **IN HOA DUY NHẤT giới từ / tiểu từ mục tiêu** (kể cả khi giới từ đứng đầu cụm: `AT an early age`, `AT the opening ceremony`, `BY chance`, `IN general`, `ON purpose`, `prepare FOR`, `rich IN`, `heat UP`, `clean UP`), viết thường 100% các từ còn lại trong cụm (CẤM viết `at AN EARLY AGE`, `by CHANCE`); giữ `*` nếu là MUST.\n" +
-      "- `ĐỒNG NGHĨA / TỪ TRÁI NGHĨA`: `sentence case`, ≥2 từ chuẩn khớp **TOÀN BỘ CỤM**, không có thì để TRỐNG (không ghi `—`).\n" +
-      "- Ví dụ ngắn, tự nhiên, chuẩn ngữ pháp, kèm `[Dịch tiếng Việt]`.\n\n" +
+      "- Trong `Cụm từ` và `Ví dụ`: CHỈ viết **IN HOA DUY NHẤT giới từ / tiểu từ mục tiêu** (VD: `AT an early age`, `BE based ON`, `BE dependent ON*`, `pass down THROUGH`, `stay away FROM`), viết thường các từ khác trong cụm; giữ `*` nếu là MUST.\n" +
+      "- `ĐỒNG NGHĨA / TỪ TRÁI NGHĨA`: `sentence case`, >=2 từ chuẩn khớp toàn cụm, không có để TRỐNG.\n" +
+      "- Ví dụ **<=8 từ**, đơn giản dễ hiểu, kèm `[Dịch tiếng Việt]`.\n\n" +
       "=== NGUỒN PREP & PHRASAL VERBS ĐÃ KHÓA (1B) ===\n" + ctx.lockedPrep;
   }
   if (partNum === 3) {
     return globalRule +
-      "NHIỆM VỤ: Xuất **PART 3 — VOCABULARY (TỪ VỰNG CHỦ ĐỀ)** — 1 dòng quy tắc + 1 BẢNG MARKDOWN 7 CỘT (chia tối đa 3 Chủ đề):\n" +
+      "NHIỆM VỤ: Xuất **PART 3 — VOCABULARY (TỪ VỰNG CHỦ ĐỀ)** — 1 dòng quy tắc + 1 BẢNG MARKDOWN 7 CỘT (chia ĐÚNG 3 Chủ đề):\n" +
       "| No. | Cụm từ (KW) | IPA | Tiếng Việt | ĐỒNG NGHĨA | TỪ TRÁI NGHĨA | Ví dụ |\n" +
       "QUY TẮC CỨNG:\n" +
-      "- Mở đầu mỗi nhóm chủ đề bằng 1 dòng riêng trong bảng: `| **Chủ đề 1: [Tên chủ đề]** | | | | | | |` (tối đa 3 chủ đề, dùng 100% từ đã khóa ở 1B, mục tiêu 30 từ nếu đủ).\n" +
-      "- `Cụm từ (KW)`: **IN HOA**, giữ nguyên `*` cho MUST.\n" +
-      "- `ĐỒNG NGHĨA / TỪ TRÁI NGHĨA`: `sentence case`, ≥2 từ chuẩn khớp nghĩa **toàn bộ collocation/ngữ cảnh**, không có để TRỐNG.\n" +
-      "- `Ví dụ`: chữ cái đầu viết hoa + từ khóa **IN HOA** (giữ `*` nếu MUST), ngắn tự nhiên, kèm `[Dịch tiếng Việt]`.\n\n" +
+      "- Mở đầu mỗi nhóm chủ đề bằng 1 dòng riêng: `| **Chủ đề 1: [Tên chủ đề]** | | | | | | |` (dùng 100% từ đã khóa ở 1B).\n" +
+      "- `Cụm từ (KW)`: **IN HOA 100%**, giữ `*` cho MUST. Không in đậm `**` trong ô dữ liệu.\n" +
+      "- `ĐỒNG NGHĨA / TỪ TRÁI NGHĨA`: `sentence case`, >=2 từ chuẩn khớp ngữ cảnh, không có để TRỐNG.\n" +
+      "- `Ví dụ`: **<=8 từ**, dùng từ đơn giản A1-A2 quanh từ khóa IN HOA, kèm `[Dịch tiếng Việt]`.\n\n" +
       "=== NGUỒN VOCABULARY ĐÃ KHÓA (1B) ===\n" + ctx.lockedVoc;
   }
   if (partNum === 4) {
     return globalRule +
-      "NHIỆM VỤ: Xuất **PART 4 — MINDMAP TREE: VERSION A (BẢN GIÁO VIÊN — FULL)** ánh xạ CHÍNH XÁC 100% dữ liệu từ các phần thực sự có bên dưới (KHÔNG thiếu, KHÔNG trùng, KHÔNG bịa, KHÔNG gộp họ).\n" +
-      "**LUẬT ĐƠN CHUYÊN ĐỀ:** CHỈ vẽ cây cho ĐÚNG (các) phần có mặt trong dữ liệu bên dưới (VD: nếu dữ liệu chỉ có PART 1 WORD FORM thì CHỈ vẽ `I. WORD FORM`, TUYỆT ĐỐI KHÔNG tự bịa `II. PREPOSITIONS` hay `III. VOCABULARY`!).\n" +
-      "**KHUÔN HÌNH NHÁNH CÂY TRỤC DỌC CHUẨN (GIỮ NGUYÊN 100% NỘI DUNG — ĐỒNG BỘ 1 TRỤC DỌC CHÍNH BÊN TRÁI `├──` / `└──` + NHÁNH CON `│   ├──` / `│   └──`):**\n" +
-      "- KHÔNG dùng tab, KHÔNG dùng `+--`. Giữ nguyên đầy đủ nội dung (POS, /IPA/, Nghĩa tiếng Việt, `→` Ví dụ và dòng phụ `└─S: ... | A: ...`; nếu không có Trái nghĩa thì CHỈ ghi `└─S: ...`, CẤM ghi `| A:` hay `A: —`).\n" +
-      "1. `I. WORD FORM` — Mọi từ gốc treo trên trục dọc chính bằng `├── **ROOT**` (từ gốc cuối cùng dùng `└── **ROOT**`), các từ phái sinh thụt vào `│   ├── ` (và `│   └── ` cho phái sinh cuối của gốc đó; với gốc cuối dùng `    ├── ` và `    └── `):\n" +
+      "NHIỆM VỤ: Xuất **PART 4 — MINDMAP TREE: BẢN GIÁO VIÊN (FULL)** ánh xạ CHÍNH XÁC 100% dữ liệu từ P1-P3 bên dưới (KHÔNG thiếu, KHÔNG trùng, KHÔNG bịa).\n" +
+      "**KHUÔN HÌNH NHÁNH CÂY SIÊU GỌN TIẾT KIỆM GIẤY (BẮT BUỘC TUYỆT ĐỐI):**\n" +
+      "- Dùng nhánh ngắn **`├ `** và **`└ `** (TUYỆT ĐỐI KHÔNG dùng `├── ` hay `└── ` dài tốn giấy!), thụt lề hẹp (`│ ├ `, `│ └ `). KHÔNG dùng tab.\n" +
+      "- Mọi câu ví dụ tiếng Anh **TỐI ĐA 8 TỪ (<=8 words)**, thật đơn giản dễ hiểu để học sinh hiểu ngay KEYWORD.\n" +
+      "- Dòng phụ `└ S: ... | A: ...`: nếu KHÔNG có Trái nghĩa thì CHỈ ghi `└ S: ...`, TUYỆT ĐỐI KHÔNG ghi `| A:` hay `A: —`.\n" +
+      "1. `I. WORD FORM` — Từ gốc viết **IN HOA + IN ĐẬM** (`├ **CHOOSE**`, gốc cuối `└ **VARY**`). TẤT CẢ các **TỪ PHÁT SINH CŨNG PHẢI VIẾT IN HOA 100%** (`CHOOSE`, `CHOICE`, `CHOOSY`, `CHOSEN` — CẤM viết thường từ phát sinh!):\n" +
       "```text\n" +
       "I. WORD FORM\n" +
-      "├── **BASE**\n" +
-      "│   ├── base (v) /beɪs/ - dựa vào, đặt căn cứ → They BASE decisions on facts.\n" +
-      "│   │   └─S: found, establish | A: demolish\n" +
-      "│   └── basic (adj) /ˈbeɪsɪk/ - cơ bản → They learn BASIC skills.\n" +
-      "│       └─S: fundamental, essential | A: advanced\n" +
-      "└── **BEHAVE**\n" +
-      "    ├── behave (v) /bɪˈheɪv/ - cư xử → Children should BEHAVE very well.\n" +
-      "    │   └─S: act, conduct\n" +
-      "    └── behaviour (n) /bɪˈheɪvjə(r)/ - hành vi, cách ứng xử → Her BEHAVIOUR was quite strange.\n" +
-      "        └─S: conduct, manner\n" +
+      "├ **CHOOSE**\n" +
+      "│ ├ CHOOSE (v) /tʃuːz/ - lựa chọn → Hard to CHOOSE right now.\n" +
+      "│ │ └ S: select, pick | A: reject, refuse\n" +
+      "│ ├ CHOICE (n) /tʃɔɪs/ - sự lựa chọn → Make a wise CHOICE today.\n" +
+      "│ │ └ S: option, selection\n" +
+      "│ └ CHOSEN (adj) /ˈtʃəʊzn/ - được chọn → He is the CHOSEN leader.\n" +
+      "│   └ S: selected, picked\n" +
+      "└ **VARY**\n" +
+      "  ├ VARY (v) /ˈveəri/ - thay đổi → Prices VARY by season.\n" +
+      "  │ └ S: change, differ\n" +
+      "  └ VARIOUS (adj) /ˈveəriəs/ - đa dạng → We try VARIOUS foods.\n" +
+      "    └ S: diverse, different\n" +
       "```\n" +
-      "2. `II. PREPOSITIONS` — Gom các cụm giới từ theo từng nhóm giới từ `├── **[IN]**`, `├── **[TO]**`, `├── **[FOR]**`, `├── **[FROM]**`, `├── **[OF]**`, `├── **[ON]**`, `├── **[WITH]**`... và nhóm `└── **[PHRASAL VERBS]**` treo trên cùng trục dọc chính, các cụm con nằm ở `│   ├── ` / `│   └── ` (giữ nguyên đầy đủ IPA + Nghĩa VN + `→` Ví dụ + dòng `└─S: ... | A: ...`):\n" +
+      "2. `II. PREPOSITIONS` — Nhóm giới từ `[IN]`, `[TO]`, `[FOR]`, `[ON]`, `[WITH]`, `[PHRASAL VERBS]` đặt **SÁT LỀ TRÁI (KHÔNG CÓ TRỤC CÂY BÊN TRÁI)** và IN ĐẬM (`**[IN]**`), các cụm con thụt 1 nhánh `├ ` / `└ ` (chỉ viết IN HOA giới từ/tiểu từ mục tiêu, ví dụ <=8 từ):\n" +
       "```text\n" +
       "II. PREPOSITIONS\n" +
-      "├── **[IN]**\n" +
-      "│   ├── take part IN /teɪk pɑːt ɪn/ - tham gia vào → They TAKE PART IN the festival.\n" +
-      "│   │   └─S: participate in, join\n" +
-      "│   └── take pride IN /teɪk praɪd ɪn/ - tự hào về → We TAKE PRIDE IN our heritage.\n" +
-      "│       └─S: be proud of | A: be ashamed of\n" +
-      "└── **[PHRASAL VERBS]**\n" +
-      "    └── pass DOWN /pɑːs daʊn/ - truyền lại → Artisans PASS DOWN traditional skills.\n" +
-      "        └─S: hand down\n" +
+      "**[IN]**\n" +
+      "├ take part IN /teɪk pɑːt ɪn/ - tham gia → We TAKE PART IN games.\n" +
+      "│ └ S: join, participate in\n" +
+      "└ believe IN /bɪˈliːv ɪn/ - tin vào → I BELIEVE IN you.\n" +
+      "  └ S: trust | A: doubt\n" +
       "```\n" +
-      "3. `III. VOCABULARY` — Từng chủ đề treo trên trục dọc chính bằng `├── **[CHỦ ĐỀ 1: TÊN CHỦ ĐỀ]**` (chủ đề cuối dùng `└── **[CHỦ ĐỀ 3: ...]**`), các từ vựng con nằm ở `│   ├── ` / `│   └── ` kèm dòng `└─S: ... | A: ...` đầy đủ.\n\n" +
+      "3. `III. VOCABULARY` — Tiêu đề từng Chủ đề đặt **SÁT HOÀN TOÀN LỀ TRÁI, MẤT HẲN TRỤC CÂY BÊN TRÁI** (`**[CHỦ ĐỀ 1: LỐI SỐNG & GIA ĐÌNH]**`), TẤT CẢ cụm từ khóa Vocab viết **IN HOA 100%**, thụt 1 nhánh `├ ` / `└ ` duy nhất (ví dụ <=8 từ đơn giản):\n" +
+      "```text\n" +
+      "III. VOCABULARY\n" +
+      "**[CHỦ ĐỀ 1: LỐI SỐNG & GIA ĐÌNH]**\n" +
+      "├ ADOPT A LIFESTYLE* /əˈdɒpt ə ˈlaɪfstaɪl/ - theo đuổi lối sống → They ADOPT A LIFESTYLE of daily walks.\n" +
+      "│ └ S: follow a way of life\n" +
+      "└ EXTENDED FAMILY* /ɪkˈstendɪd ˈfæməli/ - đại gia đình → I live in an EXTENDED FAMILY.\n" +
+      "  └ S: multi-generational family | A: nuclear family\n" +
+      "```\n\n" +
       "=== DỮ LIỆU ĐÃ PHÊ DUYỆT P1–P3 ===\n" + ctx.p123Combined;
   }
   if (partNum === 5) {
     var wfHsRule = ctx.isWfOnlyTree
-      ? "- `I. WORD FORM` (CHẾ ĐỘ CHUYÊN ĐỀ WORD FORM RIÊNG — BẢN HỌC SINH TỰ KIỂM TRA): **ZERO TIẾNG VIỆT**. Giữ nguyên trục nhánh `├── **ROOT**` + `│   ├── ` + POS + /IPA/ + Ví dụ tiếng Anh + dòng `└─S:/A:`, thay toàn bộ nghĩa tiếng Việt bằng `=> _________` ở cuối dòng L1!\n"
-      : "- `I. WORD FORM`: **GIỮ NGUYÊN FULL 100% GIỐNG HỆT VERSION A** (giữ nguyên trục nhánh `├── **ROOT**` / `│   ├── `, KHÔNG che nghĩa tiếng Việt, giữ đầy đủ POS/IPA/Nghĩa/Ví dụ/S-A).\n";
+      ? "- `I. WORD FORM` (BẢN HỌC SINH TỰ KIỂM TRA): **ZERO TIẾNG VIỆT**. Giữ nguyên khuôn nhánh gọn `├ **ROOT**` + `│ ├ WORD_ALLCAPS (pos) /IPA/ → Ví dụ <=8 từ. => _________` + dòng `└ S:/A:`.\n"
+      : "- `I. WORD FORM`: **GIỮ NGUYÊN FULL 100% GIỐNG HỆT BẢN GIÁO VIÊN** (khuôn `├ **ROOT**`, TỪ PHÁT SINH VIẾT HOA 100%, giữ đầy đủ nghĩa tiếng Việt + ví dụ <=8 từ + S/A).\n";
     return globalRule +
-      "NHIỆM VỤ: Xuất **PART 5 — MINDMAP TREE: VERSION B (HỌC SINH TỰ KIỂM TRA - HS)** ánh xạ 100% từ VERSION A bên dưới — **GIỮ Y HỆT HÌNH NHÁNH CÂY TRỤC DỌC CỦA VERSION A (`├── **GROUP**` / `│   ├── ` / `│   └── ` / `│   │   └─S:...`)** (CHỈ vẽ đúng phần có dữ liệu, KHÔNG tự bịa phần trống) theo ĐÚNG SPECIAL HS RULES:\n" +
+      "NHIỆM VỤ: Xuất **PART 5 — MINDMAP TREE: BẢN HỌC SINH** ánh xạ 100% từ PART 4 bên dưới — **GIỮ Y HỆT KHUÔN NHÁNH SIÊU GỌN (`├ ` / `└ `), TỪ PHÁT SINH & VOCAB VIẾT IN HOA 100%, `[CHỦ ĐỀ ...]` & `[IN]` SÁT LỀ TRÁI MẤT TRỤC CÂY BÊN TRÁI**:\n" +
       wfHsRule +
-      "- `II. PREPOSITIONS`: **ZERO TIẾNG VIỆT**. Giữ nguyên các nhóm `├── **[IN]**`, `├── **[TO]**`..., `└── **[PHRASAL VERBS]**` + cụm từ + /IPA/ + `→` Ví dụ tiếng Anh + dòng `└─S:/A:`. Thay hoàn toàn nghĩa tiếng Việt bằng `=> _________` ở CUỐI DÒNG L1 (VD: `│   ├── take part IN /teɪk pɑːt ɪn/ → They TAKE PART IN the festival. => _________`).\n" +
-      "- `III. VOCABULARY`: **ZERO TIẾNG VIỆT**. Giữ nguyên nhóm `├── **[CHỦ ĐỀ 1: ...]**` + từ khóa + /IPA/ + `→` Ví dụ tiếng Anh + dòng `└─S:/A:`. Thay hoàn toàn nghĩa tiếng Việt bằng `=> _________` ở CUỐI DÒNG L1.\n" +
-      "- Tuyệt đối KHÔNG dùng dấu gạch dài `--------`, chỉ dùng đúng `=> _________`. KHÔNG hiện `A: —`. Đặt trong khối ```text.\n\n" +
-      "=== NGUỒN VERSION A / PARTS 1–3 ===\n" + (ctx.part4Text || ctx.p123Combined);
+      "- `II. PREPOSITIONS`: **ZERO TIẾNG VIỆT**. Nhóm `**[IN]**`, `**[TO]**`... sát lề trái, cụm con dùng `├ ` / `└ `, thay hoàn toàn nghĩa tiếng Việt bằng `=> _________` ở CUỐI DÒNG L1 (VD: `├ take part IN /teɪk pɑːt ɪn/ → We TAKE PART IN games. => _________`).\n" +
+      "- `III. VOCABULARY`: **ZERO TIẾNG VIỆT**. Tiêu đề `**[CHỦ ĐỀ 1: ...]**` **SÁT HOÀN TOÀN LỀ TRÁI (KHÔNG CÓ CÀNH CÂY BÊN TRÁI)**, cụm từ khóa **VIẾT IN HOA 100%**, thay hoàn toàn nghĩa tiếng Việt bằng `=> _________` ở CUỐI DÒNG L1 (VD: `├ ADOPT A LIFESTYLE* /əˈdɒpt ə ˈlaɪfstaɪl/ → They ADOPT A LIFESTYLE of daily walks. => _________`).\n" +
+      "- MỌI ví dụ **<=8 từ**, đơn giản dễ hiểu. KHÔNG dùng `--------`, KHÔNG hiện `A: —`. Đặt trong khối ```text.\n\n" +
+      "=== NGUỒN PART 4 / PARTS 1–3 ===\n" + (ctx.part4Text || ctx.p123Combined);
   }
   if (partNum === 7) {
     return globalRule +
-      "NHIỆM VỤ: Thực hiện **PART 7 — UNIVERSAL CURRENT-TOPIC GRAMMAR MASTER (PHẦN I + II + III)** [MỞ KHÓA 05_X_GRAMMAR].\n" +
-      "(Lưu ý: Mục IV Mindmap Image Prompt sẽ được hệ thống sinh ở nhịp 2 riêng biệt — ở nhịp này bạn DỪNG NGAY SAU `=== HẾT ĐÁP ÁN ===` để dồn 100% chiều sâu vào Lý thuyết & 50 câu biến đổi câu).\n" +
-      "KHAI THÁC TỐI ĐA CHIỀU SÂU NGỮ PHÁP THEO TRẦN " + ctx.targetCeiling + " (từ nền tảng SGK đến ngoại lệ & bẫy thi HSG/Chuyên). XUẤT ĐÚNG 3 MỤC SAU:\n\n" +
-      "### I. MASTER GRAMMAR ASCII MINDMAP TREE (GOM 100% LÝ THUYẾT VÀO ĐÚNG 1 CÂY TỔNG DUY NHẤT)\n" +
-      "- Đặt trọn 1 cây tổng duy nhất trong khối ```text, dùng ký tự Unicode `│`, `├──`, `└──` (KHÔNG dùng bảng, KHÔNG tách mục văn xuôi rời rạc).\n" +
-      "- Gốc cây ở cột 1: `[TÊN CHỦ ĐIỂM NGỮ PHÁP IN HOA] — " + STAGE5_BRAND.site + " (" + ctx.targetCeiling + ")` gồm ĐÚNG 5 NHÁNH CỐT LÕI:\n" +
-      "  1. `NHÁNH 1: CORE FORMULAS (Bản chất & Công thức nền tảng)`: (+), (-), (?), Short answers, Quy tắc chia/chính tả.\n" +
-      "  2. `NHÁNH 2: USES & SIGNALS (Cách dùng & Dấu hiệu)`: chia rõ `2A. [Cơ bản]` và `2B. [Nâng cao/HSG]`.\n" +
-      "  3. `NHÁNH 3: TRANSFORMATION MATRIX (Công thức Biến đổi câu tương đương ⇔)`: toàn bộ các cặp chuyển đổi kinh điển bằng dấu `+` và `⇔`.\n" +
-      "  4. `NHÁNH 4: EXAM TRAPS & CONFUSIONS (Bẫy đề thi & Cặp dễ nhầm A ↔ B)`: liệt kê đủ các cặp A↔B thực thụ (mục tiêu 12–20 cặp nếu chủ điểm hỗ trợ) + kèm đối chiếu `✗ [Câu sai] ➔ ✓ [Câu đúng]`.\n" +
-      "  5. `NHÁNH 5: NATURAL & ACADEMIC EXPRESSIONS (Cụm cố định & Khung câu tự nhiên)`.\n" +
-      "- BẮT BUỘC: MỌI công thức tách rõ bằng dấu `+`. MỌI ý đều có ví dụ minh họa chuẩn kèm `[Dịch tiếng Việt]`.\n\n" +
-      "### II. QUESTION BANK — 50 CÂU SENTENCE TRANSFORMATION CHUẨN HÓA (BẢN HỌC SINH)\n" +
-      "- Đúng 50 câu (Q1–Q15 Basic | Q16–Q35 Transformation | Q36–Q50 Advanced/HSG & Traps). KHÔNG viết đáp án ở mục II.\n" +
-      "- LUẬT CẤM VÔ LÝ: Câu gốc và câu đáp án PHẢI đồng nghĩa 100% và giải được tự nhiên. TUYỆT ĐỐI KHÔNG viết chữ `USE:`. Đặt thẳng 1–2 từ khóa trong ngoặc đơn `(KEY)` cuối câu gốc, phần mở đầu dòng `->` chỉ gợi ý 1–3 từ và KHÔNG lặp từ trong ngoặc.\n\n" +
-      "### III. TEACHER SECTION — ĐÁP ÁN & GIẢI THÍCH LOGIC (Q1–Q50)\n" +
+      "NHIỆM VỤ: Thực hiện **NGỮ PHÁP TRỌNG TÂM** [MỞ KHÓA 05_X_GRAMMAR] chuẩn in ấn cho học sinh (KHÔNG viết các cụm kỹ thuật rác prompt như `MAX ADVANCED`, `MASTER GRAMMAR ASCII MINDMAP TREE`, `GOM 100% LÝ THUYẾT`, `NHÁNH 1:`, `NHÁNH 2:`, `/HSG & Traps`).\n" +
+      "(Mục IV Mindmap Image Prompt sẽ được sinh ở nhịp 2 riêng — ở nhịp này DỪNG NGAY SAU `=== HẾT ĐÁP ÁN ===`).\n" +
+      "KHAI THÁC ĐẦY ĐỦ CHIỀU SÂU THEO TRẦN " + ctx.targetCeiling + ". XUẤT ĐÚNG 3 MỤC SẠCH CHUẨN IN ẤN:\n\n" +
+      "### I. LÝ THUYẾT TRỌNG TÂM\n" +
+      "- Đặt trọn 1 cây kiến thức sạch trong khối ```text dùng nhánh gọn `├ `, `└ `, `│ `.\n" +
+      "- Dòng gốc ở cột 1 viết thật sạch (KHÔNG ngoặc vuông, KHÔNG ghi trần lớp/HSG): `NGỮ PHÁP TRỌNG TÂM: [TÊN CHỦ ĐIỂM IN HOA]`\n" +
+      "- **BẮT BUỘC XÓA CHỮ `NHÁNH 1:` / `NHÁNH 2:`...** và **IN ĐẬM 100% TIÊU ĐỀ CÁC MỤC CHÍNH** + **IN ĐẬM 100% TẤT CẢ CÔNG THỨC** (bọc mọi công thức có `+` hoặc `⇔` bằng `**...**`, VD: `**S + prefer + V-ing + to + V-ing ⇔ S + would rather + Bare V + than + Bare V**`):\n" +
+      "  1. `├ **CORE FORMULAS (Công thức nền tảng)**`: (+), (-), (?), quy tắc chia/chính tả.\n" +
+      "  2. `├ **USES & SIGNALS (Cách dùng & Dấu hiệu)**`: chia rõ cơ bản và nâng cao.\n" +
+      "  3. `├ **TRANSFORMATION MATRIX (Công thức biến đổi câu tương đương ⇔)**`: toàn bộ cặp chuyển đổi kinh điển, MỌI công thức IN ĐẬM.\n" +
+      "  4. `├ **EXAM TRAPS & CONFUSIONS (Cặp dễ nhầm A ↔ B)**`: liệt kê đủ 12-20 cặp dễ nhầm kèm `✗ [Câu sai] ➔ ✓ [Câu đúng]`.\n" +
+      "  5. `└ **NATURAL EXPRESSIONS (Cụm cố định & Khung câu tự nhiên)**`.\n" +
+      "- MỌI ý đều có ví dụ minh họa ngắn gọn chuẩn xác kèm `[Dịch tiếng Việt]`.\n\n" +
+      "### II. QUESTION BANK — 50 CÂU SENTENCE TRANSFORMATION\n" +
+      "- Chia đúng 3 phần sạch chuẩn in ấn (TUYỆT ĐỐI KHÔNG ghi `HSG & Traps`): `**Phần 1: Cơ bản (Q1–Q15)**`, `**Phần 2: Vận dụng (Q16–Q35)**`, `**Phần 3: Nâng cao (Q36–Q50)**`. KHÔNG viết đáp án ở mục II.\n" +
+      "- Câu gốc và đáp án đồng nghĩa 100%, không viết chữ `USE:`, đặt từ khóa trong `(KEY)` cuối câu gốc, gợi ý `->` chỉ 1-3 từ không lặp từ trong ngoặc.\n\n" +
+      "### III. ĐÁP ÁN & GIẢI THÍCH CHI TIẾT (Q1–Q50)\n" +
       "- Bọc trọn trong `=== ĐÁP ÁN & GIẢI THÍCH ===` ... `=== HẾT ĐÁP ÁN ===`.\n" +
-      "- Từng câu Q1–Q50: Đáp án hoàn chỉnh + Công thức dấu `+` + `Chốt:` bẫy cần tránh (xưng `thầy`, gọi `các bạn`).\n\n" +
+      "- Từng câu Q1-Q50: Đáp án hoàn chỉnh + **Công thức in đậm** + `Chốt:` bẫy cần tránh (xưng `thầy`, gọi `các bạn`).\n\n" +
       "=== NGUỒN NGỮ PHÁP HIỆN TẠI (05_X_GRAMMAR) ===\n" + (ctx.grammarText || "(Theo chuẩn chương trình " + ctx.gradeCode + " - " + ctx.unitName + ")") +
       "\n\n=== TRÍCH ĐOẠN NGUỒN CHÍNH ===\n" + ctx.unitExcerpt;
   }
   if (partNum === 8) {
     return globalRule +
       "NHIỆM VỤ: Thực hiện **PART 8 — PHONETICS MASTER** [MỞ KHÓA 07_X_PHONETICS].\n" +
-      "(Lưu ý: Step B Image Prompt sẽ được hệ thống sinh ở nhịp 2 riêng biệt — ở mục III, sau Step A bạn CHỈ đặt đúng 1 dòng giữ chỗ `[[STEP_B_IMAGE_PROMPT]]` rồi đi tiếp ngay mục IV và V).\n" +
-      "CASING LOCK TUYỆT ĐỐI: Chỉ viết **IN HOA chữ cái/cụm chữ đang kiểm tra** trong từ (VD: `Nice`, `suN`, `KNow`, `uNcle`, `cUre`, `mUseum`), tất cả chữ khác viết thường, KHÔNG in đậm chữ trong ô bảng.\n" +
-      "THỨ TỰ TUYỆT ĐỐI:\n" +
+      "(Step B Image Prompt sẽ được sinh ở nhịp 2 riêng — ở mục III, sau Step A CHỈ đặt đúng 1 dòng `[[STEP_B_IMAGE_PROMPT]]` rồi đi tiếp ngay mục IV và V).\n" +
+      "CASING LOCK TUYỆT ĐỐI: Chỉ viết **IN HOA chữ cái/cụm chữ đang kiểm tra** trong từ (VD: `FLash`, `reFLect`, `FRagile`, `aFRaid`), các chữ khác viết thường, KHÔNG in đậm chữ trong ô bảng.\n" +
+      "THỨ TỰ:\n" +
       "### I. SOUND / RULES\n" +
-      "- Mỗi quy tắc ghi Tên âm, Cách phát âm (tiếng Việt sinh động ngắn gọn), Dấu hiệu, Quick Formula + 1 bảng 5 cột (`| Từ | Chữ cái nhận diện | IPA | Nghĩa | Phân tích |`) gồm ĐÚNG 3 ví dụ chuẩn.\n" +
+      "- **CÁCH PHÁT ÂM BÌNH DÂN, TỰ NHIÊN, DỄ HIỂU 1 GIÂY:** TUYỆT ĐỐI CẤM dùng văn phong giải phẫu học rườm rà (như 'đặt môi dưới chạm nhẹ răng cửa trên tạo luồng hơi mượt mà...'). Hãy diễn đạt thật đời thường, trực quan như thầy giảng trực tiếp trên lớp để học sinh đọc 1 phát làm được liền (VD: 'Thổi nhẹ âm phờ rồi uốn lưỡi sang lờ liền một hơi, KHÔNG tách thành phờ-lờ!'). Kèm 1 bảng 5 cột (`| Từ | Chữ cái nhận diện | IPA | Nghĩa | Phân tích |`) gồm ĐÚNG 3 ví dụ chuẩn.\n" +
       "### II. SUMMARY\n" +
-      "- 1 bảng 4 cột (`| Rule | IPA | Letter pattern | Quick rule |`), KHÔNG giải thích tiếng Việt.\n" +
+      "- 1 bảng 4 cột (`| Rule | IPA | Letter pattern | Quick rule |`).\n" +
       "### III. MINDMAP\n" +
-      "- **Step A: ASCII Tree** — BẮT BUỘC bọc trong khối ```text, dùng PURE ASCII (`|--`, `|   `, `--`), KHÔNG dòng trống giữa cây. TUYỆT ĐỐI KHÔNG ghi nhãn `Pattern: ...` và KHÔNG ghi chữ `Formula:`. Dùng ĐÚNG khuôn gọn sạch sau:\n" +
+      "- **Step A: ASCII Tree** — Bọc trong khối ```text, dùng nhánh gọn `├ `, `└ `, `│ ` (KHÔNG dòng trống). **VIẾT HOA `RULE` VÀ `KW`**, viết cực gọn dạng **CÔNG THỨC TRỰC QUAN** (bỏ câu giải thích dài dòng như `Cụm fl đứng đầu từ | fl-` ➔ đổi thành `RULE 1: FL đầu từ : FL-`):\n" +
       "```text\n" +
       "PHONETICS/PRONUNCIATION\n" +
-      "|-- " + STAGE5_BRAND.site + "\n" +
-      "|-- SOUND GROUP 1: /[âm 1]/ ([Tên âm])\n" +
-      "|   |-- RULE 1: [Tên quy tắc] | [công thức ngắn] | Ex: word1 (/IPA/), word2 (/IPA/), word3 (/IPA/)\n" +
-      "-- SOUND GROUP 2: /[âm 2]/ ([Tên âm])\n" +
-      "    |-- RULE X: [Tên quy tắc] | [công thức ngắn] | Ex: word1 (/IPA/), word2 (/IPA/), word3 (/IPA/)\n" +
+      "├ SOUND GROUP 1: /[âm 1]/\n" +
+      "│ ├ **RULE 1: [KW] đầu từ : [CÔNG THỨC IN HOA]** | Ex: Word1 (/IPA/), Word2 (/IPA/), Word3 (/IPA/)\n" +
+      "│ └ **RULE 2: [KW] giữa từ : [CÔNG THỨC IN HOA]** | Ex: Word1 (/IPA/), Word2 (/IPA/), Word3 (/IPA/)\n" +
+      "└ SOUND GROUP 2: /[âm 2]/\n" +
+      "  ├ **RULE 1: [KW] đầu từ : [CÔNG THỨC IN HOA]** | Ex: Word1 (/IPA/), Word2 (/IPA/), Word3 (/IPA/)\n" +
+      "  └ **RULE 2: [KW] giữa từ : [CÔNG THỨC IN HOA]** | Ex: Word1 (/IPA/), Word2 (/IPA/), Word3 (/IPA/)\n" +
       "```\n" +
-      "  (Âm câm/ngoại lệ xếp trực thuộc đúng Sound Group tương ứng; liệt kê đủ 100% quy tắc + 3 ví dụ chuẩn Casing Lock).\n" +
       "[[STEP_B_IMAGE_PROMPT]]\n" +
       "### IV. COMPARISON\n" +
-      "- 1 bảng Markdown 3 cột chuẩn (`| Từ vựng | Chữ cái giống nhau | Nguyên nhân phát âm khác |`), dòng phân cách chuẩn `| --- | --- | --- |` dính liền với dòng tiêu đề và các dòng dữ liệu (KHÔNG chèn dòng trống giữa header và separator).\n" +
+      "- 1 bảng Markdown 3 cột (`| Từ vựng | Chữ cái giống nhau | Nguyên nhân phát âm khác |`).\n" +
       "### V. 50Q\n" +
-      "- 1 bảng Markdown 5 cột DUY NHẤT (`| No. | A | B | C | D |`) chứa ĐÚNG 50 câu MCQ từ Q1 đến Q50 (cột No. ghi `Q1`..`Q50`).\n  * **LUẬT TỪ THẬT 100% & 4 ĐÁP ÁN KHÁC NHAU TUYỆT ĐỐI:** MỌI từ trong A, B, C, D BẮT BUỘC là **từ tiếng Anh CÓ THẬT trong từ điển Oxford/Cambridge** (TUYỆT ĐỐI CẤM bịa từ giả như `FRung`, `FLidge`, `FRake`!). Cả 4 phương án A, B, C, D trên CÙNG 1 DÒNG BẮT BUỘC là **4 TỪ HOÀN TOÀN KHÁC NHAU** (CẤM lặp 2 lần cùng 1 từ như `FRed | FRed | FRed | FLed`!). Mỗi câu ĐÚNG 3 từ cùng âm + DUY NHẤT 1 từ khác âm; không in đậm chữ trong ô. DỪNG NGAY SAU Q50.\n\n" +
+      "- 1 bảng Markdown 5 cột DUY NHẤT (`| No. | A | B | C | D |`) chứa ĐÚNG 50 câu MCQ từ Q1 đến Q50.\n" +
+      "  * **LUẬT TỪ THẬT 100% & 4 ĐÁP ÁN KHÁC NHAU & NGẪU NHIÊN VỊ TRÍ ĐÁP ÁN:** MỌI từ trong A, B, C, D BẮT BUỘC là từ tiếng Anh CÓ THẬT trong từ điển Oxford/Cambridge (CẤM bịa từ giả như `FRung`, `FLidge`). 4 phương án A, B, C, D trên CÙNG 1 DÒNG là 4 TỪ KHÁC NHAU hoàn toàn, đúng **3 từ cùng âm + DUY NHẤT 1 từ khác âm**; đảo ngẫu nhiên vị trí đáp án đúng A/B/C/D không theo quy luật nào. DỪNG NGAY SAU Q50.\n\n" +
       "=== NGUỒN PHÁT ÂM HIỆN TẠI (07_X_PHONETICS) ===\n" + (ctx.phoneticsText || "(Theo trọng tâm phát âm " + ctx.gradeCode + " - " + ctx.unitName + ")");
   }
   if (partNum === 9) {
@@ -4747,31 +4243,36 @@ function buildStage5SuperPrompt_(partNum, ctx) {
       "TASK: Annotate EVERY SINGLE ROW below (100% all rows — DO NOT skip or stop early).\n" +
       "ABSOLUTE RULES:\n" +
       "1. Keep exact question number (Q1..Q50), exact English word, and exact UPPERCASE/lowercase (CASING LOCK). ZERO bolding.\n" +
-      "2. EVERY SINGLE ONE of the 4 options A, B, C, D in EVERY row MUST end with its IPA sound in parentheses `(/.../)` or `(silent)` — ZERO unannotated words allowed! Even the odd-one-out distractor MUST be annotated with its real IPA sound of the UPPERCASE letter(s) — e.g. `bUs (/ʌ/)`, `flY (/aɪ/)`, `conQUer (/k/)`, `Only (/əʊ/)`, `Nice (/n/)`, `uNcle (/ŋ/)`, `WHite (/w/)`, `WRite (silent)`.\n" +
+      "2. EVERY SINGLE ONE of the 4 options A, B, C, D in EVERY row MUST end with its EXACT IPA sound of the UPPERCASE letters in parentheses `(/.../)` or `(silent)` — ZERO unannotated words allowed! Ensure exact 3 options share the SAME sound and EXACTLY 1 option has a DIFFERENT sound.\n" +
       "3. Output ONLY valid 5-column Markdown rows (`| Q1 | wordA (/.../) | wordB (/.../) | wordC (/.../) | wordD (/.../) |`). NO intro, NO summary, NO answers.\n\n" +
       "=== SOURCE TABLE ===\n" + ctx.part8Text;
   }
   return globalRule +
-    "NHIỆM VỤ: Thực hiện **PART 10 — STORY (8A) + GIẢI MÃ TỪ VỰNG + TÓM TẮT OLD_STORY** [MỞ KHÓA 06_X_OLD_STORY].\n" +
-    "(Hệ thống sẽ tự nhân bản PART 8B nguyên văn 100% từ 8A và tự sinh PART 10C 12-Panel Comic ở nhịp 2 riêng — ở nhịp này bạn CHỈ viết trọn vẹn **PART 8A** + **3 DÒNG TÓM TẮT OLD_STORY**, không viết 8B hay Comic Prompt).\n" +
+    "NHIỆM VỤ: Thực hiện **PART 10 — STORY (8A) + GIẢI MÃ TỪ VỰNG + TÓM TẮT BLACKLIST OLD_STORY** [MỞ KHÓA 06_X_OLD_STORY].\n" +
+    "(Hệ thống sẽ tự nhân bản PART 8B nguyên văn 100% từ 8A và tự sinh PART 10C 12-Panel Comic ở nhịp 2 riêng — ở nhịp này CHỈ viết trọn vẹn **PART 8A** + **4 DÒNG BLACKLIST OLD_STORY**).\n" +
     "QUY TẮC THÉP:\n" +
-    "1. **HEADER ĐÔI BẮT BUỘC Ở 2 DÒNG ĐẦU TIÊN:**\n" +
-    "   - Dòng 1: `AN INTERESTING STORY - [TÊN TRUYỆN TIẾNG ANH NGẮN GỌN SÚC TÍCH 4–6 TỪ, IN HOA]`\n" +
-    "   - Dòng 2: `[TÊN TRUYỆN TIẾNG VIỆT TƯƠNG ỨNG SÚC TÍCH]`\n" +
-    "2. **CỐT TRUYỆN CHỐNG LẶP 100% OLD STORY**: Nhân vật, bối cảnh, mô-típ, nút thắt mới hoàn toàn. Thể loại: **Thần thoại Trung Hoa / Tiên hiệp (Chinese mythology / xianxia)** (KHÔNG dùng cổ tích Việt Nam), lôi cuốn, kịch tính, hài hước thông minh, có 3–4 cú twist hợp lý (CẤM: space rift, dimensional crack, sky portal, VR simulation, dream ending), kết mở.\n" +
-    "3. **PART 8A — 16 ĐOẠN VĂN KỂ CHUYỆN**: Viết ĐÚNG **16 đoạn văn kể chuyện** (TUYỆT ĐỐI KHÔNG ghi nhãn `P1:`, `P2:`...). Chỉ dùng từ mục tiêu từ P2 + P3 theo cú pháp: `[emoji] [EXACT UPPERCASE TARGET] (nghĩa tiếng Việt)` — toàn bộ cụm mục tiêu viết **IN HOA 100%** (VD: `🏮 BY TRADITION (theo truyền thống)`), CẤM gắn dấu `*` trong truyện, luôn có đúng 1 dấu cách giữa emoji và từ khóa.\n" +
-    "4. **LUẬT EMOJI ĐA DẠNG & CHUẨN WORD**: Chọn emoji hiển thị đẹp trên MS Word và khớp sát nghĩa từng từ khóa (`🏮, 🐉, ⚔️, 🧘, 🍵, 🌊, 🌿, 📜, 🎯, ⚡, 🛡️, 🍲, 🏔️, 🔔, 🧭, 🎭, 🔥, 💎, 🛶, 🌙, ☀️, 🦅, 🐟, 🥁, 👑, ✨, ⛩️, 👘, 🎐...`). CẤM lặp 1 emoji quá 1 lần trong 1 đoạn hoặc quá 2 lần trong cả truyện; TUYỆT ĐỐI CẤM lạm dụng `🛑`.\n" +
-    "5. **4 KHỐI GIẢI MÃ CẤU TRÚC DỄ NHẦM LẪN (SAU ĐOẠN 4, 8, 12, 16) — ĐỊNH DẠNG BẢN MẪU CHUẨN:**\n" +
-    "   - **TUYỆT ĐỐI KHÔNG VIẾT DÒNG TIÊU ĐỀ `GÓC GIẢI MÃ` HAY `GÓC GIẢI MÃ CẤU TRÚC DỄ NHẦM LẪN`** — sau đoạn 4, 8, 12, 16 đi thẳng ngay vào 5–6 dòng bullet (tổng 20–24 cặp **ĐỘC NHẤT KHÔNG TRÙNG LẶP** xuyên suốt cả 4 khối; CẤM đưa 2 từ cùng họ Word Form).\n" +
-    "   - Mỗi mục BẮT BUỘC viết đúng 1 dòng bullet chuẩn:\n" +
-    "     `• **KEYWORD A vs KEYWORD B** => [Phân tích sâu, sắc bén bản chất cốt lõi khác nhau giữa A và B, ngữ cảnh/từ đi kèm nào gọi tên A vs B, lỗi hay mắc phải]. Quy tắc nhận biết: [1 câu chốt cực bén, đọc là hiểu liền]. Ví dụ KEYWORD A: [Câu ví dụ tự nhiên] [Dịch VN]. Ví dụ KEYWORD B: [Câu ví dụ tự nhiên] [Dịch VN].`\n" +
-    "   - CẤM đánh số `1. 2. 3.`, CẤM nhãn kỹ thuật (`Difference:`, `Usage:`, `Why confused:`, `Example:`). Xưng hô TUYỆT ĐỐI chỉ dùng **`thầy`** và **`các bạn`** (CẤM dùng `bạn` lẻ, `em`, `các em`).\n" +
-    "6. Cuối cùng ghi đúng 3 dòng:\n" +
-    "=== TÓM TẮT CỐT TRUYỆN (OLD_STORY) ===\n- Nhân vật: ...\n- Bối cảnh: ...\n- Cốt truyện: ...\n\n" +
+    "1. **HEADER ĐÔI CHUẨN ĐÚNG 2 DÒNG ĐẦU TIÊN (KHÔNG NGOẶC VUÔNG `[ ]` THỪA):**\n" +
+    "   - Dòng 1 (1 dòng duy nhất): `AN INTERESTING STORY - [TÊN TRUYỆN TIẾNG ANH 4–6 TỪ, IN HOA]`\n" +
+    "   - Dòng 2 (1 dòng duy nhất): `[TÊN TRUYỆN TIẾNG VIỆT TƯƠNG ỨNG SÚC TÍCH, IN HOA]`\n" +
+    "2. **CỐT TRUYỆN 4 HỒI LIÊN HOÀN GIÀU TWIST LOGIC & CẤM TRÙNG TUYỆT ĐỐI OLD STORY:**\n" +
+    "   - ĐỌC KỸ `KHO TRUYỆN CŨ CẤM LẶP` bên dưới: **CẤM TUYỆT ĐỐI** tái sử dụng dù chỉ 1 **Nhân vật**, 1 **Bối cảnh**, 1 **Bảo bối/Vật phẩm** hay 1 **Mô-típ/Twist** nào đã xuất hiện ở các Unit trước dưới mọi hình thức!\n" +
+    "   - Thể loại: **Thần thoại Trung Hoa / Tiên hiệp (Chinese mythology / xianxia)** hoàn toàn mới mẻ, lôi cuốn, chỉnh chu, hài hước thông minh, triển khai mạch lạc theo **4 Hồi liên hoàn** (Hồi 1: Mở màn & Xung đột -> Hồi 2: Bước ngoặt bất ngờ 1 -> Hồi 3: Phản twist lật kèo logic 2 -> Hồi 4: Cao trào bẻ lái & Kết mở gây tò mò). CẤM: space rift, dimensional crack, VR simulation, dream ending.\n" +
+    "3. **PART 8A — 12 ĐOẠN VĂN TRÔI CHẢY (CHIA 4 HỒI × 3 ĐOẠN):**\n" +
+    "   - Viết ĐÚNG **12 đoạn văn kể chuyện** (KHÔNG ghi nhãn `P1:`, `Hồi 1:`...), mỗi đoạn 4-5 câu trôi chảy tự nhiên sao cho mỗi từ khóa là mắt xích thật sự của tình tiết (không nhồi nhét gãy vụn).\n" +
+    "   - Từ mục tiêu lấy từ P2 + P3 theo cú pháp: `[emoji] [EXACT UPPERCASE TARGET] (nghĩa tiếng Việt)` — toàn bộ từ khóa **IN HOA 100%**, CẤM dấu `*` trong truyện, luôn có đúng 1 dấu cách giữa emoji và từ khóa.\n" +
+    "4. **LUẬT EMOJI ĐÚNG NGHĨA & ĐỘC NHẤT 100% (UNIQUE SEMANTIC EMOJI LOCK):**\n" +
+    "   - MỌI từ khóa trong truyện PHẢI đi với **1 emoji phản ánh CHÍNH XÁC nghĩa hành động/vật thể của từ khóa đó** (VD: `🔓 BREAK INTO`, `🎨 DYE FABRIC`, `👨‍👩‍👧‍👦 EXTENDED FAMILY`, `⏳ GENERATION GAP`, `🤝 STRENGTHEN BONDS`, `🏛️ ANCIENT TEMPLES`).\n" +
+    "   - **TUYỆT ĐỐI KHÔNG TRÙNG LẶP EMOJI** xuyên suốt cả truyện (mỗi emoji chỉ xuất hiện ĐÚNG 1 LẦN DUY NHẤT!). CẤM dùng emoji vô nghĩa/lệch pha (`🛑`, `🐒`, `🍵` nếu không đúng nghĩa!).\n" +
+    "5. **4 KHỐI GIẢI MÃ TỪ DỄ NHẦM (SAU ĐOẠN 3, 6, 9, 12 — ĐÚNG 3 CẶP/KHỐI = 12 CẶP TINH TÚY):**\n" +
+    "   - **TUYỆT ĐỐI KHÔNG VIẾT TIÊU ĐỀ `GÓC GIẢI MÃ`** — đi thẳng vào ĐÚNG **3 dòng bullet** ngay sau đoạn 3, 6, 9, 12.\n" +
+    "   - **LUẬT CONFUSING THẬT 100% & RÚT TRỰC TIẾP TỪ ĐOẠN TRÊN:** Cả 3 cặp PHẢI được rút trực tiếp từ các từ khóa vừa xuất hiện trong 3 đoạn ngay phía trên, và 2 vế PHẢI là **CẶP THỰC SỰ DỄ NHẦM LẪN VỚI NHAU** (cùng động từ khác giới từ như `BREAK INTO vs BREAK IN`, gần nghĩa dễ dùng sai ngữ cảnh như `ADOPT A LIFESTYLE vs ADAPT TO A LIFESTYLE` / `STRENGTHEN BONDS vs ESTABLISH RELATIONSHIPS`, hoặc đối lập trực tiếp như `EXTENDED FAMILY vs NUCLEAR FAMILY`). **TUYỆT ĐỐI CẤM** ghép bừa 2 từ không liên quan như `BE EXCITED ABOUT vs BE SURE ABOUT`!\n" +
+    "   - Định dạng chuẩn 1 dòng bullet: `• **KEYWORD A vs KEYWORD B** => [Phân tích ngắn gọn sắc bén điểm khác biệt cốt lõi & bẫy hay sai]. Quy tắc nhận biết: [1 câu chốt cực bén]. Ví dụ KEYWORD A: [Câu ngắn <=10 từ] [Dịch VN]. Ví dụ KEYWORD B: [Câu ngắn <=10 từ] [Dịch VN].`\n" +
+    "   - Xưng hô chỉ dùng `thầy` và `các bạn`.\n" +
+    "6. Cuối cùng ghi đúng 4 dòng Blacklist chống trùng tuyệt đối cho các Unit sau:\n" +
+    "=== TÓM TẮT CỐT TRUYỆN (OLD_STORY) ===\n- Nhân vật: [Liệt kê đầy đủ tên tất cả nhân vật]\n- Bối cảnh: [Địa danh & không gian chính]\n- Bảo bối/Vật phẩm: [Các vật phẩm trung tâm]\n- Cú Twist/Mô-típ: [Tóm tắt 2-3 cú twist & cốt truyện chính]\n\n" +
     "=== KHO TRUYỆN CŨ CẤM LẶP (06_X_OLD_STORY) ===\n" + (ctx.oldStoryText || "(Chưa có truyện cũ)") +
     "\n\n=== TỪ VỰNG MỤC TIÊU P2 + P3 ===\n" + ctx.p23Combined;
 }
-
 function appendOldStoryToCumulativeSheet_(gradeCode, unitName, summaryText) {
   try {
     if (!summaryText || summaryText.length < 10) return;
@@ -5002,7 +4503,12 @@ function handleRunStage5SinglePart_(payload) {
       var qn = mR ? parseInt(mR[1], 10) : (idxR + 1);
       return p9Map[qn] || sr;
     });
-    finalText = "SELF-CHECK — PHONETICS (" + finalRows9.length + " CÂU)\n| No. | A | B | C | D |\n| --- | --- | --- | --- | --- |\n" + finalRows9.join("\n");
+    // V7.7: Kiểm toán 3+1 & Xáo trộn Random vị trí A/B/C/D đồng bộ 100% giữa PART 8 & PART 9!
+    var randRes9 = auditAndRandomizePhonetics50Q_(finalRows9, p8Txt);
+    if (randRes9.syncedP8Text && randRes9.syncedP8Text !== p8Txt) {
+      try { upsertTextFile_(f.out2A, prefix + "PART_8.txt", randRes9.syncedP8Text); } catch (eSync8) {}
+    }
+    finalText = "PHÁT ÂM SELF-CHECK\n| No. | A | B | C | D |\n| --- | --- | --- | --- | --- |\n" + randRes9.p9Rows.join("\n");
     aiRes = { usedModel: r9.usedModel, usedEndpoint: r9.usedEndpoint, usedKeyIndex: r9.usedKeyIndex, usedKeyMasked: r9.usedKeyMasked, latencyMs: Date.now() - tStartAll };
   } else if (partNum === 10) {
     var r10Main = callGeminiWithRotation_(apiKeys, "deep", buildStage5SuperPrompt_(10, ctx), 24576, stdOpts);
@@ -5014,7 +4520,7 @@ function handleRunStage5SinglePart_(payload) {
       storySaved = true;
       sumBlock = "\n\n" + mSum[0].trim();
     }
-    var part8ABlock = p10Raw.replace(/\n*(?:━+\s*|#{1,3}\s*)?(?:PART\s*(?:8B|10C|8\s*[—–-]\s*COMIC)|12-PANEL\s+COMIC|===\s*TÓM TẮT CỐT TRUYỆN)[\s\S]*$/i, "").trim();
+    var part8ABlock = enforceUniqueSemanticEmojisP10_(p10Raw.replace(/\n*(?:━+\s*|#{1,3}\s*)?(?:PART\s*(?:8B|10C|8\s*[—–-]\s*COMIC)|12-PANEL\s+COMIC|===\s*TÓM TẮT CỐT TRUYỆN)[\s\S]*$/i, "").trim());
     var part8BBlock = generateLiteralPart8BFrom8A_(part8ABlock);
     var inv10 = extractPlainInventoryP123_(p1Txt, p2Txt, p3Txt, ctx.lockedWf, ctx.lockedPrep, ctx.lockedVoc);
     var r10Comic = callGeminiWithRotation_(shiftApiKeysForSubCall_(apiKeys, 1), "deep", buildPart10ComicSubPrompt_(ctx, part8ABlock, inv10.prepInv + "\n\n" + inv10.vocInv), 20480, imgSubOpts);
@@ -5026,6 +4532,7 @@ function handleRunStage5SinglePart_(payload) {
     var rGen = callGeminiWithRotation_(apiKeys, meta.tier, buildStage5SuperPrompt_(partNum, ctx), 24576, stdOpts);
     aiRes = rGen;
     finalText = sanitizeStage5TextG2_(partNum, rGen.text);
+    if (partNum >= 1 && partNum <= 3) finalText = enforceEightWordExamples_(partNum, finalText, apiKeys);
     if (partNum === 1) {
       var expectedRoots = (String(ctx.lockedWf || "").match(/(?:^|\n)\s*\d+[.)]\s*[A-Za-z]/g) || []).length;
       var gotRoots = (finalText.match(/(?:^|\n)\|\s*\d+\s*\|/g) || []).length;
@@ -5070,6 +4577,114 @@ function handleRunStage5SinglePart_(payload) {
   }
 
   return { status: "success", jobKey: jobKey, partNum: partNum, content: finalText, usedModel: aiRes.usedModel, usedEndpoint: aiRes.usedEndpoint, usedKeyIndex: aiRes.usedKeyIndex, usedKeyMasked: aiRes.usedKeyMasked, latencyMs: aiRes.latencyMs, storySavedToSheets: storySaved };
+}
+
+function handleGetStage5ExecContext_(payload) {
+  var jobKey = String(payload.jobKey || "").trim();
+  var idx = getJobsIndex_(false);
+  var job = idx[jobKey];
+  if (!job) return { status: "error", message: "Không tìm thấy Job: " + jobKey };
+
+  var f = getUnitFolders_(payload.driveFolderUrl || "", job.gradeCode, job.unitName);
+  var prefix = "[" + jobKey + "]_";
+  var lockedIds = job.lockedFileIds || {};
+  var aux = job.auxFileIds || {};
+  var pIds = job.parts2AFileIds || {};
+
+  var lockedMaster = readDriveTextById_(lockedIds.master) || readDriveTextByName_(f.lock1B, prefix + "00_APPROVED_LOCKED_LISTS.txt") || "";
+  if (!lockedMaster) {
+    var fallback1A = readDriveTextByName_(f.cand1A, prefix + "CANDIDATES_WORDFORM.txt") + "\n" +
+      readDriveTextByName_(f.cand1A, prefix + "CANDIDATES_PREP.txt") + "\n" +
+      readDriveTextByName_(f.cand1A, prefix + "CANDIDATES_VOCAB.txt");
+    var fallbackAux = stripAuxHeader_(readDriveTextById_(aux.wordformText) || readDriveTextByName_(f.ready0B, prefix + "04_WORDFORM_SOURCE.txt")) + "\n" +
+      stripAuxHeader_(readDriveTextById_(aux.mustText) || readDriveTextByName_(f.ready0B, prefix + "02_MUST_LIST.txt"));
+    if (fallback1A.trim().length > 80) lockedMaster = fallback1A.trim();
+    else if (fallbackAux.trim().length > 20) lockedMaster = fallbackAux.trim();
+  }
+
+  var partsText = {};
+  for (var p = 1; p <= 10; p++) {
+    partsText[p] = readDriveTextById_(pIds[p]) || readDriveTextByName_(f.out2A, prefix + "PART_" + p + ".txt") || "";
+  }
+
+  return {
+    status: "success",
+    jobKey: jobKey,
+    gradeCode: job.gradeCode,
+    unitName: job.unitName,
+    targetCeiling: job.targetCeiling,
+    lockedMaster: lockedMaster,
+    lockedWf: prepareLockedListForStage5_(readDriveTextById_(lockedIds.wordform) || readDriveTextByName_(f.lock1B, prefix + "LOCKED_WORDFORM.txt") || lockedMaster, "full"),
+    lockedVoc: prepareLockedListForStage5_(readDriveTextById_(lockedIds.vocab) || readDriveTextByName_(f.lock1B, prefix + "LOCKED_VOCAB.txt") || lockedMaster, "full"),
+    lockedPrep: prepareLockedListForStage5_(readDriveTextById_(lockedIds.prep) || readDriveTextByName_(f.lock1B, prefix + "LOCKED_PREP.txt") || lockedMaster, "full"),
+    grammarText: stripAuxHeader_(readDriveTextById_(aux.grammarText) || readDriveTextByName_(f.ready0B, prefix + "05_X_GRAMMAR_ONLY_P6.txt")),
+    phoneticsText: stripAuxHeader_(readDriveTextById_(aux.phoneticsText) || readDriveTextByName_(f.ready0B, prefix + "07_X_PHONETICS_ONLY_P7.txt")),
+    oldStoryText: stripAuxHeader_(readDriveTextById_(aux.oldStoryText) || readDriveTextByName_(f.ready0B, prefix + "06_X_OLD_STORY_ONLY_P8.txt")),
+    unitExcerpt: (readDriveTextById_(job.fullOcrFileId) || readDriveTextByName_(f.ready0B, prefix + "01_SRC_UNIT_FULL_OCR.txt") || "").slice(0, 7000),
+    partsText: partsText
+  };
+}
+
+function handleSaveStage5DirectResult_(payload) {
+  var jobKey = String(payload.jobKey || "").trim();
+  var partNum = Number(payload.partNum || 0);
+  var content = String(payload.content || "").trim();
+  if (partNum < 1 || partNum > 10) return { status: "error", message: "Part không hợp lệ: " + partNum };
+  if (!content) return { status: "error", message: "Nội dung Part " + partNum + " trống!" };
+
+  var idx0 = getJobsIndex_(false);
+  var job0 = idx0[jobKey];
+  if (!job0) return { status: "error", message: "Không tìm thấy Job: " + jobKey };
+
+  var f = getUnitFolders_(payload.driveFolderUrl || "", job0.gradeCode, job0.unitName);
+  var prefix = "[" + jobKey + "]_";
+  var usedModel = String(payload.usedModel || "Browser-Direct").trim();
+  var clientReqTs = Number(payload.clientReqTs || Date.now());
+  var storySaved = false;
+
+  if (partNum === 10 && payload.storySummary && String(payload.storySummary).trim().length >= 10) {
+    appendOldStoryToCumulativeSheet_(job0.gradeCode, job0.unitName, String(payload.storySummary).trim().slice(0, 600));
+    storySaved = true;
+  }
+
+  var lock = LockService.getScriptLock();
+  lock.waitLock(28000);
+  try {
+    var freshIdx = getJobsIndex_(true);
+    var fj = freshIdx[jobKey] || job0;
+    if (!fj.parts2AFileIds) fj.parts2AFileIds = {};
+    if (!fj.completedParts2A) fj.completedParts2A = {};
+    var prevMeta = fj.completedParts2A[partNum] || {};
+    if (prevMeta.reqTs && clientReqTs < prevMeta.reqTs) {
+      return {
+        status: "success", jobKey: jobKey, partNum: partNum,
+        ignoredStaleOverwrite: true,
+        content: readDriveTextById_(fj.parts2AFileIds[partNum]) || content
+      };
+    }
+    var saved = upsertTextFile_(f.out2A, prefix + "PART_" + partNum + ".txt", content);
+    fj.parts2AFileIds[partNum] = saved.id;
+    fj.completedParts2A[partNum] = { done: true, model: usedModel, chars: content.length, ts: Date.now(), reqTs: clientReqTs };
+
+    if (partNum === 9 && payload.syncedP8Text && String(payload.syncedP8Text).trim().length > 100) {
+      var saved8 = upsertTextFile_(f.out2A, prefix + "PART_8.txt", String(payload.syncedP8Text));
+      fj.parts2AFileIds[8] = saved8.id;
+    }
+
+    var doneCount = 0;
+    for (var k = 1; k <= 10; k++) { if (fj.completedParts2A[k] && fj.completedParts2A[k].done) doneCount++; }
+    fj.phaseStatus = (doneCount >= 10) ? "PHASE_2_READY_EXPORT" : "PHASE_2_RUNNING_8_PARTS";
+    fj.checkpointDetail = "⚡ Pha 2 (Direct): Đã xong " + doneCount + "/10 Parts (mới nhất: P" + partNum + " • " + usedModel + ")";
+    fj.updatedAt = Date.now();
+    freshIdx[jobKey] = fj;
+    saveJobsIndex_(freshIdx);
+    syncJobToMonitorSheet_(fj);
+    appendSysLog_("S5-DIRECT", jobKey, "✅ Lưu Drive 2A P" + partNum + " (" + content.length + "kt • " + usedModel + ")");
+  } finally {
+    lock.releaseLock();
+  }
+
+  return { status: "success", jobKey: jobKey, partNum: partNum, storySavedToSheets: storySaved };
 }
 
 function handleSaveStage5ManualPart_(payload) {
@@ -5316,11 +4931,25 @@ function appendMarkdownTableToDoc_(body, tableLines, partNum) {
 function filterPartContentForStudentDoc_(pNum, content) {
   var txt = String(content || "").trim();
   if (pNum === 7) {
-    txt = txt.replace(/===\s*ĐÁP ÁN[^=]*===[\s\S]*?(?:===\s*HẾT ĐÁP ÁN\s*===|(?=(?:\n|^)(?:#{1,3}\s*)?(?:IV\.\s*|5\.\s*)?(?:ONE\s+FINAL\s+)?(?:GRAMMAR\s+)?MINDMAP\s+IMAGE)|$)/gi, "");
-    txt = txt.replace(/(?:\n|^)(?:#{1,3}\s*)?(?:TEACHER\s+SECTION|ĐÁP ÁN\s*&\s*GIẢI THÍCH)[\s\S]*?(?=(?:\n|^)(?:#{1,3}\s*)?(?:IV\.\s*|5\.\s*)?(?:ONE\s+FINAL\s+)?(?:GRAMMAR\s+)?MINDMAP\s+IMAGE|$)/gi, "");
-    txt = txt.replace(/(?:\n|^)(?:#{1,3}\s*)?(?:IV\.\s*|5\.\s*)?(?:ONE\s+FINAL\s+)?(?:GRAMMAR\s+)?MINDMAP\s+IMAGE[\s\S]*$/gi, "");
+    // V7.7: Xóa sạch 100% tiêu đề TEACHER SECTION / III. ĐÁP ÁN & toàn bộ đáp án + Image Prompt khỏi bản HS!
+    txt = txt.replace(/(?:\n|^)(?:#{1,4}\s*)?(?:III\.\s*)?(?:TEACHER\s+SECTION|ĐÁP ÁN)[\s\S]*$/gi, "");
+    txt = txt.replace(/===\s*ĐÁP ÁN[\s\S]*$/gi, "");
+    txt = txt.replace(/(?:\n|^)(?:#{1,4}\s*)?(?:IV\.\s*|5\.\s*)?(?:ONE\s+FINAL\s+)?(?:GRAMMAR\s+)?MINDMAP\s+IMAGE[\s\S]*$/gi, "");
+    txt = txt.replace(/\s*\(MAX ADVANCED[^)]*\)/gi, "").replace(/\/HSG\s*(?:&|và)?\s*Traps/gi, "");
   } else if (pNum === 8) {
-    txt = txt.replace(/(?:\n|^)(?:#{1,4}\s*)?Step\s*B[^\n]*(?:Image|Prompt)[^\n]*[\s\S]*?(?=(?:\n|^)(?:#{1,4}\s*)?(?:IV\.\s*COMPARISON|V\.\s*50Q)|$)/gi, "");
+    // V7.7: Bản HS chỉ giữ III. MINDMAP (Step A công thức gọn) + V. 50Q (ẩn hoàn toàn I. SOUND/RULES, II. SUMMARY, Step B Image Prompt, IV. COMPARISON!)
+    var mMind = txt.match(/(?:^|\n)(?:#{1,4}\s*)?III\.\s*MINDMAP[\s\S]*?(?=(?:\n)(?:#{1,4}\s*)?(?:Step\s*B|IV\.|V\.)|$)/i);
+    var m50 = txt.match(/(?:^|\n)(?:#{1,4}\s*)?V\.\s*50Q[\s\S]*$/i);
+    if (mMind || m50) {
+      var keepParts = [];
+      if (mMind) keepParts.push(mMind[0].replace(/(?:^|\n)(?:#{1,4}\s*)?III\.\s*MINDMAP\s*/i, "### PHONETICS MINDMAP\n").replace(/\*{0,2}Step\s*A\s*:\s*ASCII\s*Tree\*{0,2}/i, "").trim());
+      if (m50) keepParts.push(m50[0].replace(/(?:^|\n)(?:#{1,4}\s*)?V\.\s*50Q/i, "### BÀI TẬP PHÁT ÂM (50 CÂU)").trim());
+      txt = keepParts.join("\n\n");
+    } else {
+      txt = txt.replace(/(?:\n|^)(?:#{1,4}\s*)?Step\s*B[^\n]*(?:Image|Prompt)[^\n]*[\s\S]*?(?=(?:\n|^)(?:#{1,4}\s*)?(?:IV\.\s*COMPARISON|V\.\s*50Q)|$)/gi, "");
+    }
+  } else if (pNum === 9) {
+    txt = txt.replace(/^SELF-CHECK\s*[—–-]\s*PHONETICS[^\n]*/i, "PHÁT ÂM SELF-CHECK");
   } else if (pNum === 10) {
     txt = txt.replace(/===\s*TÓM TẮT CỐT TRUYỆN[\s\S]*$/gi, "");
     txt = txt.replace(/(?:\n|^)(?:#{1,3}\s*|━+\s*)?(?:PART\s*(?:10C|8\s*[—–-]\s*COMIC)|12-PANEL\s+COMIC)[\s\S]*$/gi, "");
@@ -5333,26 +4962,20 @@ function filterPartContentForStudentDoc_(pNum, content) {
 function renderMarkdownIntoGoogleDoc_(doc, job, partsMap, isStudentVersion, studentHeaderTitle) {
   var body = doc.getBody();
   body.clear();
-  body.setMarginTop(36).setMarginBottom(36).setMarginLeft(38).setMarginRight(38);
-  var tsLabel = Utilities.formatDate(new Date(), "GMT+7", "dd/MM/yyyy HH:mm");
+  body.setMarginTop(36).setMarginBottom(32).setMarginLeft(25).setMarginRight(25);
   var customHeader = String(studentHeaderTitle || "").trim();
   try {
     var hdr = doc.getHeader() || doc.addHeader(); hdr.clear();
-    var hdrText = isStudentVersion
-      ? (customHeader ? (customHeader + " • " + job.unitName) : (job.gradeCode + " — " + job.unitName))
-      : ("GIÁO ÁN MASTER • " + job.gradeCode + " — " + job.unitName + " (FULL 10 PARTS • " + tsLabel + ")");
-    var hp = hdr.appendParagraph(hdrText);
-    hp.setAlignment(DocumentApp.HorizontalAlignment.RIGHT);
-    hp.editAsText().setFontFamily("Arial").setFontSize(9).setForegroundColor("#475569");
+    var hdrLeft = customHeader || ("Tiếng Anh " + job.gradeCode + " GLOBAL SUCCESS - Ths. Nguyễn Tiến");
+    var hp = hdr.appendParagraph(hdrLeft + "          Website/ Youtube: " + STAGE5_BRAND.site);
+    hp.setAlignment(DocumentApp.HorizontalAlignment.LEFT);
+    hp.editAsText().setFontFamily("Arial").setFontSize(10).setBold(true).setForegroundColor("#0f172a");
   } catch (eHdr) {}
   try {
     var ftr = doc.getFooter() || doc.addFooter(); ftr.clear();
-    var ftrText = isStudentVersion
-      ? "[[ELT_PAGE_NUM_CENTER]]"
-      : ("Bản Giáo Viên • " + job.gradeCode + " — " + job.unitName + " (" + job.targetCeiling + ")");
-    var fp = ftr.appendParagraph(ftrText);
+    var fp = ftr.appendParagraph("[[ELT_PAGE_NUM_CENTER]]");
     fp.setAlignment(DocumentApp.HorizontalAlignment.CENTER);
-    fp.editAsText().setFontFamily("Arial").setFontSize(9).setForegroundColor("#475569");
+    fp.editAsText().setFontFamily("Arial").setFontSize(10).setForegroundColor("#0f172a");
   } catch (eFtr) {}
   appendStyledParaDoc_(body,
     job.gradeCode + " — " + job.unitName + " | " + (isStudentVersion ? "BẢN HỌC SINH (STUDENT WORKSHEET)" : "GIÁO ÁN FULL 10 PARTS (TEACHER MASTER)"),
@@ -5362,7 +4985,7 @@ function renderMarkdownIntoGoogleDoc_(doc, job, partsMap, isStudentVersion, stud
   for (var pNum = 1; pNum <= 10; pNum++) {
     var content = String(partsMap[pNum] || "").trim();
     if (!content) continue;
-    if (isStudentVersion && (pNum === 4 || pNum === 6 || pNum === 9)) continue;
+    if (isStudentVersion && (pNum === 4 || pNum === 6)) continue;
     if (isStudentVersion) content = filterPartContentForStudentDoc_(pNum, content);
     if (!content) continue;
     if (renderedPartsCount > 0 && [4, 5, 6, 7, 8, 9, 10].indexOf(pNum) !== -1) body.appendPageBreak();
@@ -5380,18 +5003,20 @@ function renderMarkdownIntoGoogleDoc_(doc, job, partsMap, isStudentVersion, stud
         continue;
       }
       if (inCodeBlock || isAsciiTreeLine_(rawL)) {
-        if (pNum === 4 || pNum === 5) {
-          if (/^(?:I|II|III)\.\s*(?:WORD FORM|PREPOSITIONS|PREP|VOCABULARY)/i.test(trimmed)) {
-            appendStyledParaDoc_(body, trimmed.replace(/\*\*/g, "").toUpperCase(), 14, true, "#0f172a", 8, "Arial", { align: DocumentApp.HorizontalAlignment.CENTER, spaceAfter: 5 });
-          } else {
-            var isTopBranch = /^[├└]──\s+/.test(rawL);
-            var formattedTreeLine = isTopBranch && rawL.indexOf("**") === -1
-              ? rawL.replace(/^([├└]──\s+)(.+)$/, "$1**$2**")
-              : rawL;
-            appendStyledParaDoc_(body, formattedTreeLine, 10.5, false, "#0f172a", isTopBranch ? 2 : 0, "Arial", { spaceAfter: 0.5, lineSpacing: 1.05 });
+        if (/^(?:I|II|III)\.\s*(?:WORD FORM|PREPOSITIONS|PREP|VOCABULARY)/i.test(trimmed)) {
+          appendStyledParaDoc_(body, trimmed.replace(/\*\*/g, "").toUpperCase(), 13.5, true, "#0f172a", 7, "Arial", { align: DocumentApp.HorizontalAlignment.CENTER, spaceAfter: 4 });
+        } else if (pNum === 4 || pNum === 5 || pNum === 7 || pNum === 8) {
+          var isFlushGroup = /^\*{0,2}\[(?:CHỦ ĐỀ|THEME|IN|TO|AT|ON|OF|FOR|FROM|WITH|BY|ABOUT|INTO|OUT|UP|DOWN|OFF|OVER|AFTER|THROUGH|PHRASAL VERBS)[^\]]*\]\*{0,2}$/i.test(trimmed);
+          var isWfRoot = (pNum === 4 || pNum === 5) && /^[├└]──?\s*\*{0,2}[A-Z][A-Z\s'-]{1,24}\*?\*{0,2}$/.test(trimmed);
+          var fSize = (isWfRoot || isFlushGroup) ? 11 : 10;
+          var formattedLine = isWfRoot && rawL.indexOf("**") === -1 ? rawL.replace(/^([├└]──?\s*)(.+)$/, "$1**$2**") : rawL;
+          var pTree = appendStyledParaDoc_(body, formattedLine, fSize, isFlushGroup, "#0f172a", (isWfRoot || isFlushGroup) ? 3 : 0, "Arial", { spaceAfter: 0.5, lineSpacing: 1.02 });
+          var mGlyph = pTree.getText().match(/^[\s│├└─\-|]+/);
+          if (mGlyph && mGlyph[0].length > 0) {
+            try { pTree.editAsText().setFontFamily(0, mGlyph[0].length - 1, "Consolas"); } catch (eHyb) {}
           }
         } else {
-          appendStyledParaDoc_(body, rawL, 8.5, false, "#0f172a", 0, "Consolas", { spaceAfter: 0, lineSpacing: 1.0 });
+          appendStyledParaDoc_(body, rawL, 9, false, "#0f172a", 0, "Consolas", { spaceAfter: 0, lineSpacing: 1.0 });
         }
         i++; continue;
       }
@@ -5610,6 +5235,194 @@ function handleExportStage5WordDocx_(payload) {
 }
 
 // =========================================================================================
+function handleUploadClientDocxBundleToDrive_(payload) {
+  var jobKey = String(payload.jobKey || "").trim();
+  var idx = getJobsIndex_(false);
+  var job = idx[jobKey];
+  if (!job) return { status: "error", message: "Không tìm thấy Job: " + jobKey };
+  var f = getUnitFolders_(payload.driveFolderUrl || "", job.gradeCode, job.unitName);
+  var prefix = "[" + jobKey + "]_";
+  var docxMime = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+
+  var saveB64File = function(b64, fileName) {
+    if (!b64) return null;
+    var oldIt = f.word2B.getFilesByName(fileName);
+    while (oldIt.hasNext()) { try { oldIt.next().setTrashed(true); } catch (eD) {} }
+    var blob = Utilities.newBlob(Utilities.base64Decode(b64), docxMime, fileName);
+    var saved = f.word2B.createFile(blob);
+    return {
+      id: saved.getId(),
+      viewUrl: saved.getUrl(),
+      downloadUrl: "https://drive.google.com/uc?export=download&id=" + saved.getId()
+    };
+  };
+
+  var stuSaved = saveB64File(payload.studentDocxBase64, prefix + "BAN_HOC_SINH_A4.docx");
+  var tchSaved = saveB64File(payload.teacherDocxBase64, prefix + "BAN_GIAO_VIEN_A4.docx");
+  var promptsTxtUrl = "";
+  if (payload.promptsTxt && String(payload.promptsTxt).trim().length > 40) {
+    var pf = upsertTextFile_(f.word2B, prefix + "ALL_6_IMAGE_PROMPTS.txt", String(payload.promptsTxt));
+    promptsTxtUrl = "https://drive.google.com/uc?export=download&id=" + pf.id;
+  }
+
+  var exportResult = {
+    teacherDocUrl: tchSaved ? tchSaved.viewUrl : "",
+    teacherDocxUrl: tchSaved ? tchSaved.downloadUrl : "",
+    studentDocxUrl: stuSaved ? stuSaved.downloadUrl : "",
+    promptsTxtUrl: promptsTxtUrl,
+    folder2BUrl: f.word2B.getUrl(),
+    partsIncluded: Number(payload.partsIncluded || 10),
+    imagesEmbedded: Number(payload.imagesEmbedded || 0),
+    engine: "OOXML-Browser-2s",
+    exportedAt: Date.now(),
+    exportedAtVN: getVietnamTimeNowStr_()
+  };
+
+  var lock = LockService.getScriptLock();
+  lock.waitLock(18000);
+  try {
+    var freshIdx = getJobsIndex_(true);
+    var fj = freshIdx[jobKey] || job;
+    fj.wordExports = exportResult;
+    fj.phaseStatus = "PHASE_2_DONE";
+    fj.checkpointDetail = "⚡ Đã xuất & đồng bộ Word OOXML (HS + GV • " + exportResult.imagesEmbedded + "/6 ảnh) lên Drive B6!";
+    fj.updatedAt = Date.now();
+    freshIdx[jobKey] = fj;
+    saveJobsIndex_(freshIdx);
+    syncJobToMonitorSheet_(fj);
+    appendSysLog_("DOCX-B6", jobKey, "✅ Đồng bộ 2 file .DOCX (HS + GV • " + exportResult.imagesEmbedded + "/6 ảnh) lên Drive B6!");
+  } finally {
+    lock.releaseLock();
+  }
+
+  return { status: "success", jobKey: jobKey, wordExports: exportResult };
+}
+
+// ================= PHASE 4 — ĐẨY 1-CLICK TSV LÊN GOOGLE SHEET TraBaiVOCAB_Bank THEO TỪNG KHỐI =================
+function extractSpreadsheetId_(urlOrId) {
+  var s = String(urlOrId || "").trim();
+  if (!s) return "";
+  var m = s.match(/\/spreadsheets\/d\/([a-zA-Z0-9_-]{18,})/);
+  if (m && m[1]) return m[1];
+  var m2 = s.match(/[?&]id=([a-zA-Z0-9_-]{18,})/);
+  if (m2 && m2[1]) return m2[1];
+  if (/^[a-zA-Z0-9_-]{20,}$/.test(s)) return s;
+  return "";
+}
+
+function handleSaveGradeTraBaiSheetLinks_(payload) {
+  var map = getGradeTraBaiSheetLinksMap_();
+  var incoming = payload.gradeTraBaiSheets || {};
+  ["L6", "L7", "L8", "L9"].forEach(function(g) {
+    if (incoming[g] !== undefined) {
+      var rec = incoming[g] || {};
+      map[g] = {
+        url: String(rec.url || "").trim(),
+        tabName: String(rec.tabName || "").trim()
+      };
+    }
+  });
+  PropertiesService.getScriptProperties().setProperty(ELT_V2.PROP_TRABAI_SHEETS, JSON.stringify(map));
+  return { status: "success", gradeTraBaiSheets: map };
+}
+
+function handlePushTraBaiTsvToGradeSheet_(payload) {
+  var gradeCode = String(payload.gradeCode || "L9").toUpperCase().trim();
+  var sheetUrl = String(payload.sheetUrl || "").trim();
+  var tabNameReq = String(payload.tabName || "").trim();
+  var writeMode = String(payload.writeMode || "overwrite_unit").toLowerCase(); // "overwrite_unit" | "append"
+  var unitNumStr = String(payload.unitNumber || "").replace(/[^\d]/g, "");
+  var rawTsv = String(payload.tsvText || "").replace(/\r\n/g, "\n").trim();
+
+  if (!sheetUrl) {
+    var savedMap = getGradeTraBaiSheetLinksMap_();
+    if (savedMap[gradeCode] && savedMap[gradeCode].url) {
+      sheetUrl = savedMap[gradeCode].url;
+      if (!tabNameReq) tabNameReq = savedMap[gradeCode].tabName || "";
+    }
+  }
+  var ssId = extractSpreadsheetId_(sheetUrl);
+  if (!ssId) return { status: "error", message: "Chưa dán link Google Sheet hợp lệ cho Khối " + gradeCode + "!" };
+  if (!rawTsv) return { status: "error", message: "Bảng TSV Trả Bài đang trống — hãy bấm Xuất TSV 6 cột trước!" };
+
+  // Lưu lại link cho Khối này luôn để đồng bộ mọi thiết bị
+  var curMap = getGradeTraBaiSheetLinksMap_();
+  curMap[gradeCode] = { url: sheetUrl, tabName: tabNameReq };
+  PropertiesService.getScriptProperties().setProperty(ELT_V2.PROP_TRABAI_SHEETS, JSON.stringify(curMap));
+
+  var headerCols = ["Unit", "Thể loại", "Từ gốc / Tiếng Việt", "Đáp án (Quy tắc điền)", "Câu hỏi Ngữ pháp - Nếu là vocab thì bỏ trống", "Nghĩa VN"];
+  var dataRows = [];
+  rawTsv.split("\n").forEach(function(ln) {
+    if (!ln.trim()) return;
+    var cols = ln.split("\t").map(function(c) { return String(c || "").trim(); });
+    if (/^unit$/i.test(cols[0]) && /thể\s*loại/i.test(cols[1] || "")) return;
+    while (cols.length < 6) cols.push("");
+    if (cols.length > 6) cols = cols.slice(0, 5).concat([cols.slice(5).join(" ")]);
+    if (!cols[2] && !cols[3]) return;
+    if (!unitNumStr && /^\d+$/.test(cols[0])) unitNumStr = cols[0];
+    dataRows.push(cols);
+  });
+  if (!dataRows.length) return { status: "error", message: "Không có dòng dữ liệu hợp lệ nào trong TSV để đẩy lên Sheet!" };
+
+  var lock = LockService.getScriptLock();
+  lock.waitLock(25000);
+  try {
+    var ss = SpreadsheetApp.openById(ssId);
+    var sh = null;
+    if (tabNameReq) sh = ss.getSheetByName(tabNameReq);
+    if (!sh) sh = ss.getSheetByName("TraBaiVOCAB_Bank") || ss.getSheetByName("VOCAB_BANK") || ss.getSheets()[0];
+    if (!sh) return { status: "error", message: "Không tìm thấy trang tính (tab) trong Google Sheet!" };
+
+    if (sh.getLastRow() === 0) {
+      sh.appendRow(headerCols);
+      sh.getRange(1, 1, 1, 6).setBackground("#0f172a").setFontColor("#ffffff").setFontWeight("bold");
+      sh.setFrozenRows(1);
+    }
+
+    var removedOldCount = 0;
+    if (writeMode === "overwrite_unit" && unitNumStr && sh.getLastRow() >= 2) {
+      var existing = sh.getRange(2, 1, sh.getLastRow() - 1, 6).getValues();
+      var keptRows = [];
+      existing.forEach(function(row) {
+        var rUnit = String(row[0] || "").replace(/[^\d]/g, "");
+        if (rUnit === unitNumStr) removedOldCount++;
+        else keptRows.push(row);
+      });
+      if (removedOldCount > 0) {
+        sh.getRange(2, 1, sh.getLastRow() - 1, 6).clearContent();
+        if (keptRows.length > 0) {
+          sh.getRange(2, 1, keptRows.length, 6).setValues(keptRows);
+        }
+        var writeStart = 2 + keptRows.length;
+        sh.getRange(writeStart, 1, dataRows.length, 6).setValues(dataRows);
+      } else {
+        sh.getRange(sh.getLastRow() + 1, 1, dataRows.length, 6).setValues(dataRows);
+      }
+    } else {
+      sh.getRange(sh.getLastRow() + 1, 1, dataRows.length, 6).setValues(dataRows);
+    }
+
+    SpreadsheetApp.flush();
+    var sheetLink = ss.getUrl() + "#gid=" + sh.getSheetId();
+    appendSysLog_("TRABAI-SHEET", gradeCode + "_U" + (unitNumStr || "?"), "🚀 Đẩy " + dataRows.length + " dòng lên [" + ss.getName() + " / " + sh.getName() + "]" + (removedOldCount ? (" (thay " + removedOldCount + " dòng cũ)") : " (nối tiếp)"));
+    return {
+      status: "success",
+      gradeCode: gradeCode,
+      unitNumber: unitNumStr,
+      spreadsheetName: ss.getName(),
+      sheetTabName: sh.getName(),
+      sheetUrl: sheetLink,
+      pushedRows: dataRows.length,
+      removedOldCount: removedOldCount,
+      writeMode: writeMode
+    };
+  } catch (err) {
+    return { status: "error", message: "Không ghi được Google Sheet (" + (err.message || err) + ") — hãy kiểm tra quyền Editor cho tài khoản chạy Apps Script!" };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 // 8. RESET ALL — DỌN SẠCH DATA APP + TOÀN BỘ THƯ MỤC CON TRONG DRIVE ROOT (GIỮ FILE GỐC)
 // =========================================================================================
 function handleResetAllTestData_(payload) {
@@ -5623,7 +5436,6 @@ function handleResetAllTestData_(payload) {
     try {
       var oldIdx = getJobsIndex_(false);
       Object.keys(oldIdx || {}).forEach(function(jk) {
-        clearAllStepLocksForJob_(cache, jk);
       });
     } catch (eLease) {}
 
@@ -5661,7 +5473,6 @@ function handleResetAllTestData_(payload) {
     cache.remove("ELT_V2_GRADE_BINDINGS_CACHE");
     cache.remove(ELT_SYS_LOG_CACHE_KEY_);
     cache.put(ELT_V2.CACHE_INDEX_JSON, "{}", 21600);
-    cache.remove(ELT_V2.CACHE_WAKEUP_TS);
 
     return {
       status: "success",
@@ -5768,18 +5579,8 @@ function handleResumeAllWithDriveAudit_(payload) {
     var root = getRootFolder_(payload.driveFolderUrl || "");
     var cache = CacheService.getScriptCache();
     var idx = getJobsIndex_(true);
-    var hbMap = {};
-    try { hbMap = JSON.parse(cache.get(ELT_V2.CACHE_HB_MAP) || "{}"); } catch (eHb) {}
     var nowMs = Date.now();
     var reportLines = [];
-    var readyOnlineTabs = 0;
-    var seenTabs = {};
-    Object.keys(hbMap || {}).forEach(function(k) {
-      var h = hbMap[k];
-      if (!h || !h.workerKey || seenTabs[h.workerKey]) return;
-      seenTabs[h.workerKey] = true;
-      if ((nowMs - (h.ts || 0) <= 60000) && h.pageMode === "IN_NOTEBOOK" && h.hasChatBox) readyOnlineTabs++;
-    });
 
     Object.keys(ELT_V2.GRADES).forEach(function(gCode) {
       var gCfg = ELT_V2.GRADES[gCode];
@@ -5890,15 +5691,13 @@ function handleResumeAllWithDriveAudit_(payload) {
         } else if (hasWf && hasPr && hasVo) {
           phaseStatus = "PHASE_1_DONE_CURATION";
           detail = "♻️ Drive đủ 3/3 List sạch (WF✓ Prep✓ Voc✓) ➔ Tự đổ xuống Bước 4!";
-          clearAllStepLocksForJob_(cache, unitKey);
         } else if (fullOcr) {
           var miss = [];
           if (!hasWf) miss.push("WF");
           if (!hasPr) miss.push("Prep");
           if (!hasVo) miss.push("Vocab");
           phaseStatus = "PHASE_1_WAITING_NLM";
-          detail = "♻️ Drive 0B✓" + (radarMeta ? "+Radar✓" : "") + " | 1A thiếu [" + miss.join(", ") + "]" + (trashedBad1A ? (" (đã xóa " + trashedBad1A + " file lỗi)") : "") + " ➔ Giao " + readyOnlineTabs + " Acc NLM rảnh chạy ngay!";
-          clearAllStepLocksForJob_(cache, unitKey);
+          detail = "♻️ Drive 0B✓" + (radarMeta ? "+Radar✓" : "") + " | 1A thiếu [" + miss.join(", ") + "]" + (trashedBad1A ? (" (đã xóa " + trashedBad1A + " file lỗi)") : "") + " ➔ Sẵn sàng bấm Bóc 3 Danh Sách AI!";
         }
         idx[unitKey] = {
           jobKey: unitKey, gradeCode: gCode, unitName: safeUnit, targetCeiling: gCfg.targetCeiling,
@@ -5926,16 +5725,9 @@ function handleResumeAllWithDriveAudit_(payload) {
         reportLines.push(unitKey + ": " + detail);
       }
     });
-    var waitingGrades = {};
-    Object.keys(idx || {}).forEach(function(k) {
-      if (idx[k] && idx[k].phaseStatus === "PHASE_1_WAITING_NLM") waitingGrades[idx[k].gradeCode] = true;
-    });
-    var freshBindings = cleanupStaleGradeBindings_(hbMap, nowMs, waitingGrades);
     saveJobsIndex_(idx);
-    cache.put(ELT_V2.CACHE_WAKEUP_TS, String(nowMs), 21600);
-    cache.put("ELT_V2_RESUME_TOKEN", "RES_" + nowMs, 180);
-    appendSysLog_("RESUME", "ALL", "♻️ Quét Drive xong (" + reportLines.length + " bài) • Đã dọn khóa sổ cũ • Đánh thức " + readyOnlineTabs + " Acc NLM chạy ngay!");
-    return { status: "success", auditedCount: reportLines.length, readyOnlineTabs: readyOnlineTabs, reportLines: reportLines, jobsIndex: idx, gradeBindings: freshBindings, serverNowMs: nowMs };
+    appendSysLog_("RESUME", "ALL", "♻️ Quét kiểm toán Drive xong (" + reportLines.length + " bài) • Sẵn sàng chạy Direct AI!");
+    return { status: "success", auditedCount: reportLines.length, reportLines: reportLines, jobsIndex: idx, gradeTraBaiSheets: getGradeTraBaiSheetLinksMap_(), serverNowMs: nowMs };
   } finally {
     lock.releaseLock();
   }

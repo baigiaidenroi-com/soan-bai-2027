@@ -1,12 +1,13 @@
 {
-    "version":  "7.6.1",
+    "version":  "7.8.0",
     "autoReloadWhenIdle":  true,
-    "note":  "V7.6.1 HOTFIX (Cập nhật Web + Code.gs): Triệt tiêu tận gốc lỗi 503 \u0027high demand\u0027 trên gemini-4-hydrogen làm khóa sạch cả dàn 10 API Key thành Cooldown ở Part 6/7/8/10 + Failover tức thì theo từng Model trên cùng 1 Key + Auto chạy tiếp các Part còn lại nếu 1 Part bị trục trặc",
+    "note":  "V7.8.0 FINAL (PHASE 3 + PHASE 4 — Web + Code.gs): Dọn sạch 100% mã chết NotebookLM/Lease-Lock + Sửa sâu Prompt Comic (chia thì/S/mạo từ chuẩn, bỏ *) \u0026 Grammar (hình mini \u003c=8%, chữ siêu to, Practice KW HOA + đáp án → in ngược 180° không đậm) + Xuất .DOCX OOXML 2s (A4 Dọc + Khay 6 Ảnh tự xoay 90° + Header gạch chân đen + Hybrid Consolas/Arial + QA 8 Đèn + Print Preview + .ZIP Unit) + Đẩy 1-Click TSV lên Google Sheet TraBaiVOCAB_Bank riêng cho từng Khối L6/L7/L8/L9",
     "changelog":  [
-                      "🛡️ FIX TẬN GỐC LỖI COOLDOWN HÀNG LOẠT DO 503 (gemini-4-hydrogen): Khi 1 model bị quá tải 503 (\u0027high demand\u0027) hoặc hết quota 429, Code.gs chỉ tạm nghỉ ĐÚNG model đó (120s) hoặc cặp (Key × Model) đó (65s) — TUYỆT ĐỐI KHÔNG khóa cả API Key, và nhảy ngay sang gemini-3.1-flash-lite / gemini-3-flash-preview trên CÙNG Key trong chưa đầy 1 giây!",
-                      "⚡ ƯU TIÊN MODEL ỔN ĐỊNH \u0026 TỐC ĐỘ CAO CHO P6–P10: Chuyển gemini-3-flash-preview \u0026 gemini-3.1-flash-lite lên trước gemini-4-hydrogen/helium (kể cả Key đã soi cache cũ) + bật noThink cho 3 Prompt Ảnh P6 để chạy vèo 25–35s.",
-                      "🔄 AUTO KHÔNG NGẮT MẠCH CHUỖI 10 PARTS: Nếu 1 Part độc lập (VD P6) lỡ trục trặc, hệ thống vẫn chạy tiếp trọn vẹn P7 ➔ P8 ➔ P9 ➔ P10 thay vì dừng đột ngột giữa chừng."
+                      "🧹 ZERO-NLM 100% SẠCH MÃ CHẾT: Cắt bỏ hoàn toàn ~36KB mã NotebookLM/Lease-Lock 3 phút không còn dùng trên cả Code.gs \u0026 index.html.",
+                      "🎨 CHUẨN HÓA PROMPT COMIC \u0026 GRAMMAR: Comic 12 khung bắt buộc chia thì/chủ ngữ/mạo từ chuẩn tự nhiên (bỏ *); Grammar thu nhỏ hình góc (\u003c=8%) để chữ siêu to, khóa tiêu đề trên cùng, Practice in HOA cấu trúc + dòng đáp án → in ngược 180° không đậm phía dưới.",
+                      "⚡ PHASE 3 — XUẤT .DOCX OOXML 2 GIÂY + KHAY KÉO-THẢ 6 ẢNH TỰ XOAY 90°: A4 Dọc lề tối ưu xuất PDF (Top 0.50\"/Bot 0.45\"/L-R 0.35\"), Header 2 vế + gạch chân đen 1.25pt + Preset bộ sách, Footer số trang giữa 10pt, Hybrid Font Consolas+Arial, đúng thứ tự trang, QA 8 Đèn, Xem Trước A4, Quick Answer Slip GV, .ZIP trọn bộ Unit \u0026 tự đồng bộ Drive B6.",
+                      "📊 PHASE 4 — ĐẨY 1-CLICK LÊN GOOGLE SHEET TraBaiVOCAB_Bank THEO TỪNG KHỐI LỚP: Ô dán \u0026 lưu link Sheet riêng trong từng Khối (L6, L7, L8, L9) + nút Đẩy 1-Click Ghi đè đúng Unit hoặc Nối tiếp ngay tại Trạm Trả Bài."
                   ],
-    "buildId":  "20261222_213459",
-    "updatedAtVN":  "22/12/2026 21:34:59"
+    "buildId":  "20261223_110145",
+    "updatedAtVN":  "23/12/2026 11:01:45"
 }

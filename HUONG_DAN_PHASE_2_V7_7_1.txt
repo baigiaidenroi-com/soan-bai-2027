@@ -1,0 +1,16 @@
+========================================================================
+ELT STUDIO 2027 — HƯỚNG DẪN CẬP NHẬT PHASE 2 (V7.7.1)
+========================================================================
+
+1. NÂNG CẤP TRỌNG TÂM TRONG PHASE 2 (V7.7.1):
+- Chạy 10 Parts trực tiếp từ trình duyệt (Browser-Direct AI — có ô tích '⚡ Chạy Trực Tiếp (0 Timeout • P6 3 Luồng)' bật sẵn ở đầu Bước 5–6):
+  * Trình duyệt chỉ gọi GAS 1 lần (~1.5s) để lấy nguồn đã khóa Bước 4, sau đó bắn thẳng Gemini AI bằng dàn Key (tự xoay khi 503/429 theo từng model, không khóa cả Key, tự nối tiếp khi dài) và lưu kết quả lên Drive 2A (~1.5s).
+  * Triệt tiêu 100% lỗi Timeout 90s/135s của GAS ở P6, P7, P8, P10; vẫn tự động chuyển dự phòng sang GAS nếu chỉ có Key Vertex.
+- Chạy SONG SONG 3 luồng cho Part 6 (Prompt 1 WF + Prompt 2 PREP + Prompt 3 VOCAB chạy đồng thời trên 3 Key khác nhau ➔ xong trong ~15–22 giây).
+- Chạy lại riêng từng thẻ Image Prompt (P6 / P7 / P8 / P10) cũng chạy Browser-Direct tức thì (~8–15 giây).
+- Khóa chống Auto-Reload khi đang sửa tay (Dirty-Edit Guard): khi đang sửa Bước 4 hoặc khung Bước 5 chưa bấm Lưu, nút Lưu đổi nhãn 'Chưa lưu!' và app tạm hoãn tự reload bản mới cho tới khi bạn bấm Lưu xong.
+
+2. CÁCH CẬP NHẬT (45 GIÂY):
+- Bước 1: Giải nén đè toàn bộ tệp trong ELT_SOAN_BAI_2027_V7_7_1_PHASE2.zip vào thư mục dự án, bấm đúp 1_CLICK_DAY_LEN_GITHUB.bat.
+- Bước 2: Mở Code_gs_V7_7_1_PHASE2_FULL.txt, dán đè vào Code.gs trên Apps Script -> Ctrl+S -> Triển khai -> Quản lý các bản triển khai -> Bút chì -> Phiên bản mới -> Triển khai (thêm 2 action nhẹ getStage5ExecContext & saveStage5DirectResult).
+- Bước 3: Mở Web App (V7.7.1 + GAS✓) -> kiểm tra ô '⚡ Chạy Trực Tiếp (0 Timeout • P6 3 Luồng)' đã tích xanh -> bấm chạy thử Part 6 (thấy 3 luồng xong song song!) hoặc Full 1 ➔ 10.

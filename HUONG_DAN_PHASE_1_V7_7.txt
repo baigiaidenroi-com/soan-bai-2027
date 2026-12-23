@@ -1,0 +1,24 @@
+========================================================================
+ELT STUDIO 2027 — HƯỚNG DẪN CẬP NHẬT PHASE 1 (V7.7.0)
+========================================================================
+
+1. CÁC NÂNG CẤP TRỌNG TÂM ĐÃ HOÀN TẤT TRONG PHASE 1 (V7.7.0):
+- Toàn bộ 6 Prompt Ảnh (P6 WF/PREP/VOCAB + P7 Grammar + P8 Phonetics Half-Page 3:2 + P10C 12-Panel High-Key Xianxia Comic):
+  * Khóa 1-bit thuần Trắng–Đen (#000000 / #FFFFFF), nét sáng thoáng 0.4–0.85pt, cấm từ kích hoạt màu (hologram/neon/glow/gold).
+  * Story 12-Panel tự chia cứng 2–3 từ khóa độc nhất mỗi khung (0% trùng lặp toàn truyện), tỉ lệ 1:6.5 kịch tính, 70% nền trắng.
+- P1–P5 (Từ vựng & Cây ASCII):
+  * Ví dụ <=8 từ đơn giản A1–A2 (có bộ gác cổng tự rút ngắn nếu AI viết dài).
+  * Nhánh cây siêu gọn (├ / └ ), Hybrid Font Consolas (cành) + Arial (chữ), Gốc 11pt Bold, TẤT CẢ từ phát sinh & Vocab VIẾT HOA, [CHỦ ĐỀ ...] và [IN]/[TO] sát lề trái mất trục dọc ngoài.
+- P7–P9 (Ngữ pháp & Phát âm):
+  * Dọn sạch 100% rác prompt (MAX ADVANCED, NHÁNH 1:, /HSG & Traps, TEACHER SECTION ở bản HS), in đậm tiêu đề nhánh & 100% công thức.
+  * Cách phát âm bình dân dễ hiểu; Mindmap Phonetics viết HOA RULE & KW dạng công thức ngắn.
+  * Tự động Kiểm toán 3+1 + Xáo trộn Fisher-Yates Random vị trí đáp án A/B/C/D (không 3 câu liên tiếp giống nhau, không chu kỳ) và đồng bộ 100% giữa PART 8 & PART 9.
+  * Bản Học Sinh ẩn SUMMARY & COMPARISON, xuất đủ cả bảng 50 câu đề trống + bảng PHÁT ÂM SELF-CHECK.
+- P10 (Story):
+  * Cốt truyện 4 Hồi liên hoàn giàu twist + Sổ đen 4 trường (Nhân vật, Bối cảnh, Bảo bối, Twist) chống trùng tuyệt đối.
+  * Khóa Emoji độc nhất & đúng nghĩa 100%; rút đúng 3 cặp Confusing Words thật/đoạn ngay từ đoạn truyện phía trên.
+
+2. CÁCH CẬP NHẬT (45 GIÂY):
+- Bước 1: Giải nén đè toàn bộ tệp trong ELT_SOAN_BAI_2027_V7_7_0_PHASE1.zip vào thư mục dự án, chạy 1_CLICK_DAY_LEN_GITHUB.bat.
+- Bước 2: Mở Code_gs_V7_7_0_PHASE1_FULL.txt, dán đè vào Code.gs trên Apps Script -> Ctrl+S -> Triển khai -> Quản lý các bản triển khai -> Bút chì -> Phiên bản mới -> Triển khai.
+- Bước 3: Mở Web App (V7.7.0 + GAS✓) -> chạy thử Bước 5 để kiểm chứng P1–P10 chuẩn mới trước khi sang PHASE 2 & PHASE 3 (Xuất DOCX docx.js + Khay kéo thả 6 ảnh tự xoay 90 độ)!

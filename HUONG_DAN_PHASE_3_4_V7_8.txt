@@ -1,0 +1,24 @@
+========================================================================
+ELT STUDIO 2027 V7.8.0 FINAL — HƯỚNG DẪN CẬP NHẬT PHASE 3 + PHASE 4
+========================================================================
+
+1. TỔNG HỢP NÂNG CẤP (HOÀN TẤT TRỌN BỘ 4 PHASE):
+- [Dọn sạch Zero-NLM]: Xóa sạch 100% mã chết NotebookLM / Lease-Lock 3 phút trên cả Code.gs (~25KB) và index.html (~11KB).
+- [Tinh chỉnh Prompt Ảnh]:
+  * Story 12-Panel Comic: Khóa bắt buộc chia thì, chia to be, chia chủ ngữ, thêm mạo từ tự nhiên (YOU ARE DEPENDENT ON IT!, WE DYE THIS FABRIC!, I KEEP MY PROMISE!) và bỏ dấu * trong bóng thoại.
+  * Grammar Mindmap: Thu nhỏ hình minh họa góc (<=8%) dành >=90% diện tích cho chữ siêu to; có thanh tiêu đề đỉnh; mục PRACTICE in HOA từ khóa/cấu trúc biến đổi + dòng đáp án đặt riêng phía dưới có dấu → đầu dòng, chữ thường KHÔNG đậm và IN NGƯỢC 180°.
+- [PHASE 3 — Động cơ xuất .DOCX OOXML 2 giây + Khay 6 Ảnh]:
+  * Khay kéo-thả / chọn / dán (Ctrl+V) 6 ảnh ngay đầu Bước 5-6 (lưu bền IndexedDB theo từng Job).
+  * Tự xoay ngang 90° bằng Canvas cho 5 ảnh ngang (STORY, WORD FORM, PREP, VOCAB, GRAMMAR) phủ 99.6% khung A4 Dọc; giữ ngang 0° nửa trên trang A4 Dọc cho ảnh PHONETICS.
+  * 100% A4 Portrait, lề chuẩn xuất PDF (Top 0.50", Bottom 0.45", Left/Right 0.35", Header/Footer 0.20").
+  * Header 2 vế + gạch chân đen 1.25pt (tự đổi Khối lớp + Bộ sách), Footer số trang giữa Arial 10pt, Hybrid Font Consolas+Arial cho cây ASCII, đúng thứ tự trang, Smart Page-Fit, Bảng đèn QA 8 tiêu chí, Xem Trước A4, Quick Answer Slip GV, .ZIP trọn bộ Unit & tự lưu Drive B6.
+- [PHASE 4 — Kết nối 1-Click Google Sheet TraBaiVOCAB_Bank theo từng Khối]:
+  * Ô dán & lưu link Google Sheet riêng ngay trong từng Khối lớp (L6 / L7 / L8 / L9 — đồng bộ cả máy & Cloud).
+  * Ngay tại Trạm Trả Bài: chọn '🔄 Ghi đè đúng Unit' (chống trùng dòng) hoặc '➕ Nối tiếp cuối Sheet' -> bấm '🚀 Đẩy 1-Click Lên Sheet Khối'.
+
+2. CÁCH CẬP NHẬT (45 GIÂY — CHỈ CẦN LÀM 1 LẦN DUY NHẤT CHO CẢ PHASE 3 + PHASE 4):
+- Bước 1: Giải nén đè toàn bộ tệp trong ELT_SOAN_BAI_2027_V7_8_0_FINAL.zip vào thư mục dự án, bấm đúp 1_CLICK_DAY_LEN_GITHUB.bat.
+- Bước 2: Mở Code_gs_V7_8_0_FINAL_FULL.txt, dán đè vào Code.gs trên Apps Script -> Ctrl+S -> Triển khai -> Quản lý các bản triển khai -> Bút chì -> Phiên bản mới -> Triển khai.
+- Bước 3: Mở Web App (V7.8.0 + GAS✓):
+  * Chọn từng Khối lớp (L6/L7/L8/L9), dán link Google Sheet TraBaiVOCAB_Bank tương ứng vào khung xanh dương '📊 Sheet Trả Bài Khối Lx' rồi bấm '💾 Lưu Link Khối'.
+  * Tại Bước 5-6: kéo thả ảnh vào Khay 6 Ảnh -> bấm '👁️ Xem Trước A4' -> bấm '⚡ Xuất Word 2s (.DOCX HS + GV)' hoặc '📦 Tải .ZIP Trọn Bộ'.

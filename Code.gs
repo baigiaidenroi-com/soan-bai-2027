@@ -1,5 +1,5 @@
 // =========================================================================================
-// ELT STUDIO 2027 V7.8.0 FINAL — Code.gs (100% ZERO-NLM • PHASE 3 OOXML DOCX + PHASE 4 SHEETS)
+// ELT STUDIO 2027 V7.8.2 FINAL — Code.gs (100% ZERO-NLM • PHASE 3 OOXML DOCX + PHASE 4 SHEETS)
 // - GĐ1: 3-Tier Storage (Cache / Properties<1KB / Drive+Sheets) + Auto-Discovery AI Key Hub
 // - GĐ2: Nạp 7 Nguồn + Hybrid OCR 3 Tầng + Checkpoint từng mẻ + Auto-Load Cumulative Memory
 // - GĐ3: Bóc 3 Danh Sách Trực Tiếp bằng Dàn API Keys (100% Zero-NLM, đã xóa sạch Lease-Lock)
@@ -8,7 +8,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "7.8.0",
+  VERSION: "7.8.2",
   DEFAULT_ROOT_FOLDER_ID: "1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
@@ -426,7 +426,7 @@ function getUnitFolders_(customDriveUrl, gradeCode, unitName, createAllStages) {
 }
 
 // =========================================================================================
-// 3. GIAI ĐOẠN 1 — AI ROUTER (TỰ DÒ MODEL MỚI NHẤT) & CLOUD-RELAY NLM
+// 3. GIAI ĐOẠN 1 — AI ROUTER (TỰ DÒ MODEL MỚI NHẤT) & DIRECT AI ROUTER
 // =========================================================================================
 
 function rankGeminiModels_(modelNames, includeGemma) {
@@ -2569,11 +2569,11 @@ function handleControlJob_(payload) {
           lj.checkpointDetail = "✅ Đã khóa 1B! Muốn lọc lại từ đầu hãy bấm nút '🔄 Lọc Lại'.";
         } else {
           lj.phaseStatus = "PHASE_1_DONE_CURATION";
-          lj.checkpointDetail = "🎉 Đã đủ 3/3 List trong 1A — Không cần chạy NLM! Bấm '📥 Duyệt' hoặc '🔄 Lọc Lại'.";
+          lj.checkpointDetail = "🎉 Đã đủ 3/3 List trong 1A — Đã sẵn sàng Bước 4! Bấm '📥 Duyệt' hoặc '🔄 Lọc Lại'.";
         }
       } else {
         lj.phaseStatus = "PHASE_1_WAITING_NLM";
-        lj.checkpointDetail = "♻️ Đã nhả khóa Lease — sẵn sàng giao Acc NLM chạy phần còn thiếu!";
+        lj.checkpointDetail = "♻️ Đã làm mới trạng thái — sẵn sàng bấm AI Bóc 3 Danh Sách!";
       }
       lj.updatedAt = Date.now();
       idx[jobKey] = lj;
@@ -2631,7 +2631,7 @@ function handleControlJob_(payload) {
       rj.assignedWorkerId = "";
       rj.claimTimestamp = 0;
       rj.phaseStatus = "PHASE_1_WAITING_NLM";
-      rj.checkpointDetail = "🔄 Đã xóa " + trashed1A + " file 1A & tạo Radar v" + rj.radarVersion + " (" + radarChars + " kt) — Chờ NLM tự thay nguồn & lọc lại!";
+      rj.checkpointDetail = "🔄 Đã xóa " + trashed1A + " file 1A & tạo Radar v" + rj.radarVersion + " (" + radarChars + " kt) — Đang tự khởi chạy AI Bóc 3 Danh Sách trực tiếp!";
       rj.updatedAt = Date.now();
       idx[jobKey] = rj;
       saveJobsIndex_(idx);
@@ -3706,6 +3706,55 @@ function enforceUniqueSemanticEmojisP10_(part8AText) {
     }
     return pickFresh(kw) + " " + kw;
   });
+}
+
+function extractPart8Table50Q_(part8Text) {
+  var src = String(part8Text || "").replace(/\r\n/g, "\n");
+  var sumM = src.match(/(?:^|\n)(?:#{1,4}\s*|\*{0,2})II\.\s*SUMMARY[\s\S]*?(?=(?:\n)(?:#{1,4}\s*|\*{0,2})III\.|$)/i);
+  var q50M = src.match(/(?:^|\n)(?:#{1,4}\s*|\*{0,2})V\.\s*[^\n]*50[^\n]*[\s\S]*$/i) || src.match(/(?:^|\n)(?:#{1,4}\s*|\*{0,2})V\.\s*[\s\S]*$/i);
+  var scanChunk = function(chunk) {
+    var out = [];
+    String(chunk || "").split("\n").forEach(function(l) {
+      var t = l.trim();
+      if (!t || t.charAt(0) !== "|") return;
+      var norm = t.replace(/\|+\s*$/, "|");
+      var cells = norm.replace(/^\|/, "").replace(/\|$/, "").split("|").map(function(c) {
+        return c.replace(/\*\*/g, "").replace(/`/g, "").trim();
+      });
+      if (cells.length !== 5) return;
+      var mNo = cells[0].match(/^Q?(\d{1,2})\.?$/i);
+      if (!mNo) return;
+      if ([1, 2, 3, 4].every(function(ci) { return cells[ci] && /[a-zA-Z]{2,}/.test(cells[ci]); })) {
+        var cleanOpts = [1, 2, 3, 4].map(function(ci) { return cells[ci].replace(/^[A-D][.)]\s*/i, "").trim(); });
+        out.push("| Q" + parseInt(mNo[1], 10) + " | " + cleanOpts.join(" | ") + " |");
+      }
+    });
+    return out;
+  };
+  var rows = q50M ? scanChunk(q50M[0]) : [];
+  if (rows.length < 10) rows = scanChunk(src);
+  return {
+    summaryText: sumM ? sumM[0].trim() : "",
+    rows: rows,
+    tableText: "| No. | A | B | C | D |\n| --- | --- | --- | --- | --- |\n" + rows.join("\n")
+  };
+}
+
+function findBadPart8Rows_(rows) {
+  var bad = [];
+  (rows || []).forEach(function(r) {
+    var cells = r.replace(/^\|/, "").replace(/\|$/, "").split("|").map(function(c) { return c.trim(); });
+    if (cells.length !== 5) { bad.push(r); return; }
+    var seen = {};
+    var hasDup = false;
+    for (var i = 1; i <= 4; i++) {
+      var w = cells[i].toLowerCase().replace(/[^a-z'-]/g, "");
+      if (!w || w.length < 2 || seen[w]) { hasDup = true; break; }
+      seen[w] = true;
+    }
+    if (hasDup) bad.push(r);
+  });
+  return bad;
 }
 
 function auditAndRandomizePhonetics50Q_(p9Rows, p8Text) {

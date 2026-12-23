@@ -1,13 +1,11 @@
 {
-    "version":  "7.8.0",
+    "version":  "7.8.2",
     "autoReloadWhenIdle":  true,
-    "note":  "V7.8.0 FINAL (PHASE 3 + PHASE 4 — Web + Code.gs): Dọn sạch 100% mã chết NotebookLM/Lease-Lock + Sửa sâu Prompt Comic (chia thì/S/mạo từ chuẩn, bỏ *) \u0026 Grammar (hình mini \u003c=8%, chữ siêu to, Practice KW HOA + đáp án → in ngược 180° không đậm) + Xuất .DOCX OOXML 2s (A4 Dọc + Khay 6 Ảnh tự xoay 90° + Header gạch chân đen + Hybrid Consolas/Arial + QA 8 Đèn + Print Preview + .ZIP Unit) + Đẩy 1-Click TSV lên Google Sheet TraBaiVOCAB_Bank riêng cho từng Khối L6/L7/L8/L9",
+    "note":  "V7.8.2 HOTFIX (Cập nhật Web + Code.gs): Khôi phục 2 hàm extractPart8Table50Q_ \u0026 findBadPart8Rows_ bị thiếu trong Code.gs (dứt điểm lỗi \u0027extractPart8Table50Q_ is not defined\u0027) + chuyển nút \u0027💾 Lưu \u0026 Xuất Lại Word\u0027 và luồng Tự Động Xuất Word sang động cơ Instant OOXML 2s (nhúng đủ 6/6 ảnh tự xoay 90°)",
     "changelog":  [
-                      "🧹 ZERO-NLM 100% SẠCH MÃ CHẾT: Cắt bỏ hoàn toàn ~36KB mã NotebookLM/Lease-Lock 3 phút không còn dùng trên cả Code.gs \u0026 index.html.",
-                      "🎨 CHUẨN HÓA PROMPT COMIC \u0026 GRAMMAR: Comic 12 khung bắt buộc chia thì/chủ ngữ/mạo từ chuẩn tự nhiên (bỏ *); Grammar thu nhỏ hình góc (\u003c=8%) để chữ siêu to, khóa tiêu đề trên cùng, Practice in HOA cấu trúc + dòng đáp án → in ngược 180° không đậm phía dưới.",
-                      "⚡ PHASE 3 — XUẤT .DOCX OOXML 2 GIÂY + KHAY KÉO-THẢ 6 ẢNH TỰ XOAY 90°: A4 Dọc lề tối ưu xuất PDF (Top 0.50\"/Bot 0.45\"/L-R 0.35\"), Header 2 vế + gạch chân đen 1.25pt + Preset bộ sách, Footer số trang giữa 10pt, Hybrid Font Consolas+Arial, đúng thứ tự trang, QA 8 Đèn, Xem Trước A4, Quick Answer Slip GV, .ZIP trọn bộ Unit \u0026 tự đồng bộ Drive B6.",
-                      "📊 PHASE 4 — ĐẨY 1-CLICK LÊN GOOGLE SHEET TraBaiVOCAB_Bank THEO TỪNG KHỐI LỚP: Ô dán \u0026 lưu link Sheet riêng trong từng Khối (L6, L7, L8, L9) + nút Đẩy 1-Click Ghi đè đúng Unit hoặc Nối tiếp ngay tại Trạm Trả Bài."
+                      "🔧 SỬA DỨT ĐIỂM LỖI \u0027extractPart8Table50Q_ is not defined\u0027 TRONG Code.gs: Khôi phục đầy đủ 2 hàm extractPart8Table50Q_ \u0026 findBadPart8Rows_ bị rơi ở bản trước ➔ Cả xuất Google Docs dự phòng lẫn P8/P9 GAS fallback chạy mượt 100%.",
+                      "⚡ CHUYỂN TOÀN BỘ NÚT XUẤT WORD SANG OOXML 2 GIÂY (NHÚNG 6/6 ẢNH): Nút \u0027💾 Lưu \u0026 Xuất Lại Word\u0027 góc dưới, luồng Auto-Export 10/10 Parts và nút Thử Xuất Lại nay chạy thẳng động cơ OOXML 2 giây trên trình duyệt kèm đầy đủ 6/6 ảnh đã thả trong Khay Ảnh + tự đồng bộ Drive B6!"
                   ],
-    "buildId":  "20261223_110145",
-    "updatedAtVN":  "23/12/2026 11:01:45"
+    "buildId":  "20261223_111647",
+    "updatedAtVN":  "23/12/2026 11:16:47"
 }

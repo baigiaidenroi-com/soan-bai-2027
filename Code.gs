@@ -1,5 +1,5 @@
 // =========================================================================================
-// ELT STUDIO 2027 V7.18.0 DEEP GRAMMAR — Code.gs (100% ZERO-NLM • PHASE 3 OOXML DOCX + PHASE 4 SHEETS)
+// ELT STUDIO 2027 V7.19.0 PRECISION GRAMMAR — Code.gs (100% ZERO-NLM • PHASE 3 OOXML DOCX + PHASE 4 SHEETS)
 // - GĐ1: 3-Tier Storage (Cache / Properties<1KB / Drive+Sheets) + Auto-Discovery AI Key Hub
 // - GĐ2: Nạp 7 Nguồn + Hybrid OCR 3 Tầng + Checkpoint từng mẻ + Auto-Load Cumulative Memory
 // - GĐ3: Bóc 3 Danh Sách Trực Tiếp bằng Dàn API Keys (100% Zero-NLM, đã xóa sạch Lease-Lock)
@@ -8,7 +8,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "7.18.0",
+  VERSION: "7.19.0",
   DEFAULT_ROOT_FOLDER_ID: "1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
@@ -3579,7 +3579,7 @@ function sanitizeStage5TextG2_(partNum, rawText) {
     }).join("\n");
   }
   if (partNum === 7) {
-    t = t.replace(/\(\s*USE\s*:\s*([^)]+)\)/gi, "($1)");
+    t = t.replace(/\(\s*USE\s*:\s*([^)]+)\)/gi, "($1)").replace(/\(([A-Z0-9][A-Z0-9\s'-]{0,28}?)\s*\|\s*([^()\n]{2,140})\)/g, "($1) [$2]");
     // V7.18.0: Dọn sạch rác prompt + tự động VIẾT HOA IN ĐẬM 100% công thức, cặp dễ nhầm (↔) & cụm cố định (+) ở cả 5 nhánh!
     t = t.replace(/\s*\(MAX ADVANCED[^)]*\)/gi, "")
          .replace(/\s*\(GOM 100%[^)]*\)/gi, "")
@@ -3592,7 +3592,7 @@ function sanitizeStage5TextG2_(partNum, rawText) {
       if (mBr) {
         var pfx = mBr[1];
         var body = mBr[2].replace(/\*{2,}/g, "").trim();
-        if (/^(?:CORE FORMULAS|USES & SIGNALS|TRANSFORMATION MATRIX|EXAM TRAPS|NATURAL EXPRESSIONS)/i.test(body)) {
+        if (/^(?:CORE FORMULAS|USES(?:\s*&|,)|TRANSFORMATION MATRIX|EXAM TRAPS|NATURAL EXPRESSIONS)/i.test(body)) {
           return pfx + "**" + body.toUpperCase() + "**";
         }
         if (!/^(?:Ví\s*dụ|Ex\s*:|✗|✓|Lưu\s*ý|Chú\s*ý|Chốt\s*:)/i.test(body)) {
@@ -4061,23 +4061,26 @@ function buildPart7B50QSub_(ctx, part7AText) {
     "NHIỆM VỤ (NHỊP 7B): Dựa 100% vào cây LÝ THUYẾT DEEP DIVE bên dưới, viết ĐẦY ĐỦ 2 MỤC:\n\n" +
     "### II. QUESTION BANK — 50 CÂU SENTENCE TRANSFORMATION\n" +
     "- Chia đúng 3 phần sạch chuẩn in ấn (KHÔNG ghi `HSG & Traps`): `**Phần 1: Cơ bản (Q1–Q15)**`, `**Phần 2: Vận dụng (Q16–Q35)**`, `**Phần 3: Nâng cao (Q36–Q50)**`. KHÔNG lộ đáp án ở mục II.\n" +
-    "- **LUẬT 1 — VIẾT HOA CỤM TỪ GỢI Ý BIẾN ĐỔI NGAY TRONG CÂU GỐC (BẮT BUỘC 100%):** Trong MỌI câu đề Q1–Q50, BẮT BUỘC **VIẾT IN HOA** đúng từ/cụm từ đóng vai trò cấu trúc gốc cần biến đổi để học sinh nhìn 1 phát thấy ngay hướng chuyển đổi!\n" +
-    "- **LUẬT 2 — GHI ĐẦY ĐỦ CÔNG THỨC SÚC TÍCH NGAY CẠNH KEYWORD TRONG `(...)` (BẮT BUỘC):** Với MỌI câu có công thức biến đổi cấu trúc từ A sang B, ghi ĐẦY ĐỦ công thức ngay sau keyword trong cùng ngoặc đơn theo mẫu `(KEYWORD | CÔNG THỨC A ⇔ CÔNG THỨC B)` — **CỰC KỲ SÚC TÍCH, NGẮN GỌN, CHỈ THỂ HIỆN CHUYỂN ĐỔI GIỮA A VÀ B, KHÔNG NÓI GÌ THÊM, KHÔNG VIẾT TIẾNG VIỆT TRONG NGOẶC**!\n" +
-    "  * Mẫu chuẩn:\n" +
-    "    `1. IT IS NOT A GOOD IDEA TO travel alone at night. (AVOID | NOT A GOOD IDEA TO-V ⇔ AVOID + V-ING)`\n" +
+    "- **ĐỘ DÀI CÂU ĐỀ CHUẨN GỌN:** Mỗi câu gốc dài **10–12 từ**, dùng từ vựng đơn giản dễ hiểu, đủ Chủ ngữ + Động từ (S+V), rõ nghĩa.\n" +
+    "- **LUẬT 1 — VIẾT HOA CỤM TỪ GỢI Ý BIẾN ĐỔI NGAY TRONG CÂU GỐC (100% CÂU):** Viết IN HOA đúng từ/cụm cấu trúc gốc cần biến đổi để học sinh nhìn 1 phát thấy ngay hướng chuyển đổi.\n" +
+    "- **LUẬT 2 — ĐÓNG TRỌN TỪ KHÓA TRONG `(...)` RIÊNG BIỆT & GHI CÔNG THỨC SÚC TÍCH NGAY KẾ BÊN TRONG `[...]`:**\n" +
+    "  * Từ khóa (KW) PHẢI đóng hoàn toàn trong dấu ngoặc đơn riêng **`(KEYWORD)`** — **TUYỆT ĐỐI KHÔNG gộp công thức vào bên trong dấu `(...)` cùng KW**!\n" +
+    "  * Nếu câu có công thức biến đổi cấu trúc, ghi ĐẦY ĐỦ công thức ngay kế bên trong ngoặc vuông **`[CÔNG THỨC A ⇔ CÔNG THỨC B]`** — **CỰC KỲ SÚC TÍCH, NGẮN GỌN, CHỈ HIỂN THỊ CHUYỂN ĐỔI GIỮA A VÀ B, KHÔNG NÓI GÌ THÊM, KHÔNG TIẾNG VIỆT**!\n" +
+    "  * Mẫu chuẩn 100%:\n" +
+    "    `1. IT IS EXCITING TO EXPLORE the hidden caves on this island. (EXPLORING) [IT IS + ADJ + TO-V ⇔ V-ING + IS + ADJ]`\n" +
     "    `→ `\n" +
-    "    `2. I PREFER cycling TO driving in the morning. (RATHER | PREFER V-ING TO V-ING ⇔ WOULD RATHER V0 THAN V0)`\n" +
+    "    `2. IT IS NOT A GOOD IDEA TO travel alone at night. (AVOID) [NOT A GOOD IDEA TO-V ⇔ AVOID + V-ING]`\n" +
     "    `→ `\n" +
-    "    `3. She SPENT TWO HOURS finishing her difficult math homework. (TOOK | SPEND + TIME + V-ING ⇔ IT TAKES + O + TIME + TO-V)`\n" +
+    "    `3. I PREFER cycling TO driving to work in the morning. (RATHER) [PREFER V-ING TO V-ING ⇔ WOULD RATHER V0 THAN V0]`\n" +
     "    `→ `\n" +
-    "    `4. IT IS NO USE persuading him to change his mind. (POINT | IT IS NO USE + V-ING ⇔ THERE IS NO POINT IN + V-ING)`\n" +
+    "    `4. She SPENT TWO HOURS finishing her difficult math homework yesterday. (TOOK) [SPEND + TIME + V-ING ⇔ IT TAKES + O + TIME + TO-V]`\n" +
     "    `→ `\n" +
-    "    `5. My father MANAGED TO repair the broken bicycle yesterday. (SUCCEEDED | MANAGE + TO-V ⇔ SUCCEED IN + V-ING)`\n" +
+    "    `5. IT IS NO USE persuading him to change his final plan. (POINT) [IT IS NO USE + V-ING ⇔ THERE IS NO POINT IN + V-ING]`\n" +
     "    `→ `\n" +
-    "  * Không ghi chữ `USE:`. Nếu câu nào có thể kèm 1–2 từ gợi ý mở đầu sau `→` thì KHÔNG lặp từ khóa trong ngoặc.\n\n" +
+    "  * Không ghi chữ `USE:`. Nếu câu nào chỉ đổi động từ thuần túy không có cặp A⇔B thì ghi gọn `(KEYWORD) [KEYWORD + V-ING]` hoặc chỉ `(KEYWORD)`.\n\n" +
     "### III. ĐÁP ÁN & GIẢI THÍCH CHI TIẾT (Q1–Q50)\n" +
     "- Bọc trọn trong `=== ĐÁP ÁN & GIẢI THÍCH ===` ... `=== HẾT ĐÁP ÁN ===`.\n" +
-    "- Đủ 50/50 câu Q1–Q50: Đáp án hoàn chỉnh đồng nghĩa 100% câu gốc + **Công thức in đậm** + `Chốt:` bẫy cần tránh.\n\n" +
+    "- Đủ 50/50 câu Q1–Q50: Đáp án hoàn chỉnh đồng nghĩa 100% + **Công thức in đậm** + `Chốt:` bẫy cần tránh.\n\n" +
     "=== CÂY LÝ THUYẾT DEEP DIVE VỪA SOẠN (7A) ===\n" + String(part7AText || "").slice(0, 18000);
 }
 
@@ -4270,18 +4273,25 @@ function buildStage5SuperPrompt_(partNum, ctx) {
   }
   if (partNum === 7) {
     return globalRule +
-      "NHIỆM VỤ (NHỊP 7A — LÝ THUYẾT DEEP DIVE CHUYÊN SÂU TỐI ĐA): Viết riêng **I. LÝ THUYẾT TRỌNG TÂM** cho chủ điểm Ngữ pháp của Unit này ở độ sâu CHUYÊN SÂU NHẤT (phục vụ ôn luyện nâng cao, thi vào 10 & HSG theo trần " + ctx.targetCeiling + ").\n" +
-      "(50 câu bài tập & Đáp án sẽ chạy ở nhịp 7B riêng; ở nhịp 7A này DỒN 100% DUNG LƯỢNG vào viết thật SÂU, ĐẦY ĐỦ, KHÔNG SƠ SÀI, KHÔNG CẮT BỚT cho TẤT CẢ 5 NHÁNH! Cấm rác prompt `MAX ADVANCED`, `NHÁNH 1:`, `/HSG`).\n\n" +
+      "NHIỆM VỤ (NHỊP 7A — LÝ THUYẾT DEEP DIVE KHOA HỌC, ZERO OVERLAP): Viết riêng **I. LÝ THUYẾT TRỌNG TÂM** cho chủ điểm Ngữ pháp của Unit này ở độ sâu CHUYÊN SÂU NHẤT (trần " + ctx.targetCeiling + "), phân bổ 5 nhánh **HOÀN TOÀN TÁCH BIỆT, LOGIC, ZERO TRÙNG LẶP**.\n" +
+      "(50 câu bài tập & Đáp án sẽ chạy ở nhịp 7B riêng; ở nhịp 7A này DỒN 100% DUNG LƯỢNG cho 5 nhánh Lý thuyết. Cấm rác prompt `MAX ADVANCED`, `NHÁNH 1:`, `/HSG`).\n\n" +
+      "**LUẬT VÀNG CHO CÂU VÍ DỤ PHẦN NGỮ PHÁP (BẮT BUỘC 100%):**\n" +
+      "- MỌI dòng `└── Ví dụ:` CHỈ viết **ĐÚNG 1 CÂU VÍ DỤ DUY NHẤT**, độ dài **CHÍNH XÁC 10–12 TỪ** (TUYỆT ĐỐI KHÔNG quá 12 từ để không bị rớt dòng dài!), dùng từ vựng đơn giản (A1–A2), bảo đảm đầy đủ **Chủ ngữ + Động từ (S + V)** và ý nghĩa trọn vẹn đàng hoàng.\n\n" +
       "### I. LÝ THUYẾT TRỌNG TÂM\n" +
       "- Đặt trọn 1 cây kiến thức sạch trong khối ```text dùng nhánh dài đẹp `├── `, `└── `, `│   `.\n" +
-      "- Dòng gốc ở cột 1 viết thật sạch (KHÔNG ngoặc vuông): `NGỮ PHÁP TRỌNG TÂM: [TÊN CHỦ ĐIỂM IN HOA]`\n" +
-      "- **BẮT BUỘC VIẾT IN HOA + IN ĐẬM (`**...**`) 100% TẤT CẢ TIÊU ĐỀ 5 NHÁNH LỚN VÀ 100% MỌI DÒNG CÔNG THỨC / CẶP BẪY A ↔ B / CỤM CỐ ĐỊNH Ở CẢ 5 NHÁNH!**\n" +
-      "- **YÊU CẦU ĐỘ SÂU DEEP DIVE BẮT BUỘC CHO TỪNG NHÁNH (CẤM VIẾT SƠ SÀI 3–4 Ý!):**\n" +
-      "  1. `├── **CORE FORMULAS (CÔNG THỨC NỀN TẢNG & NÂNG CAO)**`: **6–10 nhánh con chuyên sâu** phủ kín mọi cấu trúc: Khẳng định (+), Phủ định (-), Nghi vấn (?), Tân ngữ (`V + O + ...`), Bị động (`PASSIVE`), Hoàn thành (`PERFECT`), Dạng rút gọn / ngoại lệ đặc biệt & quy tắc chính tả. Mỗi nhánh con có công thức **IN HOA + IN ĐẬM** + `└── Ví dụ:` (10–15 từ đủ S+V).\n" +
-      "  2. `├── **USES & SIGNALS (CÁCH DÙNG, PHÂN LOẠI & DẤU HIỆU NHẬN BIẾT)**`: **6–10 nhánh con** phân loại đầy đủ từng nhóm động từ / tính từ / danh từ / giới từ & dấu hiệu nhận biết từ Cơ bản → Vận dụng → Nâng cao (liệt kê đầy đủ danh sách từ tiêu biểu cho từng nhóm, mỗi nhóm có `└── Ví dụ:` 10–15 từ đủ S+V).\n" +
-      "  3. `├── **TRANSFORMATION MATRIX (CÔNG THỨC BIẾN ĐỔI CÂU TƯƠNG ĐƯƠNG ⇔)**`: **10–14 cặp công thức biến đổi `A ⇔ B`** bao quát 100% các mô hình viết lại câu kinh điển & nâng cao hay ra thi. MỌI công thức **IN HOA + IN ĐẬM** (`**CÔNG THỨC A ⇔ CÔNG THỨC B**`) + `└── Ví dụ:` minh họa trực tiếp cặp chuyển đổi.\n" +
-      "  4. `├── **EXAM TRAPS & CONFUSIONS (CẶP DỄ NHẦM & BẪY THI A ↔ B)**`: **10–14 cặp bẫy thi `A ↔ B`** sâu sắc nhất hay gây mất điểm. MỌI dòng tiêu đề cặp PHẢI **VIẾT IN HOA + IN ĐẬM 100%** (VD: `├── **STOP + TO-V (DỪNG ĐỂ LÀM GÌ) ↔ STOP + V-ING (DỪNG HẲN VIỆC GÌ)**`), bên dưới có ví dụ đối chiếu hoặc `✗ [Câu sai] ➔ ✓ [Câu đúng]`.\n" +
-      "  5. `└── **NATURAL EXPRESSIONS (CỤM CỐ ĐỊNH & KHUNG CÂU ĐIỂM CAO)**`: **10–14 cụm cố định / thành ngữ ngữ pháp hay ra thi nhất**. MỌI dòng cụm công thức PHẢI **VIẾT IN HOA + IN ĐẬM 100%** (VD: `├── **CAN'T HELP + V-ING (KHÔNG THỂ NHỊN ĐƯỢC)**`, `├── **LOOK FORWARD TO + V-ING (MONG ĐỢI)**`), kèm `└── Ví dụ:` 10–15 từ đủ S+V.\n\n" +
+      "- Dòng gốc cột 1 viết sạch (KHÔNG ngoặc vuông): `NGỮ PHÁP TRỌNG TÂM: [TÊN CHỦ ĐIỂM IN HOA]`\n" +
+      "- **BẮT BUỘC VIẾT IN HOA + IN ĐẬM (`**...**`) 100% TIÊU ĐỀ 5 NHÁNH LỚN VÀ 100% CÔNG THỨC / CẶP BẪY A ↔ B / CỤM CỐ ĐỊNH!**\n" +
+      "- **KIẾN TRÚC 5 NHÁNH TÁCH BIỆT HOÀN TOÀN (MECE — ZERO OVERLAP):**\n" +
+      "  1. `├── **CORE FORMULAS & COMPLETE WORD LISTS (CÔNG THỨC & DANH SÁCH TỪ ĐẦY ĐỦ)**` *(Cấu trúc & Kho từ đầy đủ — KHÔNG nói khơi khơi!)*:\n" +
+      "     - Viết **6–9 nhánh con** phủ kín mọi dạng cấu trúc: Khẳng định (+), Phủ định (-), Nghi vấn (?), Tân ngữ (`V + O + ...`), Tính từ/Giới từ đi kèm, Bị động (`PASSIVE`), Hoàn thành (`PERFECT`), ngoại lệ/chính tả.\n" +
+      "     - **BẮT BUỘC LIỆT KÊ ĐẦY ĐỦ FULL DANH SÁCH TỪ / ĐỘNG TỪ / DẤU HIỆU TƯƠNG ỨNG NGAY SAU DẤU `:` CỦA MỖI CÔNG THỨC** (VD: `├── **(+) V + TO-V (ĐỘNG TỪ + TO-V):** AFFORD, AGREE, APPEAR, ARRANGE, ASK, ATTEMPT, CHOOSE, DECIDE, DEMAND, EXPECT, FAIL, HESITATE, HOPE, INTEND, LEARN, MANAGE, OFFER, PLAN, PREPARE, PRETEND, PROMISE, REFUSE, SEEM, TEND, THREATEN, WANT, WISH`). TUYỆT ĐỐI KHÔNG viết mỗi công thức khơi khơi thiếu list từ!\n" +
+      "     - Ngay dưới mỗi nhánh con chỉ cho **ĐÚNG 1 `└── Ví dụ:` (chính xác 10–12 từ đủ S+V, từ đơn giản)**.\n" +
+      "  2. `├── **USES, FUNCTIONS & EXAM SIGNALS (CHỨC NĂNG, NGỮ CẢNH & DẤU HIỆU NHẬN DIỆN NHANH)**` *(Khi nào dùng & Mẹo nhìn đề 1 giây — CẤM LẶP LẠI DANH SÁCH TỪ CỦA NHÁNH 1!)*:\n" +
+      "     - Viết **6–8 nhánh con** hoàn toàn KHÔNG trùng lặp nội dung với Nhánh 1, tập trung vào: (a) **Chức năng ngữ pháp trong câu** (chủ ngữ, bổ ngữ, mục đích `IN ORDER TO`, sau `IT IS + ADJ`, sau `WH-WORD`, sau `THE FIRST/ONLY/LAST + N`, sau đại từ bất định `SOMETHING/NOTHING`...), (b) **Quy tắc ngữ cảnh đặc thù** (VD: động từ giác quan `+ V0` thấy trọn hành động vs `+ V-ING` thấy đang diễn ra; `ALLOW/ADVISE/PERMIT` không tân ngữ `+ V-ING` vs có tân ngữ `+ O + TO-V`; `NEED + V-ING` mang nghĩa bị động...), (c) **Dấu hiệu nhận diện nhanh trong 1 giây khi làm bài thi**.\n" +
+      "     - Mỗi nhánh con có **ĐÚNG 1 `└── Ví dụ:` (chính xác 10–12 từ đủ S+V, từ đơn giản)**.\n" +
+      "  3. `├── **TRANSFORMATION MATRIX (CÔNG THỨC BIẾN ĐỔI CÂU TƯƠNG ĐƯƠNG ⇔)**`: **10–14 cặp công thức `A ⇔ B`** hay ra thi nhất. MỌI công thức **IN HOA + IN ĐẬM** + **1 `└── Ví dụ:` (10–12 từ)**.\n" +
+      "  4. `├── **EXAM TRAPS & CONFUSIONS (CẶP DỄ NHẦM & BẪY THI A ↔ B)**`: **10–14 cặp bẫy `A ↔ B`** sâu sắc nhất (VD: `├── **STOP + TO-V (DỪNG ĐỂ LÀM GÌ) ↔ STOP + V-ING (DỪNG HẲN VIỆC GÌ)**`). 100% **IN HOA + IN ĐẬM** + **1 `└── Ví dụ:` (10–12 từ)**.\n" +
+      "  5. `└── **NATURAL EXPRESSIONS (CỤM CỐ ĐỊNH & KHUNG CÂU ĐIỂM CAO)**`: **10–14 cụm cố định hay ra thi nhất** (VD: `├── **CAN'T HELP + V-ING (KHÔNG THỂ NHỊN ĐƯỢC)**`, `├── **LOOK FORWARD TO + V-ING (MONG ĐỢI)**`). 100% **IN HOA + IN ĐẬM** + **1 `└── Ví dụ:` (10–12 từ)**.\n\n" +
       "=== NGUỒN NGỮ PHÁP HIỆN TẠI (05_X_GRAMMAR) ===\n" + (ctx.grammarText || "(Theo chuẩn chương trình " + ctx.gradeCode + " - " + ctx.unitName + ")") +
       "\n\n=== TRÍCH ĐOẠN NGUỒN CHÍNH ===\n" + ctx.unitExcerpt;
   }

@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bellota+Text:ital,wght@0,400;0,700;1,400&family=Itim&family=Mali:ital,wght@0,500;0,700;1,500&family=Playpen+Sans:wght@400;700&family=Quicksand:wght@500;700&family=Shantell+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <title>ELT Studio 2027 V7.18.0 DEEP GRAMMAR — Zero-NLM, Xuất Word OOXML 2s, Khay 6 Ảnh Xoay 90° &amp; Đẩy 1-Click Sheets</title>
+  <title>ELT Studio 2027 V7.19.0 PRECISION GRAMMAR — Zero-NLM, Xuất Word OOXML 2s, Khay 6 Ảnh Xoay 90° &amp; Đẩy 1-Click Sheets</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -1020,7 +1020,7 @@
       <div style="display:flex;align-items:center;gap:10px;">
         <div class="elt-boot-spinner" id="eltBootSpinner"></div>
         <div>
-          <div style="font-size:15px;font-weight:900;color:#0f172a;">🚀 ELT STUDIO 2027 <span style="color:#2563eb;">V7.18.0</span></div>
+          <div style="font-size:15px;font-weight:900;color:#0f172a;">🚀 ELT STUDIO 2027 <span style="color:#2563eb;">V7.19.0</span></div>
           <div id="eltBootHeadline" style="font-size:12.5px;font-weight:700;color:#2563eb;">Đang nạp dữ liệu &amp; đồng bộ Google Drive...</div>
         </div>
       </div>
@@ -1050,7 +1050,7 @@
     <div class="row-between" style="gap:6px;">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <strong style="font-size:15.5px;color:#38bdf8;">🚀 ELT STUDIO 2027</strong>
-        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm xem có gì mới & kiểm tra cập nhật">V7.18.0</span>
+        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm xem có gì mới & kiểm tra cập nhật">V7.19.0</span>
         <span id="stickyActiveJobBadge" style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:800;">Sẵn sàng</span>
         <span id="stickyLiveMsg" style="font-size:11.5px;color:#cbd5e1;max-width:460px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Drive 2027 • OCR 99.5% • Full-Corpus Radar 25/50/20</span>
       </div>
@@ -1127,7 +1127,7 @@
       <div class="settings-modal-hdr">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <strong style="font-size:15px;color:#38bdf8;">⚙️ TRUNG TÂM CÀI ĐẶT &amp; KỸ THUẬT — ELT STUDIO 2027</strong>
-          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V7.18.0 DEEP GRAMMAR • 5 Nhánh Siêu Sâu In Đậm 100% • 50Q In Hoa Gợi Ý + (KW | A ⇔ B)</span>
+          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V7.19.0 PRECISION • Grammar 10-12t MECE Full List • 50Q (KW) [A ⇔ B] • Prep [ON]/[TO] = 0</span>
         </div>
         <button type="button" class="btn btn-danger btn-sm" onclick="closeSettingsModal()">✖ Đóng (ESC)</button>
       </div>
@@ -1241,7 +1241,7 @@
         <div class="st-pane" id="stPane_updates">
           <div class="row-between" style="padding:11px 14px;background:#eff6ff;border:1.5px solid #93c5fd;border-radius:10px;">
             <div>
-              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V7.18.0</span></strong>
+              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V7.19.0</span></strong>
               <div id="stCurBuildMeta" style="font-size:11.5px;color:#475569;margin-top:2px;">Cơ chế Auto-Updater: Tự kiểm tra GitHub/Vercel mỗi 30 giây &amp; tự cập nhật tức thì khi rảnh, kèm popup báo Có Gì Mới.</div>
             </div>
             <div style="display:flex;gap:6px;">
@@ -2331,7 +2331,7 @@ let selectedPdfFile = null;
     6: '📥 Kéo thả <b>OLD STORY</b>',
     7: '📥 Kéo thả <b>PHONETICS</b>'
   };
-  const ELT_APP_VERSION = '7.18.0';
+  const ELT_APP_VERSION = '7.19.0';
   let eltDetectedNewVersion = '';
 
   const DEFAULT_V4_CHANGELOG = [
@@ -13446,16 +13446,17 @@ function dedupCrossAndSortAllBoxes() {
     }
     if (partNum === 7) {
       return globalRule +
-        'NHIỆM VỤ (NHỊP 7A — LÝ THUYẾT DEEP DIVE CHUYÊN SÂU TỐI ĐA): Viết riêng **I. LÝ THUYẾT TRỌNG TÂM** cho chủ điểm Ngữ pháp của Unit này ở độ sâu CHUYÊN SÂU NHẤT (trần ' + ctx.targetCeiling + '). DỒN 100% DUNG LƯỢNG vào viết thật SÂU, ĐẦY ĐỦ, KHÔNG SƠ SÀI cho TẤT CẢ 5 NHÁNH (50Q & Đáp án sẽ chạy ở nhịp 7B riêng! Cấm rác prompt `MAX ADVANCED`, `NHÁNH 1:`, `/HSG`).\n\n' +
+        'NHIỆM VỤ (NHỊP 7A — LÝ THUYẾT DEEP DIVE KHOA HỌC, ZERO OVERLAP): Viết riêng **I. LÝ THUYẾT TRỌNG TÂM** cho chủ điểm Ngữ pháp của Unit này ở độ sâu CHUYÊN SÂU NHẤT (trần ' + ctx.targetCeiling + '), phân bổ 5 nhánh **HOÀN TOÀN TÁCH BIỆT, LOGIC, ZERO TRÙNG LẶP** (50Q & Đáp án chạy ở nhịp 7B riêng! Cấm rác prompt `MAX ADVANCED`, `NHÁNH 1:`, `/HSG`).\n' +
+        '**LUẬT VÀNG CÂU VÍ DỤ PHẦN NGỮ PHÁP (100% BẮT BUỘC):** MỌI dòng `└── Ví dụ:` CHỈ viết **ĐÚNG 1 CÂU DUY NHẤT**, độ dài **CHÍNH XÁC 10–12 TỪ** (KHÔNG quá 12 từ để chống rớt dòng!), dùng từ vựng đơn giản A1–A2, đủ **Chủ ngữ + Động từ (S+V)**, ý nghĩa trọn vẹn đàng hoàng.\n\n' +
         '### I. LÝ THUYẾT TRỌNG TÂM\n' +
         '- 1 cây sạch trong ```text dùng nhánh `├── `, `└── `, `│   `, gốc cột 1: `NGỮ PHÁP TRỌNG TÂM: [TÊN CHỦ ĐIỂM IN HOA]`.\n' +
-        '- **BẮT BUỘC VIẾT IN HOA + IN ĐẬM (`**...**`) 100% TIÊU ĐỀ 5 NHÁNH LỚN VÀ 100% MỌI DÒNG CÔNG THỨC / CẶP BẪY A ↔ B / CỤM CỐ ĐỊNH Ở CẢ 5 NHÁNH!**\n' +
-        '- **ĐỘ SÂU DEEP DIVE BẮT BUỘC CHO TỪNG NHÁNH (CẤM VIẾT SƠ SÀI 3–4 Ý!):**\n' +
-        '  1. `├── **CORE FORMULAS (CÔNG THỨC NỀN TẢNG & NÂNG CAO)**`: **6–10 nhánh con chuyên sâu** phủ kín Khẳng định (+), Phủ định (-), Nghi vấn (?), Tân ngữ (`V+O+...`), Bị động (`PASSIVE`), Hoàn thành (`PERFECT`), dạng rút gọn/ngoại lệ & chính tả; mỗi nhánh có công thức **IN HOA + IN ĐẬM** + `└── Ví dụ:` (10–15 từ đủ S+V).\n' +
-        '  2. `├── **USES & SIGNALS (CÁCH DÙNG, PHÂN LOẠI & DẤU HIỆU NHẬN BIẾT)**`: **6–10 nhánh con** phân nhóm đầy đủ động từ/tính từ/danh từ/dấu hiệu từ Cơ bản ➔ Vận dụng ➔ Nâng cao (liệt kê đầy đủ từ tiêu biểu + `└── Ví dụ:` 10–15 từ đủ S+V).\n' +
-        '  3. `├── **TRANSFORMATION MATRIX (CÔNG THỨC BIẾN ĐỔI CÂU TƯƠNG ĐƯƠNG ⇔)**`: **10–14 cặp công thức `A ⇔ B`** phủ trọn 100% mô hình viết lại câu thi vào 10 & HSG. MỌI công thức **IN HOA + IN ĐẬM** + `└── Ví dụ:` 10–15 từ đủ S+V.\n' +
-        '  4. `├── **EXAM TRAPS & CONFUSIONS (CẶP DỄ NHẦM & BẪY THI A ↔ B)**`: **10–14 cặp bẫy thi `A ↔ B`** sắc bén nhất. MỌI dòng tiêu đề cặp **IN HOA + IN ĐẬM 100%** (VD: `├── **STOP + TO-V (DỪNG ĐỂ LÀM GÌ) ↔ STOP + V-ING (DỪNG HẲN VIỆC GÌ)**`), kèm `└── Ví dụ:` 10–15 từ đủ S+V hoặc `✗ Sai ➔ ✓ Đúng`.\n' +
-        '  5. `└── **NATURAL EXPRESSIONS (CỤM CỐ ĐỊNH & KHUNG CÂU ĐIỂM CAO)**`: **10–14 cụm cố định hay ra thi nhất**. MỌI dòng cụm **IN HOA + IN ĐẬM 100%** (VD: `├── **CAN\'T HELP + V-ING (KHÔNG THỂ NHỊN ĐƯỢC)**`, `├── **LOOK FORWARD TO + V-ING (MONG ĐỢI)**`), kèm `└── Ví dụ:` 10–15 từ đủ S+V.\n\n' +
+        '- **BẮT BUỘC VIẾT IN HOA + IN ĐẬM (`**...**`) 100% TIÊU ĐỀ 5 NHÁNH LỚN VÀ 100% CÔNG THỨC / CẶP BẪY A ↔ B / CỤM CỐ ĐỊNH!**\n' +
+        '- **KIẾN TRÚC 5 NHÁNH TÁCH BIỆT HOÀN TOÀN (MECE — ZERO OVERLAP):**\n' +
+        '  1. `├── **CORE FORMULAS & COMPLETE WORD LISTS (CÔNG THỨC & DANH SÁCH TỪ ĐẦY ĐỦ)**` *(Cấu trúc + Kho từ đầy đủ — KHÔNG nói khơi khơi!)*: Viết **6–9 nhánh con** phủ kín Khẳng định (+), Phủ định (-), Nghi vấn (?), Tân ngữ (`V+O+...`), Tính từ/Giới từ đi kèm, Bị động (`PASSIVE`), Hoàn thành (`PERFECT`), ngoại lệ/chính tả. **BẮT BUỘC LIỆT KÊ ĐẦY ĐỦ FULL LIST TỪ / DẤU HIỆU TƯƠNG ỨNG NGAY SAU DẤU `:` CỦA MỖI CÔNG THỨC** (VD: `├── **(+) V + TO-V (ĐỘNG TỪ + TO-V):** AFFORD, AGREE, APPEAR, ARRANGE, ASK, ATTEMPT, CHOOSE, DECIDE, DEMAND, EXPECT, FAIL, HESITATE, HOPE, INTEND, LEARN, MANAGE, OFFER, PLAN, PREPARE, PRETEND, PROMISE, REFUSE, SEEM, TEND, THREATEN, WANT, WISH`). Mỗi nhánh con chỉ cho **ĐÚNG 1 `└── Ví dụ:` (chính xác 10–12 từ đủ S+V)**.\n' +
+        '  2. `├── **USES, FUNCTIONS & EXAM SIGNALS (CHỨC NĂNG, NGỮ CẢNH & DẤU HIỆU NHẬN DIỆN NHANH)**` *(CẤM lặp lại danh sách từ của Nhánh 1!)*: Viết **6–8 nhánh con** tập trung vào (a) **Chức năng trong câu** (chủ ngữ, bổ ngữ, mục đích `IN ORDER TO`, sau `IT IS + ADJ`, sau `WH-WORD`, sau `THE FIRST/ONLY/LAST + N`, sau đại từ bất định...), (b) **Quy tắc ngữ cảnh đặc thù** (giác quan `+ V0` vs `+ V-ING`; `ALLOW/ADVISE/PERMIT` có/không tân ngữ; `NEED + V-ING` bị động...), (c) **Dấu hiệu nhận diện nhanh trong 1 giây khi làm bài thi**. Mỗi nhánh con **ĐÚNG 1 `└── Ví dụ:` (10–12 từ đủ S+V)**.\n' +
+        '  3. `├── **TRANSFORMATION MATRIX (CÔNG THỨC BIẾN ĐỔI CÂU TƯƠNG ĐƯƠNG ⇔)**`: **10–14 cặp công thức `A ⇔ B`** hay ra thi nhất. MỌI công thức **IN HOA + IN ĐẬM** + **1 `└── Ví dụ:` (10–12 từ)**.\n' +
+        '  4. `├── **EXAM TRAPS & CONFUSIONS (CẶP DỄ NHẦM & BẪY THI A ↔ B)**`: **10–14 cặp bẫy `A ↔ B`** sâu sắc nhất (VD: `├── **STOP + TO-V (DỪNG ĐỂ LÀM GÌ) ↔ STOP + V-ING (DỪNG HẲN VIỆC GÌ)**`). 100% **IN HOA + IN ĐẬM** + **1 `└── Ví dụ:` (10–12 từ)**.\n' +
+        '  5. `└── **NATURAL EXPRESSIONS (CỤM CỐ ĐỊNH & KHUNG CÂU ĐIỂM CAO)**`: **10–14 cụm cố định hay ra thi nhất** (VD: `├── **CAN\'T HELP + V-ING (KHÔNG THỂ NHỊN ĐƯỢC)**`). 100% **IN HOA + IN ĐẬM** + **1 `└── Ví dụ:` (10–12 từ)**.\n\n' +
         '=== NGUỒN NGỮ PHÁP ===\n' + (ctx.grammarText || '(Chuẩn ' + ctx.gradeCode + ' - ' + ctx.unitName + ')') + '\n\n=== TRÍCH ĐOẠN OCR ===\n' + ctx.unitExcerpt;
     }
     if (partNum === 8) {
@@ -13487,20 +13488,23 @@ function dedupCrossAndSortAllBoxes() {
       'NHIỆM VỤ (NHỊP 7B): Dựa 100% vào cây LÝ THUYẾT DEEP DIVE bên dưới, viết ĐẦY ĐỦ 2 MỤC:\n\n' +
       '### II. QUESTION BANK — 50 CÂU SENTENCE TRANSFORMATION\n' +
       '- Chia đúng 3 phần sạch chuẩn in ấn (KHÔNG ghi `HSG & Traps`): `**Phần 1: Cơ bản (Q1–Q15)**`, `**Phần 2: Vận dụng (Q16–Q35)**`, `**Phần 3: Nâng cao (Q36–Q50)**`. KHÔNG lộ đáp án ở mục II.\n' +
-      '- **LUẬT 1 — VIẾT HOA TỪ/CỤM TỪ GỢI Ý BIẾN ĐỔI NGAY TRONG CÂU GỐC (100% CÂU):** Trong MỌI câu đề Q1–Q50, BẮT BUỘC **VIẾT IN HOA** đúng từ/cụm từ đóng vai trò cấu trúc gốc cần biến đổi để học sinh nhìn 1 phát thấy ngay cấu trúc & hướng đi!\n' +
-      '- **LUẬT 2 — GHI ĐẦY ĐỦ CÔNG THỨC SÚC TÍCH NGAY ĐẰNG SAU KEYWORD TRONG `(...)`:** Với MỌI câu có công thức biến đổi cấu trúc từ A sang B, ghi đầy đủ công thức ngay kế bên keyword trong cùng dấu ngoặc đơn theo mẫu `(KEYWORD | CÔNG THỨC A ⇔ CÔNG THỨC B)` — **VIẾT CỰC KỲ SÚC TÍCH, NGẮN GỌN, CHỈ HIỂN THỊ CHUYỂN ĐỔI CẤU TRÚC GIỮA A VÀ B, KHÔNG NÓI GÌ THÊM, KHÔNG GIẢI THÍCH TIẾNG VIỆT TRONG NGOẶC**!\n' +
-      '  * Mẫu chuẩn:\n' +
-      '    `1. IT IS NOT A GOOD IDEA TO travel alone at night. (AVOID | NOT A GOOD IDEA TO-V ⇔ AVOID + V-ING)`\n' +
+      '- **ĐỘ DÀI CÂU ĐỀ CHUẨN GỌN:** Mỗi câu gốc dài **10–12 từ**, dùng từ vựng đơn giản dễ hiểu, đủ Chủ ngữ + Động từ (S+V), rõ nghĩa.\n' +
+      '- **LUẬT 1 — VIẾT HOA CỤM TỪ GỢI Ý BIẾN ĐỔI NGAY TRONG CÂU GỐC (100% CÂU):** Viết IN HOA đúng từ/cụm cấu trúc gốc cần biến đổi để học sinh nhìn 1 phát thấy ngay hướng chuyển đổi.\n' +
+      '- **LUẬT 2 — ĐÓNG TRỌN TỪ KHÓA TRONG `(...)` RIÊNG BIỆT & GHI CÔNG THỨC SÚC TÍCH NGAY KẾ BÊN TRONG `[...]`:**\n' +
+      '  * Từ khóa (KW) PHẢI đóng hoàn toàn trong ngoặc đơn riêng **`(KEYWORD)`** — **TUYỆT ĐỐI KHÔNG gộp công thức vào chung ngoặc đơn với KW**!\n' +
+      '  * Nếu câu có công thức biến đổi, ghi đầy đủ công thức ngay kế bên trong ngoặc vuông **`[CÔNG THỨC A ⇔ CÔNG THỨC B]`** — **CỰC KỲ SÚC TÍCH, NGẮN GỌN, CHỈ HIỂN THỊ CHUYỂN ĐỔI GIỮA A VÀ B, KHÔNG NÓI GÌ THÊM, KHÔNG TIẾNG VIỆT**!\n' +
+      '  * Mẫu chuẩn 100%:\n' +
+      '    `1. IT IS EXCITING TO EXPLORE the hidden caves on this island. (EXPLORING) [IT IS + ADJ + TO-V ⇔ V-ING + IS + ADJ]`\n' +
       '    `→ `\n' +
-      '    `2. I PREFER cycling TO driving in the morning. (RATHER | PREFER V-ING TO V-ING ⇔ WOULD RATHER V0 THAN V0)`\n' +
+      '    `2. IT IS NOT A GOOD IDEA TO travel alone at night. (AVOID) [NOT A GOOD IDEA TO-V ⇔ AVOID + V-ING]`\n' +
       '    `→ `\n' +
-      '    `3. She SPENT TWO HOURS finishing her difficult math homework. (TOOK | SPEND + TIME + V-ING ⇔ IT TAKES + O + TIME + TO-V)`\n' +
+      '    `3. I PREFER cycling TO driving to work in the morning. (RATHER) [PREFER V-ING TO V-ING ⇔ WOULD RATHER V0 THAN V0]`\n' +
       '    `→ `\n' +
-      '    `4. IT IS NO USE persuading him to change his mind. (POINT | IT IS NO USE + V-ING ⇔ THERE IS NO POINT IN + V-ING)`\n' +
+      '    `4. She SPENT TWO HOURS finishing her difficult math homework yesterday. (TOOK) [SPEND + TIME + V-ING ⇔ IT TAKES + O + TIME + TO-V]`\n' +
       '    `→ `\n' +
-      '    `5. My father MANAGED TO repair the broken bicycle yesterday. (SUCCEEDED | MANAGE + TO-V ⇔ SUCCEED IN + V-ING)`\n' +
+      '    `5. IT IS NO USE persuading him to change his final plan. (POINT) [IT IS NO USE + V-ING ⇔ THERE IS NO POINT IN + V-ING]`\n' +
       '    `→ `\n' +
-      '  * Không ghi chữ `USE:`. Nếu câu nào chỉ chia động từ thuần túy không có cặp A⇔B thì ghi gọn `(KEYWORD | KEYWORD + V-ING)` hoặc `(KEYWORD)`.\n\n' +
+      '  * Không ghi chữ `USE:`. Nếu câu nào chỉ chia động từ thuần túy không có cặp A⇔B thì ghi gọn `(KEYWORD) [KEYWORD + V-ING]` hoặc chỉ `(KEYWORD)`.\n\n' +
       '### III. ĐÁP ÁN & GIẢI THÍCH CHI TIẾT (Q1–Q50)\n' +
       '- Bọc trọn trong `=== ĐÁP ÁN & GIẢI THÍCH ===` ... `=== HẾT ĐÁP ÁN ===`.\n' +
       '- Đủ 50/50 câu Q1–Q50: Đáp án hoàn chỉnh đồng nghĩa 100% + **Công thức in đậm** + `Chốt:` bẫy cần tránh.\n\n' +
@@ -13539,7 +13543,7 @@ function dedupCrossAndSortAllBoxes() {
       }).join('\n');
     }
     if (partNum === 7) {
-      t = t.replace(/\(\s*USE\s*:\s*([^)]+)\)/gi, '($1)')
+      t = t.replace(/\(\s*USE\s*:\s*([^)]+)\)/gi, '($1)').replace(/\(([A-Z0-9][A-Z0-9\s'-]{0,28}?)\s*\|\s*([^()\n]{2,140})\)/g, '($1) [$2]')
         .replace(/\s*\(MAX ADVANCED[^)]*\)/gi, '').replace(/\s*\(GOM 100%[^)]*\)/gi, '')
         .replace(/I\.\s*MASTER GRAMMAR ASCII MINDMAP TREE/gi, 'I. LÝ THUYẾT TRỌNG TÂM')
         .replace(/\/HSG\s*(?:&|và)?\s*Traps/gi, '').replace(/([├└]──?\s*\*{0,2})NHÁNH\s*\d+\s*:\s*/gi, '$1');
@@ -13549,7 +13553,7 @@ function dedupCrossAndSortAllBoxes() {
         if (mBr) {
           const pfx = mBr[1];
           const body = mBr[2].replace(/\*{2,}/g, '').trim();
-          if (/^(?:CORE FORMULAS|USES & SIGNALS|TRANSFORMATION MATRIX|EXAM TRAPS|NATURAL EXPRESSIONS)/i.test(body)) {
+          if (/^(?:CORE FORMULAS|USES(?:\s*&|,)|TRANSFORMATION MATRIX|EXAM TRAPS|NATURAL EXPRESSIONS)/i.test(body)) {
             return pfx + '**' + body.toUpperCase() + '**';
           }
           if (!/^(?:Ví\s*dụ|Ex\s*:|✗|✓|Lưu\s*ý|Chú\s*ý|Chốt\s*:)/i.test(body)) {
@@ -14943,10 +14947,13 @@ function dedupCrossAndSortAllBoxes() {
         justOpenedGroup = true;
         return;
       }
-      const isFlushGroup = /^\*{0,2}\[(?:CHỦ ĐỀ|THEME|IN|TO|AT|ON|OF|FOR|FROM|WITH|BY|ABOUT|INTO|OUT|UP|DOWN|OFF|OVER|AFTER|THROUGH|PHRASAL VERBS)[^\]]*\]\*{0,2}$/i.test(trimmed);
-      if (isFlushGroup) {
+      // V7.19.0: Trong PREPOSITIONS, các nhánh nối [IN], [ON], [TO], [FOR], [FROM], [WITH]... có spacing = 0!
+      // Riêng tiêu đề [CHỦ ĐỀ 2], [CHỦ ĐỀ 3] trong VOCABULARY vẫn chừa NỬA DÒNG TRỐNG (`halfTw`).
+      const isVocabThemeHdr = /^\*{0,2}\[(?:CHỦ ĐỀ|THEME)[^\]]*\]\*{0,2}$/i.test(trimmed);
+      const isPrepGroupHdr = /^\*{0,2}\[(?:IN|TO|AT|ON|OF|FOR|FROM|WITH|BY|ABOUT|INTO|OUT|UP|DOWN|OFF|OVER|AFTER|THROUGH|PHRASAL VERBS)[^\]]*\]\*{0,2}$/i.test(trimmed);
+      if (isVocabThemeHdr || isPrepGroupHdr) {
         out.push(makeParaXmlV78(makeRunXmlV78(trimmed.replace(/\*\*/g, ''), { font: bodyFont, sizePt: 10.5, bold: true, color: '000000' }), {
-          beforeTw: seenAnyItem ? halfTw : 0, afterTw: 0, lineTw: treeLineTw, keepNext: true
+          beforeTw: (isVocabThemeHdr && seenAnyItem) ? halfTw : 0, afterTw: 0, lineTw: treeLineTw, keepNext: true
         }));
         seenAnyItem = true;
         justOpenedGroup = true;
@@ -14959,7 +14966,7 @@ function dedupCrossAndSortAllBoxes() {
 
       if (sectionMode === 'grammar') {
         const isGramBranchHdr = prefixStr.trim().length > 0 && prefixStr.indexOf('│') === -1 &&
-          /^\*{0,2}(?:CORE FORMULAS|USES & SIGNALS|TRANSFORMATION MATRIX|EXAM TRAPS|CONFUSIONS|NATURAL EXPRESSIONS)/i.test(restStr.trim());
+          /^\*{0,2}(?:CORE FORMULAS|USES(?:\s*&|,)|TRANSFORMATION MATRIX|EXAM TRAPS|CONFUSIONS|NATURAL EXPRESSIONS)/i.test(restStr.trim());
         if (isGramBranchHdr) {
           const hdrTxt = restStr.replace(/\*\*/g, '').trim().toUpperCase();
           const runs = makeRunXmlV78(prefixStr, { font: 'Consolas', sizePt: treeSz, color: '000000' }) +
@@ -15130,29 +15137,29 @@ function dedupCrossAndSortAllBoxes() {
         }
         out.push(makeSectionHeadingXmlV710(cleanH, nbCfg, { sizePt: 14, align: 'left', beforePt: 6, afterPt: 3, stdColor: '1E3A8A' }));
       } else {
-        const isQNumLine = treeMode === 'grammar' && /^Q?\d{1,2}[.)]\s+.+\([A-Z0-9][^()\n]{0,160}\)\.?$/.test(t);
-        const isSubPartHdr = /^(?:\*{0,2})?(?:Phần\s*\d|Q\d+\s*[–-]\s*Q\d+)/i.test(t);
+        // V7.19.0: Tách hoàn toàn (KEYWORD) đóng riêng trong ngoặc đơn và công thức [A ⇔ B] đặt kế bên (tự chuẩn hóa cả dữ liệu cũ dạng (KW | A ⇔ B)!)
+        const normQLine = (treeMode === 'grammar')
+          ? t.replace(/\(([A-Z0-9][A-Z0-9\s'-]{0,28}?)\s*\|\s*([^()\n]{2,140})\)/g, '($1) [$2]')
+          : t;
+        const isQNumLine = treeMode === 'grammar' && /^Q?\d{1,2}[.)]\s+.+\([A-Z0-9][A-Z0-9\s'-]{0,30}\)(?:\s*\[[^\[\]\n]{2,150}\])?\.?$/.test(normQLine);
+        const isSubPartHdr = /^(?:\*{0,2})?(?:Phần\s*\d|Q\d+\s*[–-]\s*Q\d+)/i.test(normQLine);
         const nextNonEmpty = (() => { for (let k = i + 1; k < lines.length; k++) { if (lines[k].trim()) return lines[k].trim(); } return ''; })();
         const hasArrowNext = /^(?:->|→)/.test(nextNonEmpty);
         const pTwR = nbCfg.pitchTw || 280;
         const gapTwR = (typeof nbCfg.branchGapTw === 'number') ? nbCfg.branchGapTw : Math.round(pTwR * 0.5);
         let qRunsXml = '';
         if (isQNumLine) {
-          const mTail = t.match(/^([\s\S]+?)(\s*\([A-Z0-9][^()\n]{0,160}\)\.?)$/);
+          const mTail = normQLine.match(/^([\s\S]+?)\s*(\([A-Z0-9][A-Z0-9\s'-]{0,30}\))(?:\s*(\[[^\[\]\n]{2,150}\]))?\.?$/);
           if (mTail) {
             const stemPart = mTail[1];
-            const parenPart = mTail[2].trim();
-            const pipeIdx = parenPart.indexOf('|');
-            qRunsXml = makeRichRunsXmlV78(stemPart + ' ', { font: bodyFont, sizePt: 11, color: '000000' });
-            if (pipeIdx > 1) {
-              qRunsXml += makeIpaSafeRunsXmlV710(parenPart.slice(0, pipeIdx).trim() + ' ', { font: bodyFont, sizePt: 10.5, bold: true, color: '000000' }) +
-                makeIpaSafeRunsXmlV710(parenPart.slice(pipeIdx).trim(), { font: bodyFont, sizePt: 9.5, bold: true, color: '000000' });
-            } else {
-              qRunsXml += makeIpaSafeRunsXmlV710(parenPart, { font: bodyFont, sizePt: 10.5, bold: true, color: '000000' });
-            }
+            const kwParen = mTail[2].trim();
+            const formBracket = (mTail[3] || '').trim();
+            qRunsXml = makeRichRunsXmlV78(stemPart + ' ', { font: bodyFont, sizePt: 11, color: '000000' }) +
+              makeIpaSafeRunsXmlV710(kwParen, { font: bodyFont, sizePt: 10.5, bold: true, color: '000000' }) +
+              (formBracket ? (' ' + makeIpaSafeRunsXmlV710(' ' + formBracket, { font: bodyFont, sizePt: 9.5, bold: true, color: '000000' })).replace(/^\s+/, '') : '');
           }
         }
-        out.push(makeParaXmlV78(qRunsXml || makeRichRunsXmlV78(isSubPartHdr ? ('**' + t.replace(/\*\*/g, '') + '**') : t, { font: bodyFont, sizePt: 11, color: '000000' }), {
+        out.push(makeParaXmlV78(qRunsXml || makeRichRunsXmlV78(isSubPartHdr ? ('**' + normQLine.replace(/\*\*/g, '') + '**') : normQLine, { font: bodyFont, sizePt: 11, color: '000000' }), {
           beforeTw: isSubPartHdr ? gapTwR : 0, afterTw: 0, lineTw: pTwR, keepNext: isSubPartHdr || isQNumLine
         }));
         if (isQNumLine && !hasArrowNext) {
@@ -16056,8 +16063,8 @@ function dedupCrossAndSortAllBoxes() {
       '</div>' +
       '<div style="font-size:11.2px;line-height:' + (pitchPx + 1) + 'px;margin-top:' + pitchPx + 'px;' + secHdrCss + '">NGỮ PHÁP TRỌNG TÂM: TO-V &amp; V-ING (NHÁNH LỚN 0.5 DÒNG • NHÁNH CON = 0)</div>' +
       '<div style="' + (paperBgMap[cfg.paper] || '') + 'font-size:' + treePx + 'px;">' +
-        '<div style="line-height:' + pitchPx + 'px;font-weight:900;"><span style="font-family:Consolas,monospace;">├── </span>CORE FORMULAS (CÔNG THỨC NỀN TẢNG)</div>' +
-        '<div style="line-height:' + pitchPx + 'px;"><span style="font-family:Consolas,monospace;">│   ├── </span><b>(+) S + V + TO-INFINITIVE (V + TO-V)</b></div>' +
+        '<div style="line-height:' + pitchPx + 'px;font-weight:900;"><span style="font-family:Consolas,monospace;">├── </span>CORE FORMULAS &amp; COMPLETE WORD LISTS</div>' +
+        '<div style="line-height:' + pitchPx + 'px;"><span style="font-family:Consolas,monospace;">│   ├── </span><b>(+) V + TO-V:</b> AFFORD, AGREE, DECIDE, HOPE, MANAGE, OFFER, PLAN, PROMISE, REFUSE, WANT</div>' +
         '<div style="line-height:' + pitchPx + 'px;"><span style="font-family:Consolas,monospace;">│   │   └── </span>Ví dụ: The manager agreed to sign the important contract with us this morning.</div>' +
         '<div style="line-height:' + pitchPx + 'px;"><span style="font-family:Consolas,monospace;">│   └── </span><b>(+) S + V + GERUND (V + V-ING)</b></div>' +
         '<div style="line-height:' + pitchPx + 'px;"><span style="font-family:Consolas,monospace;">│       └── </span>Ví dụ: All students should avoid making loud noise inside the quiet school library.</div>' +
@@ -16072,7 +16079,7 @@ function dedupCrossAndSortAllBoxes() {
       '</div>' +
       '<div style="' + (paperBgMap[cfg.paper] || '') + 'font-size:' + bodyPx + 'px;margin-top:' + halfPx + 'px;">' +
         '<div style="line-height:' + pitchPx + 'px;font-weight:900;text-decoration:underline;">Phần 1: Cơ bản — 50 Câu Sentence Transformation</div>' +
-        '<div style="line-height:' + pitchPx + 'px;">1. I PREFER cycling TO driving in the morning. <b>(RATHER <span style="font-size:0.88em;">| PREFER V-ING TO V-ING ⇔ WOULD RATHER V0 THAN V0</span>)</b></div>' +
+        '<div style="line-height:' + pitchPx + 'px;">1. I PREFER cycling TO driving in the morning. <b>(RATHER)</b> <b style="font-size:0.86em;">[PREFER V-ING TO V-ING ⇔ WOULD RATHER V0 THAN V0]</b></div>' +
         '<div style="line-height:' + pitchPx + 'px;">→ ' + (cfg.ruledPaper ? '&nbsp;' : '......................................................................................') + '</div>' +
       '</div>';
 

@@ -1,12 +1,13 @@
 {
-    "version":  "7.18.0",
+    "version":  "7.19.0",
     "autoReloadWhenIdle":  true,
-    "note":  "V7.18.0 DEEP GRAMMAR (Web + Code.gs): (1) Tự động VIẾT HOA + IN ĐẬM 100% mọi công thức trong `EXAM TRAPS \u0026 CONFUSIONS (↔)` và `NATURAL EXPRESSIONS (+)` ở cả dữ liệu cũ lẫn mới; (2) Tách Part 7 thành 3 nhịp chuyên sâu (`7A Lý Thuyết Deep Dive 5 nhánh tối đa ➔ 7B 50Q + Đáp án ➔ 7C Image Prompt`) để mọi nhánh đạt 6–14 mục sâu nhất không bị cắt bớt; (3) Question Bank 50Q tự động VIẾT HOA cụm từ gợi ý biến đổi ngay trong câu gốc + hiển thị đầy đủ công thức súc tích `(KEYWORD | CÔNG THỨC A ⇔ CÔNG THỨC B)` ngay cạnh keyword!",
+    "note":  "V7.19.0 PRECISION GRAMMAR (Web + Code.gs): (1) Câu ví dụ phần Ngữ pháp khóa chính xác 10–12 từ đơn giản đủ S+V, mỗi nhánh con đúng 1 ví dụ chống rớt dòng; (2) Tách bạch 100% ZERO OVERLAP giữa Nhánh 1 (`CORE FORMULAS \u0026 COMPLETE WORD LISTS`: liệt kê FULL danh sách từ/dấu hiệu ngay sau công thức) và Nhánh 2 (`USES, FUNCTIONS \u0026 EXAM SIGNALS`: chức năng, ngữ cảnh \u0026 mẹo nhận diện nhanh 1 giây, cấm lặp list từ Nhánh 1); (3) 50Q tách hoàn toàn `(KEYWORD)` đóng riêng trong ngoặc đơn và công thức `[A ⇔ B]` đặt kế bên (tự chuẩn hóa cả dữ liệu cũ!); (4) Trong `PREPOSITIONS`, các nhánh nối `[ON]`, `[TO]`, `[IN]`, `[FOR]`... khóa spacing = 0!",
     "changelog":  [
-                      "🔥 IN ĐẬM \u0026 VIẾT HOA 100% CÔNG THỨC CẢ 5 NHÁNH NGỮ PHÁP (GỒM `EXAM TRAPS` \u0026 `NATURAL EXPRESSIONS`): Sửa `formatGrammarFormulaLineV79` + bộ lọc Part 7 (Web \u0026 Code.gs) để tự nhận diện mọi dòng chứa `↔`, `+`, `TO-V`, `V-ING`, `V0`, `⇔` — xuất Word lại bài Unit 6 cũ thấy in đậm chuẩn ngay lập tức!",
-                      "🧠 KIẾN TRÚC PART 7 DEEP DIVE 3 NHỊP ĐỘC LẬP (`7A ➔ 7B ➔ 7C`): Tách riêng Nhịp 7A chỉ viết Lý Thuyết Trọng Tâm (ép sâu tối đa: 6–10 Core Formulas, 6–10 Uses \u0026 Signals, 10–14 Transformation Matrix, 10–14 Exam Traps \u0026 Confusions, 10–14 Natural Expressions) để AI không bao giờ viết sơ sài 4 ý/nhánh vì sợ hết token cho 50 câu bài tập!",
-                      "🎯 QUESTION BANK 50Q CHUẨN PHẢN XẠ THI CỬ: Mọi câu gốc Q1–Q50 tự động VIẾT HOA cụm từ gợi ý biến đổi (VD: `I PREFER cycling TO driving...`) + kèm công thức chuyển đổi súc tích ngay sau keyword trong ngoặc đơn `(RATHER | PREFER V-ING TO V-ING ⇔ WOULD RATHER V0 THAN V0)` được trình bày in đậm sắc nét trong file `.DOCX`!"
+                      "🎯 KHÓA CÂU VÍ DỤ NGỮ PHÁP 10–12 TỪ GỌN 1 DÒNG \u0026 1 VÍ DỤ/NHÁNH: Mọi ví dụ ở Part 7A/7B khóa chính xác 10–12 từ, từ vựng A1–A2 đơn giản, đủ Chủ ngữ + Động từ (S+V) trọn nghĩa để chống rớt dòng dài.",
+                      "🧠 PHÂN BỔ MECE ZERO-OVERLAP GIỮA `CORE FORMULAS` \u0026 `USES, FUNCTIONS \u0026 EXAM SIGNALS`: Nhánh 1 chuyên Cấu trúc + Liệt kê FULL 100% danh sách từ/dấu hiệu ngay sau mỗi công thức (không nói khơi khơi); Nhánh 2 chuyên Chức năng trong câu + Quy tắc ngữ cảnh đặc thù + Mẹo nhận diện 1 giây (CẤM trùng lặp list từ của Nhánh 1).",
+                      "✂️ TÁCH RIÊNG `(KEYWORD)` \u0026 CÔNG THỨC `[A ⇔ B]` TRONG 50Q: Từ khóa đóng hoàn toàn trong ngoặc đơn `(EXPLORING)`, công thức súc tích đặt riêng ngay kế bên trong ngoặc vuông `[IT IS + ADJ + TO-V ⇔ V-ING + IS + ADJ]` (tự động chuyển đổi cả dữ liệu cũ dạng `(KW | A ⇔ B)` ngay khi xuất Word!).",
+                      "📐 PREPOSITIONS `[ON]`, `[TO]`, `[IN]`, `[FOR]`... SPACING = 0: Tách riêng nhóm giới từ về `spacing = 0`, giữ nguyên nửa dòng trống cho `[CHỦ ĐỀ 2]`, `[CHỦ ĐỀ 3]` trong Vocabulary."
                   ],
-    "buildId":  "20261223_163314",
-    "updatedAtVN":  "23/12/2026 16:33:14"
+    "buildId":  "20261223_165051",
+    "updatedAtVN":  "23/12/2026 16:50:51"
 }

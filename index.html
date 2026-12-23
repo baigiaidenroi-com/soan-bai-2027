@@ -13,8 +13,8 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Dancing+Script:wght@600;700&family=Itim&family=Mali:ital,wght@0,500;0,700;1,500&family=Pangolin&family=Patrick+Hand&family=Playpen+Sans:wght@400;700&family=Shantell+Sans:ital,wght@0,400;0,700;1,400&family=Sriracha&display=swap" rel="stylesheet">
-  <title>ELT Studio 2027 V7.13.0 NOTEBOOK STUDIO — Zero-NLM, Xuất Word OOXML 2s, Khay 6 Ảnh Xoay 90° &amp; Đẩy 1-Click Sheets</title>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:ital,wght@0,400;0,700;1,400&family=Be+Vietnam+Pro:ital,wght@0,400;0,700;1,400&family=Lexend:wght@400;700&family=Mali:ital,wght@0,500;0,700;1,500&family=Nunito:ital,wght@0,500;0,700;1,500&family=Patrick+Hand&family=Playpen+Sans:wght@400;700&family=Quicksand:wght@500;700&family=Shantell+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <title>ELT Studio 2027 V7.14.0 PRO NOTEBOOK — Zero-NLM, Xuất Word OOXML 2s, Khay 6 Ảnh Xoay 90° &amp; Đẩy 1-Click Sheets</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -850,51 +850,114 @@
       box-shadow: 0 4px 16px rgba(16, 185, 129, 0.22);
     }
 
-    .nb-studio-shell {
+    .nb-launch-bar {
       margin-bottom: 8px;
+      padding: 7px 11px;
       border: 1.5px solid #0f172a;
       border-radius: 9px;
-      background: #ffffff;
-      overflow: hidden;
-    }
-    .nb-studio-bar {
+      background: linear-gradient(90deg, #f8fafc, #eff6ff);
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      padding: 7px 11px;
-      background: linear-gradient(90deg, #f8fafc, #eff6ff);
-      cursor: pointer;
-      user-select: none;
     }
-    .nb-studio-bar:hover { background: #e0f2fe; }
-    .nb-studio-drawer {
+    .nb-modal-overlay {
       display: none;
-      padding: 10px 12px 12px;
-      border-top: 1.5px solid #cbd5e1;
-      background: #f8fafc;
+      position: fixed;
+      inset: 0;
+      z-index: 10050;
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(3px);
+      padding: 10px;
     }
-    .nb-studio-drawer.open { display: block; }
-    .nb-studio-split {
+    .nb-modal-overlay.open { display: flex; flex-direction: column; }
+    .nb-modal-window {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      background: #f1f5f9;
+      border: 2px solid #000000;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    }
+    .nb-modal-topbar {
+      flex: 0 0 auto;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 9px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      border-bottom: 2px solid #000;
+    }
+    .nb-modal-body {
+      flex: 1;
+      min-height: 0;
       display: grid;
-      grid-template-columns: minmax(340px, 1.15fr) minmax(320px, 1fr);
-      gap: 12px;
+      grid-template-columns: 385px 1fr;
+    }
+    @media (max-width: 1024px) {
+      .nb-modal-body { grid-template-columns: 1fr; overflow: auto; }
+    }
+    .nb-modal-sidebar {
+      background: #ffffff;
+      border-right: 2px solid #cbd5e1;
+      padding: 11px 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .nb-modal-stage {
+      background: #cbd5e1;
+      padding: 14px;
+      overflow: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .nb-two-a4-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(380px, 1fr));
+      gap: 16px;
+      width: 100%;
+      max-width: 1320px;
       align-items: start;
     }
-    @media (max-width: 960px) {
-      .nb-studio-split { grid-template-columns: 1fr; }
+    .nb-two-a4-grid.zoom-large {
+      grid-template-columns: 1fr;
+      max-width: 780px;
+    }
+    @media (max-width: 1180px) {
+      .nb-two-a4-grid { grid-template-columns: 1fr; max-width: 720px; }
+    }
+    .nb-a4-sheet {
+      width: 100%;
+      aspect-ratio: 210 / 297;
+      background: #ffffff;
+      border: 1.5px solid #000000;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+      position: relative;
+      overflow: hidden;
+      color: #000000;
+      display: flex;
+      flex-direction: column;
     }
     .bw-pat-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 6px;
-      margin-top: 5px;
     }
     .bw-pat-card {
-      border: 1.8px solid #cbd5e1;
+      border: 1.6px solid #cbd5e1;
       border-radius: 7px;
-      padding: 4px 5px;
+      padding: 5px 6px;
       background: #ffffff;
       cursor: pointer;
       transition: all 0.12s ease;
@@ -903,32 +966,31 @@
       gap: 3px;
       text-align: left;
     }
-    .bw-pat-card:hover { border-color: #0f172a; transform: translateY(-1px); }
+    .bw-pat-card:hover { border-color: #0f172a; }
     .bw-pat-card.active {
       border-color: #000000;
       background: #fefce8;
       box-shadow: 2px 2px 0 #000000;
     }
     .bw-pat-thumb {
-      height: 36px;
-      border: 1.4px solid #0f172a;
+      height: 30px;
+      border: 1.2px solid #0f172a;
       border-radius: 3px;
       background-color: #ffffff;
       position: relative;
       overflow: hidden;
     }
-    .bw-pat-name { font-size: 10px; font-weight: 800; color: #0f172a; line-height: 1.18; }
-    .bw-pat-sub  { font-size: 9px; color: #475569; line-height: 1.12; }
+    .bw-pat-name { font-size: 10.5px; font-weight: 800; color: #0f172a; line-height: 1.15; }
+    .bw-pat-sub  { font-size: 9.2px; color: #475569; line-height: 1.15; }
     .bw-font-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 5px;
-      margin-top: 5px;
     }
     .bw-font-chip {
       border: 1.5px solid #cbd5e1;
       border-radius: 7px;
-      padding: 4px 7px;
+      padding: 5px 7px;
       background: #ffffff;
       cursor: pointer;
       text-align: left;
@@ -940,20 +1002,15 @@
       background: #fefce8;
       box-shadow: 2px 2px 0 #000000;
     }
-    .nb-live-demo-frame {
-      background: #e2e8f0;
-      border: 1.5px solid #94a3b8;
-      border-radius: 8px;
-      padding: 8px;
-    }
-    .nb-demo-paper {
-      width: 100%;
-      background: #ffffff;
-      border: 1.5px solid #000000;
-      box-shadow: 0 4px 12px rgba(15,23,42,0.16);
-      position: relative;
-      overflow: hidden;
-      color: #000000;
+    .nb-sec-lbl {
+      font-size: 11.5px;
+      font-weight: 900;
+      color: #0f172a;
+      margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
     }
     </style></head>
 <body>
@@ -963,7 +1020,7 @@
       <div style="display:flex;align-items:center;gap:10px;">
         <div class="elt-boot-spinner" id="eltBootSpinner"></div>
         <div>
-          <div style="font-size:15px;font-weight:900;color:#0f172a;">🚀 ELT STUDIO 2027 <span style="color:#2563eb;">V7.13.0</span></div>
+          <div style="font-size:15px;font-weight:900;color:#0f172a;">🚀 ELT STUDIO 2027 <span style="color:#2563eb;">V7.14.0</span></div>
           <div id="eltBootHeadline" style="font-size:12.5px;font-weight:700;color:#2563eb;">Đang nạp dữ liệu &amp; đồng bộ Google Drive...</div>
         </div>
       </div>
@@ -993,7 +1050,7 @@
     <div class="row-between" style="gap:6px;">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <strong style="font-size:15.5px;color:#38bdf8;">🚀 ELT STUDIO 2027</strong>
-        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm xem có gì mới & kiểm tra cập nhật">V7.13.0</span>
+        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm xem có gì mới & kiểm tra cập nhật">V7.14.0</span>
         <span id="stickyActiveJobBadge" style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:800;">Sẵn sàng</span>
         <span id="stickyLiveMsg" style="font-size:11.5px;color:#cbd5e1;max-width:460px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Drive 2027 • OCR 99.5% • Full-Corpus Radar 25/50/20</span>
       </div>
@@ -1070,7 +1127,7 @@
       <div class="settings-modal-hdr">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <strong style="font-size:15px;color:#38bdf8;">⚙️ TRUNG TÂM CÀI ĐẶT &amp; KỸ THUẬT — ELT STUDIO 2027</strong>
-          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V7.13.0 STUDIO • 12 Mẫu Sổ × 10 Font • Live Demo • Sát Dòng • 0 Trùng Lặp</span>
+          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V7.14.0 PRO • Popup Full 2 Trang A4 • Ctrl+Enter Thêm Trang • Nhánh Liền • 10 Font Đứng</span>
         </div>
         <button type="button" class="btn btn-danger btn-sm" onclick="closeSettingsModal()">✖ Đóng (ESC)</button>
       </div>
@@ -1184,7 +1241,7 @@
         <div class="st-pane" id="stPane_updates">
           <div class="row-between" style="padding:11px 14px;background:#eff6ff;border:1.5px solid #93c5fd;border-radius:10px;">
             <div>
-              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V7.13.0</span></strong>
+              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V7.14.0</span></strong>
               <div id="stCurBuildMeta" style="font-size:11.5px;color:#475569;margin-top:2px;">Cơ chế Auto-Updater: Tự kiểm tra GitHub/Vercel mỗi 30 giây &amp; tự cập nhật tức thì khi rảnh, kèm popup báo Có Gì Mới.</div>
             </div>
             <div style="display:flex;gap:6px;">
@@ -1946,53 +2003,13 @@
         <input type="text" id="s5UnitTitleInput" placeholder="UNIT 6: VIETNAMESE LIFESTYLE: THEN AND NOW" oninput="onUnitTitleInputV79(this.value)" style="flex:1;min-width:260px;padding:4px 8px;border:1.5px solid #93c5fd;border-radius:6px;font-weight:800;font-size:12px;color:#0f172a;background:#fff;">
         <span style="color:#475569;font-size:11px;">(Tự điền theo Khối + Unit • 5 ảnh Full A4 tự xoay <b>↺ Trái -90°</b> • 0 trang trắng)</span>
       </div>
-      <!-- V7.13.0: XƯỞNG SỔ TAY B&W THU GỌN THÔNG MINH (BẤM VÀO HIỆN RA 12 MẪU × 10 FONT × LIVE DEMO TRỰC QUAN — KHÔNG BẤM THÌ ẨN GỌN!) -->
-      <div id="s5BwNotebookBox" class="nb-studio-shell">
-        <div class="nb-studio-bar" onclick="toggleBwNotebookDrawerV713()">
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <span style="font-size:12px;font-weight:900;color:#0f172a;">📓 XƯỞNG SỔ TAY IN ĐEN-TRẮNG (.DOCX)</span>
-            <span id="nbActiveSummaryPill" style="background:#0f172a;color:#fde047;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:800;">1. Lò Xo Kẻ Ngang • Patrick Hand • Sát 14.5pt</span>
-          </div>
-          <div style="display:flex;align-items:center;gap:6px;">
-            <button type="button" class="btn btn-sm btn-primary" id="btnToggleNbDrawer" style="padding:3px 10px;font-size:11px;font-weight:800;">🎨 Chọn 12 Mẫu &amp; 10 Font + Xem Demo ▾</button>
-          </div>
+      <!-- V7.14.0: 1 NÚT MỞ XƯỞNG SỔ TAY FULL MÀN HÌNH (10 MẪU CHUẨN × 10 FONT ĐỨNG × PREVIEW 2 TRANG A4 FULL) -->
+      <div id="s5BwNotebookBox" class="nb-launch-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:12px;font-weight:900;color:#0f172a;">📓 Mẫu Sổ Tay Word (.DOCX):</span>
+          <span id="nbActiveSummaryPill" style="background:#0f172a;color:#fde047;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:800;">1. Lò Xo Kẻ Ngang • Mali • Sát 13.5pt</span>
         </div>
-        <div id="s5BwNotebookDrawer" class="nb-studio-drawer">
-          <div class="nb-studio-split">
-            <div>
-              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:4px;">
-                <strong style="font-size:11.5px;color:#0f172a;">1️⃣ CHỌN 1 TRONG 12 MẪU SỔ TAY B&amp;W (TƯƠNG PHẢN CAO)</strong>
-                <div style="display:flex;align-items:center;gap:5px;">
-                  <label style="margin:0;font-size:11px;font-weight:800;color:#0f172a;">📏 Độ sát dòng:</label>
-                  <select id="s5LinePitchSelect" onchange="onLinePitchChangedV713(this.value)" style="padding:2px 6px;font-size:11px;font-weight:800;border:1.5px solid #0f172a;border-radius:6px;background:#fff;color:#0f172a;">
-                    <option value="13.5">🔥 Siêu khít 13.5pt (~57 dòng/A4 • Tiết kiệm nhất)</option>
-                    <option value="14.5" selected>⭐ Chuẩn gọn 14.5pt (~53 dòng/A4 • Khuyên dùng)</option>
-                    <option value="16">📖 Thoáng 16pt (~48 dòng/A4 • Dễ đọc L6–L7)</option>
-                  </select>
-                </div>
-              </div>
-              <div id="s5BwPatternGrid" class="bw-pat-grid"></div>
-
-              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-top:10px;margin-bottom:4px;">
-                <strong style="font-size:11.5px;color:#0f172a;">2️⃣ CHỌN 1 TRONG 10 FONT VIẾT TAY VIỆT HÓA (TỰ BẢO VỆ /IPA/)</strong>
-                <a id="nbDownloadSelectedFontLink" href="https://fonts.google.com/specimen/Patrick+Hand" target="_blank" style="font-size:11px;font-weight:800;color:#1d4ed8;text-decoration:underline;" title="Cài Font này 1 lần lên Windows (5 giây) để MS Word / LibreOffice hiển thị đúng nét viết tay!">⬇️ Tải cài Font này cho Word</a>
-              </div>
-              <div id="s5BwFontGrid" class="bw-font-grid"></div>
-
-              <div style="margin-top:8px;padding:6px 9px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;font-size:11px;color:#1e3a8a;line-height:1.45;">
-                <b>💡 Mẹo gõ thêm &amp; Copy-Paste từ file .DOCX khác không lệch dòng:</b> File xuất ra đã khóa sẵn Style <b>Normal</b> đúng Font &amp; Độ sát dòng này. Khi dán bài từ file Word khác vào, hãy bấm <b><code>Ctrl + Shift + V</code></b> (Dán chữ thuần) — 100% câu chữ mới tự khớp ngay trên từng dòng sổ!
-              </div>
-            </div>
-
-            <div class="nb-live-demo-frame">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:6px;flex-wrap:wrap;">
-                <strong style="font-size:11.5px;color:#0f172a;">👁️ DEMO TRỰC QUAN TỨC THÌ (ĐỔI MẪU / FONT LÀ THẤY NGAY!)</strong>
-                <button type="button" class="btn btn-sm btn-purple" style="padding:3px 10px;font-size:11px;" onclick="exportInstantDocxV78('both')">⚡ Áp Dụng &amp; Xuất Word (.DOCX)</button>
-              </div>
-              <div id="nbLiveDemoViewport"></div>
-            </div>
-          </div>
-        </div>
+        <button type="button" class="btn btn-sm btn-primary" onclick="openNotebookStudioModalV714()" style="padding:4px 12px;font-size:11.5px;font-weight:900;">🎨 Mở Xưởng Sổ Tay Full Màn Hình (10 Mẫu • 10 Font • Xem 2 Trang A4)</button>
       </div>
       <div id="s5ImageSlotsGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;"></div>
     </div>
@@ -2314,7 +2331,7 @@ let selectedPdfFile = null;
     6: '📥 Kéo thả <b>OLD STORY</b>',
     7: '📥 Kéo thả <b>PHONETICS</b>'
   };
-  const ELT_APP_VERSION = '7.13.0';
+  const ELT_APP_VERSION = '7.14.0';
   let eltDetectedNewVersion = '';
 
   const DEFAULT_V4_CHANGELOG = [
@@ -14607,7 +14624,7 @@ function dedupCrossAndSortAllBoxes() {
       const remTw = Math.max(0, 2 * pTw - lineTw);
       const beforeTw = opts.zeroBefore ? 0 : Math.floor(remTw / 2);
       const afterTw = remTw - beforeTw;
-      const isBlackRibbon = (pat === 'spiral_lined' || pat === 'cornell_bw' || pat === 'top_notepad' || pat === 'composition_bw');
+      const isBlackRibbon = (nbCfg.headingStyle !== 'ink_saver');
       return makeParaXmlV78(
         makeRunXmlV78(isBlackRibbon ? ('  ' + titleText + '  ') : titleText, {
           font, sizePt: isBig ? Math.min(18.5, nbCfg.pitchPt + 4) : Math.min(13.5, nbCfg.pitchPt - 0.5),
@@ -14689,14 +14706,15 @@ function dedupCrossAndSortAllBoxes() {
     if (!rows.length) return '';
     const colCnt = rows[0].length;
     const totalW = nbCfg.tableTotalW || 10896;
-    const qCol = 780;
+    // V7.14.0: Cột STT (`No.` / `Q1..Q50`) rộng rãi 1080 twips (~19mm) + khóa noWrap chống rớt chữ 100%!
+    const qCol = 1080;
     const optCol = Math.floor((totalW - qCol) / 4);
     const colWidths = isMcq50 && colCnt === 5
       ? [qCol, optCol, optCol, optCol, totalW - qCol - optCol * 3]
       : Array.from({ length: colCnt }, () => Math.floor(totalW / colCnt));
     const gridXml = '<w:tblGrid>' + colWidths.map(w => '<w:gridCol w:w="' + w + '"/>').join('') + '</w:tblGrid>';
-    const padV = compactFit ? 32 : 44;
-    const fontSz = isMcq50 ? 11 : 10.5;
+    const padV = compactFit ? 24 : 36;
+    const fontSz = isMcq50 ? (nbCfg.bodySizePt || 10) : Math.max(9.5, (nbCfg.bodySizePt || 10) - 0.5);
     const isBwNote = nbCfg.pattern !== 'standard';
     const bodyFont = nbCfg.docxFont || 'Arial';
     const bdrOuter = isBwNote ? '000000' : '94A3B8';
@@ -14717,14 +14735,14 @@ function dedupCrossAndSortAllBoxes() {
           bold: isHdr || (isMcq50 && cIdx === 0),
           color: (isHdr && isBwNote) ? 'FFFFFF' : '000000'
         });
-        return '<w:tc><w:tcPr><w:tcW w:w="' + colWidths[cIdx] + '" w:type="dxa"/>' + shd +
+        return '<w:tc><w:tcPr><w:tcW w:w="' + colWidths[cIdx] + '" w:type="dxa"/>' + ((isMcq50 && cIdx === 0) ? '<w:noWrap/>' : '') + shd +
           '<w:tcMar><w:top w:w="' + padV + '" w:type="dxa"/><w:bottom w:w="' + padV + '" w:type="dxa"/><w:left w:w="70" w:type="dxa"/><w:right w:w="70" w:type="dxa"/></w:tcMar>' +
           '</w:tcPr>' + makeParaXmlV78(runs, { beforePt: 0, afterPt: 0, lineSpacing: 1.0, align: (cIdx === 0 && isMcq50) ? 'center' : '' }) + '</w:tc>';
       }).join('');
       return '<w:tr><w:trPr><w:cantSplit/>' + (isHdr ? '<w:tblHeader/>' : '') + '</w:trPr>' + tds + '</w:tr>';
     }).join('');
 
-    return '<w:tbl><w:tblPr><w:tblW w:w="' + totalW + '" w:type="dxa"/><w:tblLayout w:type="fixed"/>' +
+    return '<w:tbl><w:tblPr><w:tblW w:w="' + totalW + '" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblLayout w:type="fixed"/>' +
       '<w:tblBorders><w:top w:val="single" w:sz="' + bdrOuterSz + '" w:space="0" w:color="' + bdrOuter + '"/><w:left w:val="single" w:sz="' + bdrOuterSz + '" w:space="0" w:color="' + bdrOuter + '"/>' +
       '<w:bottom w:val="single" w:sz="' + bdrOuterSz + '" w:space="0" w:color="' + bdrOuter + '"/><w:right w:val="single" w:sz="' + bdrOuterSz + '" w:space="0" w:color="' + bdrOuter + '"/>' +
       '<w:insideH w:val="single" w:sz="4" w:space="0" w:color="94A3B8"/><w:insideV w:val="single" w:sz="4" w:space="0" w:color="94A3B8"/></w:tblBorders>' +
@@ -14733,11 +14751,12 @@ function dedupCrossAndSortAllBoxes() {
 
   function normalizeTreeBranchPrefixV79(rawL) {
     let s = String(rawL || '');
-    // V7.9.1: Chuẩn hóa MỌI nhánh ASCII về đúng 2 gạch cân đối `├── ` / `└── ` (kể cả ` | --`, `|--`, nhánh 3 gạch)!
+    // V7.14.0: Chuẩn hóa nhánh ASCII nối liền sạch đẹp `├── ` / `└── ` và XÓA SẠCH mọi dấu gạch đứt thừa (`─`, `-`, `•`) giữa nhánh với chữ!
     s = s.replace(/^(\s*)\|\s+--\s+/, '$1│   ├── ');
     s = s.replace(/^(\s*)\|--\s+/, '$1├── ');
     s = s.replace(/^(\s*)--\s+/, '$1└── ');
-    s = s.replace(/├(?:─*)\s+/g, '├── ').replace(/└(?:─*)\s+/g, '└── ');
+    s = s.replace(/├[─\-\s]*(?=\S)/g, '├── ').replace(/└[─\-\s]*(?=\S)/g, '└── ');
+    s = s.replace(/([├└]──\s+)(?:[─\-–—•*│|]+\s*)+/g, '$1');
     s = s.replace(/^│\s{1,2}(?=[├└│])/g, '│   ').replace(/^│\s{3}│\s{1,2}(?=[├└])/g, '│   │   ');
     return s;
   }
@@ -14844,9 +14863,9 @@ function dedupCrossAndSortAllBoxes() {
         return;
       }
 
-      const mPrefix = rawL.match(/^([\s│├└─\|+-]+)/);
+      const mPrefix = rawL.match(/^([\s│├└─\|]+)/);
       const prefixStr = mPrefix ? mPrefix[1] : '';
-      let restStr = rawL.slice(prefixStr.length);
+      let restStr = rawL.slice(prefixStr.length).replace(/^(?:[─\-–—•*│|]+\s*)+/, '');
 
       if (sectionMode === 'grammar') {
         const isGramBranchHdr = prefixStr.trim().length > 0 && prefixStr.indexOf('│') === -1 &&
@@ -14856,7 +14875,7 @@ function dedupCrossAndSortAllBoxes() {
           const cleanHdr = restStr.replace(/\*\*/g, '').trim().toUpperCase();
           const runs = makeRunXmlV78(prefixStr, { font: 'Consolas', sizePt: 11, color: '000000' }) +
             makeRunXmlV78(cleanHdr, { font: bodyFont, sizePt: nbCfg.bodySizePt, bold: true, color: '000000' });
-          out.push(makeParaXmlV78(runs, onGrid ? { beforeTw: seenFirstTreeBranch ? nbCfg.pitchTw : 0, afterPt: 0, lineTw: nbCfg.pitchTw, keepNext: true } : { beforePt: seenFirstTreeBranch ? 5 : 2, afterPt: 1, lineSpacing: ls, keepNext: true }));
+          out.push(makeParaXmlV78(runs, onGrid ? { beforeTw: 0, afterTw: 0, lineTw: nbCfg.pitchTw, keepNext: true } : { beforePt: seenFirstTreeBranch ? 3.5 : 1.5, afterPt: 0.5, lineSpacing: ls, keepNext: true }));
           seenFirstTreeBranch = true;
           return;
         }
@@ -14885,7 +14904,7 @@ function dedupCrossAndSortAllBoxes() {
       let runs = '';
       if (prefixStr) runs += makeRunXmlV78(prefixStr, { font: 'Consolas', sizePt: sz, bold: false, color: '000000' });
       runs += makeRichRunsXmlV78(isWfRoot ? restStr.replace(/\*\*/g, '').toUpperCase() : restStr, { font: bodyFont, sizePt: sz, bold: isWfRoot, color: '000000' });
-      out.push(makeParaXmlV78(runs, onGrid ? { beforeTw: (isWfRoot && seenFirstTreeBranch) ? nbCfg.pitchTw : 0, afterPt: 0, lineTw: nbCfg.pitchTw, keepNext: isWfRoot || nextIsChild } : { beforePt: (isWfRoot && seenFirstTreeBranch) ? 5 : (isWfRoot ? 2 : 0), afterPt: compactFit ? 0.4 : 0.8, lineSpacing: ls, keepNext: isWfRoot || nextIsChild }));
+      out.push(makeParaXmlV78(runs, onGrid ? { beforeTw: 0, afterTw: 0, lineTw: nbCfg.pitchTw, keepNext: isWfRoot || nextIsChild } : { beforePt: (isWfRoot && seenFirstTreeBranch) ? 3 : (isWfRoot ? 1 : 0), afterPt: 0.3, lineSpacing: ls, keepNext: isWfRoot || nextIsChild }));
       if (isWfRoot) seenFirstTreeBranch = true;
     });
     return out.join('');
@@ -15114,9 +15133,12 @@ function dedupCrossAndSortAllBoxes() {
 
     // ===== TRANG 1: TIÊU ĐỀ UNIT CHÍNH XÁC (20pt BOLD) + 1 ENTER XUỐNG DÒNG + HÌNH STORY XOAY TRÁI ↺-90° (0 TRANG TRẮNG!) =====
     const unitTitle20 = (document.getElementById('s5UnitTitleInput')?.value || getExactUnitPage1TitleV79(jobKey)).trim().toUpperCase();
+    if (nbCfg.showStudentInfo) {
+      bodyBlocks.push(makeParaXmlV78(makeRunXmlV78('Họ và tên: ....................................................   Lớp: ............   Ngày: ....../....../202...   Điểm: .........', { font: nbCfg.docxFont, sizePt: nbCfg.bodySizePt, bold: true, color: '000000' }), nbCfg.onPaperGrid ? { beforeTw: 0, afterTw: 0, lineTw: nbCfg.pitchTw, keepNext: true } : { beforePt: 0, afterPt: 4, keepNext: true }));
+    }
     bodyBlocks.push(nbCfg.pattern === 'standard'
-      ? makeParaXmlV78(makeRunXmlV78(unitTitle20, { font: 'Arial', sizePt: 20, bold: true, color: '0F172A' }), { beforePt: 0, afterPt: 2, align: 'center', keepNext: true })
-      : makeSectionHeadingXmlV710(unitTitle20, nbCfg, { sizePt: 20, align: 'center', zeroBefore: true, beforePt: 0, afterPt: 2 }));
+      ? makeParaXmlV78(makeRunXmlV78(unitTitle20, { font: nbCfg.docxFont || 'Arial', sizePt: 20, bold: true, color: '0F172A' }), { beforePt: 0, afterPt: 2, align: 'center', keepNext: true })
+      : makeSectionHeadingXmlV710(unitTitle20, nbCfg, { sizePt: 20, align: 'center', zeroBefore: !nbCfg.showStudentInfo, beforePt: 0, afterPt: 2 }));
     bodyBlocks.push(makeParaXmlV78('', nbCfg.onPaperGrid ? { beforePt: 0, afterPt: 0, lineTw: nbCfg.pitchTw, keepNext: true } : { beforePt: 0, afterPt: 0, lineSpacing: 1.0, keepNext: true }));
     hasContentBefore = true;
     if (imgMap.story?.dataUrl) {
@@ -15193,39 +15215,55 @@ function dedupCrossAndSortAllBoxes() {
     // 9. Bản Giáo Viên: Quick Answer Slip 1 trang cuối
     if (!isStudent) bodyBlocks.push(buildQuickAnswerSlipXmlV78(pData));
 
+    // V7.14.0: Dòng trống sạch cuối tài liệu để đặt con trỏ gõ thêm / dán bài / bấm Ctrl+Enter tạo trang mới ngay!
+    bodyBlocks.push('<w:p><w:pPr><w:pStyle w:val="Normal"/></w:pPr></w:p>');
+    docRels.push('<Relationship Id="rIdSettings" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/>');
+
     const hdrLeft = getHeaderLeftForJobV78(jobKey);
     let bgAnchorRun = '';
     let hdrRelsXml = '';
+    let docBackgroundXml = '';
     const bgOverlayBytes = renderBwDocxBgPngBytesV710(nbCfg.pattern);
     if (bgOverlayBytes) {
       mediaFiles.push({ name: 'bg_notebook_v710.png', bytes: bgOverlayBytes });
-      hdrRelsXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
-        '<Relationship Id="rIdBg1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/bg_notebook_v710.png"/>' +
-        '</Relationships>';
-      // Full A4 page behind-text anchor: 210mm x 297mm = 7559040 x 10690860 EMU (chỉ vẽ gáy lò xo / chấm bi / ô caro / khung viền — TUYỆT ĐỐI KHÔNG vẽ dòng kẻ trôi lệch!)
-      bgAnchorRun =
-        '<w:r><w:drawing>' +
-        '<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="1" behindDoc="1" locked="1" layoutInCell="1" allowOverlap="1">' +
-          '<wp:simplePos x="0" y="0"/>' +
-          '<wp:positionH relativeFrom="page"><wp:posOffset>0</wp:posOffset></wp:positionH>' +
-          '<wp:positionV relativeFrom="page"><wp:posOffset>0</wp:posOffset></wp:positionV>' +
-          '<wp:extent cx="7559040" cy="10690860"/>' +
-          '<wp:effectExtent l="0" t="0" r="0" b="0"/>' +
-          '<wp:wrapNone/>' +
-          '<wp:docPr id="9901" name="NotebookBg"/>' +
-          '<wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/></wp:cNvGraphicFramePr>' +
-          '<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">' +
-            '<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
-              '<pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
-                '<pic:nvPicPr><pic:cNvPr id="9901" name="bg_notebook_v710.png"/><pic:cNvPicPr/></pic:nvPicPr>' +
-                '<pic:blipFill><a:blip r:embed="rIdBg1"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>' +
-                '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="7559040" cy="10690860"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>' +
-              '</pic:pic>' +
-            '</a:graphicData>' +
-          '</a:graphic>' +
-        '</wp:anchor></w:drawing></w:r>';
+      if (nbCfg.bgLayerMode === 'header_bg') {
+        hdrRelsXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<Relationships xmlns="http://schemas.openxmlformats.org/package/relationships">' +
+          '<Relationship Id="rIdBg1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/bg_notebook_v710.png"/>' +
+          '</Relationships>';
+        bgAnchorRun =
+          '<w:r><w:drawing>' +
+          '<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="1" behindDoc="1" locked="1" layoutInCell="1" allowOverlap="1">' +
+            '<wp:simplePos x="0" y="0"/>' +
+            '<wp:positionH relativeFrom="page"><wp:posOffset>0</wp:posOffset></wp:positionH>' +
+            '<wp:positionV relativeFrom="page"><wp:posOffset>0</wp:posOffset></wp:positionV>' +
+            '<wp:extent cx="7559040" cy="10690860"/>' +
+            '<wp:effectExtent l="0" t="0" r="0" b="0"/>' +
+            '<wp:wrapNone/>' +
+            '<wp:docPr id="9901" name="NotebookBg"/>' +
+            '<wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/></wp:cNvGraphicFramePr>' +
+            '<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">' +
+              '<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
+                '<pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
+                  '<pic:nvPicPr><pic:cNvPr id="9901" name="bg_notebook_v710.png"/><pic:cNvPicPr/></pic:nvPicPr>' +
+                  '<pic:blipFill><a:blip r:embed="rIdBg1"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>' +
+                  '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="7559040" cy="10690860"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>' +
+                '</pic:pic>' +
+              '</a:graphicData>' +
+            '</a:graphic>' +
+          '</wp:anchor></w:drawing></w:r>';
+      } else {
+        // V7.14.0 MẶC ĐỊNH: TRUE OOXML PAGE BACKGROUND (<w:background>) — 0% DÍNH HEADER, CLICK & CTRL+ENTER THÊM TRANG THOẢI MÁI, TỰ NHÂN BẢN NỀN LÊN MỌI TRANG MỚI!
+        docRels.push('<Relationship Id="rIdBg1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/bg_notebook_v710.png"/>');
+        docBackgroundXml =
+          '<w:background w:color="FFFFFF">' +
+            '<v:background id="_x0000_s1025" o:bwmode="white">' +
+              '<v:fill r:id="rIdBg1" o:title="NotebookBg" type="frame"/>' +
+            '</v:background>' +
+          '</w:background>';
+      }
     }
+
     const headerXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
       '<w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" ' +
       'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" ' +
@@ -15252,7 +15290,10 @@ function dedupCrossAndSortAllBoxes() {
     const documentXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
       '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" ' +
       'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" ' +
-      'xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing">' +
+      'xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" ' +
+      'xmlns:v="urn:schemas-microsoft-com:vml" ' +
+      'xmlns:o="urn:schemas-microsoft-com:office:office">' +
+      docBackgroundXml +
       '<w:body>' + bodyBlocks.join('') +
       '<w:sectPr>' +
         '<w:headerReference w:type="default" r:id="rIdHdr1"/>' +
@@ -15300,6 +15341,7 @@ function dedupCrossAndSortAllBoxes() {
       '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>' +
       '<Override PartName="/word/header1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/>' +
       '<Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>' +
+      '<Override PartName="/word/settings.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml"/>' +
       '</Types>';
 
     const rootRelsXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
@@ -15314,7 +15356,9 @@ function dedupCrossAndSortAllBoxes() {
     zip.file('[Content_Types].xml', contentTypesXml);
     zip.file('_rels/.rels', rootRelsXml);
     zip.file('word/document.xml', documentXml);
+    const settingsXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:displayBackgroundShape/></w:settings>';
     zip.file('word/styles.xml', stylesXml);
+    zip.file('word/settings.xml', settingsXml);
     zip.file('word/header1.xml', headerXml);
     zip.file('word/footer1.xml', footerXml);
     zip.file('word/_rels/document.xml.rels', docRelsXml);
@@ -15518,89 +15562,114 @@ function dedupCrossAndSortAllBoxes() {
 
 
   // =========================================================================================
-  // 16B. V7.13.0 NOTEBOOK STUDIO — 12 MẪU SỔ TAY B&W × 10 FONT VIẾT TAY × LIVE DEMO TRỰC QUAN
-  //      • THU GỌN THÔNG MINH (BẤM HIỆN / KHÔNG BẤM ẨN) • SÁT DÒNG TIẾT KIỆM GIẤY (13.5 / 14.5 / 16pt)
-  //      • 6 ẢNH NỀN TRẮNG KÍN ĐÈ ĐẸP LÊN SỔ (0 ĐƯỜNG KẺ XUYÊN ẢNH) • ĐỒNG BỘ STYLE NORMAL KHI GÕ/PASTE!
+  // 16B. V7.14.0 PRO NOTEBOOK STUDIO — POPUP FULL MÀN HÌNH (10 MẪU B&W CHUẨN × 10 FONT CHỮ ĐỨNG × PREVIEW 2 TRANG A4)
+  //      • ZERO ĐƯỜNG KẺ CẮT CHỮ • TRUE <w:background> CTRL+ENTER THÊM TRANG TỰ DO • SÁT DÒNG TIẾT KIỆM GIẤY (12.5–15.5pt)
   // =========================================================================================
   const ELT_BW_PATTERNS_V710 = [
-    { id: 'standard',       name: '0. Trắng Trơn',       sub: 'Chuẩn sách cổ điển',      hasSpiral: false, topSpiral: false, ruledPaper: false, onPaperGrid: false, thumbStyle: 'background:#fff;' },
-    { id: 'spiral_lined',   name: '1. Lò Xo Kẻ Ngang',   sub: 'Campus kinh điển',        hasSpiral: true,  topSpiral: false, ruledPaper: true,  onPaperGrid: true,  thumbStyle: 'background:linear-gradient(90deg,#000 0 5px,transparent 5px 9px,#000 9px 10.5px,transparent 10.5px),repeating-linear-gradient(to bottom,#fff 0 6px,#94a3b8 6px 7px);' },
-    { id: 'spiral_dot',     name: '2. Lò Xo Chấm Bi',    sub: 'Bullet Journal 5mm',      hasSpiral: true,  topSpiral: false, ruledPaper: false, onPaperGrid: true,  thumbStyle: 'background:linear-gradient(90deg,#000 0 5px,transparent 5px 9px,#000 9px 10.5px,transparent 10.5px),radial-gradient(#475569 1px,transparent 1px);background-size:100% 100%,6px 6px;' },
-    { id: 'spiral_grid',    name: '3. Lò Xo Ô Caro',     sub: 'Graph Paper 5mm',         hasSpiral: true,  topSpiral: false, ruledPaper: false, onPaperGrid: true,  thumbStyle: 'background:linear-gradient(90deg,#000 0 5px,transparent 5px 9px,#000 9px 10.5px,transparent 10.5px),linear-gradient(to right,#cbd5e1 1px,transparent 1px),linear-gradient(to bottom,#cbd5e1 1px,transparent 1px);background-size:100% 100%,7px 7px,7px 7px;' },
-    { id: 'cornell_bw',     name: '4. Sổ Cornell 2 Cột', sub: 'Lề ghi chú + Tóm tắt',    hasSpiral: true,  topSpiral: false, ruledPaper: true,  onPaperGrid: true,  thumbStyle: 'background:linear-gradient(90deg,#000 0 5px,transparent 5px 23%,#000 23% 24.5%,transparent 24.5%),repeating-linear-gradient(to bottom,#fff 0 6px,#cbd5e1 6px 7px);' },
-    { id: 'binder_3ring',   name: '5. Sổ Còng 3 Lỗ',     sub: 'Kẹp còng • Nhẹ mực',      hasSpiral: true,  topSpiral: false, ruledPaper: true,  onPaperGrid: true,  thumbStyle: 'background:radial-gradient(circle at 6px 8px,#000 2px,transparent 2.4px),radial-gradient(circle at 6px 18px,#000 2px,transparent 2.4px),radial-gradient(circle at 6px 28px,#000 2px,transparent 2.4px),linear-gradient(90deg,transparent 0 12px,#000 12px 13px,transparent 13px),repeating-linear-gradient(to bottom,#fff 0 6px,#cbd5e1 6px 7px);' },
-    { id: 'top_notepad',    name: '6. Note Lò Xo Trên',  sub: 'Lò xo đỉnh • Full ngang', hasSpiral: false, topSpiral: true,  ruledPaper: true,  onPaperGrid: true,  thumbStyle: 'background:linear-gradient(to bottom,#000 0 5px,#fff 5px 7px,#000 7px 8px,transparent 8px),repeating-linear-gradient(to bottom,#fff 0 6px,#94a3b8 6px 7px);' },
-    { id: 'composition_bw', name: '7. Vở Kẻ Lề Đôi',     sub: 'Vở học sinh chuẩn mực',   hasSpiral: false, topSpiral: false, ruledPaper: true,  onPaperGrid: true,  thumbStyle: 'background:linear-gradient(90deg,transparent 0 10px,#000 10px 11px,transparent 11px 13px,#000 13px 14px,transparent 14px),repeating-linear-gradient(to bottom,#fff 0 6px,#94a3b8 6px 7px);' },
-    { id: 'dashed_lined',   name: '8. Kẻ Ngang Nét Đứt', sub: 'Dịu mắt • Tiết kiệm mực', hasSpiral: false, topSpiral: false, ruledPaper: true,  onPaperGrid: true,  thumbStyle: 'background:repeating-linear-gradient(to bottom,#fff 0 6px,#cbd5e1 6px 7px);box-shadow:inset 0 0 0 1.5px #000;' },
-    { id: 'cross_grid',     name: '9. Lưới Dấu + Muji',  sub: 'Phong cách Nhật tối giản',hasSpiral: false, topSpiral: false, ruledPaper: false, onPaperGrid: true,  thumbStyle: 'background:radial-gradient(#475569 1px,transparent 1px);background-size:9px 9px;box-shadow:inset 0 0 0 1.5px #000;' },
-    { id: 'manga_cards',    name: '10. Thẻ Bo Góc Manga',sub: 'Khung đậm đồng bộ truyện',hasSpiral: false, topSpiral: false, ruledPaper: false, onPaperGrid: false, thumbStyle: 'background:#fff;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4.5px #000;' },
-    { id: 'vintage_lined',  name: '11. Khung Đôi Cổ Điển',sub: 'Viền sách sang • Full A4',hasSpiral: false, topSpiral: false, ruledPaper: true,  onPaperGrid: true,  thumbStyle: 'background:repeating-linear-gradient(to bottom,#fff 0 6px,#94a3b8 6px 7px);box-shadow:inset 0 0 0 2px #000;' }
+    { id: 'standard',       name: '0. Trắng Trơn',        sub: 'Chuẩn sách • Tiết kiệm mực',  hasSpiral: false, topSpiral: false, ruledPaper: false, onPaperGrid: false, thumbStyle: 'background:#fff;' },
+    { id: 'spiral_lined',   name: '1. Lò Xo Kẻ Ngang',    sub: 'Campus kinh điển • Đẹp',      hasSpiral: true,  topSpiral: false, ruledPaper: true,  onPaperGrid: true,  thumbStyle: 'background:linear-gradient(90deg,#000 0 5px,transparent 5px 9px,#000 9px 10.5px,transparent 10.5px),repeating-linear-gradient(to bottom,#fff 0 6px,#94a3b8 6px 7px);' },
+    { id: 'spiral_dot',     name: '2. Lò Xo Chấm Bi',     sub: 'Bullet Journal thoáng mắt',   hasSpiral: true,  topSpiral: false, ruledPaper: false, onPaperGrid: true,  thumbStyle: 'background:linear-gradient(90deg,#000 0 5px,transparent 5px 9px,#000 9px 10.5px,transparent 10.5px),radial-gradient(#475569 1px,transparent 1px);background-size:100% 100%,6px 6px;' },
+    { id: 'spiral_grid',    name: '3. Lò Xo Ô Caro',      sub: 'Graph 5mm • Thẳng cột',       hasSpiral: true,  topSpiral: false, ruledPaper: false, onPaperGrid: true,  thumbStyle: 'background:linear-gradient(90deg,#000 0 5px,transparent 5px 9px,#000 9px 10.5px,transparent 10.5px),linear-gradient(to right,#cbd5e1 1px,transparent 1px),linear-gradient(to bottom,#cbd5e1 1px,transparent 1px);background-size:100% 100%,7px 7px,7px 7px;' },
+    { id: 'binder_3ring',   name: '4. Sổ Còng 3 Lỗ',      sub: '3 lỗ kẹp còng • Nhẹ mực',     hasSpiral: true,  topSpiral: false, ruledPaper: true,  onPaperGrid: true,  thumbStyle: 'background:radial-gradient(circle at 6px 7px,#000 2px,transparent 2.4px),radial-gradient(circle at 6px 15px,#000 2px,transparent 2.4px),radial-gradient(circle at 6px 23px,#000 2px,transparent 2.4px),linear-gradient(90deg,transparent 0 12px,#000 12px 13px,transparent 13px),repeating-linear-gradient(to bottom,#fff 0 6px,#cbd5e1 6px 7px);' },
+    { id: 'top_notepad',    name: '5. Note Lò Xo Đỉnh',   sub: 'Lò xo trên • Full ngang A4',  hasSpiral: false, topSpiral: true,  ruledPaper: true,  onPaperGrid: true,  thumbStyle: 'background:linear-gradient(to bottom,#000 0 5px,#fff 5px 7px,#000 7px 8px,transparent 8px),repeating-linear-gradient(to bottom,#fff 0 6px,#94a3b8 6px 7px);' },
+    { id: 'composition_bw', name: '6. Vở Kẻ Lề Trái',     sub: '2 lề ngoài chữ • 0 cắt chữ',  hasSpiral: false, topSpiral: false, ruledPaper: true,  onPaperGrid: true,  thumbStyle: 'background:linear-gradient(90deg,transparent 0 6px,#000 6px 7px,transparent 7px 9px,#000 9px 10px,transparent 10px),repeating-linear-gradient(to bottom,#fff 0 6px,#94a3b8 6px 7px);' },
+    { id: 'dashed_lined',   name: '7. Kẻ Ngang Nét Đứt',  sub: 'Dịu mắt • Tiết kiệm 60% mực', hasSpiral: false, topSpiral: false, ruledPaper: true,  onPaperGrid: true,  thumbStyle: 'background:repeating-linear-gradient(to bottom,#fff 0 6px,#cbd5e1 6px 7px);box-shadow:inset 0 0 0 1.4px #000;' },
+    { id: 'cross_grid',     name: '8. Lưới Dấu + Muji',   sub: 'Nhật tối giản • Siêu nhẹ mực',hasSpiral: false, topSpiral: false, ruledPaper: false, onPaperGrid: true,  thumbStyle: 'background:radial-gradient(#475569 1px,transparent 1px);background-size:9px 9px;box-shadow:inset 0 0 0 1.4px #000;' },
+    { id: 'vintage_lined',  name: '9. Khung Sách Cổ Điển',sub: 'Viền kép sang • Nền sáng',    hasSpiral: false, topSpiral: false, ruledPaper: false, onPaperGrid: false, thumbStyle: 'background:#fff;box-shadow:inset 0 0 0 2px #000,inset 0 0 0 4px #fff,inset 0 0 0 5px #000;' }
   ];
 
+  // 10 FONT CHỮ ĐỨNG 100% — HỖ TRỢ DẤU TIẾNG VIỆT HOÀN HẢO — KHÔNG NGHIÊNG MẶC ĐỊNH — SẮC NÉT KHI IN LASER B&W!
   const ELT_BW_FONTS_V713 = [
-    { id: 'arial',    name: 'Arial Chuẩn',   sample: 'Rõ nét 100%',  docx: 'Arial',          css: "'Arial', 'Helvetica Neue', sans-serif", gfUrl: '' },
-    { id: 'patrick',  name: 'Patrick Hand',  sample: 'Sổ tay chuẩn', docx: 'Patrick Hand',   css: "'Patrick Hand', 'Arial', sans-serif",   gfUrl: 'https://fonts.google.com/specimen/Patrick+Hand' },
-    { id: 'mali',     name: 'Mali Tròn',     sample: 'Bút bi xinh',  docx: 'Mali',           css: "'Mali', 'Arial', sans-serif",           gfUrl: 'https://fonts.google.com/specimen/Mali' },
-    { id: 'playpen',  name: 'Playpen Sans',  sample: 'Nét đều đẹp',  docx: 'Playpen Sans',   css: "'Playpen Sans', 'Arial', sans-serif",   gfUrl: 'https://fonts.google.com/specimen/Playpen+Sans' },
-    { id: 'shantell', name: 'Shantell Sans', sample: 'Bút marker',   docx: 'Shantell Sans',  css: "'Shantell Sans', 'Arial', sans-serif",  gfUrl: 'https://fonts.google.com/specimen/Shantell+Sans' },
-    { id: 'itim',     name: 'Itim Đậm Nét',  sample: 'In B&W siêu rõ',docx: 'Itim',          css: "'Itim', 'Arial', sans-serif",           gfUrl: 'https://fonts.google.com/specimen/Itim' },
-    { id: 'pangolin', name: 'Pangolin Gọn',  sample: 'Tiết kiệm giấy',docx: 'Pangolin',      css: "'Pangolin', 'Arial', sans-serif",       gfUrl: 'https://fonts.google.com/specimen/Pangolin' },
-    { id: 'sriracha', name: 'Sriracha Nghiêng',sample:'Bút máy sang',docx: 'Sriracha',       css: "'Sriracha', 'Arial', sans-serif",       gfUrl: 'https://fonts.google.com/specimen/Sriracha' },
-    { id: 'caveat',   name: 'Caveat Bay',    sample: 'Phóng khoáng', docx: 'Caveat',         css: "'Caveat', 'Arial', sans-serif",         gfUrl: 'https://fonts.google.com/specimen/Caveat' },
-    { id: 'dancing',  name: 'Dancing Script',sample: 'Nghệ thuật',   docx: 'Dancing Script', css: "'Dancing Script', 'Arial', sans-serif", gfUrl: 'https://fonts.google.com/specimen/Dancing+Script' }
+    { id: 'arial',      name: 'Arial Chuẩn',    sample: 'Tiếng Anh Ệ Ổ Ự', docx: 'Arial',          css: "'Arial', 'Helvetica Neue', sans-serif", gfUrl: '' },
+    { id: 'patrick',    name: 'Patrick Hand',   sample: 'Viết tay gọn đẹp',docx: 'Patrick Hand',   css: "'Patrick Hand', 'Arial', sans-serif",   gfUrl: 'https://fonts.google.com/specimen/Patrick+Hand' },
+    { id: 'mali',       name: 'Mali Tròn',      sample: 'Bút bi chữ đứng', docx: 'Mali',           css: "'Mali', 'Arial', sans-serif",           gfUrl: 'https://fonts.google.com/specimen/Mali' },
+    { id: 'playpen',    name: 'Playpen Sans',   sample: 'Viết tay đều nét',docx: 'Playpen Sans',   css: "'Playpen Sans', 'Arial', sans-serif",   gfUrl: 'https://fonts.google.com/specimen/Playpen+Sans' },
+    { id: 'shantell',   name: 'Shantell Sans',  sample: 'Bút marker rõ',   docx: 'Shantell Sans',  css: "'Shantell Sans', 'Arial', sans-serif",  gfUrl: 'https://fonts.google.com/specimen/Shantell+Sans' },
+    { id: 'bevietnam',  name: 'Be Vietnam Pro', sample: 'Việt hóa siêu nét',docx: 'Be Vietnam Pro',css: "'Be Vietnam Pro', 'Arial', sans-serif", gfUrl: 'https://fonts.google.com/specimen/Be+Vietnam+Pro' },
+    { id: 'lexend',     name: 'Lexend Dễ Đọc',  sample: 'Khoa học rõ chữ', docx: 'Lexend',         css: "'Lexend', 'Arial', sans-serif",         gfUrl: 'https://fonts.google.com/specimen/Lexend' },
+    { id: 'quicksand',  name: 'Quicksand Tròn', sample: 'Bo tròn hiện đại',docx: 'Quicksand',      css: "'Quicksand', 'Arial', sans-serif",      gfUrl: 'https://fonts.google.com/specimen/Quicksand' },
+    { id: 'nunito',     name: 'Nunito Gọn',     sample: 'Thân thiện B&W',  docx: 'Nunito',         css: "'Nunito', 'Arial', sans-serif",         gfUrl: 'https://fonts.google.com/specimen/Nunito' },
+    { id: 'andika',     name: 'Andika Sư Phạm', sample: 'Chuẩn dạy Anh/IPA',docx: 'Andika',        css: "'Andika', 'Arial', sans-serif",         gfUrl: 'https://fonts.google.com/specimen/Andika' }
   ];
 
   function getNotebookConfigV710() {
     const patId = SafeStorage.get('elt_v710_bw_pattern', 'spiral_lined');
-    const fontKey = SafeStorage.get('elt_v710_bw_font', 'patrick');
-    const pitchPt = parseFloat(SafeStorage.get('elt_v713_pitch_pt', '14.5')) || 14.5;
+    const fontKey = SafeStorage.get('elt_v710_bw_font', 'mali');
+    const pitchPt = parseFloat(SafeStorage.get('elt_v713_pitch_pt', '13.5')) || 13.5;
+    const headingStyle = SafeStorage.get('elt_v714_hdr_style', 'ribbon');
+    const bgLayerMode = SafeStorage.get('elt_v714_bg_mode', 'page_bg');
+    const showStudentInfo = SafeStorage.get('elt_v714_stu_info', '0') === '1';
+
     const pat = ELT_BW_PATTERNS_V710.find(p => p.id === patId) || ELT_BW_PATTERNS_V710[1];
-    const fm = ELT_BW_FONTS_V713.find(f => f.id === fontKey) || ELT_BW_FONTS_V713[1];
+    const fm = ELT_BW_FONTS_V713.find(f => f.id === fontKey) || ELT_BW_FONTS_V713[2];
     const hasSpiral = Boolean(pat.hasSpiral);
     const topSpiral = Boolean(pat.topSpiral);
     const pitchTw = Math.round(pitchPt * 20);
-    const bodySizePt = pitchPt <= 13.5 ? 10 : (pitchPt <= 14.5 ? 10.5 : 11);
-    const treeSizePt = pitchPt <= 13.5 ? 9.5 : 10;
-    const topMarginTwips = topSpiral ? 960 : 720;
-    const headerMarginTwips = topSpiral ? 520 : 288;
-    const leftMarginTwips = hasSpiral ? 760 : (pat.id === 'composition_bw' ? 680 : 504);
+    const bodySizePt = pitchPt <= 12.5 ? 9.5 : (pitchPt <= 13.5 ? 10 : (pitchPt <= 14.5 ? 10.5 : 11));
+    const treeSizePt = pitchPt <= 12.5 ? 9 : (pitchPt <= 13.5 ? 9.5 : 10);
+    const topMarginTwips = topSpiral ? 940 : 700;
+    const headerMarginTwips = topSpiral ? 500 : 280;
+    const leftMarginTwips = hasSpiral ? 800 : (pat.id === 'composition_bw' ? 760 : 504);
     const rightMarginTwips = hasSpiral ? 440 : 504;
     const tableTotalW = 11906 - leftMarginTwips - rightMarginTwips;
-    const imgMaxWEmu = hasSpiral ? 6680000 : 6920000;
+    const imgMaxWEmu = hasSpiral ? 6660000 : 6920000;
     return {
       pattern: pat.id, patternName: pat.name, hasSpiral, topSpiral,
       ruledPaper: Boolean(pat.ruledPaper), onPaperGrid: Boolean(pat.onPaperGrid),
       fontKey: fm.id, fontLabel: fm.name, docxFont: fm.docx, cssFont: fm.css, gfUrl: fm.gfUrl,
       pitchPt, pitchTw, bodySizePt, treeSizePt,
+      headingStyle, bgLayerMode, showStudentInfo,
       topMarginTwips, headerMarginTwips, leftMarginTwips, rightMarginTwips, tableTotalW, imgMaxWEmu
     };
   }
 
-  function toggleBwNotebookDrawerV713(forceState) {
-    const dr = document.getElementById('s5BwNotebookDrawer');
-    const btn = document.getElementById('btnToggleNbDrawer');
-    if (!dr) return;
-    const open = (typeof forceState === 'boolean') ? forceState : !dr.classList.contains('open');
-    dr.classList.toggle('open', open);
-    if (btn) btn.innerHTML = open ? '🔼 Thu gọn Xưởng Sổ Tay' : '🎨 Chọn 12 Mẫu &amp; 10 Font + Xem Demo ▾';
-    if (open) {
-      renderBwPatternPickerV710();
-      renderNotebookLiveDemoV713();
-    }
+  function openNotebookStudioModalV714() {
+    const m = document.getElementById('eltNotebookStudioModal');
+    if (!m) return;
+    m.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    renderBwPatternPickerV710();
+    renderNotebookLiveDemoV713();
+  }
+
+  function closeNotebookStudioModalV714() {
+    const m = document.getElementById('eltNotebookStudioModal');
+    if (m) m.classList.remove('open');
+    document.body.style.overflow = '';
+    renderBwPatternPickerV710();
+  }
+
+  function toggleNbDemoZoomV714() {
+    const vp = document.getElementById('nbLiveDemoViewport');
+    const btn = document.getElementById('btnNbZoomToggle');
+    if (!vp) return;
+    const isLarge = vp.classList.toggle('zoom-large');
+    if (btn) btn.textContent = isLarge ? '📑 Xem 2 Trang Song Song' : '🔍 Phóng To 1 Trang';
   }
 
   function renderBwPatternPickerV710() {
     const cfg = getNotebookConfigV710();
+    const summaryStr = cfg.patternName + ' • ' + cfg.fontLabel + ' • Sát ' + cfg.pitchPt + 'pt (~' + Math.floor(773 / cfg.pitchPt) + ' dòng/A4)';
     const pill = document.getElementById('nbActiveSummaryPill');
-    if (pill) pill.textContent = cfg.patternName + ' • ' + cfg.fontLabel + ' • ' + cfg.pitchPt + 'pt';
+    if (pill) pill.textContent = summaryStr;
+    const mb = document.getElementById('nbModalLiveBadge');
+    if (mb) mb.textContent = summaryStr;
+
     const selPitch = document.getElementById('s5LinePitchSelect');
     if (selPitch) selPitch.value = String(cfg.pitchPt);
+    const selHdr = document.getElementById('s5HeadingStyleSelect');
+    if (selHdr) selHdr.value = cfg.headingStyle;
+    const selBg = document.getElementById('s5BgLayerModeSelect');
+    if (selBg) selBg.value = cfg.bgLayerMode;
+    const chkStu = document.getElementById('s5ShowStudentInfoChk');
+    if (chkStu) chkStu.checked = cfg.showStudentInfo;
+
     const dlLink = document.getElementById('nbDownloadSelectedFontLink');
     if (dlLink) {
       if (cfg.gfUrl) {
         dlLink.href = cfg.gfUrl;
         dlLink.style.display = 'inline';
-        dlLink.textContent = '⬇️ Tải cài ' + cfg.docxFont + ' cho Word';
+        dlLink.textContent = '⬇️ Tải cài ' + cfg.docxFont + ' (Word)';
       } else {
         dlLink.style.display = 'none';
       }
@@ -15611,7 +15680,7 @@ function dedupCrossAndSortAllBoxes() {
         const act = p.id === cfg.pattern;
         return '<button type="button" class="bw-pat-card' + (act ? ' active' : '') + '" onclick="selectBwPatternV710(\'' + p.id + '\')">' +
           '<div class="bw-pat-thumb" style="' + p.thumbStyle + '">' +
-            '<div style="position:absolute;top:' + (p.topSpiral ? '11px' : '4px') + ';left:' + (p.hasSpiral ? '14px' : '5px') + ';right:5px;height:6px;background:#000;border-radius:1.5px;"></div>' +
+            '<div style="position:absolute;top:' + (p.topSpiral ? '10px' : '4px') + ';left:' + (p.hasSpiral ? '14px' : '6px') + ';right:5px;height:5px;background:#000;border-radius:1px;"></div>' +
           '</div>' +
           '<div class="bw-pat-name">' + (act ? '✅ ' : '') + p.name + '</div>' +
           '<div class="bw-pat-sub">' + p.sub + '</div>' +
@@ -15623,8 +15692,8 @@ function dedupCrossAndSortAllBoxes() {
       fGrid.innerHTML = ELT_BW_FONTS_V713.map(f => {
         const act = f.id === cfg.fontKey;
         return '<button type="button" class="bw-font-chip' + (act ? ' active' : '') + '" onclick="onNotebookFontChangedV710(\'' + f.id + '\')">' +
-          '<div style="font-family:' + f.css + ';font-size:14px;font-weight:700;color:#000;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + (act ? '✓ ' : '') + f.name + '</div>' +
-          '<div style="font-family:' + f.css + ';font-size:11px;color:#475569;line-height:1.15;">' + f.sample + '</div>' +
+          '<div style="font-family:' + f.css + ';font-size:13px;font-weight:700;color:#000;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + (act ? '✓ ' : '') + f.name + '</div>' +
+          '<div style="font-family:' + f.css + ';font-size:10.5px;color:#334155;line-height:1.15;">' + f.sample + '</div>' +
         '</button>';
       }).join('');
     }
@@ -15635,15 +15704,27 @@ function dedupCrossAndSortAllBoxes() {
     renderBwPatternPickerV710();
     renderNotebookLiveDemoV713();
   }
-
   function onNotebookFontChangedV710(fontKey) {
-    SafeStorage.set('elt_v710_bw_font', fontKey || 'patrick');
+    SafeStorage.set('elt_v710_bw_font', fontKey || 'mali');
     renderBwPatternPickerV710();
     renderNotebookLiveDemoV713();
   }
-
   function onLinePitchChangedV713(val) {
-    SafeStorage.set('elt_v713_pitch_pt', String(val || '14.5'));
+    SafeStorage.set('elt_v713_pitch_pt', String(val || '13.5'));
+    renderBwPatternPickerV710();
+    renderNotebookLiveDemoV713();
+  }
+  function onHeadingStyleChangedV714(val) {
+    SafeStorage.set('elt_v714_hdr_style', val || 'ribbon');
+    renderBwPatternPickerV710();
+    renderNotebookLiveDemoV713();
+  }
+  function onBgLayerModeChangedV714(val) {
+    SafeStorage.set('elt_v714_bg_mode', val || 'page_bg');
+    renderBwPatternPickerV710();
+  }
+  function onShowStudentInfoChangedV714(chk) {
+    SafeStorage.set('elt_v714_stu_info', chk ? '1' : '0');
     renderBwPatternPickerV710();
     renderNotebookLiveDemoV713();
   }
@@ -15652,101 +15733,137 @@ function dedupCrossAndSortAllBoxes() {
     const box = document.getElementById('nbLiveDemoViewport');
     if (!box) return;
     const cfg = getNotebookConfigV710();
-    const pitchPx = Math.round(cfg.pitchPt * 1.48);
-    const fontSzPx = cfg.fontKey === 'caveat' ? Math.round(pitchPx * 0.85) : (cfg.fontKey === 'patrick' || cfg.fontKey === 'dancing' ? Math.round(pitchPx * 0.74) : Math.round(pitchPx * 0.66));
+    const pitchPx = Math.round(cfg.pitchPt * 1.42);
+    const bodyPx = Math.round(cfg.bodySizePt * 1.18);
     const unitTitle = (document.getElementById('s5UnitTitleInput')?.value || (stage5JobKey ? getExactUnitPage1TitleV79(stage5JobKey) : 'UNIT 6: VIETNAMESE LIFESTYLE: THEN AND NOW')).trim().toUpperCase();
+    const hdrLeft = stage5JobKey ? getHeaderLeftForJobV78(stage5JobKey) : 'Tiếng Anh L9 GLOBAL SUCCESS - Ths. Nguyễn Tiến';
 
-    const bgMap = {
+    const zoneBgMap = {
       standard:       'background:#ffffff;',
-      manga_cards:    'background:#ffffff;',
-      spiral_lined:   'background-color:#ffffff;background-image:repeating-linear-gradient(to bottom,transparent 0 ' + (pitchPx - 1) + 'px,#94a3b8 ' + (pitchPx - 1) + 'px ' + pitchPx + 'px);',
-      binder_3ring:   'background-color:#ffffff;background-image:repeating-linear-gradient(to bottom,transparent 0 ' + (pitchPx - 1) + 'px,#94a3b8 ' + (pitchPx - 1) + 'px ' + pitchPx + 'px);',
-      top_notepad:    'background-color:#ffffff;background-image:repeating-linear-gradient(to bottom,transparent 0 ' + (pitchPx - 1) + 'px,#94a3b8 ' + (pitchPx - 1) + 'px ' + pitchPx + 'px);',
-      composition_bw: 'background-color:#ffffff;background-image:linear-gradient(90deg,transparent 0 18px,#000 18px 19px,transparent 19px 22px,#000 22px 23px,transparent 23px),repeating-linear-gradient(to bottom,transparent 0 ' + (pitchPx - 1) + 'px,#94a3b8 ' + (pitchPx - 1) + 'px ' + pitchPx + 'px);',
-      cornell_bw:     'background-color:#ffffff;background-image:linear-gradient(90deg,transparent 0 46px,#475569 46px 47.5px,transparent 47.5px),repeating-linear-gradient(to bottom,transparent 0 ' + (pitchPx - 1) + 'px,#94a3b8 ' + (pitchPx - 1) + 'px ' + pitchPx + 'px);',
-      dashed_lined:   'background-color:#ffffff;background-image:repeating-linear-gradient(to bottom,transparent 0 ' + (pitchPx - 1) + 'px,#cbd5e1 ' + (pitchPx - 1) + 'px ' + pitchPx + 'px);',
-      vintage_lined:  'background-color:#ffffff;background-image:repeating-linear-gradient(to bottom,transparent 0 ' + (pitchPx - 1) + 'px,#94a3b8 ' + (pitchPx - 1) + 'px ' + pitchPx + 'px);',
-      spiral_dot:     'background-color:#ffffff;background-image:radial-gradient(#64748b 1px,transparent 1px);background-size:' + pitchPx + 'px ' + pitchPx + 'px;background-position:0 ' + (pitchPx - 2) + 'px;',
-      spiral_grid:    'background-color:#ffffff;background-image:linear-gradient(to right,#cbd5e1 0.8px,transparent 0.8px),linear-gradient(to bottom,#cbd5e1 0.8px,transparent 0.8px);background-size:' + pitchPx + 'px ' + pitchPx + 'px;background-position:0 ' + (pitchPx - 1) + 'px;',
-      cross_grid:     'background-color:#ffffff;background-image:radial-gradient(#475569 1.1px,transparent 1.1px);background-size:' + pitchPx + 'px ' + pitchPx + 'px;background-position:0 ' + (pitchPx - 2) + 'px;'
+      vintage_lined:  'background:#ffffff;',
+      spiral_lined:   'background-color:transparent;background-image:repeating-linear-gradient(to bottom,transparent 0 ' + (pitchPx - 1) + 'px,#94a3b8 ' + (pitchPx - 1) + 'px ' + pitchPx + 'px);',
+      binder_3ring:   'background-color:transparent;background-image:repeating-linear-gradient(to bottom,transparent 0 ' + (pitchPx - 1) + 'px,#94a3b8 ' + (pitchPx - 1) + 'px ' + pitchPx + 'px);',
+      top_notepad:    'background-color:transparent;background-image:repeating-linear-gradient(to bottom,transparent 0 ' + (pitchPx - 1) + 'px,#94a3b8 ' + (pitchPx - 1) + 'px ' + pitchPx + 'px);',
+      composition_bw: 'background-color:transparent;background-image:repeating-linear-gradient(to bottom,transparent 0 ' + (pitchPx - 1) + 'px,#94a3b8 ' + (pitchPx - 1) + 'px ' + pitchPx + 'px);',
+      dashed_lined:   'background-color:transparent;background-image:repeating-linear-gradient(to bottom,transparent 0 ' + (pitchPx - 1) + 'px,#cbd5e1 ' + (pitchPx - 1) + 'px ' + pitchPx + 'px);',
+      spiral_dot:     'background-color:transparent;background-image:radial-gradient(#64748b 0.95px,transparent 0.95px);background-size:' + pitchPx + 'px ' + pitchPx + 'px;background-position:0 ' + (pitchPx - 2) + 'px;',
+      spiral_grid:    'background-color:transparent;background-image:linear-gradient(to right,#cbd5e1 0.8px,transparent 0.8px),linear-gradient(to bottom,#cbd5e1 0.8px,transparent 0.8px);background-size:' + pitchPx + 'px ' + pitchPx + 'px;background-position:0 ' + (pitchPx - 1) + 'px;',
+      cross_grid:     'background-color:transparent;background-image:radial-gradient(#475569 1.05px,transparent 1.05px);background-size:' + pitchPx + 'px ' + pitchPx + 'px;background-position:0 ' + (pitchPx - 2) + 'px;'
     };
 
-    const leftStripHtml = cfg.hasSpiral
-      ? (cfg.pattern === 'binder_3ring'
-          ? '<div style="position:absolute;top:0;left:0;bottom:0;width:22px;background:#fff;border-right:1.5px solid #000;display:flex;flex-direction:column;justify-content:space-around;align-items:center;">' +
-              '<span style="width:9px;height:9px;border-radius:50%;border:2px solid #000;background:#fff;display:block;"></span>'.repeat(3) +
-            '</div>'
-          : '<div style="position:absolute;top:0;left:0;bottom:0;width:22px;background:#fff;border-right:1.5px solid #000;display:flex;flex-direction:column;justify-content:space-around;align-items:center;padding:4px 0;">' +
-              '<span style="display:block;width:16px;height:5px;border-top:2px solid #000;border-bottom:2px solid #000;border-radius:3px;"></span>'.repeat(13) +
-            '</div>')
-      : '';
-    const topStripHtml = cfg.topSpiral
-      ? '<div style="height:18px;background:#fff;border-bottom:1.5px solid #000;display:flex;justify-content:space-around;align-items:center;padding:0 10px;">' +
-          '<span style="display:block;width:5px;height:13px;border-left:2px solid #000;border-right:2px solid #000;border-radius:2px;"></span>'.repeat(14) +
-        '</div>'
+    const makeLeftEdge = () => {
+      if (cfg.pattern === 'binder_3ring') {
+        return '<div style="position:absolute;top:0;left:0;bottom:0;width:24px;background:#fff;border-right:1.4px solid #000;display:flex;flex-direction:column;justify-content:space-around;align-items:center;z-index:3;">' +
+          '<span style="width:10px;height:10px;border-radius:50%;border:2px solid #000;background:#fff;display:block;"></span>'.repeat(3) + '</div>';
+      }
+      if (cfg.hasSpiral) {
+        return '<div style="position:absolute;top:0;left:0;bottom:0;width:22px;background:#fff;border-right:1.5px solid #000;display:flex;flex-direction:column;justify-content:space-around;align-items:center;padding:6px 0;z-index:3;">' +
+          '<span style="display:block;width:15px;height:5px;border-top:2px solid #000;border-bottom:2px solid #000;border-radius:3px;"></span>'.repeat(19) + '</div>';
+      }
+      if (cfg.pattern === 'composition_bw') {
+        return '<div style="position:absolute;top:0;left:14px;bottom:0;width:4px;border-left:1.3px solid #000;border-right:1.3px solid #000;pointer-events:none;z-index:3;"></div>';
+      }
+      return '';
+    };
+    const topStrip = cfg.topSpiral
+      ? '<div style="flex:0 0 18px;background:#fff;border-bottom:1.5px solid #000;display:flex;justify-content:space-around;align-items:center;padding:0 12px;z-index:3;">' +
+          '<span style="display:block;width:5px;height:13px;border-left:2px solid #000;border-right:2px solid #000;border-radius:2px;"></span>'.repeat(16) + '</div>'
       : '';
 
-    const padLeft = cfg.hasSpiral ? '30px' : (cfg.pattern === 'composition_bw' ? '30px' : '14px');
-    const isRibbon = ['spiral_lined','cornell_bw','top_notepad','composition_bw','manga_cards'].includes(cfg.pattern);
-    const hdrStyle = isRibbon
-      ? 'background:#000;color:#fff;padding:0 8px;border-radius:3px;font-weight:900;'
-      : 'color:#000;text-decoration:underline;font-weight:900;';
+    const padLeft = cfg.hasSpiral ? '32px' : (cfg.pattern === 'composition_bw' ? '28px' : '16px');
+    const isRibbon = (cfg.headingStyle !== 'ink_saver');
+    const secHdrCss = isRibbon
+      ? 'background:#000;color:#fff;padding:1px 8px;border-radius:3px;font-weight:900;'
+      : 'color:#000;border-bottom:1.8px solid #000;padding:0 2px;font-weight:900;';
+
+    const wrapA4Page = (pageNum, innerHtml) => {
+      return '<div class="nb-a4-sheet" style="' + (cfg.pattern === 'vintage_lined' ? 'outline:1.2px solid #000;outline-offset:-5px;' : '') + '">' +
+        topStrip + makeLeftEdge() +
+        '<div style="flex:1;padding:10px 14px 8px ' + padLeft + ';font-family:' + cfg.cssFont + ';font-size:' + bodyPx + 'px;display:flex;flex-direction:column;justify-content:space-between;min-height:0;">' +
+          '<div>' +
+            '<div style="display:flex;justify-content:space-between;font-size:9.5px;font-weight:700;border-bottom:1.5px solid #000;padding-bottom:2px;margin-bottom:5px;background:#fff;">' +
+              '<span>' + escCurHtml(hdrLeft) + '</span><span>Website/ Youtube: BaiGiaiDenRoi.com</span>' +
+            '</div>' +
+            innerHtml +
+          '</div>' +
+          '<div style="text-align:center;font-family:Arial,sans-serif;font-size:10px;font-weight:700;padding-top:3px;background:#fff;">' + pageNum + '</div>' +
+        '</div>' +
+      '</div>';
+    };
 
     const storySlotImg = document.querySelector('#s5ImageSlotsGrid img')?.src || '';
-    const imgDemoHtml = storySlotImg
-      ? '<div style="background:#fff;border:1.5px solid #000;padding:3px;margin:4px 0;"><img src="' + storySlotImg + '" style="width:100%;max-height:84px;object-fit:cover;display:block;"></div>'
-      : '<div style="background:#ffffff;border:1.8px solid #000;padding:8px 10px;margin:4px 0;text-align:center;font-family:Arial,sans-serif;font-size:10.5px;font-weight:800;color:#0f172a;">🖼️ ẢNH MANGA NỀN TRẮNG KÍN (FULL LIỀN NHAU — ĐÈ KÍN ĐƯỜNG KẺ SỔ, 0 KẺ XUYÊN ẢNH!)</div>';
+    const imgBoxP1 = storySlotImg
+      ? '<div style="background:#fff;border:1.4px solid #000;padding:3px;margin:4px 0;"><img src="' + storySlotImg + '" style="width:100%;max-height:190px;object-fit:contain;display:block;margin:0 auto;"></div>'
+      : '<div style="background:#ffffff;border:1.8px solid #000;padding:28px 12px;margin:5px 0;text-align:center;font-family:Arial,sans-serif;font-size:11px;font-weight:800;color:#0f172a;">🖼️ ẢNH MANGA NỀN TRẮNG KÍN FULL BỀ RỘNG<br><span style="font-weight:600;color:#475569;">(Đè kín nền sổ — 0 đường kẻ xuyên qua tranh!)</span></div>';
 
-    const cardWrapOpen = cfg.pattern === 'manga_cards'
-      ? '<div style="border:1.6px solid #000;border-radius:7px;padding:5px 8px;box-shadow:2.5px 2.5px 0 #000;background:#fff;margin-top:4px;">'
-      : '<div style="' + (bgMap[cfg.pattern] || '') + '">';
+    const stuInfoHtml = cfg.showStudentInfo
+      ? '<div style="font-weight:700;line-height:' + pitchPx + 'px;margin-bottom:3px;font-size:' + (bodyPx - 1) + 'px;">Họ tên: ........................................ Lớp: ........ Điểm: ......</div>'
+      : '';
 
-    box.innerHTML =
-      '<div class="nb-demo-paper" style="' + (cfg.pattern === 'vintage_lined' ? 'outline:1px solid #000;outline-offset:-4px;' : '') + '">' +
-        topStripHtml + leftStripHtml +
-        '<div style="padding:7px 12px 10px ' + padLeft + ';font-family:' + cfg.cssFont + ';font-size:' + fontSzPx + 'px;">' +
-          '<div style="display:flex;justify-content:space-between;font-size:9.5px;font-weight:700;border-bottom:1.5px solid #000;padding-bottom:2px;margin-bottom:5px;background:#fff;">' +
-            '<span>Tiếng Anh L9 GLOBAL SUCCESS - Ths. Nguyễn Tiến</span><span>BaiGiaiDenRoi.com</span>' +
-          '</div>' +
-          '<div style="text-align:center;font-size:' + (fontSzPx + 2) + 'px;line-height:' + (pitchPx + 2) + 'px;' + hdrStyle + '">' + escCurHtml(unitTitle) + '</div>' +
-          imgDemoHtml +
-          cardWrapOpen +
-            '<div style="line-height:' + pitchPx + 'px;text-align:justify;">' +
-              'Chức Nữ lives in an <b>EXTENDED FAMILY</b> (.............) and works hard to <b>MEET DEADLINES</b> (.............) while preserving traditional crafts for future generations.' +
-            '</div>' +
-            '<div style="line-height:' + pitchPx + 'px;font-style:italic;border-left:3px solid #000;padding-left:6px;">' +
-              '• <b>EXTENDED vs NUCLEAR</b> => Nhiều thế hệ vs hai thế hệ (bố mẹ &amp; con cái).' +
-            '</div>' +
-            '<div style="line-height:' + pitchPx + 'px;font-weight:900;">' +
-              '<span style="font-family:Consolas,monospace;">├── </span>DEPEND* <span style="font-family:Arial,sans-serif;font-size:0.86em;">/dɪˈpend/</span> — phụ thuộc vào' +
-            '</div>' +
-            '<div style="line-height:' + pitchPx + 'px;">' +
-              '<span style="font-family:Consolas,monospace;">│   └── </span>S: rely on, count on | A: independent of' +
-            '</div>' +
-            '<div style="line-height:' + pitchPx + 'px;">1. I prefer cycling to driving. (RATHER)</div>' +
-            '<div style="line-height:' + pitchPx + 'px;">→ ' + (cfg.ruledPaper ? '&nbsp;' : '................................................................') + '</div>' +
-          '</div>' +
+    const page1Inner =
+      stuInfoHtml +
+      '<div style="text-align:center;font-size:' + (bodyPx + 3.5) + 'px;line-height:' + (pitchPx + 4) + 'px;' + secHdrCss + '">' + escCurHtml(unitTitle) + '</div>' +
+      imgBoxP1 +
+      '<div style="text-align:center;font-size:' + (bodyPx + 1.5) + 'px;line-height:' + (pitchPx + 2) + 'px;margin-top:4px;' + secHdrCss + '">AN INTERESTING STORY - THE GALACTIC WEAVER</div>' +
+      '<div style="text-align:center;font-style:italic;font-weight:700;line-height:' + pitchPx + 'px;font-size:' + bodyPx + 'px;">CHỨC NỮ DỆT SAO VÀ CÂY CẦU KỸ THUẬT SỐ</div>' +
+      '<div style="' + (zoneBgMap[cfg.pattern] || '') + '">' +
+        '<div style="line-height:' + pitchPx + 'px;text-align:justify;">' +
+          'Chức Nữ lives in a large <b>EXTENDED FAMILY</b> (.............) of weavers. These goddesses are very <b>FAMILY-ORIENTED</b> (.............) and kind. She wants to <b>PURSUE HIGHER EDUCATION</b> (.............) in cosmic arts and must always <b>MEET DEADLINES</b> (.............) for her projects.' +
         '</div>' +
-      '</div>' +
-      '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:5px;font-size:10.5px;color:#334155;font-weight:700;">' +
-        '<span>📐 Ước tính: <b>~' + Math.floor(773 / cfg.pitchPt) + ' dòng/trang A4</b> (' + cfg.pitchPt + 'pt)</span>' +
-        '<span>✍️ Font: <b>' + cfg.docxFont + '</b> (IPA khóa Arial)</span>' +
+        '<div style="line-height:' + pitchPx + 'px;font-style:italic;border-left:3px solid #000;padding-left:7px;margin-top:' + Math.round(pitchPx * 0.5) + 'px;">' +
+          '• <b>EXTENDED FAMILY vs NUCLEAR FAMILY</b> => Đại gia đình nhiều thế hệ vs gia đình hạt nhân gồm bố mẹ và con cái.' +
+        '</div>' +
+        '<div style="line-height:' + pitchPx + 'px;font-style:italic;border-left:3px solid #000;padding-left:7px;">' +
+          '• <b>MEET DEADLINES vs MISS DEADLINES</b> => Hoàn thành đúng hạn vs trễ hạn.' +
+        '</div>' +
       '</div>';
+
+    const page2Inner =
+      '<div style="font-size:' + (bodyPx + 1) + 'px;line-height:' + (pitchPx + 2) + 'px;margin-bottom:3px;' + secHdrCss + '">BÀI TẬP PHÁT ÂM (50 CÂU) — CỘT STT RỘNG KHÔNG RỚT CHỮ</div>' +
+      '<table style="width:100%;border-collapse:collapse;font-family:Arial,sans-serif;font-size:9.5px;background:#fff;margin-bottom:6px;table-layout:fixed;">' +
+        '<thead><tr style="background:#000;color:#fff;">' +
+          '<th style="width:46px;border:1px solid #000;padding:2px 3px;text-align:center;">No.</th>' +
+          '<th style="border:1px solid #000;padding:2px 4px;text-align:left;">A</th>' +
+          '<th style="border:1px solid #000;padding:2px 4px;text-align:left;">B</th>' +
+          '<th style="border:1px solid #000;padding:2px 4px;text-align:left;">C</th>' +
+          '<th style="border:1px solid #000;padding:2px 4px;text-align:left;">D</th>' +
+        '</tr></thead><tbody>' +
+          '<tr><td style="border:1px solid #64748b;padding:2px;text-align:center;font-weight:800;">Q1</td><td style="border:1px solid #64748b;padding:2px 4px;">FRuit</td><td style="border:1px solid #64748b;padding:2px 4px;">FLower</td><td style="border:1px solid #64748b;padding:2px 4px;">FLy</td><td style="border:1px solid #64748b;padding:2px 4px;">FLat</td></tr>' +
+          '<tr><td style="border:1px solid #64748b;padding:2px;text-align:center;font-weight:800;">Q50</td><td style="border:1px solid #64748b;padding:2px 4px;">FLint (/fl/)</td><td style="border:1px solid #64748b;padding:2px 4px;">FRisk (/fr/)</td><td style="border:1px solid #64748b;padding:2px 4px;">FRigid (/fr/)</td><td style="border:1px solid #64748b;padding:2px 4px;">FRilly (/fr/)</td></tr>' +
+        '</tbody></table>' +
+      '<div style="text-align:center;font-size:' + (bodyPx + 1) + 'px;line-height:' + (pitchPx + 2) + 'px;' + secHdrCss + '">I. WORD FORM &amp; II. NGỮ PHÁP TRỌNG TÂM (NHÁNH LIỀN MẠCH)</div>' +
+      '<div style="' + (zoneBgMap[cfg.pattern] || '') + '">' +
+        '<div style="line-height:' + pitchPx + 'px;font-weight:900;"><span style="font-family:Consolas,monospace;">├── </span>DEPEND* <span style="font-family:Arial,sans-serif;font-size:0.86em;">/dɪˈpend/</span> — phụ thuộc vào</div>' +
+        '<div style="line-height:' + pitchPx + 'px;"><span style="font-family:Consolas,monospace;">│   ├── </span>DEPENDENT (adj) — phụ thuộc → Children are DEPENDENT on parents.</div>' +
+        '<div style="line-height:' + pitchPx + 'px;"><span style="font-family:Consolas,monospace;">│   │   └── </span>S: reliant, needy | A: independent</div>' +
+        '<div style="line-height:' + pitchPx + 'px;font-weight:900;"><span style="font-family:Consolas,monospace;">├── </span>EXAM TRAPS &amp; CONFUSIONS (CẶP DỄ NHẦM A ↔ B)</div>' +
+        '<div style="line-height:' + pitchPx + 'px;"><span style="font-family:Consolas,monospace;">│   ├── </span><b>STOP TO-V (DỪNG ĐỂ LÀM) ↔ STOP V-ING (DỪNG HẲN)</b></div>' +
+        '<div style="line-height:' + pitchPx + 'px;"><span style="font-family:Consolas,monospace;">│   │   └── </span>Ví dụ: He stopped to smoke a cigarette during the break.</div>' +
+        '<div style="line-height:' + pitchPx + 'px;"><span style="font-family:Consolas,monospace;">│   └── </span><b>REMEMBER TO-V (NHỚ PHẢI LÀM) ↔ REMEMBER V-ING (NHỚ ĐÃ LÀM)</b></div>' +
+        '<div style="line-height:' + pitchPx + 'px;"><span style="font-family:Consolas,monospace;">│       └── </span>Ví dụ: Please remember to lock the door before you leave.</div>' +
+        '<div style="line-height:' + pitchPx + 'px;font-weight:900;text-decoration:underline;">Phần 1: Cơ bản — Sentence Transformation (Q1–Q15)</div>' +
+        '<div style="line-height:' + pitchPx + 'px;">1. I prefer cycling to driving in the morning. (RATHER)</div>' +
+        '<div style="line-height:' + pitchPx + 'px;">→ ' + (cfg.ruledPaper ? '&nbsp;' : '........................................................................................') + '</div>' +
+        '<div style="line-height:' + pitchPx + 'px;">2. It is no use persuading him to change his mind. (POINT)</div>' +
+        '<div style="line-height:' + pitchPx + 'px;">→ ' + (cfg.ruledPaper ? '&nbsp;' : '........................................................................................') + '</div>' +
+      '</div>';
+
+    box.innerHTML = wrapA4Page(1, page1Inner) + wrapA4Page(2, page2Inner);
   }
 
   setTimeout(renderBwPatternPickerV710, 120);
 
   function renderBwDocxBgPngBytesV710(patternId) {
-    if (!patternId || patternId === 'standard' || patternId === 'manga_cards') return null;
+    if (!patternId || patternId === 'standard') return null;
     const cfg = getNotebookConfigV710();
     const W = 1240, H = 1754;
     const pxPerPtY = H / 841.89;
     const pxPerPtX = W / 595.28;
-    const pitchPt = cfg.pitchPt || 14.5;
-    const topPt = (cfg.topMarginTwips || 720) / 20;
+    const pitchPt = cfg.pitchPt || 13.5;
+    const topPt = (cfg.topMarginTwips || 700) / 20;
     const pitchY = pitchPt * pxPerPtY;
     const pitchX = pitchPt * pxPerPtX;
-    const firstRuleY = (topPt + pitchPt - 1.3) * pxPerPtY;
+    const firstRuleY = (topPt + pitchPt - 1.2) * pxPerPtY;
     const maxLines = Math.floor((841.89 - topPt - 34) / pitchPt);
 
     const cv = document.createElement('canvas');
@@ -15771,33 +15888,33 @@ function dedupCrossAndSortAllBoxes() {
     };
 
     const drawBinder3Holes = () => {
-      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, 62, H);
+      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, 60, H);
       ctx.strokeStyle = '#000000'; ctx.lineWidth = 1.6;
-      ctx.beginPath(); ctx.moveTo(62, 24); ctx.lineTo(62, H - 24); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(60, 22); ctx.lineTo(60, H - 22); ctx.stroke();
       [280, Math.round(H / 2), H - 280].forEach(cy => {
         ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#000000'; ctx.lineWidth = 2.6;
-        ctx.beginPath(); ctx.arc(31, cy, 15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.arc(30, cy, 14, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       });
     };
 
     const drawTopSpiral = () => {
-      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, 52);
+      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, 50);
       ctx.strokeStyle = '#000000'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(22, 52); ctx.lineTo(W - 22, 52); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(22, 50); ctx.lineTo(W - 22, 50); ctx.stroke();
       const ringCount = 20, stepX = (W - 100) / (ringCount - 1);
       for (let i = 0; i < ringCount; i++) {
         const cx = 50 + i * stepX;
-        ctx.fillStyle = '#000000'; ctx.beginPath(); ctx.arc(cx, 35, 7, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(cx, 35, 4, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#000000'; ctx.lineWidth = 3.5; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(cx - 3.5, 4); ctx.lineTo(cx - 3.5, 33); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(cx + 3.5, 4); ctx.lineTo(cx + 3.5, 33); ctx.stroke();
+        ctx.fillStyle = '#000000'; ctx.beginPath(); ctx.arc(cx, 33, 6.8, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(cx, 33, 3.8, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#000000'; ctx.lineWidth = 3.4; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(cx - 3.4, 4); ctx.lineTo(cx - 3.4, 31); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(cx + 3.4, 4); ctx.lineTo(cx + 3.4, 31); ctx.stroke();
       }
     };
 
     const drawRuledLines = (xStart, xEnd, dashed) => {
       ctx.strokeStyle = '#94A3B8';
-      ctx.lineWidth = 1.05;
+      ctx.lineWidth = 1.0;
       if (dashed) ctx.setLineDash([5, 4]);
       ctx.beginPath();
       for (let k = 0; k < maxLines; k++) {
@@ -15815,55 +15932,49 @@ function dedupCrossAndSortAllBoxes() {
       drawSpiralLeft(); ctx.fillStyle = '#64748B';
       for (let k = 0; k < maxLines; k++) {
         const y = firstRuleY + k * pitchY;
-        for (let x = 78; x < W - 28; x += pitchX) { ctx.beginPath(); ctx.arc(x, y, 1.35, 0, Math.PI * 2); ctx.fill(); }
+        for (let x = 80; x < W - 28; x += pitchX) { ctx.beginPath(); ctx.arc(x, y, 1.3, 0, Math.PI * 2); ctx.fill(); }
       }
       ctx.strokeStyle = '#000000'; ctx.lineWidth = 1.6; ctx.strokeRect(58, 20, W - 80, H - 40);
     } else if (patternId === 'spiral_grid') {
-      drawSpiralLeft(); ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 1; ctx.beginPath();
+      drawSpiralLeft(); ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 0.9; ctx.beginPath();
       const yTopG = firstRuleY - pitchY, yBotG = firstRuleY + (maxLines - 1) * pitchY;
-      for (let x = 78; x < W - 24; x += pitchX) { ctx.moveTo(Math.round(x) + 0.5, yTopG); ctx.lineTo(Math.round(x) + 0.5, yBotG); }
+      for (let x = 80; x < W - 24; x += pitchX) { ctx.moveTo(Math.round(x) + 0.5, yTopG); ctx.lineTo(Math.round(x) + 0.5, yBotG); }
       for (let k = -1; k < maxLines; k++) { const y = Math.round(firstRuleY + k * pitchY) + 0.5; ctx.moveTo(60, y); ctx.lineTo(W - 24, y); }
       ctx.stroke();
       ctx.strokeStyle = '#000000'; ctx.lineWidth = 1.6; ctx.strokeRect(58, 20, W - 80, H - 40);
-    } else if (patternId === 'cornell_bw') {
-      drawRuledLines(60, W - 24, false); drawSpiralLeft();
-      ctx.strokeStyle = '#000000'; ctx.lineWidth = 1.6; ctx.strokeRect(58, 20, W - 80, H - 40);
-      ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.4; ctx.setLineDash([6, 4]);
-      ctx.beginPath(); ctx.moveTo(104, firstRuleY - pitchY); ctx.lineTo(104, firstRuleY + (maxLines - 1) * pitchY); ctx.stroke(); ctx.setLineDash([]);
     } else if (patternId === 'binder_3ring') {
-      drawRuledLines(64, W - 24, false); drawBinder3Holes();
+      drawRuledLines(62, W - 24, false); drawBinder3Holes();
       ctx.strokeStyle = '#000000'; ctx.lineWidth = 1.4; ctx.strokeRect(20, 20, W - 40, H - 40);
     } else if (patternId === 'top_notepad') {
       drawRuledLines(26, W - 26, false); drawTopSpiral();
-      ctx.strokeStyle = '#000000'; ctx.lineWidth = 1.6; ctx.strokeRect(22, 52, W - 44, H - 72);
+      ctx.strokeStyle = '#000000'; ctx.lineWidth = 1.6; ctx.strokeRect(22, 50, W - 44, H - 70);
     } else if (patternId === 'composition_bw') {
-      drawRuledLines(24, W - 24, false);
+      drawRuledLines(60, W - 24, false);
       ctx.strokeStyle = '#000000'; ctx.lineWidth = 1.3;
       ctx.beginPath();
-      ctx.moveTo(54, 24); ctx.lineTo(54, H - 24);
-      ctx.moveTo(60, 24); ctx.lineTo(60, H - 24);
+      ctx.moveTo(52, 22); ctx.lineTo(52, H - 22);
+      ctx.moveTo(58, 22); ctx.lineTo(58, H - 22);
       ctx.stroke();
       ctx.lineWidth = 1.6; ctx.strokeRect(22, 22, W - 44, H - 44);
     } else if (patternId === 'dashed_lined') {
       drawRuledLines(26, W - 26, true);
       ctx.strokeStyle = '#000000'; ctx.lineWidth = 1.6; ctx.strokeRect(22, 22, W - 44, H - 44);
     } else if (patternId === 'cross_grid') {
-      ctx.strokeStyle = '#64748B'; ctx.lineWidth = 1;
+      ctx.strokeStyle = '#64748B'; ctx.lineWidth = 0.95;
       ctx.beginPath();
       for (let k = 0; k < maxLines; k++) {
         const y = Math.round(firstRuleY + k * pitchY) + 0.5;
         for (let x = 52; x < W - 28; x += pitchX) {
           const rx = Math.round(x) + 0.5;
-          ctx.moveTo(rx - 2.5, y); ctx.lineTo(rx + 2.5, y);
-          ctx.moveTo(rx, y - 2.5); ctx.lineTo(rx, y + 2.5);
+          ctx.moveTo(rx - 2.4, y); ctx.lineTo(rx + 2.4, y);
+          ctx.moveTo(rx, y - 2.4); ctx.lineTo(rx, y + 2.4);
         }
       }
       ctx.stroke();
       ctx.strokeStyle = '#000000'; ctx.lineWidth = 1.5; ctx.strokeRect(22, 22, W - 44, H - 44);
     } else if (patternId === 'vintage_lined') {
-      drawRuledLines(30, W - 30, false);
-      ctx.strokeStyle = '#000000'; ctx.lineWidth = 2; ctx.strokeRect(20, 20, W - 40, H - 40);
-      ctx.lineWidth = 0.8; ctx.strokeRect(26, 26, W - 52, H - 52);
+      ctx.strokeStyle = '#000000'; ctx.lineWidth = 2.2; ctx.strokeRect(20, 20, W - 40, H - 40);
+      ctx.lineWidth = 0.85; ctx.strokeRect(27, 27, W - 54, H - 54);
     } else return null;
 
     const b64 = (cv.toDataURL('image/png').split(',')[1] || '');
@@ -15971,6 +16082,85 @@ function dedupCrossAndSortAllBoxes() {
   setTimeout(() => { syncGradeTraBaiSheetBoxV78(currentGrade || 'L9'); }, 450);
 
 </script>
+
+<!-- V7.14.0: POPUP FULL MÀN HÌNH — XƯỞNG THIẾT KẾ SỔ TAY B&W & PREVIEW 2 TRANG A4 ĐỦ LOẠI VĂN BẢN -->
+<div id="eltNotebookStudioModal" class="nb-modal-overlay" onclick="if(event.target===this) closeNotebookStudioModalV714()">
+  <div class="nb-modal-window">
+    <div class="nb-modal-topbar">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <strong style="font-size:14.5px;">🎨 XƯỞNG SỔ TAY B&amp;W FULL MÀN HÌNH (10 MẪU CHUẨN × 10 FONT CHỮ ĐỨNG × 2 TRANG A4)</strong>
+        <span id="nbModalLiveBadge" style="background:#1e293b;color:#fde047;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:800;"></span>
+      </div>
+      <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm" id="btnNbZoomToggle" style="background:#334155;color:#fff;" onclick="toggleNbDemoZoomV714()">🔍 Phóng To 1 Trang</button>
+        <button type="button" class="btn btn-sm btn-purple" onclick="closeNotebookStudioModalV714(); exportInstantDocxV78('both');">⚡ Áp Dụng &amp; Xuất Word 2s (.DOCX)</button>
+        <button type="button" class="btn btn-sm btn-success" onclick="closeNotebookStudioModalV714()">✅ Lưu &amp; Đóng</button>
+      </div>
+    </div>
+    <div class="nb-modal-body">
+      <div class="nb-modal-sidebar">
+        <div>
+          <div class="nb-sec-lbl">
+            <span>1️⃣ 10 MẪU SỔ TAY B&amp;W (0 CẮT CHỮ)</span>
+          </div>
+          <div id="s5BwPatternGrid" class="bw-pat-grid"></div>
+        </div>
+
+        <div>
+          <div class="nb-sec-lbl">
+            <span>2️⃣ 10 FONT CHỮ ĐỨNG VIỆT HÓA (0 NGHIÊNG)</span>
+            <a id="nbDownloadSelectedFontLink" href="https://fonts.google.com/specimen/Mali" target="_blank" style="font-size:10.5px;color:#1d4ed8;text-decoration:underline;font-weight:800;">⬇️ Cài Font cho Word</a>
+          </div>
+          <div id="s5BwFontGrid" class="bw-font-grid"></div>
+        </div>
+
+        <div style="background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:8px;padding:8px 9px;display:flex;flex-direction:column;gap:7px;">
+          <div class="nb-sec-lbl" style="margin:0;"><span>3️⃣ TÙY CHỈNH TIẾT KIỆM GIẤY &amp; CHỈNH SỬA WORD</span></div>
+          <div>
+            <label style="font-size:11px;font-weight:800;color:#0f172a;display:block;margin-bottom:3px;">📏 Độ sát dòng (Tiết kiệm giấy A4):</label>
+            <select id="s5LinePitchSelect" onchange="onLinePitchChangedV713(this.value)" style="width:100%;padding:4px 7px;font-size:11.5px;font-weight:800;border:1.5px solid #0f172a;border-radius:6px;background:#fff;">
+              <option value="12.5">🔥 Siêu nén 12.5pt (~62 dòng/A4 • Chữ 9.5pt • Tiết kiệm tối đa)</option>
+              <option value="13.5" selected>⭐ Chuẩn gọn 13.5pt (~57 dòng/A4 • Chữ 10pt • Khuyên dùng)</option>
+              <option value="14.5">📖 Vừa mắt 14.5pt (~53 dòng/A4 • Chữ 10.5pt)</option>
+              <option value="15.5">🔎 Thoáng 15.5pt (~49 dòng/A4 • Chữ 11pt cho L6–L7)</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:11px;font-weight:800;color:#0f172a;display:block;margin-bottom:3px;">🏷️ Kiểu Thanh Tiêu Đề Mục:</label>
+            <select id="s5HeadingStyleSelect" onchange="onHeadingStyleChangedV714(this.value)" style="width:100%;padding:4px 7px;font-size:11.5px;font-weight:800;border:1.5px solid #0f172a;border-radius:6px;background:#fff;">
+              <option value="ribbon">⬛ Ruy-băng Nền Đen Chữ Trắng (Nổi bật kiểu sách)</option>
+              <option value="ink_saver">⬜ Chữ Đen Viền Gạch Chân (Siêu tiết kiệm mực photo)</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:11px;font-weight:800;color:#0f172a;display:block;margin-bottom:3px;">🔓 Chế Độ Nền Trang Khi Gõ &amp; Ctrl+Enter Thêm Trang:</label>
+            <select id="s5BgLayerModeSelect" onchange="onBgLayerModeChangedV714(this.value)" style="width:100%;padding:4px 7px;font-size:11px;font-weight:800;border:1.5px solid #0f172a;border-radius:6px;background:#fff;">
+              <option value="page_bg">🔓 Nền Trang Chuẩn (LibreOffice/Word: Click &amp; Ctrl+Enter 100% không dính Header!)</option>
+              <option value="header_bg">🖨️ Nền Header (Dự phòng cho MS Word cũ chưa bật Print Background)</option>
+            </select>
+          </div>
+          <label style="margin:0;display:flex;align-items:center;gap:6px;cursor:pointer;font-size:11px;font-weight:800;color:#0f172a;">
+            <input type="checkbox" id="s5ShowStudentInfoChk" onchange="onShowStudentInfoChangedV714(this.checked)">
+            <span>📝 Thêm dòng Họ tên / Lớp / Điểm ở đầu Trang 1</span>
+          </label>
+        </div>
+
+        <div style="background:#eff6ff;border:1px solid #93c5fd;border-radius:7px;padding:7px 9px;font-size:10.8px;color:#1e3a8a;line-height:1.42;">
+          <b>✅ Cách gõ thêm &amp; dán từ file .DOCX khác (giữ nguyên sổ tay):</b><br>
+          1. Đặt chuột vào dòng trống cuối tài liệu → bấm <b><code>Ctrl + Enter</code></b> để tạo trang mới (nền sổ tay + Header + số trang <b>tự nhân bản 100%</b>!).<br>
+          2. Dán bài từ file Word khác bằng <b><code>Ctrl + Shift + V</code></b> (chỉ dán chữ thuần) → tự nhận đúng Font &amp; Độ sát dòng!
+        </div>
+      </div>
+
+      <div class="nb-modal-stage">
+        <div style="width:100%;max-width:1320px;display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:800;color:#0f172a;flex-wrap:wrap;gap:6px;">
+          <span>👁️ XEM TRƯỚC 2 TRANG A4 ĐẦY ĐỦ: Trang 1 (Bìa • Ảnh Manga kín nền • Story liền mạch • Confusing) | Trang 2 (Bảng 50Q cột STT rộng • Cây WF • Cây Ngữ Pháp liền nhánh • 50Q Transformation)</span>
+        </div>
+        <div id="nbLiveDemoViewport" class="nb-two-a4-grid"></div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- V7.8 PHASE 3: MODAL XEM TRƯỚC BỐ CỤC TRANG IN A4 (PRINT PREVIEW) -->
 <div id="eltPrintPreviewModal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.78);backdrop-filter:blur(3px);padding:16px;overflow:auto;">

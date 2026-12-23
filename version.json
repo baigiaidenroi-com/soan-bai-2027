@@ -1,13 +1,13 @@
 {
-    "version":  "7.13.0",
+    "version":  "7.14.0",
     "autoReloadWhenIdle":  true,
-    "note":  "V7.13.0 NOTEBOOK STUDIO (CHỈ CẦN ĐẨY WEB — Code.gs V7.11.1 TƯƠNG THÍCH 100%!): (1) 6 ảnh Manga nền trắng kín full bề rộng đè đẹp lên đường kẻ sổ (0 đường kẻ xuyên ảnh); (2) 3 mức độ sát dòng siêu tiết kiệm giấy (13.5pt / 14.5pt mặc định / 16pt) khóa toán học 1:1 với styles.xml để gõ mới \u0026 Ctrl+Shift+V dán từ file Word khác tự khớp 100%; (3) Xưởng Sổ Tay thu gọn thông minh 12 Mẫu B\u0026W × 10 Font viết tay Việt hóa + Demo trực quan tức thì; (4) Xóa sạch toàn bộ nút PDF \u0026 chức năng trùng lặp rối mắt; (5) Sửa lỗi báo cam giả ở Tab P8 \u0026 P10!",
+    "note":  "V7.14.0 PRO NOTEBOOK (CHỈ CẦN ĐẨY WEB — Code.gs V7.11.1 TƯƠNG THÍCH 100%!): (1) 1 nút mở Popup Full Màn Hình với Preview 2 Trang A4 song song đủ mọi loại văn bản; (2) 10 Font chữ ĐỨNG 100% Việt hóa sắc nét B\u0026W (đã xóa sạch font nghiêng/lỗi dấu); (3) 10 Mẫu Sổ Tay chuẩn không bao giờ cắt ngang chữ; (4) Sửa dứt điểm lỗi dính Header không bấm được Ctrl+Enter trên LibreOffice Writer bằng True OOXML \u003cw:background\u003e + settings.xml; (5) Xóa sạch dấu `-` đứt nhánh ở Cây Ngữ Pháp + kéo sát dòng tiết kiệm giấy (12.5–13.5pt); (6) Nới rộng cột No. bảng 50Q Phát Âm chống rớt chữ!",
     "changelog":  [
-                      "🖼️ 6 ẢNH MANGA NỀN TRẮNG KÍN FULL BỀ RỘNG: Gỡ bỏ lớp trong suốt gây đường kẻ xuyên qua tranh; ảnh luôn nền trắng kín đè gọn lên đường kẻ sổ tay, nổi bật sắc nét nhất khi in đen-trắng.",
-                      "📏 SIÊU TIẾT KIỆM GIẤY \u0026 ĐỒNG BỘ KHI GÕ / COPY-PASTE TRONG WORD: Thu sát bước dòng mặc định từ 18pt xuống 14.5pt (~53 dòng/A4, hoặc chọn 13.5pt = ~57 dòng/A4, tiết kiệm ~30% giấy!) và nhúng đủ Style Normal + Heading1 + NotebookNote vào styles.xml để gõ mới hay dán từ file .docx khác (Ctrl+Shift+V) tự ngồi thẳng trên từng dòng sổ.",
-                      "🎨 XƯỞNG SỔ TAY THU GỌN THÔNG MINH (12 MẪU B\u0026W × 10 FONT VIẾT TAY × LIVE DEMO): Mặc định thu gọn thành 1 thanh mảnh; bấm vào mở trọn bộ 12 kiểu sổ tay đen-trắng, 10 Font viết tay Việt hóa \u0026 khung Demo Trực Quan đổi mẫu thấy ngay không cần tải thử!",
-                      "🧹 DỌN SẠCH 100% NÚT TRÙNG LẶP \u0026 SỬA BÁO CAM GIẢ P8/P10: Xóa hết các nút In PDF thừa, nút Google Docs dự phòng, nút Lưu \u0026 Xuất Lại Word trùng và checkbox rác; sửa bộ đếm QA cho Tab P8 (`PHONETICS MASTER`) và Tab P10 (`12GM•12P` chuẩn 12 cặp) để cả 10/10 Tab báo xanh chính xác!"
+                      "🖥️ POPUP XƯỞNG SỔ TAY FULL MÀN HÌNH + PREVIEW 2 TRANG A4 ĐẦY ĐỦ: 1 nút gọn duy nhất trên màn hình chính mở Popup Full màn hình xem đồng thời 2 trang A4 (Trang 1: Bìa + Ảnh Manga kín nền + Story liền đoạn + Confusing | Trang 2: Bảng 50Q cột STT rộng + Cây WF + Cây Ngữ Pháp liền nhánh + 50Q Transformation), kèm nút phóng to 1 trang, kiểu tiêu đề tiết kiệm mực \u0026 dòng Họ tên HS.",
+                      "🔓 DỨT ĐIỂM LỖI KHÔNG BẤM ĐƯỢC CTRL+ENTER THÊM TRANG TRÊN LIBREOFFICE WRITER: Chuyển nền sổ tay sang True OOXML `\u003cw:background\u003e` + `\u003cw:displayBackgroundShape/\u003e` (bỏ ảnh nền dính chuột trong `header1.xml`) + gắn sẵn dòng trống cuối tài liệu → Click cuối trang \u0026 bấm `Ctrl+Enter` tạo trang mới thoải mái, nền sổ tay + Header + số trang tự nhân bản 100%!",
+                      "✍️ 10 FONT CHỮ ĐỨNG 100% VIỆT HÓA (XÓA HẾT FONT NGHIÊNG/LỖI DẤU): Loại bỏ Caveat, Dancing Script, Sriracha, Itim, Pangolin; giữ Arial, Patrick Hand, Mali, Playpen Sans, Shantell Sans và bổ sung Be Vietnam Pro, Lexend, Quicksand, Nunito, Andika (sư phạm chuẩn IPA).",
+                      "🧹 SỬA ĐỨT NHÁNH CÂY NGỮ PHÁP (`├── -` ➔ `├── `), NỚI RỘNG CỘT `No.` BẢNG 50Q (`1080 twips` + `noWrap`) \u0026 NÉN SÁT DÒNG TIẾT KIỆM GIẤY: Xóa sạch dấu `-`/`─` rời rạc sau nhánh ASCII, gỡ dòng trống thừa trong cây, thu mặc định xuống `13.5pt` (~57 dòng/A4, có thêm mức siêu nén `12.5pt` = ~62 dòng/A4) và loại bỏ hoàn toàn mọi đường kẻ cắt chữ!"
                   ],
-    "buildId":  "20261223_141621",
-    "updatedAtVN":  "23/12/2026 14:16:21"
+    "buildId":  "20261223_144658",
+    "updatedAtVN":  "23/12/2026 14:46:58"
 }

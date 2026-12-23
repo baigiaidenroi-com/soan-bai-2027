@@ -1,11 +1,14 @@
 {
-    "version":  "7.10.1",
+    "version":  "7.11.0",
     "autoReloadWhenIdle":  true,
-    "note":  "V7.10.1 HOTFIX (CHỈ CẦN ĐẨY WEB — KHÔNG CẦN ĐỤNG Code.gs!): Sửa dứt điểm lỗi thiếu dấu đóng ngoặc `)` trong Regex ở hàm tự động khôi phục S:/A: (nguyên nhân khiến màn hình khởi động treo và nút Bỏ qua không bấm được) + Kiểm toán biên dịch toàn bộ 993/993 Regex trong index.html và 469/469 Regex trong Code.gs đạt 0 lỗi 100%!",
+    "note":  "V7.11.0 FLAWLESS NOTEBOOK (Audit sâu trên 2 file PDF thực tế): Xử lý triệt để 100% cả 11 lỗi hiển thị \u0026 định dạng — 0% lò xo che chữ/mất cột No., 0% lỗi thẻ `strong\u003e`, 0% lọt bảng rác/ngoặc `[KW]` trong Story, 0% nhảy hàng đứt `(/fl/)` hay rớt cô đơn `S:/A:`, tự động thêm dòng kẻ viết đáp án `→ ......` cho 50 câu Transformation, lặp Header trên 100% trang PDF, xóa sạch dòng ngày giờ Chrome ở mép trên \u0026 nút In/Lưu PDF hoạt động tức thì!",
     "changelog":  [
-                      "🔧 SỬA DỨT ĐIỂM LỖI TREO MÀN HÌNH KHỞI ĐỘNG \u0026 NÚT BỎ QUA KHÔNG BẤM ĐƯỢC: Vá đúng Regex bị thiếu 1 dấu `)` trong `injectSynAntFromP123IntoTreeV791` và kiểm toán biên dịch 1.462/1.462 Regex toàn dự án (0 lỗi!).",
-                      "📓 GIỮ NGUYÊN 100% TÍNH NĂNG V7.10.0 B\u0026W NOTEBOOK STUDIO: 7 Mẫu Sổ Tay Đen-Trắng tương phản cao áp dụng đồng thời cho cả `.DOCX` và `Sổ Tay PDF`, 3 Font (Arial / Patrick Hand / Mali tự bảo vệ `/IPA/`), chữ ngay dòng thẳng lối 100%."
+                      "🛡️ DỨT ĐIỂM 100% LỖI LÒ XO CHE CHỮ / MẤT CỘT `No.` / XÉN ẢNH: Chuyển sang `@page { size: A4 portrait; margin: 0 0 9mm 0 }` khóa cứng gáy lò xo ở `0..11mm` và vùng chữ ở `15..201mm` (cách nhau đúng 4mm), đồng thời tắt tự động dòng ngày giờ Chrome ở mép trên.",
+                      "🔧 DỨT ĐIỂM LỖI RÒ RỈ THẺ `strong\u003e`: Đảo thứ tự nhận diện `/IPA/` chuẩn (có ranh giới phiên âm nghiêm ngặt) chạy TRƯỚC khi dựng `\u003cstrong\u003e`/`\u003cu\u003e` — 0% phá thẻ HTML khi gặp `TO-V/V-ING` hay `adj/n`.",
+                      "✍️ TỰ ĐỘNG BỔ SUNG DÒNG VIẾT ĐÁP ÁN `→ ......` CHO 50 CÂU TRANSFORMATION \u0026 CHỐNG RỚT CÔ ĐƠN: Mỗi câu hỏi 1–50 tự gắn dòng kẻ viết đáp án nếu thiếu và khóa chặt cùng trang; mọi mục Word Form / Prep / Vocab luôn đi liền dòng `S:/A:` (không rớt sang trang sau); `(/fl/)` / `(/fr/)` khóa không rớt giữa ngoặc.",
+                      "🧹 SẠCH 100% NỘI DUNG: Quét sạch bảng rác `=== TỪ VỰNG MỤC TIÊU`, ngoặc `[BE BASED ON]`, ngoặc `[TIÊU ĐỀ VN]`, ô vuông `☑`, tiêu đề `NGỮ PHÁP TRỌNG TÂM` lặp đôi \u0026 chuẩn hóa cả cây `PHONETICS MASTER:`.",
+                      "📑 LẶP HEADER MỌI TRANG PDF \u0026 NÚT IN TỨC THÌ: Dùng `\u003ctbody\u003e` riêng cho từng phần + `\u003cthead\u003e` lặp tiêu đề gạch chân đen trên 100% các trang + mở bằng Real Blob URL để nút vàng `🖨️ IN / LƯU PDF A4 NGAY` phản hồi ngay lập tức!"
                   ],
-    "buildId":  "20261223_125731",
-    "updatedAtVN":  "23/12/2026 12:57:31"
+    "buildId":  "20261223_132010",
+    "updatedAtVN":  "23/12/2026 13:20:10"
 }

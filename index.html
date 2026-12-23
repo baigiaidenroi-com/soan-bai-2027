@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Mali:ital,wght@0,500;0,700;1,500&family=Patrick+Hand&display=swap" rel="stylesheet">
-  <title>ELT Studio 2027 V7.10.1 NOTEBOOK — Zero-NLM, Xuất Word OOXML 2s, Khay 6 Ảnh Xoay 90° &amp; Đẩy 1-Click Sheets</title>
+  <title>ELT Studio 2027 V7.11.0 FLAWLESS — Zero-NLM, Xuất Word OOXML 2s, Khay 6 Ảnh Xoay 90° &amp; Đẩy 1-Click Sheets</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -892,7 +892,7 @@
       <div style="display:flex;align-items:center;gap:10px;">
         <div class="elt-boot-spinner" id="eltBootSpinner"></div>
         <div>
-          <div style="font-size:15px;font-weight:900;color:#0f172a;">🚀 ELT STUDIO 2027 <span style="color:#2563eb;">V7.10.1</span></div>
+          <div style="font-size:15px;font-weight:900;color:#0f172a;">🚀 ELT STUDIO 2027 <span style="color:#2563eb;">V7.11.0</span></div>
           <div id="eltBootHeadline" style="font-size:12.5px;font-weight:700;color:#2563eb;">Đang nạp dữ liệu &amp; đồng bộ Google Drive...</div>
         </div>
       </div>
@@ -922,7 +922,7 @@
     <div class="row-between" style="gap:6px;">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <strong style="font-size:15.5px;color:#38bdf8;">🚀 ELT STUDIO 2027</strong>
-        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm xem có gì mới & kiểm tra cập nhật">V7.10.1</span>
+        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm xem có gì mới & kiểm tra cập nhật">V7.11.0</span>
         <span id="stickyActiveJobBadge" style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:800;">Sẵn sàng</span>
         <span id="stickyLiveMsg" style="font-size:11.5px;color:#cbd5e1;max-width:460px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Drive 2027 • OCR 99.5% • Full-Corpus Radar 25/50/20</span>
       </div>
@@ -999,7 +999,7 @@
       <div class="settings-modal-hdr">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <strong style="font-size:15px;color:#38bdf8;">⚙️ TRUNG TÂM CÀI ĐẶT &amp; KỸ THUẬT — ELT STUDIO 2027</strong>
-          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V7.10.1 NOTEBOOK • 7 Mẫu Sổ Tay B&W • DOCX + PDF Chuẩn Dòng</span>
+          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V7.11.0 FLAWLESS • Sổ Tay B&W 0 Mất Chữ • 0 Lỗi Tag</span>
         </div>
         <button type="button" class="btn btn-danger btn-sm" onclick="closeSettingsModal()">✖ Đóng (ESC)</button>
       </div>
@@ -1113,7 +1113,7 @@
         <div class="st-pane" id="stPane_updates">
           <div class="row-between" style="padding:11px 14px;background:#eff6ff;border:1.5px solid #93c5fd;border-radius:10px;">
             <div>
-              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V7.10.1</span></strong>
+              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V7.11.0</span></strong>
               <div id="stCurBuildMeta" style="font-size:11.5px;color:#475569;margin-top:2px;">Cơ chế Auto-Updater: Tự kiểm tra GitHub/Vercel mỗi 30 giây &amp; tự cập nhật tức thì khi rảnh, kèm popup báo Có Gì Mới.</div>
             </div>
             <div style="display:flex;gap:6px;">
@@ -2219,7 +2219,7 @@ let selectedPdfFile = null;
     6: '📥 Kéo thả <b>OLD STORY</b>',
     7: '📥 Kéo thả <b>PHONETICS</b>'
   };
-  const ELT_APP_VERSION = '7.10.1';
+  const ELT_APP_VERSION = '7.11.0';
   let eltDetectedNewVersion = '';
 
   const DEFAULT_V4_CHANGELOG = [
@@ -14214,10 +14214,15 @@ function dedupCrossAndSortAllBoxes() {
     } else if (pNum === 9) {
       txt = txt.replace(/^SELF-CHECK\s*[—–-]\s*PHONETICS[^\n]*/i, 'PHÁT ÂM SELF-CHECK');
     } else if (pNum === 10) {
-      txt = txt.replace(/===\s*TÓM TẮT CỐT TRUYỆN[\s\S]*$/gi, '');
+      txt = txt.replace(/(?:\n|^)===\s*(?:TÓM TẮT CỐT TRUYỆN|TỪ VỰNG MỤC TIÊU|KHO TRUYỆN CŨ|PART\s*[123]\b|NGUỒN\s)[\s\S]*$/gi, '');
       txt = txt.replace(/(?:\n|^)(?:#{1,3}\s*|━+\s*)?(?:PART\s*(?:10C|8\s*[—–-]\s*COMIC)|12-PANEL\s+COMIC)[\s\S]*$/gi, '');
       const m8B = txt.match(/(?:━+\s*)?PART\s*8B[^\n]*\n([\s\S]+)$/i);
       txt = (m8B && m8B[1] && m8B[1].trim().length > 100) ? m8B[1].trim() : s5GenerateLiteral8BV77(txt);
+      txt = txt.replace(/(?:\n|^)===\s*(?:TÓM TẮT CỐT TRUYỆN|TỪ VỰNG MỤC TIÊU|KHO TRUYỆN CŨ|PART\s*[123]\b|NGUỒN\s)[\s\S]*$/gi, '');
+      txt = txt.split('\n').filter(ln => !/^\s*\|[^|\n]+\|[^|\n]+\|\s*$/.test(ln) && !/^\s*[AB]\.\s*(?:PREPOSITIONS|PHRASAL\s*VERBS)\b/i.test(ln)).join('\n');
+      txt = txt.replace(/\[([A-Z][A-Z0-9\s'*-]{1,44})\](?=\s*\()/g, '$1');
+      txt = txt.replace(/^\[([^\]\n]{4,105})\]\s*$/gm, '$1');
+      txt = txt.replace(/[☑☐■□]/g, '').replace(/ {2,}/g, ' ');
     }
     return scrubStudentMetaLabelsV791(txt).trim();
   }
@@ -14232,8 +14237,12 @@ function dedupCrossAndSortAllBoxes() {
       txt = txt.replace(/(?:\n|^)(?:#{1,4}\s*)?Step\s*B[^\n]*(?:Image|Prompt)[^\n]*[\s\S]*?(?=(?:\n|^)(?:#{1,4}\s*)?(?:IV\.\s*COMPARISON|V\.\s*50Q)|$)/gi, '')
         .replace(/^\s*[│├└─|\-\s]*BaiGiaiDenRoi\.com\s*$/gim, '');
     } else if (pNum === 10) {
-      txt = txt.replace(/===\s*TÓM TẮT CỐT TRUYỆN[\s\S]*$/gi, '');
+      txt = txt.replace(/(?:\n|^)===\s*(?:TÓM TẮT CỐT TRUYỆN|TỪ VỰNG MỤC TIÊU|KHO TRUYỆN CŨ|PART\s*[123]\b|NGUỒN\s)[\s\S]*$/gi, '');
       txt = txt.replace(/(?:\n|^)(?:#{1,3}\s*|━+\s*)?(?:PART\s*(?:8B|10C|8\s*[—–-]\s*COMIC)|12-PANEL\s+COMIC)[\s\S]*$/gi, '');
+      txt = txt.split('\n').filter(ln => !/^\s*\|[^|\n]+\|[^|\n]+\|\s*$/.test(ln) && !/^\s*[AB]\.\s*(?:PREPOSITIONS|PHRASAL\s*VERBS)\b/i.test(ln)).join('\n');
+      txt = txt.replace(/\[([A-Z][A-Z0-9\s'*-]{1,44})\](?=\s*\()/g, '$1');
+      txt = txt.replace(/^\[([^\]\n]{4,105})\]\s*$/gm, '$1');
+      txt = txt.replace(/[☑☐■□]/g, '').replace(/ {2,}/g, ' ');
     }
     return txt.trim();
   }
@@ -14406,18 +14415,20 @@ function dedupCrossAndSortAllBoxes() {
     return '<w:r><w:rPr>' + rPr + '</w:rPr><w:t xml:space="preserve">' + xmlEscV78(text) + '</w:t></w:r>';
   }
 
+  const STRICT_IPA_RE_V711 = /(^|[\s(\[])(\/[a-zɑɒæəɛɜɪʊʌɔːˈˌθðʃʒŋɡrjuwivbpdtkmnlszfheo\s.,'-]{1,45}\/)(?=[\s)\].,;!?]|$)/g;
+
   function makeIpaSafeRunsXmlV710(str, runOpts) {
     const s = String(str || '');
     const opts = runOpts || {};
     const f = opts.font || 'Arial';
-    // Nếu đang dùng font viết tay (Patrick Hand / Mali), TỰ ĐỘNG tách mọi chuỗi /IPA/ sang font Arial để KHÔNG BAO GIỜ lỗi ô vuông ký tự phiên âm!
     if (f === 'Arial' || f === 'Consolas' || s.indexOf('/') === -1) return makeRunXmlV78(s, opts);
-    const reIpa = /(\/[^\/\n]{1,50}\/)/g;
+    const reIpa = new RegExp(STRICT_IPA_RE_V711.source, 'g');
     let out = '', last = 0, m;
     while ((m = reIpa.exec(s)) !== null) {
-      if (m.index > last) out += makeRunXmlV78(s.slice(last, m.index), opts);
-      out += makeRunXmlV78(m[1], { ...opts, font: 'Arial', sizePt: Math.max(9.5, (opts.sizePt || 11) - 0.5) });
-      last = reIpa.lastIndex;
+      const leadEnd = m.index + m[1].length;
+      if (leadEnd > last) out += makeRunXmlV78(s.slice(last, leadEnd), opts);
+      out += makeRunXmlV78(m[2], { ...opts, font: 'Arial', sizePt: Math.max(9.5, (opts.sizePt || 11) - 0.5) });
+      last = leadEnd + m[2].length;
     }
     if (last < s.length) out += makeRunXmlV78(s.slice(last), opts);
     return out;
@@ -14611,29 +14622,30 @@ function dedupCrossAndSortAllBoxes() {
       if (/^[│├└─|\-\s]*BaiGiaiDenRoi\.com\s*$/i.test(t)) return;
       clean.push(ln);
     });
-    // Tìm tất cả chỉ mục SOUND GROUP để căn nhánh con chuẩn xác 100%
+    const hasSoundGrp = clean.some(ln => /SOUND\s+GROUP/i.test(ln));
+    const isTopBranch = (ln) => hasSoundGrp ? /SOUND\s+GROUP/i.test(ln) : /RULE\s*\d+/i.test(ln);
     const grpIndices = [];
-    clean.forEach((ln, idx) => { if (/SOUND\s+GROUP/i.test(ln)) grpIndices.push(idx); });
+    clean.forEach((ln, idx) => { if (isTopBranch(ln)) grpIndices.push(idx); });
     const out = [];
     let curGrpPos = -1;
     clean.forEach((ln, idx) => {
       const t = ln.trim();
-      if (/^PHONETICS\/PRONUNCIATION/i.test(t)) {
-        out.push('**PHONETICS/PRONUNCIATION**');
+      if (/^\*{0,2}PHONETICS(?:\/PRONUNCIATION|\s+MASTER[^\n]*)\*{0,2}$/i.test(t)) {
+        out.push('**' + t.replace(/\*\*/g, '').trim().toUpperCase() + '**');
         return;
       }
-      if (/SOUND\s+GROUP/i.test(t)) {
+      if (isTopBranch(ln)) {
         curGrpPos++;
         const isLastGrp = (curGrpPos === grpIndices.length - 1);
         const body = t.replace(/^[│├└─|+\-\s]+/, '').trim();
         out.push((isLastGrp ? '└── ' : '├── ') + body);
         return;
       }
-      if (/RULE\s*\d+/i.test(t) || /^[│├└|+\-]/.test(t)) {
+      if (/RULE\s*\d+/i.test(t) || /^[│├└|+\-]/.test(t) || curGrpPos >= 0) {
         const body = t.replace(/^[│├└─|+\-\s]+/, '').trim();
         const isLastGrp = (grpIndices.length > 0 && curGrpPos === grpIndices.length - 1);
         const nextLn = clean[idx + 1] || '';
-        const isLastChild = !nextLn || /SOUND\s+GROUP/i.test(nextLn);
+        const isLastChild = !nextLn || isTopBranch(nextLn);
         const lead = isLastGrp ? '    ' : '│   ';
         out.push(lead + (isLastChild ? '└── ' : '├── ') + body);
         return;
@@ -14666,7 +14678,7 @@ function dedupCrossAndSortAllBoxes() {
   function renderHybridTreeLinesXmlV78(rawBlock, sectionMode, compactFit, nbCfg) {
     nbCfg = nbCfg || getNotebookConfigV710();
     const bodyFont = nbCfg.docxFont || 'Arial';
-    const useRuled = Boolean(nbCfg.ruledParagraphs);
+    const useRuled = false;
     const lines = (sectionMode === 'phonetics')
       ? normalizePhoneticsTreeBlockV791(rawBlock)
       : String(rawBlock || '').replace(/^```[^\n]*\n?/gm, '').replace(/```$/gm, '').split('\n');
@@ -14675,16 +14687,18 @@ function dedupCrossAndSortAllBoxes() {
     const baseSize = 10;
     let seenFirstTreeBranch = false;
 
-    lines.forEach(rawL0 => {
+    lines.forEach((rawL0, lineIdx) => {
+      const nextRaw = lines[lineIdx + 1] || '';
+      const nextIsChild = /(?:S\s*:|Ví\s*dụ\s*:)/i.test(nextRaw);
       const rawL = (sectionMode === 'phonetics') ? rawL0 : normalizeTreeBranchPrefixV79(rawL0);
       const trimmed = rawL.trim();
       // Xóa dòng trống & dòng chỉ có 1 gạch đứng `│` gây hở 1 dòng rộng giữa các nhánh!
       if (!trimmed || /^---+$/.test(trimmed) || /^[│|]$/.test(trimmed)) return;
       if (/^[│├└─|\-\s]*BaiGiaiDenRoi\.com\s*$/i.test(trimmed)) return;
 
-      // Tiêu đề PHONETICS/PRONUNCIATION -> IN ĐẬM 11.5pt!
-      if (/^\*{0,2}PHONETICS\/PRONUNCIATION\*{0,2}$/i.test(trimmed)) {
-        out.push(makeParaXmlV78(makeRunXmlV78('PHONETICS/PRONUNCIATION', { font: 'Arial', sizePt: 11.5, bold: true, color: '0F172A' }), { beforePt: 4, afterPt: 2, keepNext: true }));
+      // Tiêu đề PHONETICS/PRONUNCIATION hoặc PHONETICS MASTER -> IN ĐẬM 11.5pt!
+      if (/^\*{0,2}PHONETICS(?:\/PRONUNCIATION|\s+MASTER[^\n]*)\*{0,2}$/i.test(trimmed)) {
+        out.push(makeParaXmlV78(makeRunXmlV78(trimmed.replace(/\*\*/g, '').toUpperCase(), { font: bodyFont, sizePt: 11.5, bold: true, color: '000000' }), { beforePt: 4, afterPt: 2, keepNext: true }));
         return;
       }
       // Tiêu đề lớn: I. WORD FORM, II. PREPOSITIONS, III. VOCABULARY -> Size 15pt BOLD!
@@ -14721,7 +14735,7 @@ function dedupCrossAndSortAllBoxes() {
         restStr = formatGrammarFormulaLineV79(restStr);
         const runs = (prefixStr ? makeRunXmlV78(prefixStr, { font: 'Consolas', sizePt: baseSize, color: '000000' }) : '') +
           makeRichRunsXmlV78(restStr, { font: bodyFont, sizePt: baseSize, color: '000000' });
-        out.push(makeParaXmlV78(runs, { beforePt: 0, afterPt: compactFit ? 0.5 : 0.8, lineSpacing: ls, ruledBottom: useRuled }));
+        out.push(makeParaXmlV78(runs, { beforePt: 0, afterPt: compactFit ? 0.5 : 0.8, lineSpacing: ls, keepNext: nextIsChild, bgFill: nbCfg.pattern !== 'standard' ? 'FFFFFF' : '' }));
         return;
       }
 
@@ -14743,7 +14757,7 @@ function dedupCrossAndSortAllBoxes() {
       let runs = '';
       if (prefixStr) runs += makeRunXmlV78(prefixStr, { font: 'Consolas', sizePt: sz, bold: false, color: '000000' });
       runs += makeRichRunsXmlV78(isWfRoot ? restStr.replace(/\*\*/g, '').toUpperCase() : restStr, { font: bodyFont, sizePt: sz, bold: isWfRoot, color: '000000' });
-      out.push(makeParaXmlV78(runs, { beforePt: (isWfRoot && seenFirstTreeBranch) ? 5 : (isWfRoot ? 2 : 0), afterPt: compactFit ? 0.4 : 0.8, lineSpacing: ls, ruledBottom: useRuled }));
+      out.push(makeParaXmlV78(runs, { beforePt: (isWfRoot && seenFirstTreeBranch) ? 5 : (isWfRoot ? 2 : 0), afterPt: compactFit ? 0.4 : 0.8, lineSpacing: ls, keepNext: isWfRoot || nextIsChild, bgFill: nbCfg.pattern !== 'standard' ? 'FFFFFF' : '' }));
       if (isWfRoot) seenFirstTreeBranch = true;
     });
     return out.join('');
@@ -14752,7 +14766,7 @@ function dedupCrossAndSortAllBoxes() {
   function renderStoryXmlV78(storyText, compactFit, nbCfg) {
     nbCfg = nbCfg || getNotebookConfigV710();
     const bodyFont = nbCfg.docxFont || 'Arial';
-    const useRuled = Boolean(nbCfg.ruledParagraphs);
+    const useRuled = false;
     const isBwNote = nbCfg.pattern !== 'standard';
     const lines = String(storyText || '').split('\n');
     const out = [];
@@ -14799,7 +14813,7 @@ function dedupCrossAndSortAllBoxes() {
   function renderRichMarkdownSectionXmlV78(rawText, isMcqSection, compactFit, treeMode, nbCfg) {
     nbCfg = nbCfg || getNotebookConfigV710();
     const bodyFont = nbCfg.docxFont || 'Arial';
-    const useRuled = Boolean(nbCfg.ruledParagraphs);
+    const useRuled = false;
     const lines = String(rawText || '').split('\n');
     const out = [];
     let i = 0, inCode = false;
@@ -14821,11 +14835,29 @@ function dedupCrossAndSortAllBoxes() {
         out.push(renderHybridTreeLinesXmlV78(treeLines.join('\n'), treeMode || 'other', compactFit, nbCfg));
         continue;
       }
-      if (/^#{1,4}\s+/.test(t) || /^PHÁT ÂM SELF-CHECK$/i.test(t)) {
+      if (/^#{1,4}\s+/.test(t) || /^PHÁT ÂM SELF-CHECK$/i.test(t) || /^NGỮ PHÁP TRỌNG TÂM\s*:/i.test(t)) {
         const cleanH = t.replace(/^#{1,4}\s+/, '').replace(/\*\*/g, '').toUpperCase();
-        out.push(makeSectionHeadingXmlV710(cleanH, nbCfg, { sizePt: 15, align: 'left', beforePt: 6, afterPt: 3, stdColor: '1E3A8A' }));
+        const prevLine = i > 0 ? String(lines[i - 1] || '').trim().replace(/^#{1,4}\s+/, '').replace(/\*\*/g, '').toUpperCase() : '';
+        if (!(/^NGỮ PHÁP TRỌNG TÂM/.test(cleanH) && /^NGỮ PHÁP TRỌNG TÂM/.test(prevLine))) {
+          out.push(makeSectionHeadingXmlV710(cleanH, nbCfg, { sizePt: 15, align: 'left', beforePt: 6, afterPt: 3, stdColor: '1E3A8A' }));
+        }
       } else {
-        out.push(makeParaXmlV78(makeRichRunsXmlV78(t, { font: bodyFont, sizePt: 11, color: '000000' }), { beforePt: 0, afterPt: compactFit ? 1.8 : 2.5, lineSpacing: compactFit ? 1.03 : 1.06, ruledBottom: useRuled }));
+        const isQNumLine = treeMode === 'grammar' && /^\d{1,2}\.\s+.+\([A-Z\s'-]{1,22}\)\.?$/.test(t);
+        const isSubPartHdr = /^(?:\*{0,2})?(?:Phần\s*\d|Q\d+\s*[–-]\s*Q\d+)/i.test(t);
+        const nextNonEmpty = (() => { for (let k = i + 1; k < lines.length; k++) { if (lines[k].trim()) return lines[k].trim(); } return ''; })();
+        const hasArrowNext = /^(?:->|→)/.test(nextNonEmpty);
+        out.push(makeParaXmlV78(makeRichRunsXmlV78(isSubPartHdr ? ('**' + t.replace(/\*\*/g, '') + '**') : t, { font: bodyFont, sizePt: 11, color: '000000' }), {
+          beforePt: isSubPartHdr ? 5 : 0,
+          afterPt: (isQNumLine && !hasArrowNext) ? 0.5 : (compactFit ? 1.8 : 2.5),
+          lineSpacing: compactFit ? 1.03 : 1.06,
+          keepNext: isSubPartHdr || isQNumLine,
+          bgFill: nbCfg.pattern !== 'standard' ? 'FFFFFF' : ''
+        }));
+        if (isQNumLine && !hasArrowNext) {
+          out.push(makeParaXmlV78(makeRunXmlV78('→ ...................................................................................................................', { font: bodyFont, sizePt: 11, color: '475569' }), {
+            beforePt: 0, afterPt: compactFit ? 2.5 : 3.5, lineSpacing: 1.04, bgFill: nbCfg.pattern !== 'standard' ? 'FFFFFF' : ''
+          }));
+        }
       }
       i++;
     }
@@ -14928,7 +14960,7 @@ function dedupCrossAndSortAllBoxes() {
     const storyClean = isStudent ? sanitizeStudentPrintTextV78(10, pData[10]) : sanitizeTeacherPrintTextV78(10, pData[10]);
     if (storyClean) {
       let stXml = renderStoryXmlV78(storyClean, compactFit, nbCfg);
-      if (nbCfg.pattern === 'manga_cards') stXml = wrapInBwCardTableXmlV710(stXml, nbCfg);
+      // Story paragraphs carry clean white shading natively across pages!
       pushSectionBlock(stXml, Boolean(imgMap.story?.dataUrl));
     }
 
@@ -14961,7 +14993,7 @@ function dedupCrossAndSortAllBoxes() {
         (trees.wf ? renderHybridTreeLinesXmlV78(trees.wf, 'wf', compactFit, nbCfg) : '') +
         (trees.prep ? renderHybridTreeLinesXmlV78(trees.prep, 'prep', compactFit, nbCfg) : '') +
         (trees.vocab ? renderHybridTreeLinesXmlV78(trees.vocab, 'vocab', compactFit, nbCfg) : '');
-      if (nbCfg.pattern === 'manga_cards') combinedTreesXml = wrapInBwCardTableXmlV710(combinedTreesXml, nbCfg);
+      // Trees carry clean white shading & keepNext anti-orphan lock natively across pages!
       pushSectionBlock(combinedTreesXml, true);
     }
 
@@ -14972,7 +15004,7 @@ function dedupCrossAndSortAllBoxes() {
       const parts7 = splitGrammarTheoryAnd50QV78(gramClean);
       if (parts7.theory) {
         let thXml = renderRichMarkdownSectionXmlV78(parts7.theory, false, compactFit, 'grammar', nbCfg);
-        if (nbCfg.pattern === 'manga_cards') thXml = wrapInBwCardTableXmlV710(thXml, nbCfg);
+        // Grammar theory carries clean white shading & keepNext natively across pages!
         pushSectionBlock(thXml, true);
       }
       if (parts7.qbank) {
@@ -15296,67 +15328,16 @@ function dedupCrossAndSortAllBoxes() {
 
 
   // =========================================================================================
-  // 16B. V7.10.0 B&W NOTEBOOK STUDIO — 7 MẪU ĐEN-TRẮNG TƯƠNG PHẢN CAO (CẢ .DOCX & SỔ TAY PDF)
-  //      • ZERO FLOATING TEXT: CHỮ NGAY DÒNG THẲNG LỐI 100% (BASELINE-LOCKED)
-  //      • TỰ ĐỘNG BẢO VỆ /IPA/ KHI DÙNG FONT VIẾT TAY (PATRICK HAND / MALI)
+  // 16B. V7.11.0 FLAWLESS B&W NOTEBOOK STUDIO — 7 MẪU SỔ TAY B&W CHUẨN IN A4 (0 MẤT CHỮ • 0 LỖI TAG)
   // =========================================================================================
   const ELT_BW_PATTERNS_V710 = [
-    {
-      id: 'standard',
-      name: '0. Trắng Trơn',
-      sub: 'Chuẩn sách V7.9.1',
-      hasSpiral: false,
-      ruledParagraphs: false,
-      thumbStyle: 'background:#fff;'
-    },
-    {
-      id: 'spiral_lined',
-      name: '1. Lò Xo Kẻ Ngang',
-      sub: 'Chuẩn dòng • Như sổ mẫu',
-      hasSpiral: true,
-      ruledParagraphs: true,
-      thumbStyle: 'background:linear-gradient(90deg,#000 0 6px,transparent 6px 10px,#000 10px 11.5px,transparent 11.5px),repeating-linear-gradient(to bottom,#fff 0 8px,#94a3b8 8px 9px);'
-    },
-    {
-      id: 'spiral_dot',
-      name: '2. Lò Xo Chấm Bi',
-      sub: 'Dot Grid 5mm siêu thoáng',
-      hasSpiral: true,
-      ruledParagraphs: false,
-      thumbStyle: 'background:linear-gradient(90deg,#000 0 6px,transparent 6px 10px,#000 10px 11.5px,transparent 11.5px),radial-gradient(#475569 1px,transparent 1px);background-size:100% 100%,7px 7px;'
-    },
-    {
-      id: 'spiral_grid',
-      name: '3. Lò Xo Ô Caro',
-      sub: 'Grid 5mm sắc nét',
-      hasSpiral: true,
-      ruledParagraphs: false,
-      thumbStyle: 'background:linear-gradient(90deg,#000 0 6px,transparent 6px 10px,#000 10px 11.5px,transparent 11.5px),linear-gradient(to right,#cbd5e1 1px,transparent 1px),linear-gradient(to bottom,#cbd5e1 1px,transparent 1px);background-size:100% 100%,8px 8px,8px 8px;'
-    },
-    {
-      id: 'cornell_bw',
-      name: '4. Sổ Cornell 2 Cột',
-      sub: 'Lề ghi chú + Tóm tắt',
-      hasSpiral: true,
-      ruledParagraphs: true,
-      thumbStyle: 'background:linear-gradient(90deg,#000 0 5px,transparent 5px 24%,#000 24% 25.5%,transparent 25.5%),repeating-linear-gradient(to bottom,#fff 0 8px,#cbd5e1 8px 9px);'
-    },
-    {
-      id: 'manga_cards',
-      name: '5. Thẻ Bo Góc Đậm',
-      sub: 'Khung B&W tiết kiệm mực',
-      hasSpiral: false,
-      ruledParagraphs: false,
-      thumbStyle: 'background:#fff;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4.5px #000;'
-    },
-    {
-      id: 'vintage_lined',
-      name: '6. Kẻ Ngang Full A4',
-      sub: 'Không lò xo • Khổ rộng',
-      hasSpiral: false,
-      ruledParagraphs: true,
-      thumbStyle: 'background:repeating-linear-gradient(to bottom,#fff 0 8px,#94a3b8 8px 9px);box-shadow:inset 0 0 0 2px #000;'
-    }
+    { id: 'standard',      name: '0. Trắng Trơn',       sub: 'Chuẩn sách V7.9.1',      hasSpiral: false, ruledPaper: false, thumbStyle: 'background:#fff;' },
+    { id: 'spiral_lined',  name: '1. Lò Xo Kẻ Ngang',   sub: 'Như sổ tay mẫu • Nét',   hasSpiral: true,  ruledPaper: true,  thumbStyle: 'background:linear-gradient(90deg,#000 0 6px,transparent 6px 10px,#000 10px 11.5px,transparent 11.5px),repeating-linear-gradient(to bottom,#fff 0 8px,#94a3b8 8px 9px);' },
+    { id: 'spiral_dot',    name: '2. Lò Xo Chấm Bi',    sub: 'Dot Grid 5mm thoáng',    hasSpiral: true,  ruledPaper: false, thumbStyle: 'background:linear-gradient(90deg,#000 0 6px,transparent 6px 10px,#000 10px 11.5px,transparent 11.5px),radial-gradient(#475569 1px,transparent 1px);background-size:100% 100%,7px 7px;' },
+    { id: 'spiral_grid',   name: '3. Lò Xo Ô Caro',     sub: 'Grid 5mm kỹ thuật',      hasSpiral: true,  ruledPaper: false, thumbStyle: 'background:linear-gradient(90deg,#000 0 6px,transparent 6px 10px,#000 10px 11.5px,transparent 11.5px),linear-gradient(to right,#cbd5e1 1px,transparent 1px),linear-gradient(to bottom,#cbd5e1 1px,transparent 1px);background-size:100% 100%,8px 8px,8px 8px;' },
+    { id: 'cornell_bw',    name: '4. Sổ Cornell 2 Cột', sub: 'Lề ghi chú + Tóm tắt',   hasSpiral: true,  ruledPaper: true,  thumbStyle: 'background:linear-gradient(90deg,#000 0 5px,transparent 5px 24%,#000 24% 25.5%,transparent 25.5%),repeating-linear-gradient(to bottom,#fff 0 8px,#cbd5e1 8px 9px);' },
+    { id: 'manga_cards',   name: '5. Thẻ Bo Góc Đậm',   sub: 'Khung B&W tiết kiệm mực',hasSpiral: false, ruledPaper: false, thumbStyle: 'background:#fff;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4.5px #000;' },
+    { id: 'vintage_lined', name: '6. Kẻ Ngang Full A4', sub: 'Không lò xo • Khổ rộng', hasSpiral: false, ruledPaper: true,  thumbStyle: 'background:repeating-linear-gradient(to bottom,#fff 0 8px,#94a3b8 8px 9px);box-shadow:inset 0 0 0 2px #000;' }
   ];
 
   function getNotebookConfigV710() {
@@ -15364,29 +15345,20 @@ function dedupCrossAndSortAllBoxes() {
     const fontKey = SafeStorage.get('elt_v710_bw_font', 'patrick');
     const pat = ELT_BW_PATTERNS_V710.find(p => p.id === patId) || ELT_BW_PATTERNS_V710[0];
     const fontMap = {
-      arial:   { docx: 'Arial',        css: "'Arial', 'Helvetica Neue', sans-serif", pdfSizePx: 13.5 },
-      patrick: { docx: 'Patrick Hand', css: "'Patrick Hand', 'Arial', sans-serif",   pdfSizePx: 15.5 },
-      mali:    { docx: 'Mali',         css: "'Mali', 'Arial', sans-serif",           pdfSizePx: 13.5 }
+      arial:   { docx: 'Arial',        css: "'Arial', 'Helvetica Neue', 'Segoe UI Emoji', sans-serif", pdfSizePx: 14 },
+      patrick: { docx: 'Patrick Hand', css: "'Patrick Hand', 'Arial', 'Segoe UI Emoji', sans-serif",   pdfSizePx: 15.5 },
+      mali:    { docx: 'Mali',         css: "'Mali', 'Arial', 'Segoe UI Emoji', sans-serif",           pdfSizePx: 13.5 }
     };
     const fm = fontMap[fontKey] || fontMap.arial;
     const hasSpiral = Boolean(pat.hasSpiral);
-    const leftMarginTwips = hasSpiral ? 864 : 504;
-    const rightMarginTwips = hasSpiral ? 468 : 504;
+    const leftMarginTwips = hasSpiral ? 780 : 504;
+    const rightMarginTwips = hasSpiral ? 450 : 504;
     const tableTotalW = 11906 - leftMarginTwips - rightMarginTwips;
-    const imgMaxWEmu = hasSpiral ? 6480000 : 6860000;
+    const imgMaxWEmu = hasSpiral ? 6560000 : 6860000;
     return {
-      pattern: pat.id,
-      patternName: pat.name,
-      hasSpiral,
-      ruledParagraphs: Boolean(pat.ruledParagraphs),
-      fontKey,
-      docxFont: fm.docx,
-      cssFont: fm.css,
-      pdfSizePx: fm.pdfSizePx,
-      leftMarginTwips,
-      rightMarginTwips,
-      tableTotalW,
-      imgMaxWEmu
+      pattern: pat.id, patternName: pat.name, hasSpiral, ruledPaper: Boolean(pat.ruledPaper),
+      ruledParagraphs: false, fontKey, docxFont: fm.docx, cssFont: fm.css, pdfSizePx: fm.pdfSizePx,
+      leftMarginTwips, rightMarginTwips, tableTotalW, imgMaxWEmu
     };
   }
 
@@ -15421,110 +15393,77 @@ function dedupCrossAndSortAllBoxes() {
     showToast('✍️ Đã đổi Font Sổ Tay: <b>' + (fontKey === 'patrick' ? 'Patrick Hand (Viết tay)' : (fontKey === 'mali' ? 'Mali (Viết tay tròn)' : 'Arial Chuẩn')) + '</b>', 'info');
   }
 
-  // Khởi tạo bộ chọn Pattern ngay khi tải trang
   setTimeout(renderBwPatternPickerV710, 120);
 
-  // Vẽ ảnh nền Đen-Trắng Tương Phản Cao (1240×1754px = 150 DPI A4) cho header1.xml của .DOCX!
-  // QUAN TRỌNG: TUYỆT ĐỐI KHÔNG vẽ dòng kẻ ngang tĩnh trên nền ảnh để KHÔNG BAO GIỜ gây chữ chơi vơi lệch dòng!
   function renderBwDocxBgPngBytesV710(patternId) {
     if (!patternId || patternId === 'standard' || patternId === 'manga_cards') return null;
     const W = 1240, H = 1754;
     const cv = document.createElement('canvas');
     cv.width = W; cv.height = H;
     const ctx = cv.getContext('2d');
-    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, W, H);
 
     const drawSpiralLeft = () => {
-      // Cột lề lò xo bên trái (0..68px = ~0.45") + đường kẻ dọc phân cách sắc nét
       ctx.fillStyle = '#FFFFFF';
-      ctx.fillRect(0, 0, 72, H);
-      ctx.strokeStyle = '#000000';
-      ctx.lineWidth = 2.2;
-      ctx.beginPath(); ctx.moveTo(72, 24); ctx.lineTo(72, H - 24); ctx.stroke();
-      const ringCount = 26;
-      const stepY = (H - 120) / (ringCount - 1);
+      ctx.fillRect(0, 0, 62, H);
+      ctx.strokeStyle = '#000000'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(62, 20); ctx.lineTo(62, H - 20); ctx.stroke();
+      const ringCount = 26, stepY = (H - 110) / (ringCount - 1);
       for (let i = 0; i < ringCount; i++) {
-        const cy = 60 + i * stepY;
-        // Lỗ đục giấy tròn đen trắng sắc nét
-        ctx.fillStyle = '#000000';
-        ctx.beginPath(); ctx.arc(46, cy, 8.5, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#FFFFFF';
-        ctx.beginPath(); ctx.arc(46, cy, 5.2, 0, Math.PI * 2); ctx.fill();
-        // Vòng lò xo đôi màu đen tuyền nối ra mép trái
-        ctx.strokeStyle = '#000000';
-        ctx.lineWidth = 4.2;
-        ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(6, cy - 4.5); ctx.lineTo(44, cy - 4.5); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(6, cy + 4.5); ctx.lineTo(44, cy + 4.5); ctx.stroke();
+        const cy = 55 + i * stepY;
+        ctx.fillStyle = '#000000'; ctx.beginPath(); ctx.arc(40, cy, 8, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(40, cy, 4.8, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#000000'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(4, cy - 4); ctx.lineTo(38, cy - 4); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(4, cy + 4); ctx.lineTo(38, cy + 4); ctx.stroke();
       }
+    };
+    const drawFaintRuled = (xStart) => {
+      ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let y = 96; y < H - 64; y += 34) { ctx.moveTo(xStart, y); ctx.lineTo(W - 26, y); }
+      ctx.stroke();
     };
 
     if (patternId === 'spiral_lined') {
-      drawSpiralLeft();
-      // Viền khung ngoài thanh mảnh để trang sổ gọn gàng sắc nét
-      ctx.strokeStyle = '#000000';
-      ctx.lineWidth = 1.6;
-      ctx.strokeRect(72, 24, W - 96, H - 48);
+      drawFaintRuled(64); drawSpiralLeft();
+      ctx.strokeStyle = '#000000'; ctx.lineWidth = 1.6; ctx.strokeRect(62, 20, W - 84, H - 40);
     } else if (patternId === 'spiral_dot') {
-      drawSpiralLeft();
-      ctx.fillStyle = '#94A3B8';
-      const pitch = 29.5; // 5mm chính xác
-      for (let y = 92; y < H - 72; y += pitch) {
-        for (let x = 96; x < W - 44; x += pitch) {
-          ctx.beginPath(); ctx.arc(x, y, 1.35, 0, Math.PI * 2); ctx.fill();
-        }
-      }
-      ctx.strokeStyle = '#000000';
-      ctx.lineWidth = 1.6;
-      ctx.strokeRect(72, 24, W - 96, H - 48);
+      drawSpiralLeft(); ctx.fillStyle = '#94A3B8';
+      for (let y = 92; y < H - 66; y += 29.5) for (let x = 84; x < W - 34; x += 29.5) { ctx.beginPath(); ctx.arc(x, y, 1.35, 0, Math.PI * 2); ctx.fill(); }
+      ctx.strokeStyle = '#000000'; ctx.lineWidth = 1.6; ctx.strokeRect(62, 20, W - 84, H - 40);
     } else if (patternId === 'spiral_grid') {
-      drawSpiralLeft();
-      ctx.strokeStyle = '#CBD5E1';
-      ctx.lineWidth = 1;
-      const pitch = 29.5;
-      ctx.beginPath();
-      for (let x = 96; x < W - 40; x += pitch) { ctx.moveTo(x, 86); ctx.lineTo(x, H - 68); }
-      for (let y = 86; y < H - 68; y += pitch) { ctx.moveTo(96, y); ctx.lineTo(W - 44, y); }
+      drawSpiralLeft(); ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 1; ctx.beginPath();
+      for (let x = 84; x < W - 30; x += 29.5) { ctx.moveTo(x, 82); ctx.lineTo(x, H - 62); }
+      for (let y = 82; y < H - 62; y += 29.5) { ctx.moveTo(64, y); ctx.lineTo(W - 26, y); }
       ctx.stroke();
-      ctx.strokeStyle = '#000000';
-      ctx.lineWidth = 1.6;
-      ctx.strokeRect(72, 24, W - 96, H - 48);
+      ctx.strokeStyle = '#000000'; ctx.lineWidth = 1.6; ctx.strokeRect(62, 20, W - 84, H - 40);
     } else if (patternId === 'cornell_bw') {
-      drawSpiralLeft();
-      ctx.strokeStyle = '#000000';
-      ctx.lineWidth = 1.6;
-      ctx.strokeRect(72, 24, W - 96, H - 48);
-      // Vạch dọc Cornell tinh tế bên lề trái
-      ctx.strokeStyle = '#64748B';
-      ctx.lineWidth = 1.3;
-      ctx.setLineDash([6, 4]);
-      ctx.beginPath(); ctx.moveTo(118, 86); ctx.lineTo(118, H - 68); ctx.stroke();
-      ctx.setLineDash([]);
+      drawFaintRuled(64); drawSpiralLeft();
+      ctx.strokeStyle = '#000000'; ctx.lineWidth = 1.6; ctx.strokeRect(62, 20, W - 84, H - 40);
+      ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.4; ctx.setLineDash([6, 4]);
+      ctx.beginPath(); ctx.moveTo(106, 82); ctx.lineTo(106, H - 62); ctx.stroke(); ctx.setLineDash([]);
     } else if (patternId === 'vintage_lined') {
-      ctx.strokeStyle = '#000000';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(24, 24, W - 48, H - 48);
-      ctx.lineWidth = 0.8;
-      ctx.strokeRect(30, 30, W - 60, H - 60);
-    } else {
-      return null;
-    }
+      drawFaintRuled(28);
+      ctx.strokeStyle = '#000000'; ctx.lineWidth = 2; ctx.strokeRect(20, 20, W - 40, H - 40);
+      ctx.lineWidth = 0.8; ctx.strokeRect(26, 26, W - 52, H - 52);
+    } else return null;
 
-    const dataUrl = cv.toDataURL('image/png');
-    const b64 = dataUrl.split(',')[1] || '';
+    const b64 = (cv.toDataURL('image/png').split(',')[1] || '');
     const bin = atob(b64);
     const bytes = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
     return bytes;
   }
 
-  // ===== BỘ RENDER SỔ TAY PDF B&W CHUẨN IN A4 (CHỮ NGAY DÒNG THẲNG LỐI 100%, BO GÓC NHƯ ẢNH MẪU) =====
+  // BỌC /IPA/ CHUẨN TRƯỚC KHI DỰNG <strong> / <u> -> 0% LỖI THẺ `strong>`!
   function htmlInlineRichIpaSafeV710(rawText) {
     let s = escCurHtml(String(rawText || '').replace(/<br\s*\/?>/gi, ' '));
+    s = s.replace(new RegExp(STRICT_IPA_RE_V711.source, 'g'), '$1<span class="ipa-safe">$2</span>');
+    s = s.replace(/\(<span class="ipa-safe">([^<]+)<\/span>\)/g, '<span class="ipa-pill">($1)</span>');
     s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
     s = s.replace(/&lt;u&gt;([\s\S]+?)&lt;\/u&gt;/gi, '<u>$1</u>');
-    // Tự bọc /IPA/ vào <span class="ipa-safe"> dùng font Arial sắc nét — không bao giờ lỗi ký tự phiên âm!
-    s = s.replace(/(\/[^\/\n&]{1,48}\/)/g, '<span class="ipa-safe">$1</span>');
     return s;
   }
 
@@ -15538,47 +15477,35 @@ function dedupCrossAndSortAllBoxes() {
     const hdr = rows[0];
     const bodyRows = rows.slice(1);
     return '<div class="nb-table-wrap"><table class="nb-tbl' + (isMcq50 ? ' nb-mcq' : '') + '"><thead><tr>' +
-      hdr.map(h => '<th>' + htmlInlineRichIpaSafeV710(h.replace(/\*\*/g, '')) + '</th>').join('') +
+      hdr.map((h, hi) => '<th' + (hi === 0 && isMcq50 ? ' class="q-col"' : '') + '>' + htmlInlineRichIpaSafeV710(h.replace(/\*\*/g, '')) + '</th>').join('') +
       '</tr></thead><tbody>' +
       bodyRows.map(r => '<tr>' + r.map((c, ci) => '<td' + (ci === 0 && isMcq50 ? ' class="q-col"' : '') + '>' + htmlInlineRichIpaSafeV710(c) + '</td>').join('') + '</tr>').join('') +
       '</tbody></table></div>';
   }
 
-  function renderPdfTreeHtmlV710(rawBlock, sectionMode, useRuled) {
+  function renderPdfTreeHtmlV710(rawBlock, sectionMode) {
     const lines = (sectionMode === 'phonetics')
       ? normalizePhoneticsTreeBlockV791(rawBlock)
       : String(rawBlock || '').replace(/^```[^\n]*\n?/gm, '').replace(/```$/gm, '').split('\n');
-    const chunks = [];
-    let curRuled = [];
-    const flushRuled = () => {
-      if (!curRuled.length) return;
-      chunks.push('<div class="tree-block' + (useRuled ? ' ruled-lines' : '') + '">' + curRuled.join('') + '</div>');
-      curRuled = [];
-    };
+
+    const cleaned = [];
     lines.forEach(rawL0 => {
       const rawL = (sectionMode === 'phonetics') ? rawL0 : normalizeTreeBranchPrefixV79(rawL0);
       const t = rawL.trim();
       if (!t || /^---+$/.test(t) || /^[│|]$/.test(t) || /^[│├└─|\-\s]*BaiGiaiDenRoi\.com\s*$/i.test(t)) return;
-      if (/^\*{0,2}PHONETICS\/PRONUNCIATION\*{0,2}$/i.test(t)) {
-        flushRuled();
-        chunks.push('<div class="nb-subhead">PHONETICS/PRONUNCIATION</div>');
-        return;
-      }
-      if (/^(?:I|II|III)\.\s*(?:WORD FORM|PREPOSITIONS|PREP|VOCABULARY)/i.test(t)) {
-        flushRuled();
-        chunks.push('<div class="nb-sec-title center">' + escCurHtml(t.replace(/\*\*/g, '').toUpperCase()) + '</div>');
-        return;
-      }
-      if (/^#{1,4}\s+/.test(t)) {
-        flushRuled();
-        chunks.push('<div class="nb-sec-title">' + escCurHtml(t.replace(/^#{1,4}\s+/, '').replace(/\*\*/g, '').toUpperCase()) + '</div>');
-        return;
-      }
-      if (/^\*{0,2}\[(?:CHỦ ĐỀ|THEME|IN|TO|AT|ON|OF|FOR|FROM|WITH|BY|ABOUT|INTO|OUT|UP|DOWN|OFF|OVER|AFTER|THROUGH|PHRASAL VERBS)[^\]]*\]\*{0,2}$/i.test(t)) {
-        flushRuled();
-        chunks.push('<div class="nb-pill-grp">' + escCurHtml(t.replace(/\*\*/g, '')) + '</div>');
-        return;
-      }
+      cleaned.push(rawL);
+    });
+
+    const blocks = [];
+    let cardItems = [];
+    const flushCard = () => {
+      if (!cardItems.length) return;
+      blocks.push('<div class="nb-card tree-card">' + cardItems.join('') + '</div>');
+      cardItems = [];
+    };
+
+    const formatOneTreeLine = (rawL) => {
+      const t = rawL.trim();
       const mPfx = rawL.match(/^([\s│├└─\|+-]+)/);
       const pfx = mPfx ? mPfx[1] : '';
       let rest = rawL.slice(pfx.length);
@@ -15586,38 +15513,76 @@ function dedupCrossAndSortAllBoxes() {
       if (sectionMode === 'grammar') {
         const isGramH = pfx.trim().length > 0 && pfx.indexOf('│') === -1 &&
           /^\*{0,2}(?:CORE FORMULAS|USES & SIGNALS|TRANSFORMATION MATRIX|EXAM TRAPS|CONFUSIONS|NATURAL EXPRESSIONS)/i.test(rest.trim());
-        if (isGramH) {
-          cls += ' tree-gram-hdr';
-          rest = rest.replace(/\*\*/g, '').trim().toUpperCase();
-        } else {
-          rest = formatGrammarFormulaLineV79(rest);
-        }
+        if (isGramH) { cls += ' tree-gram-hdr'; rest = rest.replace(/\*\*/g, '').trim().toUpperCase(); }
+        else rest = formatGrammarFormulaLineV79(rest);
       } else if (sectionMode === 'wf') {
         const isWfR = /^[├└]──\s*\*{0,2}[A-Z][A-Z\s'-]{1,26}\*?\*{0,2}$/.test(t);
         if (isWfR) { cls += ' tree-root'; rest = rest.replace(/\*\*/g, '').toUpperCase(); }
         else rest = rest.replace(/^([a-zA-Z][a-zA-Z'-]{1,28})(\s*\((?:n|v|adj|adv|n\/v|v\/n|c|u)\))/i, (f, w, pos) => w.toUpperCase() + pos);
-      } else if (sectionMode === 'phonetics' && /SOUND\s+GROUP/i.test(rest)) {
+      } else if (sectionMode === 'phonetics' && (/SOUND\s+GROUP/i.test(rest) || (pfx.indexOf('│') === -1 && /RULE\s*\d+/i.test(rest)))) {
         cls += ' tree-root';
       }
-      curRuled.push('<div class="' + cls + '"><span class="tree-glyph">' + escCurHtml(pfx) + '</span>' + htmlInlineRichIpaSafeV710(rest) + '</div>');
-    });
-    flushRuled();
-    return chunks.join('');
+      return { html: '<div class="' + cls + '"><span class="tree-glyph">' + escCurHtml(pfx) + '</span>' + htmlInlineRichIpaSafeV710(rest) + '</div>', isRoot: cls.includes('tree-root') || cls.includes('tree-gram-hdr') };
+    };
+
+    for (let i = 0; i < cleaned.length; i++) {
+      const rawL = cleaned[i];
+      const t = rawL.trim();
+      if (/^\*{0,2}PHONETICS(?:\/PRONUNCIATION|\s+MASTER[^\n]*)\*{0,2}$/i.test(t)) {
+        flushCard();
+        blocks.push('<div class="nb-subhead">' + escCurHtml(t.replace(/\*\*/g, '').toUpperCase()) + '</div>');
+        continue;
+      }
+      if (/^(?:I|II|III)\.\s*(?:WORD FORM|PREPOSITIONS|PREP|VOCABULARY)/i.test(t)) {
+        flushCard();
+        blocks.push('<div class="nb-sec-title center">' + escCurHtml(t.replace(/\*\*/g, '').toUpperCase()) + '</div>');
+        continue;
+      }
+      if (/^#{1,4}\s+/.test(t) || /^NGỮ PHÁP TRỌNG TÂM\s*:/i.test(t)) {
+        const prevT = i > 0 ? cleaned[i - 1].trim().replace(/^#{1,4}\s+/, '').replace(/\*\*/g, '').toUpperCase() : '';
+        const curH = t.replace(/^#{1,4}\s+/, '').replace(/\*\*/g, '').toUpperCase();
+        if (!(/^NGỮ PHÁP TRỌNG TÂM/.test(curH) && /^NGỮ PHÁP TRỌNG TÂM/.test(prevT))) {
+          flushCard();
+          blocks.push('<div class="nb-sec-title">' + escCurHtml(curH) + '</div>');
+        }
+        continue;
+      }
+      if (/^\*{0,2}\[(?:CHỦ ĐỀ|THEME|IN|TO|AT|ON|OF|FOR|FROM|WITH|BY|ABOUT|INTO|OUT|UP|DOWN|OFF|OVER|AFTER|THROUGH|PHRASAL VERBS)[^\]]*\]\*{0,2}$/i.test(t)) {
+        flushCard();
+        blocks.push('<div class="nb-pill-grp">' + escCurHtml(t.replace(/\*\*/g, '')) + '</div>');
+        continue;
+      }
+
+      const cur = formatOneTreeLine(rawL);
+      const grp = [cur.html];
+      while (i + 1 < cleaned.length) {
+        const nxtT = cleaned[i + 1].trim();
+        const isChildSub = /(?:^[│├└─\s]*S\s*:|^[│├└─\s]*Ví\s*dụ\s*:)/i.test(nxtT);
+        const isFirstChildAfterRoot = cur.isRoot && grp.length === 1 && !/^(?:\[|#|I|II|III|NGỮ PHÁP|PHONETICS)/i.test(nxtT);
+        if (isChildSub || isFirstChildAfterRoot) {
+          i++;
+          grp.push(formatOneTreeLine(cleaned[i]).html);
+        } else break;
+      }
+      cardItems.push('<div class="tree-item-grp">' + grp.join('') + '</div>');
+    }
+    flushCard();
+    return blocks.join('');
   }
 
-  function renderPdfStoryHtmlV710(storyText, useRuled) {
+  function renderPdfStoryHtmlV710(storyText) {
     const lines = String(storyText || '').split('\n');
     const out = [];
     let expectVn = false;
     let paraBuf = [];
     const flushParas = () => {
       if (!paraBuf.length) return;
-      out.push('<div class="story-zone' + (useRuled ? ' ruled-lines' : '') + '">' + paraBuf.join('') + '</div>');
+      out.push('<div class="nb-card story-card">' + paraBuf.join('') + '</div>');
       paraBuf = [];
     };
     lines.forEach(rawL => {
       const t = rawL.trim();
-      if (!t || /^---+$/.test(t) || /^(?:[-•*#━=\s]*)?GÓC GIẢI MÃ/i.test(t)) return;
+      if (!t || /^---+$/.test(t) || /^(?:[-•*#━=\s]*)?GÓC GIẢI MÃ/i.test(t) || /^===\s*/.test(t) || /^\s*\|[^|\n]+\|/.test(t)) return;
       if (/^(?:[#*\s]*)(?:AN\s+)?INTERESTING\s+STORY\s*[-—–:]/i.test(t)) {
         flushParas();
         let enT = t.replace(/^[#*\s]+|[#*\s]+$/g, '');
@@ -15629,7 +15594,8 @@ function dedupCrossAndSortAllBoxes() {
       if (expectVn) {
         expectVn = false;
         if (t.length < 110 && !/^[-•*]/.test(t)) {
-          out.push('<div class="story-vn-sub">' + escCurHtml(t.replace(/^[#*\s]+|[#*\s]+$/g, '').toUpperCase()) + '</div>');
+          const cleanVn = t.replace(/^[#*\s\[]+|[\]#*\s]+$/g, '').toUpperCase();
+          out.push('<div class="story-vn-sub">' + escCurHtml(cleanVn) + '</div>');
           return;
         }
       }
@@ -15647,14 +15613,15 @@ function dedupCrossAndSortAllBoxes() {
     return out.join('');
   }
 
-  function renderPdfRichSectionHtmlV710(rawText, isMcq, treeMode, useRuled) {
+  function renderPdfRichSectionHtmlV710(rawText, isMcq, treeMode) {
     const lines = String(rawText || '').split('\n');
     const out = [];
     let i = 0, inCode = false;
     let textBuf = [];
+    let lastHeadingUpper = '';
     const flushText = () => {
       if (!textBuf.length) return;
-      out.push('<div class="qbank-zone' + (useRuled ? ' ruled-lines' : '') + '">' + textBuf.join('') + '</div>');
+      out.push('<div class="nb-card qbank-card">' + textBuf.join('') + '</div>');
       textBuf = [];
     };
     while (i < lines.length) {
@@ -15668,21 +15635,44 @@ function dedupCrossAndSortAllBoxes() {
         out.push(renderPdfTableHtmlV710(tbl, isMcq || tbl[0].toLowerCase().includes('| a | b | c | d |')));
         continue;
       }
-      if (inCode || /[├└│]/.test(rawL) || /^\|--/.test(t)) {
+      if (inCode || /[├└│]/.test(rawL) || /^\|--/.test(t) || /^PHONETICS(?:\/PRONUNCIATION|\s+MASTER)/i.test(t)) {
         flushText();
         const treeLines = [];
-        while (i < lines.length && !/^```/.test(lines[i].trim()) && (inCode || /[├└│]/.test(lines[i]) || /^\|--/.test(lines[i].trim()) || /^PHONETICS\/PRONUNCIATION|^NGỮ PHÁP TRỌNG TÂM/i.test(lines[i].trim()))) {
+        while (i < lines.length && !/^```/.test(lines[i].trim()) && (inCode || /[├└│]/.test(lines[i]) || /^\|--/.test(lines[i].trim()) || /^PHONETICS(?:\/PRONUNCIATION|\s+MASTER)|^NGỮ PHÁP TRỌNG TÂM|^RULE\s*\d+/i.test(lines[i].trim()))) {
           treeLines.push(lines[i]); i++;
         }
-        out.push(renderPdfTreeHtmlV710(treeLines.join('\n'), treeMode || 'other', useRuled));
+        const filteredTree = treeLines.filter((tl, ti) => !(ti === 0 && /^NGỮ PHÁP TRỌNG TÂM/.test(tl.trim().replace(/\*\*/g, '').toUpperCase()) && /^NGỮ PHÁP TRỌNG TÂM/.test(lastHeadingUpper)));
+        out.push(renderPdfTreeHtmlV710(filteredTree.join('\n'), treeMode || 'other'));
         continue;
       }
-      if (/^#{1,4}\s+/.test(t) || /^PHÁT ÂM SELF-CHECK$/i.test(t)) {
-        flushText();
-        out.push('<div class="nb-sec-title">' + escCurHtml(t.replace(/^#{1,4}\s+/, '').replace(/\*\*/g, '').toUpperCase()) + '</div>');
-      } else {
-        textBuf.push('<div class="q-line">' + htmlInlineRichIpaSafeV710(t) + '</div>');
+      if (/^#{1,4}\s+/.test(t) || /^PHÁT ÂM SELF-CHECK$/i.test(t) || /^NGỮ PHÁP TRỌNG TÂM\s*:/i.test(t)) {
+        const cleanH = t.replace(/^#{1,4}\s+/, '').replace(/\*\*/g, '').toUpperCase();
+        if (!(/^NGỮ PHÁP TRỌNG TÂM/.test(cleanH) && /^NGỮ PHÁP TRỌNG TÂM/.test(lastHeadingUpper))) {
+          flushText();
+          out.push('<div class="nb-sec-title">' + escCurHtml(cleanH) + '</div>');
+          lastHeadingUpper = cleanH;
+        }
+        i++; continue;
       }
+      if (/^(?:\*{0,2})?(?:Phần\s*\d|Q\d+\s*[–-]\s*Q\d+)/i.test(t)) {
+        textBuf.push('<div class="q-subpart">' + escCurHtml(t.replace(/\*\*/g, '')) + '</div>');
+        i++; continue;
+      }
+      const isQNum = treeMode === 'grammar' && /^\d{1,2}\.\s+.+\([A-Z\s'-]{1,22}\)\.?$/.test(t);
+      if (isQNum) {
+        let ansHtml = '';
+        let peek = i + 1;
+        while (peek < lines.length && !lines[peek].trim()) peek++;
+        if (peek < lines.length && /^(?:->|→)/.test(lines[peek].trim())) {
+          ansHtml = '<div class="q-ans-line">' + htmlInlineRichIpaSafeV710(lines[peek].trim().replace(/^->/, '→')) + '</div>';
+          i = peek;
+        } else {
+          ansHtml = '<div class="q-ans-line q-auto-write">→ <span class="q-dots"></span></div>';
+        }
+        textBuf.push('<div class="q-item-grp"><div class="q-line">' + htmlInlineRichIpaSafeV710(t) + '</div>' + ansHtml + '</div>');
+        i++; continue;
+      }
+      textBuf.push('<div class="q-line">' + htmlInlineRichIpaSafeV710(t) + '</div>');
       i++;
     }
     flushText();
@@ -15702,7 +15692,7 @@ function dedupCrossAndSortAllBoxes() {
     const imgs = await loadJobImagesFromIdbV78(myJobKey);
     const hdrLeft = getHeaderLeftForJobV78(myJobKey);
     const unitTitle20 = (document.getElementById('s5UnitTitleInput')?.value || getExactUnitPage1TitleV79(myJobKey)).trim().toUpperCase();
-    const useRuled = cfg.ruledParagraphs;
+    const isStd = cfg.pattern === 'standard';
 
     const prepImgUrl = async (slotKey, rotLeft) => {
       const it = imgs[slotKey];
@@ -15724,150 +15714,195 @@ function dedupCrossAndSortAllBoxes() {
     const gramClean  = isStu ? sanitizeStudentPrintTextV78(7, pData[7])   : sanitizeTeacherPrintTextV78(7, pData[7]);
     const parts7     = gramClean ? splitGrammarTheoryAnd50QV78(gramClean) : { theory: '', qbank: '' };
 
-    const sectionsHtml = [];
-    // Trang 1: Tiêu đề Unit 20pt + 1 dòng thoáng + Hình Story xoay trái ↺-90°
-    sectionsHtml.push(
-      '<section class="nb-flow-block p1-block">' +
-        '<div class="unit-title-20">' + escCurHtml(unitTitle20) + '</div>' +
-        '<div style="height:12px;"></div>' +
-        (imgStory ? '<div class="img-full-a4"><img src="' + imgStory + '"></div>' : '') +
-      '</section>'
+    const tbodies = [];
+    const pushTbody = (innerHtml, breakBefore) => {
+      if (!innerHtml || !innerHtml.trim()) return;
+      tbodies.push('<tbody class="' + (breakBefore && tbodies.length ? 'pb-sec' : '') + '"><tr><td class="page-cell">' + innerHtml + '</td></tr></tbody>');
+    };
+
+    pushTbody(
+      '<div class="unit-title-20">' + escCurHtml(unitTitle20) + '</div>' +
+      '<div style="height:8px;"></div>' +
+      (imgStory ? '<div class="img-full-a4"><img src="' + imgStory + '"></div>' : ''),
+      false
     );
-    if (storyClean) sectionsHtml.push('<section class="nb-flow-block page-break-before">' + renderPdfStoryHtmlV710(storyClean, useRuled) + '</section>');
-    if (imgWf)      sectionsHtml.push('<section class="nb-flow-block page-break-before"><div class="img-full-a4 tall"><img src="' + imgWf + '"></div></section>');
-    if (imgPrep)    sectionsHtml.push('<section class="nb-flow-block page-break-before"><div class="img-full-a4 tall"><img src="' + imgPrep + '"></div></section>');
-    if (imgVoc)     sectionsHtml.push('<section class="nb-flow-block page-break-before"><div class="img-full-a4 tall"><img src="' + imgVoc + '"></div></section>');
+    if (storyClean) pushTbody(renderPdfStoryHtmlV710(storyClean), Boolean(imgStory));
+    if (imgWf)      pushTbody('<div class="img-full-a4 tall"><img src="' + imgWf + '"></div>', true);
+    if (imgPrep)    pushTbody('<div class="img-full-a4 tall"><img src="' + imgPrep + '"></div>', true);
+    if (imgVoc)     pushTbody('<div class="img-full-a4 tall"><img src="' + imgVoc + '"></div>', true);
     if (imgPhon || phonClean || p9Clean) {
-      sectionsHtml.push(
-        '<section class="nb-flow-block page-break-before">' +
-          (imgPhon ? '<div class="img-half-a4"><img src="' + imgPhon + '"></div>' : '') +
-          (phonClean ? renderPdfRichSectionHtmlV710(phonClean, true, 'phonetics', false) : '') +
-          (p9Clean ? ('<div style="height:16px;"></div>' + renderPdfRichSectionHtmlV710(p9Clean, true, 'phonetics', false)) : '') +
-        '</section>'
+      pushTbody(
+        (imgPhon ? '<div class="img-half-a4"><img src="' + imgPhon + '"></div>' : '') +
+        (phonClean ? renderPdfRichSectionHtmlV710(phonClean, true, 'phonetics') : '') +
+        (p9Clean ? ('<div style="height:10px;"></div>' + renderPdfRichSectionHtmlV710(p9Clean, true, 'phonetics')) : ''),
+        true
       );
     }
     if (trees.wf || trees.prep || trees.vocab) {
-      sectionsHtml.push(
-        '<section class="nb-flow-block page-break-before">' +
-          (trees.wf ? renderPdfTreeHtmlV710(trees.wf, 'wf', useRuled) : '') +
-          (trees.prep ? renderPdfTreeHtmlV710(trees.prep, 'prep', useRuled) : '') +
-          (trees.vocab ? renderPdfTreeHtmlV710(trees.vocab, 'vocab', useRuled) : '') +
-        '</section>'
+      pushTbody(
+        (trees.wf ? renderPdfTreeHtmlV710(trees.wf, 'wf') : '') +
+        (trees.prep ? renderPdfTreeHtmlV710(trees.prep, 'prep') : '') +
+        (trees.vocab ? renderPdfTreeHtmlV710(trees.vocab, 'vocab') : ''),
+        true
       );
     }
-    if (imgGram) sectionsHtml.push('<section class="nb-flow-block page-break-before"><div class="img-full-a4 tall"><img src="' + imgGram + '"></div></section>');
+    if (imgGram) pushTbody('<div class="img-full-a4 tall"><img src="' + imgGram + '"></div>', true);
     if (parts7.theory || parts7.qbank) {
-      sectionsHtml.push(
-        '<section class="nb-flow-block page-break-before">' +
-          (parts7.theory ? renderPdfRichSectionHtmlV710(parts7.theory, false, 'grammar', useRuled) : '') +
-          (parts7.qbank ? ('<div style="height:16px;"></div>' + renderPdfRichSectionHtmlV710(parts7.qbank, false, 'grammar', useRuled)) : '') +
-          (cfg.pattern === 'cornell_bw'
-            ? '<div class="cornell-sum-box"><div class="cornell-sum-title">✓ GHI CHÚ / TÓM TẮT CỦA HỌC SINH</div><div class="ruled-lines"><div class="q-line">&nbsp;</div><div class="q-line">&nbsp;</div><div class="q-line">&nbsp;</div></div></div>'
-            : '') +
-        '</section>'
+      pushTbody(
+        (parts7.theory ? renderPdfRichSectionHtmlV710(parts7.theory, false, 'grammar') : '') +
+        (parts7.qbank ? ('<div style="height:10px;"></div>' + renderPdfRichSectionHtmlV710(parts7.qbank, false, 'grammar')) : '') +
+        (cfg.pattern === 'cornell_bw'
+          ? '<div class="nb-card cornell-sum-box"><div class="cornell-sum-title">✓ GHI CHÚ / TÓM TẮT CỦA HỌC SINH (CORNELL)</div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div></div>'
+          : ''),
+        true
       );
     }
 
-    // Dựng SVG Gáy Lò Xo sắc nét cố định trên mọi trang in (fixed left strip)
     const spiralSvgData = encodeURIComponent(
-      '<svg xmlns="http://www.w3.org/2000/svg" width="38" height="44" viewBox="0 0 38 44">' +
-        '<rect x="0" y="0" width="38" height="44" fill="#ffffff"/>' +
-        '<line x1="36.5" y1="0" x2="36.5" y2="44" stroke="#000000" stroke-width="1.6"/>' +
-        '<circle cx="24" cy="22" r="5" fill="#000000"/>' +
-        '<circle cx="24" cy="22" r="3" fill="#ffffff"/>' +
-        '<line x1="2" y1="19.5" x2="23" y2="19.5" stroke="#000000" stroke-width="2.6" stroke-linecap="round"/>' +
-        '<line x1="2" y1="24.5" x2="23" y2="24.5" stroke="#000000" stroke-width="2.6" stroke-linecap="round"/>' +
+      '<svg xmlns="http://www.w3.org/2000/svg" width="38" height="42" viewBox="0 0 38 42">' +
+        '<rect x="0" y="0" width="38" height="42" fill="#ffffff"/>' +
+        '<line x1="36.5" y1="0" x2="36.5" y2="42" stroke="#000000" stroke-width="1.6"/>' +
+        '<circle cx="24" cy="21" r="4.8" fill="#000000"/>' +
+        '<circle cx="24" cy="21" r="2.8" fill="#ffffff"/>' +
+        '<line x1="2" y1="18.6" x2="23" y2="18.6" stroke="#000000" stroke-width="2.5" stroke-linecap="round"/>' +
+        '<line x1="2" y1="23.4" x2="23" y2="23.4" stroke="#000000" stroke-width="2.5" stroke-linecap="round"/>' +
       '</svg>'
     );
 
-    const patBgCssMap = {
+    const paperBgMap = {
       standard:      'background:#ffffff;',
-      spiral_lined:  'background:#ffffff;',
+      spiral_lined:  'background-color:#ffffff;background-image:repeating-linear-gradient(to bottom,transparent 0 25px,#cbd5e1 25px 26px);',
       spiral_dot:    'background-color:#ffffff;background-image:radial-gradient(#64748b 0.95px,transparent 0.95px);background-size:18px 18px;',
       spiral_grid:   'background-color:#ffffff;background-image:linear-gradient(to right,#cbd5e1 0.8px,transparent 0.8px),linear-gradient(to bottom,#cbd5e1 0.8px,transparent 0.8px);background-size:18px 18px;',
-      cornell_bw:    'background-color:#ffffff;background-image:linear-gradient(90deg,transparent 0 26px,#475569 26px 27px,transparent 27px);',
+      cornell_bw:    'background-color:#ffffff;background-image:repeating-linear-gradient(to bottom,transparent 0 25px,#cbd5e1 25px 26px);',
       manga_cards:   'background:#ffffff;',
-      vintage_lined: 'background:#ffffff;'
+      vintage_lined: 'background-color:#ffffff;background-image:repeating-linear-gradient(to bottom,transparent 0 25px,#cbd5e1 25px 26px);'
     };
 
+    const padLeftMm = cfg.hasSpiral ? '15mm' : '9mm';
+    const fileBaseName = '[' + myJobKey + ']_' + (isStu ? 'SO_TAY_HOC_SINH' : 'SO_TAY_GIAO_VIEN');
     const fullHtml = '<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8">' +
-      '<title>' + escCurHtml('[' + myJobKey + ']_' + (isStu ? 'SO_TAY_HOC_SINH' : 'SO_TAY_GIAO_VIEN')) + '</title>' +
+      '<title>' + escCurHtml(fileBaseName) + '</title>' +
       '<link href="https://fonts.googleapis.com/css2?family=Mali:ital,wght@0,500;0,700;1,500&family=Patrick+Hand&display=swap" rel="stylesheet">' +
       '<style>' +
-        '@page { size: A4 portrait; margin: 13mm 9mm 12mm ' + (cfg.hasSpiral ? '14mm' : '9mm') + '; @bottom-center { content: counter(page); font-family: Arial, sans-serif; font-size: 10pt; font-weight: 700; color: #000; } }' +
+        '@page {' +
+          'size: A4 portrait;' +
+          'margin: 0mm 0mm 9mm 0mm;' +
+          '@top-left { content: none; } @top-center { content: none; } @top-right { content: none; }' +
+          '@bottom-left { content: none; } @bottom-right { content: none; }' +
+          '@bottom-center { content: counter(page); font-family: Arial, sans-serif; font-size: 9.5pt; font-weight: 700; color: #000000; }' +
+        '}' +
         '* { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }' +
-        'body { margin: 0; padding: 0; font-family: ' + cfg.cssFont + '; font-size: ' + cfg.pdfSizePx + 'px; color: #000000; ' + (patBgCssMap[cfg.pattern] || 'background:#fff;') + ' }' +
-        '.print-toolbar { position: sticky; top: 0; z-index: 999; background: #0f172a; color: #fff; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-family: Arial, sans-serif; font-size: 13px; border-bottom: 2px solid #000; }' +
-        '.print-toolbar button { background: #ffffff; color: #000; border: 2px solid #000; padding: 6px 14px; border-radius: 8px; font-weight: 900; cursor: pointer; font-size: 12.5px; }' +
+        'body { margin: 0; padding: 0; background: #cbd5e1; font-family: ' + cfg.cssFont + '; font-size: ' + cfg.pdfSizePx + 'px; color: #000000; }' +
+        '.print-toolbar { position: sticky; top: 0; z-index: 999; background: #0f172a; color: #fff; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-family: Arial, sans-serif; font-size: 12.5px; border-bottom: 2px solid #000; }' +
+        '.print-toolbar button { background: #ffffff; color: #000; border: 2px solid #000; padding: 6px 13px; border-radius: 8px; font-weight: 900; cursor: pointer; font-size: 12px; }' +
         '.print-toolbar button.primary { background: #facc15; }' +
-        '.spiral-fixed { position: fixed; top: 0; left: 0; bottom: 0; width: 11mm; background: url("data:image/svg+xml,' + spiralSvgData + '") repeat-y left top; background-size: 10.5mm auto; z-index: 50; pointer-events: none; display: ' + (cfg.hasSpiral ? 'block' : 'none') + '; }' +
-        '.vintage-frame { position: fixed; inset: 4mm; border: 1.8px solid #000; outline: 0.7px solid #000; outline-offset: -3px; pointer-events: none; z-index: 40; display: ' + (cfg.pattern === 'vintage_lined' ? 'block' : 'none') + '; }' +
-        '.sheet-wrap { max-width: 192mm; margin: 14px auto; padding: 0 4px; position: relative; z-index: 10; }' +
-        '.running-hdr { display: flex; justify-content: space-between; font-family: ' + cfg.cssFont + '; font-size: 10.5pt; font-weight: 700; border-bottom: 1.8px solid #000; padding-bottom: 3px; margin-bottom: 8px; background: #fff; }' +
-        '.unit-title-20 { text-align: center; font-size: 20pt; font-weight: 900; letter-spacing: 0.3px; padding: 6px 12px; ' +
-          (cfg.pattern === 'standard' ? 'color:#000;' : 'background:#000;color:#fff;border-radius:10px;border:2px solid #000;') + ' }' +
-        '.nb-sec-title { font-size: 15pt; font-weight: 900; margin: 8px 0 6px; padding: 4px 10px; page-break-after: avoid; ' +
+        '.print-toolbar button.dl-btn { background: #38bdf8; }' +
+        '.print-tip { font-size: 11px; color: #fde047; margin-top: 2px; }' +
+        '.a4-paper { width: 210mm; min-height: 297mm; margin: 14px auto 30px; position: relative; ' + (paperBgMap[cfg.pattern] || 'background:#fff;') + ' box-shadow: 0 10px 30px rgba(15,23,42,0.28); border: 1.5px solid #000; }' +
+        '.spiral-strip { position: absolute; top: 0; left: 0; bottom: 0; width: 11mm; background: url("data:image/svg+xml,' + spiralSvgData + '") repeat-y left top; background-size: 10.5mm auto; z-index: 20; pointer-events: none; display: ' + (cfg.hasSpiral ? 'block' : 'none') + '; }' +
+        '.vintage-frame { position: absolute; left: 4mm; right: 4mm; top: 4mm; bottom: 2mm; border: 1.8px solid #000; outline: 0.7px solid #000; outline-offset: -3px; pointer-events: none; z-index: 15; display: ' + (cfg.pattern === 'vintage_lined' ? 'block' : 'none') + '; }' +
+        '.page-layout-tbl { width: 100%; border-collapse: collapse; table-layout: fixed; }' +
+        '.page-layout-tbl > thead { display: table-header-group; }' +
+        '.page-layout-tbl > tfoot { display: table-footer-group; }' +
+        '.page-hdr-cell { padding: 7mm 9mm 3mm ' + padLeftMm + '; border: none; }' +
+        '.page-ftr-cell { height: 5mm; padding: 0; border: none; }' +
+        '.page-cell { padding: 0 9mm 2mm ' + padLeftMm + '; border: none; vertical-align: top; }' +
+        'tbody.pb-sec { page-break-before: always; break-before: page; }' +
+        '.running-hdr { display: flex; justify-content: space-between; align-items: baseline; font-family: ' + cfg.cssFont + '; font-size: 10.5pt; font-weight: 700; border-bottom: 1.8px solid #000; padding: 0 2px 2px; background: #ffffff; }' +
+        '.unit-title-20 { text-align: center; font-size: 19.5pt; font-weight: 900; letter-spacing: 0.3px; padding: 5px 12px; ' +
+          (isStd ? 'color:#000;background:#fff;' : 'background:#000;color:#fff;border-radius:10px;border:2px solid #000;') + ' }' +
+        '.nb-sec-title { font-size: 14.5pt; font-weight: 900; margin: 7px 0 5px; padding: 4px 10px; page-break-after: avoid; break-after: avoid; ' +
           ((cfg.pattern === 'spiral_lined' || cfg.pattern === 'manga_cards' || cfg.pattern === 'cornell_bw')
             ? 'background:#000;color:#fff;border-radius:8px;display:block;'
-            : (cfg.pattern === 'standard' ? 'color:#000;border-bottom:2px solid #000;padding-left:0;' : 'background:#fff;color:#000;border:2px solid #000;border-radius:8px;box-shadow:3px 3px 0 #000;')) + ' }' +
+            : (isStd ? 'color:#000;border-bottom:2px solid #000;padding-left:0;background:#fff;' : 'background:#fff;color:#000;border:2px solid #000;border-radius:8px;box-shadow:3px 3px 0 #000;')) + ' }' +
         '.nb-sec-title.center { text-align: center; }' +
-        '.nb-subhead { font-size: 12pt; font-weight: 900; margin: 6px 0 3px; color: #000; }' +
-        '.nb-pill-grp { display: inline-block; font-size: 11pt; font-weight: 900; padding: 2px 10px; margin: 7px 0 3px; border: 1.8px solid #000; border-radius: 99px; background: #fff; color: #000; page-break-after: avoid; }' +
-        '.story-vn-sub { text-align: center; font-size: 11.5pt; font-weight: 700; font-style: italic; margin: 2px 0 8px; background: #fff; }' +
-        /* KHÓA CỨNG BASELINE GRID 24px — 100% CHỮ NGAY DÒNG THẲNG LỐI, KHÔNG BAO GIỜ CHƠI VƠI GIỮA CÁC DÒNG! */
-        '.ruled-lines { line-height: 24px !important; background-color: #ffffff; background-image: repeating-linear-gradient(to bottom, transparent 0px, transparent 23px, #94a3b8 23px, #94a3b8 24px); background-position: 0 0; background-size: 100% 24px; padding: 0 6px; border-radius: 6px; }' +
-        '.story-p { margin: 0 0 ' + (useRuled ? '24px' : '7px') + ' 0 !important; text-align: justify; line-height: ' + (useRuled ? '24px' : '1.45') + '; }' +
-        '.conf-card { margin: 6px 0 8px 10px; padding: 6px 10px; border: 1.6px solid #000; border-left: 5px solid #000; border-radius: 8px; background: #fff; font-style: italic; text-align: justify; line-height: 1.4; box-shadow: ' + (cfg.pattern === 'manga_cards' ? '3px 3px 0 #000' : 'none') + '; page-break-inside: avoid; }' +
-        '.tree-block { font-size: ' + (cfg.fontKey === 'patrick' ? '13.5px' : '12.5px') + '; ' + (cfg.pattern === 'manga_cards' ? 'border:2px solid #000;border-radius:10px;padding:8px 10px;background:#fff;box-shadow:3px 3px 0 #000;margin-bottom:8px;' : 'background:#fff;padding:2px 4px;') + ' }' +
-        '.tree-ln { line-height: ' + (useRuled ? '24px' : '1.36') + '; margin: 0; white-space: pre-wrap; }' +
-        '.tree-root { font-weight: 900; font-size: 11pt; ' + (useRuled ? 'margin-top:0;' : 'margin-top:5px;') + ' }' +
-        '.tree-gram-hdr { font-weight: 900; font-size: 11pt; ' + (useRuled ? 'margin-top:0;' : 'margin-top:6px;') + ' }' +
+        '.nb-subhead { font-size: 11.5pt; font-weight: 900; margin: 5px 0 4px; color: #000; background: #fff; display: inline-block; padding: 2px 8px; border: 1.5px solid #000; border-radius: 6px; page-break-after: avoid; break-after: avoid; }' +
+        '.nb-pill-grp { display: inline-block; font-size: 10.5pt; font-weight: 900; padding: 2px 10px; margin: 6px 0 3px; border: 1.8px solid #000; border-radius: 99px; background: #fff; color: #000; page-break-after: avoid; break-after: avoid; }' +
+        '.story-vn-sub { text-align: center; font-size: 11.5pt; font-weight: 700; font-style: italic; margin: 2px 0 7px; background: #fff; display: block; padding: 2px 6px; border-radius: 6px; page-break-after: avoid; break-after: avoid; }' +
+        '.nb-card { background: #ffffff; ' +
+          (isStd
+            ? 'padding: 2px 0; margin-bottom: 5px;'
+            : ('border: 1.8px solid #000; border-radius: 10px; padding: 8px 11px; margin-bottom: 7px;' + (cfg.pattern === 'manga_cards' ? ' box-shadow: 3px 3px 0 #000;' : ''))) + ' }' +
+        '.story-p { margin: 0 0 7px 0; text-align: justify; line-height: 1.46; }' +
+        '.story-p:last-child { margin-bottom: 0; }' +
+        '.conf-card { margin: 5px 0 7px 0; padding: 6px 10px; border: 1.6px solid #000; border-left: 5px solid #000; border-radius: 9px; background: #ffffff; font-style: italic; text-align: justify; line-height: 1.4; ' + (cfg.pattern === 'manga_cards' ? 'box-shadow: 3px 3px 0 #000;' : '') + ' page-break-inside: avoid; break-inside: avoid; }' +
+        '.tree-card { font-size: ' + (cfg.fontKey === 'patrick' ? '13.5px' : '12.5px') + '; }' +
+        '.tree-item-grp { page-break-inside: avoid; break-inside: avoid; margin-bottom: 2px; }' +
+        '.tree-ln { line-height: 1.36; margin: 0; white-space: pre-wrap; word-break: break-word; }' +
+        '.tree-root { font-weight: 900; font-size: 11pt; margin-top: 4px; }' +
+        '.tree-gram-hdr { font-weight: 900; font-size: 11pt; margin-top: 5px; }' +
         '.tree-glyph { font-family: Consolas, monospace; color: #000; }' +
-        '.q-line { line-height: ' + (useRuled ? '24px' : '1.42') + '; margin: 0; }' +
-        '.ipa-safe { font-family: Arial, "Segoe UI", sans-serif !important; font-size: 0.9em; }' +
-        '.nb-table-wrap { background: #fff; border: 2px solid #000; border-radius: 10px; overflow: hidden; margin: 6px 0; box-shadow: ' + (cfg.pattern === 'manga_cards' ? '3px 3px 0 #000' : 'none') + '; }' +
-        '.nb-tbl { width: 100%; border-collapse: collapse; font-size: 10.5pt; background: #fff; }' +
-        '.nb-tbl th { background: #000; color: #fff; font-weight: 900; padding: 5px 6px; border: 1px solid #000; text-align: left; }' +
-        '.nb-tbl td { padding: 3.5px 6px; border: 1px solid #64748b; background: #fff; color: #000; }' +
-        '.nb-tbl td.q-col { font-weight: 900; text-align: center; width: 44px; }' +
-        '.nb-tbl.nb-mcq { font-family: Arial, sans-serif; }' +
-        '.img-full-a4 { text-align: center; background: #fff; }' +
-        '.img-full-a4 img { max-width: 100%; max-height: 232mm; object-fit: contain; }' +
-        '.img-full-a4.tall img { max-height: 258mm; }' +
-        '.img-half-a4 { text-align: center; margin-bottom: 6px; background: #fff; }' +
-        '.img-half-a4 img { max-width: 100%; max-height: 122mm; object-fit: contain; }' +
-        '.cornell-sum-box { margin-top: 12px; border: 2px solid #000; border-radius: 10px; padding: 8px 10px; background: #fff; page-break-inside: avoid; }' +
+        '.q-subpart { font-weight: 900; font-size: 11.5pt; margin: 7px 0 4px; padding-bottom: 2px; border-bottom: 1.5px solid #000; page-break-after: avoid; break-after: avoid; }' +
+        '.q-subpart:first-child { margin-top: 0; }' +
+        '.q-item-grp { page-break-inside: avoid; break-inside: avoid; margin-bottom: 5px; }' +
+        '.q-line { line-height: 1.4; margin: 0; }' +
+        '.q-ans-line { line-height: 1.45; margin-top: 1px; color: #000; display: flex; align-items: baseline; gap: 4px; }' +
+        '.q-auto-write .q-dots { flex: 1; border-bottom: 1.2px dotted #334155; height: 14px; display: inline-block; }' +
+        '.ipa-safe { font-family: Arial, "Segoe UI", sans-serif !important; font-size: 0.88em; white-space: nowrap; }' +
+        '.ipa-pill { font-family: Arial, "Segoe UI", sans-serif !important; font-size: 0.88em; white-space: nowrap; }' +
+        '.nb-table-wrap { background: #fff; border: 2px solid #000; border-radius: 10px; overflow: hidden; margin: 5px 0; ' + (cfg.pattern === 'manga_cards' ? 'box-shadow: 3px 3px 0 #000;' : '') + ' }' +
+        '.nb-tbl { width: 100%; border-collapse: collapse; font-size: 10.5pt; background: #fff; table-layout: fixed; }' +
+        '.nb-tbl thead { display: table-header-group; }' +
+        '.nb-tbl tr { page-break-inside: avoid; break-inside: avoid; }' +
+        '.nb-tbl th { background: #000; color: #fff; font-weight: 900; padding: 4.5px 5px; border: 1px solid #000; text-align: left; }' +
+        '.nb-tbl td { padding: 3px 5px; border: 1px solid #64748b; background: #fff; color: #000; word-break: break-word; }' +
+        '.nb-tbl th.q-col, .nb-tbl td.q-col { font-weight: 900; text-align: center; width: 38px; }' +
+        '.nb-tbl.nb-mcq { font-family: Arial, sans-serif; font-size: 10pt; }' +
+        '.img-full-a4 { text-align: center; background: #fff; padding: 1px; border-radius: 6px; }' +
+        '.img-full-a4 img { max-width: 100%; max-height: 214mm; object-fit: contain; display: block; margin: 0 auto; }' +
+        '.img-full-a4.tall img { max-height: 238mm; }' +
+        '.img-half-a4 { text-align: center; margin-bottom: 5px; background: #fff; padding: 1px; border-radius: 6px; }' +
+        '.img-half-a4 img { max-width: 100%; max-height: 112mm; object-fit: contain; display: block; margin: 0 auto; }' +
         '.cornell-sum-title { font-weight: 900; font-size: 11pt; margin-bottom: 4px; }' +
-        '.page-break-before { page-break-before: always; break-before: page; }' +
-        '@media print { .print-toolbar { display: none !important; } .sheet-wrap { max-width: 100%; margin: 0; padding: 0; } body { margin: 0; } }' +
+        '.write-line { height: 24px; border-bottom: 1px solid #64748b; }' +
+        '@media print {' +
+          'html, body { width: 210mm; margin: 0 !important; padding: 0 !important; ' + (paperBgMap[cfg.pattern] || 'background:#fff;') + ' }' +
+          '.print-toolbar { display: none !important; }' +
+          '.a4-paper { width: 100% !important; min-height: auto !important; margin: 0 !important; box-shadow: none !important; border: none !important; background: transparent !important; }' +
+          '.spiral-strip { position: fixed !important; left: 0 !important; top: 0 !important; bottom: 0 !important; width: 11mm !important; }' +
+          '.vintage-frame { position: fixed !important; left: 4mm !important; right: 4mm !important; top: 4mm !important; bottom: 1mm !important; }' +
+        '}' +
       '</style></head><body>' +
       '<div class="print-toolbar">' +
-        '<div>📓 <strong>SỔ TAY B&amp;W (' + escCurHtml(cfg.patternName) + ' • ' + escCurHtml(cfg.docxFont) + ')</strong> — ' + escCurHtml(myJobKey) + ' (' + (isStu ? 'Bản Học Sinh' : 'Bản Giáo Viên') + ')</div>' +
-        '<div style="display:flex;gap:8px;">' +
-          '<button class="primary" onclick="window.print()">🖨️ IN / LƯU PDF A4 NGAY (Ctrl+P)</button>' +
-          '<button onclick="window.close()">✖ Đóng</button>' +
+        '<div>' +
+          '<div>📓 <strong>SỔ TAY B&amp;W (' + escCurHtml(cfg.patternName) + ' • ' + escCurHtml(cfg.docxFont) + ')</strong> — ' + escCurHtml(myJobKey) + ' (' + (isStu ? 'Bản Học Sinh' : 'Bản Giáo Viên') + ')</div>' +
+          '<div class="print-tip">💡 Khi Lưu PDF: Chọn Khổ giấy <b>A4</b> • Bỏ tích <b>Đầu trang và chân trang (Headers &amp; footers)</b> • Tích <b>Đồ họa nền (Background graphics)</b></div>' +
+        '</div>' +
+        '<div style="display:flex;gap:8px;align-items:center;">' +
+          '<button type="button" class="primary" id="btnTriggerPrint">🖨️ IN / LƯU PDF A4 NGAY (Ctrl+P)</button>' +
+          '<button type="button" class="dl-btn" id="btnDownloadHtml">⬇️ Tải File Mở In</button>' +
+          '<button type="button" onclick="window.close()">✖ Đóng</button>' +
         '</div>' +
       '</div>' +
-      '<div class="spiral-fixed"></div>' +
-      '<div class="vintage-frame"></div>' +
-      '<div class="sheet-wrap">' +
-        '<div class="running-hdr"><span>' + escCurHtml(hdrLeft) + '</span><span>Website/ Youtube: BaiGiaiDenRoi.com</span></div>' +
-        sectionsHtml.join('\n') +
+      '<div class="a4-paper">' +
+        '<div class="spiral-strip"></div>' +
+        '<div class="vintage-frame"></div>' +
+        '<table class="page-layout-tbl">' +
+          '<thead><tr><td class="page-hdr-cell"><div class="running-hdr"><span>' + escCurHtml(hdrLeft) + '</span><span>Website/ Youtube: BaiGiaiDenRoi.com</span></div></td></tr></thead>' +
+          '<tfoot><tr><td class="page-ftr-cell"></td></tr></tfoot>' +
+          tbodies.join('\n') +
+        '</table>' +
       '</div>' +
-      '<script>window.addEventListener("load", () => { if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { setTimeout(() => window.print(), 350); }); });<\/script>' +
+      '<script>' +
+        'document.getElementById("btnTriggerPrint").addEventListener("click", function() { window.focus(); window.print(); });' +
+        'document.getElementById("btnDownloadHtml").addEventListener("click", function() {' +
+          'var b = new Blob(["<!DOCTYPE html>" + document.documentElement.outerHTML], { type: "text/html;charset=utf-8" });' +
+          'var u = URL.createObjectURL(b); var a = document.createElement("a"); a.href = u; a.download = ' + JSON.stringify(fileBaseName + '.html') + ';' +
+          'document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); }, 5000);' +
+        '});' +
+      '<\/script>' +
       '</body></html>';
 
-    const win = window.open('', '_blank');
+    const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+    const blobUrl = URL.createObjectURL(blob);
+    const win = window.open(blobUrl, '_blank');
     if (!win) {
-      // Dự phòng nếu trình duyệt chặn popup -> tải về file .HTML tự mở in!
-      const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
-      triggerLocalDownloadV78(blob, '[' + myJobKey + ']_SO_TAY_BW_' + (isStu ? 'HS' : 'GV') + '.html');
-      return showToast('📄 Trình duyệt chặn popup — đã tải file Sổ Tay HTML về máy, mở lên bấm Ctrl+P để Lưu PDF!', 'warn');
+      triggerLocalDownloadV78(blob, fileBaseName + '.html');
+      return showToast('📄 Trình duyệt chặn popup — đã tải file Sổ Tay về máy, mở lên bấm Ctrl+P để Lưu PDF!', 'warn');
     }
-    win.document.open();
-    win.document.write(fullHtml);
-    win.document.close();
-    showToast('📓 Đã mở Sổ Tay PDF B&W (' + cfg.patternName + ') — chọn "Save as PDF" hoặc máy in Đen-Trắng!', 'success');
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 300000);
+    showToast('📓 Đã mở Sổ Tay PDF B&W (' + cfg.patternName + ') — bấm nút vàng 🖨️ IN / LƯU PDF A4 NGAY!', 'success');
   }
   // =========================================================================================
   // 17. V7.8.0 PHASE 4 — KẾT NỐI 1-CLICK GOOGLE SHEET TraBaiVOCAB_Bank THEO TỪNG KHỐI LỚP

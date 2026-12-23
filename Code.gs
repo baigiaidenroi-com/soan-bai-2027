@@ -1,5 +1,5 @@
 // =========================================================================================
-// ELT STUDIO 2027 V7.9.1 MASTER — Code.gs (100% ZERO-NLM • PHASE 3 OOXML DOCX + PHASE 4 SHEETS)
+// ELT STUDIO 2027 V7.11.0 FLAWLESS NOTEBOOK — Code.gs (100% ZERO-NLM • PHASE 3 OOXML DOCX + PHASE 4 SHEETS)
 // - GĐ1: 3-Tier Storage (Cache / Properties<1KB / Drive+Sheets) + Auto-Discovery AI Key Hub
 // - GĐ2: Nạp 7 Nguồn + Hybrid OCR 3 Tầng + Checkpoint từng mẻ + Auto-Load Cumulative Memory
 // - GĐ3: Bóc 3 Danh Sách Trực Tiếp bằng Dàn API Keys (100% Zero-NLM, đã xóa sạch Lease-Lock)
@@ -8,7 +8,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "7.9.1",
+  VERSION: "7.11.0",
   DEFAULT_ROOT_FOLDER_ID: "1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
@@ -3618,6 +3618,8 @@ function sanitizeStage5TextG2_(partNum, rawText) {
     }).join("\n");
     t = t.replace(/^(AN\s+INTERESTING\s+STORY\s*-\s*)\[([^\]]+)\]$/im, "$1$2");
     t = t.replace(/([A-Z0-9])\*(?=\s*\()/g, "$1");
+    t = t.replace(/\[([A-Z][A-Z0-9\s'-]{1,42})\](?=\s*\()/g, "$1");
+    t = t.replace(/(?:\n|^)===\s*(?:TỪ VỰNG MỤC TIÊU|KHO TRUYỆN CŨ|PART\s*[123]\b|NGUỒN\s)[^\n]*[\s\S]*$/i, "");
     t = t.replace(/([^\s(\[])([A-Z]{2,})/g, function(m, prev, word) {
       return /[\u2600-\u27BF\uD83C-\uDBFF\uDC00-\uDFFF]/.test(prev) ? (prev + " " + word) : m;
     });

@@ -1,5 +1,5 @@
 // =========================================================================================
-// ELT STUDIO 2027 V7.19.0 PRECISION GRAMMAR — Code.gs (100% ZERO-NLM • PHASE 3 OOXML DOCX + PHASE 4 SHEETS)
+// ELT STUDIO 2027 V7.20.0 MASTER STUDIO — Code.gs (100% ZERO-NLM • PHASE 3 OOXML DOCX + PHASE 4 SHEETS)
 // - GĐ1: 3-Tier Storage (Cache / Properties<1KB / Drive+Sheets) + Auto-Discovery AI Key Hub
 // - GĐ2: Nạp 7 Nguồn + Hybrid OCR 3 Tầng + Checkpoint từng mẻ + Auto-Load Cumulative Memory
 // - GĐ3: Bóc 3 Danh Sách Trực Tiếp bằng Dàn API Keys (100% Zero-NLM, đã xóa sạch Lease-Lock)
@@ -8,7 +8,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "7.19.0",
+  VERSION: "7.20.0",
   DEFAULT_ROOT_FOLDER_ID: "1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
@@ -2950,7 +2950,7 @@ function handleUpgradeVocabCollocations_(payload) {
     "3. CẤM TRÙNG 100%: TUYỆT ĐỐI KHÔNG lặp bất kỳ từ nào trong DONE_VOCAB hoặc danh sách Word Form / Prep đã chọn.\n" +
     "4. Bù thêm các collocation sát ngữ cảnh Unit (từ trích đoạn OCR bên dưới) để đạt đủ 46–50 mục cân bằng (Danh/Cụm danh từ ~45%, Tính từ ~25%, Cụm động từ/hành động ~30%). Sắp xếp ABC trong từng Chủ đề.\n" +
     "5. Định dạng chuẩn (KHÔNG lời chào, KHÔNG câu hỏi kết):\n" +
-    "CHỦ ĐỀ 1: [TÊN CHỦ ĐỀ]\n" +
+    "THEME 1: [ENGLISH THEME NAME IN ALL CAPS]\n" +
     "1. FAMILY REUNION* (n) /ˈfæməli riːˈjuːniən/ — cuộc sum họp gia đình\n" +
     "   - Đồng nghĩa: family gathering, get-together\n" +
     "   - Trái nghĩa: \n" +
@@ -2991,14 +2991,14 @@ function handleFixSingleCurationBox_(payload) {
       "     - Phát sinh: deriv1 (pos), deriv2 (pos)...\n" +
       "     - Đồng nghĩa: syn1, syn2\n" +
       "     - Trái nghĩa: ant1, ant2 (để trống nếu không có)\n" +
-      "     - Ví dụ: Complete simple A1-A2 sentence (10-15 words, explicit Subject + Verb) with ROOT_WORD*. [Dịch tiếng Việt]\n" +
+      "     - Ví dụ: Complete simple A1-A2 sentence (8-12 simple A1-A2 words (fun/interesting/informative), explicit Subject + Verb) with ROOT_WORD*. [Dịch tiếng Việt]\n" +
       "- BẮT BUỘC ghi `[C]`/`[U]`/`[C/U]` LIỀN TRÊN CÙNG 1 DÒNG với nghĩa tiếng Việt (VD: `POPULARITY* (n) /ˌpɒpjuˈlærəti/ — [U] sự phổ biến, sự được ưa chuộng`).\n" +
       "- Phát sinh: BẮT BUỘC điền ĐẦY ĐỦ tất cả dạng từ CÙNG GỐC HÌNH THÁI phổ biến (N, V, ADJ, ADV + trái nghĩa tiền tố un-/in-/im-/dis-... nếu thông dụng). TUYỆT ĐỐI KHÔNG đưa từ đồng nghĩa khác gốc vào dòng Phát sinh; KHÔNG gắn dấu `*` cho từ phát sinh.\n" +
       "- Sắp xếp toàn bộ theo thứ tự ABC và đánh số lại sạch `1., 2., 3...`.";
   } else if (boxType === "voc") {
     specificRules =
       "LOẠI KHUNG: **2️⃣ VOCABULARY (TỪ VỰNG CHỦ ĐỀ)**.\n" +
-      "- Giữ nguyên cấu trúc 3 CHỦ ĐỀ (`CHỦ ĐỀ 1:`, `CHỦ ĐỀ 2:`, `CHỦ ĐỀ 3:`). Từ khóa viết IN HOA (giữ nguyên `*` nếu là MUST).\n" +
+      "- Giữ nguyên cấu trúc 3 CHỦ ĐỀ (`THEME 1: [ENGLISH]`, `THEME 2: [ENGLISH]`, `THEME 3: [ENGLISH]` — 100% PURE ENGLISH, ZERO VIETNAMESE!). Từ khóa viết IN HOA (giữ nguyên `*` nếu là MUST).\n" +
       "- MỌI mục BẮT BUỘC đủ 4 dòng hoàn chỉnh (CẤM để mục cụt/thiếu tiếng Anh/thiếu ví dụ):\n" +
       "  1. KEYWORD* (pos) /IPA/ — Nghĩa tiếng Việt\n" +
       "     - Đồng nghĩa: syn1, syn2\n" +
@@ -3592,19 +3592,25 @@ function sanitizeStage5TextG2_(partNum, rawText) {
       if (mBr) {
         var pfx = mBr[1];
         var body = mBr[2].replace(/\*{2,}/g, "").trim();
-        if (/^(?:CORE FORMULAS|USES(?:\s*&|,)|TRANSFORMATION MATRIX|EXAM TRAPS|NATURAL EXPRESSIONS)/i.test(body)) {
-          return pfx + "**" + body.toUpperCase() + "**";
-        }
+        if (/^CORE\s+FORMULAS/i.test(body)) return pfx + "**CORE FORMULAS**";
+        if (/^USES(?:\s*&|,)/i.test(body)) return pfx + "**USES, FUNCTIONS & EXAM SIGNALS**";
+        if (/^TRANSFORMATION\s+MATRIX/i.test(body)) return pfx + "**TRANSFORMATION MATRIX**";
+        if (/^EXAM\s+TRAPS/i.test(body)) return pfx + "**EXAM TRAPS & CONFUSIONS**";
+        if (/^NATURAL\s+EXPRESSIONS/i.test(body)) return pfx + "**NATURAL EXPRESSIONS**";
         if (!/^(?:Ví\s*dụ|Ex\s*:|✗|✓|Lưu\s*ý|Chú\s*ý|Chốt\s*:)/i.test(body)) {
-          var mCol = body.match(/^((?:\([+-?]\)\s*)?[^:\n]{2,88}:)(\s*[\s\S]*)$/);
-          if (mCol && /(?:\+|⇔|↔|\bV-?ING\b|\bTO-?V\b|\bV0\b|\bV3\b|\bS\s*\+|\bGERUND\b|\bINFINITIVE\b|\bPASSIVE\b|\bPERFECT\b|\bUSE|\bSIGNAL|\bNOTE|\bRULE|\bCAN'T|\bLOOK FORWARD|\bBE\s+[A-Z]|\bHAVE\s+[A-Z])/i.test(mCol[1])) {
-            return pfx + "**" + mCol[1].toUpperCase() + "**" + mCol[2];
+          var mCol = body.match(/^([^:\n]{2,92}:)(\s*[\s\S]*)$/);
+          if (mCol) {
+            var headU = mCol[1].toUpperCase();
+            var tailS = (mCol[2] || "").trim();
+            var commaCnt = (tailS.match(/,/g) || []).length;
+            if (tailS && commaCnt < 4 && tailS.length <= 95 && /(?:\+|⇔|↔|\bTO-?V\b|\bV-?ING\b|\bV0\b|\bV2\b|\bV3\b|\bWH-|\bTHE\s+FIRST\b|\bIF\b|\bS\s*\+)/i.test(tailS)) {
+              return pfx + "**" + headU + " " + tailS.toUpperCase() + "**";
+            }
+            return pfx + "**" + headU + "**" + (tailS ? (" " + tailS) : "");
           }
-          if (/(?:⇔|↔|\+|\bTO-?V\b|\bV-?ING\b|\bV0\b|\bS\s*\+)/i.test(body)) {
-            var idxAr = body.indexOf("→");
-            if (idxAr > 3) return pfx + "**" + body.slice(0, idxAr).trim().toUpperCase() + "** " + body.slice(idxAr);
-            return pfx + "**" + body.toUpperCase() + "**";
-          }
+          var idxAr = body.indexOf("→");
+          if (idxAr > 3) return pfx + "**" + body.slice(0, idxAr).trim().toUpperCase() + "** " + body.slice(idxAr);
+          return pfx + "**" + body.toUpperCase() + "**";
         }
       }
       return s;
@@ -3650,11 +3656,11 @@ function enforceEightWordExamples_(partNum, tableText, apiKeys) {
     var exCell = cells[cells.length - 1] || "";
     var enOnly = exCell.replace(/\[[^\]]*\]/g, "").trim();
     var wCount = enOnly ? enOnly.split(/\s+/).filter(Boolean).length : 0;
-    if (wCount < 10 || wCount > 15 || !/^[A-Z][a-z]+\s+/.test(enOnly)) longRows.push(ln);
+    if (wCount < 8 || wCount > 12 || !/^[A-Z][a-z]+\s+/.test(enOnly)) longRows.push(ln);
   });
   if (longRows.length < 4) return tableText;
   try {
-    var fixP = "Rewrite ONLY the English example sentence in the LAST column of these Markdown table rows to 10-15 simple everyday words (A1-A2 surrounding vocabulary) forming a COMPLETE, LOGICAL grammatical sentence with explicit Subject + Verb (S + V — ZERO noun fragments, ZERO subjectless imperatives like 'Give it...' or 'Make a...', ZERO participle fragments like 'Interpreted...'), keeping the EXACT UPPERCASE keyword and accurate `[Vietnamese translation]`, preserving ALL other columns identically, NO bold `**` inside cells:\n" + longRows.slice(0, 35).join("\n");
+    var fixP = "Rewrite ONLY the English example sentence in the LAST column of these Markdown table rows to 8-12 simple A1-A2 everyday words (fun, interesting, or informative — ZERO hard/long surrounding words so learners focus 100% on the target keyword) forming a COMPLETE, LOGICAL grammatical sentence with explicit Subject + Verb (S + V — ZERO noun fragments, ZERO subjectless imperatives like 'Give it...' or 'Make a...', ZERO participle fragments like 'Interpreted...'), keeping the EXACT UPPERCASE keyword and accurate `[Vietnamese translation]`, preserving ALL other columns identically, NO bold `**` inside cells:\n" + longRows.slice(0, 35).join("\n");
     var rSh = callGeminiWithRotation_(shiftApiKeysForSubCall_(apiKeys, 2), "fast", fixP, 8192, { fastFail: true, preferStableFast: true, noThink: true, noContinue: true, preferGroq: false });
     var repMap = {};
     sanitizeStage5TextG2_(partNum, rSh.text).split("\n").forEach(function(rl) {
@@ -3946,7 +3952,7 @@ function buildPart6SubPrompt_(subType, ctx, inv) {
   var unitLabel = formatCleanUnitTitle_(ctx.unitName);
   var outputDiscipline =
     "OUTPUT DISCIPLINE (CRISP AIRY MANGA BURST INFOGRAPHIC ARCHITECT — MANDATORY): Emit ONE complete, hyper-detailed, copy-paste-ready English image-generation prompt using the EXACT 7 numbered bracket headers (`[1. FORMAT & MEDIUM]` through `[7. FINAL RENDERING & TYPOGRAPHY QA CHECKLIST]`).\n" +
-    "- Preserve EVERY specification below: FULL ISO A4 LANDSCAPE (297x210mm, 1.414:1), 0-degree flat 2D left-to-right, 0-1mm outer margins (0 dead space), STRICT 1-BIT PURE #000000/#FFFFFF ZERO-GRAY AIRY LIGHT LINEWORK (0.4-0.85pt G-pen/Maru-pen, bright clean white background — NOT dark/heavy!), compact starburst central hub (`BAIGIAIDENROI.COM` / `" + unitLabel + ": ...`), slanted black ribbon theme banners with bold white ALL-CAPS headers, and COLOSSAL 1.8x-2.2x GIANT EXTRA-BOLD ALL-CAPS keywords inside clean white rounded bubbles.\n" +
+    "- Preserve EVERY specification below: FULL ISO A4 LANDSCAPE (297x210mm, 1.414:1), 0-degree flat 2D left-to-right, 0-1mm outer margins (0 dead space), STRICT 1-BIT PURE #000000/#FFFFFF ZERO-GRAY AIRY LIGHT LINEWORK (0.4-0.85pt G-pen/Maru-pen, bright clean white background — NOT dark/heavy!), DEDICATED SLIM TOP TITLE BAR (4.5% height across the very top edge: `" + unitLabel + ": ... — BAIGIAIDENROI.COM`) completely SEPARATED ABOVE all section ribbons (ZERO overlap with ANY topic text!), slanted black ribbon theme banners with bold white ALL-CAPS headers, and COLOSSAL 1.8x-2.2x GIANT EXTRA-BOLD ALL-CAPS keywords inside clean white rounded bubbles.\n" +
     "- **HYPER-DETAILED PER-ITEM VISUAL CHOREOGRAPHY (NO LAZY 1-LINE CUES!):** In `[6. INPUT DATA]`, include **100% OF ALL APPROVED ENGLISH ITEMS** (ZERO omitting, ZERO merging, ZERO duplicating, ZERO inventing, ZERO item numbers like `1.`, `2.`, ZERO IPA, ZERO Vietnamese, ZERO POS tags, ZERO grade codes L6-L9). For EVERY item write: exact spelling/casing (+ `*` if MUST), concrete cheerful expressive school-life manga character pose/emotion & recognizable everyday props matching the `{internal concept only}` meaning (NEVER print Vietnamese; NEVER use color-trigger words like neon/hologram/glow/gold!).\n" +
     "- Output ONLY the heading + the 7-section prompt. NO intro, NO commentary, NO markdown code fence.\n\n";
 
@@ -3986,7 +3992,7 @@ function buildPart6SubPrompt_(subType, ctx, inv) {
       "[2. ART STYLE — CRISP AIRY MANGA BURST INFOGRAPHIC]\n" +
       "Cheerful, expressive modern Japanese school-life manga vignettes with bright clean white backgrounds, crisp light contours, crystal-clear facial emotions and everyday props next to each word cluster (render dark hair with lively white highlight strands — NEVER heavy dark black blobs).\n\n" +
       "[3. MACRO LAYOUT — TIGHT MULTI-ROW BURST MOSAIC & COMPACT STARBURST HUB]\n" +
-      "- **COMPACT STARBURST CENTRAL HUB:** Dead-center sharp manga burst frame tightly hugging 2 bold lines: \"BAIGIAIDENROI.COM\" above \"" + unitLabel + ": WORD FORM\" (NO grade labels).\n" +
+      "- **DEDICATED SLIM TOP TITLE BAR (4.5% HEIGHT — ZERO OVERLAP):** Full-width crisp solid-black pill across the VERY TOP EDGE containing bold pure-white text: \"" + unitLabel + ": WORD FORM — BAIGIAIDENROI.COM\" (NO grade labels). NEVER float a hub over any word cluster or title!\n" +
       "- **INTERLOCKING HORIZONTAL TIERS (ZERO DEAD CORRIDORS / ZERO LONG SPOKES):**\n" + tierRules + "\n\n" +
       "[4. COLOSSAL ENGLISH-ONLY TYPOGRAPHY & CLUSTER ANATOMY]\n" +
       "- **COLOSSAL ROOT WORD (TOP-LEFT):** Ultra-heavy extra-bold condensed ALL-CAPS (`#000000`, keep `*` if MUST) inside a clean white rounded badge.\n" +
@@ -3995,7 +4001,7 @@ function buildPart6SubPrompt_(subType, ctx, inv) {
       "[5. NEGATIVE CONSTRAINTS]\n" +
       "ZERO gray fills/shading, ZERO screentone/halftone, ZERO color tint, ZERO dark muddy areas, ZERO blank outer borders, ZERO 3D mockup, ZERO numbers (`1.`, `2.`), ZERO Vietnamese, ZERO IPA, ZERO POS tags, ZERO grade codes.\n\n" +
       "[6. INPUT DATA]\n" +
-      "- Central Starburst Hub: \"BAIGIAIDENROI.COM\" / \"" + unitLabel + ": WORD FORM\"\n" +
+      "- Dedicated Slim Top Title Bar (Zero Overlap): \"BAIGIAIDENROI.COM\" / \"" + unitLabel + ": WORD FORM\"\n" +
       "- Organize 100% of ALL " + wfN + " root families left-to-right into " + tierLabels + " (format: `• ROOT | ↳ DERIV_1, ↳ DERIV_2... | Visual Cue: ...`):\n\n" +
       "[7. FINAL RENDERING & TYPOGRAPHY QA CHECKLIST]\n" +
       "- Confirm exact " + wfN + "/" + wfN + " roots & 100% derivatives in ALL CAPS, bright airy 1-bit `#000000/#FFFFFF` ink only, zero ink touching text.\n\n" +
@@ -4014,14 +4020,14 @@ function buildPart6SubPrompt_(subType, ctx, inv) {
       "[3. MACRO LAYOUT — 2 FULL-BLEED SIDE-BY-SIDE GROUPS + COMPACT STARBURST HUB]\n" +
       "- LEFT HALF: Slanted solid-black ribbon banner **`1. PREPOSITIONS`** hugging top edge; tight 3-column grid of airy manga vignettes.\n" +
       "- RIGHT HALF: Slanted solid-black ribbon banner **`2. PHRASAL VERBS`** hugging top edge; tight grid + 1 full-width bottom panoramic vignette.\n" +
-      "- **COMPACT STARBURST HUB** overlapping the center seam tightly hugging 2 bold lines: \"BAIGIAIDENROI.COM\" / \"" + unitLabel + ": PREP & PHRASAL VERBS\" (NO grade codes).\n\n" +
+      "- **DEDICATED SLIM TOP TITLE BAR (4.5% HEIGHT — ZERO OVERLAP):** Full-width solid-black header strip across the VERY TOP EDGE (ABOVE both `1. PREPOSITIONS` and `2. PHRASAL VERBS` ribbons) reading: \"" + unitLabel + ": PREP & PHRASAL VERBS — BAIGIAIDENROI.COM\" (NO grade codes). STRICT ZERO-OVERLAP LOCK: NEVER place BAIGIAIDENROI.COM over any section ribbon or text!\n\n" +
       "[4. COLOSSAL MIXED-CASE TYPOGRAPHY LOCK]\n" +
       "- Inside every clean white rounded bubble, print ONLY the English phrase in `#000000` spanning **90-95% of bubble width** (stack onto 2 giant lines for 3-word phrases rather than shrinking!).\n" +
       "- Preserve exact mixed-case: bold lowercase base words + **GIGANTIC EXTRA-BOLD ALL-CAPS preposition/particle** (keep `*` if MUST — e.g., `AT an early age`, `be dependent ON*`, `pass down THROUGH`).\n\n" +
       "[5. NEGATIVE CONSTRAINTS]\n" +
       "ZERO gray fills/shading, ZERO screentone/halftone, ZERO color tint, ZERO dark heavy blobs, ZERO blank borders, ZERO 3D mockup, ZERO numbers (`1.`, `2.`), ZERO Vietnamese, ZERO IPA, ZERO POS tags, ZERO grade codes.\n\n" +
       "[6. INPUT DATA]\n" +
-      "- Central Starburst Hub: \"BAIGIAIDENROI.COM\" / \"" + unitLabel + ": PREP & PHRASAL VERBS\"\n" +
+      "- Dedicated Slim Top Title Bar (Zero Overlap): \"BAIGIAIDENROI.COM\" / \"" + unitLabel + ": PREP & PHRASAL VERBS\"\n" +
       "- List 100% ALL Prepositions (Left Half) and 100% ALL Phrasal Verbs (Right Half) with concrete airy manga visual cues (NO numbers before phrases).\n\n" +
       "[7. FINAL RENDERING & TYPOGRAPHY QA CHECKLIST]\n" +
       "- Confirm 100% items included, exact ALL-CAPS preposition/particle emphasis, bright airy 1-bit pure B&W, zero ink crossing text.\n\n" +
@@ -4040,14 +4046,14 @@ function buildPart6SubPrompt_(subType, ctx, inv) {
     "- **ZONE 1 (TOP-LEFT):** Slanted black ribbon **`1. [ENGLISH THEME 1]`** hugging top-left edge; tightly packed airy manga grid.\n" +
     "- **ZONE 2 (TOP-RIGHT):** Slanted black ribbon **`2. [ENGLISH THEME 2]`** hugging top-right edge; tightly packed airy manga grid.\n" +
     "- **ZONE 3 (BOTTOM FULL-WIDTH STRIP):** Slanted black ribbon **`3. [ENGLISH THEME 3]`** spanning 100% width below hub; tight horizontal rows edge-to-edge.\n" +
-    "- **COMPACT STARBURST HUB** nestled at the T-junction tightly hugging 2 bold lines: \"BAIGIAIDENROI.COM\" / \"" + unitLabel + ": VOCABULARY\" (NO grade codes).\n\n" +
+    "- **DEDICATED SLIM TOP TITLE BAR (4.5% HEIGHT — ZERO OVERLAP):** Full-width solid-black header strip across the VERY TOP EDGE (COMPLETELY ABOVE Zone 1, Zone 2, and Zone 3 ribbons) reading: \"" + unitLabel + ": VOCABULARY — BAIGIAIDENROI.COM\" (NO grade codes). STRICT ZERO-OVERLAP LOCK: BAIGIAIDENROI.COM MUST NEVER overlap, touch, or cover ANY theme ribbon (`1.`, `2.`, `3.`) or topic title!\n\n" +
     "[4. COLOSSAL ALL-CAPS KEYWORDS IN CLEAN BUBBLES]\n" +
     "- Print ONLY the exact **ALL-CAPS ENGLISH KEYWORD (+ `*` if MUST)** in ultra-heavy extra-bold condensed `#000000` spanning **90-95% of each bubble's width** (stack multi-word phrases onto 2 giant lines rather than shrinking font!).\n" +
     "- ZERO item numbers (`1.`, `2.`), ZERO Vietnamese, ZERO IPA, ZERO POS tags, ZERO example sentences.\n\n" +
     "[5. NEGATIVE CONSTRAINTS]\n" +
     "ZERO gray fills/shading, ZERO screentone/halftone, ZERO color tint, ZERO heavy black blobs, ZERO blank borders, ZERO 3D mockup, ZERO numbers, ZERO Vietnamese/IPA/POS/grade codes.\n\n" +
     "[6. INPUT DATA]\n" +
-    "- Central Starburst Hub: \"BAIGIAIDENROI.COM\" / \"" + unitLabel + ": VOCABULARY\"\n" +
+    "- Dedicated Slim Top Title Bar (Zero Overlap): \"BAIGIAIDENROI.COM\" / \"" + unitLabel + ": VOCABULARY\"\n" +
     "- Distribute 100% ALL items cleanly across Zone 1, Zone 2, Zone 3 with vivid airy manga visual cues (NO numbers before words).\n\n" +
     "[7. FINAL RENDERING & TYPOGRAPHY QA CHECKLIST]\n" +
     "- Confirm 100% count, ALL CAPS + exact `*`, bright airy 1-bit pure B&W, zero ink colliding with text, 100% A4 Landscape edge-to-edge fill.\n\n" +
@@ -4058,51 +4064,46 @@ function buildPart7B50QSub_(ctx, part7AText) {
   return "GLOBAL ROLE=Linguistics+ELT+Grammar+HSG Expert. GRADE=" + ctx.gradeCode + " — " + ctx.unitName + " (" + ctx.targetCeiling + ").\n" +
     "XƯNG HÔ: luôn xưng \"" + STAGE5_BRAND.selfPronoun + "\", gọi \"" + STAGE5_BRAND.studentPronoun + "\". NO INTRO/OUTRO CHATTER. NEVER USE HTML/LATEX/$.\n" +
     (ctx.strictOriginal ? "ORIGINALITY LOCK: Author 100% BRAND-NEW original sentences/questions; NEVER copy verbatim from reference exams.\n" : "") +
-    "NHIỆM VỤ (NHỊP 7B): Dựa 100% vào cây LÝ THUYẾT DEEP DIVE bên dưới, viết ĐẦY ĐỦ 2 MỤC:\n\n" +
+    "NHIỆM VỤ (NHỊP 7B): Dựa 100% vào cây LÝ THUYẾT bên dưới, viết ĐẦY ĐỦ 2 MỤC:\n\n" +
     "### II. QUESTION BANK — 50 CÂU SENTENCE TRANSFORMATION\n" +
-    "- Chia đúng 3 phần sạch chuẩn in ấn (KHÔNG ghi `HSG & Traps`): `**Phần 1: Cơ bản (Q1–Q15)**`, `**Phần 2: Vận dụng (Q16–Q35)**`, `**Phần 3: Nâng cao (Q36–Q50)**`. KHÔNG lộ đáp án ở mục II.\n" +
-    "- **ĐỘ DÀI CÂU ĐỀ CHUẨN GỌN:** Mỗi câu gốc dài **10–12 từ**, dùng từ vựng đơn giản dễ hiểu, đủ Chủ ngữ + Động từ (S+V), rõ nghĩa.\n" +
-    "- **LUẬT 1 — VIẾT HOA CỤM TỪ GỢI Ý BIẾN ĐỔI NGAY TRONG CÂU GỐC (100% CÂU):** Viết IN HOA đúng từ/cụm cấu trúc gốc cần biến đổi để học sinh nhìn 1 phát thấy ngay hướng chuyển đổi.\n" +
-    "- **LUẬT 2 — ĐÓNG TRỌN TỪ KHÓA TRONG `(...)` RIÊNG BIỆT & GHI CÔNG THỨC SÚC TÍCH NGAY KẾ BÊN TRONG `[...]`:**\n" +
-    "  * Từ khóa (KW) PHẢI đóng hoàn toàn trong dấu ngoặc đơn riêng **`(KEYWORD)`** — **TUYỆT ĐỐI KHÔNG gộp công thức vào bên trong dấu `(...)` cùng KW**!\n" +
-    "  * Nếu câu có công thức biến đổi cấu trúc, ghi ĐẦY ĐỦ công thức ngay kế bên trong ngoặc vuông **`[CÔNG THỨC A ⇔ CÔNG THỨC B]`** — **CỰC KỲ SÚC TÍCH, NGẮN GỌN, CHỈ HIỂN THỊ CHUYỂN ĐỔI GIỮA A VÀ B, KHÔNG NÓI GÌ THÊM, KHÔNG TIẾNG VIỆT**!\n" +
-    "  * Mẫu chuẩn 100%:\n" +
+    "- **CHỈ CHIA ĐÚNG 2 LEVEL (`EASY` VÀ `HARD`) VÀ GOM NHÓM LIÊN TIẾP THEO TỪNG CẤU TRÚC / CHỦ ĐIỂM BIẾN ĐỔI (BẮT BUỘC):**\n" +
+    "  * `**PART A: EASY LEVEL (Q1–Q25)**` — chia thành 4–5 nhóm liên tiếp theo từng cấu trúc/mô hình biến đổi (VD: `• Group 1: V + TO-V / V + V-ING (Q1–Q6)`, `• Group 2: IT IS + ADJ + TO-V ⇔ V-ING + IS + ADJ (Q7–Q12)`, `• Group 3: SPEND + TIME + V-ING ⇔ IT TAKES + O + TIME + TO-V (Q13–Q18)`, `• Group 4: PREFER... TO... ⇔ WOULD RATHER... THAN... (Q19–Q25)`).\n" +
+    "  * `**PART B: HARD LEVEL (Q26–Q50)**` — chia thành 4–5 nhóm nâng cao/bẫy thi liên tiếp theo cấu trúc (VD: `• Group 5: NO USE / NO POINT / WORTH / BUSY (Q26–Q31)`, `• Group 6: STOP / REMEMBER / FORGET / REGRET / TRY (Q32–Q38)`, `• Group 7: PASSIVE & PERFECT FORMS (Q39–Q44)`, `• Group 8: ADVANCED EXAM TRAPS & NATURAL EXPRESSIONS (Q45–Q50)`).\n" +
+    "  *(Nếu chủ điểm Unit là Ngữ pháp khác như Bị động, Câu điều kiện, Tường thuật, Mệnh đề quan hệ... hãy đặt tên Group 1–8 khớp 100% các cấu trúc của chủ điểm đó!)*\n" +
+    "- **CÂU GỐC CHUẨN GỌN 8–12 TỪ:** Từ vựng A1–A2 đơn giản, thú vị, đủ S+V. KHÔNG lộ đáp án ở mục II.\n" +
+    "- **LUẬT 1 — VIẾT HOA CỤM TỪ GỢI Ý BIẾN ĐỔI NGAY TRONG CÂU GỐC (100% CÂU):** Để học sinh nhìn 1 giây thấy ngay cấu trúc gốc.\n" +
+    "- **LUẬT 2 — ĐÓNG TRỌN `(KEYWORD)` RIÊNG BIỆT + CÔNG THỨC SÚC TÍCH `[A ⇔ B]` KẾ BÊN** *(trên bản Học sinh, hệ thống sẽ tự in ngược 180° phần `[...]` để không gây phân tâm khi làm bài!)*:\n" +
+    "  * Mẫu chuẩn:\n" +
     "    `1. IT IS EXCITING TO EXPLORE the hidden caves on this island. (EXPLORING) [IT IS + ADJ + TO-V ⇔ V-ING + IS + ADJ]`\n" +
     "    `→ `\n" +
-    "    `2. IT IS NOT A GOOD IDEA TO travel alone at night. (AVOID) [NOT A GOOD IDEA TO-V ⇔ AVOID + V-ING]`\n" +
+    "    `2. I PREFER reading comics TO watching boring news on TV. (RATHER) [PREFER V-ING TO V-ING ⇔ WOULD RATHER V0 THAN V0]`\n" +
     "    `→ `\n" +
-    "    `3. I PREFER cycling TO driving to work in the morning. (RATHER) [PREFER V-ING TO V-ING ⇔ WOULD RATHER V0 THAN V0]`\n" +
-    "    `→ `\n" +
-    "    `4. She SPENT TWO HOURS finishing her difficult math homework yesterday. (TOOK) [SPEND + TIME + V-ING ⇔ IT TAKES + O + TIME + TO-V]`\n" +
-    "    `→ `\n" +
-    "    `5. IT IS NO USE persuading him to change his final plan. (POINT) [IT IS NO USE + V-ING ⇔ THERE IS NO POINT IN + V-ING]`\n" +
-    "    `→ `\n" +
-    "  * Không ghi chữ `USE:`. Nếu câu nào chỉ đổi động từ thuần túy không có cặp A⇔B thì ghi gọn `(KEYWORD) [KEYWORD + V-ING]` hoặc chỉ `(KEYWORD)`.\n\n" +
+    "  * CẤM gộp công thức vào chung ngoặc đơn `(...)` với KW; CẤM viết `USE:`; phần `[...]` CHỈ ghi công thức chuyển đổi ngắn gọn, KHÔNG tiếng Việt.\n\n" +
     "### III. ĐÁP ÁN & GIẢI THÍCH CHI TIẾT (Q1–Q50)\n" +
     "- Bọc trọn trong `=== ĐÁP ÁN & GIẢI THÍCH ===` ... `=== HẾT ĐÁP ÁN ===`.\n" +
     "- Đủ 50/50 câu Q1–Q50: Đáp án hoàn chỉnh đồng nghĩa 100% + **Công thức in đậm** + `Chốt:` bẫy cần tránh.\n\n" +
-    "=== CÂY LÝ THUYẾT DEEP DIVE VỪA SOẠN (7A) ===\n" + String(part7AText || "").slice(0, 18000);
+    "=== CÂY LÝ THUYẾT VỪA SOẠN (7A) ===\n" + String(part7AText || "").slice(0, 18000);
 }
 
 function buildPart7ImagePromptSub_(ctx, part7Body) {
   return "ROLE: Expert Crisp Airy Manga Grammar Study-Poster Prompt Architect. GRADE=" + ctx.gradeCode + " — " + formatCleanUnitTitle_(ctx.unitName) + ".\n" +
     STAGE5_A4_IMAGE_MASTER_LOCK_ + "\n" +
     "TASK: From the locked Grammar content below, write **ONE COMPLETE, DEEPLY DETAILED ENGLISH IMAGE-GENERATION PROMPT** for a **FULL ISO A4 LANDSCAPE (297mm x 210mm, exact 1.414:1)** study poster strictly obeying EVERY lock:\n" +
-    "1. **100% PURE ENGLISH ONLY & MANDATORY ULTRA-SLIM TOP TITLE BAR:** ZERO Vietnamese words anywhere; print clean ALL-CAPS English grammar topic name WITHOUT literal `[ ]` brackets or grade codes.\n" +
-    "   - Place ONE **ULTRA-SLIM TOP-CENTER TITLE BAR (<=6% page height)** across the very top edge so the grammar topic is NEVER omitted: bold solid-black pill **`[CLEAN ALL-CAPS GRAMMAR TOPIC] — BAIGIAIDENROI.COM`**.\n" +
+    "1. **100% PURE ENGLISH ONLY & MANDATORY ULTRA-SLIM TOP TITLE BAR (ZERO OVERLAP):** ZERO Vietnamese words anywhere; print clean ALL-CAPS English grammar topic name WITHOUT literal `[ ]` brackets or grade codes.\n" +
+    "   - Place ONE **ULTRA-SLIM TOP-CENTER TITLE BAR (<=5.5% page height)** across the very top edge: bold solid-black pill **`[CLEAN ALL-CAPS GRAMMAR TOPIC] — BAIGIAIDENROI.COM`**.\n" +
     "2. **TEXT-MAXIMIZED LAYOUT — MINIATURE CORNER MANGA ACCENTS ONLY (<=8% AREA!):**\n" +
-    "   - STRICTLY FORBIDDEN: oversized figures eating 25-30% of the page! Draw ONLY **tiny, crisp pure-B&W manga head/bust corner icons (<=8% column width)** tucked tightly in the bottom-right corner of sections A & B and left corner of C so **>=90% of the entire A4 sheet is dedicated to COLOSSAL MAXIMUM-SIZE LEGIBLE TEXT**.\n" +
-    "   - Strictly 1-bit pure `#000000` ink on bright `#FFFFFF` paper (light 0.45-0.85pt G-pen lines, ZERO gray shading, ZERO color tint).\n" +
-    "3. **FIXED FULL-BLEED A4 TOPOLOGY (3 COMPACT UPPER/MID KNOWLEDGE SECTIONS + GENEROUS BOTTOM SPIRAL PRACTICE PANEL):**\n" +
-    "   - **NO `SENTENCE TRANSFORMATION` branch in upper/middle area!**\n" +
-    "   - **(A) TOP-LEFT (~28% height) — Black Ribbon `FORMULAS & BASIC USES`:** Giant extra-bold `+` formulas & concise verb lists filling 92% width + tiny corner thumbs-up student icon.\n" +
-    "   - **(B) TOP-RIGHT (~28% height) — Black Ribbon `NATURAL EXPRESSIONS`:** Giant bold pure-English fixed frames filling 92% width + tiny corner cheering student icon.\n" +
-    "   - **(C) MIDDLE FULL-WIDTH (~28% height) — Black Ribbon `CONFUSIONS`:** 100% ALL distinct A↔B confusion pairs neatly organized left-to-right into **3 wide crisp columns** with giant bold lettering + tiny corner thinking student icon.\n" +
-    "   - **(D) GENEROUS BOTTOM FULL-WIDTH BAND (~34% height) — `PRACTICE` (CRISP SPIRAL-NOTEBOOK PANEL):**\n" +
-    "     * Pure-black notebook spiral rings along top edge, giant centered header **`PRACTICE`**, divided left-to-right into **3 wide columns (`1–5 | 6–10 | 11–15`)** with **EXACTLY 15 UNIQUE 100% PURE-ENGLISH TRANSFORMATION ITEMS**.\n" +
-    "     * **STRICT 2-LINE SELF-CHECK TYPOGRAPHY LOCK FOR ALL 15 ITEMS (NON-NEGOTIABLE):**\n" +
-    "       - **LINE 1 (UPRIGHT QUESTION):** Bold legible sentence with the **CORE GRAMMAR KEYWORD / TRANSFORMATION PIVOT PRINTED IN ALL-CAPS** so students spot the grammar cue immediately (e.g., `1. She ENJOYS READING novels.`, `2. Let's VISIT the museum.`, `7. It is USELESS TO COMPLAIN now.`, `11. I PREFER CYCLING TO DRIVING.`).\n" +
-    "       - **LINE 2 (ANSWER DIRECTLY UNDERNEATH — INVERTED 180° UPSIDE-DOWN, REGULAR NON-BOLD, LEADING ARROW `→`):** Placed cleanly on the line BELOW Line 1 with generous whitespace gap, starting with a leading arrow **`→`** in front, printed in **REGULAR THIN/MEDIUM NON-BOLD FONT** (NEVER bold!), **ROTATED 180 DEGREES UPSIDE-DOWN** so students must flip the sheet upside-down to self-check, ALSO printing the transformed **CORE GRAMMAR KEYWORD IN ALL-CAPS** (e.g., inverted 180° non-bold: `→ She IS KEEN ON READING novels.`, `→ He SUGGESTED VISITING the museum.`, `→ It is NO USE COMPLAINING now.`, `→ I WOULD RATHER CYCLE THAN DRIVE.`).\n" +
+    "   - Draw ONLY tiny crisp pure-B&W manga head/bust corner icons (<=8% column width) so **>=90% of the entire A4 sheet is dedicated to COLOSSAL MAXIMUM-SIZE LEGIBLE TEXT**. Strictly 1-bit pure `#000000` ink on bright `#FFFFFF` paper (0.45-0.85pt G-pen lines, ZERO gray shading, ZERO color tint).\n" +
+    "3. **FIXED FULL-BLEED A4 TOPOLOGY (3 COMPACT KNOWLEDGE SECTIONS + 2-BAND SPIRAL PRACTICE & UPSIDE-DOWN ANSWER KEY):**\n" +
+    "   - **(A) TOP-LEFT (~24% height) — Black Ribbon `CORE FORMULAS`:** Giant extra-bold concise formulas & top verbs + tiny corner thumbs-up student icon.\n" +
+    "   - **(B) TOP-RIGHT (~24% height) — Black Ribbon `NATURAL EXPRESSIONS`:** Giant bold pure-English fixed frames + tiny corner cheering student icon.\n" +
+    "   - **(C) MIDDLE FULL-WIDTH (~24% height) — Black Ribbon `CONFUSIONS`:** 3 wide crisp columns of distinct A↔B confusion pairs + tiny corner thinking student icon.\n" +
+    "   - **(D) BOTTOM FULL-WIDTH SPIRAL-NOTEBOOK PANEL (~42% height — SPLIT INTO 2 CLEARLY SEPARATED HORIZONTAL BANDS SO ANSWERS ARE GENUINELY UPSIDE-DOWN 180°!):**\n" +
+    "     * **BAND D1 — UPRIGHT `PRACTICE (1–15)` (UPPER 62% OF SPIRAL PANEL):** Pure-black notebook spiral rings along top edge, giant centered header **`PRACTICE`**, divided left-to-right into **3 wide columns (`1–5 | 6–10 | 11–15`)** printing **ONLY the 15 UPRIGHT QUESTIONS** in bold legible text with the grammar pivot in ALL-CAPS (e.g., `1. IT IS FUN TO PLAY soccer.`, `2. She SPENT 3 HOURS cleaning.`, `3. I PREFER books TO movies.`). ZERO answers mixed into Band D1!\n" +
+    "     * **HORIZONTAL DASHED FLIP DIVIDER:** A crisp full-width dashed horizontal line (`- - - - -`) with a small centered label & rotation arrow: `↻ FLIP PAGE 180° UPSIDE-DOWN TO READ ANSWER KEY`.\n" +
+    "     * **BAND D2 — PHYSICALLY INVERTED 180° UPSIDE-DOWN ANSWER KEY BOX (LOWER 38% OF SPIRAL PANEL — CRITICAL ORIENTATION LOCK!):**\n" +
+    "       - The **ENTIRE Band D2 text block MUST BE PHYSICALLY ROTATED 180 DEGREES UPSIDE-DOWN** (exactly like the upside-down answer strip at the bottom of a printed puzzle/riddle page): **every single letter in Band D2 is upside-down (head-down, baseline at the top, reading right-to-left when viewed normally)** so a student's eyes CANNOT read it right-side up — they MUST physically turn the printed paper 180 degrees upside-down to check answers!\n" +
+    "       - Inside this 180°-rotated upside-down box, print all 15 concise answers across 3 aligned columns (`1. → PLAYING soccer IS FUN.` through `15. → ...`) in clean regular non-bold font with transformed keywords in ALL-CAPS.\n" +
+    "       - **NEGATIVE ORIENTATION CONSTRAINT:** STRICTLY FORBIDDEN to render Band D2 right-side up! Verify Band D1 questions are 0° UPRIGHT and Band D2 answers are 180° UPSIDE-DOWN.\n" +
     "NO intro/outro chatter. Start directly with exact heading:\n### IV. ONE FINAL GRAMMAR MINDMAP IMAGE PROMPT\n\n" +
     "=== LOCKED PART 7 GRAMMAR CONTENT ===\n" + String(part7Body || "").slice(0, 18000);
 }
@@ -4173,7 +4174,7 @@ function buildStage5SuperPrompt_(partNum, ctx) {
     "GLOBAL ROLE=Linguistics+ELT+Grammar+HSG+Data Expert. GRADE=" + ctx.gradeCode + " — " + ctx.unitName + " (" + ctx.targetCeiling + ").\n" +
     "BRAND=" + STAGE5_BRAND.site + " | TEACHER=" + STAGE5_BRAND.teacher + " | XƯNG HÔ BẮT BUỘC: luôn xưng \"" + STAGE5_BRAND.selfPronoun + "\", LUÔN gọi \"" + STAGE5_BRAND.studentPronoun + "\" (TUYỆT ĐỐI CẤM dùng \"em / các em / bạn lẻ / mình / tôi\").\n" +
     "NO INTRO/OUTRO CHATTER. NO INVENTION. PRESERVE EXACT MUST (*). NEVER USE HTML/LATEX/$.\n" +
-    "LUẬT CÂU VÍ DỤ CHUẨN MỰC (BẮT BUỘC CHO P1-P5 & P10): Mọi câu ví dụ tiếng Anh BẮT BUỘC dài **TỐI THIỂU 10 TỪ, TỐI ĐA 15 TỪ (10–15 từ)**, dùng từ vựng xung quanh đơn giản dễ hiểu (A1–A2), PHẢI là **CÂU HOÀN CHỈNH ĐẦY ĐỦ CHỦ NGỮ + ĐỘNG TỪ (S + V), Ý NGHĨA TRỌN VẸN & TỰ NHIÊN** (VD: `Every student should make a wise CHOICE before taking the final exam.` — TUYỆT ĐỐI CẤM cụm danh từ cụt, cấm câu mệnh lệnh cụt thiếu chủ ngữ như `Give it some CONSIDERATION.`, `Make a wise CHOICE.`, `A SYMPATHETIC ear to listen.`, `VARIOUS reasons for the delay.`).\n" +
+    "LUẬT CÂU VÍ DỤ VÀNG (MUST — BẮT BUỘC CHO TẤT CẢ P1-P5, P7, P10): Mọi câu ví dụ tiếng Anh BẮT BUỘC dài **CHÍNH XÁC 8–12 TỪ** (KHÔNG dưới 8, KHÔNG quá 12 từ để gọn đẹp không rớt dòng!), PHẢI đủ **Chủ ngữ + Động từ (S + V)**, ý nghĩa trọn vẹn, **VUI VẺ / HÀI HƯỚC / THÚ VỊ HOẶC GIÀU THÔNG TIN (FUN, VIVID & INFORMATIVE)**, và **CHỈ DÙNG TỪ VỰNG XUNG QUANH SIÊU ĐƠN GIẢN (A1–A2)** — TUYỆT ĐỐI CẤM nhét từ dài, từ khó cao siêu quanh từ khóa vì mục đích là học sinh tập trung 100% vào TỪ KEYWORD (VD chuẩn: `My funny cat made a wise CHOICE and ate the fish.` — CẤM cụm cụt thiếu S/V!).\n" +
     (ctx.strictOriginal && [7, 8, 10].indexOf(partNum) !== -1
       ? "ORIGINALITY & ANTI-COPYRIGHT LOCK (MANDATORY): Use reference documents ONLY to extract target vocabulary, grammar points, and phonetic sounds. Author 100% BRAND-NEW original sentences, contexts, questions, and passages — NEVER copy verbatim questions/passages from reference exams or mention third-party source names/watermarks.\n\n"
       : "\n");
@@ -4181,13 +4182,13 @@ function buildStage5SuperPrompt_(partNum, ctx) {
     return globalRule +
       "NHIỆM VỤ: Xuất **PART 1 — WORD FORM (TỪ LOẠI)** — CHỈ XUẤT 1 DÒNG QUY TẮC + 1 BẢNG MARKDOWN ĐÚNG 8 CỘT (KHÔNG BÀI TẬP).\n" +
       "QUY TẮC CỨNG:\n" +
-      "- Dòng mở đầu: `• Quy tắc biên soạn: Bao gồm ĐỦ 100% tất cả họ từ gốc đã phê duyệt. Các từ phát sinh viết IN HOA, để trống ô No. và không gắn dấu *. Mọi ví dụ dài 10–15 từ, đủ Chủ ngữ + Động từ (S+V), từ xung quanh đơn giản A1-A2, kèm IPA và [VN].`\n" +
+      "- Dòng mở đầu: `• Quy tắc biên soạn: Bao gồm ĐỦ 100% tất cả họ từ gốc đã phê duyệt. Các từ phát sinh viết IN HOA, để trống ô No. và không gắn dấu *. Mọi ví dụ dài 8–12 từ, đủ Chủ ngữ + Động từ (S+V), từ xung quanh đơn giản A1-A2, kèm IPA và [VN].`\n" +
       "- Bảng đúng 8 cột: `| No. | Từ vựng | Từ loại | IPA | Nghĩa tiếng Việt | ĐỒNG NGHĨA | TỪ TRÁI NGHĨA | Ví dụ |`\n" +
       "- Từ gốc: đánh `No.` (1, 2, 3...), viết **IN HOA**, giữ nguyên `*` nếu là MUST. Loại họ từ tầm thường chỉ đổi từ loại giống hệt chính tả.\n" +
       "- Từ phát sinh ngay bên dưới từ gốc: CHỈ GỒM các từ CÙNG GỐC HÌNH THÁI trực tiếp, **để trống ô `No.`**, viết **IN HOA 100%**, **KHÔNG gắn `*`**.\n" +
       "- BẮT BUỘC hiển thị đầy đủ các từ loại thông dụng (N, V, ADJ, ADV) và trái nghĩa tiền tố phổ biến (un-/in-/im-/dis-...). Không in đậm `**` trong ô bảng.\n" +
       "- Cột Nghĩa tiếng Việt ghi `[C/U]` khi là danh từ. Cột ĐỒNG NGHĨA / TỪ TRÁI NGHĨA viết `sentence case`, >=2 từ tự nhiên (không có để TRỐNG — cấm `—`).\n" +
-      "- Cột Ví dụ: **10–15 từ**, từ xung quanh đơn giản A1-A2, BẮT BUỘC đủ Chủ ngữ + Động từ (S+V, cấm cụm cụt/mệnh lệnh cụt), từ khóa IN HOA, kèm `[Dịch tiếng Việt]`.\n\n" +
+      "- Cột Ví dụ: **8–12 từ**, từ xung quanh đơn giản A1-A2, BẮT BUỘC đủ Chủ ngữ + Động từ (S+V, cấm cụm cụt/mệnh lệnh cụt), từ khóa IN HOA, kèm `[Dịch tiếng Việt]`.\n\n" +
       "=== NGUỒN WORD FORM ĐÃ KHÓA (1B) ===\n" + ctx.lockedWf;
   }
   if (partNum === 2) {
@@ -4202,7 +4203,7 @@ function buildStage5SuperPrompt_(partNum, ctx) {
       "- Cột `Giới từ` ở 2A viết chữ thường (`for`, `with`, `in`, `of`...).\n" +
       "- Trong `Cụm từ` và `Ví dụ`: CHỈ viết **IN HOA DUY NHẤT giới từ / tiểu từ mục tiêu** (VD: `AT an early age`, `BE based ON`, `BE dependent ON*`, `pass down THROUGH`, `stay away FROM`), viết thường các từ khác trong cụm; giữ `*` nếu là MUST.\n" +
       "- `ĐỒNG NGHĨA / TỪ TRÁI NGHĨA`: `sentence case`, >=2 từ chuẩn khớp toàn cụm, không có để TRỐNG.\n" +
-      "- Ví dụ **10–15 từ**, từ xung quanh đơn giản A1-A2, BẮT BUỘC đủ Chủ ngữ + Động từ (S+V), kèm `[Dịch tiếng Việt]`.\n\n" +
+      "- Ví dụ **8–12 từ**, từ xung quanh đơn giản A1-A2, BẮT BUỘC đủ Chủ ngữ + Động từ (S+V), kèm `[Dịch tiếng Việt]`.\n\n" +
       "=== NGUỒN PREP & PHRASAL VERBS ĐÃ KHÓA (1B) ===\n" + ctx.lockedPrep;
   }
   if (partNum === 3) {
@@ -4210,10 +4211,10 @@ function buildStage5SuperPrompt_(partNum, ctx) {
       "NHIỆM VỤ: Xuất **PART 3 — VOCABULARY (TỪ VỰNG CHỦ ĐỀ)** — 1 dòng quy tắc + 1 BẢNG MARKDOWN 7 CỘT (chia ĐÚNG 3 Chủ đề):\n" +
       "| No. | Cụm từ (KW) | IPA | Tiếng Việt | ĐỒNG NGHĨA | TỪ TRÁI NGHĨA | Ví dụ |\n" +
       "QUY TẮC CỨNG:\n" +
-      "- Mở đầu mỗi nhóm chủ đề bằng 1 dòng riêng: `| **Chủ đề 1: [Tên chủ đề]** | | | | | | |` (dùng 100% từ đã khóa ở 1B).\n" +
+      "- Mở đầu mỗi nhóm chủ đề bằng 1 dòng riêng: `| **THEME 1: [ENGLISH THEME NAME IN ALL CAPS]** | | | | | | |` (100% PURE ENGLISH — NEVER Vietnamese `Chủ đề`) (dùng 100% từ đã khóa ở 1B).\n" +
       "- `Cụm từ (KW)`: **IN HOA 100%**, giữ `*` cho MUST. Không in đậm `**` trong ô dữ liệu.\n" +
       "- `ĐỒNG NGHĨA / TỪ TRÁI NGHĨA`: `sentence case`, >=2 từ chuẩn khớp ngữ cảnh, không có để TRỐNG.\n" +
-      "- `Ví dụ`: **10–15 từ**, dùng từ đơn giản A1-A2 quanh từ khóa IN HOA, BẮT BUỘC đủ Chủ ngữ + Động từ (S+V), kèm `[Dịch tiếng Việt]`.\n\n" +
+      "- `Ví dụ`: **8–12 từ**, dùng từ đơn giản A1-A2 quanh từ khóa IN HOA, BẮT BUỘC đủ Chủ ngữ + Động từ (S+V), kèm `[Dịch tiếng Việt]`.\n\n" +
       "=== NGUỒN VOCABULARY ĐÃ KHÓA (1B) ===\n" + ctx.lockedVoc;
   }
   if (partNum === 4) {
@@ -4221,7 +4222,7 @@ function buildStage5SuperPrompt_(partNum, ctx) {
       "NHIỆM VỤ: Xuất **PART 4 — MINDMAP TREE: BẢN GIÁO VIÊN (FULL)** ánh xạ CHÍNH XÁC 100% dữ liệu từ P1-P3 bên dưới (KHÔNG thiếu, KHÔNG trùng, KHÔNG bịa).\n" +
       "**KHUÔN HÌNH CÂY CÂN ĐỐI ĐẸP MẮT & ĐỦ S:/A: Ở CẢ 3 CÂY (BẮT BUỘC TUYỆT ĐỐI):**\n" +
       "- Dùng nhánh chuẩn chuẩn 2 gạch đẹp mắt **`├── `** và **`└── `** (thụt lề `│   ├── `, `│   │   └── `). KHÔNG dùng tab.\n" +
-      "- Mọi câu ví dụ tiếng Anh dài **10–15 từ**, PHẢI có đủ **Chủ ngữ + Động từ (S + V)**, ý nghĩa tự nhiên, logic (CẤM câu cụt như `Hard to CHOOSE...` hay `A CONSIDERABLE amount...`).\n" +
+      "- Mọi câu ví dụ tiếng Anh dài **8–12 từ**, PHẢI có đủ **Chủ ngữ + Động từ (S + V)**, ý nghĩa tự nhiên, logic (CẤM câu cụt như `Hard to CHOOSE...` hay `A CONSIDERABLE amount...`).\n" +
       "- **BẮT BUỘC GIỮ ĐỦ DÒNG ĐỒNG NGHĨA / TRÁI NGHĨA (`└── S: ... | A: ...`) CHO 100% MỌI MỤC Ở CẢ 3 CÂY (I. WORD FORM, II. PREPOSITIONS, III. VOCABULARY)!** Chỉ lược bỏ `| A:` nếu thực sự không có từ trái nghĩa (CẤM bỏ dòng `S:`, CẤM viết `A: —`).\n" +
       "1. `I. WORD FORM` — Từ gốc viết **IN HOA + IN ĐẬM** (`├── **CHOOSE**`, gốc cuối `└── **VARY**`). TẤT CẢ các **TỪ PHÁT SINH VIẾT IN HOA 100% (KHÔNG in đậm)** (`CHOOSE`, `CHOICE`, `CHOOSY`, `CHOSEN`):\n" +
       "```text\n" +
@@ -4248,10 +4249,10 @@ function buildStage5SuperPrompt_(partNum, ctx) {
       "└── believe IN /bɪˈliːv ɪn/ - tin vào → Parents always BELIEVE IN their children's bright future.\n" +
       "    └── S: trust | A: doubt\n" +
       "```\n" +
-      "3. `III. VOCABULARY` — Tiêu đề từng Chủ đề đặt **SÁT LỀ TRÁI** (`**[CHỦ ĐỀ 1: LỐI SỐNG & GIA ĐÌNH]**`), cụm từ khóa **VIẾT IN HOA 100%**, dùng `├── ` / `└── ` kèm đầy đủ dòng `└── S: ...`:\n" +
+      "3. `III. VOCABULARY` — Tiêu đề từng Chủ đề đặt **SÁT LỀ TRÁI** (`**[THEME 1: LIFESTYLE & FAMILY]**`), cụm từ khóa **VIẾT IN HOA 100%**, dùng `├── ` / `└── ` kèm đầy đủ dòng `└── S: ...`:\n" +
       "```text\n" +
       "III. VOCABULARY\n" +
-      "**[CHỦ ĐỀ 1: LỐI SỐNG & GIA ĐÌNH]**\n" +
+      "**[THEME 1: LIFESTYLE & FAMILY]**\n" +
       "├── ADOPT A LIFESTYLE* /əˈdɒpt ə ˈlaɪfstaɪl/ - theo đuổi lối sống → Young people ADOPT A LIFESTYLE of daily exercise.\n" +
       "│   └── S: follow a way of life\n" +
       "└── EXTENDED FAMILY* /ɪkˈstendɪd ˈfæməli/ - đại gia đình → Many grandparents live happily in an EXTENDED FAMILY.\n" +
@@ -4261,37 +4262,32 @@ function buildStage5SuperPrompt_(partNum, ctx) {
   }
   if (partNum === 5) {
     var wfHsRule = ctx.isWfOnlyTree
-      ? "- `I. WORD FORM` (BẢN HỌC SINH TỰ KIỂM TRA): **ZERO TIẾNG VIỆT**. Giữ nguyên nhánh `├── **ROOT**` + `│   ├── DERIV_ALLCAPS (pos) /IPA/ → Câu ví dụ 10–15 từ đủ S+V. => _________` + **GIỮ ĐẦY ĐỦ DÒNG `│   │   └── S: ... | A: ...`**.\n"
-      : "- `I. WORD FORM`: **GIỮ NGUYÊN FULL 100% GIỐNG HỆT BẢN GIÁO VIÊN** (nhánh `├── **ROOT**`, TỪ PHÁT SINH VIẾT HOA 100%, giữ đầy đủ nghĩa tiếng Việt + ví dụ 10–15 từ đủ S+V + **100% DÒNG `└── S: ... | A: ...`**).\n";
+      ? "- `I. WORD FORM` (BẢN HỌC SINH TỰ KIỂM TRA): **ZERO TIẾNG VIỆT**. Giữ nguyên nhánh `├── **ROOT**` + `│   ├── DERIV_ALLCAPS (pos) /IPA/ → Câu ví dụ 8–12 từ đủ S+V. => _________` + **GIỮ ĐẦY ĐỦ DÒNG `│   │   └── S: ... | A: ...`**.\n"
+      : "- `I. WORD FORM`: **GIỮ NGUYÊN FULL 100% GIỐNG HỆT BẢN GIÁO VIÊN** (nhánh `├── **ROOT**`, TỪ PHÁT SINH VIẾT HOA 100%, giữ đầy đủ nghĩa tiếng Việt + ví dụ 8–12 từ đủ S+V + **100% DÒNG `└── S: ... | A: ...`**).\n";
     return globalRule +
       "NHIỆM VỤ: Xuất **PART 5 — MINDMAP TREE: BẢN HỌC SINH** ánh xạ 100% từ PART 4 bên dưới — **GIỮ Y HỆT NHÁNH `├── ` / `└── `, TỪ GỐC IN HOA ĐẬM, TỪ PHÁT SINH & VOCAB IN HOA 100%, VÀ BẮT BUỘC GIỮ NGUYÊN 100% DÒNG ĐỒNG NGHĨA / TRÁI NGHĨA (`└── S: ... | A: ...`) Ở CẢ 3 CÂY (TUYỆT ĐỐI KHÔNG XÓA DÒNG S:/A:!)**:\n" +
       wfHsRule +
       "- `II. PREPOSITIONS`: **ZERO TIẾNG VIỆT**. Nhóm `**[IN]**`... sát lề trái, thay nghĩa VN bằng `=> _________` ở cuối dòng L1, **GIỮ NGUYÊN 100% dòng `└── S: ... | A: ...` bên dưới**.\n" +
-      "- `III. VOCABULARY`: **ZERO TIẾNG VIỆT**. Tiêu đề `**[CHỦ ĐỀ 1: ...]**` sát lề trái, cụm từ khóa **VIẾT IN HOA 100%**, thay nghĩa VN bằng `=> _________` ở cuối dòng L1, **GIỮ NGUYÊN 100% dòng `└── S: ... | A: ...` bên dưới**.\n" +
-      "- MỌI ví dụ **10–15 từ đủ S + V tự nhiên, logic**. KHÔNG dùng `--------`, KHÔNG hiện `A: —`. Đặt trong khối ```text.\n\n" +
+      "- `III. VOCABULARY`: **ZERO TIẾNG VIỆT**. Tiêu đề `**[THEME 1: ENGLISH TITLE]** (100% PURE ENGLISH, NEVER Vietnamese)` sát lề trái, cụm từ khóa **VIẾT IN HOA 100%**, thay nghĩa VN bằng `=> _________` ở cuối dòng L1, **GIỮ NGUYÊN 100% dòng `└── S: ... | A: ...` bên dưới**.\n" +
+      "- MỌI ví dụ **8–12 từ đủ S + V tự nhiên, logic**. KHÔNG dùng `--------`, KHÔNG hiện `A: —`. Đặt trong khối ```text.\n\n" +
       "=== NGUỒN PART 4 / PARTS 1–3 ===\n" + (ctx.part4Text || ctx.p123Combined);
   }
   if (partNum === 7) {
     return globalRule +
-      "NHIỆM VỤ (NHỊP 7A — LÝ THUYẾT DEEP DIVE KHOA HỌC, ZERO OVERLAP): Viết riêng **I. LÝ THUYẾT TRỌNG TÂM** cho chủ điểm Ngữ pháp của Unit này ở độ sâu CHUYÊN SÂU NHẤT (trần " + ctx.targetCeiling + "), phân bổ 5 nhánh **HOÀN TOÀN TÁCH BIỆT, LOGIC, ZERO TRÙNG LẶP**.\n" +
+      "NHIỆM VỤ (NHỊP 7A — LÝ THUYẾT DEEP DIVE SÚC TÍCH, CHUẨN CHUNG CHO MỌI CHỦ ĐIỂM NGỮ PHÁP, ZERO OVERLAP): Viết riêng **I. LÝ THUYẾT TRỌNG TÂM** cho chủ điểm Ngữ pháp của Unit này (trần " + ctx.targetCeiling + ").\n" +
       "(50 câu bài tập & Đáp án sẽ chạy ở nhịp 7B riêng; ở nhịp 7A này DỒN 100% DUNG LƯỢNG cho 5 nhánh Lý thuyết. Cấm rác prompt `MAX ADVANCED`, `NHÁNH 1:`, `/HSG`).\n\n" +
-      "**LUẬT VÀNG CHO CÂU VÍ DỤ PHẦN NGỮ PHÁP (BẮT BUỘC 100%):**\n" +
-      "- MỌI dòng `└── Ví dụ:` CHỈ viết **ĐÚNG 1 CÂU VÍ DỤ DUY NHẤT**, độ dài **CHÍNH XÁC 10–12 TỪ** (TUYỆT ĐỐI KHÔNG quá 12 từ để không bị rớt dòng dài!), dùng từ vựng đơn giản (A1–A2), bảo đảm đầy đủ **Chủ ngữ + Động từ (S + V)** và ý nghĩa trọn vẹn đàng hoàng.\n\n" +
+      "**2 LUẬT VÀNG BẮT BUỘC (ÁP DỤNG CHUNG CHO MỌI CHỦ ĐIỂM NGỮ PHÁP):**\n" +
+      "1. **CÔNG THỨC SIÊU NGẮN GỌN, SÚC TÍCH & IN ĐẬM 100%:** MỌI nhánh con dùng khuôn chuẩn `├── **[NHÃN NGẮN <=4 TỪ]:** **[CÔNG THỨC / DẤU HIỆU SIÊU GỌN <=12 TỪ]**`. TUYỆT ĐỐI CẤM viết câu văn giải thích dài dòng như `DÙNG ĐỂ CHỈ...`, `DÙNG SAU...`, `CẤU TRÚC DÙNG SAU CÁC ĐỘNG TỪ...` — hãy nén thẳng thành công thức/ký hiệu trực quan (VD: `├── **WH-WORD / INDEFINITE:** **WH-WORD / SOMETHING / ANYONE + TO-V**`, `├── **ORDINAL / ONLY:** **THE FIRST / LAST / ONLY / BEST + N + TO-V**`, `├── **PASSIVE SENSE:** **NEED / WANT + V-ING ⇔ TO BE V3/ED**`).\n" +
+      "2. **CÂU VÍ DỤ 8–12 TỪ ĐƠN GIẢN, THÚ VỊ, ĐỦ S+V (MUST):** Dưới mỗi nhánh con viết ĐÚNG 1 dòng `└── Ví dụ:` dài **CHÍNH XÁC 8–12 TỪ**, đủ Chủ ngữ + Động từ (S+V), vui vẻ/thú vị/gần gũi, CHỈ dùng từ vựng A1–A2 siêu đơn giản (không dùng từ khó quanh cấu trúc mục tiêu!).\n\n" +
       "### I. LÝ THUYẾT TRỌNG TÂM\n" +
-      "- Đặt trọn 1 cây kiến thức sạch trong khối ```text dùng nhánh dài đẹp `├── `, `└── `, `│   `.\n" +
-      "- Dòng gốc cột 1 viết sạch (KHÔNG ngoặc vuông): `NGỮ PHÁP TRỌNG TÂM: [TÊN CHỦ ĐIỂM IN HOA]`\n" +
-      "- **BẮT BUỘC VIẾT IN HOA + IN ĐẬM (`**...**`) 100% TIÊU ĐỀ 5 NHÁNH LỚN VÀ 100% CÔNG THỨC / CẶP BẪY A ↔ B / CỤM CỐ ĐỊNH!**\n" +
-      "- **KIẾN TRÚC 5 NHÁNH TÁCH BIỆT HOÀN TOÀN (MECE — ZERO OVERLAP):**\n" +
-      "  1. `├── **CORE FORMULAS & COMPLETE WORD LISTS (CÔNG THỨC & DANH SÁCH TỪ ĐẦY ĐỦ)**` *(Cấu trúc & Kho từ đầy đủ — KHÔNG nói khơi khơi!)*:\n" +
-      "     - Viết **6–9 nhánh con** phủ kín mọi dạng cấu trúc: Khẳng định (+), Phủ định (-), Nghi vấn (?), Tân ngữ (`V + O + ...`), Tính từ/Giới từ đi kèm, Bị động (`PASSIVE`), Hoàn thành (`PERFECT`), ngoại lệ/chính tả.\n" +
-      "     - **BẮT BUỘC LIỆT KÊ ĐẦY ĐỦ FULL DANH SÁCH TỪ / ĐỘNG TỪ / DẤU HIỆU TƯƠNG ỨNG NGAY SAU DẤU `:` CỦA MỖI CÔNG THỨC** (VD: `├── **(+) V + TO-V (ĐỘNG TỪ + TO-V):** AFFORD, AGREE, APPEAR, ARRANGE, ASK, ATTEMPT, CHOOSE, DECIDE, DEMAND, EXPECT, FAIL, HESITATE, HOPE, INTEND, LEARN, MANAGE, OFFER, PLAN, PREPARE, PRETEND, PROMISE, REFUSE, SEEM, TEND, THREATEN, WANT, WISH`). TUYỆT ĐỐI KHÔNG viết mỗi công thức khơi khơi thiếu list từ!\n" +
-      "     - Ngay dưới mỗi nhánh con chỉ cho **ĐÚNG 1 `└── Ví dụ:` (chính xác 10–12 từ đủ S+V, từ đơn giản)**.\n" +
-      "  2. `├── **USES, FUNCTIONS & EXAM SIGNALS (CHỨC NĂNG, NGỮ CẢNH & DẤU HIỆU NHẬN DIỆN NHANH)**` *(Khi nào dùng & Mẹo nhìn đề 1 giây — CẤM LẶP LẠI DANH SÁCH TỪ CỦA NHÁNH 1!)*:\n" +
-      "     - Viết **6–8 nhánh con** hoàn toàn KHÔNG trùng lặp nội dung với Nhánh 1, tập trung vào: (a) **Chức năng ngữ pháp trong câu** (chủ ngữ, bổ ngữ, mục đích `IN ORDER TO`, sau `IT IS + ADJ`, sau `WH-WORD`, sau `THE FIRST/ONLY/LAST + N`, sau đại từ bất định `SOMETHING/NOTHING`...), (b) **Quy tắc ngữ cảnh đặc thù** (VD: động từ giác quan `+ V0` thấy trọn hành động vs `+ V-ING` thấy đang diễn ra; `ALLOW/ADVISE/PERMIT` không tân ngữ `+ V-ING` vs có tân ngữ `+ O + TO-V`; `NEED + V-ING` mang nghĩa bị động...), (c) **Dấu hiệu nhận diện nhanh trong 1 giây khi làm bài thi**.\n" +
-      "     - Mỗi nhánh con có **ĐÚNG 1 `└── Ví dụ:` (chính xác 10–12 từ đủ S+V, từ đơn giản)**.\n" +
-      "  3. `├── **TRANSFORMATION MATRIX (CÔNG THỨC BIẾN ĐỔI CÂU TƯƠNG ĐƯƠNG ⇔)**`: **10–14 cặp công thức `A ⇔ B`** hay ra thi nhất. MỌI công thức **IN HOA + IN ĐẬM** + **1 `└── Ví dụ:` (10–12 từ)**.\n" +
-      "  4. `├── **EXAM TRAPS & CONFUSIONS (CẶP DỄ NHẦM & BẪY THI A ↔ B)**`: **10–14 cặp bẫy `A ↔ B`** sâu sắc nhất (VD: `├── **STOP + TO-V (DỪNG ĐỂ LÀM GÌ) ↔ STOP + V-ING (DỪNG HẲN VIỆC GÌ)**`). 100% **IN HOA + IN ĐẬM** + **1 `└── Ví dụ:` (10–12 từ)**.\n" +
-      "  5. `└── **NATURAL EXPRESSIONS (CỤM CỐ ĐỊNH & KHUNG CÂU ĐIỂM CAO)**`: **10–14 cụm cố định hay ra thi nhất** (VD: `├── **CAN'T HELP + V-ING (KHÔNG THỂ NHỊN ĐƯỢC)**`, `├── **LOOK FORWARD TO + V-ING (MONG ĐỢI)**`). 100% **IN HOA + IN ĐẬM** + **1 `└── Ví dụ:` (10–12 từ)**.\n\n" +
+      "- Đặt trọn 1 cây kiến thức sạch trong khối ```text dùng nhánh `├── `, `└── `, `│   `.\n" +
+      "- Dòng gốc cột 1: `NGỮ PHÁP TRỌNG TÂM: [TÊN CHỦ ĐIỂM IN HOA]`\n" +
+      "- **5 TIÊU ĐỀ NHÁNH LỚN BẮT BUỘC VIẾT ĐÚNG NGUYÊN VĂN TIẾNG ANH THUẦN (KHÔNG THÊM TIẾNG VIỆT, KHÔNG GHI `& DANH SÁCH TỪ ĐẦY ĐỦ`):**\n" +
+      "  1. `├── **CORE FORMULAS**` *(6–9 nhánh con cấu trúc nền tảng & nâng cao + list từ/dấu hiệu tiêu biểu ngay sau `:`, mỗi nhánh 1 ví dụ 8–12 từ)*\n" +
+      "  2. `├── **USES, FUNCTIONS & EXAM SIGNALS**` *(6–8 nhánh con chức năng trong câu, ngữ cảnh đặc thù & mẹo nhận diện 1 giây — ZERO trùng lặp Nhánh 1, công thức cực gọn IN ĐẬM + 1 ví dụ 8–12 từ)*\n" +
+      "  3. `├── **TRANSFORMATION MATRIX**` *(10–14 cặp công thức biến đổi `**A ⇔ B**` siêu gọn hay ra thi nhất + 1 ví dụ 8–12 từ)*\n" +
+      "  4. `├── **EXAM TRAPS & CONFUSIONS**` *(10–14 cặp bẫy `**A ↔ B**` dễ mất điểm nhất, 100% IN HOA IN ĐẬM + 1 ví dụ 8–12 từ)*\n" +
+      "  5. `└── **NATURAL EXPRESSIONS**` *(10–14 cụm cố định điểm cao `**EXPRESSION + FORM (NGHĨA GỌN)**`, 100% IN HOA IN ĐẬM + 1 ví dụ 8–12 từ)*\n\n" +
       "=== NGUỒN NGỮ PHÁP HIỆN TẠI (05_X_GRAMMAR) ===\n" + (ctx.grammarText || "(Theo chuẩn chương trình " + ctx.gradeCode + " - " + ctx.unitName + ")") +
       "\n\n=== TRÍCH ĐOẠN NGUỒN CHÍNH ===\n" + ctx.unitExcerpt;
   }
@@ -4358,7 +4354,7 @@ function buildStage5SuperPrompt_(partNum, ctx) {
     "       (2) **Cùng động từ / tính từ nhưng khác giới từ / tiểu từ (bẫy điền giới từ)**: `BE BASED ON vs BE FOUNDED ON`, `PASS DOWN vs PASS AWAY / PASS OUT`, `TURN OUT vs TURN UP / TURN INTO`, `TAKE PART IN vs TAKE PLACE / TAKE CARE OF`, `BE FAMOUS FOR vs BE FAMOUS AS`, `BE IMPORTANT TO vs BE NECESSARY FOR`, `BE PACKED WITH vs BE CROWDED WITH`.\n" +
     "       (3) **Gần nghĩa nhưng khác ngữ cảnh / collocation**: `SEIZE AN OPPORTUNITY vs TAKE A CHANCE`, `PURSUE EDUCATION vs ATTEND SCHOOL`, `DYE FABRIC vs PAINT`, `CLOSE-KNIT vs INTIMATE`, `ACCESS INFORMATION vs APPROACH`.\n" +
     "     * **CẤM TUYỆT ĐỐI TẠO CẶP TỪ TRÁI NGHĨA (ANTONYMS)** như `✗ EXTENDED FAMILY vs NUCLEAR FAMILY`, `✗ MEET DEADLINES vs MISS DEADLINES`, `✗ BE DEPENDENT ON vs BE INDEPENDENT OF`, `✗ BE EXCITED ABOUT vs BE BORED WITH`, `✗ EAT OUT vs EAT IN` — và CẤM ghép 2 từ không liên quan!\n" +
-    "   - Định dạng chuẩn 1 dòng bullet: `• **KEYWORD A vs KEYWORD B** => [Phân tích ngắn gọn sắc bén điểm khác biệt cốt lõi & bẫy hay sai]. Nhớ vầy cho dễ nè: [1 câu chốt cực dễ nhớ]. Ví dụ KEYWORD A: [Câu ngắn 10–15 từ đủ S+V] [Dịch VN]. Ví dụ KEYWORD B: [Câu ngắn 10–15 từ đủ S+V] [Dịch VN].`\n" +
+    "   - Định dạng chuẩn 1 dòng bullet: `• **KEYWORD A vs KEYWORD B** => [Phân tích ngắn gọn sắc bén điểm khác biệt cốt lõi & bẫy hay sai]. Nhớ vầy cho dễ nè: [1 câu chốt cực dễ nhớ]. Ví dụ KEYWORD A: [Câu ngắn 8–12 từ đủ S+V] [Dịch VN]. Ví dụ KEYWORD B: [Câu ngắn 8–12 từ đủ S+V] [Dịch VN].`\n" +
     "   - Xưng hô chỉ dùng `thầy` và `các bạn`.\n" +
     "6. Cuối cùng ghi đúng 4 dòng Blacklist chống trùng tuyệt đối cho các Unit sau:\n" +
     "=== TÓM TẮT CỐT TRUYỆN (OLD_STORY) ===\n- Nhân vật: [Liệt kê đầy đủ tên tất cả nhân vật]\n- Bối cảnh: [Địa danh & không gian chính]\n- Bảo bối/Vật phẩm: [Các vật phẩm trung tâm]\n- Cú Twist/Mô-típ: [Tóm tắt 2-3 cú twist & cốt truyện chính]\n\n" +
@@ -5854,7 +5850,7 @@ function buildDirectExtractPromptV4_(listType, gradeCode, unitName, targetCeilin
       "   - Phát sinh: deriv1 (pos), deriv2 (pos), deriv3 (pos)... (CHỈ gồm từ cùng gốc hình thái thông dụng, không gắn *)\n" +
       "   - Đồng nghĩa: syn1, syn2\n" +
       "   - Trái nghĩa: ant1, ant2 (để trống nếu không có)\n" +
-      "   - Ví dụ: Complete simple A1-A2 sentence (10-15 words, explicit Subject + Verb) with ROOT_WORD*. [Dịch tiếng Việt]\n\n" + ctxBlock;
+      "   - Ví dụ: Complete simple A1-A2 sentence (8-12 simple A1-A2 words (fun/interesting/informative), explicit Subject + Verb) with ROOT_WORD*. [Dịch tiếng Việt]\n\n" + ctxBlock;
   }
   if (listType === "prep") {
     return headerRule +
@@ -5873,9 +5869,9 @@ function buildDirectExtractPromptV4_(listType, gradeCode, unitName, targetCeilin
       "   - Ví dụ: Short sentence with verb PARTICLE*. [Dịch tiếng Việt]\n\n" + ctxBlock;
   }
   return headerRule +
-    "NHIỆM VỤ: Bóc **46–52 từ/cụm VOCABULARY** đắt giá nhất của Unit, chia ĐÚNG 3 CHỦ ĐỀ (`CHỦ ĐỀ 1:`, `CHỦ ĐỀ 2:`, `CHỦ ĐỀ 3:`), ưu tiên ≥75% ở dạng Collocation 2–4 từ tự nhiên, KHÔNG lặp các từ đã là Word Form/Prep thuần túy, sắp xếp A–Z trong từng Chủ đề.\n" +
+    "NHIỆM VỤ: Bóc **46–52 từ/cụm VOCABULARY** đắt giá nhất của Unit, chia ĐÚNG 3 CHỦ ĐỀ (`THEME 1: [ENGLISH]`, `THEME 2: [ENGLISH]`, `THEME 3: [ENGLISH]` — 100% PURE ENGLISH, ZERO VIETNAMESE!), ưu tiên ≥75% ở dạng Collocation 2–4 từ tự nhiên, KHÔNG lặp các từ đã là Word Form/Prep thuần túy, sắp xếp A–Z trong từng Chủ đề.\n" +
     "ĐỊNH DẠNG MỖI MỤC:\n" +
-    "CHỦ ĐỀ 1: [TÊN CHỦ ĐỀ TIẾNG VIỆT]\n" +
+    "THEME 1: [ENGLISH THEME NAME IN ALL CAPS]\n" +
     "1. KEYWORD COLLOCATION* (pos) /IPA/ — nghĩa tiếng Việt\n" +
     "   - Đồng nghĩa: syn1, syn2\n" +
     "   - Trái nghĩa: ant1, ant2\n" +

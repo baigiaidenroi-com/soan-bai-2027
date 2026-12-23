@@ -1,5 +1,5 @@
 // =========================================================================================
-// ELT STUDIO 2027 V7.9.0 FINAL — Code.gs (100% ZERO-NLM • PHASE 3 OOXML DOCX + PHASE 4 SHEETS)
+// ELT STUDIO 2027 V7.9.1 MASTER — Code.gs (100% ZERO-NLM • PHASE 3 OOXML DOCX + PHASE 4 SHEETS)
 // - GĐ1: 3-Tier Storage (Cache / Properties<1KB / Drive+Sheets) + Auto-Discovery AI Key Hub
 // - GĐ2: Nạp 7 Nguồn + Hybrid OCR 3 Tầng + Checkpoint từng mẻ + Auto-Load Cumulative Memory
 // - GĐ3: Bóc 3 Danh Sách Trực Tiếp bằng Dàn API Keys (100% Zero-NLM, đã xóa sạch Lease-Lock)
@@ -8,7 +8,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "7.9.0",
+  VERSION: "7.9.1",
   DEFAULT_ROOT_FOLDER_ID: "1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
@@ -3566,13 +3566,13 @@ function sanitizeStage5TextG2_(partNum, rawText) {
   if (partNum === 4 || partNum === 5) {
     t = t.replace(/\s*\|\s*A\s*:\s*(?:—|–|-|none|n\/a|không có)?\s*(?=\n|$)/gi, "");
     t = t.replace(/=>\s*-{4,}/g, "=> _________");
-    // V7.9: Chuẩn hóa nhánh đẹp cân đối ├─── / └─── (dài 3 gạch) + bỏ trục ngoài trước [CHỦ ĐỀ ...] & [IN]/[TO]... + IN HOA từ phát sinh!
+    // V7.9: Chuẩn hóa nhánh đẹp cân đối ├── / └── (chuẩn 2 gạch đẹp mắt) + bỏ trục ngoài trước [CHỦ ĐỀ ...] & [IN]/[TO]... + IN HOA từ phát sinh!
     t = t.split("\n").map(function(ln) {
-      var s = ln.replace(/├(?:─*)\s+/g, "├─── ").replace(/└(?:─*)\s+/g, "└─── ");
+      var s = ln.replace(/├(?:─*)\s+/g, "├── ").replace(/└(?:─*)\s+/g, "└── ");
       if (/^[├└]─*\s*\*{0,2}\[(?:CHỦ ĐỀ|THEME|IN|TO|AT|ON|OF|FOR|FROM|WITH|BY|ABOUT|INTO|OUT|UP|DOWN|OFF|OVER|AFTER|THROUGH|PHRASAL VERBS)[^\]]*\]\*{0,2}\s*$/i.test(s.trim())) {
         s = s.trim().replace(/^[├└]─*\s*/, "");
       }
-      s = s.replace(/^(\s*(?:│\s*)*[├└]───\s+)([a-zA-Z][a-zA-Z'-]{1,28})(\s*\((?:n|v|adj|adv|n\/v|v\/n|c|u)\))/i, function(full, pfx, w, pos) {
+      s = s.replace(/^(\s*(?:│\s*)*[├└]──\s+)([a-zA-Z][a-zA-Z'-]{1,28})(\s*\((?:n|v|adj|adv|n\/v|v\/n|c|u)\))/i, function(full, pfx, w, pos) {
         return pfx + w.toUpperCase() + pos;
       });
       return s;
@@ -3587,9 +3587,9 @@ function sanitizeStage5TextG2_(partNum, rawText) {
          .replace(/\/HSG\s*(?:&|và)?\s*Traps/gi, "")
          .replace(/([├└]──?\s*\*{0,2})NHÁNH\s*\d+\s*:\s*/gi, "$1");
     t = t.split("\n").map(function(ln) {
-      var s = ln.replace(/├(?:─*)\s+/g, "├─── ").replace(/└(?:─*)\s+/g, "└─── ").replace(/\/HSG\b/gi, "");
-      if (/^[├└]───\s+\*{0,2}(?:CORE FORMULAS|USES & SIGNALS|TRANSFORMATION MATRIX|EXAM TRAPS|NATURAL EXPRESSIONS)/i.test(s.trim())) {
-        s = s.replace(/^(\s*[├└]───\s+)\*{0,2}(.+?)\*{0,2}$/, function(m, pfx, rest) { return pfx + "**" + rest.toUpperCase() + "**"; });
+      var s = ln.replace(/├(?:─*)\s+/g, "├── ").replace(/└(?:─*)\s+/g, "└── ").replace(/\/HSG\b/gi, "");
+      if (/^[├└]──\s+\*{0,2}(?:CORE FORMULAS|USES & SIGNALS|TRANSFORMATION MATRIX|EXAM TRAPS|NATURAL EXPRESSIONS)/i.test(s.trim())) {
+        s = s.replace(/^(\s*[├└]──\s+)\*{0,2}(.+?)\*{0,2}$/, function(m, pfx, rest) { return pfx + "**" + rest.toUpperCase() + "**"; });
       }
       // Tự in đậm công thức ngữ pháp dạng `S + ...` hoặc chứa `⇔` nếu chưa có `**`
       if (/(?:S\s*\+\s*[A-Za-z]|⇔)/.test(s) && s.indexOf("**") === -1 && !/^\s*Q?\d+[.)]/.test(s)) {
@@ -3599,15 +3599,15 @@ function sanitizeStage5TextG2_(partNum, rawText) {
     }).join("\n");
   }
   if (partNum === 8) {
-    t = t.split("\n").map(function(line) {
-      if (/(?:\|--|^\s*--|^[│├└])/.test(line)) {
+    t = t.split("\n").filter(function(line) {
+      return !/^\s*[│├└─|\-\s]*BaiGiaiDenRoi\.com\s*$/i.test(line);
+    }).map(function(line) {
+      if (/(?:\|--|^\s*\|?\s*--|^[│├└])/.test(line)) {
         return line
           .replace(/\|\s*Pattern\s*:[^|\n]+/gi, "")
           .replace(/\bPattern\s*:[^|\n]+\|\s*/gi, "")
           .replace(/\bFormula\s*:\s*/gi, "")
-          .replace(/├──\s*/g, "├ ").replace(/└──\s*/g, "└ ")
-          .replace(/\s*\|\s*\|\s*/g, " | ")
-          .replace(/\s{2,}/g, " ");
+          .replace(/\s*\|\s*\|\s*/g, " | ");
       }
       return line;
     }).join("\n");
@@ -4102,26 +4102,23 @@ function allocateUnique12PanelKeywords_(p23Inv) {
 
 function buildPart10ComicSubPrompt_(ctx, part8AText, p23Inv) {
   var panelAllocation = allocateUnique12PanelKeywords_(p23Inv);
-  return "ROLE: Master Clean High-Key Xianxia Action Manga 12-Panel Comic Director & Prompt Architect.\n" +
+  return "ROLE: Master Clean High-Key Shonen/Xianxia 12-Panel Educational Comic Director.\n" +
     STAGE5_A4_IMAGE_MASTER_LOCK_ + "\n" +
-    "TASK: Convert the EXACT written story below into **ONE COMPLETE, PUBLICATION-GRADE, PANEL-BY-PANEL (PANELS 1 TO 12) ENGLISH MANGA IMAGE-GENERATION PROMPT** on a **FULL ISO A4 LANDSCAPE (297mm x 210mm, exact 1.414:1)** sheet:\n" +
-    "1. **EXACT 4-COLUMNS-WIDE × 3-ROWS-TALL LANDSCAPE GRID (STRICTLY 4 PANELS PER ROW × 3 ROWS — NEVER 3×4!):**\n" +
-    "   - Full ISO A4 Landscape (`297mm x 210mm`, exact `1.414:1` wide horizontal), flat 2D straight-on (`0°`), `0-1mm` outer bleed, crisp `1.2pt` pure-black borders, tight `2mm` pure-white gutters. ZERO page title, ZERO header banner, ZERO panel numbers.\n" +
-    "   - **ROW 1 (TOP — 4 panels L➔R):** Panel 1 | Panel 2 | Panel 3 | Panel 4 (MR. TIEN).\n" +
-    "   - **ROW 2 (MID — 4 panels L➔R):** Panel 5 | Panel 6 | Panel 7 | Panel 8.\n" +
-    "   - **ROW 3 (BOT — 4 panels L➔R):** Panel 9 | Panel 10 (MR. TIEN) | Panel 11 (MR. TIEN) | Panel 12 (Cliffhanger).\n" +
-    "   - **ORGANIC FULL-PANEL COMIC COMPOSITION (NEVER SPLIT INTO ART-LEFT / TEXT-SIDEBAR-RIGHT!):** Every panel is ONE unified dynamic manga scene filling 100% of the panel box, with 2–3 large rounded oval comic speech bubbles tucked naturally around the top/bottom corners pointing to speakers and bold hand-drawn comic SFX (`RUSTLE!`, `WHOOSH!`, `SWOOSH!`, `ZAP!`, `CLANG!`, `BOOM!`, `CRASH!`) integrated into the action.\n" +
-    "2. **MATURE SHONEN/MANHUA ACTION PROPORTIONS (1:6 – 1:6.5 — ZERO CHIBI):**\n" +
-    "   - Expressive heroic xianxia characters in dynamic cinematic angles (low-angle, Dutch tilt, foreshortening, close-up emotion).\n" +
-    "   - **MR. TIEN** (slightly chubby charismatic mentor in square glasses holding pointer/chalkboard/megaphone stamped `BAIGIAIDENROI.COM`) appears **STRICTLY ONLY in Panels 4, 10, 11**.\n" +
-    "3. **HIGH-KEY 70/30 BRIGHT CLEAN WHITE BACKGROUND & 1-BIT PURE B&W (`#000000` / `#FFFFFF` ONLY):**\n" +
-    "   - 65-75% bright pure white paper, airy `0.4-0.9pt` G-pen contours, white hair highlights, ZERO gray fills/halftone, ZERO color-trigger words (`hologram/neon/glow/laser/gold/digital screen` BANNED).\n" +
-    "   - **100% PURE ENGLISH ONLY:** ABSOLUTE ZERO Vietnamese words anywhere in the comic (NEVER print `CHỦ ĐỀ`, `LỐI SỐNG`, or any Vietnamese text!).\n" +
-    "4. **PUNCHY 2–5 WORD COMIC SPEECH BALLOONS + SMART CONJUGATION WHEN SUBJECT IS PRESENT (ZERO `*`):**\n" +
-    "   - Place **100% OF THE PRE-ALLOCATED UNIQUE ENGLISH KEYWORDS** below across Panels 1–12 (2–3 per panel, **0% DUPLICATES**, **ZERO `*` asterisks**).\n" +
-    "   - **KEEP BALLOONS SHORT, SNAPPY & GIANT (2–5 words/bubble, NEVER bloated 7–8 word paragraphs!)** so lettering stays huge and crisp — crisp noun phrases or short commands are PERFECT (`OUR EXTENDED FAMILY!`, `STAY FAMILY-ORIENTED!`, `A BUDDHIST MONK!`, `SUCH A GENERATION GAP!`, `MEET DEADLINES, HERO!`, `PASS DOWN THROUGH US!`).\n" +
-    "   - **ONLY RULE ON GRAMMAR:** Whenever a balloon includes a **subject** (`YOU`, `I`, `WE`, `HE`, `SHE`, `IT`, `THEY`), you MUST conjugate `BE` / verb & add natural articles properly (NEVER leave uninflected dictionary `BE` after a subject!): `✗ YOU BE DEPENDENT ON IT!` ➔ `✓ YOU ARE DEPENDENT ON IT!`, `✗ SAVE THIS DYE FABRIC!` ➔ `✓ WE DYE THIS FABRIC!`, `✗ I KEEP PROMISE!` ➔ `✓ I KEEP MY PROMISE!`, `✗ ADOPT LIFESTYLE TODAY!` ➔ `✓ ADOPT A NEW LIFESTYLE!`.\n" +
-    "5. **OUTPUT STRUCTURE:** `[SECTION A — 4-COL × 3-ROW LANDSCAPE CANVAS & 1-BIT INKING SPEC]` | `[SECTION B — CHARACTER & PROP BIBLE]` | `[SECTION C — PANEL-BY-PANEL DIRECTOR SCRIPT (PANELS 1 TO 12)]` | `[SECTION D — FINAL 12-PANEL PURE-ENGLISH QA LOCK]`.\n" +
+    "TASK: Convert the written story below into **ONE COMPLETE, PANEL-BY-PANEL (PANELS 1 TO 12) ENGLISH COMIC IMAGE-GENERATION PROMPT** on a **FULL ISO A4 LANDSCAPE (297mm x 210mm, exact 1.414:1)** sheet:\n" +
+    "1. **EXACT 4-COLUMNS-WIDE × 3-ROWS-TALL LANDSCAPE GRID (4 PANELS PER ROW × 3 ROWS — NEVER 3×4!):**\n" +
+    "   - Row 1: P1 | P2 | P3 | P4 (MR. TIEN) • Row 2: P5 | P6 | P7 | P8 • Row 3: P9 | P10 (MR. TIEN) | P11 (MR. TIEN) | P12 (Cliffhanger). `0-1mm` bleed, crisp `1.2pt` borders, `2mm` pure-white gutters. ZERO page title, ZERO panel numbers.\n" +
+    "   - **FLEXIBLE, BALANCED BUBBLE & SFX CHOREOGRAPHY (STRICTLY FORBIDDEN TO STACK ALL BUBBLES ON THE RIGHT!):** Vary bubble positions organically across **TOP-LEFT, TOP-RIGHT, BOTTOM-LEFT, and BOTTOM-RIGHT** from panel to panel (2–3 crisp rounded oval speech bubbles/panel curving naturally around the characters, NEVER a rigid stacked column on the right side!). Also vary hand-drawn comic SFX (`RUSTLE!`, `WHOOSH!`, `SWOOSH!`, `ZAP!`, `CLANG!`, `BOOM!`, `CRASH!`) freely across top-right, bottom-left, or bottom-center integrated naturally with the action.\n" +
+    "2. **SHARP, CLEAN, EXPRESSIVE CHARACTER ART & MANDATORY CHUBBY MR. TIEN LOCK:**\n" +
+    "   - **MR. TIEN (STRICTLY CHUBBY — NON-NEGOTIABLE!):** Appears **ONLY in Panels 4, 10, 11** — MUST ALWAYS be drawn **visibly CHUBBY/PLUMP with a warm round friendly face**, cheerful big smile, round/oval glasses, neat short hair, holding a chalkboard/wooden scroll/megaphone stamped **`BAIGIAIDENROI.COM`** (STRICTLY FORBIDDEN: slim, skinny, or muscular Mr. Tien!).\n" +
+    "   - **CRISP, SHARP, UNCLUTTERED CHARACTER LINEWORK:** Draw protagonists/elders with sharp expressive faces, clean dynamic poses, and **AIRY LIGHT HAIR WITH GENEROUS WHITE HIGHLIGHT STREAKS** (STRICTLY FORBIDDEN: heavy dense black hair masses or overly intricate crosshatching that make panels look dark or messy!).\n" +
+    "3. **ULTRA-CLEAN BRIGHT WHITE BACKGROUNDS (70–75% PURE `#FFFFFF`) & ZERO VIETNAMESE:**\n" +
+    "   - Keep **70–75% of every panel bright clean pure-white paper** (`#FFFFFF`) with ONLY **1–3 minimalist crisp background contour strokes** (a simple roof eave, a clean horizon line, 1–2 minimalist clouds — ZERO cluttered bookshelves, ZERO busy crowds, ZERO heavy dark skies, ZERO gray fills/screentone, ZERO color-trigger words like `hologram/neon/glow/laser/gold/digital screen`).\n" +
+    "   - **100% PURE ENGLISH ONLY:** ABSOLUTE ZERO Vietnamese words anywhere in the comic.\n" +
+    "4. **PUNCHY 2–4 WORD KW-FIRST SPEECH BALLOONS + SMART CONJUGATION ONLY WHEN SUBJECT IS PRESENT (ZERO `*`):**\n" +
+    "   - Use **100% OF THE PRE-ALLOCATED UNIQUE ENGLISH KEYWORDS** below across Panels 1–12 (2–3 per panel, **0% DUPLICATES**, **ZERO `*` asterisks**).\n" +
+    "   - **PREFER CRISP, SHORT, GIANT KW PHRASES / IMPERATIVES (2–4 words/bubble — NEVER forced long sentences!):** Direct punchy bubbles like `OUR EXTENDED FAMILY!`, `STAY FAMILY-ORIENTED!`, `SUCH A GENERATION GAP!`, `A BUDDHIST MONK!`, `WELL-PRESERVED TRADITIONS!`, `PASS DOWN THROUGH US!`, `MEET DEADLINES, HERO!`, `EAT DEEP-FRIED DISHES!`, `STAY AWAY FROM JUNK!`, `ACCESS INFORMATION WISELY!`, `CLOSE-KNIT COMMUNITY!` keep text huge and clean.\n" +
+    "   - **GRAMMAR RULE WHEN SUBJECT IS PRESENT:** Whenever a bubble includes a subject (`I`, `YOU`, `WE`, `HE`, `SHE`, `IT`, `THEY`), MUST conjugate `BE` / verb & articles naturally (`✗ YOU BE DEPENDENT ON IT!` ➔ `✓ YOU ARE DEPENDENT ON IT!`, `✗ SAVE THIS DYE FABRIC!` ➔ `✓ WE DYE THIS FABRIC!`, `✗ I KEEP PROMISE!` ➔ `✓ I KEEP MY PROMISE!`, `✗ TURN OUT TO FAIL?!` ➔ `✓ IT TURNED OUT TO FAIL?!`).\n" +
+    "5. **OUTPUT STRUCTURE:** `[SECTION A — 4-COL × 3-ROW LANDSCAPE CANVAS & CLEAN HIGH-KEY SPEC]` | `[SECTION B — CHARACTER BIBLE (CHUBBY MR. TIEN + SHARP CLEAN HEROES)]` | `[SECTION C — PANEL-BY-PANEL SCRIPT 1 TO 12 (VARIED L/R BUBBLE & SFX PLACEMENT)]` | `[SECTION D — FINAL PURE-ENGLISH QA LOCK]`.\n" +
     "NO intro/outro chatter. Start directly with exact heading:\n### PART 10C — 12-PANEL COMIC IMAGE PROMPT\n\n" +
     "=== PRE-ALLOCATED PURE-ENGLISH UNIQUE KEYWORDS (100% REQUIRED, 0% REPEATS, 0% VIETNAMESE) ===\n" + panelAllocation +
     "\n\n=== WRITTEN STORY (PART 8A) ===\n" + String(part8AText || "").slice(0, 12000);
@@ -4178,54 +4175,54 @@ function buildStage5SuperPrompt_(partNum, ctx) {
     return globalRule +
       "NHIỆM VỤ: Xuất **PART 4 — MINDMAP TREE: BẢN GIÁO VIÊN (FULL)** ánh xạ CHÍNH XÁC 100% dữ liệu từ P1-P3 bên dưới (KHÔNG thiếu, KHÔNG trùng, KHÔNG bịa).\n" +
       "**KHUÔN HÌNH CÂY CÂN ĐỐI ĐẸP MẮT & ĐỦ S:/A: Ở CẢ 3 CÂY (BẮT BUỘC TUYỆT ĐỐI):**\n" +
-      "- Dùng nhánh chuẩn dài 3 gạch **`├─── `** và **`└─── `** (thụt lề `│   ├─── `, `│   │   └─── `). KHÔNG dùng tab.\n" +
+      "- Dùng nhánh chuẩn chuẩn 2 gạch đẹp mắt **`├── `** và **`└── `** (thụt lề `│   ├── `, `│   │   └── `). KHÔNG dùng tab.\n" +
       "- Mọi câu ví dụ tiếng Anh dài **8–10 từ**, PHẢI có đủ **Chủ ngữ + Động từ (S + V)**, ý nghĩa tự nhiên, logic (CẤM câu cụt như `Hard to CHOOSE...` hay `A CONSIDERABLE amount...`).\n" +
-      "- **BẮT BUỘC GIỮ ĐỦ DÒNG ĐỒNG NGHĨA / TRÁI NGHĨA (`└─── S: ... | A: ...`) CHO 100% MỌI MỤC Ở CẢ 3 CÂY (I. WORD FORM, II. PREPOSITIONS, III. VOCABULARY)!** Chỉ lược bỏ `| A:` nếu thực sự không có từ trái nghĩa (CẤM bỏ dòng `S:`, CẤM viết `A: —`).\n" +
-      "1. `I. WORD FORM` — Từ gốc viết **IN HOA + IN ĐẬM** (`├─── **CHOOSE**`, gốc cuối `└─── **VARY**`). TẤT CẢ các **TỪ PHÁT SINH VIẾT IN HOA 100% (KHÔNG in đậm)** (`CHOOSE`, `CHOICE`, `CHOOSY`, `CHOSEN`):\n" +
+      "- **BẮT BUỘC GIỮ ĐỦ DÒNG ĐỒNG NGHĨA / TRÁI NGHĨA (`└── S: ... | A: ...`) CHO 100% MỌI MỤC Ở CẢ 3 CÂY (I. WORD FORM, II. PREPOSITIONS, III. VOCABULARY)!** Chỉ lược bỏ `| A:` nếu thực sự không có từ trái nghĩa (CẤM bỏ dòng `S:`, CẤM viết `A: —`).\n" +
+      "1. `I. WORD FORM` — Từ gốc viết **IN HOA + IN ĐẬM** (`├── **CHOOSE**`, gốc cuối `└── **VARY**`). TẤT CẢ các **TỪ PHÁT SINH VIẾT IN HOA 100% (KHÔNG in đậm)** (`CHOOSE`, `CHOICE`, `CHOOSY`, `CHOSEN`):\n" +
       "```text\n" +
       "I. WORD FORM\n" +
-      "├─── **CHOOSE**\n" +
-      "│   ├─── CHOOSE (v) /tʃuːz/ - lựa chọn → Students can CHOOSE their favorite club this semester.\n" +
-      "│   │   └─── S: select, pick | A: reject, refuse\n" +
-      "│   ├─── CHOICE (n) /tʃɔɪs/ - sự lựa chọn → She made a wise CHOICE about her career.\n" +
-      "│   │   └─── S: option, selection\n" +
-      "│   └─── CHOSEN (adj) /ˈtʃəʊzn/ - được chọn → He became the CHOSEN leader of our class.\n" +
-      "│       └─── S: selected, picked\n" +
-      "└─── **VARY**\n" +
-      "    ├─── VARY (v) /ˈveəri/ - thay đổi → Local food prices VARY greatly across each season.\n" +
-      "    │   └─── S: change, differ\n" +
-      "    └─── VARIOUS (adj) /ˈveəriəs/ - đa dạng → Our school offers VARIOUS clubs for every student.\n" +
-      "        └─── S: diverse, different\n" +
+      "├── **CHOOSE**\n" +
+      "│   ├── CHOOSE (v) /tʃuːz/ - lựa chọn → Students can CHOOSE their favorite club this semester.\n" +
+      "│   │   └── S: select, pick | A: reject, refuse\n" +
+      "│   ├── CHOICE (n) /tʃɔɪs/ - sự lựa chọn → She made a wise CHOICE about her career.\n" +
+      "│   │   └── S: option, selection\n" +
+      "│   └── CHOSEN (adj) /ˈtʃəʊzn/ - được chọn → He became the CHOSEN leader of our class.\n" +
+      "│       └── S: selected, picked\n" +
+      "└── **VARY**\n" +
+      "    ├── VARY (v) /ˈveəri/ - thay đổi → Local food prices VARY greatly across each season.\n" +
+      "    │   └── S: change, differ\n" +
+      "    └── VARIOUS (adj) /ˈveəriəs/ - đa dạng → Our school offers VARIOUS clubs for every student.\n" +
+      "        └── S: diverse, different\n" +
       "```\n" +
-      "2. `II. PREPOSITIONS` — Nhóm giới từ `[IN]`, `[TO]`, `[FOR]`, `[ON]`, `[WITH]`, `[PHRASAL VERBS]` đặt **SÁT LỀ TRÁI** và IN ĐẬM (`**[IN]**`), cụm con dùng `├─── ` / `└─── `, kèm đầy đủ dòng `└─── S: ...`:\n" +
+      "2. `II. PREPOSITIONS` — Nhóm giới từ `[IN]`, `[TO]`, `[FOR]`, `[ON]`, `[WITH]`, `[PHRASAL VERBS]` đặt **SÁT LỀ TRÁI** và IN ĐẬM (`**[IN]**`), cụm con dùng `├── ` / `└── `, kèm đầy đủ dòng `└── S: ...`:\n" +
       "```text\n" +
       "II. PREPOSITIONS\n" +
       "**[IN]**\n" +
-      "├─── take part IN /teɪk pɑːt ɪn/ - tham gia → All students TAKE PART IN the spring festival.\n" +
-      "│   └─── S: join, participate in\n" +
-      "└─── believe IN /bɪˈliːv ɪn/ - tin vào → Parents always BELIEVE IN their children's bright future.\n" +
-      "    └─── S: trust | A: doubt\n" +
+      "├── take part IN /teɪk pɑːt ɪn/ - tham gia → All students TAKE PART IN the spring festival.\n" +
+      "│   └── S: join, participate in\n" +
+      "└── believe IN /bɪˈliːv ɪn/ - tin vào → Parents always BELIEVE IN their children's bright future.\n" +
+      "    └── S: trust | A: doubt\n" +
       "```\n" +
-      "3. `III. VOCABULARY` — Tiêu đề từng Chủ đề đặt **SÁT LỀ TRÁI** (`**[CHỦ ĐỀ 1: LỐI SỐNG & GIA ĐÌNH]**`), cụm từ khóa **VIẾT IN HOA 100%**, dùng `├─── ` / `└─── ` kèm đầy đủ dòng `└─── S: ...`:\n" +
+      "3. `III. VOCABULARY` — Tiêu đề từng Chủ đề đặt **SÁT LỀ TRÁI** (`**[CHỦ ĐỀ 1: LỐI SỐNG & GIA ĐÌNH]**`), cụm từ khóa **VIẾT IN HOA 100%**, dùng `├── ` / `└── ` kèm đầy đủ dòng `└── S: ...`:\n" +
       "```text\n" +
       "III. VOCABULARY\n" +
       "**[CHỦ ĐỀ 1: LỐI SỐNG & GIA ĐÌNH]**\n" +
-      "├─── ADOPT A LIFESTYLE* /əˈdɒpt ə ˈlaɪfstaɪl/ - theo đuổi lối sống → Young people ADOPT A LIFESTYLE of daily exercise.\n" +
-      "│   └─── S: follow a way of life\n" +
-      "└─── EXTENDED FAMILY* /ɪkˈstendɪd ˈfæməli/ - đại gia đình → Many grandparents live happily in an EXTENDED FAMILY.\n" +
-      "    └─── S: multi-generational family | A: nuclear family\n" +
+      "├── ADOPT A LIFESTYLE* /əˈdɒpt ə ˈlaɪfstaɪl/ - theo đuổi lối sống → Young people ADOPT A LIFESTYLE of daily exercise.\n" +
+      "│   └── S: follow a way of life\n" +
+      "└── EXTENDED FAMILY* /ɪkˈstendɪd ˈfæməli/ - đại gia đình → Many grandparents live happily in an EXTENDED FAMILY.\n" +
+      "    └── S: multi-generational family | A: nuclear family\n" +
       "```\n\n" +
       "=== DỮ LIỆU ĐÃ PHÊ DUYỆT P1–P3 ===\n" + ctx.p123Combined;
   }
   if (partNum === 5) {
     var wfHsRule = ctx.isWfOnlyTree
-      ? "- `I. WORD FORM` (BẢN HỌC SINH TỰ KIỂM TRA): **ZERO TIẾNG VIỆT**. Giữ nguyên nhánh `├─── **ROOT**` + `│   ├─── DERIV_ALLCAPS (pos) /IPA/ → Câu ví dụ 8-10 từ đủ S+V. => _________` + **GIỮ ĐẦY ĐỦ DÒNG `│   │   └─── S: ... | A: ...`**.\n"
-      : "- `I. WORD FORM`: **GIỮ NGUYÊN FULL 100% GIỐNG HỆT BẢN GIÁO VIÊN** (nhánh `├─── **ROOT**`, TỪ PHÁT SINH VIẾT HOA 100%, giữ đầy đủ nghĩa tiếng Việt + ví dụ 8–10 từ đủ S+V + **100% DÒNG `└─── S: ... | A: ...`**).\n";
+      ? "- `I. WORD FORM` (BẢN HỌC SINH TỰ KIỂM TRA): **ZERO TIẾNG VIỆT**. Giữ nguyên nhánh `├── **ROOT**` + `│   ├── DERIV_ALLCAPS (pos) /IPA/ → Câu ví dụ 8-10 từ đủ S+V. => _________` + **GIỮ ĐẦY ĐỦ DÒNG `│   │   └── S: ... | A: ...`**.\n"
+      : "- `I. WORD FORM`: **GIỮ NGUYÊN FULL 100% GIỐNG HỆT BẢN GIÁO VIÊN** (nhánh `├── **ROOT**`, TỪ PHÁT SINH VIẾT HOA 100%, giữ đầy đủ nghĩa tiếng Việt + ví dụ 8–10 từ đủ S+V + **100% DÒNG `└── S: ... | A: ...`**).\n";
     return globalRule +
-      "NHIỆM VỤ: Xuất **PART 5 — MINDMAP TREE: BẢN HỌC SINH** ánh xạ 100% từ PART 4 bên dưới — **GIỮ Y HỆT NHÁNH `├─── ` / `└─── `, TỪ GỐC IN HOA ĐẬM, TỪ PHÁT SINH & VOCAB IN HOA 100%, VÀ BẮT BUỘC GIỮ NGUYÊN 100% DÒNG ĐỒNG NGHĨA / TRÁI NGHĨA (`└─── S: ... | A: ...`) Ở CẢ 3 CÂY (TUYỆT ĐỐI KHÔNG XÓA DÒNG S:/A:!)**:\n" +
+      "NHIỆM VỤ: Xuất **PART 5 — MINDMAP TREE: BẢN HỌC SINH** ánh xạ 100% từ PART 4 bên dưới — **GIỮ Y HỆT NHÁNH `├── ` / `└── `, TỪ GỐC IN HOA ĐẬM, TỪ PHÁT SINH & VOCAB IN HOA 100%, VÀ BẮT BUỘC GIỮ NGUYÊN 100% DÒNG ĐỒNG NGHĨA / TRÁI NGHĨA (`└── S: ... | A: ...`) Ở CẢ 3 CÂY (TUYỆT ĐỐI KHÔNG XÓA DÒNG S:/A:!)**:\n" +
       wfHsRule +
-      "- `II. PREPOSITIONS`: **ZERO TIẾNG VIỆT**. Nhóm `**[IN]**`... sát lề trái, thay nghĩa VN bằng `=> _________` ở cuối dòng L1, **GIỮ NGUYÊN 100% dòng `└─── S: ... | A: ...` bên dưới**.\n" +
-      "- `III. VOCABULARY`: **ZERO TIẾNG VIỆT**. Tiêu đề `**[CHỦ ĐỀ 1: ...]**` sát lề trái, cụm từ khóa **VIẾT IN HOA 100%**, thay nghĩa VN bằng `=> _________` ở cuối dòng L1, **GIỮ NGUYÊN 100% dòng `└─── S: ... | A: ...` bên dưới**.\n" +
+      "- `II. PREPOSITIONS`: **ZERO TIẾNG VIỆT**. Nhóm `**[IN]**`... sát lề trái, thay nghĩa VN bằng `=> _________` ở cuối dòng L1, **GIỮ NGUYÊN 100% dòng `└── S: ... | A: ...` bên dưới**.\n" +
+      "- `III. VOCABULARY`: **ZERO TIẾNG VIỆT**. Tiêu đề `**[CHỦ ĐỀ 1: ...]**` sát lề trái, cụm từ khóa **VIẾT IN HOA 100%**, thay nghĩa VN bằng `=> _________` ở cuối dòng L1, **GIỮ NGUYÊN 100% dòng `└── S: ... | A: ...` bên dưới**.\n" +
       "- MỌI ví dụ **8–10 từ đủ S + V tự nhiên, logic**. KHÔNG dùng `--------`, KHÔNG hiện `A: —`. Đặt trong khối ```text.\n\n" +
       "=== NGUỒN PART 4 / PARTS 1–3 ===\n" + (ctx.part4Text || ctx.p123Combined);
   }
@@ -4235,9 +4232,9 @@ function buildStage5SuperPrompt_(partNum, ctx) {
       "(Mục IV Mindmap Image Prompt sẽ được sinh ở nhịp 2 riêng — ở nhịp này DỪNG NGAY SAU `=== HẾT ĐÁP ÁN ===`).\n" +
       "KHAI THÁC ĐẦY ĐỦ CHIỀU SÂU THEO TRẦN " + ctx.targetCeiling + ". XUẤT ĐÚNG 3 MỤC SẠCH CHUẨN IN ẤN:\n\n" +
       "### I. LÝ THUYẾT TRỌNG TÂM\n" +
-      "- Đặt trọn 1 cây kiến thức sạch trong khối ```text dùng nhánh dài đẹp `├─── `, `└─── `, `│   `.\n" +
+      "- Đặt trọn 1 cây kiến thức sạch trong khối ```text dùng nhánh dài đẹp `├── `, `└── `, `│   `.\n" +
       "- Dòng gốc ở cột 1 viết thật sạch (KHÔNG ngoặc vuông, KHÔNG ghi trần lớp/HSG): `NGỮ PHÁP TRỌNG TÂM: [TÊN CHỦ ĐIỂM IN HOA]`\n" +
-      "- **BẮT BUỘC XÓA CHỮ `NHÁNH 1:` / `NHÁNH 2:`...**; **VIẾT IN HOA + IN ĐẬM 100% TIÊU ĐỀ CÁC NHÁNH CHÍNH** (VD: `├─── **CORE FORMULAS (CÔNG THỨC NỀN TẢNG)**`, `├─── **USES & SIGNALS (CÁCH DÙNG & DẤU HIỆU)**`) VÀ **VIẾT IN HOA + IN ĐẬM 100% MỌI CÔNG THỨC** (VD: `**(+) V + TO-INFINITIVE:**`, `**S + PREFER + V-ING + TO + V-ING ⇔ S + WOULD RATHER + V0 + THAN + V0**`):\n" +
+      "- **BẮT BUỘC XÓA CHỮ `NHÁNH 1:` / `NHÁNH 2:`...**; **VIẾT IN HOA + IN ĐẬM 100% TIÊU ĐỀ CÁC NHÁNH CHÍNH** (VD: `├── **CORE FORMULAS (CÔNG THỨC NỀN TẢNG)**`, `├── **USES & SIGNALS (CÁCH DÙNG & DẤU HIỆU)**`) VÀ **VIẾT IN HOA + IN ĐẬM 100% MỌI CÔNG THỨC** (VD: `**(+) V + TO-INFINITIVE:**`, `**S + PREFER + V-ING + TO + V-ING ⇔ S + WOULD RATHER + V0 + THAN + V0**`):\n" +
       "  1. `├ **CORE FORMULAS (Công thức nền tảng)**`: (+), (-), (?), quy tắc chia/chính tả.\n" +
       "  2. `├ **USES & SIGNALS (Cách dùng & Dấu hiệu)**`: chia rõ cơ bản và nâng cao.\n" +
       "  3. `├ **TRANSFORMATION MATRIX (Công thức biến đổi câu tương đương ⇔)**`: toàn bộ cặp chuyển đổi kinh điển, MỌI công thức IN ĐẬM.\n" +

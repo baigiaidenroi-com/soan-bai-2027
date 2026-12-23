@@ -10,7 +10,10 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231d4ed8'/%3E%3Cstop offset='100%25' stop-color='%230f172a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M14 19c0-2 2-3 4-3h10c3 0 4 1.5 4 4v25c0-1.5-2-2.5-4-2.5H18c-2 0-4 1-4 2.5V19z' fill='%23ffffff'/%3E%3Cpath d='M50 19c0-2-2-3-4-3H36c-3 0-4 1.5-4 4v25c0-1.5 2-2.5 4-2.5h10c2 0 4 1 4 2.5V19z' fill='%23dbeafe'/%3E%3Cpath d='M36 9l-9 17h7l-4 15 13-19h-7l4-13z' fill='%23facc15' stroke='%230f172a' stroke-width='1.8' stroke-linejoin='round'/%3E%3Ctext x='32' y='58' font-family='Arial,sans-serif' font-size='11' font-weight='900' fill='%2338bdf8' text-anchor='middle'%3EELT%3C/text%3E%3C/svg%3E">
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='24' font-weight='900' fill='%23facc15' text-anchor='middle'%3EELT%3C/text%3E%3C/svg%3E">
   <link rel="manifest" href="./manifest.json">
-  <title>ELT Studio 2027 V7.9.0 MASTER — Zero-NLM, Xuất Word OOXML 2s, Khay 6 Ảnh Xoay 90° &amp; Đẩy 1-Click Sheets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:ital,wght@0,500;0,700;1,500&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <title>ELT Studio 2027 V7.10.0 NOTEBOOK — Zero-NLM, Xuất Word OOXML 2s, Khay 6 Ảnh Xoay 90° &amp; Đẩy 1-Click Sheets</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -845,6 +848,41 @@
       color: #065f46 !important;
       box-shadow: 0 4px 16px rgba(16, 185, 129, 0.22);
     }
+
+    .bw-pat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .bw-pat-card {
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 5px 6px;
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: left;
+    }
+    .bw-pat-card:hover { border-color: #0f172a; transform: translateY(-1px); }
+    .bw-pat-card.active {
+      border-color: #000000;
+      background: #f8fafc;
+      box-shadow: 2px 2px 0 #000000;
+    }
+    .bw-pat-thumb {
+      height: 44px;
+      border: 1.5px solid #0f172a;
+      border-radius: 4px;
+      background-color: #ffffff;
+      position: relative;
+      overflow: hidden;
+    }
+    .bw-pat-name { font-size: 10.5px; font-weight: 800; color: #0f172a; line-height: 1.2; }
+    .bw-pat-sub  { font-size: 9.5px; color: #475569; line-height: 1.15; }
   </style></head>
 <body>
 <div id="eltBootOverlay">
@@ -853,7 +891,7 @@
       <div style="display:flex;align-items:center;gap:10px;">
         <div class="elt-boot-spinner" id="eltBootSpinner"></div>
         <div>
-          <div style="font-size:15px;font-weight:900;color:#0f172a;">🚀 ELT STUDIO 2027 <span style="color:#2563eb;">V7.9.0</span></div>
+          <div style="font-size:15px;font-weight:900;color:#0f172a;">🚀 ELT STUDIO 2027 <span style="color:#2563eb;">V7.10.0</span></div>
           <div id="eltBootHeadline" style="font-size:12.5px;font-weight:700;color:#2563eb;">Đang nạp dữ liệu &amp; đồng bộ Google Drive...</div>
         </div>
       </div>
@@ -883,7 +921,7 @@
     <div class="row-between" style="gap:6px;">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <strong style="font-size:15.5px;color:#38bdf8;">🚀 ELT STUDIO 2027</strong>
-        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm xem có gì mới & kiểm tra cập nhật">V7.9.0</span>
+        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm xem có gì mới & kiểm tra cập nhật">V7.10.0</span>
         <span id="stickyActiveJobBadge" style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:800;">Sẵn sàng</span>
         <span id="stickyLiveMsg" style="font-size:11.5px;color:#cbd5e1;max-width:460px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Drive 2027 • OCR 99.5% • Full-Corpus Radar 25/50/20</span>
       </div>
@@ -960,7 +998,7 @@
       <div class="settings-modal-hdr">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <strong style="font-size:15px;color:#38bdf8;">⚙️ TRUNG TÂM CÀI ĐẶT &amp; KỸ THUẬT — ELT STUDIO 2027</strong>
-          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V7.9.0 MASTER • 0 Trang Trắng • ↺-90° Trái • 11pt/15pt/20pt</span>
+          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V7.10.0 NOTEBOOK • 7 Mẫu Sổ Tay B&W • DOCX + PDF Chuẩn Dòng</span>
         </div>
         <button type="button" class="btn btn-danger btn-sm" onclick="closeSettingsModal()">✖ Đóng (ESC)</button>
       </div>
@@ -1074,7 +1112,7 @@
         <div class="st-pane" id="stPane_updates">
           <div class="row-between" style="padding:11px 14px;background:#eff6ff;border:1.5px solid #93c5fd;border-radius:10px;">
             <div>
-              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V7.9.0</span></strong>
+              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V7.10.0</span></strong>
               <div id="stCurBuildMeta" style="font-size:11.5px;color:#475569;margin-top:2px;">Cơ chế Auto-Updater: Tự kiểm tra GitHub/Vercel mỗi 30 giây &amp; tự cập nhật tức thì khi rảnh, kèm popup báo Có Gì Mới.</div>
             </div>
             <div style="display:flex;gap:6px;">
@@ -1798,7 +1836,8 @@
         <button class="btn btn-primary" onclick="confirmAndForceRerunStage5All()" title="Chạy lại mới hoàn toàn cả 10 Parts và ghi đè file cũ trong 2A">🔄 Chạy Lại FULL 1 ➔ 10 (Ghi Đè)</button>
         <button class="btn btn-warn" id="btnPauseAuto8" style="display:none;" onclick="togglePauseStage5AutoUI()">⏸ Tạm Dừng</button>
         <button class="btn btn-danger" id="btnStopAuto8" style="display:none;" onclick="requestStopStage5Auto()">⏹ Dừng Sau Part Này</button>
-        <button class="btn btn-purple" id="btnExportWord" onclick="exportInstantDocxV78('both')" title="Xuất ngay cả 2 file Word A4 Dọc (Bản Học Sinh + Bản Giáo Viên) kèm 6 ảnh tự xoay 90° trong ~2 giây & tự đồng bộ Drive B6">⚡ Xuất Word 2s (.DOCX HS + GV)</button>
+        <button class="btn btn-purple" id="btnExportWord" onclick="exportInstantDocxV78('both')" title="Xuất ngay cả 2 file Word A4 Dọc (Bản Học Sinh + Bản Giáo Viên) theo Mẫu Sổ Tay B&W đã chọn & tự đồng bộ Drive B6">⚡ Xuất Word 2s (.DOCX HS + GV)</button>
+        <button class="btn btn-dark" id="btnExportPdfNotebook" style="background:#0f172a;border:2px solid #000;color:#fff;" onclick="exportNotebookPdfV710('student')" title="Mở & In / Lưu Sổ Tay PDF Đen-Trắng Tương Phản Cao (gáy lò xo, thẻ bo góc, chữ viết tay thẳng dòng 100%, kèm 6 ảnh)">📓 Sổ Tay PDF (B&amp;W)</button>
         <button class="btn btn-success" id="btnExportZipBundle" onclick="exportUnitZipBundleV78()" title="Đóng gói trọn bộ Unit (.DOCX HS + .DOCX GV + 6 Image Prompts + TSV Trả Bài + thư mục Images) thành 1 file .ZIP">📦 Tải .ZIP Trọn Bộ</button>
         <button class="btn btn-primary" onclick="openPrintPreviewModalV78('student')" title="Xem trước bố cục trang in A4 (Header, Footer, 6 Ảnh xoay 90°, Cây Hybrid, Story, 50Q) trước khi tải">👁️ Xem Trước A4</button>
         <button class="btn btn-dark" onclick="copyStage5CleanPlainText()">📋 Copy Plain-Text</button>
@@ -1837,6 +1876,26 @@
         <strong style="color:#1e3a8a;white-space:nowrap;">🏷️ Tiêu đề Trang 1 (20pt):</strong>
         <input type="text" id="s5UnitTitleInput" placeholder="UNIT 6: VIETNAMESE LIFESTYLE: THEN AND NOW" oninput="onUnitTitleInputV79(this.value)" style="flex:1;min-width:260px;padding:4px 8px;border:1.5px solid #93c5fd;border-radius:6px;font-weight:800;font-size:12px;color:#0f172a;background:#fff;">
         <span style="color:#475569;font-size:11px;">(Tự điền theo Khối + Unit • 5 ảnh Full A4 tự xoay <b>↺ Trái -90°</b> • 0 trang trắng)</span>
+      </div>
+      <!-- V7.10.0: BỘ CHỌN 7 MẪU SỔ TAY IN ĐEN-TRẮNG TƯƠNG PHẢN CAO (ÁP DỤNG ĐỒNG THỜI CHO .DOCX & SỔ TAY PDF) -->
+      <div id="s5BwNotebookBox" style="margin-bottom:8px;padding:8px 10px;background:#ffffff;border:1.5px solid #0f172a;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+          <div style="font-size:11.5px;font-weight:900;color:#0f172a;">
+            📓 MẪU IN SỔ TAY ĐEN-TRẮNG (B&amp;W TƯƠNG PHẢN CAO • CHỮ THẲNG DÒNG 100% — ÁP DỤNG CẢ .DOCX &amp; PDF)
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <label style="margin:0;font-size:11px;font-weight:800;color:#0f172a;">✍️ Font:</label>
+            <select id="s5NotebookFontSelect" onchange="onNotebookFontChangedV710(this.value)" style="padding:3px 7px;font-size:11px;font-weight:800;border:1.5px solid #0f172a;border-radius:6px;background:#fff;color:#0f172a;">
+              <option value="arial">🔤 Arial Chuẩn Đề Thi (Sắc nét 100%)</option>
+              <option value="patrick">✍️ Viết Tay Patrick Hand (Gọn, rõ như sổ mẫu • Tự bảo vệ /IPA/)</option>
+              <option value="mali">🖍️ Viết Tay Mali (Nét tròn đẹp • Tự bảo vệ /IPA/)</option>
+            </select>
+            <a href="https://fonts.google.com/specimen/Patrick+Hand" target="_blank" style="font-size:10.5px;font-weight:700;color:#1d4ed8;text-decoration:underline;" title="Sổ Tay PDF tự nạp Font viết tay miễn phí 100%. Nếu muốn MS Word/LibreOffice cũng hiện chữ viết tay khi mở .DOCX, bấm tải cài 1 lần (10 giây)!">⬇️ Font viết tay (cho Word)</a>
+            <button type="button" class="btn btn-sm" style="background:#0f172a;color:#fff;padding:3px 8px;font-size:10.5px;" onclick="exportNotebookPdfV710('student')">🖨️ In Sổ Tay PDF (HS)</button>
+            <button type="button" class="btn btn-sm" style="background:#334155;color:#fff;padding:3px 8px;font-size:10.5px;" onclick="exportNotebookPdfV710('teacher')">🖨️ PDF (GV)</button>
+          </div>
+        </div>
+        <div id="s5BwPatternGrid" class="bw-pat-grid"></div>
       </div>
       <div id="s5ImageSlotsGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;"></div>
     </div>
@@ -2159,7 +2218,7 @@ let selectedPdfFile = null;
     6: '📥 Kéo thả <b>OLD STORY</b>',
     7: '📥 Kéo thả <b>PHONETICS</b>'
   };
-  const ELT_APP_VERSION = '7.9.0';
+  const ELT_APP_VERSION = '7.10.0';
   let eltDetectedNewVersion = '';
 
   const DEFAULT_V4_CHANGELOG = [
@@ -13217,17 +13276,19 @@ function dedupCrossAndSortAllBoxes() {
 
   function s5BuildPart10ComicPromptV77(ctx, part8AText, p23Inv) {
     const alloc = s5Allocate12PanelKwsV77(p23Inv);
-    return 'ROLE: Master Clean High-Key Xianxia Action Manga 12-Panel Comic Director.\n' + S5_A4_LOCK_V77 + '\n' +
-      'Convert the written story below into ONE complete panel-by-panel (Panels 1 to 12) English manga prompt on FULL ISO A4 LANDSCAPE (297x210mm, exact 1.414:1):\n' +
-      '1. EXACT 4-COLUMNS-WIDE × 3-ROWS-TALL LANDSCAPE GRID (STRICTLY 4 PANELS PER ROW × 3 ROWS — NEVER 3×4!):\n' +
+    return 'ROLE: Master Clean High-Key Shonen/Xianxia 12-Panel Educational Comic Director.\n' + S5_A4_LOCK_V77 + '\n' +
+      'Convert the written story below into ONE complete panel-by-panel (Panels 1 to 12) English comic prompt on FULL ISO A4 LANDSCAPE (297x210mm, exact 1.414:1):\n' +
+      '1. EXACT 4-COLUMNS-WIDE × 3-ROWS-TALL LANDSCAPE GRID (4 PANELS PER ROW × 3 ROWS — NEVER 3×4!):\n' +
       '   - Row 1: P1 | P2 | P3 | P4 (MR. TIEN) • Row 2: P5 | P6 | P7 | P8 • Row 3: P9 | P10 (MR. TIEN) | P11 (MR. TIEN) | P12 (Cliffhanger). 0-1mm bleed, 2mm white gutters, ZERO page title/panel numbers.\n' +
-      '   - ORGANIC FULL-PANEL ARTWORK (NEVER split into art-left / stacked-text-sidebar-right!): place 2-3 large oval comic speech bubbles naturally around top/bottom corners + bold hand-drawn white-filled SFX (`RUSTLE!`, `WHOOSH!`, `SWOOSH!`, `ZAP!`, `CLANG!`, `BOOM!`, `CRASH!`).\n' +
-      '2. MATURE 1:6–1:6.5 SHONEN/MANHUA PROPORTIONS (ZERO chibi!), dynamic cinematic angles. MR. TIEN (glasses + `BAIGIAIDENROI.COM`) appears STRICTLY ONLY in Panels 4, 10, 11.\n' +
-      '3. HIGH-KEY 70/30 BRIGHT CLEAN WHITE BACKGROUND, airy 0.4-0.9pt G-pen ink, 1-bit `#000000/#FFFFFF` ONLY, ZERO color-trigger words (`hologram/neon/glow/laser/gold/digital screen`), **100% PURE ENGLISH ONLY (ABSOLUTE ZERO VIETNAMESE!)**.\n' +
-      '4. PUNCHY 2–5 WORD SPEECH BALLOONS + SMART CONJUGATION ONLY WHEN SUBJECT IS PRESENT (ZERO `*`):\n' +
-      '   - Use 100% PRE-ALLOCATED UNIQUE PURE-ENGLISH KEYWORDS below (2-3/panel, 0% repeats, ZERO `*`). Keep bubbles SHORT & GIANT (2-5 words — crisp noun/imperative phrases like `OUR EXTENDED FAMILY!`, `STAY FAMILY-ORIENTED!`, `A BUDDHIST MONK!`, `MEET DEADLINES, HERO!` are PERFECT!).\n' +
-      '   - Whenever a balloon includes a subject (`YOU/I/WE/HE/SHE/IT/THEY`), MUST conjugate `BE`/verb & articles naturally (`✗ YOU BE DEPENDENT ON IT!` ➔ `✓ YOU ARE DEPENDENT ON IT!`, `✗ SAVE THIS DYE FABRIC!` ➔ `✓ WE DYE THIS FABRIC!`, `✗ I KEEP PROMISE!` ➔ `✓ I KEEP MY PROMISE!`, `✗ ADOPT LIFESTYLE TODAY!` ➔ `✓ ADOPT A NEW LIFESTYLE!`).\n' +
-      'Structure: `[SECTION A — 4-COL × 3-ROW LANDSCAPE CANVAS & 1-BIT SPEC]` | `[SECTION B — CHARACTER & PROP BIBLE]` | `[SECTION C — PANEL-BY-PANEL SCRIPT 1 TO 12]` | `[SECTION D — FINAL PURE-ENGLISH QA LOCK]`.\n' +
+      '   - FLEXIBLE DYNAMIC BUBBLE & SFX PLACEMENT (STRICTLY FORBIDDEN TO STACK ALL 3 BUBBLES ON THE RIGHT!): vary 2-3 rounded oval bubbles naturally across TOP-LEFT, TOP-RIGHT, BOTTOM-LEFT, and BOTTOM-RIGHT panel by panel, and vary hand-drawn comic SFX (`RUSTLE!`, `WHOOSH!`, `SWOOSH!`, `ZAP!`, `CLANG!`, `BOOM!`, `CRASH!`) freely around the action.\n' +
+      '2. SHARP CLEAN CHARACTER ART & MANDATORY CHUBBY MR. TIEN LOCK:\n' +
+      '   - MR. TIEN (ONLY Panels 4, 10, 11) MUST ALWAYS BE VISIBLY CHUBBY/PLUMP with a warm round friendly face, cheerful smile, round/oval glasses, holding chalkboard/scroll/megaphone stamped `BAIGIAIDENROI.COM` (NEVER slim/skinny!).\n' +
+      '   - Sharp, clean, expressive heroes/elders with AIRY LIGHT HAIR WITH WHITE HIGHLIGHT STREAKS (NEVER dense dark heavy hair blobs or cluttered crosshatching!).\n' +
+      '3. ULTRA-CLEAN BRIGHT WHITE BACKGROUNDS (70–75% PURE `#FFFFFF`, ONLY 1–3 minimalist strokes per panel — ZERO clutter, ZERO gray/screentone, ZERO color-trigger words) & **100% PURE ENGLISH ONLY (ABSOLUTE ZERO VIETNAMESE!)**.\n' +
+      '4. PUNCHY 2–4 WORD KW-FIRST SPEECH BALLOONS + SMART CONJUGATION ONLY WHEN SUBJECT IS PRESENT (ZERO `*`):\n' +
+      '   - Use 100% PRE-ALLOCATED UNIQUE ENGLISH KEYWORDS below (2-3/panel, 0% repeats, ZERO `*`). PREFER crisp 2–4 word KW phrases/imperatives (`OUR EXTENDED FAMILY!`, `STAY FAMILY-ORIENTED!`, `A BUDDHIST MONK!`, `MEET DEADLINES, HERO!`, `EAT DEEP-FRIED DISHES!`, `CLOSE-KNIT COMMUNITY!`) rather than forcing long full sentences.\n' +
+      '   - Whenever a balloon includes a Subject (`I/YOU/WE/HE/SHE/IT/THEY`), MUST conjugate `BE`/verb & articles naturally (`✗ YOU BE DEPENDENT ON IT!` ➔ `✓ YOU ARE DEPENDENT ON IT!`, `✗ SAVE THIS DYE FABRIC!` ➔ `✓ WE DYE THIS FABRIC!`, `✗ I KEEP PROMISE!` ➔ `✓ I KEEP MY PROMISE!`).\n' +
+      'Structure: `[SECTION A — 4-COL × 3-ROW CANVAS & HIGH-KEY SPEC]` | `[SECTION B — CHARACTER BIBLE (CHUBBY MR. TIEN + CLEAN HEROES)]` | `[SECTION C — PANEL-BY-PANEL SCRIPT 1 TO 12 (VARIED L/R BUBBLE & SFX)]` | `[SECTION D — FINAL PURE-ENGLISH QA LOCK]`.\n' +
       'Start directly with exact heading:\n### PART 10C — 12-PANEL COMIC IMAGE PROMPT\n\n=== PRE-ALLOCATED PURE-ENGLISH UNIQUE KEYWORDS (100% REQUIRED, 0% REPEATS, 0% VIETNAMESE) ===\n' + alloc + '\n\n=== WRITTEN STORY (PART 8A) ===\n' + String(part8AText || '').slice(0, 12000);
   }
 
@@ -13258,21 +13319,21 @@ function dedupCrossAndSortAllBoxes() {
     }
     if (partNum === 4) {
       return globalRule +
-        'NHIỆM VỤ: Xuất **PART 4 — MINDMAP TREE: BẢN GIÁO VIÊN (FULL)** ánh xạ 100% P1-P3 với nhánh dài đẹp 3 gạch (`├─── `, `└─── `, `│   `), ví dụ **8–10 từ đủ S+V tự nhiên logic**, và **BẮT BUỘC GIỮ ĐỦ DÒNG `└─── S: ... | A: ...` CHO 100% MỌI MỤC Ở CẢ 3 CÂY** (chỉ bỏ `| A:` nếu thực sự không có trái nghĩa, CẤM bỏ dòng `S:`!).\n' +
-        '1. `I. WORD FORM`: Gốc `├─── **CHOOSE**` (IN HOA + IN ĐẬM), MỌI TỪ PHÁT SINH VIẾT IN HOA 100% KHÔNG đậm (`│   ├─── CHOICE (n) /tʃɔɪs/ - sự lựa chọn → She made a wise CHOICE about her career.` + `│   │   └─── S: option, selection`).\n' +
-        '2. `II. PREPOSITIONS`: Nhóm `**[IN]**`, `**[TO]**`... đặt SÁT LỀ TRÁI, cụm con dùng `├─── ` / `└─── ` + dòng `└─── S: ...`.\n' +
-        '3. `III. VOCABULARY`: Tiêu đề `**[CHỦ ĐỀ 1: ...]**` đặt SÁT LỀ TRÁI, TẤT CẢ cụm Vocab VIẾT IN HOA 100%, thụt 1 nhánh `├─── ` / `└─── ` + dòng `└─── S: ...`.\nĐặt trong khối ```text.\n\n=== DỮ LIỆU P1-P3 ===\n' + ctx.p123Combined;
+        'NHIỆM VỤ: Xuất **PART 4 — MINDMAP TREE: BẢN GIÁO VIÊN (FULL)** ánh xạ 100% P1-P3 với nhánh chuẩn 2 gạch đẹp mắt (`├── `, `└── `, `│   `), ví dụ **8–10 từ đủ S+V tự nhiên logic**, và **BẮT BUỘC GIỮ ĐỦ DÒNG `└── S: ... | A: ...` CHO 100% MỌI MỤC Ở CẢ 3 CÂY** (chỉ bỏ `| A:` nếu thực sự không có trái nghĩa, CẤM bỏ dòng `S:`!).\n' +
+        '1. `I. WORD FORM`: Gốc `├── **CHOOSE**` (IN HOA + IN ĐẬM), MỌI TỪ PHÁT SINH VIẾT IN HOA 100% KHÔNG đậm (`│   ├── CHOICE (n) /tʃɔɪs/ - sự lựa chọn → She made a wise CHOICE about her career.` + `│   │   └── S: option, selection`).\n' +
+        '2. `II. PREPOSITIONS`: Nhóm `**[IN]**`, `**[TO]**`... đặt SÁT LỀ TRÁI, cụm con dùng `├── ` / `└── ` + dòng `└── S: ...`.\n' +
+        '3. `III. VOCABULARY`: Tiêu đề `**[CHỦ ĐỀ 1: ...]**` đặt SÁT LỀ TRÁI, TẤT CẢ cụm Vocab VIẾT IN HOA 100%, thụt 1 nhánh `├── ` / `└── ` + dòng `└── S: ...`.\nĐặt trong khối ```text.\n\n=== DỮ LIỆU P1-P3 ===\n' + ctx.p123Combined;
     }
     if (partNum === 5) {
       return globalRule +
-        'NHIỆM VỤ: Xuất **PART 5 — MINDMAP TREE: BẢN HỌC SINH** ánh xạ 100% từ PART 4 — giữ nguyên nhánh dài đẹp **`├─── ` / `└─── `**, GỐC IN HOA ĐẬM, TỪ PHÁT SINH & VOCAB IN HOA 100%, `**[CHỦ ĐỀ ...]**` & `**[IN]**` sát lề trái, **VÀ BẮT BUỘC GIỮ NGUYÊN 100% DÒNG ĐỒNG NGHĨA / TRÁI NGHĨA (`└─── S: ... | A: ...`) Ở CẢ 3 CÂY (TUYỆT ĐỐI KHÔNG XÓA DÒNG S:/A:!)**:\n' +
-        (ctx.isWfOnlyTree ? '- `I. WORD FORM`: ZERO tiếng Việt, thay nghĩa VN bằng `=> _________` cuối dòng L1, GIỮ NGUYÊN 100% dòng `└─── S:/A:`.\n' : '- `I. WORD FORM`: GIỮ NGUYÊN FULL 100% giống Part 4 (kèm 100% dòng `└─── S:/A:`).\n') +
-        '- `II. PREPOSITIONS` & `III. VOCABULARY`: ZERO tiếng Việt, thay nghĩa VN bằng `=> _________` ở cuối dòng L1, **GIỮ NGUYÊN 100% dòng `└─── S: ... | A: ...` ngay bên dưới mỗi mục**! Ví dụ 8–10 từ đủ S+V logic, không `A: —`, đặt trong ```text.\n\n=== NGUỒN PART 4 ===\n' + (ctx.part4Text || ctx.p123Combined);
+        'NHIỆM VỤ: Xuất **PART 5 — MINDMAP TREE: BẢN HỌC SINH** ánh xạ 100% từ PART 4 — giữ nguyên nhánh dài đẹp **`├── ` / `└── `**, GỐC IN HOA ĐẬM, TỪ PHÁT SINH & VOCAB IN HOA 100%, `**[CHỦ ĐỀ ...]**` & `**[IN]**` sát lề trái, **VÀ BẮT BUỘC GIỮ NGUYÊN 100% DÒNG ĐỒNG NGHĨA / TRÁI NGHĨA (`└── S: ... | A: ...`) Ở CẢ 3 CÂY (TUYỆT ĐỐI KHÔNG XÓA DÒNG S:/A:!)**:\n' +
+        (ctx.isWfOnlyTree ? '- `I. WORD FORM`: ZERO tiếng Việt, thay nghĩa VN bằng `=> _________` cuối dòng L1, GIỮ NGUYÊN 100% dòng `└── S:/A:`.\n' : '- `I. WORD FORM`: GIỮ NGUYÊN FULL 100% giống Part 4 (kèm 100% dòng `└── S:/A:`).\n') +
+        '- `II. PREPOSITIONS` & `III. VOCABULARY`: ZERO tiếng Việt, thay nghĩa VN bằng `=> _________` ở cuối dòng L1, **GIỮ NGUYÊN 100% dòng `└── S: ... | A: ...` ngay bên dưới mỗi mục**! Ví dụ 8–10 từ đủ S+V logic, không `A: —`, đặt trong ```text.\n\n=== NGUỒN PART 4 ===\n' + (ctx.part4Text || ctx.p123Combined);
     }
     if (partNum === 7) {
       return globalRule +
         'NHIỆM VỤ: Xuất **NGỮ PHÁP TRỌNG TÂM** sạch chuẩn in ấn (CẤM rác prompt `MAX ADVANCED`, `MASTER GRAMMAR ASCII MINDMAP TREE`, `NHÁNH 1:`, `/HSG`). Dừng ngay sau `=== HẾT ĐÁP ÁN ===`.\n' +
-        '### I. LÝ THUYẾT TRỌNG TÂM\n- 1 cây sạch trong ```text dùng nhánh `├─── `, `└─── `, `│   `, gốc `NGỮ PHÁP TRỌNG TÂM: [TÊN CHỦ ĐIỂM IN HOA]`, XÓA chữ `NHÁNH X:`, **VIẾT IN HOA + IN ĐẬM 100% TIÊU ĐỀ CÁC NHÁNH CHÍNH** (`├─── **CORE FORMULAS (CÔNG THỨC NỀN TẢNG)**`, `├─── **USES & SIGNALS (CÁCH DÙNG & DẤU HIỆU)**`, `├─── **TRANSFORMATION MATRIX (CÔNG THỨC BIẾN ĐỔI CÂU ⇔)**`, `├─── **EXAM TRAPS & CONFUSIONS (CẶP DỄ NHẦM A ↔ B)**`, `└─── **NATURAL EXPRESSIONS (CỤM CỐ ĐỊNH)**`) VÀ **VIẾT IN HOA + IN ĐẬM 100% MỌI CÔNG THỨC** (`**(+) V + TO-INFINITIVE:**`, `**S + PREFER + V-ING + TO + V-ING ⇔ S + WOULD RATHER + V0 + THAN + V0**`).\n' +
+        '### I. LÝ THUYẾT TRỌNG TÂM\n- 1 cây sạch trong ```text dùng nhánh `├── `, `└── `, `│   `, gốc `NGỮ PHÁP TRỌNG TÂM: [TÊN CHỦ ĐIỂM IN HOA]`, XÓA chữ `NHÁNH X:`, **VIẾT IN HOA + IN ĐẬM 100% TIÊU ĐỀ CÁC NHÁNH CHÍNH** (`├── **CORE FORMULAS (CÔNG THỨC NỀN TẢNG)**`, `├── **USES & SIGNALS (CÁCH DÙNG & DẤU HIỆU)**`, `├── **TRANSFORMATION MATRIX (CÔNG THỨC BIẾN ĐỔI CÂU ⇔)**`, `├── **EXAM TRAPS & CONFUSIONS (CẶP DỄ NHẦM A ↔ B)**`, `└── **NATURAL EXPRESSIONS (CỤM CỐ ĐỊNH)**`) VÀ **VIẾT IN HOA + IN ĐẬM 100% MỌI CÔNG THỨC** (`**(+) V + TO-INFINITIVE:**`, `**S + PREFER + V-ING + TO + V-ING ⇔ S + WOULD RATHER + V0 + THAN + V0**`).\n' +
         '### II. QUESTION BANK — 50 CÂU SENTENCE TRANSFORMATION\n- Chia `**Phần 1: Cơ bản (Q1–Q15)**`, `**Phần 2: Vận dụng (Q16–Q35)**`, `**Phần 3: Nâng cao (Q36–Q50)**`. Không lộ đáp án, không ghi `USE:`, từ khóa trong `(KEY)`.\n' +
         '### III. ĐÁP ÁN & GIẢI THÍCH CHI TIẾT (Q1–Q50)\n- Bọc `=== ĐÁP ÁN & GIẢI THÍCH ===` ... `=== HẾT ĐÁP ÁN ===`.\n\n=== NGUỒN NGỮ PHÁP ===\n' + (ctx.grammarText || '(Chuẩn ' + ctx.gradeCode + ' - ' + ctx.unitName + ')') + '\n\n=== TRÍCH ĐOẠN OCR ===\n' + ctx.unitExcerpt;
     }
@@ -13281,7 +13342,7 @@ function dedupCrossAndSortAllBoxes() {
         'NHIỆM VỤ: Xuất **PART 8 — PHONETICS MASTER** (đặt đúng 1 dòng giữ chỗ `[[STEP_B_IMAGE_PROMPT]]` sau Step A ở mục III). CASING LOCK: chỉ IN HOA chữ cái/cụm chữ kiểm tra (`FLash`, `reFLect`, `FRagile`), không in đậm trong bảng.\n' +
         '### I. SOUND / RULES\n- Cách phát âm thật BÌNH DÂN, TỰ NHIÊN, ĐỌC 1 GIÂY HIỂU LIỀN (CẤM văn phong giải phẫu rườm rà!) + bảng 5 cột 3 ví dụ/quy tắc.\n' +
         '### II. SUMMARY\n- Bảng 4 cột (`| Rule | IPA | Letter pattern | Quick rule |`).\n' +
-        '### III. MINDMAP\n- **Step A: ASCII Tree** trong ```text dùng `├─── `, `└─── `, `│   `, VIẾT HOA `RULE` và `KW`, viết gọn dạng công thức trực quan (`├─── **RULE 1: FL đầu từ : FL-** | Ex: FLash (/flæʃ/), FLexible (/ˈfleksəbl/), FLuent (/ˈfluːənt/)`).\n[[STEP_B_IMAGE_PROMPT]]\n' +
+        '### III. MINDMAP\n- **Step A: ASCII Tree** trong ```text dùng `├── `, `└── `, `│   `, VIẾT HOA `RULE` và `KW`, viết gọn dạng công thức trực quan (`├── **RULE 1: FL đầu từ : FL-** | Ex: FLash (/flæʃ/), FLexible (/ˈfleksəbl/), FLuent (/ˈfluːənt/)`).\n[[STEP_B_IMAGE_PROMPT]]\n' +
         '### IV. COMPARISON\n- Bảng 3 cột.\n' +
         '### V. 50Q\n- 1 bảng 5 cột (`| No. | A | B | C | D |`) ĐÚNG 50 câu Q1..Q50: 100% TỪ TIẾNG ANH CÓ THẬT trong từ điển Oxford/Cambridge (CẤM bịa từ giả!), 4 từ A/B/C/D trên cùng 1 dòng KHÁC NHAU hoàn toàn, đúng 3 âm giống + 1 âm khác, đảo ngẫu nhiên vị trí đáp án. DỪNG SAU Q50.\n\n=== NGUỒN PHÁT ÂM ===\n' + (ctx.phoneticsText || '(Chuẩn ' + ctx.gradeCode + ' - ' + ctx.unitName + ')');
     }
@@ -13321,11 +13382,11 @@ function dedupCrossAndSortAllBoxes() {
     if (partNum === 4 || partNum === 5) {
       t = t.replace(/\s*\|\s*A\s*:\s*(?:—|–|-|none|n\/a|không có)?\s*(?=\n|$)/gi, '').replace(/=>\s*-{4,}/g, '=> _________');
       t = t.split('\n').map(ln => {
-        let s = ln.replace(/├(?:─*)\s+/g, '├─── ').replace(/└(?:─*)\s+/g, '└─── ');
+        let s = ln.replace(/├(?:─*)\s+/g, '├── ').replace(/└(?:─*)\s+/g, '└── ');
         if (/^[├└]─*\s*\*{0,2}\[(?:CHỦ ĐỀ|THEME|IN|TO|AT|ON|OF|FOR|FROM|WITH|BY|ABOUT|INTO|OUT|UP|DOWN|OFF|OVER|AFTER|THROUGH|PHRASAL VERBS)[^\]]*\]\*{0,2}\s*$/i.test(s.trim())) {
           s = s.trim().replace(/^[├└]─*\s*/, '');
         }
-        s = s.replace(/^(\s*(?:│\s*)*[├└]───\s+)([a-zA-Z][a-zA-Z'-]{1,28})(\s*\((?:n|v|adj|adv|n\/v|v\/n|c|u)\))/i, (f, pfx, w, pos) => pfx + w.toUpperCase() + pos);
+        s = s.replace(/^(\s*(?:│\s*)*[├└]──\s+)([a-zA-Z][a-zA-Z'-]{1,28})(\s*\((?:n|v|adj|adv|n\/v|v\/n|c|u)\))/i, (f, pfx, w, pos) => pfx + w.toUpperCase() + pos);
         return s;
       }).join('\n');
     }
@@ -13798,7 +13859,7 @@ function dedupCrossAndSortAllBoxes() {
 
   // =========================================================================================
   // 16. V7.9.0 MASTER — INSTANT OOXML .DOCX ENGINE (0 TRANG TRẮNG, ↺-90° TRÁI, 11pt/15pt/20pt,
-  //     CÂY ├─── ĐỦ S:/A:, GRAMMAR IN HOA ĐẬM NHÁNH & CÔNG THỨC, QA 8 ĐÈN, PRINT PREVIEW & .ZIP)
+  //     CÂY ├── ĐỦ S:/A:, GRAMMAR IN HOA ĐẬM NHÁNH & CÔNG THỨC, QA 8 ĐÈN, PRINT PREVIEW & .ZIP)
   // =========================================================================================
   const S5_IMG_SLOTS_V78 = [
     { key: 'story', label: '1. STORY Comic', sub: 'Tự xoay ↺ Trái -90° • Trang 1', rotate: true },
@@ -14117,6 +14178,23 @@ function dedupCrossAndSortAllBoxes() {
     }
   }
 
+  function scrubStudentMetaLabelsV791(rawTxt) {
+    let s = String(rawTxt || '');
+    s = s
+      .replace(/\s*CHUẨN\s*HÓA\s*\(\s*BẢN\s*HỌC\s*SINH\s*\)/gi, '')
+      .replace(/\s*\(\s*(?:BẢN\s*HỌC\s*SINH|BẢN\s*GIÁO\s*VIÊN|STUDENT\s*(?:WORKSHEET|VERSION|EDITION)|TEACHER\s*(?:MASTER|SECTION|VERSION)|LITERAL\s*COPY|FULL|HS|GV)\s*\)/gi, '')
+      .replace(/\s*[-—–|]\s*(?:BẢN\s*HỌC\s*SINH|BẢN\s*GIÁO\s*VIÊN|STUDENT\s*WORKSHEET|TEACHER\s*MASTER)\b/gi, '')
+      .replace(/\s*CHUẨN\s*HÓA\b(?=\s*(?:\n|$))/gi, '')
+      .replace(/\s*\(MAX\s+ADVANCED[^)]*\)/gi, '')
+      .replace(/\s*\(GOM\s+100%[^)]*\)/gi, '')
+      .replace(/\/HSG\s*(?:&|và)?\s*Traps/gi, '')
+      .replace(/\/HSG\b/gi, '')
+      .replace(/^\[([^\]]+)\]\s*[—–-]\s*BaiGiaiDenRoi\.com\s*$/gim, '$1')
+      .replace(/^\s*[│├└─|\-\s]*BaiGiaiDenRoi\.com\s*$/gim, '')
+      .replace(/([├└]─*\s*\*{0,2})NHÁNH\s*\d+\s*:\s*/gi, '$1');
+    return s;
+  }
+
   function sanitizeStudentPrintTextV78(pNum, rawContent) {
     let txt = String(rawContent || '').replace(/\r\n/g, '\n').trim();
     if (!txt) return '';
@@ -14124,13 +14202,7 @@ function dedupCrossAndSortAllBoxes() {
       txt = txt.replace(/(?:\n|^)(?:#{1,4}\s*)?(?:III\.\s*)?(?:TEACHER\s+SECTION|ĐÁP ÁN)[\s\S]*$/gi, '');
       txt = txt.replace(/===\s*ĐÁP ÁN[\s\S]*$/gi, '');
       txt = txt.replace(/(?:\n|^)(?:#{1,4}\s*)?(?:IV\.\s*|5\.\s*)?(?:ONE\s+FINAL\s+)?(?:GRAMMAR\s+)?MINDMAP\s+IMAGE[\s\S]*$/gi, '');
-      txt = txt.replace(/\s*\(MAX ADVANCED[^)]*\)/gi, '')
-        .replace(/\s*\(GOM 100%[^)]*\)/gi, '')
-        .replace(/I\.\s*MASTER GRAMMAR ASCII MINDMAP TREE/gi, 'I. LÝ THUYẾT TRỌNG TÂM')
-        .replace(/\/HSG\s*(?:&|và)?\s*Traps/gi, '')
-        .replace(/\/HSG\b/gi, '')
-        .replace(/^\[([^\]]+)\]\s*[—–-]\s*BaiGiaiDenRoi\.com\s*$/gim, '$1')
-        .replace(/([├└]──?\s*\*{0,2})NHÁNH\s*\d+\s*:\s*/gi, '$1');
+      txt = txt.replace(/I\.\s*MASTER GRAMMAR ASCII MINDMAP TREE/gi, 'I. LÝ THUYẾT TRỌNG TÂM');
     } else if (pNum === 8) {
       const mMind = txt.match(/(?:^|\n)(?:#{1,4}\s*)?III\.\s*MINDMAP[\s\S]*?(?=(?:\n)(?:#{1,4}\s*)?(?:Step\s*B|IV\.|V\.)|$)/i);
       const m50 = txt.match(/(?:^|\n)(?:#{1,4}\s*)?V\.\s*50Q[\s\S]*$/i);
@@ -14146,7 +14218,7 @@ function dedupCrossAndSortAllBoxes() {
       const m8B = txt.match(/(?:━+\s*)?PART\s*8B[^\n]*\n([\s\S]+)$/i);
       txt = (m8B && m8B[1] && m8B[1].trim().length > 100) ? m8B[1].trim() : s5GenerateLiteral8BV77(txt);
     }
-    return txt.trim();
+    return scrubStudentMetaLabelsV791(txt).trim();
   }
 
   function sanitizeTeacherPrintTextV78(pNum, rawContent) {
@@ -14156,7 +14228,8 @@ function dedupCrossAndSortAllBoxes() {
         .replace(/\/HSG\b/gi, '')
         .replace(/^\[([^\]]+)\]\s*[—–-]\s*BaiGiaiDenRoi\.com\s*$/gim, '$1');
     } else if (pNum === 8) {
-      txt = txt.replace(/(?:\n|^)(?:#{1,4}\s*)?Step\s*B[^\n]*(?:Image|Prompt)[^\n]*[\s\S]*?(?=(?:\n|^)(?:#{1,4}\s*)?(?:IV\.\s*COMPARISON|V\.\s*50Q)|$)/gi, '');
+      txt = txt.replace(/(?:\n|^)(?:#{1,4}\s*)?Step\s*B[^\n]*(?:Image|Prompt)[^\n]*[\s\S]*?(?=(?:\n|^)(?:#{1,4}\s*)?(?:IV\.\s*COMPARISON|V\.\s*50Q)|$)/gi, '')
+        .replace(/^\s*[│├└─|\-\s]*BaiGiaiDenRoi\.com\s*$/gim, '');
     } else if (pNum === 10) {
       txt = txt.replace(/===\s*TÓM TẮT CỐT TRUYỆN[\s\S]*$/gi, '');
       txt = txt.replace(/(?:\n|^)(?:#{1,3}\s*|━+\s*)?(?:PART\s*(?:8B|10C|8\s*[—–-]\s*COMIC)|12-PANEL\s+COMIC)[\s\S]*$/gi, '');
@@ -14164,27 +14237,90 @@ function dedupCrossAndSortAllBoxes() {
     return txt.trim();
   }
 
-  // V7.9: Tự động phục hồi dòng Đồng nghĩa/Trái nghĩa (S:/A:) ở cả 3 cây cho Bản Học Sinh nếu Part 5 cũ bị mất S:/A: mà Part 4 vẫn có!
-  function ensureStudentTreeHasSynAntV79(p4Raw, p5Raw) {
+  function buildSynAntLookupFromP123V791(pData) {
+    const map = {};
+    const normKey = (raw) => String(raw || '').replace(/\*\*/g, '').replace(/\*/g, '').replace(/\([^)]*\)/g, '').replace(/\[[^\]]*\]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+    const cleanSA = (val) => {
+      const s = String(val || '').replace(/\*\*/g, '').trim();
+      return (!s || /^(?:—|–|-|none|n\/a|không có)$/i.test(s)) ? '' : s;
+    };
+    const putRec = (kw, syn, ant) => {
+      const k = normKey(kw), s = cleanSA(syn), a = cleanSA(ant);
+      if (k && (s || a)) map[k] = { syn: s, ant: a };
+    };
+    // Part 1 (8 cols: No | Word | POS | IPA | VN | SYN | ANT | Ex)
+    String(pData[1] || '').split('\n').forEach(ln => {
+      if (!s5IsMdTableRowV77(ln)) return;
+      const c = ln.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(x => x.trim());
+      if (c.length >= 7 && !/^no\.?$|^:?-{2,}:?$/i.test(c[0])) putRec(c[1], c[5], c[6]);
+    });
+    // Part 2 (2A 8 cols: No | Prep | Phrase | IPA | VN | SYN | ANT | Ex; 2B 7 cols: No | Phrase | IPA | VN | SYN | ANT | Ex)
+    String(pData[2] || '').split('\n').forEach(ln => {
+      if (!s5IsMdTableRowV77(ln)) return;
+      const c = ln.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(x => x.trim());
+      if (c.length >= 8 && !/^no\.?$|^:?-{2,}:?$/i.test(c[0])) putRec(c[2], c[5], c[6]);
+      else if (c.length === 7 && !/^no\.?$|^:?-{2,}:?$/i.test(c[0])) putRec(c[1], c[4], c[5]);
+    });
+    // Part 3 (7 cols: No | KW | IPA | VN | SYN | ANT | Ex)
+    String(pData[3] || '').split('\n').forEach(ln => {
+      if (!s5IsMdTableRowV77(ln)) return;
+      const c = ln.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(x => x.trim());
+      if (c.length >= 6 && !/^no\.?$|^:?-{2,}:?$/i.test(c[0]) && c[1]) putRec(c[1], c[4], c[5]);
+    });
+    return map;
+  }
+
+  function injectSynAntFromP123IntoTreeV791(treeText, pData) {
+    const saMap = buildSynAntLookupFromP123V791(pData || {});
+    if (!Object.keys(saMap).length) return String(treeText || '');
+    const lines = String(treeText || '').replace(/\r\n/g, '\n').split('\n');
+    const out = [];
+    for (let i = 0; i < lines.length; i++) {
+      const ln = lines[i];
+      out.push(ln);
+      const t = ln.trim();
+      // Chỉ xét dòng item có /IPA/ (từ phát sinh WF, cụm Prep, cụm Vocab)
+      if (!/\/[^\/\n]{2,45}\//.test(t) || /S\s*:/i.test(t)) continue;
+      // Kiểm tra dòng tiếp theo đã có S: chưa
+      let nextNonEmpty = '';
+      for (let j = i + 1; j < lines.length; j++) {
+        if (lines[j].trim()) { nextNonEmpty = lines[j].trim(); break; }
+      }
+      if (/[├└─\s]*S\s*:/i.test(nextNonEmpty)) continue;
+      // Tách từ khóa trước (pos) hoặc /IPA/
+      const body = t.replace(/^[│├└─\|+\-\s]+/, '');
+      const headRaw = body.split(/(?:\s*\((?:n|v|adj|adv|n\/v|v\/n|c|u|phr)/i)[0].split('/')[0].replace(/\*\*/g, '').replace(/\*/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+      const rec = saMap[headRaw] || saMap[headRaw.replace(/^be\s+/, '')] || saMap['be ' + headRaw];
+      if (!rec) continue;
+      const mPfx = ln.match(/^([\s│]*)([├└])(─*\s+)/);
+      const leadIndent = mPfx ? (mPfx[1] + (mPfx[2] === '├' ? '│   ' : '    ')) : '    ';
+      const saLine = leadIndent + '└── S: ' + (rec.syn || '—') + (rec.ant ? (' | A: ' + rec.ant) : '');
+      out.push(saLine);
+    }
+    return out.join('\n');
+  }
+
+  function ensureStudentTreeHasSynAntV79(p4Raw, p5Raw, pData) {
     const p4 = String(p4Raw || '').trim();
     const p5 = String(p5Raw || '').trim();
     const s4 = (p4.match(/S\s*:/gi) || []).length;
     const s5 = (p5.match(/S\s*:/gi) || []).length;
-    if (s5 >= Math.max(5, Math.floor(s4 * 0.6)) || !p4) return p5 || p4;
-    // Dựng lại Bản Học Sinh trực tiếp từ P4 giữ 100% dòng S:/A:, chỉ ẩn nghĩa VN ở II. PREP & III. VOCAB!
-    let curSec = 'wf';
-    return p4.replace(/\r\n/g, '\n').split('\n').map(ln => {
-      const t = ln.trim();
-      if (/^I\.\s*WORD\s*FORM/i.test(t)) { curSec = 'wf'; return ln; }
-      if (/^II\.\s*PREP/i.test(t)) { curSec = 'prep'; return ln; }
-      if (/^III\.\s*VOCAB/i.test(t)) { curSec = 'vocab'; return ln; }
-      if (curSec === 'wf' || !t || /S\s*:/i.test(t) || /^\*{0,2}\[/.test(t)) return ln;
-      // Thay " - nghĩa tiếng Việt → " thành " → " và thêm " => _________" ở cuối dòng L1
-      if (t.includes('→') && !t.includes('=>')) {
-        return ln.replace(/(\/[^\/]+\/)\s*[-–—]\s*[^→\n]+(?=→)/, '$1 ').replace(/\s*$/, ' => _________');
-      }
-      return ln;
-    }).join('\n');
+    let base = p5 || p4;
+    if (s5 < Math.max(5, Math.floor(s4 * 0.6)) && p4) {
+      let curSec = 'wf';
+      base = p4.replace(/\r\n/g, '\n').split('\n').map(ln => {
+        const t = ln.trim();
+        if (/^I\.\s*WORD\s*FORM/i.test(t)) { curSec = 'wf'; return ln; }
+        if (/^II\.\s*PREP/i.test(t)) { curSec = 'prep'; return ln; }
+        if (/^III\.\s*VOCAB/i.test(t)) { curSec = 'vocab'; return ln; }
+        if (curSec === 'wf' || !t || /S\s*:/i.test(t) || /^\*{0,2}\[/.test(t)) return ln;
+        if (t.includes('→') && !t.includes('=>')) {
+          return ln.replace(/(\/[^\/]+\/)\s*[-–—]\s*[^→\n]+(?=→)/, '$1 ').replace(/\s*$/, ' => _________');
+        }
+        return ln;
+      }).join('\n');
+    }
+    return injectSynAntFromP123IntoTreeV791(base, pData);
   }
 
   function splitVocabTreesV78(treeText) {
@@ -14208,7 +14344,7 @@ function dedupCrossAndSortAllBoxes() {
   }
 
   // V7.9: XOAY NGƯỢC CHIỀU VỀ BÊN TRÁI (-90° = -Math.PI/2) cho 5 ảnh Full A4 & fit gọn 0% tràn trang trắng!
-  function prepareDocxImageBytesV78(dataUrl, rotateLeft90, customMaxHEmu) {
+  function prepareDocxImageBytesV78(dataUrl, rotateLeft90, customMaxHEmu, customMaxWEmu) {
     return new Promise((resolve, reject) => {
       const img = new Image();
       img.onload = () => {
@@ -14238,7 +14374,7 @@ function dedupCrossAndSortAllBoxes() {
         const bin = atob(b64);
         const bytes = new Uint8Array(bin.length);
         for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-        const maxW_emu = 6860000; // 7.50" safe inside 7.57" printable width
+        const maxW_emu = customMaxWEmu || 6860000;
         const maxH_emu = customMaxHEmu || (rotateLeft90 ? 9180000 : 4450000); // Zero overflow -> Zero blank pages!
         const ratio = cw / ch;
         let cx = maxW_emu, cy = Math.round(cx / ratio);
@@ -14269,17 +14405,34 @@ function dedupCrossAndSortAllBoxes() {
     return '<w:r><w:rPr>' + rPr + '</w:rPr><w:t xml:space="preserve">' + xmlEscV78(text) + '</w:t></w:r>';
   }
 
+  function makeIpaSafeRunsXmlV710(str, runOpts) {
+    const s = String(str || '');
+    const opts = runOpts || {};
+    const f = opts.font || 'Arial';
+    // Nếu đang dùng font viết tay (Patrick Hand / Mali), TỰ ĐỘNG tách mọi chuỗi /IPA/ sang font Arial để KHÔNG BAO GIỜ lỗi ô vuông ký tự phiên âm!
+    if (f === 'Arial' || f === 'Consolas' || s.indexOf('/') === -1) return makeRunXmlV78(s, opts);
+    const reIpa = /(\/[^\/\n]{1,50}\/)/g;
+    let out = '', last = 0, m;
+    while ((m = reIpa.exec(s)) !== null) {
+      if (m.index > last) out += makeRunXmlV78(s.slice(last, m.index), opts);
+      out += makeRunXmlV78(m[1], { ...opts, font: 'Arial', sizePt: Math.max(9.5, (opts.sizePt || 11) - 0.5) });
+      last = reIpa.lastIndex;
+    }
+    if (last < s.length) out += makeRunXmlV78(s.slice(last), opts);
+    return out;
+  }
+
   function makeRichRunsXmlV78(rawText, baseOpts) {
     const clean = String(rawText || '').replace(/<br\s*\/?>/gi, ' ');
     const re = /\*\*(.+?)\*\*|<u>([\s\S]+?)<\/u>/gi;
     let out = '', last = 0, m;
     while ((m = re.exec(clean)) !== null) {
-      if (m.index > last) out += makeRunXmlV78(clean.slice(last, m.index), baseOpts);
-      if (m[1] !== undefined) out += makeRunXmlV78(m[1], { ...baseOpts, bold: true });
-      else if (m[2] !== undefined) out += makeRunXmlV78(m[2], { ...baseOpts, underline: true });
+      if (m.index > last) out += makeIpaSafeRunsXmlV710(clean.slice(last, m.index), baseOpts);
+      if (m[1] !== undefined) out += makeIpaSafeRunsXmlV710(m[1], { ...baseOpts, bold: true });
+      else if (m[2] !== undefined) out += makeIpaSafeRunsXmlV710(m[2], { ...baseOpts, underline: true });
       last = re.lastIndex;
     }
-    if (last < clean.length) out += makeRunXmlV78(clean.slice(last), baseOpts);
+    if (last < clean.length) out += makeIpaSafeRunsXmlV710(clean.slice(last), baseOpts);
     return out || makeRunXmlV78('', baseOpts);
   }
 
@@ -14294,8 +14447,67 @@ function dedupCrossAndSortAllBoxes() {
       : '';
     const keepXml = pOpts.keepNext ? '<w:keepNext/>' : '';
     const pbXml = pOpts.pageBreakBefore ? '<w:pageBreakBefore/>' : '';
-    const bdrXml = pOpts.bottomBorder ? '<w:pBdr><w:bottom w:val="single" w:sz="10" w:space="3" w:color="000000"/></w:pBdr>' : '';
-    return '<w:p><w:pPr>' + pbXml + keepXml + bdrXml + '<w:spacing w:before="' + before + '" w:after="' + after + '" w:line="' + line + '" w:lineRule="auto"/>' + indXml + alignXml + '</w:pPr>' + runsXml + '</w:p>';
+    const bdrParts = [];
+    if (pOpts.boxBorder) {
+      bdrParts.push('<w:top w:val="single" w:sz="12" w:space="4" w:color="000000"/>');
+      bdrParts.push('<w:left w:val="single" w:sz="12" w:space="6" w:color="000000"/>');
+      bdrParts.push('<w:bottom w:val="single" w:sz="18" w:space="4" w:color="000000"/>');
+      bdrParts.push('<w:right w:val="single" w:sz="18" w:space="6" w:color="000000"/>');
+    } else {
+      if (pOpts.leftBar) bdrParts.push('<w:left w:val="single" w:sz="16" w:space="6" w:color="000000"/>');
+      if (pOpts.bottomBorder) bdrParts.push('<w:bottom w:val="single" w:sz="10" w:space="3" w:color="000000"/>');
+      else if (pOpts.ruledBottom) bdrParts.push('<w:bottom w:val="single" w:sz="4" w:space="2" w:color="94A3B8"/>');
+    }
+    const bdrXml = bdrParts.length ? ('<w:pBdr>' + bdrParts.join('') + '</w:pBdr>') : '';
+    const shdXml = pOpts.bgFill ? ('<w:shd w:val="clear" w:color="auto" w:fill="' + pOpts.bgFill.replace('#', '') + '"/>') : '';
+    return '<w:p><w:pPr>' + pbXml + keepXml + bdrXml + shdXml + '<w:spacing w:before="' + before + '" w:after="' + after + '" w:line="' + line + '" w:lineRule="auto"/>' + indXml + alignXml + '</w:pPr>' + runsXml + '</w:p>';
+  }
+
+  function makeSectionHeadingXmlV710(titleText, nbCfg, opts) {
+    opts = opts || {};
+    const font = nbCfg.docxFont || 'Arial';
+    const sz = opts.sizePt || 15;
+    const align = opts.align || 'left';
+    const beforePt = (typeof opts.beforePt === 'number') ? opts.beforePt : 7;
+    const afterPt = (typeof opts.afterPt === 'number') ? opts.afterPt : 4;
+    const pat = nbCfg.pattern || 'standard';
+    if (pat === 'spiral_lined' || pat === 'manga_cards' || pat === 'cornell_bw') {
+      // Hộp ruy-băng NỀN ĐEN CHỮ TRẮNG tương phản tuyệt đối khi in Laser đen-trắng!
+      return makeParaXmlV78(
+        makeRunXmlV78('  ' + titleText + '  ', { font, sizePt: sz, bold: true, color: 'FFFFFF' }),
+        { beforePt, afterPt, align, keepNext: true, bgFill: '000000' }
+      );
+    }
+    if (pat === 'spiral_dot' || pat === 'spiral_grid' || pat === 'vintage_lined') {
+      // Hộp trắng viền đen sắc nét 2pt + bóng cạnh phải/dưới!
+      return makeParaXmlV78(
+        makeRunXmlV78(' ' + titleText + ' ', { font, sizePt: sz, bold: true, color: '000000' }),
+        { beforePt, afterPt, align, keepNext: true, bgFill: 'FFFFFF', boxBorder: true }
+      );
+    }
+    return makeParaXmlV78(
+      makeRunXmlV78(titleText, { font, sizePt: sz, bold: true, color: opts.stdColor || '1E3A8A' }),
+      { beforePt, afterPt, align, keepNext: true }
+    );
+  }
+
+  function wrapInBwCardTableXmlV710(innerXml, nbCfg) {
+    if (!innerXml || !innerXml.trim()) return '';
+    const w = nbCfg.tableTotalW || 10896;
+    const isHardShadow = nbCfg.pattern === 'manga_cards';
+    const rSz = isHardShadow ? '24' : '12';
+    const bSz = isHardShadow ? '24' : '12';
+    return '<w:tbl><w:tblPr><w:tblW w:w="' + w + '" w:type="dxa"/><w:tblLayout w:type="fixed"/>' +
+      '<w:tblBorders>' +
+        '<w:top w:val="single" w:sz="12" w:space="0" w:color="000000"/>' +
+        '<w:left w:val="single" w:sz="12" w:space="0" w:color="000000"/>' +
+        '<w:bottom w:val="single" w:sz="' + bSz + '" w:space="0" w:color="000000"/>' +
+        '<w:right w:val="single" w:sz="' + rSz + '" w:space="0" w:color="000000"/>' +
+      '</w:tblBorders></w:tblPr>' +
+      '<w:tblGrid><w:gridCol w:w="' + w + '"/></w:tblGrid>' +
+      '<w:tr><w:tc><w:tcPr><w:tcW w:w="' + w + '" w:type="dxa"/><w:shd w:val="clear" w:color="auto" w:fill="FFFFFF"/>' +
+      '<w:tcMar><w:top w:w="90" w:type="dxa"/><w:bottom w:w="90" w:type="dxa"/><w:left w:w="120" w:type="dxa"/><w:right w:w="120" w:type="dxa"/></w:tcMar>' +
+      '</w:tcPr>' + innerXml + '</w:tc></w:tr></w:tbl>';
   }
 
   function injectPageBreakOnFirstParaV79(xmlStr) {
@@ -14326,7 +14538,8 @@ function dedupCrossAndSortAllBoxes() {
       '</wp:inline></w:drawing></w:r></w:p>';
   }
 
-  function makeTableXmlV78(tableLines, isMcq50, compactFit) {
+  function makeTableXmlV78(tableLines, isMcq50, compactFit, nbCfg) {
+    nbCfg = nbCfg || getNotebookConfigV710();
     const rows = [];
     tableLines.forEach(ln => {
       const cells = ln.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
@@ -14334,13 +14547,19 @@ function dedupCrossAndSortAllBoxes() {
     });
     if (!rows.length) return '';
     const colCnt = rows[0].length;
-    const totalW = 10896;
+    const totalW = nbCfg.tableTotalW || 10896;
+    const qCol = 780;
+    const optCol = Math.floor((totalW - qCol) / 4);
     const colWidths = isMcq50 && colCnt === 5
-      ? [820, 2519, 2519, 2519, 2519]
+      ? [qCol, optCol, optCol, optCol, totalW - qCol - optCol * 3]
       : Array.from({ length: colCnt }, () => Math.floor(totalW / colCnt));
     const gridXml = '<w:tblGrid>' + colWidths.map(w => '<w:gridCol w:w="' + w + '"/>').join('') + '</w:tblGrid>';
     const padV = compactFit ? 32 : 44;
     const fontSz = isMcq50 ? 11 : 10.5;
+    const isBwNote = nbCfg.pattern !== 'standard';
+    const bodyFont = nbCfg.docxFont || 'Arial';
+    const bdrOuter = isBwNote ? '000000' : '94A3B8';
+    const bdrOuterSz = isBwNote ? '10' : '4';
 
     const trXml = rows.map((r, rIdx) => {
       const isHdr = rIdx === 0;
@@ -14348,11 +14567,14 @@ function dedupCrossAndSortAllBoxes() {
       const tds = norm.map((cellTxt, cIdx) => {
         const plain = cellTxt.replace(/\*\*/g, '');
         const isIpa = /^\/[^\/]+\/$/.test(plain.trim());
-        const shd = isHdr ? '<w:shd w:val="clear" w:color="auto" w:fill="E2E8F0"/>' : '';
+        const shd = isHdr
+          ? ('<w:shd w:val="clear" w:color="auto" w:fill="' + (isBwNote ? '000000' : 'E2E8F0') + '"/>')
+          : '<w:shd w:val="clear" w:color="auto" w:fill="FFFFFF"/>';
         const runs = makeRichRunsXmlV78(isHdr ? ('**' + plain + '**') : cellTxt, {
-          font: isIpa ? 'Consolas' : 'Arial',
+          font: isIpa ? 'Consolas' : (isMcq50 ? 'Arial' : bodyFont),
           sizePt: isIpa ? 10 : fontSz,
-          bold: isHdr || (isMcq50 && cIdx === 0)
+          bold: isHdr || (isMcq50 && cIdx === 0),
+          color: (isHdr && isBwNote) ? 'FFFFFF' : '000000'
         });
         return '<w:tc><w:tcPr><w:tcW w:w="' + colWidths[cIdx] + '" w:type="dxa"/>' + shd +
           '<w:tcMar><w:top w:w="' + padV + '" w:type="dxa"/><w:bottom w:w="' + padV + '" w:type="dxa"/><w:left w:w="70" w:type="dxa"/><w:right w:w="70" w:type="dxa"/></w:tcMar>' +
@@ -14362,25 +14584,66 @@ function dedupCrossAndSortAllBoxes() {
     }).join('');
 
     return '<w:tbl><w:tblPr><w:tblW w:w="' + totalW + '" w:type="dxa"/><w:tblLayout w:type="fixed"/>' +
-      '<w:tblBorders><w:top w:val="single" w:sz="4" w:space="0" w:color="94A3B8"/><w:left w:val="single" w:sz="4" w:space="0" w:color="94A3B8"/>' +
-      '<w:bottom w:val="single" w:sz="4" w:space="0" w:color="94A3B8"/><w:right w:val="single" w:sz="4" w:space="0" w:color="94A3B8"/>' +
-      '<w:insideH w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/><w:insideV w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/></w:tblBorders>' +
+      '<w:tblBorders><w:top w:val="single" w:sz="' + bdrOuterSz + '" w:space="0" w:color="' + bdrOuter + '"/><w:left w:val="single" w:sz="' + bdrOuterSz + '" w:space="0" w:color="' + bdrOuter + '"/>' +
+      '<w:bottom w:val="single" w:sz="' + bdrOuterSz + '" w:space="0" w:color="' + bdrOuter + '"/><w:right w:val="single" w:sz="' + bdrOuterSz + '" w:space="0" w:color="' + bdrOuter + '"/>' +
+      '<w:insideH w:val="single" w:sz="4" w:space="0" w:color="94A3B8"/><w:insideV w:val="single" w:sz="4" w:space="0" w:color="94A3B8"/></w:tblBorders>' +
       '</w:tblPr>' + gridXml + trXml + '</w:tbl>';
   }
 
   function normalizeTreeBranchPrefixV79(rawL) {
     let s = String(rawL || '');
-    // Nâng cấp mọi nhánh ngắn (├ / ├─ / ├── / |-- / --) thành nhánh dài cân đối 3 gạch ├─── / └─── !
-    s = s.replace(/\|--\s*/g, '├─── ').replace(/^\s*--\s+/, '└─── ');
-    s = s.replace(/├(?:─*)\s+/g, '├─── ').replace(/└(?:─*)\s+/g, '└─── ');
+    // V7.9.1: Chuẩn hóa MỌI nhánh ASCII về đúng 2 gạch cân đối `├── ` / `└── ` (kể cả ` | --`, `|--`, nhánh 3 gạch)!
+    s = s.replace(/^(\s*)\|\s+--\s+/, '$1│   ├── ');
+    s = s.replace(/^(\s*)\|--\s+/, '$1├── ');
+    s = s.replace(/^(\s*)--\s+/, '$1└── ');
+    s = s.replace(/├(?:─*)\s+/g, '├── ').replace(/└(?:─*)\s+/g, '└── ');
     s = s.replace(/^│\s{1,2}(?=[├└│])/g, '│   ').replace(/^│\s{3}│\s{1,2}(?=[├└])/g, '│   │   ');
     return s;
   }
 
+  function normalizePhoneticsTreeBlockV791(rawBlock) {
+    const rawLines = String(rawBlock || '').replace(/^```[^\n]*\n?/gm, '').replace(/```$/gm, '').split('\n');
+    const clean = [];
+    rawLines.forEach(ln => {
+      const t = ln.trim();
+      if (!t || /^---+$/.test(t) || /^\s*[│|]\s*$/.test(t)) return;
+      if (/^[│├└─|\-\s]*BaiGiaiDenRoi\.com\s*$/i.test(t)) return;
+      clean.push(ln);
+    });
+    // Tìm tất cả chỉ mục SOUND GROUP để căn nhánh con chuẩn xác 100%
+    const grpIndices = [];
+    clean.forEach((ln, idx) => { if (/SOUND\s+GROUP/i.test(ln)) grpIndices.push(idx); });
+    const out = [];
+    let curGrpPos = -1;
+    clean.forEach((ln, idx) => {
+      const t = ln.trim();
+      if (/^PHONETICS\/PRONUNCIATION/i.test(t)) {
+        out.push('**PHONETICS/PRONUNCIATION**');
+        return;
+      }
+      if (/SOUND\s+GROUP/i.test(t)) {
+        curGrpPos++;
+        const isLastGrp = (curGrpPos === grpIndices.length - 1);
+        const body = t.replace(/^[│├└─|+\-\s]+/, '').trim();
+        out.push((isLastGrp ? '└── ' : '├── ') + body);
+        return;
+      }
+      if (/RULE\s*\d+/i.test(t) || /^[│├└|+\-]/.test(t)) {
+        const body = t.replace(/^[│├└─|+\-\s]+/, '').trim();
+        const isLastGrp = (grpIndices.length > 0 && curGrpPos === grpIndices.length - 1);
+        const nextLn = clean[idx + 1] || '';
+        const isLastChild = !nextLn || /SOUND\s+GROUP/i.test(nextLn);
+        const lead = isLastGrp ? '    ' : '│   ';
+        out.push(lead + (isLastChild ? '└── ' : '├── ') + body);
+        return;
+      }
+      out.push(normalizeTreeBranchPrefixV79(ln));
+    });
+    return out;
+  }
+
   function formatGrammarFormulaLineV79(restStr) {
-    // Tự động viết HOA + IN ĐẬM phần CÔNG THỨC trước dấu `:` hoặc chứa `+` / `⇔` trong cây LÝ THUYẾT TRỌNG TÂM!
     const clean = String(restStr || '').replace(/\*\*/g, '');
-    // 1. Dạng `(+) V + to-Infinitive: Dùng cho...` hoặc `(-) Negative form: ...` hoặc `Bare-V (...): ...`
     const mColon = clean.match(/^((?:\([+-?]\)\s*)?[^:\n]{2,78}:)(\s*[\s\S]*)$/);
     if (mColon) {
       const head = mColon[1];
@@ -14389,7 +14652,6 @@ function dedupCrossAndSortAllBoxes() {
         return '**' + head.toUpperCase() + '**' + tail;
       }
     }
-    // 2. Dạng công thức chuyển đổi có `⇔` hoặc `S + ...`
     if (/⇔|\bS\s*\+\s*[A-Za-z]/.test(clean) && !/^Ví dụ/i.test(clean.trim())) {
       const idxArrow = clean.indexOf('→');
       if (idxArrow > 3) {
@@ -14400,68 +14662,97 @@ function dedupCrossAndSortAllBoxes() {
     return restStr;
   }
 
-  function renderHybridTreeLinesXmlV78(rawBlock, sectionMode, compactFit) {
-    const lines = String(rawBlock || '').replace(/^```[^\n]*\n?/gm, '').replace(/```$/gm, '').split('\n');
+  function renderHybridTreeLinesXmlV78(rawBlock, sectionMode, compactFit, nbCfg) {
+    nbCfg = nbCfg || getNotebookConfigV710();
+    const bodyFont = nbCfg.docxFont || 'Arial';
+    const useRuled = Boolean(nbCfg.ruledParagraphs);
+    const lines = (sectionMode === 'phonetics')
+      ? normalizePhoneticsTreeBlockV791(rawBlock)
+      : String(rawBlock || '').replace(/^```[^\n]*\n?/gm, '').replace(/```$/gm, '').split('\n');
     const out = [];
-    const ls = compactFit ? 1.02 : 1.05;
-    const baseSize = 10; // Size ASCII Tree chuẩn 10pt theo yêu cầu!
+    const ls = compactFit ? 1.02 : 1.04;
+    const baseSize = 10;
+    let seenFirstTreeBranch = false;
+
     lines.forEach(rawL0 => {
-      const rawL = normalizeTreeBranchPrefixV79(rawL0);
+      const rawL = (sectionMode === 'phonetics') ? rawL0 : normalizeTreeBranchPrefixV79(rawL0);
       const trimmed = rawL.trim();
-      if (!trimmed || /^---+$/.test(trimmed)) return;
+      // Xóa dòng trống & dòng chỉ có 1 gạch đứng `│` gây hở 1 dòng rộng giữa các nhánh!
+      if (!trimmed || /^---+$/.test(trimmed) || /^[│|]$/.test(trimmed)) return;
+      if (/^[│├└─|\-\s]*BaiGiaiDenRoi\.com\s*$/i.test(trimmed)) return;
+
+      // Tiêu đề PHONETICS/PRONUNCIATION -> IN ĐẬM 11.5pt!
+      if (/^\*{0,2}PHONETICS\/PRONUNCIATION\*{0,2}$/i.test(trimmed)) {
+        out.push(makeParaXmlV78(makeRunXmlV78('PHONETICS/PRONUNCIATION', { font: 'Arial', sizePt: 11.5, bold: true, color: '0F172A' }), { beforePt: 4, afterPt: 2, keepNext: true }));
+        return;
+      }
       // Tiêu đề lớn: I. WORD FORM, II. PREPOSITIONS, III. VOCABULARY -> Size 15pt BOLD!
       if (/^(?:I|II|III)\.\s*(?:WORD FORM|PREPOSITIONS|PREP|VOCABULARY)/i.test(trimmed)) {
-        out.push(makeParaXmlV78(makeRunXmlV78(trimmed.replace(/\*\*/g, '').toUpperCase(), { font: 'Arial', sizePt: 15, bold: true, color: '0F172A' }), { beforePt: 8, afterPt: 4, align: 'center', keepNext: true }));
+        out.push(makeSectionHeadingXmlV710(trimmed.replace(/\*\*/g, '').toUpperCase(), nbCfg, { sizePt: 15, align: 'center', beforePt: 8, afterPt: 4, stdColor: '0F172A' }));
         return;
       }
       if (/^#{1,4}\s+/.test(trimmed)) {
-        out.push(makeParaXmlV78(makeRunXmlV78(trimmed.replace(/^#{1,4}\s+/, '').replace(/\*\*/g, '').toUpperCase(), { font: 'Arial', sizePt: 15, bold: true, color: '1E3A8A' }), { beforePt: 6, afterPt: 3, keepNext: true }));
+        out.push(makeSectionHeadingXmlV710(trimmed.replace(/^#{1,4}\s+/, '').replace(/\*\*/g, '').toUpperCase(), nbCfg, { sizePt: 15, align: 'left', beforePt: 6, afterPt: 3, stdColor: '1E3A8A' }));
         return;
       }
-      // Nhóm Chủ đề / Giới từ sát lề trái -> 11pt Bold
       const isFlushGroup = /^\*{0,2}\[(?:CHỦ ĐỀ|THEME|IN|TO|AT|ON|OF|FOR|FROM|WITH|BY|ABOUT|INTO|OUT|UP|DOWN|OFF|OVER|AFTER|THROUGH|PHRASAL VERBS)[^\]]*\]\*{0,2}$/i.test(trimmed);
       if (isFlushGroup) {
-        out.push(makeParaXmlV78(makeRunXmlV78(trimmed.replace(/\*\*/g, ''), { font: 'Arial', sizePt: 11, bold: true, color: '0F172A' }), { beforePt: 5, afterPt: 2, keepNext: true }));
+        out.push(makeParaXmlV78(makeRunXmlV78(trimmed.replace(/\*\*/g, ''), { font: 'Arial', sizePt: 11, bold: true, color: '0F172A' }), { beforePt: 5, afterPt: 1.5, keepNext: true }));
         return;
       }
+
       const mPrefix = rawL.match(/^([\s│├└─\|+-]+)/);
       const prefixStr = mPrefix ? mPrefix[1] : '';
       let restStr = rawL.slice(prefixStr.length);
 
-      // Xử lý đặc biệt cho cây LÝ THUYẾT TRỌNG TÂM (Grammar):
       if (sectionMode === 'grammar') {
         const isGramBranchHdr = prefixStr.trim().length > 0 && prefixStr.indexOf('│') === -1 &&
           /^\*{0,2}(?:CORE FORMULAS|USES & SIGNALS|TRANSFORMATION MATRIX|EXAM TRAPS|CONFUSIONS|NATURAL EXPRESSIONS)/i.test(restStr.trim());
         if (isGramBranchHdr) {
-          // Tiêu đề các NHÁNH: VIẾT HOA + IN ĐẬM + TO HƠN 1 SIZE (11pt so với 10pt)!
+          // Khoảng cách giữa các nhánh chính chỉ NỬA DÒNG (5pt) + IN HOA ĐẬM 11pt!
           const cleanHdr = restStr.replace(/\*\*/g, '').trim().toUpperCase();
-          const runs = makeRunXmlV78(prefixStr, { font: 'Consolas', sizePt: 11, color: '334155' }) +
-            makeRunXmlV78(cleanHdr, { font: 'Arial', sizePt: 11, bold: true, color: '0F172A' });
-          out.push(makeParaXmlV78(runs, { beforePt: 5, afterPt: 1.5, lineSpacing: ls, keepNext: true }));
+          const runs = makeRunXmlV78(prefixStr, { font: 'Consolas', sizePt: 11, color: '000000' }) +
+            makeRunXmlV78(cleanHdr, { font: bodyFont, sizePt: 11, bold: true, color: '000000' });
+          out.push(makeParaXmlV78(runs, { beforePt: seenFirstTreeBranch ? 5 : 2, afterPt: 1, lineSpacing: ls, keepNext: true, ruledBottom: useRuled }));
+          seenFirstTreeBranch = true;
           return;
         }
         restStr = formatGrammarFormulaLineV79(restStr);
-        const runs = (prefixStr ? makeRunXmlV78(prefixStr, { font: 'Consolas', sizePt: baseSize, color: '334155' }) : '') +
-          makeRichRunsXmlV78(restStr, { font: 'Arial', sizePt: baseSize, color: '0F172A' });
-        out.push(makeParaXmlV78(runs, { beforePt: 0, afterPt: compactFit ? 0.6 : 1.0, lineSpacing: ls }));
+        const runs = (prefixStr ? makeRunXmlV78(prefixStr, { font: 'Consolas', sizePt: baseSize, color: '000000' }) : '') +
+          makeRichRunsXmlV78(restStr, { font: bodyFont, sizePt: baseSize, color: '000000' });
+        out.push(makeParaXmlV78(runs, { beforePt: 0, afterPt: compactFit ? 0.5 : 0.8, lineSpacing: ls, ruledBottom: useRuled }));
         return;
       }
 
-      // Xử lý WORD FORM: Root KW = IN HOA ĐẬM 11pt; Từ phát sinh = IN HOA 10pt (không đậm)!
-      const isWfRoot = (sectionMode === 'wf') && /^[├└]───\s*\*{0,2}[A-Z][A-Z\s'-]{1,26}\*?\*{0,2}$/.test(trimmed);
+      if (sectionMode === 'phonetics') {
+        const isSoundGrp = /SOUND\s+GROUP/i.test(restStr);
+        const runs = (prefixStr ? makeRunXmlV78(prefixStr, { font: 'Consolas', sizePt: baseSize, color: '334155' }) : '') +
+          makeRichRunsXmlV78(restStr, { font: 'Arial', sizePt: baseSize, bold: isSoundGrp, color: '0F172A' });
+        out.push(makeParaXmlV78(runs, { beforePt: (isSoundGrp && seenFirstTreeBranch) ? 4.5 : 0, afterPt: 0.6, lineSpacing: ls }));
+        if (isSoundGrp) seenFirstTreeBranch = true;
+        return;
+      }
+
+      // WORD FORM / PREP / VOCAB: Root KW = IN HOA ĐẬM 11pt + cách nửa dòng (5pt); Từ phát sinh = IN HOA 10pt!
+      const isWfRoot = (sectionMode === 'wf') && /^[├└]──\s*\*{0,2}[A-Z][A-Z\s'-]{1,26}\*?\*{0,2}$/.test(trimmed);
       if (sectionMode === 'wf' && !isWfRoot) {
         restStr = restStr.replace(/^([a-zA-Z][a-zA-Z'-]{1,28})(\s*\((?:n|v|adj|adv|n\/v|v\/n|c|u)\))/i, (f, w, pos) => w.toUpperCase() + pos);
       }
       const sz = isWfRoot ? 11 : baseSize;
       let runs = '';
-      if (prefixStr) runs += makeRunXmlV78(prefixStr, { font: 'Consolas', sizePt: sz, bold: false, color: '334155' });
-      runs += makeRichRunsXmlV78(isWfRoot ? restStr.replace(/\*\*/g, '').toUpperCase() : restStr, { font: 'Arial', sizePt: sz, bold: isWfRoot, color: '0F172A' });
-      out.push(makeParaXmlV78(runs, { beforePt: isWfRoot ? 4 : 0, afterPt: compactFit ? 0.5 : 0.9, lineSpacing: ls }));
+      if (prefixStr) runs += makeRunXmlV78(prefixStr, { font: 'Consolas', sizePt: sz, bold: false, color: '000000' });
+      runs += makeRichRunsXmlV78(isWfRoot ? restStr.replace(/\*\*/g, '').toUpperCase() : restStr, { font: bodyFont, sizePt: sz, bold: isWfRoot, color: '000000' });
+      out.push(makeParaXmlV78(runs, { beforePt: (isWfRoot && seenFirstTreeBranch) ? 5 : (isWfRoot ? 2 : 0), afterPt: compactFit ? 0.4 : 0.8, lineSpacing: ls, ruledBottom: useRuled }));
+      if (isWfRoot) seenFirstTreeBranch = true;
     });
     return out.join('');
   }
 
-  function renderStoryXmlV78(storyText, compactFit) {
+  function renderStoryXmlV78(storyText, compactFit, nbCfg) {
+    nbCfg = nbCfg || getNotebookConfigV710();
+    const bodyFont = nbCfg.docxFont || 'Arial';
+    const useRuled = Boolean(nbCfg.ruledParagraphs);
+    const isBwNote = nbCfg.pattern !== 'standard';
     const lines = String(storyText || '').split('\n');
     const out = [];
     let expectVn = false;
@@ -14472,7 +14763,7 @@ function dedupCrossAndSortAllBoxes() {
       if (/^(?:[#*\s]*)(?:AN\s+)?INTERESTING\s+STORY\s*[-—–:]/i.test(t)) {
         let enT = t.replace(/^[#*\s]+|[#*\s]+$/g, '');
         if (!/^AN\s+/i.test(enT)) enT = 'AN ' + enT;
-        out.push(makeParaXmlV78(makeRunXmlV78(enT.toUpperCase(), { font: 'Arial', sizePt: 15, bold: true, color: '0F172A' }), { beforePt: 2, afterPt: 2, align: 'center', keepNext: true }));
+        out.push(makeSectionHeadingXmlV710(enT.toUpperCase(), nbCfg, { sizePt: 15, align: 'center', beforePt: 2, afterPt: 2, stdColor: '0F172A' }));
         expectVn = true;
         return;
       }
@@ -14489,20 +14780,25 @@ function dedupCrossAndSortAllBoxes() {
         const fmtLine = arrowIdx > 1
           ? ('• **' + body.slice(0, arrowIdx).replace(/\*\*/g, '').trim().toUpperCase() + '** => ' + body.slice(arrowIdx + 2).trim())
           : ('• ' + body);
-        out.push(makeParaXmlV78(makeRichRunsXmlV78(fmtLine, { font: 'Arial', sizePt: 11, italic: true, color: '0F172A' }), {
-          beforePt: 2, afterPt: 3, lineSpacing: ls, align: 'both', leftTwips: 360, hangingTwips: 180
+        out.push(makeParaXmlV78(makeRichRunsXmlV78(fmtLine, { font: bodyFont, sizePt: 11, italic: true, color: '000000' }), {
+          beforePt: 2.5, afterPt: 3.5, lineSpacing: ls, align: 'both', leftTwips: 360, hangingTwips: 180,
+          leftBar: isBwNote, ruledBottom: useRuled, bgFill: isBwNote ? 'FFFFFF' : ''
         }));
         return;
       }
       // Size chữ toàn văn bản = 11pt!
-      out.push(makeParaXmlV78(makeRichRunsXmlV78(t.replace(/^#{1,3}\s+/, ''), { font: 'Arial', sizePt: 11, color: '0F172A' }), {
-        beforePt: 0, afterPt: compactFit ? 3.5 : 4.5, lineSpacing: ls, align: 'both'
+      out.push(makeParaXmlV78(makeRichRunsXmlV78(t.replace(/^#{1,3}\s+/, ''), { font: bodyFont, sizePt: 11, color: '000000' }), {
+        beforePt: 0, afterPt: compactFit ? 3.5 : 4.5, lineSpacing: ls, align: 'both',
+        ruledBottom: useRuled, bgFill: isBwNote ? 'FFFFFF' : ''
       }));
     });
     return out.join('');
   }
 
-  function renderRichMarkdownSectionXmlV78(rawText, isMcqSection, compactFit, treeMode) {
+  function renderRichMarkdownSectionXmlV78(rawText, isMcqSection, compactFit, treeMode, nbCfg) {
+    nbCfg = nbCfg || getNotebookConfigV710();
+    const bodyFont = nbCfg.docxFont || 'Arial';
+    const useRuled = Boolean(nbCfg.ruledParagraphs);
     const lines = String(rawText || '').split('\n');
     const out = [];
     let i = 0, inCode = false;
@@ -14513,7 +14809,7 @@ function dedupCrossAndSortAllBoxes() {
       if (!inCode && s5IsMdTableRowV77(rawL)) {
         const tbl = [];
         while (i < lines.length && s5IsMdTableRowV77(lines[i])) { tbl.push(lines[i]); i++; }
-        out.push(makeTableXmlV78(tbl, isMcqSection || tbl[0].toLowerCase().includes('| a | b | c | d |'), compactFit));
+        out.push(makeTableXmlV78(tbl, isMcqSection || tbl[0].toLowerCase().includes('| a | b | c | d |'), compactFit, nbCfg));
         continue;
       }
       if (inCode || /[├└│]/.test(rawL) || /^\|--/.test(t)) {
@@ -14521,15 +14817,14 @@ function dedupCrossAndSortAllBoxes() {
         while (i < lines.length && !/^```/.test(lines[i].trim()) && (inCode || /[├└│]/.test(lines[i]) || /^\|--/.test(lines[i].trim()) || /^PHONETICS\/PRONUNCIATION|^NGỮ PHÁP TRỌNG TÂM/i.test(lines[i].trim()))) {
           treeLines.push(lines[i]); i++;
         }
-        out.push(renderHybridTreeLinesXmlV78(treeLines.join('\n'), treeMode || 'other', compactFit));
+        out.push(renderHybridTreeLinesXmlV78(treeLines.join('\n'), treeMode || 'other', compactFit, nbCfg));
         continue;
       }
       if (/^#{1,4}\s+/.test(t) || /^PHÁT ÂM SELF-CHECK$/i.test(t)) {
         const cleanH = t.replace(/^#{1,4}\s+/, '').replace(/\*\*/g, '').toUpperCase();
-        out.push(makeParaXmlV78(makeRunXmlV78(cleanH, { font: 'Arial', sizePt: 15, bold: true, color: '1E3A8A' }), { beforePt: 6, afterPt: 3, keepNext: true }));
+        out.push(makeSectionHeadingXmlV710(cleanH, nbCfg, { sizePt: 15, align: 'left', beforePt: 6, afterPt: 3, stdColor: '1E3A8A' }));
       } else {
-        // Size chữ toàn văn bản = 11pt!
-        out.push(makeParaXmlV78(makeRichRunsXmlV78(t, { font: 'Arial', sizePt: 11, color: '0F172A' }), { beforePt: 0, afterPt: compactFit ? 1.8 : 2.5, lineSpacing: compactFit ? 1.03 : 1.06 }));
+        out.push(makeParaXmlV78(makeRichRunsXmlV78(t, { font: bodyFont, sizePt: 11, color: '000000' }), { beforePt: 0, afterPt: compactFit ? 1.8 : 2.5, lineSpacing: compactFit ? 1.03 : 1.06, ruledBottom: useRuled }));
       }
       i++;
     }
@@ -14577,6 +14872,7 @@ function dedupCrossAndSortAllBoxes() {
     const isStudent = (mode === 'student');
     const compactFit = Boolean(document.getElementById('s5SmartPageFitChk')?.checked !== false);
     const keepEmptyImgPage = Boolean(document.getElementById('s5PlaceholderMissingImgChk')?.checked);
+    const nbCfg = getNotebookConfigV710();
     const imgMap = await loadJobImagesFromIdbV78(jobKey);
 
     const mediaFiles = [];
@@ -14605,7 +14901,7 @@ function dedupCrossAndSortAllBoxes() {
         hasContentBefore = true;
         return true;
       }
-      const prep = await prepareDocxImageBytesV78(item.dataUrl, rotateLeft90, customMaxHEmu);
+      const prep = await prepareDocxImageBytesV78(item.dataUrl, rotateLeft90, customMaxHEmu, nbCfg.imgMaxWEmu);
       const rId = 'rIdImg' + nextImgNum;
       const mediaName = 'image' + nextImgNum + '.jpeg';
       mediaFiles.push({ name: mediaName, bytes: prep.bytes });
@@ -14616,17 +14912,24 @@ function dedupCrossAndSortAllBoxes() {
       return true;
     };
 
-    // ===== TRANG 1: TIÊU ĐỀ UNIT CHÍNH XÁC (SIZE 20pt BOLD CENTER) + HÌNH STORY XOAY TRÁI ↺-90° (KHÔNG BAO GIỜ RỚT TRANG TRẮNG!) =====
+    // ===== TRANG 1: TIÊU ĐỀ UNIT CHÍNH XÁC (20pt BOLD) + 1 ENTER XUỐNG DÒNG + HÌNH STORY XOAY TRÁI ↺-90° (0 TRANG TRẮNG!) =====
     const unitTitle20 = (document.getElementById('s5UnitTitleInput')?.value || getExactUnitPage1TitleV79(jobKey)).trim().toUpperCase();
-    bodyBlocks.push(makeParaXmlV78(makeRunXmlV78(unitTitle20, { font: 'Arial', sizePt: 20, bold: true, color: '0F172A' }), { beforePt: 0, afterPt: 6, align: 'center', keepNext: true }));
+    bodyBlocks.push(nbCfg.pattern === 'standard'
+      ? makeParaXmlV78(makeRunXmlV78(unitTitle20, { font: 'Arial', sizePt: 20, bold: true, color: '0F172A' }), { beforePt: 0, afterPt: 2, align: 'center', keepNext: true })
+      : makeSectionHeadingXmlV710(unitTitle20, nbCfg, { sizePt: 20, align: 'center', beforePt: 0, afterPt: 2 }));
+    bodyBlocks.push(makeParaXmlV78('', { beforePt: 0, afterPt: 0, lineSpacing: 1.0, keepNext: true }));
     hasContentBefore = true;
     if (imgMap.story?.dataUrl) {
-      await addImageSlotBlock('story', true, 'STORY 12-PANEL COMIC', false, 8500000);
+      await addImageSlotBlock('story', true, 'STORY 12-PANEL COMIC', false, 8250000);
     }
 
     // 2. Truyện AN INTERESTING STORY (trang mới liên tục, ZERO trang trắng!)
     const storyClean = isStudent ? sanitizeStudentPrintTextV78(10, pData[10]) : sanitizeTeacherPrintTextV78(10, pData[10]);
-    if (storyClean) pushSectionBlock(renderStoryXmlV78(storyClean, compactFit), Boolean(imgMap.story?.dataUrl));
+    if (storyClean) {
+      let stXml = renderStoryXmlV78(storyClean, compactFit, nbCfg);
+      if (nbCfg.pattern === 'manga_cards') stXml = wrapInBwCardTableXmlV710(stXml, nbCfg);
+      pushSectionBlock(stXml, Boolean(imgMap.story?.dataUrl));
+    }
 
     // 3, 4, 5. Hình WORD FORM, PREP, VOCAB (mỗi hình 1 trang Full A4, xoay ↺ Trái -90°, ZERO trang trắng!)
     await addImageSlotBlock('wf', true, 'WORD FORM MINDMAP', true, 9180000);
@@ -14642,18 +14945,22 @@ function dedupCrossAndSortAllBoxes() {
         await addImageSlotBlock('phon', false, 'PHONETICS MINDMAP', true, 4450000);
         startedPhonPage = true;
       }
-      if (phonClean) pushSectionBlock(renderRichMarkdownSectionXmlV78(phonClean, true, compactFit, 'phonetics'), !startedPhonPage);
-      if (p9Clean) pushSectionBlock(renderRichMarkdownSectionXmlV78(p9Clean, true, compactFit, 'phonetics'), true);
+      if (phonClean) pushSectionBlock(renderRichMarkdownSectionXmlV78(phonClean, true, compactFit, 'phonetics', nbCfg), !startedPhonPage);
+      if (p9Clean) {
+        bodyBlocks.push(makeParaXmlV78('', { beforePt: 0, afterPt: 0, lineSpacing: 1.0 }));
+        pushSectionBlock(renderRichMarkdownSectionXmlV78(p9Clean, true, compactFit, 'phonetics', nbCfg), false);
+      }
     }
 
     // 7. ASCII Tree WORD FORM -> PREP -> VOCAB (Tự động phục hồi S:/A: nếu P5 cũ thiếu!)
-    const treeSrc = isStudent ? ensureStudentTreeHasSynAntV79(pData[4], pData[5]) : (pData[4] || pData[5] || '');
+    const treeSrc = isStudent ? ensureStudentTreeHasSynAntV79(pData[4], pData[5], pData) : injectSynAntFromP123IntoTreeV791(pData[4] || pData[5] || '', pData);
     const trees = splitVocabTreesV78(treeSrc);
     if (trees.wf || trees.prep || trees.vocab) {
-      const combinedTreesXml =
-        (trees.wf ? renderHybridTreeLinesXmlV78(trees.wf, 'wf', compactFit) : '') +
-        (trees.prep ? renderHybridTreeLinesXmlV78(trees.prep, 'prep', compactFit) : '') +
-        (trees.vocab ? renderHybridTreeLinesXmlV78(trees.vocab, 'vocab', compactFit) : '');
+      let combinedTreesXml =
+        (trees.wf ? renderHybridTreeLinesXmlV78(trees.wf, 'wf', compactFit, nbCfg) : '') +
+        (trees.prep ? renderHybridTreeLinesXmlV78(trees.prep, 'prep', compactFit, nbCfg) : '') +
+        (trees.vocab ? renderHybridTreeLinesXmlV78(trees.vocab, 'vocab', compactFit, nbCfg) : '');
+      if (nbCfg.pattern === 'manga_cards') combinedTreesXml = wrapInBwCardTableXmlV710(combinedTreesXml, nbCfg);
       pushSectionBlock(combinedTreesXml, true);
     }
 
@@ -14662,21 +14969,73 @@ function dedupCrossAndSortAllBoxes() {
     const gramClean = isStudent ? sanitizeStudentPrintTextV78(7, pData[7]) : sanitizeTeacherPrintTextV78(7, pData[7]);
     if (gramClean) {
       const parts7 = splitGrammarTheoryAnd50QV78(gramClean);
-      if (parts7.theory) pushSectionBlock(renderRichMarkdownSectionXmlV78(parts7.theory, false, compactFit, 'grammar'), true);
-      if (parts7.qbank) pushSectionBlock(renderRichMarkdownSectionXmlV78(parts7.qbank, false, compactFit, 'grammar'), true);
+      if (parts7.theory) {
+        let thXml = renderRichMarkdownSectionXmlV78(parts7.theory, false, compactFit, 'grammar', nbCfg);
+        if (nbCfg.pattern === 'manga_cards') thXml = wrapInBwCardTableXmlV710(thXml, nbCfg);
+        pushSectionBlock(thXml, true);
+      }
+      if (parts7.qbank) {
+        bodyBlocks.push(makeParaXmlV78('', { beforePt: 0, afterPt: 0, lineSpacing: 1.0 }));
+        pushSectionBlock(renderRichMarkdownSectionXmlV78(parts7.qbank, false, compactFit, 'grammar', nbCfg), !parts7.theory);
+      }
+      if (nbCfg.pattern === 'cornell_bw') {
+        bodyBlocks.push(makeParaXmlV78('', { beforePt: 0, afterPt: 0, lineSpacing: 1.0 }));
+        bodyBlocks.push(wrapInBwCardTableXmlV710(
+          makeParaXmlV78(makeRunXmlV78('GHI CHÚ / TÓM TẮT CỦA HỌC SINH (CORNELL SUMMARY):', { font: nbCfg.docxFont, sizePt: 10.5, bold: true, color: '000000' }), { afterPt: 4 }) +
+          makeParaXmlV78(makeRunXmlV78(' ', { font: nbCfg.docxFont, sizePt: 11 }), { afterPt: 8, ruledBottom: true }) +
+          makeParaXmlV78(makeRunXmlV78(' ', { font: nbCfg.docxFont, sizePt: 11 }), { afterPt: 8, ruledBottom: true }) +
+          makeParaXmlV78(makeRunXmlV78(' ', { font: nbCfg.docxFont, sizePt: 11 }), { afterPt: 4, ruledBottom: true }),
+          nbCfg
+        ));
+      }
     }
 
     // 9. Bản Giáo Viên: Quick Answer Slip 1 trang cuối
     if (!isStudent) bodyBlocks.push(buildQuickAnswerSlipXmlV78(pData));
 
     const hdrLeft = getHeaderLeftForJobV78(jobKey);
+    let bgAnchorRun = '';
+    let hdrRelsXml = '';
+    const bgOverlayBytes = renderBwDocxBgPngBytesV710(nbCfg.pattern);
+    if (bgOverlayBytes) {
+      mediaFiles.push({ name: 'bg_notebook_v710.png', bytes: bgOverlayBytes });
+      hdrRelsXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+        '<Relationship Id="rIdBg1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/bg_notebook_v710.png"/>' +
+        '</Relationships>';
+      // Full A4 page behind-text anchor: 210mm x 297mm = 7559040 x 10690860 EMU (chỉ vẽ gáy lò xo / chấm bi / ô caro / khung viền — TUYỆT ĐỐI KHÔNG vẽ dòng kẻ trôi lệch!)
+      bgAnchorRun =
+        '<w:r><w:drawing>' +
+        '<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="1" behindDoc="1" locked="1" layoutInCell="1" allowOverlap="1">' +
+          '<wp:simplePos x="0" y="0"/>' +
+          '<wp:positionH relativeFrom="page"><wp:posOffset>0</wp:posOffset></wp:positionH>' +
+          '<wp:positionV relativeFrom="page"><wp:posOffset>0</wp:posOffset></wp:positionV>' +
+          '<wp:extent cx="7559040" cy="10690860"/>' +
+          '<wp:effectExtent l="0" t="0" r="0" b="0"/>' +
+          '<wp:wrapNone/>' +
+          '<wp:docPr id="9901" name="NotebookBg"/>' +
+          '<wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/></wp:cNvGraphicFramePr>' +
+          '<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">' +
+            '<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
+              '<pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
+                '<pic:nvPicPr><pic:cNvPr id="9901" name="bg_notebook_v710.png"/><pic:cNvPicPr/></pic:nvPicPr>' +
+                '<pic:blipFill><a:blip r:embed="rIdBg1"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>' +
+                '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="7559040" cy="10690860"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>' +
+              '</pic:pic>' +
+            '</a:graphicData>' +
+          '</a:graphic>' +
+        '</wp:anchor></w:drawing></w:r>';
+    }
     const headerXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-      '<w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
+      '<w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" ' +
+      'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" ' +
+      'xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing">' +
       '<w:p><w:pPr><w:pBdr><w:bottom w:val="single" w:sz="10" w:space="3" w:color="000000"/></w:pBdr>' +
-      '<w:tabs><w:tab w:val="right" w:pos="10898"/></w:tabs><w:spacing w:before="0" w:after="40"/></w:pPr>' +
-      makeRunXmlV78(hdrLeft, { font: 'Arial', sizePt: 10, bold: true, color: '000000' }) +
+      '<w:tabs><w:tab w:val="right" w:pos="' + nbCfg.tableTotalW + '"/></w:tabs><w:spacing w:before="0" w:after="40"/></w:pPr>' +
+      bgAnchorRun +
+      makeRunXmlV78(hdrLeft, { font: nbCfg.docxFont, sizePt: 10, bold: true, color: '000000' }) +
       '<w:r><w:tab/></w:r>' +
-      makeRunXmlV78('Website/ Youtube: BaiGiaiDenRoi.com', { font: 'Arial', sizePt: 10, bold: true, color: '000000' }) +
+      makeRunXmlV78('Website/ Youtube: BaiGiaiDenRoi.com', { font: nbCfg.docxFont, sizePt: 10, bold: true, color: '000000' }) +
       '</w:p></w:hdr>';
 
     const footerXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
@@ -14698,7 +15057,7 @@ function dedupCrossAndSortAllBoxes() {
         '<w:headerReference w:type="default" r:id="rIdHdr1"/>' +
         '<w:footerReference w:type="default" r:id="rIdFtr1"/>' +
         '<w:pgSz w:w="11906" w:h="16838"/>' +
-        '<w:pgMar w:top="720" w:right="504" w:bottom="648" w:left="504" w:header="288" w:footer="288" w:gutter="0"/>' +
+        '<w:pgMar w:top="720" w:right="' + nbCfg.rightMarginTwips + '" w:bottom="648" w:left="' + nbCfg.leftMarginTwips + '" w:header="288" w:footer="288" w:gutter="0"/>' +
       '</w:sectPr></w:body></w:document>';
 
     const stylesXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
@@ -14734,6 +15093,7 @@ function dedupCrossAndSortAllBoxes() {
     zip.file('word/header1.xml', headerXml);
     zip.file('word/footer1.xml', footerXml);
     zip.file('word/_rels/document.xml.rels', docRelsXml);
+    if (hdrRelsXml) zip.file('word/_rels/header1.xml.rels', hdrRelsXml);
     mediaFiles.forEach(mf => zip.file('word/media/' + mf.name, mf.bytes));
 
     const blob = await zip.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', compression: 'DEFLATE' });
@@ -14782,7 +15142,7 @@ function dedupCrossAndSortAllBoxes() {
     const box = document.getElementById('stage5WordExportBox');
     if (box) {
       box.style.display = 'block';
-      box.innerHTML = '⚡ Đang dựng file <b>.DOCX V7.9 (0 trang trắng • ↺-90° Trái • 11pt/15pt/20pt • Cây ├─── đủ S:/A:)</b>...';
+      box.innerHTML = '⚡ Đang dựng file <b>.DOCX V7.9 (0 trang trắng • ↺-90° Trái • 11pt/15pt/20pt • Cây ├── đủ S:/A:)</b>...';
     }
     try {
       const stuRes = await buildUnitDocxBlobV78(myJobKey, pData, 'student');
@@ -14805,6 +15165,7 @@ function dedupCrossAndSortAllBoxes() {
           '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">' +
             '<a class="btn btn-primary btn-sm" href="' + stuUrl + '" download="' + stuName + '">👨‍🎓 Tải Bản Học Sinh (.DOCX)</a>' +
             '<a class="btn btn-success btn-sm" href="' + tchUrl + '" download="' + tchName + '">👨‍🏫 Tải Bản Giáo Viên (.DOCX + Answer Slip)</a>' +
+            '<button type="button" class="btn btn-dark btn-sm" onclick="exportNotebookPdfV710(\'student\')">📓 In Sổ Tay PDF (HS)</button>' +
             '<button type="button" class="btn btn-warn btn-sm" onclick="exportUnitZipBundleV78()">📦 Tải Trọn Bộ .ZIP Unit</button>' +
             '<button type="button" class="btn btn-dark btn-sm" onclick="exportStage5WordFiles()">☁️ Xuất Qua Google Docs (Dự phòng)</button>' +
           '</div>';
@@ -14918,7 +15279,7 @@ function dedupCrossAndSortAllBoxes() {
       const phImg = imgs.phon?.dataUrl ? await previewImgCard('phon', false) : '';
       sheets.push(makeSheet(phImg + '<pre style="font-family:Consolas,Arial,sans-serif;font-size:10pt;white-space:pre-wrap;margin-top:8px;">' + escCurHtml(phTxt.slice(0, 2200)) + '</pre>'));
     }
-    const trTxt = isStu ? ensureStudentTreeHasSynAntV79(pData[4], pData[5]) : (pData[4] || pData[5] || '');
+    const trTxt = isStu ? ensureStudentTreeHasSynAntV79(pData[4], pData[5], pData) : injectSynAntFromP123IntoTreeV791(pData[4] || pData[5] || '', pData);
     if (trTxt) sheets.push(makeSheet('<pre style="font-family:Consolas,Arial,sans-serif;font-size:10pt;white-space:pre-wrap;line-height:1.35;">' + escCurHtml(trTxt.slice(0, 2800)) + (trTxt.length > 2800 ? '\n...(xem đầy đủ trong file .DOCX)...' : '') + '</pre>'));
     if (imgs.gram?.dataUrl) sheets.push(makeSheet(await previewImgCard('gram', true)));
     const grTxt = isStu ? sanitizeStudentPrintTextV78(7, pData[7]) : sanitizeTeacherPrintTextV78(7, pData[7]);
@@ -14932,6 +15293,581 @@ function dedupCrossAndSortAllBoxes() {
     if (m) m.style.display = 'none';
   }
 
+
+  // =========================================================================================
+  // 16B. V7.10.0 B&W NOTEBOOK STUDIO — 7 MẪU ĐEN-TRẮNG TƯƠNG PHẢN CAO (CẢ .DOCX & SỔ TAY PDF)
+  //      • ZERO FLOATING TEXT: CHỮ NGAY DÒNG THẲNG LỐI 100% (BASELINE-LOCKED)
+  //      • TỰ ĐỘNG BẢO VỆ /IPA/ KHI DÙNG FONT VIẾT TAY (PATRICK HAND / MALI)
+  // =========================================================================================
+  const ELT_BW_PATTERNS_V710 = [
+    {
+      id: 'standard',
+      name: '0. Trắng Trơn',
+      sub: 'Chuẩn sách V7.9.1',
+      hasSpiral: false,
+      ruledParagraphs: false,
+      thumbStyle: 'background:#fff;'
+    },
+    {
+      id: 'spiral_lined',
+      name: '1. Lò Xo Kẻ Ngang',
+      sub: 'Chuẩn dòng • Như sổ mẫu',
+      hasSpiral: true,
+      ruledParagraphs: true,
+      thumbStyle: 'background:linear-gradient(90deg,#000 0 6px,transparent 6px 10px,#000 10px 11.5px,transparent 11.5px),repeating-linear-gradient(to bottom,#fff 0 8px,#94a3b8 8px 9px);'
+    },
+    {
+      id: 'spiral_dot',
+      name: '2. Lò Xo Chấm Bi',
+      sub: 'Dot Grid 5mm siêu thoáng',
+      hasSpiral: true,
+      ruledParagraphs: false,
+      thumbStyle: 'background:linear-gradient(90deg,#000 0 6px,transparent 6px 10px,#000 10px 11.5px,transparent 11.5px),radial-gradient(#475569 1px,transparent 1px);background-size:100% 100%,7px 7px;'
+    },
+    {
+      id: 'spiral_grid',
+      name: '3. Lò Xo Ô Caro',
+      sub: 'Grid 5mm sắc nét',
+      hasSpiral: true,
+      ruledParagraphs: false,
+      thumbStyle: 'background:linear-gradient(90deg,#000 0 6px,transparent 6px 10px,#000 10px 11.5px,transparent 11.5px),linear-gradient(to right,#cbd5e1 1px,transparent 1px),linear-gradient(to bottom,#cbd5e1 1px,transparent 1px);background-size:100% 100%,8px 8px,8px 8px;'
+    },
+    {
+      id: 'cornell_bw',
+      name: '4. Sổ Cornell 2 Cột',
+      sub: 'Lề ghi chú + Tóm tắt',
+      hasSpiral: true,
+      ruledParagraphs: true,
+      thumbStyle: 'background:linear-gradient(90deg,#000 0 5px,transparent 5px 24%,#000 24% 25.5%,transparent 25.5%),repeating-linear-gradient(to bottom,#fff 0 8px,#cbd5e1 8px 9px);'
+    },
+    {
+      id: 'manga_cards',
+      name: '5. Thẻ Bo Góc Đậm',
+      sub: 'Khung B&W tiết kiệm mực',
+      hasSpiral: false,
+      ruledParagraphs: false,
+      thumbStyle: 'background:#fff;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4.5px #000;'
+    },
+    {
+      id: 'vintage_lined',
+      name: '6. Kẻ Ngang Full A4',
+      sub: 'Không lò xo • Khổ rộng',
+      hasSpiral: false,
+      ruledParagraphs: true,
+      thumbStyle: 'background:repeating-linear-gradient(to bottom,#fff 0 8px,#94a3b8 8px 9px);box-shadow:inset 0 0 0 2px #000;'
+    }
+  ];
+
+  function getNotebookConfigV710() {
+    const patId = SafeStorage.get('elt_v710_bw_pattern', 'spiral_lined');
+    const fontKey = SafeStorage.get('elt_v710_bw_font', 'patrick');
+    const pat = ELT_BW_PATTERNS_V710.find(p => p.id === patId) || ELT_BW_PATTERNS_V710[0];
+    const fontMap = {
+      arial:   { docx: 'Arial',        css: "'Arial', 'Helvetica Neue', sans-serif", pdfSizePx: 13.5 },
+      patrick: { docx: 'Patrick Hand', css: "'Patrick Hand', 'Arial', sans-serif",   pdfSizePx: 15.5 },
+      mali:    { docx: 'Mali',         css: "'Mali', 'Arial', sans-serif",           pdfSizePx: 13.5 }
+    };
+    const fm = fontMap[fontKey] || fontMap.arial;
+    const hasSpiral = Boolean(pat.hasSpiral);
+    const leftMarginTwips = hasSpiral ? 864 : 504;
+    const rightMarginTwips = hasSpiral ? 468 : 504;
+    const tableTotalW = 11906 - leftMarginTwips - rightMarginTwips;
+    const imgMaxWEmu = hasSpiral ? 6480000 : 6860000;
+    return {
+      pattern: pat.id,
+      patternName: pat.name,
+      hasSpiral,
+      ruledParagraphs: Boolean(pat.ruledParagraphs),
+      fontKey,
+      docxFont: fm.docx,
+      cssFont: fm.css,
+      pdfSizePx: fm.pdfSizePx,
+      leftMarginTwips,
+      rightMarginTwips,
+      tableTotalW,
+      imgMaxWEmu
+    };
+  }
+
+  function renderBwPatternPickerV710() {
+    const grid = document.getElementById('s5BwPatternGrid');
+    const sel = document.getElementById('s5NotebookFontSelect');
+    const cfg = getNotebookConfigV710();
+    if (sel) sel.value = cfg.fontKey;
+    if (!grid) return;
+    grid.innerHTML = ELT_BW_PATTERNS_V710.map(p => {
+      const act = p.id === cfg.pattern;
+      return '<button type="button" class="bw-pat-card' + (act ? ' active' : '') + '" onclick="selectBwPatternV710(\'' + p.id + '\')">' +
+        '<div class="bw-pat-thumb" style="' + p.thumbStyle + '">' +
+          '<div style="position:absolute;top:5px;left:' + (p.hasSpiral ? '16px' : '6px') + ';right:6px;height:7px;background:#000;border-radius:2px;"></div>' +
+          (p.id === 'manga_cards' ? '<div style="position:absolute;top:16px;left:8px;right:8px;bottom:6px;border:1.5px solid #000;border-radius:3px;box-shadow:2px 2px 0 #000;background:#fff;"></div>' : '') +
+        '</div>' +
+        '<div class="bw-pat-name">' + (act ? '✅ ' : '') + p.name + '</div>' +
+        '<div class="bw-pat-sub">' + p.sub + '</div>' +
+      '</button>';
+    }).join('');
+  }
+
+  function selectBwPatternV710(patId) {
+    SafeStorage.set('elt_v710_bw_pattern', patId || 'standard');
+    renderBwPatternPickerV710();
+    const p = ELT_BW_PATTERNS_V710.find(x => x.id === patId);
+    if (p) showToast('📓 Đã chọn mẫu in B&W: <b>' + p.name + '</b> (áp dụng cho cả .DOCX & PDF!)', 'info');
+  }
+
+  function onNotebookFontChangedV710(fontKey) {
+    SafeStorage.set('elt_v710_bw_font', fontKey || 'arial');
+    showToast('✍️ Đã đổi Font Sổ Tay: <b>' + (fontKey === 'patrick' ? 'Patrick Hand (Viết tay)' : (fontKey === 'mali' ? 'Mali (Viết tay tròn)' : 'Arial Chuẩn')) + '</b>', 'info');
+  }
+
+  // Khởi tạo bộ chọn Pattern ngay khi tải trang
+  setTimeout(renderBwPatternPickerV710, 120);
+
+  // Vẽ ảnh nền Đen-Trắng Tương Phản Cao (1240×1754px = 150 DPI A4) cho header1.xml của .DOCX!
+  // QUAN TRỌNG: TUYỆT ĐỐI KHÔNG vẽ dòng kẻ ngang tĩnh trên nền ảnh để KHÔNG BAO GIỜ gây chữ chơi vơi lệch dòng!
+  function renderBwDocxBgPngBytesV710(patternId) {
+    if (!patternId || patternId === 'standard' || patternId === 'manga_cards') return null;
+    const W = 1240, H = 1754;
+    const cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    const ctx = cv.getContext('2d');
+    ctx.clearRect(0, 0, W, H);
+
+    const drawSpiralLeft = () => {
+      // Cột lề lò xo bên trái (0..68px = ~0.45") + đường kẻ dọc phân cách sắc nét
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, 72, H);
+      ctx.strokeStyle = '#000000';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(72, 24); ctx.lineTo(72, H - 24); ctx.stroke();
+      const ringCount = 26;
+      const stepY = (H - 120) / (ringCount - 1);
+      for (let i = 0; i < ringCount; i++) {
+        const cy = 60 + i * stepY;
+        // Lỗ đục giấy tròn đen trắng sắc nét
+        ctx.fillStyle = '#000000';
+        ctx.beginPath(); ctx.arc(46, cy, 8.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath(); ctx.arc(46, cy, 5.2, 0, Math.PI * 2); ctx.fill();
+        // Vòng lò xo đôi màu đen tuyền nối ra mép trái
+        ctx.strokeStyle = '#000000';
+        ctx.lineWidth = 4.2;
+        ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(6, cy - 4.5); ctx.lineTo(44, cy - 4.5); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(6, cy + 4.5); ctx.lineTo(44, cy + 4.5); ctx.stroke();
+      }
+    };
+
+    if (patternId === 'spiral_lined') {
+      drawSpiralLeft();
+      // Viền khung ngoài thanh mảnh để trang sổ gọn gàng sắc nét
+      ctx.strokeStyle = '#000000';
+      ctx.lineWidth = 1.6;
+      ctx.strokeRect(72, 24, W - 96, H - 48);
+    } else if (patternId === 'spiral_dot') {
+      drawSpiralLeft();
+      ctx.fillStyle = '#94A3B8';
+      const pitch = 29.5; // 5mm chính xác
+      for (let y = 92; y < H - 72; y += pitch) {
+        for (let x = 96; x < W - 44; x += pitch) {
+          ctx.beginPath(); ctx.arc(x, y, 1.35, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      ctx.strokeStyle = '#000000';
+      ctx.lineWidth = 1.6;
+      ctx.strokeRect(72, 24, W - 96, H - 48);
+    } else if (patternId === 'spiral_grid') {
+      drawSpiralLeft();
+      ctx.strokeStyle = '#CBD5E1';
+      ctx.lineWidth = 1;
+      const pitch = 29.5;
+      ctx.beginPath();
+      for (let x = 96; x < W - 40; x += pitch) { ctx.moveTo(x, 86); ctx.lineTo(x, H - 68); }
+      for (let y = 86; y < H - 68; y += pitch) { ctx.moveTo(96, y); ctx.lineTo(W - 44, y); }
+      ctx.stroke();
+      ctx.strokeStyle = '#000000';
+      ctx.lineWidth = 1.6;
+      ctx.strokeRect(72, 24, W - 96, H - 48);
+    } else if (patternId === 'cornell_bw') {
+      drawSpiralLeft();
+      ctx.strokeStyle = '#000000';
+      ctx.lineWidth = 1.6;
+      ctx.strokeRect(72, 24, W - 96, H - 48);
+      // Vạch dọc Cornell tinh tế bên lề trái
+      ctx.strokeStyle = '#64748B';
+      ctx.lineWidth = 1.3;
+      ctx.setLineDash([6, 4]);
+      ctx.beginPath(); ctx.moveTo(118, 86); ctx.lineTo(118, H - 68); ctx.stroke();
+      ctx.setLineDash([]);
+    } else if (patternId === 'vintage_lined') {
+      ctx.strokeStyle = '#000000';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(24, 24, W - 48, H - 48);
+      ctx.lineWidth = 0.8;
+      ctx.strokeRect(30, 30, W - 60, H - 60);
+    } else {
+      return null;
+    }
+
+    const dataUrl = cv.toDataURL('image/png');
+    const b64 = dataUrl.split(',')[1] || '';
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes;
+  }
+
+  // ===== BỘ RENDER SỔ TAY PDF B&W CHUẨN IN A4 (CHỮ NGAY DÒNG THẲNG LỐI 100%, BO GÓC NHƯ ẢNH MẪU) =====
+  function htmlInlineRichIpaSafeV710(rawText) {
+    let s = escCurHtml(String(rawText || '').replace(/<br\s*\/?>/gi, ' '));
+    s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    s = s.replace(/&lt;u&gt;([\s\S]+?)&lt;\/u&gt;/gi, '<u>$1</u>');
+    // Tự bọc /IPA/ vào <span class="ipa-safe"> dùng font Arial sắc nét — không bao giờ lỗi ký tự phiên âm!
+    s = s.replace(/(\/[^\/\n&]{1,48}\/)/g, '<span class="ipa-safe">$1</span>');
+    return s;
+  }
+
+  function renderPdfTableHtmlV710(tblLines, isMcq50) {
+    const rows = [];
+    tblLines.forEach(ln => {
+      const cells = ln.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+      if (!cells.every(c => /^:?-{2,}:?$/.test(c) || c === '') && cells.length) rows.push(cells);
+    });
+    if (!rows.length) return '';
+    const hdr = rows[0];
+    const bodyRows = rows.slice(1);
+    return '<div class="nb-table-wrap"><table class="nb-tbl' + (isMcq50 ? ' nb-mcq' : '') + '"><thead><tr>' +
+      hdr.map(h => '<th>' + htmlInlineRichIpaSafeV710(h.replace(/\*\*/g, '')) + '</th>').join('') +
+      '</tr></thead><tbody>' +
+      bodyRows.map(r => '<tr>' + r.map((c, ci) => '<td' + (ci === 0 && isMcq50 ? ' class="q-col"' : '') + '>' + htmlInlineRichIpaSafeV710(c) + '</td>').join('') + '</tr>').join('') +
+      '</tbody></table></div>';
+  }
+
+  function renderPdfTreeHtmlV710(rawBlock, sectionMode, useRuled) {
+    const lines = (sectionMode === 'phonetics')
+      ? normalizePhoneticsTreeBlockV791(rawBlock)
+      : String(rawBlock || '').replace(/^```[^\n]*\n?/gm, '').replace(/```$/gm, '').split('\n');
+    const chunks = [];
+    let curRuled = [];
+    const flushRuled = () => {
+      if (!curRuled.length) return;
+      chunks.push('<div class="tree-block' + (useRuled ? ' ruled-lines' : '') + '">' + curRuled.join('') + '</div>');
+      curRuled = [];
+    };
+    lines.forEach(rawL0 => {
+      const rawL = (sectionMode === 'phonetics') ? rawL0 : normalizeTreeBranchPrefixV79(rawL0);
+      const t = rawL.trim();
+      if (!t || /^---+$/.test(t) || /^[│|]$/.test(t) || /^[│├└─|\-\s]*BaiGiaiDenRoi\.com\s*$/i.test(t)) return;
+      if (/^\*{0,2}PHONETICS\/PRONUNCIATION\*{0,2}$/i.test(t)) {
+        flushRuled();
+        chunks.push('<div class="nb-subhead">PHONETICS/PRONUNCIATION</div>');
+        return;
+      }
+      if (/^(?:I|II|III)\.\s*(?:WORD FORM|PREPOSITIONS|PREP|VOCABULARY)/i.test(t)) {
+        flushRuled();
+        chunks.push('<div class="nb-sec-title center">' + escCurHtml(t.replace(/\*\*/g, '').toUpperCase()) + '</div>');
+        return;
+      }
+      if (/^#{1,4}\s+/.test(t)) {
+        flushRuled();
+        chunks.push('<div class="nb-sec-title">' + escCurHtml(t.replace(/^#{1,4}\s+/, '').replace(/\*\*/g, '').toUpperCase()) + '</div>');
+        return;
+      }
+      if (/^\*{0,2}\[(?:CHỦ ĐỀ|THEME|IN|TO|AT|ON|OF|FOR|FROM|WITH|BY|ABOUT|INTO|OUT|UP|DOWN|OFF|OVER|AFTER|THROUGH|PHRASAL VERBS)[^\]]*\]\*{0,2}$/i.test(t)) {
+        flushRuled();
+        chunks.push('<div class="nb-pill-grp">' + escCurHtml(t.replace(/\*\*/g, '')) + '</div>');
+        return;
+      }
+      const mPfx = rawL.match(/^([\s│├└─\|+-]+)/);
+      const pfx = mPfx ? mPfx[1] : '';
+      let rest = rawL.slice(pfx.length);
+      let cls = 'tree-ln';
+      if (sectionMode === 'grammar') {
+        const isGramH = pfx.trim().length > 0 && pfx.indexOf('│') === -1 &&
+          /^\*{0,2}(?:CORE FORMULAS|USES & SIGNALS|TRANSFORMATION MATRIX|EXAM TRAPS|CONFUSIONS|NATURAL EXPRESSIONS)/i.test(rest.trim());
+        if (isGramH) {
+          cls += ' tree-gram-hdr';
+          rest = rest.replace(/\*\*/g, '').trim().toUpperCase();
+        } else {
+          rest = formatGrammarFormulaLineV79(rest);
+        }
+      } else if (sectionMode === 'wf') {
+        const isWfR = /^[├└]──\s*\*{0,2}[A-Z][A-Z\s'-]{1,26}\*?\*{0,2}$/.test(t);
+        if (isWfR) { cls += ' tree-root'; rest = rest.replace(/\*\*/g, '').toUpperCase(); }
+        else rest = rest.replace(/^([a-zA-Z][a-zA-Z'-]{1,28})(\s*\((?:n|v|adj|adv|n\/v|v\/n|c|u)\))/i, (f, w, pos) => w.toUpperCase() + pos);
+      } else if (sectionMode === 'phonetics' && /SOUND\s+GROUP/i.test(rest)) {
+        cls += ' tree-root';
+      }
+      curRuled.push('<div class="' + cls + '"><span class="tree-glyph">' + escCurHtml(pfx) + '</span>' + htmlInlineRichIpaSafeV710(rest) + '</div>');
+    });
+    flushRuled();
+    return chunks.join('');
+  }
+
+  function renderPdfStoryHtmlV710(storyText, useRuled) {
+    const lines = String(storyText || '').split('\n');
+    const out = [];
+    let expectVn = false;
+    let paraBuf = [];
+    const flushParas = () => {
+      if (!paraBuf.length) return;
+      out.push('<div class="story-zone' + (useRuled ? ' ruled-lines' : '') + '">' + paraBuf.join('') + '</div>');
+      paraBuf = [];
+    };
+    lines.forEach(rawL => {
+      const t = rawL.trim();
+      if (!t || /^---+$/.test(t) || /^(?:[-•*#━=\s]*)?GÓC GIẢI MÃ/i.test(t)) return;
+      if (/^(?:[#*\s]*)(?:AN\s+)?INTERESTING\s+STORY\s*[-—–:]/i.test(t)) {
+        flushParas();
+        let enT = t.replace(/^[#*\s]+|[#*\s]+$/g, '');
+        if (!/^AN\s+/i.test(enT)) enT = 'AN ' + enT;
+        out.push('<div class="nb-sec-title center">' + escCurHtml(enT.toUpperCase()) + '</div>');
+        expectVn = true;
+        return;
+      }
+      if (expectVn) {
+        expectVn = false;
+        if (t.length < 110 && !/^[-•*]/.test(t)) {
+          out.push('<div class="story-vn-sub">' + escCurHtml(t.replace(/^[#*\s]+|[#*\s]+$/g, '').toUpperCase()) + '</div>');
+          return;
+        }
+      }
+      if (/^[-•*]\s+/.test(t) && (t.includes('=>') || /\bvs\.?\b/i.test(t.slice(0, 100)))) {
+        flushParas();
+        const body = t.replace(/^[-•*]\s+/, '').trim();
+        const ai = body.indexOf('=>');
+        const fmt = ai > 1 ? ('<strong>' + escCurHtml(body.slice(0, ai).replace(/\*\*/g, '').trim().toUpperCase()) + '</strong> ➔ ' + htmlInlineRichIpaSafeV710(body.slice(ai + 2).trim())) : htmlInlineRichIpaSafeV710(body);
+        out.push('<div class="conf-card">✓ ' + fmt + '</div>');
+        return;
+      }
+      paraBuf.push('<p class="story-p">' + htmlInlineRichIpaSafeV710(t.replace(/^#{1,3}\s+/, '')) + '</p>');
+    });
+    flushParas();
+    return out.join('');
+  }
+
+  function renderPdfRichSectionHtmlV710(rawText, isMcq, treeMode, useRuled) {
+    const lines = String(rawText || '').split('\n');
+    const out = [];
+    let i = 0, inCode = false;
+    let textBuf = [];
+    const flushText = () => {
+      if (!textBuf.length) return;
+      out.push('<div class="qbank-zone' + (useRuled ? ' ruled-lines' : '') + '">' + textBuf.join('') + '</div>');
+      textBuf = [];
+    };
+    while (i < lines.length) {
+      const rawL = lines[i], t = rawL.trim();
+      if (/^```/.test(t)) { inCode = !inCode; i++; continue; }
+      if (!t || /^---+$/.test(t)) { i++; continue; }
+      if (!inCode && s5IsMdTableRowV77(rawL)) {
+        flushText();
+        const tbl = [];
+        while (i < lines.length && s5IsMdTableRowV77(lines[i])) { tbl.push(lines[i]); i++; }
+        out.push(renderPdfTableHtmlV710(tbl, isMcq || tbl[0].toLowerCase().includes('| a | b | c | d |')));
+        continue;
+      }
+      if (inCode || /[├└│]/.test(rawL) || /^\|--/.test(t)) {
+        flushText();
+        const treeLines = [];
+        while (i < lines.length && !/^```/.test(lines[i].trim()) && (inCode || /[├└│]/.test(lines[i]) || /^\|--/.test(lines[i].trim()) || /^PHONETICS\/PRONUNCIATION|^NGỮ PHÁP TRỌNG TÂM/i.test(lines[i].trim()))) {
+          treeLines.push(lines[i]); i++;
+        }
+        out.push(renderPdfTreeHtmlV710(treeLines.join('\n'), treeMode || 'other', useRuled));
+        continue;
+      }
+      if (/^#{1,4}\s+/.test(t) || /^PHÁT ÂM SELF-CHECK$/i.test(t)) {
+        flushText();
+        out.push('<div class="nb-sec-title">' + escCurHtml(t.replace(/^#{1,4}\s+/, '').replace(/\*\*/g, '').toUpperCase()) + '</div>');
+      } else {
+        textBuf.push('<div class="q-line">' + htmlInlineRichIpaSafeV710(t) + '</div>');
+      }
+      i++;
+    }
+    flushText();
+    return out.join('');
+  }
+
+  async function exportNotebookPdfV710(mode) {
+    const myJobKey = stage5JobKey;
+    if (!myJobKey) return showToast('⚠️ Hãy chọn Job trước khi xuất Sổ Tay PDF!', 'warn');
+    const sess = getStage5Session(myJobKey);
+    const pData = sess.partsData || {};
+    const readyCnt = [1,2,3,4,5,6,7,8,9,10].filter(n => (pData[n] || '').trim().length > 30).length;
+    if (!readyCnt) return showToast('⚠️ Chưa có Part nào để xuất Sổ Tay PDF!', 'warn');
+
+    const cfg = getNotebookConfigV710();
+    const isStu = (mode !== 'teacher');
+    const imgs = await loadJobImagesFromIdbV78(myJobKey);
+    const hdrLeft = getHeaderLeftForJobV78(myJobKey);
+    const unitTitle20 = (document.getElementById('s5UnitTitleInput')?.value || getExactUnitPage1TitleV79(myJobKey)).trim().toUpperCase();
+    const useRuled = cfg.ruledParagraphs;
+
+    const prepImgUrl = async (slotKey, rotLeft) => {
+      const it = imgs[slotKey];
+      if (!it?.dataUrl) return '';
+      const pr = await prepareDocxImageBytesV78(it.dataUrl, rotLeft);
+      return pr.previewDataUrl;
+    };
+
+    const [imgStory, imgWf, imgPrep, imgVoc, imgPhon, imgGram] = await Promise.all([
+      prepImgUrl('story', true), prepImgUrl('wf', true), prepImgUrl('prep', true),
+      prepImgUrl('vocab', true), prepImgUrl('phon', false), prepImgUrl('gram', true)
+    ]);
+
+    const storyClean = isStu ? sanitizeStudentPrintTextV78(10, pData[10]) : sanitizeTeacherPrintTextV78(10, pData[10]);
+    const phonClean  = isStu ? sanitizeStudentPrintTextV78(8, pData[8])   : sanitizeTeacherPrintTextV78(8, pData[8]);
+    const p9Clean    = isStu ? sanitizeStudentPrintTextV78(9, pData[9])   : sanitizeTeacherPrintTextV78(9, pData[9]);
+    const treeSrc    = isStu ? ensureStudentTreeHasSynAntV79(pData[4], pData[5], pData) : injectSynAntFromP123IntoTreeV791(pData[4] || pData[5] || '', pData);
+    const trees      = splitVocabTreesV78(treeSrc);
+    const gramClean  = isStu ? sanitizeStudentPrintTextV78(7, pData[7])   : sanitizeTeacherPrintTextV78(7, pData[7]);
+    const parts7     = gramClean ? splitGrammarTheoryAnd50QV78(gramClean) : { theory: '', qbank: '' };
+
+    const sectionsHtml = [];
+    // Trang 1: Tiêu đề Unit 20pt + 1 dòng thoáng + Hình Story xoay trái ↺-90°
+    sectionsHtml.push(
+      '<section class="nb-flow-block p1-block">' +
+        '<div class="unit-title-20">' + escCurHtml(unitTitle20) + '</div>' +
+        '<div style="height:12px;"></div>' +
+        (imgStory ? '<div class="img-full-a4"><img src="' + imgStory + '"></div>' : '') +
+      '</section>'
+    );
+    if (storyClean) sectionsHtml.push('<section class="nb-flow-block page-break-before">' + renderPdfStoryHtmlV710(storyClean, useRuled) + '</section>');
+    if (imgWf)      sectionsHtml.push('<section class="nb-flow-block page-break-before"><div class="img-full-a4 tall"><img src="' + imgWf + '"></div></section>');
+    if (imgPrep)    sectionsHtml.push('<section class="nb-flow-block page-break-before"><div class="img-full-a4 tall"><img src="' + imgPrep + '"></div></section>');
+    if (imgVoc)     sectionsHtml.push('<section class="nb-flow-block page-break-before"><div class="img-full-a4 tall"><img src="' + imgVoc + '"></div></section>');
+    if (imgPhon || phonClean || p9Clean) {
+      sectionsHtml.push(
+        '<section class="nb-flow-block page-break-before">' +
+          (imgPhon ? '<div class="img-half-a4"><img src="' + imgPhon + '"></div>' : '') +
+          (phonClean ? renderPdfRichSectionHtmlV710(phonClean, true, 'phonetics', false) : '') +
+          (p9Clean ? ('<div style="height:16px;"></div>' + renderPdfRichSectionHtmlV710(p9Clean, true, 'phonetics', false)) : '') +
+        '</section>'
+      );
+    }
+    if (trees.wf || trees.prep || trees.vocab) {
+      sectionsHtml.push(
+        '<section class="nb-flow-block page-break-before">' +
+          (trees.wf ? renderPdfTreeHtmlV710(trees.wf, 'wf', useRuled) : '') +
+          (trees.prep ? renderPdfTreeHtmlV710(trees.prep, 'prep', useRuled) : '') +
+          (trees.vocab ? renderPdfTreeHtmlV710(trees.vocab, 'vocab', useRuled) : '') +
+        '</section>'
+      );
+    }
+    if (imgGram) sectionsHtml.push('<section class="nb-flow-block page-break-before"><div class="img-full-a4 tall"><img src="' + imgGram + '"></div></section>');
+    if (parts7.theory || parts7.qbank) {
+      sectionsHtml.push(
+        '<section class="nb-flow-block page-break-before">' +
+          (parts7.theory ? renderPdfRichSectionHtmlV710(parts7.theory, false, 'grammar', useRuled) : '') +
+          (parts7.qbank ? ('<div style="height:16px;"></div>' + renderPdfRichSectionHtmlV710(parts7.qbank, false, 'grammar', useRuled)) : '') +
+          (cfg.pattern === 'cornell_bw'
+            ? '<div class="cornell-sum-box"><div class="cornell-sum-title">✓ GHI CHÚ / TÓM TẮT CỦA HỌC SINH</div><div class="ruled-lines"><div class="q-line">&nbsp;</div><div class="q-line">&nbsp;</div><div class="q-line">&nbsp;</div></div></div>'
+            : '') +
+        '</section>'
+      );
+    }
+
+    // Dựng SVG Gáy Lò Xo sắc nét cố định trên mọi trang in (fixed left strip)
+    const spiralSvgData = encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="38" height="44" viewBox="0 0 38 44">' +
+        '<rect x="0" y="0" width="38" height="44" fill="#ffffff"/>' +
+        '<line x1="36.5" y1="0" x2="36.5" y2="44" stroke="#000000" stroke-width="1.6"/>' +
+        '<circle cx="24" cy="22" r="5" fill="#000000"/>' +
+        '<circle cx="24" cy="22" r="3" fill="#ffffff"/>' +
+        '<line x1="2" y1="19.5" x2="23" y2="19.5" stroke="#000000" stroke-width="2.6" stroke-linecap="round"/>' +
+        '<line x1="2" y1="24.5" x2="23" y2="24.5" stroke="#000000" stroke-width="2.6" stroke-linecap="round"/>' +
+      '</svg>'
+    );
+
+    const patBgCssMap = {
+      standard:      'background:#ffffff;',
+      spiral_lined:  'background:#ffffff;',
+      spiral_dot:    'background-color:#ffffff;background-image:radial-gradient(#64748b 0.95px,transparent 0.95px);background-size:18px 18px;',
+      spiral_grid:   'background-color:#ffffff;background-image:linear-gradient(to right,#cbd5e1 0.8px,transparent 0.8px),linear-gradient(to bottom,#cbd5e1 0.8px,transparent 0.8px);background-size:18px 18px;',
+      cornell_bw:    'background-color:#ffffff;background-image:linear-gradient(90deg,transparent 0 26px,#475569 26px 27px,transparent 27px);',
+      manga_cards:   'background:#ffffff;',
+      vintage_lined: 'background:#ffffff;'
+    };
+
+    const fullHtml = '<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8">' +
+      '<title>' + escCurHtml('[' + myJobKey + ']_' + (isStu ? 'SO_TAY_HOC_SINH' : 'SO_TAY_GIAO_VIEN')) + '</title>' +
+      '<link href="https://fonts.googleapis.com/css2?family=Mali:ital,wght@0,500;0,700;1,500&family=Patrick+Hand&display=swap" rel="stylesheet">' +
+      '<style>' +
+        '@page { size: A4 portrait; margin: 13mm 9mm 12mm ' + (cfg.hasSpiral ? '14mm' : '9mm') + '; @bottom-center { content: counter(page); font-family: Arial, sans-serif; font-size: 10pt; font-weight: 700; color: #000; } }' +
+        '* { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }' +
+        'body { margin: 0; padding: 0; font-family: ' + cfg.cssFont + '; font-size: ' + cfg.pdfSizePx + 'px; color: #000000; ' + (patBgCssMap[cfg.pattern] || 'background:#fff;') + ' }' +
+        '.print-toolbar { position: sticky; top: 0; z-index: 999; background: #0f172a; color: #fff; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-family: Arial, sans-serif; font-size: 13px; border-bottom: 2px solid #000; }' +
+        '.print-toolbar button { background: #ffffff; color: #000; border: 2px solid #000; padding: 6px 14px; border-radius: 8px; font-weight: 900; cursor: pointer; font-size: 12.5px; }' +
+        '.print-toolbar button.primary { background: #facc15; }' +
+        '.spiral-fixed { position: fixed; top: 0; left: 0; bottom: 0; width: 11mm; background: url("data:image/svg+xml,' + spiralSvgData + '") repeat-y left top; background-size: 10.5mm auto; z-index: 50; pointer-events: none; display: ' + (cfg.hasSpiral ? 'block' : 'none') + '; }' +
+        '.vintage-frame { position: fixed; inset: 4mm; border: 1.8px solid #000; outline: 0.7px solid #000; outline-offset: -3px; pointer-events: none; z-index: 40; display: ' + (cfg.pattern === 'vintage_lined' ? 'block' : 'none') + '; }' +
+        '.sheet-wrap { max-width: 192mm; margin: 14px auto; padding: 0 4px; position: relative; z-index: 10; }' +
+        '.running-hdr { display: flex; justify-content: space-between; font-family: ' + cfg.cssFont + '; font-size: 10.5pt; font-weight: 700; border-bottom: 1.8px solid #000; padding-bottom: 3px; margin-bottom: 8px; background: #fff; }' +
+        '.unit-title-20 { text-align: center; font-size: 20pt; font-weight: 900; letter-spacing: 0.3px; padding: 6px 12px; ' +
+          (cfg.pattern === 'standard' ? 'color:#000;' : 'background:#000;color:#fff;border-radius:10px;border:2px solid #000;') + ' }' +
+        '.nb-sec-title { font-size: 15pt; font-weight: 900; margin: 8px 0 6px; padding: 4px 10px; page-break-after: avoid; ' +
+          ((cfg.pattern === 'spiral_lined' || cfg.pattern === 'manga_cards' || cfg.pattern === 'cornell_bw')
+            ? 'background:#000;color:#fff;border-radius:8px;display:block;'
+            : (cfg.pattern === 'standard' ? 'color:#000;border-bottom:2px solid #000;padding-left:0;' : 'background:#fff;color:#000;border:2px solid #000;border-radius:8px;box-shadow:3px 3px 0 #000;')) + ' }' +
+        '.nb-sec-title.center { text-align: center; }' +
+        '.nb-subhead { font-size: 12pt; font-weight: 900; margin: 6px 0 3px; color: #000; }' +
+        '.nb-pill-grp { display: inline-block; font-size: 11pt; font-weight: 900; padding: 2px 10px; margin: 7px 0 3px; border: 1.8px solid #000; border-radius: 99px; background: #fff; color: #000; page-break-after: avoid; }' +
+        '.story-vn-sub { text-align: center; font-size: 11.5pt; font-weight: 700; font-style: italic; margin: 2px 0 8px; background: #fff; }' +
+        /* KHÓA CỨNG BASELINE GRID 24px — 100% CHỮ NGAY DÒNG THẲNG LỐI, KHÔNG BAO GIỜ CHƠI VƠI GIỮA CÁC DÒNG! */
+        '.ruled-lines { line-height: 24px !important; background-color: #ffffff; background-image: repeating-linear-gradient(to bottom, transparent 0px, transparent 23px, #94a3b8 23px, #94a3b8 24px); background-position: 0 0; background-size: 100% 24px; padding: 0 6px; border-radius: 6px; }' +
+        '.story-p { margin: 0 0 ' + (useRuled ? '24px' : '7px') + ' 0 !important; text-align: justify; line-height: ' + (useRuled ? '24px' : '1.45') + '; }' +
+        '.conf-card { margin: 6px 0 8px 10px; padding: 6px 10px; border: 1.6px solid #000; border-left: 5px solid #000; border-radius: 8px; background: #fff; font-style: italic; text-align: justify; line-height: 1.4; box-shadow: ' + (cfg.pattern === 'manga_cards' ? '3px 3px 0 #000' : 'none') + '; page-break-inside: avoid; }' +
+        '.tree-block { font-size: ' + (cfg.fontKey === 'patrick' ? '13.5px' : '12.5px') + '; ' + (cfg.pattern === 'manga_cards' ? 'border:2px solid #000;border-radius:10px;padding:8px 10px;background:#fff;box-shadow:3px 3px 0 #000;margin-bottom:8px;' : 'background:#fff;padding:2px 4px;') + ' }' +
+        '.tree-ln { line-height: ' + (useRuled ? '24px' : '1.36') + '; margin: 0; white-space: pre-wrap; }' +
+        '.tree-root { font-weight: 900; font-size: 11pt; ' + (useRuled ? 'margin-top:0;' : 'margin-top:5px;') + ' }' +
+        '.tree-gram-hdr { font-weight: 900; font-size: 11pt; ' + (useRuled ? 'margin-top:0;' : 'margin-top:6px;') + ' }' +
+        '.tree-glyph { font-family: Consolas, monospace; color: #000; }' +
+        '.q-line { line-height: ' + (useRuled ? '24px' : '1.42') + '; margin: 0; }' +
+        '.ipa-safe { font-family: Arial, "Segoe UI", sans-serif !important; font-size: 0.9em; }' +
+        '.nb-table-wrap { background: #fff; border: 2px solid #000; border-radius: 10px; overflow: hidden; margin: 6px 0; box-shadow: ' + (cfg.pattern === 'manga_cards' ? '3px 3px 0 #000' : 'none') + '; }' +
+        '.nb-tbl { width: 100%; border-collapse: collapse; font-size: 10.5pt; background: #fff; }' +
+        '.nb-tbl th { background: #000; color: #fff; font-weight: 900; padding: 5px 6px; border: 1px solid #000; text-align: left; }' +
+        '.nb-tbl td { padding: 3.5px 6px; border: 1px solid #64748b; background: #fff; color: #000; }' +
+        '.nb-tbl td.q-col { font-weight: 900; text-align: center; width: 44px; }' +
+        '.nb-tbl.nb-mcq { font-family: Arial, sans-serif; }' +
+        '.img-full-a4 { text-align: center; background: #fff; }' +
+        '.img-full-a4 img { max-width: 100%; max-height: 232mm; object-fit: contain; }' +
+        '.img-full-a4.tall img { max-height: 258mm; }' +
+        '.img-half-a4 { text-align: center; margin-bottom: 6px; background: #fff; }' +
+        '.img-half-a4 img { max-width: 100%; max-height: 122mm; object-fit: contain; }' +
+        '.cornell-sum-box { margin-top: 12px; border: 2px solid #000; border-radius: 10px; padding: 8px 10px; background: #fff; page-break-inside: avoid; }' +
+        '.cornell-sum-title { font-weight: 900; font-size: 11pt; margin-bottom: 4px; }' +
+        '.page-break-before { page-break-before: always; break-before: page; }' +
+        '@media print { .print-toolbar { display: none !important; } .sheet-wrap { max-width: 100%; margin: 0; padding: 0; } body { margin: 0; } }' +
+      '</style></head><body>' +
+      '<div class="print-toolbar">' +
+        '<div>📓 <strong>SỔ TAY B&amp;W (' + escCurHtml(cfg.patternName) + ' • ' + escCurHtml(cfg.docxFont) + ')</strong> — ' + escCurHtml(myJobKey) + ' (' + (isStu ? 'Bản Học Sinh' : 'Bản Giáo Viên') + ')</div>' +
+        '<div style="display:flex;gap:8px;">' +
+          '<button class="primary" onclick="window.print()">🖨️ IN / LƯU PDF A4 NGAY (Ctrl+P)</button>' +
+          '<button onclick="window.close()">✖ Đóng</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="spiral-fixed"></div>' +
+      '<div class="vintage-frame"></div>' +
+      '<div class="sheet-wrap">' +
+        '<div class="running-hdr"><span>' + escCurHtml(hdrLeft) + '</span><span>Website/ Youtube: BaiGiaiDenRoi.com</span></div>' +
+        sectionsHtml.join('\n') +
+      '</div>' +
+      '<script>window.addEventListener("load", () => { if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { setTimeout(() => window.print(), 350); }); });<\/script>' +
+      '</body></html>';
+
+    const win = window.open('', '_blank');
+    if (!win) {
+      // Dự phòng nếu trình duyệt chặn popup -> tải về file .HTML tự mở in!
+      const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+      triggerLocalDownloadV78(blob, '[' + myJobKey + ']_SO_TAY_BW_' + (isStu ? 'HS' : 'GV') + '.html');
+      return showToast('📄 Trình duyệt chặn popup — đã tải file Sổ Tay HTML về máy, mở lên bấm Ctrl+P để Lưu PDF!', 'warn');
+    }
+    win.document.open();
+    win.document.write(fullHtml);
+    win.document.close();
+    showToast('📓 Đã mở Sổ Tay PDF B&W (' + cfg.patternName + ') — chọn "Save as PDF" hoặc máy in Đen-Trắng!', 'success');
+  }
   // =========================================================================================
   // 17. V7.8.0 PHASE 4 — KẾT NỐI 1-CLICK GOOGLE SHEET TraBaiVOCAB_Bank THEO TỪNG KHỐI LỚP
   // =========================================================================================

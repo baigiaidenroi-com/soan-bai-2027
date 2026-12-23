@@ -1,11 +1,10 @@
 {
-    "version":  "7.8.2",
+    "version":  "7.8.3",
     "autoReloadWhenIdle":  true,
-    "note":  "V7.8.2 HOTFIX (Cập nhật Web + Code.gs): Khôi phục 2 hàm extractPart8Table50Q_ \u0026 findBadPart8Rows_ bị thiếu trong Code.gs (dứt điểm lỗi \u0027extractPart8Table50Q_ is not defined\u0027) + chuyển nút \u0027💾 Lưu \u0026 Xuất Lại Word\u0027 và luồng Tự Động Xuất Word sang động cơ Instant OOXML 2s (nhúng đủ 6/6 ảnh tự xoay 90°)",
+    "note":  "V7.8.3 HOTFIX (CHỈ CẦN ĐẨY WEB — KHÔNG CẦN ĐỤNG Code.gs!): Sửa dứt điểm lỗi thiếu dấu \\ trước \u0027both\u0027 trong chuỗi JS ở nút Thử Xuất Lại (nguyên nhân khiến bản V7.8.2 đứng xoay màn hình khởi động)",
     "changelog":  [
-                      "🔧 SỬA DỨT ĐIỂM LỖI \u0027extractPart8Table50Q_ is not defined\u0027 TRONG Code.gs: Khôi phục đầy đủ 2 hàm extractPart8Table50Q_ \u0026 findBadPart8Rows_ bị rơi ở bản trước ➔ Cả xuất Google Docs dự phòng lẫn P8/P9 GAS fallback chạy mượt 100%.",
-                      "⚡ CHUYỂN TOÀN BỘ NÚT XUẤT WORD SANG OOXML 2 GIÂY (NHÚNG 6/6 ẢNH): Nút \u0027💾 Lưu \u0026 Xuất Lại Word\u0027 góc dưới, luồng Auto-Export 10/10 Parts và nút Thử Xuất Lại nay chạy thẳng động cơ OOXML 2 giây trên trình duyệt kèm đầy đủ 6/6 ảnh đã thả trong Khay Ảnh + tự đồng bộ Drive B6!"
+                      "🔧 SỬA DỨT ĐIỂM LỖI ĐỨNG XOAY MÀN HÌNH KHỞI ĐỘNG (V7.8.2): Vá dấu nháy đơn chưa thoát trong nút \u0027Xuất Word 2s\u0027 khiến trình duyệt báo SyntaxError. Bản Code.gs V7.8.2 bạn vừa triển khai (Phiên bản 16) ĐÃ CHUẨN 100% — chỉ cần đẩy Web lên GitHub/Vercel là chạy mượt ngay!"
                   ],
-    "buildId":  "20261223_111647",
-    "updatedAtVN":  "23/12/2026 11:16:47"
+    "buildId":  "20261223_112055",
+    "updatedAtVN":  "23/12/2026 11:20:55"
 }

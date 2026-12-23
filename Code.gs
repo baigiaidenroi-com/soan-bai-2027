@@ -1,5 +1,5 @@
 // =========================================================================================
-// ELT STUDIO 2027 V7.17.0 ULTIMATE NOTEBOOK — Code.gs (100% ZERO-NLM • PHASE 3 OOXML DOCX + PHASE 4 SHEETS)
+// ELT STUDIO 2027 V7.18.0 DEEP GRAMMAR — Code.gs (100% ZERO-NLM • PHASE 3 OOXML DOCX + PHASE 4 SHEETS)
 // - GĐ1: 3-Tier Storage (Cache / Properties<1KB / Drive+Sheets) + Auto-Discovery AI Key Hub
 // - GĐ2: Nạp 7 Nguồn + Hybrid OCR 3 Tầng + Checkpoint từng mẻ + Auto-Load Cumulative Memory
 // - GĐ3: Bóc 3 Danh Sách Trực Tiếp bằng Dàn API Keys (100% Zero-NLM, đã xóa sạch Lease-Lock)
@@ -8,7 +8,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "7.17.0",
+  VERSION: "7.18.0",
   DEFAULT_ROOT_FOLDER_ID: "1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
@@ -3580,7 +3580,7 @@ function sanitizeStage5TextG2_(partNum, rawText) {
   }
   if (partNum === 7) {
     t = t.replace(/\(\s*USE\s*:\s*([^)]+)\)/gi, "($1)");
-    // V7.7: Dọn sạch rác prompt khỏi tiêu đề & nhánh Ngữ pháp + tự in đậm tiêu đề nhánh & công thức!
+    // V7.18.0: Dọn sạch rác prompt + tự động VIẾT HOA IN ĐẬM 100% công thức, cặp dễ nhầm (↔) & cụm cố định (+) ở cả 5 nhánh!
     t = t.replace(/\s*\(MAX ADVANCED[^)]*\)/gi, "")
          .replace(/\s*\(GOM 100%[^)]*\)/gi, "")
          .replace(/I\.\s*MASTER GRAMMAR ASCII MINDMAP TREE/gi, "I. LÝ THUYẾT TRỌNG TÂM")
@@ -3588,12 +3588,24 @@ function sanitizeStage5TextG2_(partNum, rawText) {
          .replace(/([├└]──?\s*\*{0,2})NHÁNH\s*\d+\s*:\s*/gi, "$1");
     t = t.split("\n").map(function(ln) {
       var s = ln.replace(/├(?:─*)\s+/g, "├── ").replace(/└(?:─*)\s+/g, "└── ").replace(/\/HSG\b/gi, "");
-      if (/^[├└]──\s+\*{0,2}(?:CORE FORMULAS|USES & SIGNALS|TRANSFORMATION MATRIX|EXAM TRAPS|NATURAL EXPRESSIONS)/i.test(s.trim())) {
-        s = s.replace(/^(\s*[├└]──\s+)\*{0,2}(.+?)\*{0,2}$/, function(m, pfx, rest) { return pfx + "**" + rest.toUpperCase() + "**"; });
-      }
-      // Tự in đậm công thức ngữ pháp dạng `S + ...` hoặc chứa `⇔` nếu chưa có `**`
-      if (/(?:S\s*\+\s*[A-Za-z]|⇔)/.test(s) && s.indexOf("**") === -1 && !/^\s*Q?\d+[.)]/.test(s)) {
-        s = s.replace(/((?:S|It|There|What|How)\s*\+[^→.\n\[\]]+(?:⇔[^→.\n\[\]]+)?)/g, "**$1**");
+      var mBr = s.match(/^(\s*(?:│\s*)*[├└]──\s+)(.+)$/);
+      if (mBr) {
+        var pfx = mBr[1];
+        var body = mBr[2].replace(/\*{2,}/g, "").trim();
+        if (/^(?:CORE FORMULAS|USES & SIGNALS|TRANSFORMATION MATRIX|EXAM TRAPS|NATURAL EXPRESSIONS)/i.test(body)) {
+          return pfx + "**" + body.toUpperCase() + "**";
+        }
+        if (!/^(?:Ví\s*dụ|Ex\s*:|✗|✓|Lưu\s*ý|Chú\s*ý|Chốt\s*:)/i.test(body)) {
+          var mCol = body.match(/^((?:\([+-?]\)\s*)?[^:\n]{2,88}:)(\s*[\s\S]*)$/);
+          if (mCol && /(?:\+|⇔|↔|\bV-?ING\b|\bTO-?V\b|\bV0\b|\bV3\b|\bS\s*\+|\bGERUND\b|\bINFINITIVE\b|\bPASSIVE\b|\bPERFECT\b|\bUSE|\bSIGNAL|\bNOTE|\bRULE|\bCAN'T|\bLOOK FORWARD|\bBE\s+[A-Z]|\bHAVE\s+[A-Z])/i.test(mCol[1])) {
+            return pfx + "**" + mCol[1].toUpperCase() + "**" + mCol[2];
+          }
+          if (/(?:⇔|↔|\+|\bTO-?V\b|\bV-?ING\b|\bV0\b|\bS\s*\+)/i.test(body)) {
+            var idxAr = body.indexOf("→");
+            if (idxAr > 3) return pfx + "**" + body.slice(0, idxAr).trim().toUpperCase() + "** " + body.slice(idxAr);
+            return pfx + "**" + body.toUpperCase() + "**";
+          }
+        }
       }
       return s;
     }).join("\n");
@@ -4042,6 +4054,33 @@ function buildPart6SubPrompt_(subType, ctx, inv) {
     "=== 100% APPROVED P3 INVENTORY ===\n" + inv.vocInv;
 }
 
+function buildPart7B50QSub_(ctx, part7AText) {
+  return "GLOBAL ROLE=Linguistics+ELT+Grammar+HSG Expert. GRADE=" + ctx.gradeCode + " — " + ctx.unitName + " (" + ctx.targetCeiling + ").\n" +
+    "XƯNG HÔ: luôn xưng \"" + STAGE5_BRAND.selfPronoun + "\", gọi \"" + STAGE5_BRAND.studentPronoun + "\". NO INTRO/OUTRO CHATTER. NEVER USE HTML/LATEX/$.\n" +
+    (ctx.strictOriginal ? "ORIGINALITY LOCK: Author 100% BRAND-NEW original sentences/questions; NEVER copy verbatim from reference exams.\n" : "") +
+    "NHIỆM VỤ (NHỊP 7B): Dựa 100% vào cây LÝ THUYẾT DEEP DIVE bên dưới, viết ĐẦY ĐỦ 2 MỤC:\n\n" +
+    "### II. QUESTION BANK — 50 CÂU SENTENCE TRANSFORMATION\n" +
+    "- Chia đúng 3 phần sạch chuẩn in ấn (KHÔNG ghi `HSG & Traps`): `**Phần 1: Cơ bản (Q1–Q15)**`, `**Phần 2: Vận dụng (Q16–Q35)**`, `**Phần 3: Nâng cao (Q36–Q50)**`. KHÔNG lộ đáp án ở mục II.\n" +
+    "- **LUẬT 1 — VIẾT HOA CỤM TỪ GỢI Ý BIẾN ĐỔI NGAY TRONG CÂU GỐC (BẮT BUỘC 100%):** Trong MỌI câu đề Q1–Q50, BẮT BUỘC **VIẾT IN HOA** đúng từ/cụm từ đóng vai trò cấu trúc gốc cần biến đổi để học sinh nhìn 1 phát thấy ngay hướng chuyển đổi!\n" +
+    "- **LUẬT 2 — GHI ĐẦY ĐỦ CÔNG THỨC SÚC TÍCH NGAY CẠNH KEYWORD TRONG `(...)` (BẮT BUỘC):** Với MỌI câu có công thức biến đổi cấu trúc từ A sang B, ghi ĐẦY ĐỦ công thức ngay sau keyword trong cùng ngoặc đơn theo mẫu `(KEYWORD | CÔNG THỨC A ⇔ CÔNG THỨC B)` — **CỰC KỲ SÚC TÍCH, NGẮN GỌN, CHỈ THỂ HIỆN CHUYỂN ĐỔI GIỮA A VÀ B, KHÔNG NÓI GÌ THÊM, KHÔNG VIẾT TIẾNG VIỆT TRONG NGOẶC**!\n" +
+    "  * Mẫu chuẩn:\n" +
+    "    `1. IT IS NOT A GOOD IDEA TO travel alone at night. (AVOID | NOT A GOOD IDEA TO-V ⇔ AVOID + V-ING)`\n" +
+    "    `→ `\n" +
+    "    `2. I PREFER cycling TO driving in the morning. (RATHER | PREFER V-ING TO V-ING ⇔ WOULD RATHER V0 THAN V0)`\n" +
+    "    `→ `\n" +
+    "    `3. She SPENT TWO HOURS finishing her difficult math homework. (TOOK | SPEND + TIME + V-ING ⇔ IT TAKES + O + TIME + TO-V)`\n" +
+    "    `→ `\n" +
+    "    `4. IT IS NO USE persuading him to change his mind. (POINT | IT IS NO USE + V-ING ⇔ THERE IS NO POINT IN + V-ING)`\n" +
+    "    `→ `\n" +
+    "    `5. My father MANAGED TO repair the broken bicycle yesterday. (SUCCEEDED | MANAGE + TO-V ⇔ SUCCEED IN + V-ING)`\n" +
+    "    `→ `\n" +
+    "  * Không ghi chữ `USE:`. Nếu câu nào có thể kèm 1–2 từ gợi ý mở đầu sau `→` thì KHÔNG lặp từ khóa trong ngoặc.\n\n" +
+    "### III. ĐÁP ÁN & GIẢI THÍCH CHI TIẾT (Q1–Q50)\n" +
+    "- Bọc trọn trong `=== ĐÁP ÁN & GIẢI THÍCH ===` ... `=== HẾT ĐÁP ÁN ===`.\n" +
+    "- Đủ 50/50 câu Q1–Q50: Đáp án hoàn chỉnh đồng nghĩa 100% câu gốc + **Công thức in đậm** + `Chốt:` bẫy cần tránh.\n\n" +
+    "=== CÂY LÝ THUYẾT DEEP DIVE VỪA SOẠN (7A) ===\n" + String(part7AText || "").slice(0, 18000);
+}
+
 function buildPart7ImagePromptSub_(ctx, part7Body) {
   return "ROLE: Expert Crisp Airy Manga Grammar Study-Poster Prompt Architect. GRADE=" + ctx.gradeCode + " — " + formatCleanUnitTitle_(ctx.unitName) + ".\n" +
     STAGE5_A4_IMAGE_MASTER_LOCK_ + "\n" +
@@ -4231,25 +4270,18 @@ function buildStage5SuperPrompt_(partNum, ctx) {
   }
   if (partNum === 7) {
     return globalRule +
-      "NHIỆM VỤ: Thực hiện **NGỮ PHÁP TRỌNG TÂM** [MỞ KHÓA 05_X_GRAMMAR] chuẩn in ấn cho học sinh (KHÔNG viết các cụm kỹ thuật rác prompt như `MAX ADVANCED`, `MASTER GRAMMAR ASCII MINDMAP TREE`, `GOM 100% LÝ THUYẾT`, `NHÁNH 1:`, `NHÁNH 2:`, `/HSG & Traps`).\n" +
-      "(Mục IV Mindmap Image Prompt sẽ được sinh ở nhịp 2 riêng — ở nhịp này DỪNG NGAY SAU `=== HẾT ĐÁP ÁN ===`).\n" +
-      "KHAI THÁC ĐẦY ĐỦ CHIỀU SÂU THEO TRẦN " + ctx.targetCeiling + ". XUẤT ĐÚNG 3 MỤC SẠCH CHUẨN IN ẤN:\n\n" +
+      "NHIỆM VỤ (NHỊP 7A — LÝ THUYẾT DEEP DIVE CHUYÊN SÂU TỐI ĐA): Viết riêng **I. LÝ THUYẾT TRỌNG TÂM** cho chủ điểm Ngữ pháp của Unit này ở độ sâu CHUYÊN SÂU NHẤT (phục vụ ôn luyện nâng cao, thi vào 10 & HSG theo trần " + ctx.targetCeiling + ").\n" +
+      "(50 câu bài tập & Đáp án sẽ chạy ở nhịp 7B riêng; ở nhịp 7A này DỒN 100% DUNG LƯỢNG vào viết thật SÂU, ĐẦY ĐỦ, KHÔNG SƠ SÀI, KHÔNG CẮT BỚT cho TẤT CẢ 5 NHÁNH! Cấm rác prompt `MAX ADVANCED`, `NHÁNH 1:`, `/HSG`).\n\n" +
       "### I. LÝ THUYẾT TRỌNG TÂM\n" +
       "- Đặt trọn 1 cây kiến thức sạch trong khối ```text dùng nhánh dài đẹp `├── `, `└── `, `│   `.\n" +
-      "- Dòng gốc ở cột 1 viết thật sạch (KHÔNG ngoặc vuông, KHÔNG ghi trần lớp/HSG): `NGỮ PHÁP TRỌNG TÂM: [TÊN CHỦ ĐIỂM IN HOA]`\n" +
-      "- **BẮT BUỘC XÓA CHỮ `NHÁNH 1:` / `NHÁNH 2:`...**; **VIẾT IN HOA + IN ĐẬM 100% TIÊU ĐỀ CÁC NHÁNH CHÍNH** (VD: `├── **CORE FORMULAS (CÔNG THỨC NỀN TẢNG)**`, `├── **USES & SIGNALS (CÁCH DÙNG & DẤU HIỆU)**`) VÀ **VIẾT IN HOA + IN ĐẬM 100% MỌI CÔNG THỨC** (VD: `**(+) V + TO-INFINITIVE:**`, `**S + PREFER + V-ING + TO + V-ING ⇔ S + WOULD RATHER + V0 + THAN + V0**`):\n" +
-      "  1. `├ **CORE FORMULAS (Công thức nền tảng)**`: (+), (-), (?), quy tắc chia/chính tả.\n" +
-      "  2. `├ **USES & SIGNALS (Cách dùng & Dấu hiệu)**`: chia rõ cơ bản và nâng cao.\n" +
-      "  3. `├ **TRANSFORMATION MATRIX (Công thức biến đổi câu tương đương ⇔)**`: toàn bộ cặp chuyển đổi kinh điển, MỌI công thức IN ĐẬM.\n" +
-      "  4. `├ **EXAM TRAPS & CONFUSIONS (Cặp dễ nhầm A ↔ B)**`: liệt kê đủ 12-20 cặp dễ nhầm kèm `✗ [Câu sai] ➔ ✓ [Câu đúng]`.\n" +
-      "  5. `└ **NATURAL EXPRESSIONS (Cụm cố định & Khung câu tự nhiên)**`.\n" +
-      "- MỌI ý đều có ví dụ minh họa ngắn gọn chuẩn xác kèm `[Dịch tiếng Việt]`.\n\n" +
-      "### II. QUESTION BANK — 50 CÂU SENTENCE TRANSFORMATION\n" +
-      "- Chia đúng 3 phần sạch chuẩn in ấn (TUYỆT ĐỐI KHÔNG ghi `HSG & Traps`): `**Phần 1: Cơ bản (Q1–Q15)**`, `**Phần 2: Vận dụng (Q16–Q35)**`, `**Phần 3: Nâng cao (Q36–Q50)**`. KHÔNG viết đáp án ở mục II.\n" +
-      "- Câu gốc và đáp án đồng nghĩa 100%, không viết chữ `USE:`, đặt từ khóa trong `(KEY)` cuối câu gốc, gợi ý `->` chỉ 1-3 từ không lặp từ trong ngoặc.\n\n" +
-      "### III. ĐÁP ÁN & GIẢI THÍCH CHI TIẾT (Q1–Q50)\n" +
-      "- Bọc trọn trong `=== ĐÁP ÁN & GIẢI THÍCH ===` ... `=== HẾT ĐÁP ÁN ===`.\n" +
-      "- Từng câu Q1-Q50: Đáp án hoàn chỉnh + **Công thức in đậm** + `Chốt:` bẫy cần tránh (xưng `thầy`, gọi `các bạn`).\n\n" +
+      "- Dòng gốc ở cột 1 viết thật sạch (KHÔNG ngoặc vuông): `NGỮ PHÁP TRỌNG TÂM: [TÊN CHỦ ĐIỂM IN HOA]`\n" +
+      "- **BẮT BUỘC VIẾT IN HOA + IN ĐẬM (`**...**`) 100% TẤT CẢ TIÊU ĐỀ 5 NHÁNH LỚN VÀ 100% MỌI DÒNG CÔNG THỨC / CẶP BẪY A ↔ B / CỤM CỐ ĐỊNH Ở CẢ 5 NHÁNH!**\n" +
+      "- **YÊU CẦU ĐỘ SÂU DEEP DIVE BẮT BUỘC CHO TỪNG NHÁNH (CẤM VIẾT SƠ SÀI 3–4 Ý!):**\n" +
+      "  1. `├── **CORE FORMULAS (CÔNG THỨC NỀN TẢNG & NÂNG CAO)**`: **6–10 nhánh con chuyên sâu** phủ kín mọi cấu trúc: Khẳng định (+), Phủ định (-), Nghi vấn (?), Tân ngữ (`V + O + ...`), Bị động (`PASSIVE`), Hoàn thành (`PERFECT`), Dạng rút gọn / ngoại lệ đặc biệt & quy tắc chính tả. Mỗi nhánh con có công thức **IN HOA + IN ĐẬM** + `└── Ví dụ:` (10–15 từ đủ S+V).\n" +
+      "  2. `├── **USES & SIGNALS (CÁCH DÙNG, PHÂN LOẠI & DẤU HIỆU NHẬN BIẾT)**`: **6–10 nhánh con** phân loại đầy đủ từng nhóm động từ / tính từ / danh từ / giới từ & dấu hiệu nhận biết từ Cơ bản → Vận dụng → Nâng cao (liệt kê đầy đủ danh sách từ tiêu biểu cho từng nhóm, mỗi nhóm có `└── Ví dụ:` 10–15 từ đủ S+V).\n" +
+      "  3. `├── **TRANSFORMATION MATRIX (CÔNG THỨC BIẾN ĐỔI CÂU TƯƠNG ĐƯƠNG ⇔)**`: **10–14 cặp công thức biến đổi `A ⇔ B`** bao quát 100% các mô hình viết lại câu kinh điển & nâng cao hay ra thi. MỌI công thức **IN HOA + IN ĐẬM** (`**CÔNG THỨC A ⇔ CÔNG THỨC B**`) + `└── Ví dụ:` minh họa trực tiếp cặp chuyển đổi.\n" +
+      "  4. `├── **EXAM TRAPS & CONFUSIONS (CẶP DỄ NHẦM & BẪY THI A ↔ B)**`: **10–14 cặp bẫy thi `A ↔ B`** sâu sắc nhất hay gây mất điểm. MỌI dòng tiêu đề cặp PHẢI **VIẾT IN HOA + IN ĐẬM 100%** (VD: `├── **STOP + TO-V (DỪNG ĐỂ LÀM GÌ) ↔ STOP + V-ING (DỪNG HẲN VIỆC GÌ)**`), bên dưới có ví dụ đối chiếu hoặc `✗ [Câu sai] ➔ ✓ [Câu đúng]`.\n" +
+      "  5. `└── **NATURAL EXPRESSIONS (CỤM CỐ ĐỊNH & KHUNG CÂU ĐIỂM CAO)**`: **10–14 cụm cố định / thành ngữ ngữ pháp hay ra thi nhất**. MỌI dòng cụm công thức PHẢI **VIẾT IN HOA + IN ĐẬM 100%** (VD: `├── **CAN'T HELP + V-ING (KHÔNG THỂ NHỊN ĐƯỢC)**`, `├── **LOOK FORWARD TO + V-ING (MONG ĐỢI)**`), kèm `└── Ví dụ:` 10–15 từ đủ S+V.\n\n" +
       "=== NGUỒN NGỮ PHÁP HIỆN TẠI (05_X_GRAMMAR) ===\n" + (ctx.grammarText || "(Theo chuẩn chương trình " + ctx.gradeCode + " - " + ctx.unitName + ")") +
       "\n\n=== TRÍCH ĐOẠN NGUỒN CHÍNH ===\n" + ctx.unitExcerpt;
   }
@@ -4461,10 +4493,13 @@ function handleRunStage5SinglePart_(payload) {
     aiRes = { usedModel: r6Wf.usedModel, usedEndpoint: r6Wf.usedEndpoint, usedKeyIndex: r6Wf.usedKeyIndex, usedKeyMasked: r6Wf.usedKeyMasked, latencyMs: Date.now() - tStartAll };
     finalText = [r6Wf.text.trim(), r6Pr.text.trim(), r6Vo.text.trim()].join("\n\n====================================================================\n\n");
   } else if (partNum === 7) {
-    var r7Main = callGeminiWithRotation_(apiKeys, "deep", buildStage5SuperPrompt_(7, ctx), 24576, stdOpts);
-    var p7Core = sanitizeStage5TextG2_(7, r7Main.text);
-    var r7Img = callGeminiWithRotation_(shiftApiKeysForSubCall_(apiKeys, 1), "deep", buildPart7ImagePromptSub_(ctx, p7Core), 12288, imgSubOpts);
-    aiRes = { usedModel: r7Main.usedModel, usedEndpoint: r7Main.usedEndpoint, usedKeyIndex: r7Main.usedKeyIndex, usedKeyMasked: r7Main.usedKeyMasked, latencyMs: Date.now() - tStartAll };
+    var r7A = callGeminiWithRotation_(apiKeys, "deep", buildStage5SuperPrompt_(7, ctx), 20480, stdOpts);
+    var p7ACore = sanitizeStage5TextG2_(7, r7A.text);
+    var r7B = callGeminiWithRotation_(shiftApiKeysForSubCall_(apiKeys, 1), "deep", buildPart7B50QSub_(ctx, p7ACore), 24576, stdOpts);
+    var p7BCore = sanitizeStage5TextG2_(7, r7B.text);
+    var p7Core = p7ACore + "\n\n" + p7BCore;
+    var r7Img = callGeminiWithRotation_(shiftApiKeysForSubCall_(apiKeys, 2), "deep", buildPart7ImagePromptSub_(ctx, p7Core), 12288, imgSubOpts);
+    aiRes = { usedModel: r7A.usedModel, usedEndpoint: r7A.usedEndpoint, usedKeyIndex: r7A.usedKeyIndex, usedKeyMasked: r7A.usedKeyMasked, latencyMs: Date.now() - tStartAll };
     finalText = p7Core + "\n\n" + r7Img.text.trim();
   } else if (partNum === 8) {
     var r8Main = callGeminiWithRotation_(apiKeys, "deep", buildStage5SuperPrompt_(8, ctx), 24576, stdOpts);

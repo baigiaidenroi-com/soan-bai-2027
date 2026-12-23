@@ -1,13 +1,13 @@
 {
-    "version":  "7.14.0",
+    "version":  "7.15.0",
     "autoReloadWhenIdle":  true,
-    "note":  "V7.14.0 PRO NOTEBOOK (CHỈ CẦN ĐẨY WEB — Code.gs V7.11.1 TƯƠNG THÍCH 100%!): (1) 1 nút mở Popup Full Màn Hình với Preview 2 Trang A4 song song đủ mọi loại văn bản; (2) 10 Font chữ ĐỨNG 100% Việt hóa sắc nét B\u0026W (đã xóa sạch font nghiêng/lỗi dấu); (3) 10 Mẫu Sổ Tay chuẩn không bao giờ cắt ngang chữ; (4) Sửa dứt điểm lỗi dính Header không bấm được Ctrl+Enter trên LibreOffice Writer bằng True OOXML \u003cw:background\u003e + settings.xml; (5) Xóa sạch dấu `-` đứt nhánh ở Cây Ngữ Pháp + kéo sát dòng tiết kiệm giấy (12.5–13.5pt); (6) Nới rộng cột No. bảng 50Q Phát Âm chống rớt chữ!",
+    "note":  "V7.15.0 MODULAR NOTEBOOK (CHỈ CẦN ĐẨY WEB — Code.gs V7.11.1 TƯƠNG THÍCH 100%!): (1) Tự do phối 6 Kiểu Gáy Sổ × 5 Kiểu Giấy B\u0026W rõ nét = 30 tổ hợp (đã xóa sạch Chấm Bi \u0026 dấu + mờ khi in photo); (2) Khóa cứng văn bản 11pt \u0026 Cây ASCII 10pt, spacing = 0, cách giữa 2 nhánh = 0.5 dòng tùy chỉnh; (3) Sửa triệt để lỗi lặp đôi `NGỮ PHÁP TRỌNG TÂM` \u0026 snap chiều cao ảnh nửa trang để 0% lệch dòng dưới ảnh; (4) Tạo sẵn 3 trang sổ trống ở cuối file (chọn 0/2/3/5 trang) tránh bấm nhầm vào Footer; (5) 10 Font viết tay thật (có sẵn `Segoe Print` \u0026 `Comic Sans MS` mở lên thấy ngay) + 2 trang A4 Demo FULL nội dung!",
     "changelog":  [
-                      "🖥️ POPUP XƯỞNG SỔ TAY FULL MÀN HÌNH + PREVIEW 2 TRANG A4 ĐẦY ĐỦ: 1 nút gọn duy nhất trên màn hình chính mở Popup Full màn hình xem đồng thời 2 trang A4 (Trang 1: Bìa + Ảnh Manga kín nền + Story liền đoạn + Confusing | Trang 2: Bảng 50Q cột STT rộng + Cây WF + Cây Ngữ Pháp liền nhánh + 50Q Transformation), kèm nút phóng to 1 trang, kiểu tiêu đề tiết kiệm mực \u0026 dòng Họ tên HS.",
-                      "🔓 DỨT ĐIỂM LỖI KHÔNG BẤM ĐƯỢC CTRL+ENTER THÊM TRANG TRÊN LIBREOFFICE WRITER: Chuyển nền sổ tay sang True OOXML `\u003cw:background\u003e` + `\u003cw:displayBackgroundShape/\u003e` (bỏ ảnh nền dính chuột trong `header1.xml`) + gắn sẵn dòng trống cuối tài liệu → Click cuối trang \u0026 bấm `Ctrl+Enter` tạo trang mới thoải mái, nền sổ tay + Header + số trang tự nhân bản 100%!",
-                      "✍️ 10 FONT CHỮ ĐỨNG 100% VIỆT HÓA (XÓA HẾT FONT NGHIÊNG/LỖI DẤU): Loại bỏ Caveat, Dancing Script, Sriracha, Itim, Pangolin; giữ Arial, Patrick Hand, Mali, Playpen Sans, Shantell Sans và bổ sung Be Vietnam Pro, Lexend, Quicksand, Nunito, Andika (sư phạm chuẩn IPA).",
-                      "🧹 SỬA ĐỨT NHÁNH CÂY NGỮ PHÁP (`├── -` ➔ `├── `), NỚI RỘNG CỘT `No.` BẢNG 50Q (`1080 twips` + `noWrap`) \u0026 NÉN SÁT DÒNG TIẾT KIỆM GIẤY: Xóa sạch dấu `-`/`─` rời rạc sau nhánh ASCII, gỡ dòng trống thừa trong cây, thu mặc định xuống `13.5pt` (~57 dòng/A4, có thêm mức siêu nén `12.5pt` = ~62 dòng/A4) và loại bỏ hoàn toàn mọi đường kẻ cắt chữ!"
+                      "🎛️ TỰ DO PHỐI 6 KIỂU GÁY × 5 KIỂU GIẤY B\u0026W = 30 TỔ HỢP: Tách riêng Gáy sổ (Không gáy, Lò xo kép trái, Lò xo đỉnh trên, Sổ còng 3 lỗ, Vở lề kép trái, Khung sách kép) và Nền giấy rõ nét khi in B\u0026W (Trắng sạch, Kẻ ngang liền đậm, Kẻ nét đứt, Ô caro kỹ thuật, Sọc xám xen kẽ kiểu từ điển — xóa sạch Chấm Bi \u0026 dấu + mờ!).",
+                      "📐 KHÓA CỨNG CỠ CHỮ 11pt (VĂN BẢN) / 10pt (CÂY ASCII) + SPACING = 0 + CÁCH NHÁNH 0.5 DÒNG \u0026 SNAP ẢNH NỬA TRANG: Mọi hàng trong cây có khoảng cách = 0, giữa 2 từ gốc/nhánh chính cách đúng 0.5 dòng (tùy chọn 0 / 0.5 / 1 dòng + ô nhập bước dòng pt), tự làm tròn chiều cao ảnh Phonetics về đúng bội số dòng để không bị lệch dòng ngay dưới ảnh.",
+                      "📄 TẠO SẴN 3 TRANG SỔ TRỐNG Ở CUỐI FILE (0 / 2 / 3 / 5 TRANG) \u0026 CHỐNG BẤM NHẦM FOOTER: Tự động nối sẵn các trang giấy có nền sổ + 10 dòng trống Style Normal 11pt ở cuối để bấm vào gõ/dán bài hay Ctrl+Enter tạo trang mới mượt 100%, tránh click nhầm xuống vùng Footer làm lặp chữ mọi trang.",
+                      "🧹 DỨT ĐIỂM LỖI LẶP ĐÔI `NGỮ PHÁP TRỌNG TÂM`, BỔ SUNG FONT VIẾT TAY THẬT (`Segoe Print` Sẵn Windows + `Mali`, `Patrick Hand`, `Playpen Sans`, `Shantell Sans`, `Itim`, `Pangolin`, `Grandstander`) \u0026 2 TRANG A4 DEMO FULL 95% CHIỀU DÀI!"
                   ],
-    "buildId":  "20261223_144658",
-    "updatedAtVN":  "23/12/2026 14:46:58"
+    "buildId":  "20261223_150826",
+    "updatedAtVN":  "23/12/2026 15:08:25"
 }

@@ -1,13 +1,12 @@
 {
-    "version":  "7.16.0",
+    "version":  "7.17.0",
     "autoReloadWhenIdle":  true,
-    "note":  "V7.16.0 PERFECT NOTEBOOK (Web + Code.gs): (1) Giữa các [CHỦ ĐỀ] cách 1 dòng, giữa 2 nhánh tất cả ASCII trees cách 0.5 dòng, giữa các đoạn Story cách 0.5 dòng, từ Header đến rìa trên của Hình cách 1 dòng; (2) 3 ô dòng đầu Trang 1 tùy chỉnh (Trái / Giữa / Phải); (3) Thay `Quy tắc nhận biết:` -\u003e `Nhớ vậy cho dễ nè:` \u0026 ưu tiên 100% Confusing Words (CẤM tạo cặp trái nghĩa); (4) Đổi Sổ 3 lỗ thành Đục 26 lỗ liên tục kiểu Nhật, xóa các mẫu \u0026 font dư thừa; (5) Nút Tải Nhanh Bản HS (2s) GIỮ NGUYÊN Xưởng mở để test nhiều mẫu liên tiếp + luôn chừa sẵn 3 trang sổ trống cuối file!",
+    "note":  "V7.17.0 ULTIMATE NOTEBOOK (Web + Code.gs): (1) Mặc định Lò Xo Kép Trái SIÊU ĐẬM NÉT chống mờ khi photo + Giấy Trắng Sạch; (2) Header ➔ Dòng đầu mỗi trang cách đúng 1 dòng, Họ tên cách 1 dòng ➔ Unit ➔ Hình Story kéo FULL tối đa không mất hình/không che footer; (3) Khóa chính xác khoảng cách từng loại cây (WF KW 1/4 dòng, Vocab/Prep 0 \u0026 [Chủ đề 2,3] 1/2 dòng, Grammar nhánh lớn 1/2 dòng \u0026 con 0, trước PREP \u0026 VOCAB 1 Enter); (4) Toàn bộ câu ví dụ bắt buộc 10–15 từ đủ S+V đơn giản A1–A2; (5) Đổi sang `Nhớ vầy cho dễ nè:` \u0026 quét sạch lỗi sót `**` cuối dòng!",
     "changelog":  [
-                      "📐 CHUẨN HÓA KHOẢNG CÁCH TUYỆT ĐỐI: Giữa các `[CHỦ ĐỀ]` / `[IN]/[TO]` cách 1 dòng; giữa 2 nhánh trong toàn bộ Cây ASCII cách 0.5 dòng (hàng con bên trong = 0); giữa các đoạn Story cách 0.5 dòng; từ Header đến rìa trên của Hình cách 1 dòng; khóa chiều cao ảnh Phonetics về bội số nguyên dòng để 0% lệch dòng dưới ảnh.",
-                      "📝 3 Ô DÒNG ĐẦU TRANG 1 (TRÁI • GIỮA • PHẢI) + 3 COMBO 1 CHẠM: Tùy chỉnh tự do `Họ và tên:...` (canh trái) + ô canh giữa + ô canh phải trên cùng 1 dòng bằng Tab-Stop chuẩn Word/LibreOffice.",
-                      "🧠 STORY CONFUSING WORDS CHUẨN THI CỬ \u0026 `Nhớ vậy cho dễ nè:`: Đổi `Quy tắc nhận biết:` thành `Nhớ vậy cho dễ nè:` (áp dụng ngay cho cả bài cũ khi xuất file!) và khóa Prompt Part 10 (Web + Code.gs) tạo 100% cặp dễ nhầm thật sự, CẤM cặp trái nghĩa thuần túy.",
-                      "🎛️ TINH GỌN XƯỞNG SỔ TAY (4 GÁY × 4 GIẤY × 8 FONT) + TẢI NHANH HS KHÔNG ĐÓNG XƯỞNG: Thay 3 lỗ thành Đục 26 lỗ liên tục; xóa Vở Lề Kép, Khung Sách Kép, Sọc Xám Xen Kẽ \u0026 4 font (Patrick Hand, Grandstander, Segoe Print, Pangolin); luôn chừa sẵn 3 trang sổ trống cuối file; bấm `⚡ Áp Dụng \u0026 Tải Bản HS (2s • Giữ Xưởng)` tải ngay ~1s mà không tắt Popup!"
+                      "🖤 MẶC ĐỊNH LÒ XO KÉP TRÁI SIÊU ĐẬM NÉT + GIẤY TRẮNG SẠCH: Tăng nét lò xo lên 6.2px đen tuyền (#000000), lỗ tròn dày đậm \u0026 viền 2.2–3.2px chống mờ 100% khi in photo nhiều lần; mặc định luôn chọn `Lò Xo Kép Siêu Đậm + Giấy Trắng Sạch`.",
+                      "📐 CHUẨN HÓA TUYỆT ĐỐI BỐ CỤC TRANG 1 \u0026 MỌI CÂY ASCII: Header ➔ Dòng đầu mọi trang cách 1 dòng (`topMargin=940tw`); `Họ và tên` cách 1 dòng ➔ `UNIT` ➔ Hình Story kéo FULL tối đa diện tích còn lại (`8.62M–9.04M EMU`) không mất hình \u0026 không che footer; trước `II. PREPOSITIONS` \u0026 `III. VOCABULARY` luôn có 1 Enter; WF nhánh KW cách 1/4 dòng / con = 0; Vocab \u0026 Prep nhánh = 0 / `[CHỦ ĐỀ 2,3]` cách 1/2 dòng; Grammar nhánh lớn cách 1/2 dòng / nhánh con = 0; tự co tiêu đề dài nằm gọn 1 dòng \u0026 lọc sạch `**` thừa!",
+                      "✍️ CHUẨN CÂU VÍ DỤ MỚI 10–15 TỪ ĐỦ S+V \u0026 `Nhớ vầy cho dễ nè:`: Cập nhật toàn bộ Prompt (Web + Code.gs) + QA 8 Đèn sang chuẩn ví dụ 10–15 từ, đủ Chủ ngữ + Động từ (S+V), từ vựng A1–A2 đơn giản trọn nghĩa (cấm câu cụt); tự động đổi `Quy tắc nhận biết:` / `Nhớ vậy cho dễ nè:` ➔ `Nhớ vầy cho dễ nè:`."
                   ],
-    "buildId":  "20261223_153725",
-    "updatedAtVN":  "23/12/2026 15:37:25"
+    "buildId":  "20261223_160859",
+    "updatedAtVN":  "23/12/2026 16:08:59"
 }

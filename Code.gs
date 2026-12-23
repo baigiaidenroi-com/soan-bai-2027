@@ -1,5 +1,5 @@
 // =========================================================================================
-// ELT STUDIO 2027 V7.16.0 PERFECT NOTEBOOK — Code.gs (100% ZERO-NLM • PHASE 3 OOXML DOCX + PHASE 4 SHEETS)
+// ELT STUDIO 2027 V7.17.0 ULTIMATE NOTEBOOK — Code.gs (100% ZERO-NLM • PHASE 3 OOXML DOCX + PHASE 4 SHEETS)
 // - GĐ1: 3-Tier Storage (Cache / Properties<1KB / Drive+Sheets) + Auto-Discovery AI Key Hub
 // - GĐ2: Nạp 7 Nguồn + Hybrid OCR 3 Tầng + Checkpoint từng mẻ + Auto-Load Cumulative Memory
 // - GĐ3: Bóc 3 Danh Sách Trực Tiếp bằng Dàn API Keys (100% Zero-NLM, đã xóa sạch Lease-Lock)
@@ -8,7 +8,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "7.16.0",
+  VERSION: "7.17.0",
   DEFAULT_ROOT_FOLDER_ID: "1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
@@ -2991,7 +2991,7 @@ function handleFixSingleCurationBox_(payload) {
       "     - Phát sinh: deriv1 (pos), deriv2 (pos)...\n" +
       "     - Đồng nghĩa: syn1, syn2\n" +
       "     - Trái nghĩa: ant1, ant2 (để trống nếu không có)\n" +
-      "     - Ví dụ: Short natural sentence ≤8 words with ROOT_WORD*. [Dịch tiếng Việt]\n" +
+      "     - Ví dụ: Complete simple A1-A2 sentence (10-15 words, explicit Subject + Verb) with ROOT_WORD*. [Dịch tiếng Việt]\n" +
       "- BẮT BUỘC ghi `[C]`/`[U]`/`[C/U]` LIỀN TRÊN CÙNG 1 DÒNG với nghĩa tiếng Việt (VD: `POPULARITY* (n) /ˌpɒpjuˈlærəti/ — [U] sự phổ biến, sự được ưa chuộng`).\n" +
       "- Phát sinh: BẮT BUỘC điền ĐẦY ĐỦ tất cả dạng từ CÙNG GỐC HÌNH THÁI phổ biến (N, V, ADJ, ADV + trái nghĩa tiền tố un-/in-/im-/dis-... nếu thông dụng). TUYỆT ĐỐI KHÔNG đưa từ đồng nghĩa khác gốc vào dòng Phát sinh; KHÔNG gắn dấu `*` cho từ phát sinh.\n" +
       "- Sắp xếp toàn bộ theo thứ tự ABC và đánh số lại sạch `1., 2., 3...`.";
@@ -3618,7 +3618,7 @@ function sanitizeStage5TextG2_(partNum, rawText) {
     }).join("\n");
     t = t.replace(/^(AN\s+INTERESTING\s+STORY\s*-\s*)\[([^\]]+)\]$/im, "$1$2");
     t = t.replace(/([A-Z0-9])\*(?=\s*\()/g, "$1");
-    t = t.replace(/Quy\s+tắc\s+nhận\s+biết\s*:/gi, "Nhớ vậy cho dễ nè:");
+    t = t.replace(/(?:Quy\s+tắc\s+nhận\s+biết|Nhớ\s+vậy\s+cho\s+dễ\s+nè)\s*:/gi, "Nhớ vầy cho dễ nè:");
     t = t.replace(/\[([A-Z][A-Z0-9\s'-]{1,42})\](?=\s*\()/g, "$1");
     t = t.replace(/(?:\n|^)===\s*(?:TỪ VỰNG MỤC TIÊU|KHO TRUYỆN CŨ|PART\s*[123]\b|NGUỒN\s)[^\n]*[\s\S]*$/i, "");
     t = t.replace(/([^\s(\[])([A-Z]{2,})/g, function(m, prev, word) {
@@ -3638,11 +3638,11 @@ function enforceEightWordExamples_(partNum, tableText, apiKeys) {
     var exCell = cells[cells.length - 1] || "";
     var enOnly = exCell.replace(/\[[^\]]*\]/g, "").trim();
     var wCount = enOnly ? enOnly.split(/\s+/).filter(Boolean).length : 0;
-    if (wCount > 11 || wCount < 5) longRows.push(ln);
+    if (wCount < 10 || wCount > 15 || !/^[A-Z][a-z]+\s+/.test(enOnly)) longRows.push(ln);
   });
   if (longRows.length < 4) return tableText;
   try {
-    var fixP = "Rewrite ONLY the English example sentence in the LAST column of these Markdown table rows to 8-10 clear words forming a COMPLETE, LOGICAL grammatical sentence with explicit Subject + Verb (S+V, NO fragments, keeping the EXACT UPPERCASE keyword and accurate `[Vietnamese translation]`, preserving ALL other columns identically, NO bold `**` inside cells):\n" + longRows.slice(0, 35).join("\n");
+    var fixP = "Rewrite ONLY the English example sentence in the LAST column of these Markdown table rows to 10-15 simple everyday words (A1-A2 surrounding vocabulary) forming a COMPLETE, LOGICAL grammatical sentence with explicit Subject + Verb (S + V — ZERO noun fragments, ZERO subjectless imperatives like 'Give it...' or 'Make a...', ZERO participle fragments like 'Interpreted...'), keeping the EXACT UPPERCASE keyword and accurate `[Vietnamese translation]`, preserving ALL other columns identically, NO bold `**` inside cells:\n" + longRows.slice(0, 35).join("\n");
     var rSh = callGeminiWithRotation_(shiftApiKeysForSubCall_(apiKeys, 2), "fast", fixP, 8192, { fastFail: true, preferStableFast: true, noThink: true, noContinue: true, preferGroq: false });
     var repMap = {};
     sanitizeStage5TextG2_(partNum, rSh.text).split("\n").forEach(function(rl) {
@@ -4131,7 +4131,7 @@ function buildStage5SuperPrompt_(partNum, ctx) {
     "GLOBAL ROLE=Linguistics+ELT+Grammar+HSG+Data Expert. GRADE=" + ctx.gradeCode + " — " + ctx.unitName + " (" + ctx.targetCeiling + ").\n" +
     "BRAND=" + STAGE5_BRAND.site + " | TEACHER=" + STAGE5_BRAND.teacher + " | XƯNG HÔ BẮT BUỘC: luôn xưng \"" + STAGE5_BRAND.selfPronoun + "\", LUÔN gọi \"" + STAGE5_BRAND.studentPronoun + "\" (TUYỆT ĐỐI CẤM dùng \"em / các em / bạn lẻ / mình / tôi\").\n" +
     "NO INTRO/OUTRO CHATTER. NO INVENTION. PRESERVE EXACT MUST (*). NEVER USE HTML/LATEX/$.\n" +
-    "LUẬT CÂU VÍ DỤ CHUẨN MỰC (BẮT BUỘC CHO P1-P5): Mọi câu ví dụ tiếng Anh BẮT BUỘC dài **8–10 từ**, súc tích nhưng PHẢI là **CÂU ĐẦY ĐỦ CHỦ NGỮ + ĐỘNG TỪ (S + V), RÕ NGHĨA, TỰ NHIÊN & LOGIC** (VD: `Students should make a wise CHOICE before every exam.` — TUYỆT ĐỐI CẤM cụm cụt thiếu S/V hay câu ngớ ngẩn vô nghĩa như `Hard to CHOOSE...`, `A CONSIDERABLE amount of money.`).\n" +
+    "LUẬT CÂU VÍ DỤ CHUẨN MỰC (BẮT BUỘC CHO P1-P5 & P10): Mọi câu ví dụ tiếng Anh BẮT BUỘC dài **TỐI THIỂU 10 TỪ, TỐI ĐA 15 TỪ (10–15 từ)**, dùng từ vựng xung quanh đơn giản dễ hiểu (A1–A2), PHẢI là **CÂU HOÀN CHỈNH ĐẦY ĐỦ CHỦ NGỮ + ĐỘNG TỪ (S + V), Ý NGHĨA TRỌN VẸN & TỰ NHIÊN** (VD: `Every student should make a wise CHOICE before taking the final exam.` — TUYỆT ĐỐI CẤM cụm danh từ cụt, cấm câu mệnh lệnh cụt thiếu chủ ngữ như `Give it some CONSIDERATION.`, `Make a wise CHOICE.`, `A SYMPATHETIC ear to listen.`, `VARIOUS reasons for the delay.`).\n" +
     (ctx.strictOriginal && [7, 8, 10].indexOf(partNum) !== -1
       ? "ORIGINALITY & ANTI-COPYRIGHT LOCK (MANDATORY): Use reference documents ONLY to extract target vocabulary, grammar points, and phonetic sounds. Author 100% BRAND-NEW original sentences, contexts, questions, and passages — NEVER copy verbatim questions/passages from reference exams or mention third-party source names/watermarks.\n\n"
       : "\n");
@@ -4139,13 +4139,13 @@ function buildStage5SuperPrompt_(partNum, ctx) {
     return globalRule +
       "NHIỆM VỤ: Xuất **PART 1 — WORD FORM (TỪ LOẠI)** — CHỈ XUẤT 1 DÒNG QUY TẮC + 1 BẢNG MARKDOWN ĐÚNG 8 CỘT (KHÔNG BÀI TẬP).\n" +
       "QUY TẮC CỨNG:\n" +
-      "- Dòng mở đầu: `• Quy tắc biên soạn: Bao gồm ĐỦ 100% tất cả họ từ gốc đã phê duyệt. Các từ phát sinh viết IN HOA, để trống ô No. và không gắn dấu *. Mọi ví dụ siêu ngắn (<=8 từ, từ xung quanh đơn giản A1-A2), kèm IPA và [VN].`\n" +
+      "- Dòng mở đầu: `• Quy tắc biên soạn: Bao gồm ĐỦ 100% tất cả họ từ gốc đã phê duyệt. Các từ phát sinh viết IN HOA, để trống ô No. và không gắn dấu *. Mọi ví dụ dài 10–15 từ, đủ Chủ ngữ + Động từ (S+V), từ xung quanh đơn giản A1-A2, kèm IPA và [VN].`\n" +
       "- Bảng đúng 8 cột: `| No. | Từ vựng | Từ loại | IPA | Nghĩa tiếng Việt | ĐỒNG NGHĨA | TỪ TRÁI NGHĨA | Ví dụ |`\n" +
       "- Từ gốc: đánh `No.` (1, 2, 3...), viết **IN HOA**, giữ nguyên `*` nếu là MUST. Loại họ từ tầm thường chỉ đổi từ loại giống hệt chính tả.\n" +
       "- Từ phát sinh ngay bên dưới từ gốc: CHỈ GỒM các từ CÙNG GỐC HÌNH THÁI trực tiếp, **để trống ô `No.`**, viết **IN HOA 100%**, **KHÔNG gắn `*`**.\n" +
       "- BẮT BUỘC hiển thị đầy đủ các từ loại thông dụng (N, V, ADJ, ADV) và trái nghĩa tiền tố phổ biến (un-/in-/im-/dis-...). Không in đậm `**` trong ô bảng.\n" +
       "- Cột Nghĩa tiếng Việt ghi `[C/U]` khi là danh từ. Cột ĐỒNG NGHĨA / TỪ TRÁI NGHĨA viết `sentence case`, >=2 từ tự nhiên (không có để TRỐNG — cấm `—`).\n" +
-      "- Cột Ví dụ: **<=8 từ**, đơn giản dễ hiểu, đủ S+V, từ khóa IN HOA, kèm `[Dịch tiếng Việt]`.\n\n" +
+      "- Cột Ví dụ: **10–15 từ**, từ xung quanh đơn giản A1-A2, BẮT BUỘC đủ Chủ ngữ + Động từ (S+V, cấm cụm cụt/mệnh lệnh cụt), từ khóa IN HOA, kèm `[Dịch tiếng Việt]`.\n\n" +
       "=== NGUỒN WORD FORM ĐÃ KHÓA (1B) ===\n" + ctx.lockedWf;
   }
   if (partNum === 2) {
@@ -4160,7 +4160,7 @@ function buildStage5SuperPrompt_(partNum, ctx) {
       "- Cột `Giới từ` ở 2A viết chữ thường (`for`, `with`, `in`, `of`...).\n" +
       "- Trong `Cụm từ` và `Ví dụ`: CHỈ viết **IN HOA DUY NHẤT giới từ / tiểu từ mục tiêu** (VD: `AT an early age`, `BE based ON`, `BE dependent ON*`, `pass down THROUGH`, `stay away FROM`), viết thường các từ khác trong cụm; giữ `*` nếu là MUST.\n" +
       "- `ĐỒNG NGHĨA / TỪ TRÁI NGHĨA`: `sentence case`, >=2 từ chuẩn khớp toàn cụm, không có để TRỐNG.\n" +
-      "- Ví dụ **<=8 từ**, đơn giản dễ hiểu, kèm `[Dịch tiếng Việt]`.\n\n" +
+      "- Ví dụ **10–15 từ**, từ xung quanh đơn giản A1-A2, BẮT BUỘC đủ Chủ ngữ + Động từ (S+V), kèm `[Dịch tiếng Việt]`.\n\n" +
       "=== NGUỒN PREP & PHRASAL VERBS ĐÃ KHÓA (1B) ===\n" + ctx.lockedPrep;
   }
   if (partNum === 3) {
@@ -4171,7 +4171,7 @@ function buildStage5SuperPrompt_(partNum, ctx) {
       "- Mở đầu mỗi nhóm chủ đề bằng 1 dòng riêng: `| **Chủ đề 1: [Tên chủ đề]** | | | | | | |` (dùng 100% từ đã khóa ở 1B).\n" +
       "- `Cụm từ (KW)`: **IN HOA 100%**, giữ `*` cho MUST. Không in đậm `**` trong ô dữ liệu.\n" +
       "- `ĐỒNG NGHĨA / TỪ TRÁI NGHĨA`: `sentence case`, >=2 từ chuẩn khớp ngữ cảnh, không có để TRỐNG.\n" +
-      "- `Ví dụ`: **<=8 từ**, dùng từ đơn giản A1-A2 quanh từ khóa IN HOA, kèm `[Dịch tiếng Việt]`.\n\n" +
+      "- `Ví dụ`: **10–15 từ**, dùng từ đơn giản A1-A2 quanh từ khóa IN HOA, BẮT BUỘC đủ Chủ ngữ + Động từ (S+V), kèm `[Dịch tiếng Việt]`.\n\n" +
       "=== NGUỒN VOCABULARY ĐÃ KHÓA (1B) ===\n" + ctx.lockedVoc;
   }
   if (partNum === 4) {
@@ -4179,7 +4179,7 @@ function buildStage5SuperPrompt_(partNum, ctx) {
       "NHIỆM VỤ: Xuất **PART 4 — MINDMAP TREE: BẢN GIÁO VIÊN (FULL)** ánh xạ CHÍNH XÁC 100% dữ liệu từ P1-P3 bên dưới (KHÔNG thiếu, KHÔNG trùng, KHÔNG bịa).\n" +
       "**KHUÔN HÌNH CÂY CÂN ĐỐI ĐẸP MẮT & ĐỦ S:/A: Ở CẢ 3 CÂY (BẮT BUỘC TUYỆT ĐỐI):**\n" +
       "- Dùng nhánh chuẩn chuẩn 2 gạch đẹp mắt **`├── `** và **`└── `** (thụt lề `│   ├── `, `│   │   └── `). KHÔNG dùng tab.\n" +
-      "- Mọi câu ví dụ tiếng Anh dài **8–10 từ**, PHẢI có đủ **Chủ ngữ + Động từ (S + V)**, ý nghĩa tự nhiên, logic (CẤM câu cụt như `Hard to CHOOSE...` hay `A CONSIDERABLE amount...`).\n" +
+      "- Mọi câu ví dụ tiếng Anh dài **10–15 từ**, PHẢI có đủ **Chủ ngữ + Động từ (S + V)**, ý nghĩa tự nhiên, logic (CẤM câu cụt như `Hard to CHOOSE...` hay `A CONSIDERABLE amount...`).\n" +
       "- **BẮT BUỘC GIỮ ĐỦ DÒNG ĐỒNG NGHĨA / TRÁI NGHĨA (`└── S: ... | A: ...`) CHO 100% MỌI MỤC Ở CẢ 3 CÂY (I. WORD FORM, II. PREPOSITIONS, III. VOCABULARY)!** Chỉ lược bỏ `| A:` nếu thực sự không có từ trái nghĩa (CẤM bỏ dòng `S:`, CẤM viết `A: —`).\n" +
       "1. `I. WORD FORM` — Từ gốc viết **IN HOA + IN ĐẬM** (`├── **CHOOSE**`, gốc cuối `└── **VARY**`). TẤT CẢ các **TỪ PHÁT SINH VIẾT IN HOA 100% (KHÔNG in đậm)** (`CHOOSE`, `CHOICE`, `CHOOSY`, `CHOSEN`):\n" +
       "```text\n" +
@@ -4219,14 +4219,14 @@ function buildStage5SuperPrompt_(partNum, ctx) {
   }
   if (partNum === 5) {
     var wfHsRule = ctx.isWfOnlyTree
-      ? "- `I. WORD FORM` (BẢN HỌC SINH TỰ KIỂM TRA): **ZERO TIẾNG VIỆT**. Giữ nguyên nhánh `├── **ROOT**` + `│   ├── DERIV_ALLCAPS (pos) /IPA/ → Câu ví dụ 8-10 từ đủ S+V. => _________` + **GIỮ ĐẦY ĐỦ DÒNG `│   │   └── S: ... | A: ...`**.\n"
-      : "- `I. WORD FORM`: **GIỮ NGUYÊN FULL 100% GIỐNG HỆT BẢN GIÁO VIÊN** (nhánh `├── **ROOT**`, TỪ PHÁT SINH VIẾT HOA 100%, giữ đầy đủ nghĩa tiếng Việt + ví dụ 8–10 từ đủ S+V + **100% DÒNG `└── S: ... | A: ...`**).\n";
+      ? "- `I. WORD FORM` (BẢN HỌC SINH TỰ KIỂM TRA): **ZERO TIẾNG VIỆT**. Giữ nguyên nhánh `├── **ROOT**` + `│   ├── DERIV_ALLCAPS (pos) /IPA/ → Câu ví dụ 10–15 từ đủ S+V. => _________` + **GIỮ ĐẦY ĐỦ DÒNG `│   │   └── S: ... | A: ...`**.\n"
+      : "- `I. WORD FORM`: **GIỮ NGUYÊN FULL 100% GIỐNG HỆT BẢN GIÁO VIÊN** (nhánh `├── **ROOT**`, TỪ PHÁT SINH VIẾT HOA 100%, giữ đầy đủ nghĩa tiếng Việt + ví dụ 10–15 từ đủ S+V + **100% DÒNG `└── S: ... | A: ...`**).\n";
     return globalRule +
       "NHIỆM VỤ: Xuất **PART 5 — MINDMAP TREE: BẢN HỌC SINH** ánh xạ 100% từ PART 4 bên dưới — **GIỮ Y HỆT NHÁNH `├── ` / `└── `, TỪ GỐC IN HOA ĐẬM, TỪ PHÁT SINH & VOCAB IN HOA 100%, VÀ BẮT BUỘC GIỮ NGUYÊN 100% DÒNG ĐỒNG NGHĨA / TRÁI NGHĨA (`└── S: ... | A: ...`) Ở CẢ 3 CÂY (TUYỆT ĐỐI KHÔNG XÓA DÒNG S:/A:!)**:\n" +
       wfHsRule +
       "- `II. PREPOSITIONS`: **ZERO TIẾNG VIỆT**. Nhóm `**[IN]**`... sát lề trái, thay nghĩa VN bằng `=> _________` ở cuối dòng L1, **GIỮ NGUYÊN 100% dòng `└── S: ... | A: ...` bên dưới**.\n" +
       "- `III. VOCABULARY`: **ZERO TIẾNG VIỆT**. Tiêu đề `**[CHỦ ĐỀ 1: ...]**` sát lề trái, cụm từ khóa **VIẾT IN HOA 100%**, thay nghĩa VN bằng `=> _________` ở cuối dòng L1, **GIỮ NGUYÊN 100% dòng `└── S: ... | A: ...` bên dưới**.\n" +
-      "- MỌI ví dụ **8–10 từ đủ S + V tự nhiên, logic**. KHÔNG dùng `--------`, KHÔNG hiện `A: —`. Đặt trong khối ```text.\n\n" +
+      "- MỌI ví dụ **10–15 từ đủ S + V tự nhiên, logic**. KHÔNG dùng `--------`, KHÔNG hiện `A: —`. Đặt trong khối ```text.\n\n" +
       "=== NGUỒN PART 4 / PARTS 1–3 ===\n" + (ctx.part4Text || ctx.p123Combined);
   }
   if (partNum === 7) {
@@ -4316,7 +4316,7 @@ function buildStage5SuperPrompt_(partNum, ctx) {
     "       (2) **Cùng động từ / tính từ nhưng khác giới từ / tiểu từ (bẫy điền giới từ)**: `BE BASED ON vs BE FOUNDED ON`, `PASS DOWN vs PASS AWAY / PASS OUT`, `TURN OUT vs TURN UP / TURN INTO`, `TAKE PART IN vs TAKE PLACE / TAKE CARE OF`, `BE FAMOUS FOR vs BE FAMOUS AS`, `BE IMPORTANT TO vs BE NECESSARY FOR`, `BE PACKED WITH vs BE CROWDED WITH`.\n" +
     "       (3) **Gần nghĩa nhưng khác ngữ cảnh / collocation**: `SEIZE AN OPPORTUNITY vs TAKE A CHANCE`, `PURSUE EDUCATION vs ATTEND SCHOOL`, `DYE FABRIC vs PAINT`, `CLOSE-KNIT vs INTIMATE`, `ACCESS INFORMATION vs APPROACH`.\n" +
     "     * **CẤM TUYỆT ĐỐI TẠO CẶP TỪ TRÁI NGHĨA (ANTONYMS)** như `✗ EXTENDED FAMILY vs NUCLEAR FAMILY`, `✗ MEET DEADLINES vs MISS DEADLINES`, `✗ BE DEPENDENT ON vs BE INDEPENDENT OF`, `✗ BE EXCITED ABOUT vs BE BORED WITH`, `✗ EAT OUT vs EAT IN` — và CẤM ghép 2 từ không liên quan!\n" +
-    "   - Định dạng chuẩn 1 dòng bullet: `• **KEYWORD A vs KEYWORD B** => [Phân tích ngắn gọn sắc bén điểm khác biệt cốt lõi & bẫy hay sai]. Nhớ vậy cho dễ nè: [1 câu chốt cực dễ nhớ]. Ví dụ KEYWORD A: [Câu ngắn 8–10 từ đủ S+V] [Dịch VN]. Ví dụ KEYWORD B: [Câu ngắn 8–10 từ đủ S+V] [Dịch VN].`\n" +
+    "   - Định dạng chuẩn 1 dòng bullet: `• **KEYWORD A vs KEYWORD B** => [Phân tích ngắn gọn sắc bén điểm khác biệt cốt lõi & bẫy hay sai]. Nhớ vầy cho dễ nè: [1 câu chốt cực dễ nhớ]. Ví dụ KEYWORD A: [Câu ngắn 10–15 từ đủ S+V] [Dịch VN]. Ví dụ KEYWORD B: [Câu ngắn 10–15 từ đủ S+V] [Dịch VN].`\n" +
     "   - Xưng hô chỉ dùng `thầy` và `các bạn`.\n" +
     "6. Cuối cùng ghi đúng 4 dòng Blacklist chống trùng tuyệt đối cho các Unit sau:\n" +
     "=== TÓM TẮT CỐT TRUYỆN (OLD_STORY) ===\n- Nhân vật: [Liệt kê đầy đủ tên tất cả nhân vật]\n- Bối cảnh: [Địa danh & không gian chính]\n- Bảo bối/Vật phẩm: [Các vật phẩm trung tâm]\n- Cú Twist/Mô-típ: [Tóm tắt 2-3 cú twist & cốt truyện chính]\n\n" +
@@ -5809,7 +5809,7 @@ function buildDirectExtractPromptV4_(listType, gradeCode, unitName, targetCeilin
       "   - Phát sinh: deriv1 (pos), deriv2 (pos), deriv3 (pos)... (CHỈ gồm từ cùng gốc hình thái thông dụng, không gắn *)\n" +
       "   - Đồng nghĩa: syn1, syn2\n" +
       "   - Trái nghĩa: ant1, ant2 (để trống nếu không có)\n" +
-      "   - Ví dụ: Short natural sentence <=8 words with ROOT_WORD*. [Dịch tiếng Việt]\n\n" + ctxBlock;
+      "   - Ví dụ: Complete simple A1-A2 sentence (10-15 words, explicit Subject + Verb) with ROOT_WORD*. [Dịch tiếng Việt]\n\n" + ctxBlock;
   }
   if (listType === "prep") {
     return headerRule +

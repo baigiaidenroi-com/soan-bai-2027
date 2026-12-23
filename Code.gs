@@ -1,5 +1,5 @@
 // =========================================================================================
-// ELT STUDIO 2027 V7.11.0 FLAWLESS NOTEBOOK — Code.gs (100% ZERO-NLM • PHASE 3 OOXML DOCX + PHASE 4 SHEETS)
+// ELT STUDIO 2027 V7.11.1 MASTER — Code.gs (100% ZERO-NLM • PHASE 3 OOXML DOCX + PHASE 4 SHEETS)
 // - GĐ1: 3-Tier Storage (Cache / Properties<1KB / Drive+Sheets) + Auto-Discovery AI Key Hub
 // - GĐ2: Nạp 7 Nguồn + Hybrid OCR 3 Tầng + Checkpoint từng mẻ + Auto-Load Cumulative Memory
 // - GĐ3: Bóc 3 Danh Sách Trực Tiếp bằng Dàn API Keys (100% Zero-NLM, đã xóa sạch Lease-Lock)
@@ -8,7 +8,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "7.11.0",
+  VERSION: "7.11.1",
   DEFAULT_ROOT_FOLDER_ID: "1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
@@ -4300,13 +4300,13 @@ function buildStage5SuperPrompt_(partNum, ctx) {
     "2. **CỐT TRUYỆN 4 HỒI LIÊN HOÀN GIÀU TWIST LOGIC & CẤM TRÙNG TUYỆT ĐỐI OLD STORY:**\n" +
     "   - ĐỌC KỸ `KHO TRUYỆN CŨ CẤM LẶP` bên dưới: **CẤM TUYỆT ĐỐI** tái sử dụng dù chỉ 1 **Nhân vật**, 1 **Bối cảnh**, 1 **Bảo bối/Vật phẩm** hay 1 **Mô-típ/Twist** nào đã xuất hiện ở các Unit trước dưới mọi hình thức!\n" +
     "   - Thể loại: **Thần thoại Trung Hoa / Tiên hiệp (Chinese mythology / xianxia)** hoàn toàn mới mẻ, lôi cuốn, chỉnh chu, hài hước thông minh, triển khai mạch lạc theo **4 Hồi liên hoàn** (Hồi 1: Mở màn & Xung đột -> Hồi 2: Bước ngoặt bất ngờ 1 -> Hồi 3: Phản twist lật kèo logic 2 -> Hồi 4: Cao trào bẻ lái & Kết mở gây tò mò). CẤM: space rift, dimensional crack, VR simulation, dream ending.\n" +
-    "3. **PART 8A — 12 ĐOẠN VĂN TRÔI CHẢY (CHIA 4 HỒI × 3 ĐOẠN):**\n" +
-    "   - Viết ĐÚNG **12 đoạn văn kể chuyện** (KHÔNG ghi nhãn `P1:`, `Hồi 1:`...), mỗi đoạn 4-5 câu trôi chảy tự nhiên sao cho mỗi từ khóa là mắt xích thật sự của tình tiết (không nhồi nhét gãy vụn).\n" +
+    "3. **PART 8A — 4 ĐOẠN VĂN KỂ CHUYỆN LIỀN MẠCH (MỖI HỒI = 1 ĐOẠN VĂN DUY NHẤT VIẾT LIỀN NHAU):**\n" +
+    "   - Viết ĐÚNG **4 đoạn văn kể chuyện liền mạch** ứng với 4 Hồi (KHÔNG ghi nhãn `P1:`, `Hồi 1:`...). TẤT CẢ các câu trong cùng 1 Hồi (6–9 câu/đoạn) BẮT BUỘC viết LIỀN NHAU trên CÙNG 1 ĐOẠN VĂN TRÔI CHẢY — TUYỆT ĐỐI KHÔNG xuống dòng sau từng 1–2 câu lẻ!\n" +
     "   - Từ mục tiêu lấy từ P2 + P3 theo cú pháp: `[emoji] [EXACT UPPERCASE TARGET] (nghĩa tiếng Việt)` — toàn bộ từ khóa **IN HOA 100%**, CẤM dấu `*` trong truyện, luôn có đúng 1 dấu cách giữa emoji và từ khóa.\n" +
     "4. **LUẬT EMOJI ĐÚNG NGHĨA & ĐỘC NHẤT 100% (UNIQUE SEMANTIC EMOJI LOCK):**\n" +
     "   - MỌI từ khóa trong truyện PHẢI đi với **1 emoji phản ánh CHÍNH XÁC nghĩa hành động/vật thể của từ khóa đó** (VD: `🔓 BREAK INTO`, `🎨 DYE FABRIC`, `👨‍👩‍👧‍👦 EXTENDED FAMILY`, `⏳ GENERATION GAP`, `🤝 STRENGTHEN BONDS`, `🏛️ ANCIENT TEMPLES`).\n" +
     "   - **TUYỆT ĐỐI KHÔNG TRÙNG LẶP EMOJI** xuyên suốt cả truyện (mỗi emoji chỉ xuất hiện ĐÚNG 1 LẦN DUY NHẤT!). CẤM dùng emoji vô nghĩa/lệch pha (`🛑`, `🐒`, `🍵` nếu không đúng nghĩa!).\n" +
-    "5. **4 KHỐI GIẢI MÃ TỪ DỄ NHẦM CHUẨN SƯ PHẠM (SAU ĐOẠN 3, 6, 9, 12 — ĐÚNG 3 CẶP/KHỐI = 12 CẶP ĐẮT GIÁ):**\n" +
+    "5. **4 KHỐI GIẢI MÃ TỪ DỄ NHẦM CHUẨN SƯ PHẠM (NGAY SAU MỖI ĐOẠN HỒI 1, 2, 3, 4 — ĐÚNG 3 CẶP/KHỐI = 12 CẶP ĐẮT GIÁ):**\n" +
     "   - **TUYỆT ĐỐI KHÔNG VIẾT TIÊU ĐỀ `GÓC GIẢI MÃ`** — đi thẳng vào ĐÚNG **3 dòng bullet** ngay sau đoạn 3, 6, 9, 12.\n" +
     "   - **LUẬT CONFUSING WORDS CHUẨN THI CỬ (ZERO GHÉP BỪA):**\n" +
     "     * **Vế A (`KEYWORD A`)** PHẢI là 1 từ khóa mục tiêu vừa xuất hiện trong 3 đoạn văn ngay phía trên.\n" +

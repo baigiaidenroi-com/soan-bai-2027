@@ -13,8 +13,8 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Mali:ital,wght@0,500;0,700;1,500&family=Patrick+Hand&display=swap" rel="stylesheet">
-  <title>ELT Studio 2027 V7.12.0 DIRECT-NOTE — Zero-NLM, Xuất Word OOXML 2s, Khay 6 Ảnh Xoay 90° &amp; Đẩy 1-Click Sheets</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Dancing+Script:wght@600;700&family=Itim&family=Mali:ital,wght@0,500;0,700;1,500&family=Pangolin&family=Patrick+Hand&family=Playpen+Sans:wght@400;700&family=Shantell+Sans:ital,wght@0,400;0,700;1,400&family=Sriracha&display=swap" rel="stylesheet">
+  <title>ELT Studio 2027 V7.13.0 NOTEBOOK STUDIO — Zero-NLM, Xuất Word OOXML 2s, Khay 6 Ảnh Xoay 90° &amp; Đẩy 1-Click Sheets</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -850,41 +850,112 @@
       box-shadow: 0 4px 16px rgba(16, 185, 129, 0.22);
     }
 
+    .nb-studio-shell {
+      margin-bottom: 8px;
+      border: 1.5px solid #0f172a;
+      border-radius: 9px;
+      background: #ffffff;
+      overflow: hidden;
+    }
+    .nb-studio-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 7px 11px;
+      background: linear-gradient(90deg, #f8fafc, #eff6ff);
+      cursor: pointer;
+      user-select: none;
+    }
+    .nb-studio-bar:hover { background: #e0f2fe; }
+    .nb-studio-drawer {
+      display: none;
+      padding: 10px 12px 12px;
+      border-top: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+    }
+    .nb-studio-drawer.open { display: block; }
+    .nb-studio-split {
+      display: grid;
+      grid-template-columns: minmax(340px, 1.15fr) minmax(320px, 1fr);
+      gap: 12px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .nb-studio-split { grid-template-columns: 1fr; }
+    }
     .bw-pat-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
       gap: 6px;
-      margin-top: 6px;
+      margin-top: 5px;
     }
     .bw-pat-card {
-      border: 2px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 5px 6px;
+      border: 1.8px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 4px 5px;
       background: #ffffff;
       cursor: pointer;
-      transition: all 0.14s ease;
+      transition: all 0.12s ease;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
       text-align: left;
     }
     .bw-pat-card:hover { border-color: #0f172a; transform: translateY(-1px); }
     .bw-pat-card.active {
       border-color: #000000;
-      background: #f8fafc;
+      background: #fefce8;
       box-shadow: 2px 2px 0 #000000;
     }
     .bw-pat-thumb {
-      height: 44px;
-      border: 1.5px solid #0f172a;
-      border-radius: 4px;
+      height: 36px;
+      border: 1.4px solid #0f172a;
+      border-radius: 3px;
       background-color: #ffffff;
       position: relative;
       overflow: hidden;
     }
-    .bw-pat-name { font-size: 10.5px; font-weight: 800; color: #0f172a; line-height: 1.2; }
-    .bw-pat-sub  { font-size: 9.5px; color: #475569; line-height: 1.15; }
-  </style></head>
+    .bw-pat-name { font-size: 10px; font-weight: 800; color: #0f172a; line-height: 1.18; }
+    .bw-pat-sub  { font-size: 9px; color: #475569; line-height: 1.12; }
+    .bw-font-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+      gap: 5px;
+      margin-top: 5px;
+    }
+    .bw-font-chip {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 4px 7px;
+      background: #ffffff;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.12s ease;
+    }
+    .bw-font-chip:hover { border-color: #0f172a; }
+    .bw-font-chip.active {
+      border-color: #000000;
+      background: #fefce8;
+      box-shadow: 2px 2px 0 #000000;
+    }
+    .nb-live-demo-frame {
+      background: #e2e8f0;
+      border: 1.5px solid #94a3b8;
+      border-radius: 8px;
+      padding: 8px;
+    }
+    .nb-demo-paper {
+      width: 100%;
+      background: #ffffff;
+      border: 1.5px solid #000000;
+      box-shadow: 0 4px 12px rgba(15,23,42,0.16);
+      position: relative;
+      overflow: hidden;
+      color: #000000;
+    }
+    </style></head>
 <body>
 <div id="eltBootOverlay">
   <div class="elt-boot-card">
@@ -892,7 +963,7 @@
       <div style="display:flex;align-items:center;gap:10px;">
         <div class="elt-boot-spinner" id="eltBootSpinner"></div>
         <div>
-          <div style="font-size:15px;font-weight:900;color:#0f172a;">🚀 ELT STUDIO 2027 <span style="color:#2563eb;">V7.12.0</span></div>
+          <div style="font-size:15px;font-weight:900;color:#0f172a;">🚀 ELT STUDIO 2027 <span style="color:#2563eb;">V7.13.0</span></div>
           <div id="eltBootHeadline" style="font-size:12.5px;font-weight:700;color:#2563eb;">Đang nạp dữ liệu &amp; đồng bộ Google Drive...</div>
         </div>
       </div>
@@ -922,7 +993,7 @@
     <div class="row-between" style="gap:6px;">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <strong style="font-size:15.5px;color:#38bdf8;">🚀 ELT STUDIO 2027</strong>
-        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm xem có gì mới & kiểm tra cập nhật">V7.12.0</span>
+        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm xem có gì mới & kiểm tra cập nhật">V7.13.0</span>
         <span id="stickyActiveJobBadge" style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:800;">Sẵn sàng</span>
         <span id="stickyLiveMsg" style="font-size:11.5px;color:#cbd5e1;max-width:460px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Drive 2027 • OCR 99.5% • Full-Corpus Radar 25/50/20</span>
       </div>
@@ -999,7 +1070,7 @@
       <div class="settings-modal-hdr">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <strong style="font-size:15px;color:#38bdf8;">⚙️ TRUNG TÂM CÀI ĐẶT &amp; KỸ THUẬT — ELT STUDIO 2027</strong>
-          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V7.12.0 DIRECT-NOTE • Viết Thẳng Lên Từng Dòng Sổ • Ảnh Mực Trong Suốt</span>
+          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V7.13.0 STUDIO • 12 Mẫu Sổ × 10 Font • Live Demo • Sát Dòng • 0 Trùng Lặp</span>
         </div>
         <button type="button" class="btn btn-danger btn-sm" onclick="closeSettingsModal()">✖ Đóng (ESC)</button>
       </div>
@@ -1113,7 +1184,7 @@
         <div class="st-pane" id="stPane_updates">
           <div class="row-between" style="padding:11px 14px;background:#eff6ff;border:1.5px solid #93c5fd;border-radius:10px;">
             <div>
-              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V7.12.0</span></strong>
+              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V7.13.0</span></strong>
               <div id="stCurBuildMeta" style="font-size:11.5px;color:#475569;margin-top:2px;">Cơ chế Auto-Updater: Tự kiểm tra GitHub/Vercel mỗi 30 giây &amp; tự cập nhật tức thì khi rảnh, kèm popup báo Có Gì Mới.</div>
             </div>
             <div style="display:flex;gap:6px;">
@@ -1837,11 +1908,9 @@
         <button class="btn btn-primary" onclick="confirmAndForceRerunStage5All()" title="Chạy lại mới hoàn toàn cả 10 Parts và ghi đè file cũ trong 2A">🔄 Chạy Lại FULL 1 ➔ 10 (Ghi Đè)</button>
         <button class="btn btn-warn" id="btnPauseAuto8" style="display:none;" onclick="togglePauseStage5AutoUI()">⏸ Tạm Dừng</button>
         <button class="btn btn-danger" id="btnStopAuto8" style="display:none;" onclick="requestStopStage5Auto()">⏹ Dừng Sau Part Này</button>
-        <button class="btn btn-purple" id="btnExportWord" onclick="exportInstantDocxV78('both')" title="Xuất ngay cả 2 file Word A4 Dọc (Bản Học Sinh + Bản Giáo Viên) theo Mẫu Sổ Tay B&W đã chọn & tự đồng bộ Drive B6">⚡ Xuất Word 2s (.DOCX HS + GV)</button>
-        <button class="btn btn-dark" id="btnExportPdfNotebook" style="background:#0f172a;border:2px solid #000;color:#fff;" onclick="exportNotebookPdfV710('student')" title="Mở & In / Lưu Sổ Tay PDF Đen-Trắng Tương Phản Cao (gáy lò xo, thẻ bo góc, chữ viết tay thẳng dòng 100%, kèm 6 ảnh)">📓 Sổ Tay PDF (B&amp;W)</button>
+        <button class="btn btn-purple" id="btnExportWord" onclick="exportInstantDocxV78('both')" title="Xuất ngay 2 file Word A4 Dọc (.DOCX Học Sinh + Giáo Viên) theo Mẫu Sổ Tay & Font đã chọn — mở Word/LibreOffice sửa & thêm bài tự do, tự đồng bộ Drive B6">⚡ Xuất Word 2s (.DOCX HS + GV)</button>
         <button class="btn btn-success" id="btnExportZipBundle" onclick="exportUnitZipBundleV78()" title="Đóng gói trọn bộ Unit (.DOCX HS + .DOCX GV + 6 Image Prompts + TSV Trả Bài + thư mục Images) thành 1 file .ZIP">📦 Tải .ZIP Trọn Bộ</button>
-        <button class="btn btn-primary" onclick="openPrintPreviewModalV78('student')" title="Xem trước bố cục trang in A4 (Header, Footer, 6 Ảnh xoay 90°, Cây Hybrid, Story, 50Q) trước khi tải">👁️ Xem Trước A4</button>
-        <button class="btn btn-dark" onclick="copyStage5CleanPlainText()">📋 Copy Plain-Text</button>
+        <button class="btn btn-dark" onclick="copyStage5CleanPlainText()" title="Copy toàn bộ nội dung chữ sạch (không Markdown) để dán nhanh vào Zalo hoặc file khác">📋 Copy Plain-Text</button>
       </div>
     </div>
 
@@ -1861,8 +1930,7 @@
       <div class="row-between" style="margin-bottom:8px;">
         <div style="font-size:12.5px;font-weight:800;color:#1e3a8a;">🖼️ KHAY KÉO-THẢ 6 ẢNH NHÚNG THẲNG VÀO `.DOCX` A4 DỌC <span id="s5ImgCountPill" style="background:#dbeafe;color:#1d4ed8;padding:2px 8px;border-radius:99px;font-size:11px;margin-left:4px;">0/6 ảnh</span></div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:11.5px;">
-          <label style="margin:0;display:flex;align-items:center;gap:4px;cursor:pointer;font-weight:700;color:#0f172a;" title="Tự nén nhẹ giãn dòng (1.02 ➔ 1.00) & khoảng cách đoạn để chống rớt 2-4 dòng thừa sang trang mới"><input type="checkbox" id="s5SmartPageFitChk" checked> 📐 Smart Page-Fit</label>
-          <label style="margin:0;display:flex;align-items:center;gap:4px;cursor:pointer;font-weight:700;color:#0f172a;" title="Đính kèm thêm trang chờ nếu chưa nạp ảnh cho vị trí đó"><input type="checkbox" id="s5PlaceholderMissingImgChk"> ⬜ Trang chờ nếu thiếu ảnh</label>
+          <span style="font-size:11px;font-weight:700;color:#475569;">🖼️ Ảnh đè kín nền sổ (0 đường kẻ xuyên ảnh)</span>
           <select id="s5QuickBookPreset" onchange="onBookPresetChangedV78(this.value)" style="padding:3px 7px;font-size:11px;font-weight:800;border:1.5px solid #94a3b8;border-radius:6px;" title="Tự động đổi Header theo Khối lớp + Bộ sách">
             <option value="GLOBAL SUCCESS">📚 GLOBAL SUCCESS</option>
             <option value="FRIENDS PLUS">📚 FRIENDS PLUS</option>
@@ -1878,26 +1946,53 @@
         <input type="text" id="s5UnitTitleInput" placeholder="UNIT 6: VIETNAMESE LIFESTYLE: THEN AND NOW" oninput="onUnitTitleInputV79(this.value)" style="flex:1;min-width:260px;padding:4px 8px;border:1.5px solid #93c5fd;border-radius:6px;font-weight:800;font-size:12px;color:#0f172a;background:#fff;">
         <span style="color:#475569;font-size:11px;">(Tự điền theo Khối + Unit • 5 ảnh Full A4 tự xoay <b>↺ Trái -90°</b> • 0 trang trắng)</span>
       </div>
-      <!-- V7.10.0: BỘ CHỌN 7 MẪU SỔ TAY IN ĐEN-TRẮNG TƯƠNG PHẢN CAO (ÁP DỤNG ĐỒNG THỜI CHO .DOCX & SỔ TAY PDF) -->
-      <div id="s5BwNotebookBox" style="margin-bottom:8px;padding:8px 10px;background:#ffffff;border:1.5px solid #0f172a;border-radius:8px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
-          <div style="font-size:11.5px;font-weight:900;color:#0f172a;">
-            📓 MẪU IN SỔ TAY ĐEN-TRẮNG (B&amp;W TƯƠNG PHẢN CAO • CHỮ THẲNG DÒNG 100% — ÁP DỤNG CẢ .DOCX &amp; PDF)
+      <!-- V7.13.0: XƯỞNG SỔ TAY B&W THU GỌN THÔNG MINH (BẤM VÀO HIỆN RA 12 MẪU × 10 FONT × LIVE DEMO TRỰC QUAN — KHÔNG BẤM THÌ ẨN GỌN!) -->
+      <div id="s5BwNotebookBox" class="nb-studio-shell">
+        <div class="nb-studio-bar" onclick="toggleBwNotebookDrawerV713()">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span style="font-size:12px;font-weight:900;color:#0f172a;">📓 XƯỞNG SỔ TAY IN ĐEN-TRẮNG (.DOCX)</span>
+            <span id="nbActiveSummaryPill" style="background:#0f172a;color:#fde047;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:800;">1. Lò Xo Kẻ Ngang • Patrick Hand • Sát 14.5pt</span>
           </div>
-          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-            <label style="margin:0;font-size:11px;font-weight:800;color:#0f172a;">✍️ Font:</label>
-            <select id="s5NotebookFontSelect" onchange="onNotebookFontChangedV710(this.value)" style="padding:3px 7px;font-size:11px;font-weight:800;border:1.5px solid #0f172a;border-radius:6px;background:#fff;color:#0f172a;">
-              <option value="arial">🔤 Arial Chuẩn Đề Thi (Sắc nét 100%)</option>
-              <option value="patrick">✍️ Viết Tay Patrick Hand (Gọn, rõ như sổ mẫu • Tự bảo vệ /IPA/)</option>
-              <option value="mali">🖍️ Viết Tay Mali (Nét tròn đẹp • Tự bảo vệ /IPA/)</option>
-            </select>
-            <label style="margin:0;display:flex;align-items:center;gap:4px;cursor:pointer;font-size:11px;font-weight:800;color:#0f172a;" title="Tự tách nền trắng của 6 ảnh Manga thành trong suốt (PNG alpha) để nét mực đen in trực tiếp lên dòng kẻ/chấm bi/caro của sổ tay, không còn tấm hình nền trắng đè lên nền sổ!"><input type="checkbox" id="s5TransparentInkChk" checked onchange="onTransparentInkChangedV712(this.checked)"> 🖤 Mực trong suốt lên sổ</label>
-            <a href="https://fonts.google.com/specimen/Patrick+Hand" target="_blank" style="font-size:10.5px;font-weight:700;color:#1d4ed8;text-decoration:underline;" title="Sổ Tay PDF tự nạp Font viết tay miễn phí 100%. Nếu muốn MS Word/LibreOffice cũng hiện chữ viết tay khi mở .DOCX, bấm tải cài 1 lần (10 giây)!">⬇️ Font viết tay (cho Word)</a>
-            <button type="button" class="btn btn-sm" style="background:#0f172a;color:#fff;padding:3px 8px;font-size:10.5px;" onclick="exportNotebookPdfV710('student')">🖨️ In Sổ Tay PDF (HS)</button>
-            <button type="button" class="btn btn-sm" style="background:#334155;color:#fff;padding:3px 8px;font-size:10.5px;" onclick="exportNotebookPdfV710('teacher')">🖨️ PDF (GV)</button>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <button type="button" class="btn btn-sm btn-primary" id="btnToggleNbDrawer" style="padding:3px 10px;font-size:11px;font-weight:800;">🎨 Chọn 12 Mẫu &amp; 10 Font + Xem Demo ▾</button>
           </div>
         </div>
-        <div id="s5BwPatternGrid" class="bw-pat-grid"></div>
+        <div id="s5BwNotebookDrawer" class="nb-studio-drawer">
+          <div class="nb-studio-split">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:4px;">
+                <strong style="font-size:11.5px;color:#0f172a;">1️⃣ CHỌN 1 TRONG 12 MẪU SỔ TAY B&amp;W (TƯƠNG PHẢN CAO)</strong>
+                <div style="display:flex;align-items:center;gap:5px;">
+                  <label style="margin:0;font-size:11px;font-weight:800;color:#0f172a;">📏 Độ sát dòng:</label>
+                  <select id="s5LinePitchSelect" onchange="onLinePitchChangedV713(this.value)" style="padding:2px 6px;font-size:11px;font-weight:800;border:1.5px solid #0f172a;border-radius:6px;background:#fff;color:#0f172a;">
+                    <option value="13.5">🔥 Siêu khít 13.5pt (~57 dòng/A4 • Tiết kiệm nhất)</option>
+                    <option value="14.5" selected>⭐ Chuẩn gọn 14.5pt (~53 dòng/A4 • Khuyên dùng)</option>
+                    <option value="16">📖 Thoáng 16pt (~48 dòng/A4 • Dễ đọc L6–L7)</option>
+                  </select>
+                </div>
+              </div>
+              <div id="s5BwPatternGrid" class="bw-pat-grid"></div>
+
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-top:10px;margin-bottom:4px;">
+                <strong style="font-size:11.5px;color:#0f172a;">2️⃣ CHỌN 1 TRONG 10 FONT VIẾT TAY VIỆT HÓA (TỰ BẢO VỆ /IPA/)</strong>
+                <a id="nbDownloadSelectedFontLink" href="https://fonts.google.com/specimen/Patrick+Hand" target="_blank" style="font-size:11px;font-weight:800;color:#1d4ed8;text-decoration:underline;" title="Cài Font này 1 lần lên Windows (5 giây) để MS Word / LibreOffice hiển thị đúng nét viết tay!">⬇️ Tải cài Font này cho Word</a>
+              </div>
+              <div id="s5BwFontGrid" class="bw-font-grid"></div>
+
+              <div style="margin-top:8px;padding:6px 9px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;font-size:11px;color:#1e3a8a;line-height:1.45;">
+                <b>💡 Mẹo gõ thêm &amp; Copy-Paste từ file .DOCX khác không lệch dòng:</b> File xuất ra đã khóa sẵn Style <b>Normal</b> đúng Font &amp; Độ sát dòng này. Khi dán bài từ file Word khác vào, hãy bấm <b><code>Ctrl + Shift + V</code></b> (Dán chữ thuần) — 100% câu chữ mới tự khớp ngay trên từng dòng sổ!
+              </div>
+            </div>
+
+            <div class="nb-live-demo-frame">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:6px;flex-wrap:wrap;">
+                <strong style="font-size:11.5px;color:#0f172a;">👁️ DEMO TRỰC QUAN TỨC THÌ (ĐỔI MẪU / FONT LÀ THẤY NGAY!)</strong>
+                <button type="button" class="btn btn-sm btn-purple" style="padding:3px 10px;font-size:11px;" onclick="exportInstantDocxV78('both')">⚡ Áp Dụng &amp; Xuất Word (.DOCX)</button>
+              </div>
+              <div id="nbLiveDemoViewport"></div>
+            </div>
+          </div>
+        </div>
       </div>
       <div id="s5ImageSlotsGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;"></div>
     </div>
@@ -1922,7 +2017,6 @@
           <button class="btn btn-purple btn-sm" id="btnTogglePartRichView" onclick="toggleStage5RichView()">👁️ Xem Bảng / Cây Trực Quan</button>
           <button class="btn btn-primary btn-sm" onclick="runStage5SinglePartUI(stage5SelectedPart)">↻ Chạy Lại Riêng Part Này</button>
           <button class="btn btn-success btn-sm" id="btnSaveS5Manual" onclick="saveStage5ManualEdit()">💾 Lưu Sửa Tay Vào 2A</button>
-          <button class="btn btn-purple btn-sm" onclick="saveAndReExportStage5Word()">📄 Lưu & Xuất Lại Word</button>
         </div>
       </div>
       <div id="stage5PartQaStrip" style="display:none;margin-top:6px;padding:5px 9px;border-radius:6px;background:#eff6ff;border:1px solid #bfdbfe;font-size:11.5px;font-weight:700;color:#1e3a8a;"></div>
@@ -2220,7 +2314,7 @@ let selectedPdfFile = null;
     6: '📥 Kéo thả <b>OLD STORY</b>',
     7: '📥 Kéo thả <b>PHONETICS</b>'
   };
-  const ELT_APP_VERSION = '7.12.0';
+  const ELT_APP_VERSION = '7.13.0';
   let eltDetectedNewVersion = '';
 
   const DEFAULT_V4_CHANGELOG = [
@@ -8220,9 +8314,9 @@ function dedupCrossAndSortAllBoxes() {
       return { pill: q50 + 'Q' + (hasImg ? '•Img' : ''), detail: '📊 QA Part 7: Master Tree ' + (hasTree ? '✓' : '⚠') + ' • Transformation: ' + q50 + '/50Q • Mindmap Image Prompt: ' + (hasImg ? '✓' : '⚠️ Thiếu'), warn: !hasTree || q50 < 48 || !hasImg };
     }
     if (pNum === 8) {
-      const hasTree = /PHONETICS\/PRONUNCIATION/i.test(s) && /(?:\|--|[├└])/.test(s);
+      const hasTree = (/PHONETICS(?:\/PRONUNCIATION|\s+MASTER)/i.test(s) || /RULE\s*1/i.test(s)) && /(?:\|--|[├└─])/.test(s);
       const q50 = (s.match(/(?:^|\n)\|\s*\*{0,2}Q?\d{1,2}\.?\*{0,2}\s*\|[^|\n]+\|[^|\n]+\|[^|\n]+\|[^|\n]+\|/g) || []).length;
-      const hasImg = /Step\s*B[^\n]*(?:Image|Prompt)/i.test(s);
+      const hasImg = /Step\s*B[^\n]*(?:Image|Prompt)|PHONETICS[^\n]*IMAGE\s+PROMPT|2-GROUP/i.test(s);
       return { pill: q50 + 'Q' + (hasImg ? '•Img' : ''), detail: '📊 QA Part 8: ASCII Tree ' + (hasTree ? '✓' : '⚠') + ' • 50Q bảng chuẩn: ' + q50 + '/50 • Comic Image Prompt: ' + (hasImg ? '✓' : '⚠️ Thiếu'), warn: !hasTree || q50 < 48 || !hasImg };
     }
     if (pNum === 9) {
@@ -8234,11 +8328,12 @@ function dedupCrossAndSortAllBoxes() {
       }).length;
       return { pill: validRows + '/50', detail: '📊 QA Part 9: ' + validRows + '/50 dòng Self-Check hợp lệ 5 ô kín (1 bảng liên tục).', warn: validRows < 50 };
     }
-    const decCnt = Math.round(((s.match(/(?:^|\n)\s*[-•*]\s+[^\n]{3,95}(?:=>|\bvs\.?\b)/gi) || []).length) / (/\bPART\s*8B\b/i.test(s) ? 2 : 1));
-    const has12P = /Panel\s*12\b/i.test(s);
-    const has8B = /PART\s*8B/i.test(s);
-    const badStop = (s.match(/🛑/g) || []).length > 6;
-    return { pill: decCnt + 'GM' + (has12P ? '•12P' : ''), detail: '📊 QA Part 10: 8A+8B ' + (has8B ? '✓' : '⚠') + ' • Giải mã: ' + decCnt + ' cặp • 12-Panel Comic: ' + (has12P ? '✓' : '⚠️ Thiếu') + (badStop ? ' • ⚠️ Lặp icon 🛑' : ' • Emoji đa dạng ✓'), warn: !has8B || !has12P || decCnt < 16 || badStop };
+    const part8AOnly = s.split(/(?:\n|^)(?:━+\s*|#{1,3}\s*)?(?:PART\s*(?:8B|10C)|12-PANEL\s+COMIC|===\s*TÓM TẮT)/i)[0] || s;
+    const decCnt = (part8AOnly.match(/(?:^|\n)\s*[-•*✓✔]\s+[^\n]{3,110}(?:=>|➔|\bvs\.?\b)/gi) || []).length;
+    const has12P = /Panel\s*12\b|\bP12\b|12-PANEL\s+COMIC|PART\s*10C/i.test(s);
+    const has8B = /PART\s*8B|\(\.{5,}\)/i.test(s);
+    const badStop = (part8AOnly.match(/🛑/g) || []).length > 4;
+    return { pill: decCnt + 'GM' + (has12P ? '•12P' : ''), detail: '📊 QA Part 10: 8A+8B ' + (has8B ? '✓' : '⚠') + ' • Giải mã: ' + decCnt + '/12 cặp • 12-Panel Comic: ' + (has12P ? '✓' : '⚠️ Thiếu') + (badStop ? ' • ⚠️ Lặp icon 🛑' : ' • Emoji đa dạng ✓'), warn: !has8B || !has12P || decCnt < 10 || badStop };
   }
   function renderStage5PartsGrid() {
     const grid = document.getElementById('stage5PartsGrid'); if (!grid) return;
@@ -14473,10 +14568,10 @@ function dedupCrossAndSortAllBoxes() {
 
   function makeParaXmlV78(runsXml, pOpts) {
     pOpts = pOpts || {};
-    const before = Math.round((pOpts.beforePt || 0) * 20);
-    const after = Math.round((pOpts.afterPt || 0) * 20);
-    const line = pOpts.exactLinePt ? Math.round(pOpts.exactLinePt * 20) : Math.round((pOpts.lineSpacing || 1.04) * 240);
-    const lineRule = pOpts.exactLinePt ? 'exact' : 'auto';
+    const before = (typeof pOpts.beforeTw === 'number') ? pOpts.beforeTw : Math.round((pOpts.beforePt || 0) * 20);
+    const after = (typeof pOpts.afterTw === 'number') ? pOpts.afterTw : Math.round((pOpts.afterPt || 0) * 20);
+    const line = (typeof pOpts.lineTw === 'number') ? pOpts.lineTw : (pOpts.exactLinePt ? Math.round(pOpts.exactLinePt * 20) : Math.round((pOpts.lineSpacing || 1.04) * 240));
+    const lineRule = (pOpts.exactLinePt || typeof pOpts.lineTw === 'number') ? 'exact' : 'auto';
     const alignXml = pOpts.align ? ('<w:jc w:val="' + pOpts.align + '"/>') : '';
     const indXml = (pOpts.leftTwips || pOpts.hangingTwips)
       ? ('<w:ind' + (pOpts.leftTwips ? (' w:left="' + pOpts.leftTwips + '"') : '') + (pOpts.hangingTwips ? (' w:hanging="' + pOpts.hangingTwips + '"') : '') + '/>')
@@ -14502,21 +14597,25 @@ function dedupCrossAndSortAllBoxes() {
   function makeSectionHeadingXmlV710(titleText, nbCfg, opts) {
     opts = opts || {};
     const font = nbCfg.docxFont || 'Arial';
-    const sz = opts.sizePt || 15;
+    const sz = opts.sizePt || 14;
     const align = opts.align || 'left';
     const pat = nbCfg.pattern || 'standard';
     if (nbCfg.onPaperGrid) {
-      // V7.12.0: Khóa tuyệt đối chiều cao tiêu đề là BỘI SỐ NGUYÊN của dòng sổ 18pt (18pt hoặc 36pt cho 20pt) -> 0.00pt trôi lệch dòng!
-      const exactH = sz >= 18 ? 36 : 18;
-      const bPt = opts.zeroBefore ? 0 : (opts.beforePt > 0 ? 18 : 0);
-      const isBlackRibbon = (pat === 'spiral_lined' || pat === 'cornell_bw');
+      const pTw = nbCfg.pitchTw || 290;
+      const isBig = sz >= 18;
+      const lineTw = isBig ? Math.round(pTw * 1.65) : Math.round(pTw * 1.32);
+      const remTw = Math.max(0, 2 * pTw - lineTw);
+      const beforeTw = opts.zeroBefore ? 0 : Math.floor(remTw / 2);
+      const afterTw = remTw - beforeTw;
+      const isBlackRibbon = (pat === 'spiral_lined' || pat === 'cornell_bw' || pat === 'top_notepad' || pat === 'composition_bw');
       return makeParaXmlV78(
         makeRunXmlV78(isBlackRibbon ? ('  ' + titleText + '  ') : titleText, {
-          font, sizePt: Math.min(sz, exactH === 18 ? 14.5 : 19), bold: true,
+          font, sizePt: isBig ? Math.min(18.5, nbCfg.pitchPt + 4) : Math.min(13.5, nbCfg.pitchPt - 0.5),
+          bold: true,
           color: isBlackRibbon ? 'FFFFFF' : '000000',
           underline: !isBlackRibbon
         }),
-        { beforePt: bPt, afterPt: 0, exactLinePt: exactH, align, keepNext: true, bgFill: isBlackRibbon ? '000000' : '' }
+        { beforeTw, afterTw, lineTw, align, keepNext: true, bgFill: isBlackRibbon ? '000000' : '' }
       );
     }
     const beforePt = (typeof opts.beforePt === 'number') ? opts.beforePt : 7;
@@ -14714,7 +14813,7 @@ function dedupCrossAndSortAllBoxes() {
       : String(rawBlock || '').replace(/^```[^\n]*\n?/gm, '').replace(/```$/gm, '').split('\n');
     const out = [];
     const ls = compactFit ? 1.02 : 1.04;
-    const baseSize = 10;
+    const baseSize = nbCfg.treeSizePt || 10;
     let seenFirstTreeBranch = false;
 
     lines.forEach((rawL0, lineIdx) => {
@@ -14728,20 +14827,20 @@ function dedupCrossAndSortAllBoxes() {
 
       const onGrid = Boolean(nbCfg.onPaperGrid);
       if (/^\*{0,2}PHONETICS(?:\/PRONUNCIATION|\s+MASTER[^\n]*)\*{0,2}$/i.test(trimmed)) {
-        out.push(makeParaXmlV78(makeRunXmlV78(trimmed.replace(/\*\*/g, '').toUpperCase(), { font: bodyFont, sizePt: 11.5, bold: true, color: '000000' }), onGrid ? { beforePt: 0, afterPt: 0, exactLinePt: 18, keepNext: true } : { beforePt: 4, afterPt: 2, keepNext: true }));
+        out.push(makeParaXmlV78(makeRunXmlV78(trimmed.replace(/\*\*/g, '').toUpperCase(), { font: bodyFont, sizePt: 11.5, bold: true, color: '000000' }), onGrid ? { beforePt: 0, afterPt: 0, lineTw: nbCfg.pitchTw, keepNext: true } : { beforePt: 4, afterPt: 2, keepNext: true }));
         return;
       }
       if (/^(?:I|II|III)\.\s*(?:WORD FORM|PREPOSITIONS|PREP|VOCABULARY)/i.test(trimmed)) {
-        out.push(makeSectionHeadingXmlV710(trimmed.replace(/\*\*/g, '').toUpperCase(), nbCfg, { sizePt: 15, align: 'center', beforePt: seenFirstTreeBranch ? 18 : 0, afterPt: 4, stdColor: '0F172A' }));
+        out.push(makeSectionHeadingXmlV710(trimmed.replace(/\*\*/g, '').toUpperCase(), nbCfg, { sizePt: 15, align: 'center', beforeTw: seenFirstTreeBranch ? nbCfg.pitchTw : 0, afterPt: 4, stdColor: '0F172A' }));
         return;
       }
       if (/^#{1,4}\s+/.test(trimmed)) {
-        out.push(makeSectionHeadingXmlV710(trimmed.replace(/^#{1,4}\s+/, '').replace(/\*\*/g, '').toUpperCase(), nbCfg, { sizePt: 15, align: 'left', beforePt: seenFirstTreeBranch ? 18 : 0, afterPt: 3, stdColor: '1E3A8A' }));
+        out.push(makeSectionHeadingXmlV710(trimmed.replace(/^#{1,4}\s+/, '').replace(/\*\*/g, '').toUpperCase(), nbCfg, { sizePt: 15, align: 'left', beforeTw: seenFirstTreeBranch ? nbCfg.pitchTw : 0, afterPt: 3, stdColor: '1E3A8A' }));
         return;
       }
       const isFlushGroup = /^\*{0,2}\[(?:CHỦ ĐỀ|THEME|IN|TO|AT|ON|OF|FOR|FROM|WITH|BY|ABOUT|INTO|OUT|UP|DOWN|OFF|OVER|AFTER|THROUGH|PHRASAL VERBS)[^\]]*\]\*{0,2}$/i.test(trimmed);
       if (isFlushGroup) {
-        out.push(makeParaXmlV78(makeRunXmlV78(trimmed.replace(/\*\*/g, ''), { font: bodyFont, sizePt: 11, bold: true, color: '000000' }), onGrid ? { beforePt: 18, afterPt: 0, exactLinePt: 18, keepNext: true } : { beforePt: 5, afterPt: 1.5, keepNext: true }));
+        out.push(makeParaXmlV78(makeRunXmlV78(trimmed.replace(/\*\*/g, ''), { font: bodyFont, sizePt: nbCfg.bodySizePt, bold: true, color: '000000' }), onGrid ? { beforeTw: nbCfg.pitchTw, afterTw: 0, lineTw: nbCfg.pitchTw, keepNext: true } : { beforePt: 5, afterPt: 1.5, keepNext: true }));
         return;
       }
 
@@ -14756,15 +14855,15 @@ function dedupCrossAndSortAllBoxes() {
           // Khoảng cách giữa các nhánh chính chỉ NỬA DÒNG (5pt) + IN HOA ĐẬM 11pt!
           const cleanHdr = restStr.replace(/\*\*/g, '').trim().toUpperCase();
           const runs = makeRunXmlV78(prefixStr, { font: 'Consolas', sizePt: 11, color: '000000' }) +
-            makeRunXmlV78(cleanHdr, { font: bodyFont, sizePt: 11, bold: true, color: '000000' });
-          out.push(makeParaXmlV78(runs, onGrid ? { beforePt: seenFirstTreeBranch ? 18 : 0, afterPt: 0, exactLinePt: 18, keepNext: true } : { beforePt: seenFirstTreeBranch ? 5 : 2, afterPt: 1, lineSpacing: ls, keepNext: true }));
+            makeRunXmlV78(cleanHdr, { font: bodyFont, sizePt: nbCfg.bodySizePt, bold: true, color: '000000' });
+          out.push(makeParaXmlV78(runs, onGrid ? { beforeTw: seenFirstTreeBranch ? nbCfg.pitchTw : 0, afterPt: 0, lineTw: nbCfg.pitchTw, keepNext: true } : { beforePt: seenFirstTreeBranch ? 5 : 2, afterPt: 1, lineSpacing: ls, keepNext: true }));
           seenFirstTreeBranch = true;
           return;
         }
         restStr = formatGrammarFormulaLineV79(restStr);
         const runs = (prefixStr ? makeRunXmlV78(prefixStr, { font: 'Consolas', sizePt: baseSize, color: '000000' }) : '') +
           makeRichRunsXmlV78(restStr, { font: bodyFont, sizePt: baseSize, color: '000000' });
-        out.push(makeParaXmlV78(runs, onGrid ? { beforePt: 0, afterPt: 0, exactLinePt: 18, keepNext: nextIsChild } : { beforePt: 0, afterPt: compactFit ? 0.5 : 0.8, lineSpacing: ls, keepNext: nextIsChild }));
+        out.push(makeParaXmlV78(runs, onGrid ? { beforePt: 0, afterPt: 0, lineTw: nbCfg.pitchTw, keepNext: nextIsChild } : { beforePt: 0, afterPt: compactFit ? 0.5 : 0.8, lineSpacing: ls, keepNext: nextIsChild }));
         return;
       }
 
@@ -14772,7 +14871,7 @@ function dedupCrossAndSortAllBoxes() {
         const isSoundGrp = /SOUND\s+GROUP/i.test(restStr) || (prefixStr.indexOf('│') === -1 && /RULE\s*\d+/i.test(restStr));
         const runs = (prefixStr ? makeRunXmlV78(prefixStr, { font: 'Consolas', sizePt: baseSize, color: '000000' }) : '') +
           makeRichRunsXmlV78(restStr, { font: bodyFont, sizePt: baseSize, bold: isSoundGrp, color: '000000' });
-        out.push(makeParaXmlV78(runs, onGrid ? { beforePt: 0, afterPt: 0, exactLinePt: 18, keepNext: isSoundGrp } : { beforePt: (isSoundGrp && seenFirstTreeBranch) ? 4.5 : 0, afterPt: 0.6, lineSpacing: ls, keepNext: isSoundGrp }));
+        out.push(makeParaXmlV78(runs, onGrid ? { beforePt: 0, afterPt: 0, lineTw: nbCfg.pitchTw, keepNext: isSoundGrp } : { beforePt: (isSoundGrp && seenFirstTreeBranch) ? 4.5 : 0, afterPt: 0.6, lineSpacing: ls, keepNext: isSoundGrp }));
         if (isSoundGrp) seenFirstTreeBranch = true;
         return;
       }
@@ -14782,11 +14881,11 @@ function dedupCrossAndSortAllBoxes() {
       if (sectionMode === 'wf' && !isWfRoot) {
         restStr = restStr.replace(/^([a-zA-Z][a-zA-Z'-]{1,28})(\s*\((?:n|v|adj|adv|n\/v|v\/n|c|u)\))/i, (f, w, pos) => w.toUpperCase() + pos);
       }
-      const sz = isWfRoot ? 11 : baseSize;
+      const sz = isWfRoot ? nbCfg.bodySizePt : nbCfg.treeSizePt;
       let runs = '';
       if (prefixStr) runs += makeRunXmlV78(prefixStr, { font: 'Consolas', sizePt: sz, bold: false, color: '000000' });
       runs += makeRichRunsXmlV78(isWfRoot ? restStr.replace(/\*\*/g, '').toUpperCase() : restStr, { font: bodyFont, sizePt: sz, bold: isWfRoot, color: '000000' });
-      out.push(makeParaXmlV78(runs, onGrid ? { beforePt: (isWfRoot && seenFirstTreeBranch) ? 18 : 0, afterPt: 0, exactLinePt: 18, keepNext: isWfRoot || nextIsChild } : { beforePt: (isWfRoot && seenFirstTreeBranch) ? 5 : (isWfRoot ? 2 : 0), afterPt: compactFit ? 0.4 : 0.8, lineSpacing: ls, keepNext: isWfRoot || nextIsChild }));
+      out.push(makeParaXmlV78(runs, onGrid ? { beforeTw: (isWfRoot && seenFirstTreeBranch) ? nbCfg.pitchTw : 0, afterPt: 0, lineTw: nbCfg.pitchTw, keepNext: isWfRoot || nextIsChild } : { beforePt: (isWfRoot && seenFirstTreeBranch) ? 5 : (isWfRoot ? 2 : 0), afterPt: compactFit ? 0.4 : 0.8, lineSpacing: ls, keepNext: isWfRoot || nextIsChild }));
       if (isWfRoot) seenFirstTreeBranch = true;
     });
     return out.join('');
@@ -14847,7 +14946,7 @@ function dedupCrossAndSortAllBoxes() {
         out.push(makeSectionHeadingXmlV710(blk.text, nbCfg, { sizePt: 15, align: 'center', zeroBefore: true, beforePt: 2, afterPt: 2, stdColor: '0F172A' }));
       } else if (blk.type === 'vnTitle') {
         out.push(makeParaXmlV78(makeRunXmlV78(blk.text, { font: bodyFont, sizePt: 11.5, bold: true, italic: true, color: isBwNote ? '000000' : '1E3A8A' }), onGrid ? {
-          beforePt: 0, afterPt: 18, exactLinePt: 18, align: 'center', keepNext: true
+          beforeTw: 0, afterTw: nbCfg.pitchTw, lineTw: nbCfg.pitchTw, align: 'center', keepNext: true
         } : {
           beforePt: 0, afterPt: 6, align: 'center', keepNext: true
         }));
@@ -14857,13 +14956,13 @@ function dedupCrossAndSortAllBoxes() {
           ? ('• **' + blk.text.slice(0, arrowIdx).replace(/\*\*/g, '').trim().toUpperCase() + '** => ' + blk.text.slice(arrowIdx + 2).trim())
           : ('• ' + blk.text);
         out.push(makeParaXmlV78(makeRichRunsXmlV78(fmtLine, { font: bodyFont, sizePt: 10.5, italic: true, color: '000000' }), onGrid ? {
-          beforePt: 0, afterPt: 0, exactLinePt: 18, align: 'both', leftTwips: 260, hangingTwips: 140, leftBar: true, keepLines: true
+          beforePt: 0, afterPt: 0, lineTw: nbCfg.pitchTw, align: 'both', leftTwips: 260, hangingTwips: 140, leftBar: true, keepLines: true
         } : {
           beforePt: 2.5, afterPt: 3.5, lineSpacing: ls, align: 'both', leftTwips: 360, hangingTwips: 180, leftBar: isBwNote, keepLines: true
         }));
       } else {
-        out.push(makeParaXmlV78(makeRichRunsXmlV78(blk.text, { font: bodyFont, sizePt: 11, color: '000000' }), onGrid ? {
-          beforePt: 0, afterPt: 18, exactLinePt: 18, align: 'both'
+        out.push(makeParaXmlV78(makeRichRunsXmlV78(blk.text, { font: bodyFont, sizePt: nbCfg.bodySizePt, color: '000000' }), onGrid ? {
+          beforeTw: 0, afterTw: nbCfg.pitchTw, lineTw: nbCfg.pitchTw, align: 'both'
         } : {
           beforePt: 3, afterPt: compactFit ? 4.5 : 6, lineSpacing: ls, align: 'both'
         }));
@@ -14909,8 +15008,8 @@ function dedupCrossAndSortAllBoxes() {
         const nextNonEmpty = (() => { for (let k = i + 1; k < lines.length; k++) { if (lines[k].trim()) return lines[k].trim(); } return ''; })();
         const hasArrowNext = /^(?:->|→)/.test(nextNonEmpty);
         const onGridR = Boolean(nbCfg.onPaperGrid);
-        out.push(makeParaXmlV78(makeRichRunsXmlV78(isSubPartHdr ? ('**' + t.replace(/\*\*/g, '') + '**') : t, { font: bodyFont, sizePt: 11, color: '000000' }), onGridR ? {
-          beforePt: isSubPartHdr ? 18 : 0, afterPt: 0, exactLinePt: 18, keepNext: isSubPartHdr || isQNumLine
+        out.push(makeParaXmlV78(makeRichRunsXmlV78(isSubPartHdr ? ('**' + t.replace(/\*\*/g, '') + '**') : t, { font: bodyFont, sizePt: nbCfg.bodySizePt, color: '000000' }), onGridR ? {
+          beforeTw: isSubPartHdr ? nbCfg.pitchTw : 0, afterTw: 0, lineTw: nbCfg.pitchTw, keepNext: isSubPartHdr || isQNumLine
         } : {
           beforePt: isSubPartHdr ? 5 : 0,
           afterPt: (isQNumLine && !hasArrowNext) ? 0.5 : (compactFit ? 1.8 : 2.5),
@@ -14919,8 +15018,8 @@ function dedupCrossAndSortAllBoxes() {
         }));
         if (isQNumLine && !hasArrowNext) {
           const writeStr = nbCfg.ruledPaper ? '→ ' : '→ ...................................................................................................................';
-          out.push(makeParaXmlV78(makeRunXmlV78(writeStr, { font: bodyFont, sizePt: 11, color: '000000' }), onGridR ? {
-            beforePt: 0, afterPt: 0, exactLinePt: 18
+          out.push(makeParaXmlV78(makeRunXmlV78(writeStr, { font: bodyFont, sizePt: nbCfg.bodySizePt, color: '000000' }), onGridR ? {
+            beforePt: 0, afterPt: 0, lineTw: nbCfg.pitchTw
           } : {
             beforePt: 0, afterPt: compactFit ? 2.5 : 3.5, lineSpacing: 1.04
           }));
@@ -14970,8 +15069,8 @@ function dedupCrossAndSortAllBoxes() {
   async function buildUnitDocxBlobV78(jobKey, pData, mode) {
     if (typeof JSZip === 'undefined') throw new Error('Thiếu thư viện JSZip!');
     const isStudent = (mode === 'student');
-    const compactFit = Boolean(document.getElementById('s5SmartPageFitChk')?.checked !== false);
-    const keepEmptyImgPage = Boolean(document.getElementById('s5PlaceholderMissingImgChk')?.checked);
+    const compactFit = true;
+    const keepEmptyImgPage = false;
     const nbCfg = getNotebookConfigV710();
     const imgMap = await loadJobImagesFromIdbV78(jobKey);
 
@@ -15001,8 +15100,8 @@ function dedupCrossAndSortAllBoxes() {
         hasContentBefore = true;
         return true;
       }
-      const wantTransp = Boolean(nbCfg.transparentInk && nbCfg.pattern !== 'standard');
-      const prep = await prepareDocxImageBytesV78(item.dataUrl, rotateLeft90, customMaxHEmu, nbCfg.imgMaxWEmu, wantTransp);
+      // V7.13.0: Luôn giữ ảnh NỀN TRẮNG KÍN ĐÈ LÊN DÒNG KẺ SỔ TAY (0 đường kẻ xuyên qua tranh Manga!)
+      const prep = await prepareDocxImageBytesV78(item.dataUrl, rotateLeft90, customMaxHEmu, nbCfg.imgMaxWEmu, false);
       const rId = 'rIdImg' + nextImgNum;
       const mediaName = 'image' + nextImgNum + '.' + (prep.ext || 'jpeg');
       mediaFiles.push({ name: mediaName, bytes: prep.bytes });
@@ -15017,11 +15116,11 @@ function dedupCrossAndSortAllBoxes() {
     const unitTitle20 = (document.getElementById('s5UnitTitleInput')?.value || getExactUnitPage1TitleV79(jobKey)).trim().toUpperCase();
     bodyBlocks.push(nbCfg.pattern === 'standard'
       ? makeParaXmlV78(makeRunXmlV78(unitTitle20, { font: 'Arial', sizePt: 20, bold: true, color: '0F172A' }), { beforePt: 0, afterPt: 2, align: 'center', keepNext: true })
-      : makeSectionHeadingXmlV710(unitTitle20, nbCfg, { sizePt: 20, align: 'center', beforePt: 0, afterPt: 2 }));
-    bodyBlocks.push(makeParaXmlV78('', nbCfg.onPaperGrid ? { beforePt: 0, afterPt: 0, exactLinePt: 18, keepNext: true } : { beforePt: 0, afterPt: 0, lineSpacing: 1.0, keepNext: true }));
+      : makeSectionHeadingXmlV710(unitTitle20, nbCfg, { sizePt: 20, align: 'center', zeroBefore: true, beforePt: 0, afterPt: 2 }));
+    bodyBlocks.push(makeParaXmlV78('', nbCfg.onPaperGrid ? { beforePt: 0, afterPt: 0, lineTw: nbCfg.pitchTw, keepNext: true } : { beforePt: 0, afterPt: 0, lineSpacing: 1.0, keepNext: true }));
     hasContentBefore = true;
     if (imgMap.story?.dataUrl) {
-      await addImageSlotBlock('story', true, 'STORY 12-PANEL COMIC', false, 8250000);
+      await addImageSlotBlock('story', true, 'STORY 12-PANEL COMIC', false, 8450000);
     }
 
     // 2. Truyện AN INTERESTING STORY (trang mới liên tục, ZERO trang trắng!)
@@ -15048,7 +15147,7 @@ function dedupCrossAndSortAllBoxes() {
       }
       if (phonClean) pushSectionBlock(renderRichMarkdownSectionXmlV78(phonClean, true, compactFit, 'phonetics', nbCfg), !startedPhonPage);
       if (p9Clean) {
-        bodyBlocks.push(makeParaXmlV78('', nbCfg.onPaperGrid ? { beforePt: 0, afterPt: 0, exactLinePt: 18 } : { beforePt: 0, afterPt: 0, lineSpacing: 1.0 }));
+        bodyBlocks.push(makeParaXmlV78('', nbCfg.onPaperGrid ? { beforePt: 0, afterPt: 0, lineTw: nbCfg.pitchTw } : { beforePt: 0, afterPt: 0, lineSpacing: 1.0 }));
         pushSectionBlock(renderRichMarkdownSectionXmlV78(p9Clean, true, compactFit, 'phonetics', nbCfg), false);
       }
     }
@@ -15076,11 +15175,11 @@ function dedupCrossAndSortAllBoxes() {
         pushSectionBlock(thXml, true);
       }
       if (parts7.qbank) {
-        bodyBlocks.push(makeParaXmlV78('', nbCfg.onPaperGrid ? { beforePt: 0, afterPt: 0, exactLinePt: 18 } : { beforePt: 0, afterPt: 0, lineSpacing: 1.0 }));
+        bodyBlocks.push(makeParaXmlV78('', nbCfg.onPaperGrid ? { beforePt: 0, afterPt: 0, lineTw: nbCfg.pitchTw } : { beforePt: 0, afterPt: 0, lineSpacing: 1.0 }));
         pushSectionBlock(renderRichMarkdownSectionXmlV78(parts7.qbank, false, compactFit, 'grammar', nbCfg), !parts7.theory);
       }
       if (nbCfg.pattern === 'cornell_bw') {
-        bodyBlocks.push(makeParaXmlV78('', nbCfg.onPaperGrid ? { beforePt: 0, afterPt: 0, exactLinePt: 18 } : { beforePt: 0, afterPt: 0, lineSpacing: 1.0 }));
+        bodyBlocks.push(makeParaXmlV78('', nbCfg.onPaperGrid ? { beforePt: 0, afterPt: 0, lineTw: nbCfg.pitchTw } : { beforePt: 0, afterPt: 0, lineSpacing: 1.0 }));
         bodyBlocks.push(wrapInBwCardTableXmlV710(
           makeParaXmlV78(makeRunXmlV78('GHI CHÚ / TÓM TẮT CỦA HỌC SINH (CORNELL SUMMARY):', { font: nbCfg.docxFont, sizePt: 10.5, bold: true, color: '000000' }), { afterPt: 4 }) +
           makeParaXmlV78(makeRunXmlV78(' ', { font: nbCfg.docxFont, sizePt: 11 }), { afterPt: 8, ruledBottom: true }) +
@@ -15159,13 +15258,37 @@ function dedupCrossAndSortAllBoxes() {
         '<w:headerReference w:type="default" r:id="rIdHdr1"/>' +
         '<w:footerReference w:type="default" r:id="rIdFtr1"/>' +
         '<w:pgSz w:w="11906" w:h="16838"/>' +
-        '<w:pgMar w:top="720" w:right="' + nbCfg.rightMarginTwips + '" w:bottom="648" w:left="' + nbCfg.leftMarginTwips + '" w:header="288" w:footer="288" w:gutter="0"/>' +
+        '<w:pgMar w:top="' + nbCfg.topMarginTwips + '" w:right="' + nbCfg.rightMarginTwips + '" w:bottom="648" w:left="' + nbCfg.leftMarginTwips + '" w:header="' + nbCfg.headerMarginTwips + '" w:footer="288" w:gutter="0"/>' +
       '</w:sectPr></w:body></w:document>';
 
+    const defSzHalf = Math.round((nbCfg.bodySizePt || 10.5) * 2);
+    const defPPrSpacing = nbCfg.onPaperGrid
+      ? ('<w:spacing w:before="0" w:after="0" w:line="' + nbCfg.pitchTw + '" w:lineRule="exact"/>')
+      : '<w:spacing w:before="0" w:after="40" w:line="250" w:lineRule="auto"/>';
+    const h1LineTw = Math.round((nbCfg.pitchTw || 290) * 1.32);
+    const h1Rem = Math.max(0, 2 * (nbCfg.pitchTw || 290) - h1LineTw);
     const stylesXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
       '<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
-      '<w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="' + nbCfg.docxFont + '" w:hAnsi="' + nbCfg.docxFont + '" w:cs="' + nbCfg.docxFont + '"/><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr></w:rPrDefault></w:docDefaults>' +
-      '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>';
+      '<w:docDefaults>' +
+        '<w:rPrDefault><w:rPr><w:rFonts w:ascii="' + nbCfg.docxFont + '" w:hAnsi="' + nbCfg.docxFont + '" w:cs="' + nbCfg.docxFont + '"/><w:color w:val="000000"/><w:sz w:val="' + defSzHalf + '"/><w:szCs w:val="' + defSzHalf + '"/></w:rPr></w:rPrDefault>' +
+        '<w:pPrDefault><w:pPr>' + defPPrSpacing + '<w:widowControl/></w:pPr></w:pPrDefault>' +
+      '</w:docDefaults>' +
+      '<w:style w:type="paragraph" w:default="1" w:styleId="Normal">' +
+        '<w:name w:val="Normal"/><w:qFormat/>' +
+        '<w:pPr>' + defPPrSpacing + '<w:widowControl/></w:pPr>' +
+        '<w:rPr><w:rFonts w:ascii="' + nbCfg.docxFont + '" w:hAnsi="' + nbCfg.docxFont + '" w:cs="' + nbCfg.docxFont + '"/><w:color w:val="000000"/><w:sz w:val="' + defSzHalf + '"/><w:szCs w:val="' + defSzHalf + '"/></w:rPr>' +
+      '</w:style>' +
+      '<w:style w:type="paragraph" w:styleId="Heading1">' +
+        '<w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/>' +
+        '<w:pPr><w:keepNext/><w:shd w:val="clear" w:color="auto" w:fill="000000"/><w:spacing w:before="' + Math.floor(h1Rem / 2) + '" w:after="' + (h1Rem - Math.floor(h1Rem / 2)) + '" w:line="' + h1LineTw + '" w:lineRule="exact"/></w:pPr>' +
+        '<w:rPr><w:rFonts w:ascii="' + nbCfg.docxFont + '" w:hAnsi="' + nbCfg.docxFont + '" w:cs="' + nbCfg.docxFont + '"/><w:b/><w:color w:val="FFFFFF"/><w:sz w:val="27"/><w:szCs w:val="27"/></w:rPr>' +
+      '</w:style>' +
+      '<w:style w:type="paragraph" w:styleId="NotebookNote">' +
+        '<w:name w:val="Notebook Note"/><w:basedOn w:val="Normal"/><w:qFormat/>' +
+        '<w:pPr><w:keepLines/><w:pBdr><w:left w:val="single" w:sz="16" w:space="6" w:color="000000"/></w:pBdr>' + defPPrSpacing + '<w:ind w:left="240"/></w:pPr>' +
+        '<w:rPr><w:i/></w:rPr>' +
+      '</w:style>' +
+      '</w:styles>';
 
     const contentTypesXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
       '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
@@ -15267,9 +15390,7 @@ function dedupCrossAndSortAllBoxes() {
           '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">' +
             '<a class="btn btn-primary btn-sm" href="' + stuUrl + '" download="' + stuName + '">👨‍🎓 Tải Bản Học Sinh (.DOCX)</a>' +
             '<a class="btn btn-success btn-sm" href="' + tchUrl + '" download="' + tchName + '">👨‍🏫 Tải Bản Giáo Viên (.DOCX + Answer Slip)</a>' +
-            '<button type="button" class="btn btn-dark btn-sm" onclick="exportNotebookPdfV710(\'student\')">📓 In Sổ Tay PDF (HS)</button>' +
             '<button type="button" class="btn btn-warn btn-sm" onclick="exportUnitZipBundleV78()">📦 Tải Trọn Bộ .ZIP Unit</button>' +
-            '<button type="button" class="btn btn-dark btn-sm" onclick="exportStage5WordFiles()">☁️ Xuất Qua Google Docs (Dự phòng)</button>' +
           '</div>';
       }
       playSuccessChime();
@@ -15397,96 +15518,236 @@ function dedupCrossAndSortAllBoxes() {
 
 
   // =========================================================================================
-  // 16B. V7.12.0 DIRECT-ON-NOTEBOOK B&W STUDIO — CHỮ VIẾT TRỰC TIẾP TRÊN TỪNG DÒNG SỔ & ẢNH MỰC TRONG SUỐT
-  //      • KHÓA CỨNG LƯỚI 18pt (360 TWIPS TRONG .DOCX / 24px TRONG PDF) CHO CẢ 5 MẪU GIẤY SỔ TAY
-  //      • 0% HỘP TRẮNG ĐÈ LÊN SỔ • 0% TẤM HÌNH NỀN TRẮNG ĐÈ LÊN SỔ • 0.00px TRÔI DÒNG!
+  // 16B. V7.13.0 NOTEBOOK STUDIO — 12 MẪU SỔ TAY B&W × 10 FONT VIẾT TAY × LIVE DEMO TRỰC QUAN
+  //      • THU GỌN THÔNG MINH (BẤM HIỆN / KHÔNG BẤM ẨN) • SÁT DÒNG TIẾT KIỆM GIẤY (13.5 / 14.5 / 16pt)
+  //      • 6 ẢNH NỀN TRẮNG KÍN ĐÈ ĐẸP LÊN SỔ (0 ĐƯỜNG KẺ XUYÊN ẢNH) • ĐỒNG BỘ STYLE NORMAL KHI GÕ/PASTE!
   // =========================================================================================
   const ELT_BW_PATTERNS_V710 = [
-    { id: 'standard',      name: '0. Trắng Trơn',       sub: 'Chuẩn sách V7.9.1',      hasSpiral: false, ruledPaper: false, onPaperGrid: false, thumbStyle: 'background:#fff;' },
-    { id: 'spiral_lined',  name: '1. Lò Xo Kẻ Ngang',   sub: 'Viết thẳng lên từng dòng',hasSpiral: true,  ruledPaper: true,  onPaperGrid: true,  thumbStyle: 'background:linear-gradient(90deg,#000 0 6px,transparent 6px 10px,#000 10px 11.5px,transparent 11.5px),repeating-linear-gradient(to bottom,#fff 0 8px,#94a3b8 8px 9px);' },
-    { id: 'spiral_dot',    name: '2. Lò Xo Chấm Bi',    sub: 'Chữ thẳng hàng chấm bi', hasSpiral: true,  ruledPaper: false, onPaperGrid: true,  thumbStyle: 'background:linear-gradient(90deg,#000 0 6px,transparent 6px 10px,#000 10px 11.5px,transparent 11.5px),radial-gradient(#475569 1px,transparent 1px);background-size:100% 100%,7px 7px;' },
-    { id: 'spiral_grid',   name: '3. Lò Xo Ô Caro',     sub: 'Chữ nằm gọn từng ô caro',hasSpiral: true,  ruledPaper: false, onPaperGrid: true,  thumbStyle: 'background:linear-gradient(90deg,#000 0 6px,transparent 6px 10px,#000 10px 11.5px,transparent 11.5px),linear-gradient(to right,#cbd5e1 1px,transparent 1px),linear-gradient(to bottom,#cbd5e1 1px,transparent 1px);background-size:100% 100%,8px 8px,8px 8px;' },
-    { id: 'cornell_bw',    name: '4. Sổ Cornell 2 Cột', sub: 'Lề ghi chú + Kẻ ngang',  hasSpiral: true,  ruledPaper: true,  onPaperGrid: true,  thumbStyle: 'background:linear-gradient(90deg,#000 0 5px,transparent 5px 24%,#000 24% 25.5%,transparent 25.5%),repeating-linear-gradient(to bottom,#fff 0 8px,#cbd5e1 8px 9px);' },
-    { id: 'manga_cards',   name: '5. Thẻ Bo Góc Đậm',   sub: 'Khung B&W tiết kiệm mực',hasSpiral: false, ruledPaper: false, onPaperGrid: false, thumbStyle: 'background:#fff;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4.5px #000;' },
-    { id: 'vintage_lined', name: '6. Kẻ Ngang Full A4', sub: 'Full khổ A4 • Kẻ dòng',  hasSpiral: false, ruledPaper: true,  onPaperGrid: true,  thumbStyle: 'background:repeating-linear-gradient(to bottom,#fff 0 8px,#94a3b8 8px 9px);box-shadow:inset 0 0 0 2px #000;' }
+    { id: 'standard',       name: '0. Trắng Trơn',       sub: 'Chuẩn sách cổ điển',      hasSpiral: false, topSpiral: false, ruledPaper: false, onPaperGrid: false, thumbStyle: 'background:#fff;' },
+    { id: 'spiral_lined',   name: '1. Lò Xo Kẻ Ngang',   sub: 'Campus kinh điển',        hasSpiral: true,  topSpiral: false, ruledPaper: true,  onPaperGrid: true,  thumbStyle: 'background:linear-gradient(90deg,#000 0 5px,transparent 5px 9px,#000 9px 10.5px,transparent 10.5px),repeating-linear-gradient(to bottom,#fff 0 6px,#94a3b8 6px 7px);' },
+    { id: 'spiral_dot',     name: '2. Lò Xo Chấm Bi',    sub: 'Bullet Journal 5mm',      hasSpiral: true,  topSpiral: false, ruledPaper: false, onPaperGrid: true,  thumbStyle: 'background:linear-gradient(90deg,#000 0 5px,transparent 5px 9px,#000 9px 10.5px,transparent 10.5px),radial-gradient(#475569 1px,transparent 1px);background-size:100% 100%,6px 6px;' },
+    { id: 'spiral_grid',    name: '3. Lò Xo Ô Caro',     sub: 'Graph Paper 5mm',         hasSpiral: true,  topSpiral: false, ruledPaper: false, onPaperGrid: true,  thumbStyle: 'background:linear-gradient(90deg,#000 0 5px,transparent 5px 9px,#000 9px 10.5px,transparent 10.5px),linear-gradient(to right,#cbd5e1 1px,transparent 1px),linear-gradient(to bottom,#cbd5e1 1px,transparent 1px);background-size:100% 100%,7px 7px,7px 7px;' },
+    { id: 'cornell_bw',     name: '4. Sổ Cornell 2 Cột', sub: 'Lề ghi chú + Tóm tắt',    hasSpiral: true,  topSpiral: false, ruledPaper: true,  onPaperGrid: true,  thumbStyle: 'background:linear-gradient(90deg,#000 0 5px,transparent 5px 23%,#000 23% 24.5%,transparent 24.5%),repeating-linear-gradient(to bottom,#fff 0 6px,#cbd5e1 6px 7px);' },
+    { id: 'binder_3ring',   name: '5. Sổ Còng 3 Lỗ',     sub: 'Kẹp còng • Nhẹ mực',      hasSpiral: true,  topSpiral: false, ruledPaper: true,  onPaperGrid: true,  thumbStyle: 'background:radial-gradient(circle at 6px 8px,#000 2px,transparent 2.4px),radial-gradient(circle at 6px 18px,#000 2px,transparent 2.4px),radial-gradient(circle at 6px 28px,#000 2px,transparent 2.4px),linear-gradient(90deg,transparent 0 12px,#000 12px 13px,transparent 13px),repeating-linear-gradient(to bottom,#fff 0 6px,#cbd5e1 6px 7px);' },
+    { id: 'top_notepad',    name: '6. Note Lò Xo Trên',  sub: 'Lò xo đỉnh • Full ngang', hasSpiral: false, topSpiral: true,  ruledPaper: true,  onPaperGrid: true,  thumbStyle: 'background:linear-gradient(to bottom,#000 0 5px,#fff 5px 7px,#000 7px 8px,transparent 8px),repeating-linear-gradient(to bottom,#fff 0 6px,#94a3b8 6px 7px);' },
+    { id: 'composition_bw', name: '7. Vở Kẻ Lề Đôi',     sub: 'Vở học sinh chuẩn mực',   hasSpiral: false, topSpiral: false, ruledPaper: true,  onPaperGrid: true,  thumbStyle: 'background:linear-gradient(90deg,transparent 0 10px,#000 10px 11px,transparent 11px 13px,#000 13px 14px,transparent 14px),repeating-linear-gradient(to bottom,#fff 0 6px,#94a3b8 6px 7px);' },
+    { id: 'dashed_lined',   name: '8. Kẻ Ngang Nét Đứt', sub: 'Dịu mắt • Tiết kiệm mực', hasSpiral: false, topSpiral: false, ruledPaper: true,  onPaperGrid: true,  thumbStyle: 'background:repeating-linear-gradient(to bottom,#fff 0 6px,#cbd5e1 6px 7px);box-shadow:inset 0 0 0 1.5px #000;' },
+    { id: 'cross_grid',     name: '9. Lưới Dấu + Muji',  sub: 'Phong cách Nhật tối giản',hasSpiral: false, topSpiral: false, ruledPaper: false, onPaperGrid: true,  thumbStyle: 'background:radial-gradient(#475569 1px,transparent 1px);background-size:9px 9px;box-shadow:inset 0 0 0 1.5px #000;' },
+    { id: 'manga_cards',    name: '10. Thẻ Bo Góc Manga',sub: 'Khung đậm đồng bộ truyện',hasSpiral: false, topSpiral: false, ruledPaper: false, onPaperGrid: false, thumbStyle: 'background:#fff;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4.5px #000;' },
+    { id: 'vintage_lined',  name: '11. Khung Đôi Cổ Điển',sub: 'Viền sách sang • Full A4',hasSpiral: false, topSpiral: false, ruledPaper: true,  onPaperGrid: true,  thumbStyle: 'background:repeating-linear-gradient(to bottom,#fff 0 6px,#94a3b8 6px 7px);box-shadow:inset 0 0 0 2px #000;' }
+  ];
+
+  const ELT_BW_FONTS_V713 = [
+    { id: 'arial',    name: 'Arial Chuẩn',   sample: 'Rõ nét 100%',  docx: 'Arial',          css: "'Arial', 'Helvetica Neue', sans-serif", gfUrl: '' },
+    { id: 'patrick',  name: 'Patrick Hand',  sample: 'Sổ tay chuẩn', docx: 'Patrick Hand',   css: "'Patrick Hand', 'Arial', sans-serif",   gfUrl: 'https://fonts.google.com/specimen/Patrick+Hand' },
+    { id: 'mali',     name: 'Mali Tròn',     sample: 'Bút bi xinh',  docx: 'Mali',           css: "'Mali', 'Arial', sans-serif",           gfUrl: 'https://fonts.google.com/specimen/Mali' },
+    { id: 'playpen',  name: 'Playpen Sans',  sample: 'Nét đều đẹp',  docx: 'Playpen Sans',   css: "'Playpen Sans', 'Arial', sans-serif",   gfUrl: 'https://fonts.google.com/specimen/Playpen+Sans' },
+    { id: 'shantell', name: 'Shantell Sans', sample: 'Bút marker',   docx: 'Shantell Sans',  css: "'Shantell Sans', 'Arial', sans-serif",  gfUrl: 'https://fonts.google.com/specimen/Shantell+Sans' },
+    { id: 'itim',     name: 'Itim Đậm Nét',  sample: 'In B&W siêu rõ',docx: 'Itim',          css: "'Itim', 'Arial', sans-serif",           gfUrl: 'https://fonts.google.com/specimen/Itim' },
+    { id: 'pangolin', name: 'Pangolin Gọn',  sample: 'Tiết kiệm giấy',docx: 'Pangolin',      css: "'Pangolin', 'Arial', sans-serif",       gfUrl: 'https://fonts.google.com/specimen/Pangolin' },
+    { id: 'sriracha', name: 'Sriracha Nghiêng',sample:'Bút máy sang',docx: 'Sriracha',       css: "'Sriracha', 'Arial', sans-serif",       gfUrl: 'https://fonts.google.com/specimen/Sriracha' },
+    { id: 'caveat',   name: 'Caveat Bay',    sample: 'Phóng khoáng', docx: 'Caveat',         css: "'Caveat', 'Arial', sans-serif",         gfUrl: 'https://fonts.google.com/specimen/Caveat' },
+    { id: 'dancing',  name: 'Dancing Script',sample: 'Nghệ thuật',   docx: 'Dancing Script', css: "'Dancing Script', 'Arial', sans-serif", gfUrl: 'https://fonts.google.com/specimen/Dancing+Script' }
   ];
 
   function getNotebookConfigV710() {
     const patId = SafeStorage.get('elt_v710_bw_pattern', 'spiral_lined');
     const fontKey = SafeStorage.get('elt_v710_bw_font', 'patrick');
-    const transpPref = SafeStorage.get('elt_v712_transp_ink', '1');
-    const chk = document.getElementById('s5TransparentInkChk');
-    const transparentInk = chk ? Boolean(chk.checked) : (transpPref !== '0');
-    const pat = ELT_BW_PATTERNS_V710.find(p => p.id === patId) || ELT_BW_PATTERNS_V710[0];
-    const fontMap = {
-      arial:   { docx: 'Arial',        css: "'Arial', 'Helvetica Neue', 'Segoe UI Emoji', sans-serif", pdfSizePx: 14 },
-      patrick: { docx: 'Patrick Hand', css: "'Patrick Hand', 'Arial', 'Segoe UI Emoji', sans-serif",   pdfSizePx: 15.5 },
-      mali:    { docx: 'Mali',         css: "'Mali', 'Arial', 'Segoe UI Emoji', sans-serif",           pdfSizePx: 13.5 }
-    };
-    const fm = fontMap[fontKey] || fontMap.arial;
+    const pitchPt = parseFloat(SafeStorage.get('elt_v713_pitch_pt', '14.5')) || 14.5;
+    const pat = ELT_BW_PATTERNS_V710.find(p => p.id === patId) || ELT_BW_PATTERNS_V710[1];
+    const fm = ELT_BW_FONTS_V713.find(f => f.id === fontKey) || ELT_BW_FONTS_V713[1];
     const hasSpiral = Boolean(pat.hasSpiral);
-    const leftMarginTwips = hasSpiral ? 780 : 504;
-    const rightMarginTwips = hasSpiral ? 450 : 504;
+    const topSpiral = Boolean(pat.topSpiral);
+    const pitchTw = Math.round(pitchPt * 20);
+    const bodySizePt = pitchPt <= 13.5 ? 10 : (pitchPt <= 14.5 ? 10.5 : 11);
+    const treeSizePt = pitchPt <= 13.5 ? 9.5 : 10;
+    const topMarginTwips = topSpiral ? 960 : 720;
+    const headerMarginTwips = topSpiral ? 520 : 288;
+    const leftMarginTwips = hasSpiral ? 760 : (pat.id === 'composition_bw' ? 680 : 504);
+    const rightMarginTwips = hasSpiral ? 440 : 504;
     const tableTotalW = 11906 - leftMarginTwips - rightMarginTwips;
-    const imgMaxWEmu = hasSpiral ? 6560000 : 6860000;
+    const imgMaxWEmu = hasSpiral ? 6680000 : 6920000;
     return {
-      pattern: pat.id, patternName: pat.name, hasSpiral,
+      pattern: pat.id, patternName: pat.name, hasSpiral, topSpiral,
       ruledPaper: Boolean(pat.ruledPaper), onPaperGrid: Boolean(pat.onPaperGrid),
-      transparentInk, ruledParagraphs: false,
-      fontKey, docxFont: fm.docx, cssFont: fm.css, pdfSizePx: fm.pdfSizePx,
-      leftMarginTwips, rightMarginTwips, tableTotalW, imgMaxWEmu
+      fontKey: fm.id, fontLabel: fm.name, docxFont: fm.docx, cssFont: fm.css, gfUrl: fm.gfUrl,
+      pitchPt, pitchTw, bodySizePt, treeSizePt,
+      topMarginTwips, headerMarginTwips, leftMarginTwips, rightMarginTwips, tableTotalW, imgMaxWEmu
     };
+  }
+
+  function toggleBwNotebookDrawerV713(forceState) {
+    const dr = document.getElementById('s5BwNotebookDrawer');
+    const btn = document.getElementById('btnToggleNbDrawer');
+    if (!dr) return;
+    const open = (typeof forceState === 'boolean') ? forceState : !dr.classList.contains('open');
+    dr.classList.toggle('open', open);
+    if (btn) btn.innerHTML = open ? '🔼 Thu gọn Xưởng Sổ Tay' : '🎨 Chọn 12 Mẫu &amp; 10 Font + Xem Demo ▾';
+    if (open) {
+      renderBwPatternPickerV710();
+      renderNotebookLiveDemoV713();
+    }
   }
 
   function renderBwPatternPickerV710() {
-    const grid = document.getElementById('s5BwPatternGrid');
-    const sel = document.getElementById('s5NotebookFontSelect');
-    const chk = document.getElementById('s5TransparentInkChk');
     const cfg = getNotebookConfigV710();
-    if (sel) sel.value = cfg.fontKey;
-    if (chk) chk.checked = (SafeStorage.get('elt_v712_transp_ink', '1') !== '0');
-    if (!grid) return;
-    grid.innerHTML = ELT_BW_PATTERNS_V710.map(p => {
-      const act = p.id === cfg.pattern;
-      return '<button type="button" class="bw-pat-card' + (act ? ' active' : '') + '" onclick="selectBwPatternV710(\'' + p.id + '\')">' +
-        '<div class="bw-pat-thumb" style="' + p.thumbStyle + '">' +
-          '<div style="position:absolute;top:5px;left:' + (p.hasSpiral ? '16px' : '6px') + ';right:6px;height:7px;background:#000;border-radius:2px;"></div>' +
-          (p.id === 'manga_cards' ? '<div style="position:absolute;top:16px;left:8px;right:8px;bottom:6px;border:1.5px solid #000;border-radius:3px;box-shadow:2px 2px 0 #000;background:#fff;"></div>' : '') +
-        '</div>' +
-        '<div class="bw-pat-name">' + (act ? '✅ ' : '') + p.name + '</div>' +
-        '<div class="bw-pat-sub">' + p.sub + '</div>' +
-      '</button>';
-    }).join('');
+    const pill = document.getElementById('nbActiveSummaryPill');
+    if (pill) pill.textContent = cfg.patternName + ' • ' + cfg.fontLabel + ' • ' + cfg.pitchPt + 'pt';
+    const selPitch = document.getElementById('s5LinePitchSelect');
+    if (selPitch) selPitch.value = String(cfg.pitchPt);
+    const dlLink = document.getElementById('nbDownloadSelectedFontLink');
+    if (dlLink) {
+      if (cfg.gfUrl) {
+        dlLink.href = cfg.gfUrl;
+        dlLink.style.display = 'inline';
+        dlLink.textContent = '⬇️ Tải cài ' + cfg.docxFont + ' cho Word';
+      } else {
+        dlLink.style.display = 'none';
+      }
+    }
+    const grid = document.getElementById('s5BwPatternGrid');
+    if (grid) {
+      grid.innerHTML = ELT_BW_PATTERNS_V710.map(p => {
+        const act = p.id === cfg.pattern;
+        return '<button type="button" class="bw-pat-card' + (act ? ' active' : '') + '" onclick="selectBwPatternV710(\'' + p.id + '\')">' +
+          '<div class="bw-pat-thumb" style="' + p.thumbStyle + '">' +
+            '<div style="position:absolute;top:' + (p.topSpiral ? '11px' : '4px') + ';left:' + (p.hasSpiral ? '14px' : '5px') + ';right:5px;height:6px;background:#000;border-radius:1.5px;"></div>' +
+          '</div>' +
+          '<div class="bw-pat-name">' + (act ? '✅ ' : '') + p.name + '</div>' +
+          '<div class="bw-pat-sub">' + p.sub + '</div>' +
+        '</button>';
+      }).join('');
+    }
+    const fGrid = document.getElementById('s5BwFontGrid');
+    if (fGrid) {
+      fGrid.innerHTML = ELT_BW_FONTS_V713.map(f => {
+        const act = f.id === cfg.fontKey;
+        return '<button type="button" class="bw-font-chip' + (act ? ' active' : '') + '" onclick="onNotebookFontChangedV710(\'' + f.id + '\')">' +
+          '<div style="font-family:' + f.css + ';font-size:14px;font-weight:700;color:#000;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + (act ? '✓ ' : '') + f.name + '</div>' +
+          '<div style="font-family:' + f.css + ';font-size:11px;color:#475569;line-height:1.15;">' + f.sample + '</div>' +
+        '</button>';
+      }).join('');
+    }
   }
 
   function selectBwPatternV710(patId) {
-    SafeStorage.set('elt_v710_bw_pattern', patId || 'standard');
+    SafeStorage.set('elt_v710_bw_pattern', patId || 'spiral_lined');
     renderBwPatternPickerV710();
-    const p = ELT_BW_PATTERNS_V710.find(x => x.id === patId);
-    if (p) showToast('📓 Đã chọn mẫu in B&W: <b>' + p.name + '</b> (chữ viết trực tiếp trên từng dòng sổ!)', 'info');
+    renderNotebookLiveDemoV713();
   }
 
   function onNotebookFontChangedV710(fontKey) {
-    SafeStorage.set('elt_v710_bw_font', fontKey || 'arial');
-    showToast('✍️ Đã đổi Font Sổ Tay: <b>' + (fontKey === 'patrick' ? 'Patrick Hand (Viết tay)' : (fontKey === 'mali' ? 'Mali (Viết tay tròn)' : 'Arial Chuẩn')) + '</b>', 'info');
+    SafeStorage.set('elt_v710_bw_font', fontKey || 'patrick');
+    renderBwPatternPickerV710();
+    renderNotebookLiveDemoV713();
   }
 
-  function onTransparentInkChangedV712(checked) {
-    SafeStorage.set('elt_v712_transp_ink', checked ? '1' : '0');
-    showToast(checked ? '🖤 Đã bật <b>Mực trong suốt lên sổ</b> — 6 ảnh Manga sẽ hòa trực tiếp vào nền sổ!' : '⬜ Đã tắt Mực trong suốt — 6 ảnh giữ nền trắng kín.', 'info');
+  function onLinePitchChangedV713(val) {
+    SafeStorage.set('elt_v713_pitch_pt', String(val || '14.5'));
+    renderBwPatternPickerV710();
+    renderNotebookLiveDemoV713();
+  }
+
+  function renderNotebookLiveDemoV713() {
+    const box = document.getElementById('nbLiveDemoViewport');
+    if (!box) return;
+    const cfg = getNotebookConfigV710();
+    const pitchPx = Math.round(cfg.pitchPt * 1.48);
+    const fontSzPx = cfg.fontKey === 'caveat' ? Math.round(pitchPx * 0.85) : (cfg.fontKey === 'patrick' || cfg.fontKey === 'dancing' ? Math.round(pitchPx * 0.74) : Math.round(pitchPx * 0.66));
+    const unitTitle = (document.getElementById('s5UnitTitleInput')?.value || (stage5JobKey ? getExactUnitPage1TitleV79(stage5JobKey) : 'UNIT 6: VIETNAMESE LIFESTYLE: THEN AND NOW')).trim().toUpperCase();
+
+    const bgMap = {
+      standard:       'background:#ffffff;',
+      manga_cards:    'background:#ffffff;',
+      spiral_lined:   'background-color:#ffffff;background-image:repeating-linear-gradient(to bottom,transparent 0 ' + (pitchPx - 1) + 'px,#94a3b8 ' + (pitchPx - 1) + 'px ' + pitchPx + 'px);',
+      binder_3ring:   'background-color:#ffffff;background-image:repeating-linear-gradient(to bottom,transparent 0 ' + (pitchPx - 1) + 'px,#94a3b8 ' + (pitchPx - 1) + 'px ' + pitchPx + 'px);',
+      top_notepad:    'background-color:#ffffff;background-image:repeating-linear-gradient(to bottom,transparent 0 ' + (pitchPx - 1) + 'px,#94a3b8 ' + (pitchPx - 1) + 'px ' + pitchPx + 'px);',
+      composition_bw: 'background-color:#ffffff;background-image:linear-gradient(90deg,transparent 0 18px,#000 18px 19px,transparent 19px 22px,#000 22px 23px,transparent 23px),repeating-linear-gradient(to bottom,transparent 0 ' + (pitchPx - 1) + 'px,#94a3b8 ' + (pitchPx - 1) + 'px ' + pitchPx + 'px);',
+      cornell_bw:     'background-color:#ffffff;background-image:linear-gradient(90deg,transparent 0 46px,#475569 46px 47.5px,transparent 47.5px),repeating-linear-gradient(to bottom,transparent 0 ' + (pitchPx - 1) + 'px,#94a3b8 ' + (pitchPx - 1) + 'px ' + pitchPx + 'px);',
+      dashed_lined:   'background-color:#ffffff;background-image:repeating-linear-gradient(to bottom,transparent 0 ' + (pitchPx - 1) + 'px,#cbd5e1 ' + (pitchPx - 1) + 'px ' + pitchPx + 'px);',
+      vintage_lined:  'background-color:#ffffff;background-image:repeating-linear-gradient(to bottom,transparent 0 ' + (pitchPx - 1) + 'px,#94a3b8 ' + (pitchPx - 1) + 'px ' + pitchPx + 'px);',
+      spiral_dot:     'background-color:#ffffff;background-image:radial-gradient(#64748b 1px,transparent 1px);background-size:' + pitchPx + 'px ' + pitchPx + 'px;background-position:0 ' + (pitchPx - 2) + 'px;',
+      spiral_grid:    'background-color:#ffffff;background-image:linear-gradient(to right,#cbd5e1 0.8px,transparent 0.8px),linear-gradient(to bottom,#cbd5e1 0.8px,transparent 0.8px);background-size:' + pitchPx + 'px ' + pitchPx + 'px;background-position:0 ' + (pitchPx - 1) + 'px;',
+      cross_grid:     'background-color:#ffffff;background-image:radial-gradient(#475569 1.1px,transparent 1.1px);background-size:' + pitchPx + 'px ' + pitchPx + 'px;background-position:0 ' + (pitchPx - 2) + 'px;'
+    };
+
+    const leftStripHtml = cfg.hasSpiral
+      ? (cfg.pattern === 'binder_3ring'
+          ? '<div style="position:absolute;top:0;left:0;bottom:0;width:22px;background:#fff;border-right:1.5px solid #000;display:flex;flex-direction:column;justify-content:space-around;align-items:center;">' +
+              '<span style="width:9px;height:9px;border-radius:50%;border:2px solid #000;background:#fff;display:block;"></span>'.repeat(3) +
+            '</div>'
+          : '<div style="position:absolute;top:0;left:0;bottom:0;width:22px;background:#fff;border-right:1.5px solid #000;display:flex;flex-direction:column;justify-content:space-around;align-items:center;padding:4px 0;">' +
+              '<span style="display:block;width:16px;height:5px;border-top:2px solid #000;border-bottom:2px solid #000;border-radius:3px;"></span>'.repeat(13) +
+            '</div>')
+      : '';
+    const topStripHtml = cfg.topSpiral
+      ? '<div style="height:18px;background:#fff;border-bottom:1.5px solid #000;display:flex;justify-content:space-around;align-items:center;padding:0 10px;">' +
+          '<span style="display:block;width:5px;height:13px;border-left:2px solid #000;border-right:2px solid #000;border-radius:2px;"></span>'.repeat(14) +
+        '</div>'
+      : '';
+
+    const padLeft = cfg.hasSpiral ? '30px' : (cfg.pattern === 'composition_bw' ? '30px' : '14px');
+    const isRibbon = ['spiral_lined','cornell_bw','top_notepad','composition_bw','manga_cards'].includes(cfg.pattern);
+    const hdrStyle = isRibbon
+      ? 'background:#000;color:#fff;padding:0 8px;border-radius:3px;font-weight:900;'
+      : 'color:#000;text-decoration:underline;font-weight:900;';
+
+    const storySlotImg = document.querySelector('#s5ImageSlotsGrid img')?.src || '';
+    const imgDemoHtml = storySlotImg
+      ? '<div style="background:#fff;border:1.5px solid #000;padding:3px;margin:4px 0;"><img src="' + storySlotImg + '" style="width:100%;max-height:84px;object-fit:cover;display:block;"></div>'
+      : '<div style="background:#ffffff;border:1.8px solid #000;padding:8px 10px;margin:4px 0;text-align:center;font-family:Arial,sans-serif;font-size:10.5px;font-weight:800;color:#0f172a;">🖼️ ẢNH MANGA NỀN TRẮNG KÍN (FULL LIỀN NHAU — ĐÈ KÍN ĐƯỜNG KẺ SỔ, 0 KẺ XUYÊN ẢNH!)</div>';
+
+    const cardWrapOpen = cfg.pattern === 'manga_cards'
+      ? '<div style="border:1.6px solid #000;border-radius:7px;padding:5px 8px;box-shadow:2.5px 2.5px 0 #000;background:#fff;margin-top:4px;">'
+      : '<div style="' + (bgMap[cfg.pattern] || '') + '">';
+
+    box.innerHTML =
+      '<div class="nb-demo-paper" style="' + (cfg.pattern === 'vintage_lined' ? 'outline:1px solid #000;outline-offset:-4px;' : '') + '">' +
+        topStripHtml + leftStripHtml +
+        '<div style="padding:7px 12px 10px ' + padLeft + ';font-family:' + cfg.cssFont + ';font-size:' + fontSzPx + 'px;">' +
+          '<div style="display:flex;justify-content:space-between;font-size:9.5px;font-weight:700;border-bottom:1.5px solid #000;padding-bottom:2px;margin-bottom:5px;background:#fff;">' +
+            '<span>Tiếng Anh L9 GLOBAL SUCCESS - Ths. Nguyễn Tiến</span><span>BaiGiaiDenRoi.com</span>' +
+          '</div>' +
+          '<div style="text-align:center;font-size:' + (fontSzPx + 2) + 'px;line-height:' + (pitchPx + 2) + 'px;' + hdrStyle + '">' + escCurHtml(unitTitle) + '</div>' +
+          imgDemoHtml +
+          cardWrapOpen +
+            '<div style="line-height:' + pitchPx + 'px;text-align:justify;">' +
+              'Chức Nữ lives in an <b>EXTENDED FAMILY</b> (.............) and works hard to <b>MEET DEADLINES</b> (.............) while preserving traditional crafts for future generations.' +
+            '</div>' +
+            '<div style="line-height:' + pitchPx + 'px;font-style:italic;border-left:3px solid #000;padding-left:6px;">' +
+              '• <b>EXTENDED vs NUCLEAR</b> => Nhiều thế hệ vs hai thế hệ (bố mẹ &amp; con cái).' +
+            '</div>' +
+            '<div style="line-height:' + pitchPx + 'px;font-weight:900;">' +
+              '<span style="font-family:Consolas,monospace;">├── </span>DEPEND* <span style="font-family:Arial,sans-serif;font-size:0.86em;">/dɪˈpend/</span> — phụ thuộc vào' +
+            '</div>' +
+            '<div style="line-height:' + pitchPx + 'px;">' +
+              '<span style="font-family:Consolas,monospace;">│   └── </span>S: rely on, count on | A: independent of' +
+            '</div>' +
+            '<div style="line-height:' + pitchPx + 'px;">1. I prefer cycling to driving. (RATHER)</div>' +
+            '<div style="line-height:' + pitchPx + 'px;">→ ' + (cfg.ruledPaper ? '&nbsp;' : '................................................................') + '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:5px;font-size:10.5px;color:#334155;font-weight:700;">' +
+        '<span>📐 Ước tính: <b>~' + Math.floor(773 / cfg.pitchPt) + ' dòng/trang A4</b> (' + cfg.pitchPt + 'pt)</span>' +
+        '<span>✍️ Font: <b>' + cfg.docxFont + '</b> (IPA khóa Arial)</span>' +
+      '</div>';
   }
 
   setTimeout(renderBwPatternPickerV710, 120);
 
-  // V7.12.0: Vẽ nền Sổ Tay B&W cho .DOCX ĐỒNG BỘ TOÁN HỌC 100% VỚI LƯỚI CHỮ EXACT 18pt (360 TWIPS)!
   function renderBwDocxBgPngBytesV710(patternId) {
     if (!patternId || patternId === 'standard' || patternId === 'manga_cards') return null;
+    const cfg = getNotebookConfigV710();
     const W = 1240, H = 1754;
     const pxPerPtY = H / 841.89;
     const pxPerPtX = W / 595.28;
-    const pitchY = 18 * pxPerPtY;
-    const pitchX = 18 * pxPerPtX;
-    const firstRuleY = (36 + 18 - 1.5) * pxPerPtY;
+    const pitchPt = cfg.pitchPt || 14.5;
+    const topPt = (cfg.topMarginTwips || 720) / 20;
+    const pitchY = pitchPt * pxPerPtY;
+    const pitchX = pitchPt * pxPerPtX;
+    const firstRuleY = (topPt + pitchPt - 1.3) * pxPerPtY;
+    const maxLines = Math.floor((841.89 - topPt - 34) / pitchPt);
 
     const cv = document.createElement('canvas');
     cv.width = W; cv.height = H;
@@ -15495,65 +15756,112 @@ function dedupCrossAndSortAllBoxes() {
     ctx.fillRect(0, 0, W, H);
 
     const drawSpiralLeft = () => {
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fillRect(0, 0, 62, H);
+      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, 58, H);
       ctx.strokeStyle = '#000000'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(62, 20); ctx.lineTo(62, H - 20); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(58, 20); ctx.lineTo(58, H - 20); ctx.stroke();
       const ringCount = 26, stepY = (H - 110) / (ringCount - 1);
       for (let i = 0; i < ringCount; i++) {
         const cy = 55 + i * stepY;
-        ctx.fillStyle = '#000000'; ctx.beginPath(); ctx.arc(40, cy, 8, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(40, cy, 4.8, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#000000'; ctx.lineWidth = 4; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(4, cy - 4); ctx.lineTo(38, cy - 4); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(4, cy + 4); ctx.lineTo(38, cy + 4); ctx.stroke();
+        ctx.fillStyle = '#000000'; ctx.beginPath(); ctx.arc(38, cy, 7.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(38, cy, 4.4, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#000000'; ctx.lineWidth = 3.8; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(4, cy - 3.8); ctx.lineTo(36, cy - 3.8); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(4, cy + 3.8); ctx.lineTo(36, cy + 3.8); ctx.stroke();
       }
     };
 
-    const drawExact18ptRules = (xStart, xEnd) => {
+    const drawBinder3Holes = () => {
+      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, 62, H);
+      ctx.strokeStyle = '#000000'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(62, 24); ctx.lineTo(62, H - 24); ctx.stroke();
+      [280, Math.round(H / 2), H - 280].forEach(cy => {
+        ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#000000'; ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.arc(31, cy, 15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      });
+    };
+
+    const drawTopSpiral = () => {
+      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, 52);
+      ctx.strokeStyle = '#000000'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(22, 52); ctx.lineTo(W - 22, 52); ctx.stroke();
+      const ringCount = 20, stepX = (W - 100) / (ringCount - 1);
+      for (let i = 0; i < ringCount; i++) {
+        const cx = 50 + i * stepX;
+        ctx.fillStyle = '#000000'; ctx.beginPath(); ctx.arc(cx, 35, 7, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(cx, 35, 4, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#000000'; ctx.lineWidth = 3.5; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(cx - 3.5, 4); ctx.lineTo(cx - 3.5, 33); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(cx + 3.5, 4); ctx.lineTo(cx + 3.5, 33); ctx.stroke();
+      }
+    };
+
+    const drawRuledLines = (xStart, xEnd, dashed) => {
       ctx.strokeStyle = '#94A3B8';
-      ctx.lineWidth = 1.1;
+      ctx.lineWidth = 1.05;
+      if (dashed) ctx.setLineDash([5, 4]);
       ctx.beginPath();
-      for (let k = 0; k < 42; k++) {
+      for (let k = 0; k < maxLines; k++) {
         const y = Math.round(firstRuleY + k * pitchY) + 0.5;
         ctx.moveTo(xStart, y); ctx.lineTo(xEnd, y);
       }
       ctx.stroke();
+      if (dashed) ctx.setLineDash([]);
     };
 
     if (patternId === 'spiral_lined') {
-      drawExact18ptRules(64, W - 24);
-      drawSpiralLeft();
-      ctx.strokeStyle = '#000000'; ctx.lineWidth = 1.6; ctx.strokeRect(62, 20, W - 84, H - 40);
+      drawRuledLines(60, W - 24, false); drawSpiralLeft();
+      ctx.strokeStyle = '#000000'; ctx.lineWidth = 1.6; ctx.strokeRect(58, 20, W - 80, H - 40);
     } else if (patternId === 'spiral_dot') {
-      drawSpiralLeft();
-      ctx.fillStyle = '#64748B';
-      for (let k = 0; k < 42; k++) {
+      drawSpiralLeft(); ctx.fillStyle = '#64748B';
+      for (let k = 0; k < maxLines; k++) {
         const y = firstRuleY + k * pitchY;
-        for (let x = 82; x < W - 30; x += pitchX) {
-          ctx.beginPath(); ctx.arc(x, y, 1.45, 0, Math.PI * 2); ctx.fill();
+        for (let x = 78; x < W - 28; x += pitchX) { ctx.beginPath(); ctx.arc(x, y, 1.35, 0, Math.PI * 2); ctx.fill(); }
+      }
+      ctx.strokeStyle = '#000000'; ctx.lineWidth = 1.6; ctx.strokeRect(58, 20, W - 80, H - 40);
+    } else if (patternId === 'spiral_grid') {
+      drawSpiralLeft(); ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 1; ctx.beginPath();
+      const yTopG = firstRuleY - pitchY, yBotG = firstRuleY + (maxLines - 1) * pitchY;
+      for (let x = 78; x < W - 24; x += pitchX) { ctx.moveTo(Math.round(x) + 0.5, yTopG); ctx.lineTo(Math.round(x) + 0.5, yBotG); }
+      for (let k = -1; k < maxLines; k++) { const y = Math.round(firstRuleY + k * pitchY) + 0.5; ctx.moveTo(60, y); ctx.lineTo(W - 24, y); }
+      ctx.stroke();
+      ctx.strokeStyle = '#000000'; ctx.lineWidth = 1.6; ctx.strokeRect(58, 20, W - 80, H - 40);
+    } else if (patternId === 'cornell_bw') {
+      drawRuledLines(60, W - 24, false); drawSpiralLeft();
+      ctx.strokeStyle = '#000000'; ctx.lineWidth = 1.6; ctx.strokeRect(58, 20, W - 80, H - 40);
+      ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.4; ctx.setLineDash([6, 4]);
+      ctx.beginPath(); ctx.moveTo(104, firstRuleY - pitchY); ctx.lineTo(104, firstRuleY + (maxLines - 1) * pitchY); ctx.stroke(); ctx.setLineDash([]);
+    } else if (patternId === 'binder_3ring') {
+      drawRuledLines(64, W - 24, false); drawBinder3Holes();
+      ctx.strokeStyle = '#000000'; ctx.lineWidth = 1.4; ctx.strokeRect(20, 20, W - 40, H - 40);
+    } else if (patternId === 'top_notepad') {
+      drawRuledLines(26, W - 26, false); drawTopSpiral();
+      ctx.strokeStyle = '#000000'; ctx.lineWidth = 1.6; ctx.strokeRect(22, 52, W - 44, H - 72);
+    } else if (patternId === 'composition_bw') {
+      drawRuledLines(24, W - 24, false);
+      ctx.strokeStyle = '#000000'; ctx.lineWidth = 1.3;
+      ctx.beginPath();
+      ctx.moveTo(54, 24); ctx.lineTo(54, H - 24);
+      ctx.moveTo(60, 24); ctx.lineTo(60, H - 24);
+      ctx.stroke();
+      ctx.lineWidth = 1.6; ctx.strokeRect(22, 22, W - 44, H - 44);
+    } else if (patternId === 'dashed_lined') {
+      drawRuledLines(26, W - 26, true);
+      ctx.strokeStyle = '#000000'; ctx.lineWidth = 1.6; ctx.strokeRect(22, 22, W - 44, H - 44);
+    } else if (patternId === 'cross_grid') {
+      ctx.strokeStyle = '#64748B'; ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let k = 0; k < maxLines; k++) {
+        const y = Math.round(firstRuleY + k * pitchY) + 0.5;
+        for (let x = 52; x < W - 28; x += pitchX) {
+          const rx = Math.round(x) + 0.5;
+          ctx.moveTo(rx - 2.5, y); ctx.lineTo(rx + 2.5, y);
+          ctx.moveTo(rx, y - 2.5); ctx.lineTo(rx, y + 2.5);
         }
       }
-      ctx.strokeStyle = '#000000'; ctx.lineWidth = 1.6; ctx.strokeRect(62, 20, W - 84, H - 40);
-    } else if (patternId === 'spiral_grid') {
-      drawSpiralLeft();
-      ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 1;
-      ctx.beginPath();
-      for (let x = 82; x < W - 26; x += pitchX) { ctx.moveTo(Math.round(x) + 0.5, firstRuleY - pitchY); ctx.lineTo(Math.round(x) + 0.5, firstRuleY + 41 * pitchY); }
-      for (let k = -1; k < 42; k++) {
-        const y = Math.round(firstRuleY + k * pitchY) + 0.5;
-        ctx.moveTo(64, y); ctx.lineTo(W - 24, y);
-      }
       ctx.stroke();
-      ctx.strokeStyle = '#000000'; ctx.lineWidth = 1.6; ctx.strokeRect(62, 20, W - 84, H - 40);
-    } else if (patternId === 'cornell_bw') {
-      drawExact18ptRules(64, W - 24);
-      drawSpiralLeft();
-      ctx.strokeStyle = '#000000'; ctx.lineWidth = 1.6; ctx.strokeRect(62, 20, W - 84, H - 40);
-      ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.4; ctx.setLineDash([6, 4]);
-      ctx.beginPath(); ctx.moveTo(106, firstRuleY - pitchY); ctx.lineTo(106, firstRuleY + 41 * pitchY); ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle = '#000000'; ctx.lineWidth = 1.5; ctx.strokeRect(22, 22, W - 44, H - 44);
     } else if (patternId === 'vintage_lined') {
-      drawExact18ptRules(28, W - 28);
+      drawRuledLines(30, W - 30, false);
       ctx.strokeStyle = '#000000'; ctx.lineWidth = 2; ctx.strokeRect(20, 20, W - 40, H - 40);
       ctx.lineWidth = 0.8; ctx.strokeRect(26, 26, W - 52, H - 52);
     } else return null;
@@ -15563,460 +15871,6 @@ function dedupCrossAndSortAllBoxes() {
     const bytes = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
     return bytes;
-  }
-
-  function htmlInlineRichIpaSafeV710(rawText) {
-    let s = escCurHtml(String(rawText || '').replace(/<br\s*\/?>/gi, ' '));
-    s = s.replace(new RegExp(STRICT_IPA_RE_V711.source, 'g'), '$1<span class="ipa-safe">$2</span>');
-    s = s.replace(/\(<span class="ipa-safe">([^<]+)<\/span>\)/g, '<span class="ipa-pill">($1)</span>');
-    s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-    s = s.replace(/&lt;u&gt;([\s\S]+?)&lt;\/u&gt;/gi, '<u>$1</u>');
-    return s;
-  }
-
-  function renderPdfTableHtmlV710(tblLines, isMcq50) {
-    const rows = [];
-    tblLines.forEach(ln => {
-      const cells = ln.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
-      if (!cells.every(c => /^:?-{2,}:?$/.test(c) || c === '') && cells.length) rows.push(cells);
-    });
-    if (!rows.length) return '';
-    const hdr = rows[0];
-    const bodyRows = rows.slice(1);
-    return '<div class="nb-table-wrap"><table class="nb-tbl' + (isMcq50 ? ' nb-mcq' : '') + '"><thead><tr>' +
-      hdr.map((h, hi) => '<th' + (hi === 0 && isMcq50 ? ' class="q-col"' : '') + '>' + htmlInlineRichIpaSafeV710(h.replace(/\*\*/g, '')) + '</th>').join('') +
-      '</tr></thead><tbody>' +
-      bodyRows.map(r => '<tr>' + r.map((c, ci) => '<td' + (ci === 0 && isMcq50 ? ' class="q-col"' : '') + '>' + htmlInlineRichIpaSafeV710(c) + '</td>').join('') + '</tr>').join('') +
-      '</tbody></table></div>';
-  }
-
-  function renderPdfTreeHtmlV710(rawBlock, sectionMode, cfg) {
-    const onGrid = Boolean(cfg && cfg.onPaperGrid);
-    const lines = (sectionMode === 'phonetics')
-      ? normalizePhoneticsTreeBlockV791(rawBlock)
-      : String(rawBlock || '').replace(/^```[^\n]*\n?/gm, '').replace(/```$/gm, '').split('\n');
-
-    const cleaned = [];
-    lines.forEach(rawL0 => {
-      const rawL = (sectionMode === 'phonetics') ? rawL0 : normalizeTreeBranchPrefixV79(rawL0);
-      const t = rawL.trim();
-      if (!t || /^---+$/.test(t) || /^[│|]$/.test(t) || /^[│├└─|\-\s]*BaiGiaiDenRoi\.com\s*$/i.test(t)) return;
-      cleaned.push(rawL);
-    });
-
-    const blocks = [];
-    let cardItems = [];
-    const flushCard = () => {
-      if (!cardItems.length) return;
-      blocks.push('<div class="' + (onGrid ? 'nb-ruled-zone tree-zone' : 'nb-card tree-card') + '">' + cardItems.join('') + '</div>');
-      cardItems = [];
-    };
-
-    const formatOneTreeLine = (rawL) => {
-      const t = rawL.trim();
-      const mPfx = rawL.match(/^([\s│├└─\|+-]+)/);
-      const pfx = mPfx ? mPfx[1] : '';
-      let rest = rawL.slice(pfx.length);
-      let cls = 'tree-ln';
-      if (sectionMode === 'grammar') {
-        const isGramH = pfx.trim().length > 0 && pfx.indexOf('│') === -1 &&
-          /^\*{0,2}(?:CORE FORMULAS|USES & SIGNALS|TRANSFORMATION MATRIX|EXAM TRAPS|CONFUSIONS|NATURAL EXPRESSIONS)/i.test(rest.trim());
-        if (isGramH) { cls += ' tree-gram-hdr'; rest = rest.replace(/\*\*/g, '').trim().toUpperCase(); }
-        else rest = formatGrammarFormulaLineV79(rest);
-      } else if (sectionMode === 'wf') {
-        const isWfR = /^[├└]──\s*\*{0,2}[A-Z][A-Z\s'-]{1,26}\*?\*{0,2}$/.test(t);
-        if (isWfR) { cls += ' tree-root'; rest = rest.replace(/\*\*/g, '').toUpperCase(); }
-        else rest = rest.replace(/^([a-zA-Z][a-zA-Z'-]{1,28})(\s*\((?:n|v|adj|adv|n\/v|v\/n|c|u)\))/i, (f, w, pos) => w.toUpperCase() + pos);
-      } else if (sectionMode === 'phonetics' && (/SOUND\s+GROUP/i.test(rest) || (pfx.indexOf('│') === -1 && /RULE\s*\d+/i.test(rest)))) {
-        cls += ' tree-root';
-      }
-      return { html: '<div class="' + cls + '"><span class="tree-glyph">' + escCurHtml(pfx) + '</span>' + htmlInlineRichIpaSafeV710(rest) + '</div>', isRoot: cls.includes('tree-root') || cls.includes('tree-gram-hdr') };
-    };
-
-    for (let i = 0; i < cleaned.length; i++) {
-      const rawL = cleaned[i];
-      const t = rawL.trim();
-      if (/^\*{0,2}PHONETICS(?:\/PRONUNCIATION|\s+MASTER[^\n]*)\*{0,2}$/i.test(t)) {
-        flushCard();
-        blocks.push('<div class="nb-subhead">' + escCurHtml(t.replace(/\*\*/g, '').toUpperCase()) + '</div>');
-        continue;
-      }
-      if (/^(?:I|II|III)\.\s*(?:WORD FORM|PREPOSITIONS|PREP|VOCABULARY)/i.test(t)) {
-        flushCard();
-        blocks.push('<div class="nb-sec-title center">' + escCurHtml(t.replace(/\*\*/g, '').toUpperCase()) + '</div>');
-        continue;
-      }
-      if (/^#{1,4}\s+/.test(t) || /^NGỮ PHÁP TRỌNG TÂM\s*:/i.test(t)) {
-        const prevT = i > 0 ? cleaned[i - 1].trim().replace(/^#{1,4}\s+/, '').replace(/\*\*/g, '').toUpperCase() : '';
-        const curH = t.replace(/^#{1,4}\s+/, '').replace(/\*\*/g, '').toUpperCase();
-        if (!(/^NGỮ PHÁP TRỌNG TÂM/.test(curH) && /^NGỮ PHÁP TRỌNG TÂM/.test(prevT))) {
-          flushCard();
-          blocks.push('<div class="nb-sec-title">' + escCurHtml(curH) + '</div>');
-        }
-        continue;
-      }
-      if (/^\*{0,2}\[(?:CHỦ ĐỀ|THEME|IN|TO|AT|ON|OF|FOR|FROM|WITH|BY|ABOUT|INTO|OUT|UP|DOWN|OFF|OVER|AFTER|THROUGH|PHRASAL VERBS)[^\]]*\]\*{0,2}$/i.test(t)) {
-        flushCard();
-        blocks.push('<div class="nb-pill-grp">' + escCurHtml(t.replace(/\*\*/g, '')) + '</div>');
-        continue;
-      }
-
-      const cur = formatOneTreeLine(rawL);
-      const grp = [cur.html];
-      while (i + 1 < cleaned.length) {
-        const nxtT = cleaned[i + 1].trim();
-        const isChildSub = /(?:^[│├└─\s]*S\s*:|^[│├└─\s]*Ví\s*dụ\s*:)/i.test(nxtT);
-        const isFirstChildAfterRoot = cur.isRoot && grp.length === 1 && !/^(?:\[|#|I|II|III|NGỮ PHÁP|PHONETICS)/i.test(nxtT);
-        if (isChildSub || isFirstChildAfterRoot) {
-          i++;
-          grp.push(formatOneTreeLine(cleaned[i]).html);
-        } else break;
-      }
-      cardItems.push('<div class="tree-item-grp">' + grp.join('') + '</div>');
-    }
-    flushCard();
-    return blocks.join('');
-  }
-
-  function renderPdfStoryHtmlV710(storyText, cfg) {
-    const onGrid = Boolean(cfg && cfg.onPaperGrid);
-    const blocks = groupStoryBlocksV711(storyText);
-    const out = [];
-    let flowBuf = [];
-    const flushFlow = () => {
-      if (!flowBuf.length) return;
-      out.push('<div class="' + (onGrid ? 'nb-ruled-zone story-zone' : 'nb-card story-card') + '">' + flowBuf.join('') + '</div>');
-      flowBuf = [];
-    };
-    blocks.forEach(blk => {
-      if (blk.type === 'enTitle') {
-        flushFlow();
-        out.push('<div class="nb-sec-title center">' + escCurHtml(blk.text) + '</div>');
-      } else if (blk.type === 'vnTitle') {
-        flushFlow();
-        out.push('<div class="story-vn-sub">' + escCurHtml(blk.text) + '</div>');
-      } else if (blk.type === 'conf') {
-        const ai = blk.text.indexOf('=>');
-        const fmt = ai > 1
-          ? ('<strong>' + escCurHtml(blk.text.slice(0, ai).replace(/\*\*/g, '').trim().toUpperCase()) + '</strong> ➔ ' + htmlInlineRichIpaSafeV710(blk.text.slice(ai + 2).trim()))
-          : htmlInlineRichIpaSafeV710(blk.text);
-        if (onGrid) {
-          flowBuf.push('<div class="conf-ruled">✓ ' + fmt + '</div>');
-        } else {
-          flushFlow();
-          out.push('<div class="conf-card">✓ ' + fmt + '</div>');
-        }
-      } else {
-        if (onGrid) {
-          flowBuf.push('<p class="story-p">' + htmlInlineRichIpaSafeV710(blk.text) + '</p>');
-        } else {
-          flushFlow();
-          out.push('<div class="nb-card story-card"><p class="story-p">' + htmlInlineRichIpaSafeV710(blk.text) + '</p></div>');
-        }
-      }
-    });
-    flushFlow();
-    return out.join('');
-  }
-
-  function renderPdfRichSectionHtmlV710(rawText, isMcq, treeMode, cfg) {
-    const onGrid = Boolean(cfg && cfg.onPaperGrid);
-    const ruledPaper = Boolean(cfg && cfg.ruledPaper);
-    const lines = String(rawText || '').split('\n');
-    const out = [];
-    let i = 0, inCode = false;
-    let textBuf = [];
-    let lastHeadingUpper = '';
-    const flushText = () => {
-      if (!textBuf.length) return;
-      out.push('<div class="' + (onGrid ? 'nb-ruled-zone qbank-zone' : 'nb-card qbank-card') + '">' + textBuf.join('') + '</div>');
-      textBuf = [];
-    };
-    while (i < lines.length) {
-      const rawL = lines[i], t = rawL.trim();
-      if (/^```/.test(t)) { inCode = !inCode; i++; continue; }
-      if (!t || /^---+$/.test(t)) { i++; continue; }
-      if (!inCode && s5IsMdTableRowV77(rawL)) {
-        flushText();
-        const tbl = [];
-        while (i < lines.length && s5IsMdTableRowV77(lines[i])) { tbl.push(lines[i]); i++; }
-        out.push(renderPdfTableHtmlV710(tbl, isMcq || tbl[0].toLowerCase().includes('| a | b | c | d |')));
-        continue;
-      }
-      if (inCode || /[├└│]/.test(rawL) || /^\|--/.test(t) || /^PHONETICS(?:\/PRONUNCIATION|\s+MASTER)/i.test(t)) {
-        flushText();
-        const treeLines = [];
-        while (i < lines.length && !/^```/.test(lines[i].trim()) && (inCode || /[├└│]/.test(lines[i]) || /^\|--/.test(lines[i].trim()) || /^PHONETICS(?:\/PRONUNCIATION|\s+MASTER)|^NGỮ PHÁP TRỌNG TÂM|^RULE\s*\d+/i.test(lines[i].trim()))) {
-          treeLines.push(lines[i]); i++;
-        }
-        const filteredTree = treeLines.filter((tl, ti) => !(ti === 0 && /^NGỮ PHÁP TRỌNG TÂM/.test(tl.trim().replace(/\*\*/g, '').toUpperCase()) && /^NGỮ PHÁP TRỌNG TÂM/.test(lastHeadingUpper)));
-        out.push(renderPdfTreeHtmlV710(filteredTree.join('\n'), treeMode || 'other', cfg));
-        continue;
-      }
-      if (/^#{1,4}\s+/.test(t) || /^PHÁT ÂM SELF-CHECK$/i.test(t) || /^NGỮ PHÁP TRỌNG TÂM\s*:/i.test(t)) {
-        const cleanH = t.replace(/^#{1,4}\s+/, '').replace(/\*\*/g, '').toUpperCase();
-        if (!(/^NGỮ PHÁP TRỌNG TÂM/.test(cleanH) && /^NGỮ PHÁP TRỌNG TÂM/.test(lastHeadingUpper))) {
-          flushText();
-          out.push('<div class="nb-sec-title">' + escCurHtml(cleanH) + '</div>');
-          lastHeadingUpper = cleanH;
-        }
-        i++; continue;
-      }
-      if (/^(?:\*{0,2})?(?:Phần\s*\d|Q\d+\s*[–-]\s*Q\d+)/i.test(t)) {
-        textBuf.push('<div class="q-subpart">' + escCurHtml(t.replace(/\*\*/g, '')) + '</div>');
-        i++; continue;
-      }
-      const isQNum = treeMode === 'grammar' && /^\d{1,2}\.\s+.+\([A-Z\s'-]{1,22}\)\.?$/.test(t);
-      if (isQNum) {
-        let ansHtml = '';
-        let peek = i + 1;
-        while (peek < lines.length && !lines[peek].trim()) peek++;
-        if (peek < lines.length && /^(?:->|→)/.test(lines[peek].trim())) {
-          ansHtml = '<div class="q-ans-line">' + htmlInlineRichIpaSafeV710(lines[peek].trim().replace(/^->/, '→')) + '</div>';
-          i = peek;
-        } else {
-          ansHtml = ruledPaper
-            ? '<div class="q-ans-line">→ &nbsp;</div>'
-            : '<div class="q-ans-line q-auto-write">→ <span class="q-dots"></span></div>';
-        }
-        textBuf.push('<div class="q-item-grp"><div class="q-line">' + htmlInlineRichIpaSafeV710(t) + '</div>' + ansHtml + '</div>');
-        i++; continue;
-      }
-      textBuf.push('<div class="q-line">' + htmlInlineRichIpaSafeV710(t) + '</div>');
-      i++;
-    }
-    flushText();
-    return out.join('');
-  }
-
-  async function exportNotebookPdfV710(mode) {
-    const myJobKey = stage5JobKey;
-    if (!myJobKey) return showToast('⚠️ Hãy chọn Job trước khi xuất Sổ Tay PDF!', 'warn');
-    const sess = getStage5Session(myJobKey);
-    const pData = sess.partsData || {};
-    const readyCnt = [1,2,3,4,5,6,7,8,9,10].filter(n => (pData[n] || '').trim().length > 30).length;
-    if (!readyCnt) return showToast('⚠️ Chưa có Part nào để xuất Sổ Tay PDF!', 'warn');
-
-    const cfg = getNotebookConfigV710();
-    const isStu = (mode !== 'teacher');
-    const imgs = await loadJobImagesFromIdbV78(myJobKey);
-    const hdrLeft = getHeaderLeftForJobV78(myJobKey);
-    const unitTitle20 = (document.getElementById('s5UnitTitleInput')?.value || getExactUnitPage1TitleV79(myJobKey)).trim().toUpperCase();
-    const isStd = cfg.pattern === 'standard';
-    const wantTransp = Boolean(cfg.transparentInk && !isStd);
-
-    const prepImgUrl = async (slotKey, rotLeft) => {
-      const it = imgs[slotKey];
-      if (!it?.dataUrl) return '';
-      const pr = await prepareDocxImageBytesV78(it.dataUrl, rotLeft, null, null, wantTransp);
-      return pr.previewDataUrl;
-    };
-
-    const [imgStory, imgWf, imgPrep, imgVoc, imgPhon, imgGram] = await Promise.all([
-      prepImgUrl('story', true), prepImgUrl('wf', true), prepImgUrl('prep', true),
-      prepImgUrl('vocab', true), prepImgUrl('phon', false), prepImgUrl('gram', true)
-    ]);
-
-    const storyClean = isStu ? sanitizeStudentPrintTextV78(10, pData[10]) : sanitizeTeacherPrintTextV78(10, pData[10]);
-    const phonClean  = isStu ? sanitizeStudentPrintTextV78(8, pData[8])   : sanitizeTeacherPrintTextV78(8, pData[8]);
-    const p9Clean    = isStu ? sanitizeStudentPrintTextV78(9, pData[9])   : sanitizeTeacherPrintTextV78(9, pData[9]);
-    const treeSrc    = isStu ? ensureStudentTreeHasSynAntV79(pData[4], pData[5], pData) : injectSynAntFromP123IntoTreeV791(pData[4] || pData[5] || '', pData);
-    const trees      = splitVocabTreesV78(treeSrc);
-    const gramClean  = isStu ? sanitizeStudentPrintTextV78(7, pData[7])   : sanitizeTeacherPrintTextV78(7, pData[7]);
-    const parts7     = gramClean ? splitGrammarTheoryAnd50QV78(gramClean) : { theory: '', qbank: '' };
-
-    const hdrBarHtml = '<div class="running-hdr"><span>' + escCurHtml(hdrLeft) + '</span><span>Website/ Youtube: BaiGiaiDenRoi.com</span></div>';
-    const sections = [];
-    const pushSec = (innerHtml, breakBefore, withHdr) => {
-      if (!innerHtml || !innerHtml.trim()) return;
-      const cls = 'nb-sec' + (breakBefore && sections.length ? ' page-break-before' : '');
-      sections.push('<section class="' + cls + '">' + (withHdr !== false ? hdrBarHtml : '') + innerHtml + '</section>');
-    };
-
-    pushSec(
-      '<div class="unit-title-20">' + escCurHtml(unitTitle20) + '</div>' +
-      '<div style="height:8px;"></div>' +
-      (imgStory ? '<div class="img-full-a4"><img src="' + imgStory + '"></div>' : ''),
-      false, true
-    );
-    if (storyClean) pushSec(renderPdfStoryHtmlV710(storyClean, cfg), Boolean(imgStory), true);
-    if (imgWf)      pushSec('<div class="img-full-a4 tall"><img src="' + imgWf + '"></div>', true, true);
-    if (imgPrep)    pushSec('<div class="img-full-a4 tall"><img src="' + imgPrep + '"></div>', true, true);
-    if (imgVoc)     pushSec('<div class="img-full-a4 tall"><img src="' + imgVoc + '"></div>', true, true);
-    if (imgPhon || phonClean || p9Clean) {
-      pushSec(
-        (imgPhon ? '<div class="img-half-a4"><img src="' + imgPhon + '"></div>' : '') +
-        (phonClean ? renderPdfRichSectionHtmlV710(phonClean, true, 'phonetics', cfg) : '') +
-        (p9Clean ? ('<div style="height:12px;"></div>' + renderPdfRichSectionHtmlV710(p9Clean, true, 'phonetics', cfg)) : ''),
-        true, true
-      );
-    }
-    if (trees.wf || trees.prep || trees.vocab) {
-      pushSec(
-        (trees.wf ? renderPdfTreeHtmlV710(trees.wf, 'wf', cfg) : '') +
-        (trees.prep ? renderPdfTreeHtmlV710(trees.prep, 'prep', cfg) : '') +
-        (trees.vocab ? renderPdfTreeHtmlV710(trees.vocab, 'vocab', cfg) : ''),
-        true, true
-      );
-    }
-    if (imgGram) pushSec('<div class="img-full-a4 tall"><img src="' + imgGram + '"></div>', true, true);
-    if (parts7.theory || parts7.qbank) {
-      pushSec(
-        (parts7.theory ? renderPdfRichSectionHtmlV710(parts7.theory, false, 'grammar', cfg) : '') +
-        (parts7.qbank ? ('<div style="height:12px;"></div>' + renderPdfRichSectionHtmlV710(parts7.qbank, false, 'grammar', cfg)) : '') +
-        (cfg.pattern === 'cornell_bw'
-          ? '<div class="nb-ruled-zone cornell-sum-box"><div class="q-subpart">✓ GHI CHÚ / TÓM TẮT CỦA HỌC SINH (CORNELL)</div><div class="q-line">&nbsp;</div><div class="q-line">&nbsp;</div><div class="q-line">&nbsp;</div></div>'
-          : ''),
-        true, true
-      );
-    }
-
-    const spiralSvgData = encodeURIComponent(
-      '<svg xmlns="http://www.w3.org/2000/svg" width="38" height="42" viewBox="0 0 38 42">' +
-        '<rect x="0" y="0" width="38" height="42" fill="#ffffff"/>' +
-        '<line x1="36.5" y1="0" x2="36.5" y2="42" stroke="#000000" stroke-width="1.6"/>' +
-        '<circle cx="24" cy="21" r="4.8" fill="#000000"/>' +
-        '<circle cx="24" cy="21" r="2.8" fill="#ffffff"/>' +
-        '<line x1="2" y1="18.6" x2="23" y2="18.6" stroke="#000000" stroke-width="2.5" stroke-linecap="round"/>' +
-        '<line x1="2" y1="23.4" x2="23" y2="23.4" stroke="#000000" stroke-width="2.5" stroke-linecap="round"/>' +
-      '</svg>'
-    );
-
-    const zoneBgMap = {
-      spiral_lined:  'background-color:transparent;background-image:repeating-linear-gradient(to bottom,transparent 0 23px,#94a3b8 23px 24px);background-size:100% 24px;background-position:0 0;',
-      cornell_bw:    'background-color:transparent;background-image:linear-gradient(90deg,transparent 0 10px,#475569 10px 11px,transparent 11px),repeating-linear-gradient(to bottom,transparent 0 23px,#94a3b8 23px 24px);background-size:100% 100%,100% 24px;background-position:0 0,0 0;padding-left:18px;',
-      vintage_lined: 'background-color:transparent;background-image:repeating-linear-gradient(to bottom,transparent 0 23px,#94a3b8 23px 24px);background-size:100% 24px;background-position:0 0;',
-      spiral_dot:    'background-color:transparent;background-image:radial-gradient(#64748b 1px,transparent 1px);background-size:24px 24px;background-position:0 22px;',
-      spiral_grid:   'background-color:transparent;background-image:linear-gradient(to right,#cbd5e1 0.8px,transparent 0.8px),linear-gradient(to bottom,#cbd5e1 0.8px,transparent 0.8px);background-size:24px 24px;background-position:0 23px;'
-    };
-    const imgPaperBgMap = {
-      standard:      'background:#ffffff;',
-      manga_cards:   'background:#ffffff;',
-      spiral_lined:  'background-color:#ffffff;background-image:repeating-linear-gradient(to bottom,transparent 0 23px,#cbd5e1 23px 24px);background-size:100% 24px;',
-      cornell_bw:    'background-color:#ffffff;background-image:repeating-linear-gradient(to bottom,transparent 0 23px,#cbd5e1 23px 24px);background-size:100% 24px;',
-      vintage_lined: 'background-color:#ffffff;background-image:repeating-linear-gradient(to bottom,transparent 0 23px,#cbd5e1 23px 24px);background-size:100% 24px;',
-      spiral_dot:    'background-color:#ffffff;background-image:radial-gradient(#94a3b8 1px,transparent 1px);background-size:24px 24px;',
-      spiral_grid:   'background-color:#ffffff;background-image:linear-gradient(to right,#e2e8f0 0.8px,transparent 0.8px),linear-gradient(to bottom,#e2e8f0 0.8px,transparent 0.8px);background-size:24px 24px;'
-    };
-
-    const pageLeftMm = cfg.hasSpiral ? '5mm' : '8mm';
-    const bodyPadLeftMm = cfg.hasSpiral ? '14mm' : '0mm';
-    const fileBaseName = '[' + myJobKey + ']_' + (isStu ? 'SO_TAY_HOC_SINH' : 'SO_TAY_GIAO_VIEN');
-
-    const fullHtml = '<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8">' +
-      '<title>' + escCurHtml(fileBaseName) + '</title>' +
-      '<link href="https://fonts.googleapis.com/css2?family=Mali:ital,wght@0,500;0,700;1,500&family=Patrick+Hand&display=swap" rel="stylesheet">' +
-      '<style>' +
-        '@page { size: A4 portrait; margin: 11mm 8mm 11mm ' + pageLeftMm + '; @bottom-center { content: counter(page); font-family: Arial, sans-serif; font-size: 9.5pt; font-weight: 700; color: #000000; } }' +
-        '* { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }' +
-        'body { margin: 0; padding: 0; background: #cbd5e1; font-family: ' + cfg.cssFont + '; font-size: ' + cfg.pdfSizePx + 'px; color: #000000; }' +
-        '.print-toolbar { position: sticky; top: 0; z-index: 999; background: #0f172a; color: #fff; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-family: Arial, sans-serif; font-size: 12.5px; border-bottom: 2px solid #000; }' +
-        '.print-toolbar button { background: #ffffff; color: #000; border: 2px solid #000; padding: 6px 13px; border-radius: 8px; font-weight: 900; cursor: pointer; font-size: 12px; }' +
-        '.print-toolbar button.primary { background: #facc15; }' +
-        '.print-toolbar button.dl-btn { background: #38bdf8; }' +
-        '.print-tip { font-size: 11px; color: #fde047; margin-top: 2px; }' +
-        '.a4-paper { width: 210mm; min-height: 297mm; margin: 14px auto 30px; position: relative; background: #ffffff; box-shadow: 0 10px 30px rgba(15,23,42,0.28); border: 1.5px solid #000; padding: 9mm 8mm 12mm ' + (cfg.hasSpiral ? '15mm' : '9mm') + '; }' +
-        '.spiral-strip { position: absolute; top: 0; left: 0; bottom: 0; width: 10mm; background: url("data:image/svg+xml,' + spiralSvgData + '") repeat-y left top; background-size: 9.8mm auto; z-index: 20; pointer-events: none; display: ' + (cfg.hasSpiral ? 'block' : 'none') + '; }' +
-        '.vintage-frame { position: absolute; inset: 3mm; border: 1.6px solid #000; outline: 0.6px solid #000; outline-offset: -3px; pointer-events: none; z-index: 15; display: ' + (cfg.pattern === 'vintage_lined' ? 'block' : 'none') + '; }' +
-        '.sheet-body { position: relative; z-index: 10; }' +
-        '.nb-sec { width: 100%; }' +
-        '.page-break-before { page-break-before: always; break-before: page; }' +
-        '.running-hdr { display: flex; justify-content: space-between; align-items: baseline; font-family: ' + cfg.cssFont + '; font-size: 10.5pt; font-weight: 700; border-bottom: 1.8px solid #000; padding: 0 2px 2px; margin-bottom: 6px; background: #ffffff; }' +
-        '.unit-title-20 { text-align: center; font-size: 19pt; font-weight: 900; letter-spacing: 0.3px; padding: 4px 12px; ' +
-          (isStd ? 'color:#000;' : 'background:#000;color:#fff;border-radius:8px;') + ' }' +
-        '.nb-sec-title { font-size: 14pt; font-weight: 900; line-height: 24px; margin: 12px 0 0; padding: 2px 10px; page-break-after: avoid; break-after: avoid; ' +
-          ((cfg.pattern === 'spiral_lined' || cfg.pattern === 'manga_cards' || cfg.pattern === 'cornell_bw')
-            ? 'background:#000;color:#fff;border-radius:6px;display:block;'
-            : 'color:#000;border-bottom:2px solid #000;padding-left:0;') + ' }' +
-        '.nb-sec-title.center { text-align: center; }' +
-        '.nb-subhead { font-size: 11.5pt; font-weight: 900; line-height: 24px; margin: 6px 0 0; color: #000; border-bottom: 1.5px solid #000; display: inline-block; page-break-after: avoid; break-after: avoid; }' +
-        '.nb-pill-grp { display: inline-block; font-size: 10.5pt; font-weight: 900; line-height: 20px; padding: 0 10px; margin: 10px 0 2px; border: 1.6px solid #000; border-radius: 99px; background: #fff; color: #000; page-break-after: avoid; break-after: avoid; }' +
-        '.story-vn-sub { text-align: center; font-size: 11.5pt; font-weight: 700; font-style: italic; line-height: 24px; margin: 0 0 6px; }' +
-        '.nb-ruled-zone { ' + (zoneBgMap[cfg.pattern] || '') + ' line-height: 24px !important; padding-top: 0 !important; padding-bottom: 0 !important; margin: 0 0 6px 0; }' +
-        '.nb-ruled-zone strong, .nb-ruled-zone u, .nb-ruled-zone span { line-height: 1; vertical-align: baseline; }' +
-        '.nb-ruled-zone .story-p { margin: 0 0 24px 0 !important; padding: 0 !important; text-align: justify; line-height: 24px !important; }' +
-        '.nb-ruled-zone .conf-ruled { margin: 0 0 24px 0 !important; padding: 0 0 0 9px !important; border: none !important; border-left: 3.5px solid #000 !important; font-style: italic; text-align: justify; line-height: 24px !important; page-break-inside: avoid; break-inside: avoid; }' +
-        '.nb-ruled-zone .tree-item-grp { margin: 0 !important; padding: 0 !important; page-break-inside: avoid; break-inside: avoid; }' +
-        '.nb-ruled-zone .tree-ln { margin: 0 !important; padding: 0 !important; line-height: 24px !important; white-space: pre-wrap; word-break: break-word; }' +
-        '.nb-ruled-zone .tree-root, .nb-ruled-zone .tree-gram-hdr { font-weight: 900; font-size: 11pt; margin: 0 !important; line-height: 24px !important; }' +
-        '.nb-ruled-zone .q-subpart { font-weight: 900; font-size: 11.5pt; margin: 0 !important; padding: 0 !important; line-height: 24px !important; border: none !important; text-decoration: underline; page-break-after: avoid; break-after: avoid; }' +
-        '.nb-ruled-zone .q-item-grp { margin: 0 !important; padding: 0 !important; page-break-inside: avoid; break-inside: avoid; }' +
-        '.nb-ruled-zone .q-line, .nb-ruled-zone .q-ans-line { margin: 0 !important; padding: 0 !important; line-height: 24px !important; }' +
-        '.nb-card { background: #ffffff; ' +
-          (isStd ? 'padding: 2px 0; margin-bottom: 5px;' : 'border: 1.8px solid #000; border-radius: 10px; padding: 8px 11px; margin-bottom: 7px; box-shadow: 3px 3px 0 #000;') + ' }' +
-        '.story-p { margin: 0; text-align: justify; line-height: 1.48; }' +
-        '.conf-card { margin: 5px 0 7px 0; padding: 6px 10px; border: 1.6px solid #000; border-left: 5px solid #000; border-radius: 9px; background: #ffffff; font-style: italic; text-align: justify; line-height: 1.4; box-shadow: ' + (cfg.pattern === 'manga_cards' ? '3px 3px 0 #000' : 'none') + '; page-break-inside: avoid; break-inside: avoid; }' +
-        '.tree-card, .tree-zone { font-size: ' + (cfg.fontKey === 'patrick' ? '13.5px' : '12.5px') + '; }' +
-        '.tree-item-grp { page-break-inside: avoid; break-inside: avoid; margin-bottom: 2px; }' +
-        '.tree-ln { line-height: 1.36; margin: 0; white-space: pre-wrap; word-break: break-word; }' +
-        '.tree-root { font-weight: 900; font-size: 11pt; margin-top: 4px; }' +
-        '.tree-gram-hdr { font-weight: 900; font-size: 11pt; margin-top: 5px; }' +
-        '.tree-glyph { font-family: Consolas, monospace; color: #000; }' +
-        '.q-subpart { font-weight: 900; font-size: 11.5pt; margin: 7px 0 4px; padding-bottom: 2px; border-bottom: 1.5px solid #000; page-break-after: avoid; break-after: avoid; }' +
-        '.q-item-grp { page-break-inside: avoid; break-inside: avoid; margin-bottom: 5px; }' +
-        '.q-line { line-height: 1.4; margin: 0; }' +
-        '.q-ans-line { line-height: 1.45; margin-top: 1px; color: #000; display: flex; align-items: baseline; gap: 4px; }' +
-        '.q-auto-write .q-dots { flex: 1; border-bottom: 1.2px dotted #334155; height: 14px; display: inline-block; }' +
-        '.ipa-safe, .ipa-pill { font-family: Arial, "Segoe UI", sans-serif !important; font-size: 0.88em; white-space: nowrap; }' +
-        '.nb-table-wrap { background: #fff; border: 2px solid #000; border-radius: 8px; overflow: hidden; margin: 6px 0; ' + (cfg.pattern === 'manga_cards' ? 'box-shadow: 3px 3px 0 #000;' : '') + ' }' +
-        '.nb-tbl { width: 100%; border-collapse: collapse; font-size: 10.5pt; background: #fff; table-layout: fixed; }' +
-        '.nb-tbl thead { display: table-header-group; }' +
-        '.nb-tbl tr { page-break-inside: avoid; break-inside: avoid; }' +
-        '.nb-tbl th { background: #000; color: #fff; font-weight: 900; padding: 4.5px 5px; border: 1px solid #000; text-align: left; }' +
-        '.nb-tbl td { padding: 3px 5px; border: 1px solid #64748b; background: #fff; color: #000; word-break: break-word; }' +
-        '.nb-tbl th.q-col, .nb-tbl td.q-col { font-weight: 900; text-align: center; width: 38px; }' +
-        '.nb-tbl.nb-mcq { font-family: Arial, sans-serif; font-size: 10pt; }' +
-        '.img-full-a4, .img-half-a4 { text-align: center; padding: 2px; border-radius: 6px; ' + (wantTransp ? (imgPaperBgMap[cfg.pattern] || 'background:#fff;') : 'background:#fff;') + ' }' +
-        '.img-full-a4 img { max-width: 100%; max-height: 214mm; object-fit: contain; display: block; margin: 0 auto; }' +
-        '.img-full-a4.tall img { max-height: 238mm; }' +
-        '.img-half-a4 { margin-bottom: 6px; }' +
-        '.img-half-a4 img { max-width: 100%; max-height: 112mm; object-fit: contain; display: block; margin: 0 auto; }' +
-        '@media print {' +
-          'html, body { margin: 0 !important; padding: 0 !important; background: #ffffff !important; }' +
-          '.print-toolbar { display: none !important; }' +
-          '.a4-paper { width: 100% !important; min-height: auto !important; margin: 0 !important; padding: 0 !important; box-shadow: none !important; border: none !important; background: #ffffff !important; }' +
-          '.sheet-body { padding-left: ' + bodyPadLeftMm + ' !important; }' +
-          '.spiral-strip { position: fixed !important; left: 0 !important; top: 0 !important; bottom: 0 !important; width: 10mm !important; }' +
-          '.vintage-frame { position: fixed !important; inset: 0 !important; }' +
-        '}' +
-      '</style></head><body>' +
-      '<div class="print-toolbar">' +
-        '<div>' +
-          '<div>📓 <strong>SỔ TAY B&amp;W (' + escCurHtml(cfg.patternName) + ' • ' + escCurHtml(cfg.docxFont) + (wantTransp ? ' • Mực trong suốt' : '') + ')</strong> — ' + escCurHtml(myJobKey) + ' (' + (isStu ? 'Bản Học Sinh' : 'Bản Giáo Viên') + ')</div>' +
-          '<div class="print-tip">💡 Khi Lưu PDF: Chọn Khổ giấy <b>A4</b> • Bỏ tích <b>Đầu trang &amp; chân trang</b> • Tích <b>Đồ họa nền (Background graphics)</b></div>' +
-        '</div>' +
-        '<div style="display:flex;gap:8px;align-items:center;">' +
-          '<button type="button" class="primary" id="btnTriggerPrint">🖨️ IN / LƯU PDF A4 NGAY (Ctrl+P)</button>' +
-          '<button type="button" class="dl-btn" id="btnDownloadHtml">⬇️ Tải File Mở In</button>' +
-          '<button type="button" onclick="window.close()">✖ Đóng</button>' +
-        '</div>' +
-      '</div>' +
-      '<div class="a4-paper">' +
-        '<div class="spiral-strip"></div>' +
-        '<div class="vintage-frame"></div>' +
-        '<div class="sheet-body">' +
-          sections.join('\n') +
-        '</div>' +
-      '</div>' +
-      '<script>' +
-        'document.getElementById("btnTriggerPrint").addEventListener("click", function() { window.focus(); window.print(); });' +
-        'document.getElementById("btnDownloadHtml").addEventListener("click", function() {' +
-          'var b = new Blob(["<!DOCTYPE html>" + document.documentElement.outerHTML], { type: "text/html;charset=utf-8" });' +
-          'var u = URL.createObjectURL(b); var a = document.createElement("a"); a.href = u; a.download = ' + JSON.stringify(fileBaseName + '.html') + ';' +
-          'document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); }, 5000);' +
-        '});' +
-      '<\/script>' +
-      '</body></html>';
-
-    const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
-    const blobUrl = URL.createObjectURL(blob);
-    const win = window.open(blobUrl, '_blank');
-    if (!win) {
-      triggerLocalDownloadV78(blob, fileBaseName + '.html');
-      return showToast('📄 Trình duyệt chặn popup — đã tải file Sổ Tay về máy, mở lên bấm Ctrl+P để Lưu PDF!', 'warn');
-    }
-    setTimeout(() => URL.revokeObjectURL(blobUrl), 1800000);
-    showToast('📓 Đã mở Sổ Tay Viết Trực Tiếp (' + cfg.patternName + ') — bấm nút vàng 🖨️ IN / LƯU PDF A4 NGAY!', 'success');
   }
   // =========================================================================================
   // 17. V7.8.0 PHASE 4 — KẾT NỐI 1-CLICK GOOGLE SHEET TraBaiVOCAB_Bank THEO TỪNG KHỐI LỚP

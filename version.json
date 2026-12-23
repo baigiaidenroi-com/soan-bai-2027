@@ -1,10 +1,12 @@
 {
-    "version":  "7.8.3",
+    "version":  "7.9.0",
     "autoReloadWhenIdle":  true,
-    "note":  "V7.8.3 HOTFIX (CHỈ CẦN ĐẨY WEB — KHÔNG CẦN ĐỤNG Code.gs!): Sửa dứt điểm lỗi thiếu dấu \\ trước \u0027both\u0027 trong chuỗi JS ở nút Thử Xuất Lại (nguyên nhân khiến bản V7.8.2 đứng xoay màn hình khởi động)",
+    "note":  "V7.9.0 MASTER POLISH (Cập nhật Web + Code.gs): Triệt tiêu 100% trang trắng khi xuất Word + Xoay ngược toàn bộ 5 ảnh Full A4 về bên TRÁI (-90°) + Tiêu đề Trang 1 chính xác 20pt + Cỡ chữ chuẩn 11pt (văn bản) / 15pt (tiêu đề mục) / 10pt (ASCII tree) + Nhánh cây đẹp ├─── đủ S:/A: ở cả 3 cây \u0026 ví dụ 8–10 từ đủ S+V + Grammar in HOA ĐẬM tiêu đề nhánh (11pt) \u0026 công thức + Sửa dứt điểm Story Comic 4×3 (0% tiếng Việt, bóng thoại gọn như mẫu cũ, chia thì khi có chủ ngữ) + Luật Confusing Words 4 nhóm thật sự + Icon Favicon riêng trên tab trình duyệt",
     "changelog":  [
-                      "🔧 SỬA DỨT ĐIỂM LỖI ĐỨNG XOAY MÀN HÌNH KHỞI ĐỘNG (V7.8.2): Vá dấu nháy đơn chưa thoát trong nút \u0027Xuất Word 2s\u0027 khiến trình duyệt báo SyntaxError. Bản Code.gs V7.8.2 bạn vừa triển khai (Phiên bản 16) ĐÃ CHUẨN 100% — chỉ cần đẩy Web lên GitHub/Vercel là chạy mượt ngay!"
+                      "📄 TRIỆT TIÊU 100% TRANG TRẮNG \u0026 XOAY ẢNH VỀ BÊN TRÁI (↺-90°): Chuyển sang pageBreakBefore trên đoạn thật + căn kích thước 9.18M/8.5M EMU vừa khít A4 Dọc (hết hoàn toàn trang trắng ở LibreOffice \u0026 MS Word), xoay toàn bộ 5 ảnh Full A4 ngược chiều sang TRÁI (-90°), thêm Tiêu đề Trang 1 chính xác cỡ 20pt (tự tra 48 Unit Global Success 6–9 \u0026 sửa tay được).",
+                      "🔤 CHUẨN HÓA CỠ CHỮ \u0026 CÂY ASCII ├─── ĐỦ S:/A: Ở CẢ 3 CÂY: Toàn văn bản 11pt, tiêu đề WORD FORM/PREP/VOCAB/LÝ THUYẾT/STORY 15pt, cây ASCII 10pt với nhánh dài đẹp ├─── / └─── , Root IN HOA ĐẬM 11pt, từ phát sinh IN HOA 10pt, tự phục hồi dòng Đồng nghĩa/Trái nghĩa (S:/A:) cho cả bản HS, ví dụ 8–10 từ đầy đủ S+V logic; LÝ THUYẾT TRỌNG TÂM tự in HOA ĐẬM tiêu đề nhánh (11pt) và in HOA ĐẬM toàn bộ công thức.",
+                      "🎨 SỬA DỨT ĐIỂM COMIC 4×3 (0% TIẾNG VIỆT) \u0026 CONFUSING WORDS CHUẨN SƯ PHẠM: Chặn tuyệt đối tiếng Việt/Chủ đề lọt vào danh sách từ khóa ảnh; giữ nguyên bố cục 4 cột × 3 hàng + bóng thoại ngắn gọn như mẫu cũ (chỉ chia thì/động từ khi có chủ ngữ); khóa luật Confusing Words 4 nhóm thật sự (Vế A từ đoạn trên vs Vế B từ dễ nhầm thật trong đề thi — hết ghép bừa!) + thêm Icon Favicon riêng cho tab web."
                   ],
-    "buildId":  "20261223_112055",
-    "updatedAtVN":  "23/12/2026 11:20:55"
+    "buildId":  "20261223_120955",
+    "updatedAtVN":  "23/12/2026 12:09:55"
 }

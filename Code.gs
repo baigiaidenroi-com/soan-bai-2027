@@ -1,5 +1,5 @@
 // =========================================================================================
-// ELT STUDIO 2027 V7.20.0 MASTER STUDIO — Code.gs (100% ZERO-NLM • PHASE 3 OOXML DOCX + PHASE 4 SHEETS)
+// ELT STUDIO 2027 V7.21.0 MASTER PRO — Code.gs (100% ZERO-NLM • PHASE 3 OOXML DOCX + PHASE 4 SHEETS)
 // - GĐ1: 3-Tier Storage (Cache / Properties<1KB / Drive+Sheets) + Auto-Discovery AI Key Hub
 // - GĐ2: Nạp 7 Nguồn + Hybrid OCR 3 Tầng + Checkpoint từng mẻ + Auto-Load Cumulative Memory
 // - GĐ3: Bóc 3 Danh Sách Trực Tiếp bằng Dàn API Keys (100% Zero-NLM, đã xóa sạch Lease-Lock)
@@ -8,7 +8,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "7.20.0",
+  VERSION: "7.21.0",
   DEFAULT_ROOT_FOLDER_ID: "1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
@@ -3565,7 +3565,13 @@ function sanitizeStage5TextG2_(partNum, rawText) {
   }
   if (partNum === 4 || partNum === 5) {
     t = t.replace(/\s*\|\s*A\s*:\s*(?:—|–|-|none|n\/a|không có)?\s*(?=\n|$)/gi, "");
-    t = t.replace(/=>\s*-{4,}/g, "=> _________");
+    t = t.replace(/=>\s*(?:-{4,}|_{3,}|\.{4,})/g, "=> _________");
+    t = t.split("\n").map(function(ln) {
+      if (/=>\s*_{3,}\s*(?:→|->)\s*/.test(ln)) {
+        return ln.replace(/\s*=>\s*_{3,}\s*(?:→|->)\s*/, " → ").replace(/\s*$/, " => _________");
+      }
+      return ln;
+    }).join("\n");
     // V7.9: Chuẩn hóa nhánh đẹp cân đối ├── / └── (chuẩn 2 gạch đẹp mắt) + bỏ trục ngoài trước [CHỦ ĐỀ ...] & [IN]/[TO]... + IN HOA từ phát sinh!
     t = t.split("\n").map(function(ln) {
       var s = ln.replace(/├(?:─*)\s+/g, "├── ").replace(/└(?:─*)\s+/g, "└── ");
@@ -4097,13 +4103,16 @@ function buildPart7ImagePromptSub_(ctx, part7Body) {
     "   - **(A) TOP-LEFT (~24% height) — Black Ribbon `CORE FORMULAS`:** Giant extra-bold concise formulas & top verbs + tiny corner thumbs-up student icon.\n" +
     "   - **(B) TOP-RIGHT (~24% height) — Black Ribbon `NATURAL EXPRESSIONS`:** Giant bold pure-English fixed frames + tiny corner cheering student icon.\n" +
     "   - **(C) MIDDLE FULL-WIDTH (~24% height) — Black Ribbon `CONFUSIONS`:** 3 wide crisp columns of distinct A↔B confusion pairs + tiny corner thinking student icon.\n" +
-    "   - **(D) BOTTOM FULL-WIDTH SPIRAL-NOTEBOOK PANEL (~42% height — SPLIT INTO 2 CLEARLY SEPARATED HORIZONTAL BANDS SO ANSWERS ARE GENUINELY UPSIDE-DOWN 180°!):**\n" +
-    "     * **BAND D1 — UPRIGHT `PRACTICE (1–15)` (UPPER 62% OF SPIRAL PANEL):** Pure-black notebook spiral rings along top edge, giant centered header **`PRACTICE`**, divided left-to-right into **3 wide columns (`1–5 | 6–10 | 11–15`)** printing **ONLY the 15 UPRIGHT QUESTIONS** in bold legible text with the grammar pivot in ALL-CAPS (e.g., `1. IT IS FUN TO PLAY soccer.`, `2. She SPENT 3 HOURS cleaning.`, `3. I PREFER books TO movies.`). ZERO answers mixed into Band D1!\n" +
-    "     * **HORIZONTAL DASHED FLIP DIVIDER:** A crisp full-width dashed horizontal line (`- - - - -`) with a small centered label & rotation arrow: `↻ FLIP PAGE 180° UPSIDE-DOWN TO READ ANSWER KEY`.\n" +
-    "     * **BAND D2 — PHYSICALLY INVERTED 180° UPSIDE-DOWN ANSWER KEY BOX (LOWER 38% OF SPIRAL PANEL — CRITICAL ORIENTATION LOCK!):**\n" +
-    "       - The **ENTIRE Band D2 text block MUST BE PHYSICALLY ROTATED 180 DEGREES UPSIDE-DOWN** (exactly like the upside-down answer strip at the bottom of a printed puzzle/riddle page): **every single letter in Band D2 is upside-down (head-down, baseline at the top, reading right-to-left when viewed normally)** so a student's eyes CANNOT read it right-side up — they MUST physically turn the printed paper 180 degrees upside-down to check answers!\n" +
-    "       - Inside this 180°-rotated upside-down box, print all 15 concise answers across 3 aligned columns (`1. → PLAYING soccer IS FUN.` through `15. → ...`) in clean regular non-bold font with transformed keywords in ALL-CAPS.\n" +
-    "       - **NEGATIVE ORIENTATION CONSTRAINT:** STRICTLY FORBIDDEN to render Band D2 right-side up! Verify Band D1 questions are 0° UPRIGHT and Band D2 answers are 180° UPSIDE-DOWN.\n" +
+    "   - **(D) BOTTOM FULL-WIDTH SPIRAL-NOTEBOOK PANEL (~42% height — SPLIT INTO 2 CLEARLY SEPARATED HORIZONTAL BANDS BY ONE PLAIN HORIZONTAL LINE ONLY!):**\n" +
+    "     * **BAND D1 — UPRIGHT `PRACTICE (1–15)` (UPPER 62% OF SPIRAL PANEL):** Pure-black notebook spiral rings along top edge, giant centered header **`PRACTICE`**, divided left-to-right into **3 wide columns (`1–5 | 6–10 | 11–15`)** printing **ONLY the 15 UPRIGHT QUESTIONS** in bold legible text with the grammar pivot in ALL-CAPS + target `(KEYWORD)` at the end. ZERO answers mixed into Band D1!\n" +
+    "       - **MANDATORY DIVERSITY & GRAMMAR PERFECTION LOCK FOR ALL 15 ITEMS:**\n" +
+    "         1) **FULL TOPIC COVERAGE:** The 15 items MUST span **100% DIVERSE grammar patterns & sub-topics** from ALL 5 branches of the Grammar ASCII Tree (every major rule in `CORE FORMULAS`, `USES/FUNCTIONS`, `TRANSFORMATION MATRIX`, `EXAM TRAPS & CONFUSIONS`, and `NATURAL EXPRESSIONS` represented — NEVER repeat the same structure!).\n" +
+    "         2) **COMPLETE S + V + PROPER TENSE & ARTICLES (ZERO FRAGMENTS!):** EVERY SINGLE ONE of the 15 questions and 15 answers MUST be a **100% grammatically complete, natural, meaningful English sentence** with explicit Subject + properly conjugated Verb + correct articles (`a/an/the/my`)! STRICTLY FORBIDDEN: subjectless fragments (`✗ LOOK FORWARD TO SEEING you.`), missing articles (`✗ Boy PROMISED TO FINISH work.`, `✗ TEACHER ALLOWED US TO LEAVE.`), or nonsensical sentences!\n" +
+    "     * **PLAIN THIN HORIZONTAL DIVIDER LINE ONLY:** Draw **ONLY ONE clean thin plain horizontal black line** separating Band D1 from Band D2 (**STRICTLY ZERO TEXT, ZERO ARROWS, ZERO `FLIP PAGE` LABEL ON THIS LINE!**).\n" +
+    "     * **BAND D2 — PHYSICALLY INVERTED 180° UPSIDE-DOWN ANSWER KEY (LOWER 38% OF SPIRAL PANEL — 2 SIZES SMALLER & REGULAR NON-BOLD!):**\n" +
+    "       - The **ENTIRE Band D2 text block MUST BE PHYSICALLY ROTATED 180 DEGREES UPSIDE-DOWN** (every letter head-down, baseline at top, reading right-to-left when viewed normally) so students cannot read it right-side up.\n" +
+    "       - **TYPOGRAPHY LOCK FOR BAND D2:** Print all 15 complete answers (`1. → ...` to `15. → ...`) across 3 aligned columns in **REGULAR THIN/LIGHT NON-BOLD FONT** (NEVER bold!), sized **EXACTLY 2 FONT SIZES SMALLER (~75% height)** than the Band D1 Practice questions, with crisp open letter-spacing and 100% accurate English spelling.\n" +
+    "       - **NEGATIVE CONSTRAINTS:** ZERO `FLIP PAGE` text anywhere; ZERO bold text in Band D2; ZERO upright text in Band D2; ZERO missing subjects or articles in any item.\n" +
     "NO intro/outro chatter. Start directly with exact heading:\n### IV. ONE FINAL GRAMMAR MINDMAP IMAGE PROMPT\n\n" +
     "=== LOCKED PART 7 GRAMMAR CONTENT ===\n" + String(part7Body || "").slice(0, 18000);
 }
@@ -4267,8 +4276,8 @@ function buildStage5SuperPrompt_(partNum, ctx) {
     return globalRule +
       "NHIỆM VỤ: Xuất **PART 5 — MINDMAP TREE: BẢN HỌC SINH** ánh xạ 100% từ PART 4 bên dưới — **GIỮ Y HỆT NHÁNH `├── ` / `└── `, TỪ GỐC IN HOA ĐẬM, TỪ PHÁT SINH & VOCAB IN HOA 100%, VÀ BẮT BUỘC GIỮ NGUYÊN 100% DÒNG ĐỒNG NGHĨA / TRÁI NGHĨA (`└── S: ... | A: ...`) Ở CẢ 3 CÂY (TUYỆT ĐỐI KHÔNG XÓA DÒNG S:/A:!)**:\n" +
       wfHsRule +
-      "- `II. PREPOSITIONS`: **ZERO TIẾNG VIỆT**. Nhóm `**[IN]**`... sát lề trái, thay nghĩa VN bằng `=> _________` ở cuối dòng L1, **GIỮ NGUYÊN 100% dòng `└── S: ... | A: ...` bên dưới**.\n" +
-      "- `III. VOCABULARY`: **ZERO TIẾNG VIỆT**. Tiêu đề `**[THEME 1: ENGLISH TITLE]** (100% PURE ENGLISH, NEVER Vietnamese)` sát lề trái, cụm từ khóa **VIẾT IN HOA 100%**, thay nghĩa VN bằng `=> _________` ở cuối dòng L1, **GIỮ NGUYÊN 100% dòng `└── S: ... | A: ...` bên dưới**.\n" +
+      "- `II. PREPOSITIONS`: **ZERO TIẾNG VIỆT**. Nhóm `**[IN]**`... sát lề trái. **LUẬT CỨNG VỊ TRÍ Ô TRỐNG:** PHẢI đặt `=> _________` ở **CUỐI DÒNG (SAU CÂU VÍ DỤ)** theo ĐÚNG mẫu `├── BE close TO → My house is very close TO the big park. => _________` (**CẤM TUYỆT ĐỐI** đặt `=> _________` trước câu ví dụ kiểu `✗ ├── BE close TO => _________ → My house...`!). **GIỮ NGUYÊN 100% dòng `└── S: ... | A: ...` bên dưới**.\n" +
+      "- `III. VOCABULARY`: **ZERO TIẾNG VIỆT**. Tiêu đề `**[THEME 1: ENGLISH TITLE]**` (100% PURE ENGLISH) sát lề trái, cụm từ khóa **VIẾT IN HOA 100%**. **LUẬT CỨNG VỊ TRÍ Ô TRỐNG:** PHẢI đặt `=> _________` ở **CUỐI DÒNG (SAU CÂU VÍ DỤ)** (`├── EXTENDED FAMILY → My cousin lives in a warm EXTENDED FAMILY. => _________`). **GIỮ NGUYÊN 100% dòng `└── S: ... | A: ...` bên dưới**.\n" +
       "- MỌI ví dụ **8–12 từ đủ S + V tự nhiên, logic**. KHÔNG dùng `--------`, KHÔNG hiện `A: —`. Đặt trong khối ```text.\n\n" +
       "=== NGUỒN PART 4 / PARTS 1–3 ===\n" + (ctx.part4Text || ctx.p123Combined);
   }

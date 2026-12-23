@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bellota+Text:ital,wght@0,400;0,700;1,400&family=Itim&family=Mali:ital,wght@0,500;0,700;1,500&family=Playpen+Sans:wght@400;700&family=Quicksand:wght@500;700&family=Shantell+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <title>ELT Studio 2027 V7.20.0 MASTER STUDIO — Zero-NLM, Xuất Word OOXML 2s, Khay 6 Ảnh Xoay 90° &amp; Đẩy 1-Click Sheets</title>
+  <title>ELT Studio 2027 V7.21.0 MASTER PRO — Zero-NLM, Xuất Word OOXML 2s, Khay 6 Ảnh Xoay 90° &amp; Đẩy 1-Click Sheets</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -1012,7 +1012,24 @@
       align-items: center;
       gap: 6px;
     }
-    </style></head>
+    
+  @keyframes s5FreshGlow {
+    0%, 100% { box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.45), 0 3px 10px rgba(245, 158, 11, 0.28); }
+    50% { box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.78), 0 4px 16px rgba(234, 179, 8, 0.45); }
+  }
+  .s5-tab-fresh {
+    animation: s5FreshGlow 2.4s ease-in-out infinite;
+  }
+  .s5-log-fresh {
+    background: linear-gradient(90deg, rgba(250, 204, 21, 0.24), rgba(16, 185, 129, 0.14));
+    border-left: 4px solid #facc15;
+    padding: 3px 7px;
+    margin: 2px 0 4px 0;
+    border-radius: 5px;
+    color: #fef08a !important;
+    font-weight: 800;
+  }
+</style></head>
 <body>
 <div id="eltBootOverlay">
   <div class="elt-boot-card">
@@ -1020,7 +1037,7 @@
       <div style="display:flex;align-items:center;gap:10px;">
         <div class="elt-boot-spinner" id="eltBootSpinner"></div>
         <div>
-          <div style="font-size:15px;font-weight:900;color:#0f172a;">🚀 ELT STUDIO 2027 <span style="color:#2563eb;">V7.20.0</span></div>
+          <div style="font-size:15px;font-weight:900;color:#0f172a;">🚀 ELT STUDIO 2027 <span style="color:#2563eb;">V7.21.0</span></div>
           <div id="eltBootHeadline" style="font-size:12.5px;font-weight:700;color:#2563eb;">Đang nạp dữ liệu &amp; đồng bộ Google Drive...</div>
         </div>
       </div>
@@ -1050,7 +1067,7 @@
     <div class="row-between" style="gap:6px;">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <strong style="font-size:15.5px;color:#38bdf8;">🚀 ELT STUDIO 2027</strong>
-        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm xem có gì mới & kiểm tra cập nhật">V7.20.0</span>
+        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm xem có gì mới & kiểm tra cập nhật">V7.21.0</span>
         <span id="stickyActiveJobBadge" style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:800;">Sẵn sàng</span>
         <span id="stickyLiveMsg" style="font-size:11.5px;color:#cbd5e1;max-width:460px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Drive 2027 • OCR 99.5% • Full-Corpus Radar 25/50/20</span>
       </div>
@@ -1127,7 +1144,7 @@
       <div class="settings-modal-hdr">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <strong style="font-size:15px;color:#38bdf8;">⚙️ TRUNG TÂM CÀI ĐẶT &amp; KỸ THUẬT — ELT STUDIO 2027</strong>
-          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V7.20.0 MASTER • 50Q Công Thức Ngược 180° • 2 Level Gom Nhóm • Self-Check In Đậm • Ví Dụ 8-12t • Theme EN</span>
+          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V7.21.0 PRO • Highlight Update Tab+Log • Tải Đủ 2 File HS+GV • Bản GV Full Key Ngay Dưới Đề • Blank Cuối Dòng</span>
         </div>
         <button type="button" class="btn btn-danger btn-sm" onclick="closeSettingsModal()">✖ Đóng (ESC)</button>
       </div>
@@ -1241,7 +1258,7 @@
         <div class="st-pane" id="stPane_updates">
           <div class="row-between" style="padding:11px 14px;background:#eff6ff;border:1.5px solid #93c5fd;border-radius:10px;">
             <div>
-              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V7.20.0</span></strong>
+              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V7.21.0</span></strong>
               <div id="stCurBuildMeta" style="font-size:11.5px;color:#475569;margin-top:2px;">Cơ chế Auto-Updater: Tự kiểm tra GitHub/Vercel mỗi 30 giây &amp; tự cập nhật tức thì khi rảnh, kèm popup báo Có Gì Mới.</div>
             </div>
             <div style="display:flex;gap:6px;">
@@ -2331,7 +2348,7 @@ let selectedPdfFile = null;
     6: '📥 Kéo thả <b>OLD STORY</b>',
     7: '📥 Kéo thả <b>PHONETICS</b>'
   };
-  const ELT_APP_VERSION = '7.20.0';
+  const ELT_APP_VERSION = '7.21.0';
   let eltDetectedNewVersion = '';
 
   const DEFAULT_V4_CHANGELOG = [
@@ -8227,16 +8244,42 @@ function dedupCrossAndSortAllBoxes() {
   let stage5RichViewOn = false;
   let s5GlobalKeyCursor = 0;
   let s5ClockTimer = null;
+  function formatVnShortDateTimeV721(ts) {
+    if (!ts) return '';
+    const d = new Date(Number(ts));
+    if (isNaN(d.getTime())) return '';
+    const pad = n => String(n).padStart(2, '0');
+    return pad(d.getHours()) + ':' + pad(d.getMinutes()) + ' ' + pad(d.getDate()) + '/' + pad(d.getMonth() + 1);
+  }
+  function formatVnFullDateTimeV721(ts) {
+    const d = new Date(Number(ts || Date.now()));
+    const pad = n => String(n).padStart(2, '0');
+    return pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()) + ' ' + pad(d.getDate()) + '/' + pad(d.getMonth() + 1);
+  }
+  function loadSavedPartTimestampsV721(jk) {
+    try { return JSON.parse(SafeStorage.get('elt_v721_part_ts_' + jk, '{}')) || {}; } catch (e) { return {}; }
+  }
+  function markStage5PartUpdatedV721(jk, partNum, tsMs) {
+    const sess = getStage5Session(jk);
+    if (!sess) return;
+    const now = Number(tsMs || Date.now());
+    if (!sess.partUpdatedAt) sess.partUpdatedAt = {};
+    if (!sess.recentlyUpdatedParts) sess.recentlyUpdatedParts = {};
+    sess.partUpdatedAt[partNum] = now;
+    sess.recentlyUpdatedParts[partNum] = now;
+    try { SafeStorage.set('elt_v721_part_ts_' + jk, JSON.stringify(sess.partUpdatedAt)); } catch (e) {}
+  }
   function createEmptyStage5Session(jk) {
     return {
       jobKey: jk, targetCeiling: '', hasLocked1B: false,
       xStatus: { grammar:false, phonetics:false, oldStory:false },
       partsData: { 1:'',2:'',3:'',4:'',5:'',6:'',7:'',8:'',9:'',10:'' },
-      partsState: {}, runningParts: {}, selectedPart: 1, running: false, stopRequested: false,
+      partsState: {}, partUpdatedAt: loadSavedPartTimestampsV721(jk), recentlyUpdatedParts: {},
+      runningParts: {}, selectedPart: 1, running: false, stopRequested: false,
       runningPart: 0, partStartedAt: 0,
       liveText: '⚪ Sẵn sàng chạy Auto Part 1 ➔ 10 cho [' + jk + ']',
       liveKeyLabel: 'Key: Chờ chạy', liveBorder: '#38bdf8',
-      logs: [{ t: new Date().toLocaleTimeString('vi-VN', { hour12:false }), msg: '[Sẵn sàng] Phiên độc lập [' + jk + ']. Xong Part nào hiển thị ngay Part đó.', color: '#34d399' }],
+      logs: [{ t: formatVnFullDateTimeV721(Date.now()), msg: '[Sẵn sàng] Phiên độc lập [' + jk + ']. Xong Part nào hiển thị ngay Part đó.', color: '#34d399', isFresh: false }],
       wordExports: null, loadedFromServer: false
     };
   }
@@ -8263,10 +8306,11 @@ function dedupCrossAndSortAllBoxes() {
       } else { el.textContent = '⏱ 00:00'; }
     }, 1000);
   }
-  function appendStage5LogForJob(jk, msg, colorHex) {
+  function appendStage5LogForJob(jk, msg, colorHex, opts) {
     const sess = getStage5Session(jk); if (!sess) return;
-    sess.logs.unshift({ t: new Date().toLocaleTimeString('vi-VN', { hour12:false }), msg, color: colorHex || '#34d399' });
-    if (sess.logs.length > 40) sess.logs.length = 40;
+    const isFresh = Boolean((opts && opts.isFresh) || /✅\s*(?:\[Direct\]\s*)?XONG\s+(?:riêng\s+|P\d)|✨\s*(?:\[Direct\]\s*)?Xong\s+|💾\s*Đã lưu chỉnh sửa/i.test(String(msg || '')));
+    sess.logs.unshift({ t: formatVnFullDateTimeV721(Date.now()), msg, color: colorHex || '#34d399', isFresh });
+    if (sess.logs.length > 45) sess.logs.length = 45;
     if (stage5JobKey === jk) renderStage5LivePanel(sess);
   }
   function setStage5LiveStateForJob(jk, text, keyLabel, borderHex) {
@@ -8297,7 +8341,7 @@ function dedupCrossAndSortAllBoxes() {
     if (keyEl) keyEl.textContent = sess.liveKeyLabel || 'Key: Chờ chạy';
     if (btnRun) btnRun.disabled = Boolean(sess.running);
     if (btnStop) btnStop.style.display = sess.running ? 'inline-flex' : 'none';
-    if (logBox) logBox.innerHTML = sess.logs.map(r => '<div style="color:' + (r.color || '#34d399') + ';">[' + r.t + '] ' + String(r.msg || '').replace(/</g, '&lt;') + '</div>').join('');
+    if (logBox) logBox.innerHTML = sess.logs.map(r => r.isFresh ? ('<div class="s5-log-fresh"><span style="background:#facc15;color:#0f172a;padding:1px 5px;border-radius:4px;font-size:10px;font-weight:900;margin-right:5px;">✨ VỪA UPDATE</span>[' + r.t + '] ' + String(r.msg || '').replace(/</g, '&lt;') + '</div>') : ('<div style="color:' + (r.color || '#34d399') + ';">[' + r.t + '] ' + String(r.msg || '').replace(/</g, '&lt;') + '</div>')).join('');
   }
   function computePartQaInfo(pNum, txt) {
     const s = String(txt || '').trim();
@@ -8357,6 +8401,8 @@ function dedupCrossAndSortAllBoxes() {
     const sess = stage5JobKey ? getStage5Session(stage5JobKey) : null;
     const pData = sess ? sess.partsData : stage5PartsData;
     const pState = sess ? sess.partsState : stage5PartsState;
+    const pTs = (sess && sess.partUpdatedAt) ? sess.partUpdatedAt : {};
+    const pFresh = (sess && sess.recentlyUpdatedParts) ? sess.recentlyUpdatedParts : {};
     const selPart = sess ? sess.selectedPart : stage5SelectedPart;
     let doneCnt = 0;
     grid.innerHTML = [1,2,3,4,5,6,7,8,9,10].map(p => {
@@ -8365,12 +8411,27 @@ function dedupCrossAndSortAllBoxes() {
       const qa = computePartQaInfo(p, pData[p]);
       const st = pState[p] === 'running' ? 'running' : (pState[p] === 'err' ? 'err' : (hasTxt ? 'done' : ''));
       const sel = (p === selPart);
-      const bg = sel ? '#1d4ed8' : (st === 'running' ? '#fef08a' : (st === 'err' ? '#fee2e2' : (hasTxt && qa.warn ? '#ffedd5' : (st === 'done' ? '#dcfce7' : '#f1f5f9'))));
+      const isFresh = Boolean(pFresh[p]) && st === 'done';
+      const tsLabel = formatVnShortDateTimeV721(pTs[p]);
+      const bg = sel
+        ? '#1d4ed8'
+        : (st === 'running' ? '#fef08a'
+        : (st === 'err' ? '#fee2e2'
+        : (isFresh ? 'linear-gradient(135deg,#fef08a 0%,#bbf7d0 100%)'
+        : (hasTxt && qa.warn ? '#ffedd5'
+        : (st === 'done' ? '#dcfce7' : '#f1f5f9')))));
       const fg = sel ? '#ffffff' : '#0f172a';
+      const bdr = sel
+        ? (isFresh ? '2.5px solid #facc15' : '1.5px solid #1e3a8a')
+        : (isFresh ? '2.5px solid #d97706' : ('1.5px solid ' + (qa.warn ? '#ea580c' : '#94a3b8')));
       const icon = st === 'running' ? '⏳' : (st === 'err' ? '❌' : (hasTxt && qa.warn ? '⚠️' : (st === 'done' ? '✅' : '⚪')));
       const badgeHtml = qa.pill ? (' <span style="background:' + (sel ? '#1e3a8a' : (qa.warn ? '#ea580c' : '#059669')) + ';color:#fff;padding:1px 5px;border-radius:4px;font-size:10px;margin-left:2px;">' + qa.pill + '</span>') : '';
-      return '<button type="button" onclick="selectStage5Part(' + p + ')" style="padding:7px 9px;border-radius:8px;border:1.5px solid ' + (sel ? '#1e3a8a' : (qa.warn ? '#ea580c' : '#94a3b8')) + ';background:' + bg + ';color:' + fg + ';font-size:11.5px;font-weight:800;cursor:pointer;">' +
-        icon + ' ' + STAGE5_LABELS[p].short + badgeHtml + '</button>';
+      const freshHtml = isFresh
+        ? ('<div style="margin-top:3px;font-size:9.5px;font-weight:900;color:' + (sel ? '#fef08a' : '#92400e') + ';background:' + (sel ? 'rgba(250,204,21,0.22)' : 'rgba(255,255,255,0.85)') + ';padding:1px 5px;border-radius:4px;display:inline-block;">✨ VỪA UPDATE' + (tsLabel ? (' • ' + tsLabel) : '') + '</div>')
+        : (tsLabel && st === 'done' ? ('<div style="margin-top:2px;font-size:9.5px;font-weight:700;color:' + (sel ? '#bfdbfe' : '#475569') + ';">🕒 ' + tsLabel + '</div>') : '');
+      return '<button type="button" class="' + (isFresh ? 's5-tab-fresh' : '') + '" onclick="selectStage5Part(' + p + ')" style="padding:7px 9px;border-radius:8px;border:' + bdr + ';background:' + bg + ';color:' + fg + ';font-size:11.5px;font-weight:800;cursor:pointer;display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1.25;">' +
+        '<div>' + icon + ' ' + STAGE5_LABELS[p].short + badgeHtml + '</div>' + freshHtml +
+      '</button>';
     }).join('');
     const pill = document.getElementById('s5ProgressPill');
     if (pill) { pill.innerText = 'Tiến độ: ' + doneCnt + '/10 Parts'; pill.className = 'score-pill ' + (doneCnt === 10 ? 'pass' : (doneCnt > 0 ? 'warn' : '')); }
@@ -8575,6 +8636,7 @@ function dedupCrossAndSortAllBoxes() {
           }, attempt === 1 ? 65000 : 55000);
           if (res?.status !== 'success') throw new Error(res?.message || ('Lỗi chạy lại ' + lbl));
           sess.partsData[partNum] = res.content;
+          markStage5PartUpdatedV721(myJobKey, partNum);
           const subIdx = normSub === 'PREP' ? 1 : (normSub === 'VOCAB' ? 2 : 0);
           const freshPrompt = (res.promptOnly || '').trim() || extractImagePromptFromPartUI(partNum, res.content, subIdx);
           sess.imgPromptMeta[metaKey] = {
@@ -8845,7 +8907,10 @@ function dedupCrossAndSortAllBoxes() {
       sess.wordExports = res.wordExports || sess.wordExports;
       sess.loadedFromServer = true;
       const srvParts = res.partsText || {};
+      const srvMeta = (res.job && res.job.completedParts2A) || {};
+      if (!sess.partUpdatedAt) sess.partUpdatedAt = loadSavedPartTimestampsV721(jobKey);
       for (let p = 1; p <= 10; p++) {
+        if (srvMeta[p] && srvMeta[p].ts && (!sess.partUpdatedAt[p] || srvMeta[p].ts > sess.partUpdatedAt[p])) sess.partUpdatedAt[p] = srvMeta[p].ts;
         if (sess.partsState[p] !== 'running' && srvParts[p]) {
           sess.partsData[p] = srvParts[p];
           if (srvParts[p].trim().length > 40) sess.partsState[p] = 'done';
@@ -8977,6 +9042,7 @@ function dedupCrossAndSortAllBoxes() {
         syncHealedKeyFromServer(realKeyIdx, res.usedModel, res.usedEndpoint);
         sess.partsData[partNum] = res.content;
         sess.partsState[partNum] = 'done';
+        markStage5PartUpdatedV721(myJobKey, partNum);
         delete sess.runningParts[partNum];
         delete activeRunningKeysMap[taskId];
         const remKeys = Object.keys(sess.runningParts);
@@ -9090,6 +9156,8 @@ function dedupCrossAndSortAllBoxes() {
       if (res?.status !== 'success') throw new Error(res?.message || 'Lỗi lưu');
       sess.partsData[sess.selectedPart] = txt;
       sess.partsState[sess.selectedPart] = txt.trim().length > 40 ? 'done' : '';
+      markStage5PartUpdatedV721(stage5JobKey, sess.selectedPart);
+      appendStage5LogForJob(stage5JobKey, '💾 Đã lưu chỉnh sửa P' + sess.selectedPart + ' (' + STAGE5_LABELS[sess.selectedPart].short + ' • ' + txt.length + ' kt)', '#fde047', { isFresh: true });
       setStage5DirtyStateV77(false);
       renderStage5PartsGrid();
       showToast('💾 Đã lưu chỉnh sửa [' + stage5JobKey + '] Part ' + sess.selectedPart + ' vào 2A!', 'success');
@@ -13349,10 +13417,11 @@ function dedupCrossAndSortAllBoxes() {
       'Write ONE complete English image-generation prompt for a FULL ISO A4 LANDSCAPE (297x210mm, 1.414:1) grammar poster: 100% PURE ENGLISH ONLY (ZERO Vietnamese, ZERO `[ ]` around title, ZERO grade codes).\n' +
       '1. MANDATORY ULTRA-SLIM TOP-CENTER TITLE BAR (<=5.5% height, ZERO overlap): solid-black pill `[CLEAN ALL-CAPS GRAMMAR TOPIC] — BAIGIAIDENROI.COM`.\n' +
       '2. TEXT-MAXIMIZED LAYOUT — MINIATURE CORNER MANGA ICONS ONLY (<=8% width/area, NEVER giant figures!): keep >=90% of A4 area for MAXIMUM-SIZE GIANT LEGIBLE TEXT.\n' +
-      '3. Topology: (A) TOP-LEFT `CORE FORMULAS` + tiny thumbs-up corner icon; (B) TOP-RIGHT `NATURAL EXPRESSIONS` + tiny cheering corner icon; (C) MIDDLE FULL-WIDTH `CONFUSIONS` (3 wide crisp columns of distinct A↔B pairs + tiny thinking corner icon); PLUS (D) BOTTOM FULL-WIDTH SPIRAL-NOTEBOOK PANEL (~42% height) SPLIT INTO **2 CLEARLY SEPARATED HORIZONTAL BANDS**:\n' +
-      '   - **BAND D1 (UPPER 62% — 0° UPRIGHT QUESTIONS ONLY):** Notebook spiral rings on top edge, centered header **`PRACTICE`**, 3 wide columns (`1–5 | 6–10 | 11–15`) printing **ONLY the 15 UPRIGHT QUESTIONS** in bold text with the grammar pivot in ALL-CAPS (ZERO answers mixed into Band D1!).\n' +
-      '   - **DASHED FLIP DIVIDER:** Full-width dashed line `- - - ↻ FLIP PAGE 180° UPSIDE-DOWN TO CHECK ANSWERS - - -`.\n' +
-      '   - **BAND D2 (LOWER 38% — PHYSICALLY ROTATED 180° UPSIDE-DOWN ANSWER KEY BOX — CRITICAL ORIENTATION LOCK!):** The **ENTIRE Band D2 text block MUST be physically rotated 180 degrees upside-down** (every single letter head-down, baseline at the top, reading right-to-left when viewed normally, just like a classic printed puzzle/riddle upside-down answer box) so students CANNOT read it right-side up and MUST physically flip the A4 paper 180° upside-down to self-check! Contains all 15 concise answers (`1. → ...` to `15. → ...`) across 3 columns in regular non-bold font with transformed keywords in ALL-CAPS. STRICTLY FORBIDDEN to render Band D2 upright!\n' +
+      '3. Topology: (A) TOP-LEFT `CORE FORMULAS` + tiny thumbs-up corner icon; (B) TOP-RIGHT `NATURAL EXPRESSIONS` + tiny cheering corner icon; (C) MIDDLE FULL-WIDTH `CONFUSIONS` (3 wide crisp columns of distinct A↔B pairs + tiny thinking corner icon); PLUS (D) BOTTOM FULL-WIDTH SPIRAL-NOTEBOOK PANEL (~42% height) SPLIT INTO **2 SEPARATED HORIZONTAL BANDS BY ONE PLAIN HORIZONTAL LINE ONLY**:\n' +
+      '   - **BAND D1 (UPPER 62% — 0° UPRIGHT QUESTIONS ONLY):** Notebook spiral rings on top edge, centered header **`PRACTICE`**, 3 wide columns (`1–5 | 6–10 | 11–15`) printing **ONLY the 15 UPRIGHT QUESTIONS** in bold text with the grammar pivot in ALL-CAPS + `(KEYWORD)` (ZERO answers mixed into Band D1!).\n' +
+      '     * **DIVERSITY & COMPLETE-SENTENCE LOCK:** The 15 items MUST span **100% DIVERSE grammar structures** across ALL 5 branches of the Grammar ASCII Tree (no repetitive patterns!). EVERY SINGLE question & answer MUST have a **complete Subject + properly conjugated Verb + correct articles (`a/an/the/my`)** — STRICTLY FORBIDDEN to write subjectless fragments (`✗ LOOK FORWARD TO SEEING you.`), missing-article nouns (`✗ Boy PROMISED...`, `✗ TEACHER ALLOWED...`), or nonsensical sentences!\n' +
+      '   - **PLAIN THIN HORIZONTAL LINE ONLY:** Draw **ONLY ONE plain thin horizontal black line** between Band D1 and Band D2 (**STRICTLY ZERO TEXT, ZERO ARROWS, ZERO `FLIP PAGE` LABEL ON THIS LINE!**).\n' +
+      '   - **BAND D2 (LOWER 38% — PHYSICALLY ROTATED 180° UPSIDE-DOWN KEY, 2 SIZES SMALLER & NON-BOLD!):** The **ENTIRE Band D2 text block MUST be physically rotated 180 degrees upside-down** (every letter head-down, baseline at top, reading right-to-left when viewed normally). Print all 15 complete answers (`1. → ...` to `15. → ...`) across 3 columns in **REGULAR THIN/LIGHT NON-BOLD FONT** (NEVER bold!), sized **EXACTLY 2 FONT SIZES SMALLER (~75% height)** than Band D1 questions, with clean open letter-spacing and 100% accurate English spelling.\n' +
       'Start directly with exact heading:\n### IV. ONE FINAL GRAMMAR MINDMAP IMAGE PROMPT\n\n=== LOCKED PART 7 GRAMMAR ===\n' + String(part7Body || '').slice(0, 18000);
   }
 
@@ -13436,9 +13505,9 @@ function dedupCrossAndSortAllBoxes() {
     }
     if (partNum === 5) {
       return globalRule +
-        'NHIỆM VỤ: Xuất **PART 5 — MINDMAP TREE: BẢN HỌC SINH** ánh xạ 100% từ PART 4 — giữ nguyên nhánh dài đẹp **`├── ` / `└── `**, GỐC IN HOA ĐẬM, TỪ PHÁT SINH & VOCAB IN HOA 100%, `**[CHỦ ĐỀ ...]**` & `**[IN]**` sát lề trái, **VÀ BẮT BUỘC GIỮ NGUYÊN 100% DÒNG ĐỒNG NGHĨA / TRÁI NGHĨA (`└── S: ... | A: ...`) Ở CẢ 3 CÂY (TUYỆT ĐỐI KHÔNG XÓA DÒNG S:/A:!)**:\n' +
+        'NHIỆM VỤ: Xuất **PART 5 — MINDMAP TREE: BẢN HỌC SINH** ánh xạ 100% từ PART 4 — giữ nguyên nhánh dài đẹp **`├── ` / `└── `**, GỐC IN HOA ĐẬM, TỪ PHÁT SINH & VOCAB IN HOA 100%, `**[THEME ...]**` (100% PURE ENGLISH) & `**[IN]**` sát lề trái, **VÀ BẮT BUỘC GIỮ NGUYÊN 100% DÒNG ĐỒNG NGHĨA / TRÁI NGHĨA (`└── S: ... | A: ...`) Ở CẢ 3 CÂY (TUYỆT ĐỐI KHÔNG XÓA DÒNG S:/A:!)**:\n' +
         (ctx.isWfOnlyTree ? '- `I. WORD FORM`: ZERO tiếng Việt, thay nghĩa VN bằng `=> _________` cuối dòng L1, GIỮ NGUYÊN 100% dòng `└── S:/A:`.\n' : '- `I. WORD FORM`: GIỮ NGUYÊN FULL 100% giống Part 4 (kèm 100% dòng `└── S:/A:`).\n') +
-        '- `II. PREPOSITIONS` & `III. VOCABULARY`: ZERO tiếng Việt, thay nghĩa VN bằng `=> _________` ở cuối dòng L1, **GIỮ NGUYÊN 100% dòng `└── S: ... | A: ...` ngay bên dưới mỗi mục**! Ví dụ 8–12 từ đủ S+V, vui/thú vị, từ vựng A1–A2 siêu đơn giản logic, không `A: —`, đặt trong ```text.\n\n=== NGUỒN PART 4 ===\n' + (ctx.part4Text || ctx.p123Combined);
+        '- `II. PREPOSITIONS` & `III. VOCABULARY`: **ZERO tiếng Việt**. **LUẬT CỨNG VỊ TRÍ Ô TRỐNG:** PHẢI đặt `=> _________` ở **CUỐI DÒNG (SAU CÂU VÍ DỤ)** theo ĐÚNG mẫu `├── BE close TO → My house is very close TO the big park. => _________` (**CẤM TUYỆT ĐỐI** đặt `=> _________` trước câu ví dụ kiểu `✗ ├── BE close TO => _________ → My house...`!), **GIỮ NGUYÊN 100% dòng `└── S: ... | A: ...` ngay bên dưới mỗi mục**! Ví dụ 8–12 từ đủ S+V, vui/thú vị, từ vựng A1–A2 siêu đơn giản logic, không `A: —`, đặt trong ```text.\n\n=== NGUỒN PART 4 ===\n' + (ctx.part4Text || ctx.p123Combined);
     }
     if (partNum === 7) {
       return globalRule +
@@ -13524,7 +13593,8 @@ function dedupCrossAndSortAllBoxes() {
       }).join('\n');
     }
     if (partNum === 4 || partNum === 5) {
-      t = t.replace(/\s*\|\s*A\s*:\s*(?:—|–|-|none|n\/a|không có)?\s*(?=\n|$)/gi, '').replace(/=>\s*-{4,}/g, '=> _________');
+      t = t.replace(/\s*\|\s*A\s*:\s*(?:—|–|-|none|n\/a|không có)?\s*(?=\n|$)/gi, '').replace(/=>\s*(?:-{4,}|_{3,}|\.{4,})/g, '=> _________');
+      t = t.split('\n').map(ln => (/=>\s*_{3,}\s*(?:→|->)\s*/.test(ln) ? ln.replace(/\s*=>\s*_{3,}\s*(?:→|->)\s*/, ' → ').replace(/\s*$/, ' => _________') : ln)).join('\n');
       t = t.split('\n').map(ln => {
         let s = ln.replace(/├(?:─*)\s+/g, '├── ').replace(/└(?:─*)\s+/g, '└── ');
         if (/^[├└]─*\s*\*{0,2}\[(?:CHỦ ĐỀ|THEME|IN|TO|AT|ON|OF|FOR|FROM|WITH|BY|ABOUT|INTO|OUT|UP|DOWN|OFF|OVER|AFTER|THROUGH|PHRASAL VERBS)[^\]]*\]\*{0,2}\s*$/i.test(s.trim())) {
@@ -13927,6 +13997,7 @@ function dedupCrossAndSortAllBoxes() {
 
       sess.partsData[partNum] = finalText;
       sess.partsState[partNum] = 'done';
+      markStage5PartUpdatedV721(myJobKey, partNum);
       if (sess.selectedPart === partNum) setStage5DirtyStateV77(false);
       delete sess.runningParts[partNum];
       delete activeRunningKeysMap[taskId];
@@ -14009,6 +14080,7 @@ function dedupCrossAndSortAllBoxes() {
       if (sv?.status !== 'success') throw new Error(sv?.message || 'Lỗi lưu Drive 2A');
       sess.partsData[partNum] = updatedText;
       sess.partsState[partNum] = 'done';
+      markStage5PartUpdatedV721(myJobKey, partNum);
       const nowStr = new Date().toLocaleTimeString('vi-VN', { hour12: false });
       sess.imgPromptMeta[metaKey] = { running: false, updatedAt: nowStr, text: promptOnly, err: '' };
       const sec = Math.max(1, Math.round((Date.now() - t0) / 1000));
@@ -14401,11 +14473,11 @@ function dedupCrossAndSortAllBoxes() {
         .replace(/\/HSG\b/gi, '')
         .replace(/^\[([^\]]+)\]\s*[—–-]\s*BaiGiaiDenRoi\.com\s*$/gim, '$1');
     } else if (pNum === 8) {
-      txt = txt.replace(/(?:\n|^)(?:#{1,4}\s*)?Step\s*B[^\n]*(?:Image|Prompt)[^\n]*[\s\S]*?(?=(?:\n|^)(?:#{1,4}\s*)?(?:IV\.\s*COMPARISON|V\.\s*50Q)|$)/gi, '')
-        .replace(/^\s*[│├└─|\-\s]*BaiGiaiDenRoi\.com\s*$/gim, '');
+      return sanitizeStudentPrintTextV78(8, rawContent);
     } else if (pNum === 10) {
       txt = txt.replace(/(?:\n|^)===\s*(?:TÓM TẮT CỐT TRUYỆN|TỪ VỰNG MỤC TIÊU|KHO TRUYỆN CŨ|PART\s*[123]\b|NGUỒN\s)[\s\S]*$/gi, '');
       txt = txt.replace(/(?:\n|^)(?:#{1,3}\s*|━+\s*)?(?:PART\s*(?:8B|10C|8\s*[—–-]\s*COMIC)|12-PANEL\s+COMIC)[\s\S]*$/gi, '');
+      txt = txt.replace(/^(?:━+\s*|#{1,3}\s*)?PART\s*8A[^\n]*\n?/gim, '');
       txt = txt.split('\n').filter(ln => !/^\s*\|[^|\n]+\|[^|\n]+\|\s*$/.test(ln) && !/^\s*[AB]\.\s*(?:PREPOSITIONS|PHRASAL\s*VERBS)\b/i.test(ln)).join('\n');
       txt = txt.replace(/\[([A-Z][A-Z0-9\s'*-]{1,44})\](?=\s*\()/g, '$1').replace(/(?:Quy\s+tắc\s+nhận\s+biết|Nhớ\s+vậy\s+cho\s+dễ\s+nè)\s*:/gi, 'Nhớ vầy cho dễ nè:');
       txt = txt.replace(/^\[([^\]\n]{4,105})\]\s*$/gm, '$1');
@@ -14516,8 +14588,72 @@ function dedupCrossAndSortAllBoxes() {
   function splitGrammarTheoryAnd50QV78(p7Text) {
     const raw = String(p7Text || '').trim();
     const mQ = raw.match(/(?:^|\n)(?:#{1,4}\s*)?(?:II\.\s*)?QUESTION\s+BANK[\s\S]*$/i);
-    if (!mQ) return { theory: raw, qbank: '' };
-    return { theory: raw.slice(0, mQ.index).trim(), qbank: mQ[0].trim() };
+    if (!mQ) return { theory: raw, qbank: '', answers: '' };
+    const theory = raw.slice(0, mQ.index).trim();
+    const afterQ = mQ[0].trim();
+    const mAns = afterQ.match(/(?:^|\n)(?:(?:#{1,4}\s*)?(?:III\.\s*)?(?:TEACHER\s+SECTION|ĐÁP\s*ÁN)|===\s*ĐÁP\s*ÁN)[\s\S]*$/i);
+    if (!mAns) return { theory, qbank: afterQ, answers: '' };
+    return {
+      theory,
+      qbank: afterQ.slice(0, mAns.index).trim(),
+      answers: mAns[0].trim()
+    };
+  }
+
+  function parseGrammarAnswersMapV721(answersRaw) {
+    const map = {};
+    const clean = String(answersRaw || '')
+      .replace(/===\s*ĐÁP\s*ÁN[^\n]*===/gi, '')
+      .replace(/===\s*HẾT\s*ĐÁP\s*ÁN\s*===/gi, '')
+      .replace(/^(?:#{1,4}\s*)?(?:III\.\s*)?(?:TEACHER\s+SECTION|ĐÁP\s*ÁN)[^\n]*$/gim, '')
+      .trim();
+    if (!clean) return map;
+    let curQ = 0;
+    clean.split('\n').forEach(rawLn => {
+      const t = rawLn.trim();
+      if (!t || /^---+$/.test(t)) return;
+      const mStart = t.match(/^(?:\*{0,2})(?:Q|Câu\s*)?(\d{1,2})\s*[.):\-–—]\s*(?:\*{0,2})\s*([\s\S]*)$/i);
+      if (mStart) {
+        const qn = parseInt(mStart[1], 10);
+        if (qn >= 1 && qn <= 60) {
+          curQ = qn;
+          if (!map[curQ]) map[curQ] = [];
+          const body = (mStart[2] || '').trim();
+          if (body) map[curQ].push(body);
+          return;
+        }
+      }
+      if (curQ > 0) {
+        map[curQ].push(t.replace(/^[-•*]\s+/, ''));
+      }
+    });
+    return map;
+  }
+
+  function buildPhoneticsAnswerColMapV721(p9Raw) {
+    const map = {};
+    String(p9Raw || '').split('\n').forEach(ln => {
+      const t = ln.trim();
+      if (!/^\|/.test(t)) return;
+      const cs = t.replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+      if (cs.length !== 5) return;
+      const mQ = cs[0].match(/^Q?(\d{1,2})\.?$/i);
+      if (!mQ) return;
+      const qn = parseInt(mQ[1], 10);
+      const sounds = [1, 2, 3, 4].map(ci => {
+        const ms = cs[ci].match(/\(([^()]{1,18})\)\s*$/);
+        return ms ? ms[1].toLowerCase().replace(/\s+/g, '') : '';
+      });
+      if (!sounds.every(Boolean)) return;
+      const freq = {};
+      sounds.forEach(s => { freq[s] = (freq[s] || 0) + 1; });
+      const ks = Object.keys(freq);
+      if (ks.length === 2 && ((freq[ks[0]] === 3 && freq[ks[1]] === 1) || (freq[ks[1]] === 3 && freq[ks[0]] === 1))) {
+        const oddS = freq[ks[0]] === 1 ? ks[0] : ks[1];
+        map[qn] = { col: sounds.indexOf(oddS) + 1, annotated: cs };
+      }
+    });
+    return map;
   }
 
   // V7.9: XOAY NGƯỢC CHIỀU VỀ BÊN TRÁI (-90° = -Math.PI/2) cho 5 ảnh Full A4 & fit gọn 0% tràn trang trắng!
@@ -14809,7 +14945,7 @@ function dedupCrossAndSortAllBoxes() {
       '</wp:inline></w:drawing></w:r></w:p>';
   }
 
-  function makeTableXmlV78(tableLines, isMcq50, compactFit, nbCfg) {
+  function makeTableXmlV78(tableLines, isMcq50, compactFit, nbCfg, phonAnsMap) {
     nbCfg = nbCfg || getNotebookConfigV710();
     const rows = [];
     tableLines.forEach(ln => {
@@ -14838,6 +14974,10 @@ function dedupCrossAndSortAllBoxes() {
       const norm = r.length === colCnt ? r : (r.length < colCnt ? r.concat(Array(colCnt - r.length).fill('')) : r.slice(0, colCnt - 1).concat([r.slice(colCnt - 1).join(' | ')]));
       let oddAnswerCol = -1;
       if (!isHdr && isMcq50 && colCnt === 5) {
+        const mRowQ = String(norm[0] || '').match(/^Q?(\d{1,2})\.?$/i);
+        if (phonAnsMap && mRowQ && phonAnsMap[parseInt(mRowQ[1], 10)]) {
+          oddAnswerCol = phonAnsMap[parseInt(mRowQ[1], 10)].col;
+        }
         const sounds = [1, 2, 3, 4].map(ci => {
           const ms = String(norm[ci] || '').match(/\(([^()]{1,18})\)\s*$/);
           return ms ? ms[1].toLowerCase().replace(/\s+/g, '') : '';
@@ -15027,6 +15167,9 @@ function dedupCrossAndSortAllBoxes() {
       const mPrefix = rawL.match(/^([\s│├└─\|]+)/);
       const prefixStr = mPrefix ? mPrefix[1] : '';
       let restStr = rawL.slice(prefixStr.length).replace(/^(?:[─\-–—•*│|]+\s*)+/, '');
+      if ((sectionMode === 'prep' || sectionMode === 'vocab') && /=>\s*_{3,}\s*(?:→|->)\s*/.test(restStr)) {
+        restStr = restStr.replace(/\s*=>\s*_{3,}\s*(?:→|->)\s*/, ' → ').replace(/\s*$/, ' => _________');
+      }
 
       if (sectionMode === 'grammar') {
         const isGramBranchHdr = prefixStr.trim().length > 0 && prefixStr.indexOf('│') === -1 &&
@@ -15168,7 +15311,8 @@ function dedupCrossAndSortAllBoxes() {
     return out.join('');
   }
 
-  function renderRichMarkdownSectionXmlV78(rawText, isMcqSection, compactFit, treeMode, nbCfg, isStudent) {
+  function renderRichMarkdownSectionXmlV78(rawText, isMcqSection, compactFit, treeMode, nbCfg, isStudent, extraOpts) {
+    extraOpts = extraOpts || {};
     nbCfg = nbCfg || getNotebookConfigV710();
     const bodyFont = nbCfg.docxFont || 'Arial';
     const useRuled = false;
@@ -15182,7 +15326,7 @@ function dedupCrossAndSortAllBoxes() {
       if (!inCode && s5IsMdTableRowV77(rawL)) {
         const tbl = [];
         while (i < lines.length && s5IsMdTableRowV77(lines[i])) { tbl.push(lines[i]); i++; }
-        out.push(makeTableXmlV78(tbl, isMcqSection || tbl[0].toLowerCase().includes('| a | b | c | d |'), compactFit, nbCfg));
+        out.push(makeTableXmlV78(tbl, isMcqSection || tbl[0].toLowerCase().includes('| a | b | c | d |'), compactFit, nbCfg, extraOpts.phonAnsMap || null));
         continue;
       }
       if (inCode || /[├└│]/.test(rawL) || /^\|--/.test(t) || /^PHONETICS(?:\/PRONUNCIATION|\s+MASTER)/i.test(t)) {
@@ -15231,14 +15375,37 @@ function dedupCrossAndSortAllBoxes() {
               (displayForm ? makeRunXmlV78('  ' + displayForm, { font: 'Arial', sizePt: isStudent ? 9 : 9.5, bold: !isStudent, color: '000000' }) : '');
           }
         }
+        const isEmptyArrowOnly = treeMode === 'grammar' && /^(?:->|→)\s*\.{0,120}\s*$/.test(normQLine);
+        const teacherInlineMap = (!isStudent && treeMode === 'grammar' && extraOpts.inlineAnsMap) ? extraOpts.inlineAnsMap : null;
+        if (teacherInlineMap && isEmptyArrowOnly) {
+          i++;
+          continue;
+        }
         out.push(makeParaXmlV78(qRunsXml || makeRichRunsXmlV78(isSubPartHdr ? ('**' + normQLine.replace(/\*\*/g, '') + '**') : normQLine, { font: bodyFont, sizePt: isGroupHdr ? 10.5 : 11, italic: isGroupHdr, color: '000000' }), {
           beforeTw: gapTwR, afterTw: 0, lineTw: pTwR, keepNext: isSubPartHdr || isQNumLine
         }));
-        if (isQNumLine && !hasArrowNext) {
-          const writeStr = nbCfg.ruledPaper ? '→ ' : '→ ...................................................................................................................';
-          out.push(makeParaXmlV78(makeRunXmlV78(writeStr, { font: bodyFont, sizePt: 11, color: '000000' }), {
-            beforeTw: 0, afterTw: 0, lineTw: pTwR
-          }));
+        if (isQNumLine) {
+          const mQIdx = normQLine.match(/^Q?(\d{1,2})[.)]\s+/i);
+          const qNumVal = mQIdx ? parseInt(mQIdx[1], 10) : 0;
+          const inlineLines = (teacherInlineMap && qNumVal && teacherInlineMap[qNumVal]) ? teacherInlineMap[qNumVal] : null;
+          if (inlineLines && inlineLines.length) {
+            inlineLines.forEach((aLn, aIdx) => {
+              const pfx = aIdx === 0 ? '**↳ Đáp án:** ' : '   • ';
+              out.push(makeParaXmlV78(makeRichRunsXmlV78(pfx + aLn, { font: bodyFont, sizePt: 10, italic: aIdx > 0, color: '000000' }), {
+                beforeTw: 0,
+                afterTw: (aIdx === inlineLines.length - 1) ? Math.round(pTwR * 0.25) : 0,
+                lineTw: Math.max(230, Math.round(pTwR * 0.92)),
+                leftTwips: 260,
+                leftBar: true,
+                keepLines: true
+              }));
+            });
+          } else if (!hasArrowNext) {
+            const writeStr = nbCfg.ruledPaper ? '→ ' : '→ ...................................................................................................................';
+            out.push(makeParaXmlV78(makeRunXmlV78(writeStr, { font: bodyFont, sizePt: 11, color: '000000' }), {
+              beforeTw: 0, afterTw: 0, lineTw: pTwR
+            }));
+          }
         }
       }
       i++;
@@ -15387,7 +15554,8 @@ function dedupCrossAndSortAllBoxes() {
         await addImageSlotBlock('phon', false, 'PHONETICS MINDMAP', true, 4450000);
         startedPhonPage = true;
       }
-      if (phonClean) pushSectionBlock(renderRichMarkdownSectionXmlV78(phonClean, true, compactFit, 'phonetics', nbCfg), !startedPhonPage);
+      const phonKeyMap = !isStudent ? buildPhoneticsAnswerColMapV721(pData[9]) : null;
+      if (phonClean) pushSectionBlock(renderRichMarkdownSectionXmlV78(phonClean, true, compactFit, 'phonetics', nbCfg, isStudent, { phonAnsMap: phonKeyMap }), !startedPhonPage);
       if (p9Clean) {
         bodyBlocks.push(makeParaXmlV78('', nbCfg.onPaperGrid ? { beforePt: 0, afterPt: 0, lineTw: nbCfg.pitchTw } : { beforePt: 0, afterPt: 0, lineSpacing: 1.0 }));
         pushSectionBlock(renderRichMarkdownSectionXmlV78(p9Clean, true, compactFit, 'phonetics', nbCfg), false);
@@ -15417,8 +15585,9 @@ function dedupCrossAndSortAllBoxes() {
         pushSectionBlock(thXml, true);
       }
       if (parts7.qbank) {
+        const inlineAnsMap = (!isStudent && parts7.answers) ? parseGrammarAnswersMapV721(parts7.answers) : null;
         bodyBlocks.push(makeParaXmlV78('', nbCfg.onPaperGrid ? { beforePt: 0, afterPt: 0, lineTw: nbCfg.pitchTw } : { beforePt: 0, afterPt: 0, lineSpacing: 1.0 }));
-        pushSectionBlock(renderRichMarkdownSectionXmlV78(parts7.qbank, false, compactFit, 'grammar', nbCfg, isStudent), !parts7.theory);
+        pushSectionBlock(renderRichMarkdownSectionXmlV78(parts7.qbank, false, compactFit, 'grammar', nbCfg, isStudent, { inlineAnsMap }), !parts7.theory);
       }
       if (nbCfg.pattern === 'cornell_bw') {
         bodyBlocks.push(makeParaXmlV78('', nbCfg.onPaperGrid ? { beforePt: 0, afterPt: 0, lineTw: nbCfg.pitchTw } : { beforePt: 0, afterPt: 0, lineSpacing: 1.0 }));
@@ -15659,8 +15828,15 @@ function dedupCrossAndSortAllBoxes() {
       const tchName = '[' + myJobKey + ']_BAN_GIAO_VIEN_A4.docx';
       const stuUrl = URL.createObjectURL(stuRes.blob);
       const tchUrl = URL.createObjectURL(tchRes.blob);
-      if (which === 'student' || which === 'both') triggerLocalDownloadV78(stuRes.blob, stuName);
-      if (which === 'teacher') triggerLocalDownloadV78(tchRes.blob, tchName);
+      if (which === 'student') {
+        triggerLocalDownloadV78(stuRes.blob, stuName);
+      } else if (which === 'teacher') {
+        triggerLocalDownloadV78(tchRes.blob, tchName);
+      } else if (which === 'both') {
+        triggerLocalDownloadV78(stuRes.blob, stuName);
+        await new Promise(r => setTimeout(r, 650));
+        triggerLocalDownloadV78(tchRes.blob, tchName);
+      }
 
       const sec = ((Date.now() - t0) / 1000).toFixed(1);
       const promptsTxt = collectAll6PromptsTxtV78(myJobKey, pData);
@@ -15905,6 +16081,16 @@ function dedupCrossAndSortAllBoxes() {
       await exportInstantDocxV78('student_fast');
     } finally {
       if (btn) { btn.disabled = false; btn.textContent = '⚡ Áp Dụng & Tải Bản HS (2s • Giữ Xưởng)'; }
+    }
+  }
+
+  async function quickDownloadBothInStudioV721() {
+    const btn = document.getElementById('btnNbQuickDlBoth');
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ Đang tải 2 file...'; }
+    try {
+      await exportInstantDocxV78('both');
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = '📦 Tải Cả 2 (HS + GV)'; }
     }
   }
 
@@ -16370,7 +16556,7 @@ function dedupCrossAndSortAllBoxes() {
       <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
         <button type="button" class="btn btn-sm" id="btnNbZoomToggle" style="background:#334155;color:#fff;" onclick="toggleNbDemoZoomV714()">🔍 Phóng To 1 Trang</button>
         <button type="button" class="btn btn-sm btn-purple" id="btnNbQuickDlStu" onclick="quickDownloadStudentInStudioV716()" title="Tải ngay file Word Bản Học Sinh (~1 giây) và GIỮ NGUYÊN Xưởng để bạn thử tiếp các mẫu khác!">⚡ Áp Dụng &amp; Tải Bản HS (2s • Giữ Xưởng)</button>
-        <button type="button" class="btn btn-sm btn-primary" onclick="exportInstantDocxV78('both')" title="Xuất đồng thời cả Bản Học Sinh + Bản Giáo Viên & đồng bộ Drive B6 (vẫn giữ Xưởng mở)">📦 Tải Cả 2 (HS + GV)</button>
+        <button type="button" class="btn btn-sm btn-primary" id="btnNbQuickDlBoth" onclick="quickDownloadBothInStudioV721()" title="Xuất & tải đồng thời cả 2 file: Bản Học Sinh + Bản Giáo Viên (.docx) và giữ Xưởng mở">📦 Tải Cả 2 (HS + GV)</button>
         <button type="button" class="btn btn-sm btn-success" onclick="closeNotebookStudioModalV714()">✖ Đóng Xưởng</button>
       </div>
     </div>

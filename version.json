@@ -1,13 +1,13 @@
 {
-    "version":  "7.15.0",
+    "version":  "7.16.0",
     "autoReloadWhenIdle":  true,
-    "note":  "V7.15.0 MODULAR NOTEBOOK (CHỈ CẦN ĐẨY WEB — Code.gs V7.11.1 TƯƠNG THÍCH 100%!): (1) Tự do phối 6 Kiểu Gáy Sổ × 5 Kiểu Giấy B\u0026W rõ nét = 30 tổ hợp (đã xóa sạch Chấm Bi \u0026 dấu + mờ khi in photo); (2) Khóa cứng văn bản 11pt \u0026 Cây ASCII 10pt, spacing = 0, cách giữa 2 nhánh = 0.5 dòng tùy chỉnh; (3) Sửa triệt để lỗi lặp đôi `NGỮ PHÁP TRỌNG TÂM` \u0026 snap chiều cao ảnh nửa trang để 0% lệch dòng dưới ảnh; (4) Tạo sẵn 3 trang sổ trống ở cuối file (chọn 0/2/3/5 trang) tránh bấm nhầm vào Footer; (5) 10 Font viết tay thật (có sẵn `Segoe Print` \u0026 `Comic Sans MS` mở lên thấy ngay) + 2 trang A4 Demo FULL nội dung!",
+    "note":  "V7.16.0 PERFECT NOTEBOOK (Web + Code.gs): (1) Giữa các [CHỦ ĐỀ] cách 1 dòng, giữa 2 nhánh tất cả ASCII trees cách 0.5 dòng, giữa các đoạn Story cách 0.5 dòng, từ Header đến rìa trên của Hình cách 1 dòng; (2) 3 ô dòng đầu Trang 1 tùy chỉnh (Trái / Giữa / Phải); (3) Thay `Quy tắc nhận biết:` -\u003e `Nhớ vậy cho dễ nè:` \u0026 ưu tiên 100% Confusing Words (CẤM tạo cặp trái nghĩa); (4) Đổi Sổ 3 lỗ thành Đục 26 lỗ liên tục kiểu Nhật, xóa các mẫu \u0026 font dư thừa; (5) Nút Tải Nhanh Bản HS (2s) GIỮ NGUYÊN Xưởng mở để test nhiều mẫu liên tiếp + luôn chừa sẵn 3 trang sổ trống cuối file!",
     "changelog":  [
-                      "🎛️ TỰ DO PHỐI 6 KIỂU GÁY × 5 KIỂU GIẤY B\u0026W = 30 TỔ HỢP: Tách riêng Gáy sổ (Không gáy, Lò xo kép trái, Lò xo đỉnh trên, Sổ còng 3 lỗ, Vở lề kép trái, Khung sách kép) và Nền giấy rõ nét khi in B\u0026W (Trắng sạch, Kẻ ngang liền đậm, Kẻ nét đứt, Ô caro kỹ thuật, Sọc xám xen kẽ kiểu từ điển — xóa sạch Chấm Bi \u0026 dấu + mờ!).",
-                      "📐 KHÓA CỨNG CỠ CHỮ 11pt (VĂN BẢN) / 10pt (CÂY ASCII) + SPACING = 0 + CÁCH NHÁNH 0.5 DÒNG \u0026 SNAP ẢNH NỬA TRANG: Mọi hàng trong cây có khoảng cách = 0, giữa 2 từ gốc/nhánh chính cách đúng 0.5 dòng (tùy chọn 0 / 0.5 / 1 dòng + ô nhập bước dòng pt), tự làm tròn chiều cao ảnh Phonetics về đúng bội số dòng để không bị lệch dòng ngay dưới ảnh.",
-                      "📄 TẠO SẴN 3 TRANG SỔ TRỐNG Ở CUỐI FILE (0 / 2 / 3 / 5 TRANG) \u0026 CHỐNG BẤM NHẦM FOOTER: Tự động nối sẵn các trang giấy có nền sổ + 10 dòng trống Style Normal 11pt ở cuối để bấm vào gõ/dán bài hay Ctrl+Enter tạo trang mới mượt 100%, tránh click nhầm xuống vùng Footer làm lặp chữ mọi trang.",
-                      "🧹 DỨT ĐIỂM LỖI LẶP ĐÔI `NGỮ PHÁP TRỌNG TÂM`, BỔ SUNG FONT VIẾT TAY THẬT (`Segoe Print` Sẵn Windows + `Mali`, `Patrick Hand`, `Playpen Sans`, `Shantell Sans`, `Itim`, `Pangolin`, `Grandstander`) \u0026 2 TRANG A4 DEMO FULL 95% CHIỀU DÀI!"
+                      "📐 CHUẨN HÓA KHOẢNG CÁCH TUYỆT ĐỐI: Giữa các `[CHỦ ĐỀ]` / `[IN]/[TO]` cách 1 dòng; giữa 2 nhánh trong toàn bộ Cây ASCII cách 0.5 dòng (hàng con bên trong = 0); giữa các đoạn Story cách 0.5 dòng; từ Header đến rìa trên của Hình cách 1 dòng; khóa chiều cao ảnh Phonetics về bội số nguyên dòng để 0% lệch dòng dưới ảnh.",
+                      "📝 3 Ô DÒNG ĐẦU TRANG 1 (TRÁI • GIỮA • PHẢI) + 3 COMBO 1 CHẠM: Tùy chỉnh tự do `Họ và tên:...` (canh trái) + ô canh giữa + ô canh phải trên cùng 1 dòng bằng Tab-Stop chuẩn Word/LibreOffice.",
+                      "🧠 STORY CONFUSING WORDS CHUẨN THI CỬ \u0026 `Nhớ vậy cho dễ nè:`: Đổi `Quy tắc nhận biết:` thành `Nhớ vậy cho dễ nè:` (áp dụng ngay cho cả bài cũ khi xuất file!) và khóa Prompt Part 10 (Web + Code.gs) tạo 100% cặp dễ nhầm thật sự, CẤM cặp trái nghĩa thuần túy.",
+                      "🎛️ TINH GỌN XƯỞNG SỔ TAY (4 GÁY × 4 GIẤY × 8 FONT) + TẢI NHANH HS KHÔNG ĐÓNG XƯỞNG: Thay 3 lỗ thành Đục 26 lỗ liên tục; xóa Vở Lề Kép, Khung Sách Kép, Sọc Xám Xen Kẽ \u0026 4 font (Patrick Hand, Grandstander, Segoe Print, Pangolin); luôn chừa sẵn 3 trang sổ trống cuối file; bấm `⚡ Áp Dụng \u0026 Tải Bản HS (2s • Giữ Xưởng)` tải ngay ~1s mà không tắt Popup!"
                   ],
-    "buildId":  "20261223_150826",
-    "updatedAtVN":  "23/12/2026 15:08:25"
+    "buildId":  "20261223_153725",
+    "updatedAtVN":  "23/12/2026 15:37:25"
 }

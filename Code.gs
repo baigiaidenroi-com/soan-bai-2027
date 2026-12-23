@@ -1,5 +1,5 @@
 // =========================================================================================
-// ELT STUDIO 2027 V7.11.1 MASTER — Code.gs (100% ZERO-NLM • PHASE 3 OOXML DOCX + PHASE 4 SHEETS)
+// ELT STUDIO 2027 V7.16.0 PERFECT NOTEBOOK — Code.gs (100% ZERO-NLM • PHASE 3 OOXML DOCX + PHASE 4 SHEETS)
 // - GĐ1: 3-Tier Storage (Cache / Properties<1KB / Drive+Sheets) + Auto-Discovery AI Key Hub
 // - GĐ2: Nạp 7 Nguồn + Hybrid OCR 3 Tầng + Checkpoint từng mẻ + Auto-Load Cumulative Memory
 // - GĐ3: Bóc 3 Danh Sách Trực Tiếp bằng Dàn API Keys (100% Zero-NLM, đã xóa sạch Lease-Lock)
@@ -8,7 +8,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "7.11.1",
+  VERSION: "7.16.0",
   DEFAULT_ROOT_FOLDER_ID: "1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
@@ -3618,6 +3618,7 @@ function sanitizeStage5TextG2_(partNum, rawText) {
     }).join("\n");
     t = t.replace(/^(AN\s+INTERESTING\s+STORY\s*-\s*)\[([^\]]+)\]$/im, "$1$2");
     t = t.replace(/([A-Z0-9])\*(?=\s*\()/g, "$1");
+    t = t.replace(/Quy\s+tắc\s+nhận\s+biết\s*:/gi, "Nhớ vậy cho dễ nè:");
     t = t.replace(/\[([A-Z][A-Z0-9\s'-]{1,42})\](?=\s*\()/g, "$1");
     t = t.replace(/(?:\n|^)===\s*(?:TỪ VỰNG MỤC TIÊU|KHO TRUYỆN CŨ|PART\s*[123]\b|NGUỒN\s)[^\n]*[\s\S]*$/i, "");
     t = t.replace(/([^\s(\[])([A-Z]{2,})/g, function(m, prev, word) {
@@ -4308,15 +4309,14 @@ function buildStage5SuperPrompt_(partNum, ctx) {
     "   - **TUYỆT ĐỐI KHÔNG TRÙNG LẶP EMOJI** xuyên suốt cả truyện (mỗi emoji chỉ xuất hiện ĐÚNG 1 LẦN DUY NHẤT!). CẤM dùng emoji vô nghĩa/lệch pha (`🛑`, `🐒`, `🍵` nếu không đúng nghĩa!).\n" +
     "5. **4 KHỐI GIẢI MÃ TỪ DỄ NHẦM CHUẨN SƯ PHẠM (NGAY SAU MỖI ĐOẠN HỒI 1, 2, 3, 4 — ĐÚNG 3 CẶP/KHỐI = 12 CẶP ĐẮT GIÁ):**\n" +
     "   - **TUYỆT ĐỐI KHÔNG VIẾT TIÊU ĐỀ `GÓC GIẢI MÃ`** — đi thẳng vào ĐÚNG **3 dòng bullet** ngay sau đoạn 3, 6, 9, 12.\n" +
-    "   - **LUẬT CONFUSING WORDS CHUẨN THI CỬ (ZERO GHÉP BỪA):**\n" +
-    "     * **Vế A (`KEYWORD A`)** PHẢI là 1 từ khóa mục tiêu vừa xuất hiện trong 3 đoạn văn ngay phía trên.\n" +
-    "     * **Vế B (`KEYWORD B`)** PHẢI là **TỪ DỄ NHẦM THẬT SỰ VỚI VẾ A TRONG ĐỀ THI** (được phép lấy từ trong bài HOẶC từ ngoài bài nếu cần để tạo cặp dễ nhầm thật sự!), BẮT BUỘC thuộc ĐÚNG 1 trong 4 nhóm chuẩn:\n" +
-    "       (1) **Dễ nhầm mặt chữ / cùng gốc**: `ADOPT vs ADAPT`, `EXTENDED vs EXPANDED`, `MEMORISE vs REMEMBER`, `PRESERVE vs CONSERVE`, `CUSTOM vs COSTUME`, `PERSONAL vs PERSONNEL`.\n" +
-    "       (2) **Cùng động từ/tính từ khác giới từ**: `BREAK INTO vs BREAK IN`, `BE DEPENDENT ON vs BE INDEPENDENT OF / DEPEND ON`, `PASS DOWN vs PASS AWAY`, `TURN OUT vs TURN UP`, `EAT OUT vs EAT UP`.\n" +
-    "       (3) **Gần nghĩa nhưng khác cấu trúc/ngữ cảnh**: `BE IMPORTANT TO vs BE NECESSARY FOR`, `CLOSE-KNIT vs FRIENDLY`, `SEIZE AN OPPORTUNITY vs TAKE A CHANCE`, `WELL-PRESERVED vs ANCIENT`.\n" +
-    "       (4) **Cặp khái niệm đối lập trực tiếp**: `EXTENDED FAMILY vs NUCLEAR FAMILY`, `FAST-PACED LIFESTYLE vs BALANCED LIFESTYLE`.\n" +
-    "     * **CẤM TUYỆT ĐỐI** ghép 2 từ không liên quan chỉ vì cùng nằm trong 1 đoạn (VD CẤM: `BUDDHIST MONK vs DYE FABRIC`, `WELL-PRESERVED TRADITIONS vs FAMILY-ORIENTED`, `BE EXCITED ABOUT vs BE SURE ABOUT`, `BELIEVE IN vs BE USED FOR`)!\n" +
-    "   - Định dạng chuẩn 1 dòng bullet: `• **KEYWORD A vs KEYWORD B** => [Phân tích ngắn gọn sắc bén điểm khác biệt cốt lõi & bẫy hay sai]. Quy tắc nhận biết: [1 câu chốt cực bén]. Ví dụ KEYWORD A: [Câu ngắn <=10 từ] [Dịch VN]. Ví dụ KEYWORD B: [Câu ngắn <=10 từ] [Dịch VN].`\n" +
+    "   - **LUẬT CONFUSING WORDS CHUẨN THI CỬ (ƯU TIÊN 100% CẶP DỄ NHẦM — CẤM CẶP TRÁI NGHĨA!):**\n" +
+    "     * **Vế A (`KEYWORD A`)** PHẢI là 1 từ khóa mục tiêu vừa xuất hiện trong đoạn văn ngay phía trên.\n" +
+    "     * **Vế B (`KEYWORD B`)** PHẢI là **TỪ DỄ NHẦM THẬT SỰ VỚI VẾ A TRONG ĐỀ THI** (ưu tiên lấy từ dễ nhầm ngoài bài hoặc trong bài), BẮT BUỘC thuộc ĐÚNG 1 trong 3 nhóm Confusing Words kinh điển:\n" +
+    "       (1) **Dễ nhầm mặt chữ / phát âm / cùng gốc**: `ADOPT vs ADAPT`, `EXTENDED vs EXPANDED`, `MEMORISE vs REMEMBER`, `PRESERVE vs CONSERVE`, `CUSTOM vs COSTUME`, `PERSONAL vs PERSONNEL`, `PRIVACY vs PRIVATE`, `TRADITIONAL vs HISTORICAL`.\n" +
+    "       (2) **Cùng động từ / tính từ nhưng khác giới từ / tiểu từ (bẫy điền giới từ)**: `BE BASED ON vs BE FOUNDED ON`, `PASS DOWN vs PASS AWAY / PASS OUT`, `TURN OUT vs TURN UP / TURN INTO`, `TAKE PART IN vs TAKE PLACE / TAKE CARE OF`, `BE FAMOUS FOR vs BE FAMOUS AS`, `BE IMPORTANT TO vs BE NECESSARY FOR`, `BE PACKED WITH vs BE CROWDED WITH`.\n" +
+    "       (3) **Gần nghĩa nhưng khác ngữ cảnh / collocation**: `SEIZE AN OPPORTUNITY vs TAKE A CHANCE`, `PURSUE EDUCATION vs ATTEND SCHOOL`, `DYE FABRIC vs PAINT`, `CLOSE-KNIT vs INTIMATE`, `ACCESS INFORMATION vs APPROACH`.\n" +
+    "     * **CẤM TUYỆT ĐỐI TẠO CẶP TỪ TRÁI NGHĨA (ANTONYMS)** như `✗ EXTENDED FAMILY vs NUCLEAR FAMILY`, `✗ MEET DEADLINES vs MISS DEADLINES`, `✗ BE DEPENDENT ON vs BE INDEPENDENT OF`, `✗ BE EXCITED ABOUT vs BE BORED WITH`, `✗ EAT OUT vs EAT IN` — và CẤM ghép 2 từ không liên quan!\n" +
+    "   - Định dạng chuẩn 1 dòng bullet: `• **KEYWORD A vs KEYWORD B** => [Phân tích ngắn gọn sắc bén điểm khác biệt cốt lõi & bẫy hay sai]. Nhớ vậy cho dễ nè: [1 câu chốt cực dễ nhớ]. Ví dụ KEYWORD A: [Câu ngắn 8–10 từ đủ S+V] [Dịch VN]. Ví dụ KEYWORD B: [Câu ngắn 8–10 từ đủ S+V] [Dịch VN].`\n" +
     "   - Xưng hô chỉ dùng `thầy` và `các bạn`.\n" +
     "6. Cuối cùng ghi đúng 4 dòng Blacklist chống trùng tuyệt đối cho các Unit sau:\n" +
     "=== TÓM TẮT CỐT TRUYỆN (OLD_STORY) ===\n- Nhân vật: [Liệt kê đầy đủ tên tất cả nhân vật]\n- Bối cảnh: [Địa danh & không gian chính]\n- Bảo bối/Vật phẩm: [Các vật phẩm trung tâm]\n- Cú Twist/Mô-típ: [Tóm tắt 2-3 cú twist & cốt truyện chính]\n\n" +

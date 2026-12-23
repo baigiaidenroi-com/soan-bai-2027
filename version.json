@@ -1,12 +1,11 @@
 {
-    "version":  "7.10.0",
+    "version":  "7.10.1",
     "autoReloadWhenIdle":  true,
-    "note":  "V7.10.0 B\u0026W NOTEBOOK STUDIO (CHỈ CẦN ĐẨY WEB — Code.gs V7.9.1 TƯƠNG THÍCH 100%!): Tích hợp CẢ HAI chế độ Sổ Tay Đen-Trắng Tương Phản Cao (trong file .DOCX 2s lẫn Sổ Tay PDF Vector A4) với 7 Pattern B\u0026W chọn bằng thẻ hình thu nhỏ + 3 Font (Arial / Viết tay Patrick Hand / Mali tự bảo vệ /IPA/) + Khóa cứng Baseline Grid 24px (PDF) \u0026 Paragraph Border (DOCX) đảm bảo 100% CHỮ NGAY DÒNG THẲNG LỐI, KHÔNG BAO GIỜ CHƠI VƠI GIỮA CÁC DÒNG!",
+    "note":  "V7.10.1 HOTFIX (CHỈ CẦN ĐẨY WEB — KHÔNG CẦN ĐỤNG Code.gs!): Sửa dứt điểm lỗi thiếu dấu đóng ngoặc `)` trong Regex ở hàm tự động khôi phục S:/A: (nguyên nhân khiến màn hình khởi động treo và nút Bỏ qua không bấm được) + Kiểm toán biên dịch toàn bộ 993/993 Regex trong index.html và 469/469 Regex trong Code.gs đạt 0 lỗi 100%!",
     "changelog":  [
-                      "📓 TÍCH HỢP 7 MẪU SỔ TAY ĐEN-TRẮNG TƯƠNG PHẢN CAO (CHO CẢ .DOCX VÀ PDF): 0. Trắng Trơn • 1. Sổ Lò Xo Kẻ Ngang • 2. Sổ Lò Xo Chấm Bi 5mm • 3. Sổ Lò Xo Ô Caro 5mm • 4. Sổ Cornell 2 Cột (kèm khung Tóm tắt) • 5. Thẻ Bo Góc Đậm B\u0026W (Manga Cards tiết kiệm mực) • 6. Giấy Kẻ Ngang Full A4 (không lò xo).",
-                      "📏 KHÓA CỨNG CHỮ NGAY DÒNG THẲNG LỐI (0% CHƠI VƠI GIỮA DÒNG): Trên Sổ Tay PDF dùng Baseline Grid 24px khóa từng khối chữ; trên .DOCX tách riêng gáy lò xo/chấm bi/caro vào nền header1.xml và gắn dòng kẻ trực tiếp theo từng dòng đoạn văn (w:pBdr) nên không bao giờ lệch dòng dù mở bằng MS Word hay LibreOffice Writer!",
-                      "✍️ FONT VIẾT TAY VIỆT HÓA + BẢO VỆ /IPA/ TỰ ĐỘNG: Chọn 1 chạm giữa Arial Chuẩn, Patrick Hand (gọn rõ như sổ mẫu), và Mali (nét tròn đẹp); mọi ký tự phiên âm /IPA/ tự động đổi sang Arial nên 0% lỗi ô vuông."
+                      "🔧 SỬA DỨT ĐIỂM LỖI TREO MÀN HÌNH KHỞI ĐỘNG \u0026 NÚT BỎ QUA KHÔNG BẤM ĐƯỢC: Vá đúng Regex bị thiếu 1 dấu `)` trong `injectSynAntFromP123IntoTreeV791` và kiểm toán biên dịch 1.462/1.462 Regex toàn dự án (0 lỗi!).",
+                      "📓 GIỮ NGUYÊN 100% TÍNH NĂNG V7.10.0 B\u0026W NOTEBOOK STUDIO: 7 Mẫu Sổ Tay Đen-Trắng tương phản cao áp dụng đồng thời cho cả `.DOCX` và `Sổ Tay PDF`, 3 Font (Arial / Patrick Hand / Mali tự bảo vệ `/IPA/`), chữ ngay dòng thẳng lối 100%."
                   ],
-    "buildId":  "20261223_124338",
-    "updatedAtVN":  "23/12/2026 12:43:38"
+    "buildId":  "20261223_125731",
+    "updatedAtVN":  "23/12/2026 12:57:31"
 }

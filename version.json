@@ -1,12 +1,12 @@
 {
-    "version":  "7.11.1",
+    "version":  "7.12.0",
     "autoReloadWhenIdle":  true,
-    "note":  "V7.11.1 MASTER (Web + Code.gs): (1) Dứt điểm 100% lỗi lưu PDF ra 0 byte trên Chrome (bỏ bảng \u003ctable\u003e bao ngoài đa trang \u0026 margin 0mm, dùng kiến trúc phẳng \u003csection\u003e + gáy lò xo 0..10mm cách chữ đúng 4mm); (2) Chuẩn hóa file .DOCX chỉnh sửa tự do trong MS Word \u0026 LibreOffice (styles.xml đồng bộ font đang chọn, nền trắng sạch dưới chữ \u0026 Header, chống rớt cô đơn, tự có dòng viết đáp án 50Q); (3) Tự động gộp các câu trong cùng 1 đoạn Story viết liền mạch (áp dụng tức thì cho cả bài cũ lẫn bài mới)!",
+    "note":  "V7.12.0 DIRECT-ON-NOTEBOOK (CHỈ CẦN ĐẨY WEB — Code.gs V7.11.1 TƯƠNG THÍCH 100%!): Chữ viết TRỰC TIẾP LÊN TỪNG DÒNG SỔ (bỏ sạch hộp trắng đè nền sổ) với lưới khóa toán học 18pt (360 twips trong .DOCX / 24px trong PDF) cho cả 5 mẫu giấy sổ tay (Kẻ Ngang, Chấm Bi, Ô Caro, Cornell, Full A4) + Tự tách nền trắng của 6 ảnh Manga thành mực đen trong suốt (PNG alpha) hòa trực tiếp lên trang sổ!",
     "changelog":  [
-                      "🛡️ SỬA DỨT ĐIỂM LỖI PDF 0 BYTE TRÊN CHROME: Loại bỏ hoàn toàn bảng `\u003ctable class=\u0027page-layout-tbl\u0027\u003e` và `@page margin: 0mm` (nguyên nhân làm SkPDF crash tạo file 0KB); quay về kiến trúc `\u003csection\u003e` phẳng an toàn 100% kết hợp lề trái `@page` 5mm + lò xo `0..10mm` + nội dung bắt đầu từ `14mm` (vừa 0% file 0 byte, vừa 0% che chữ/cột `No.`).",
-                      "📝 CHUẨN HÓA FILE `.DOCX` ĐỂ THÊM BÀI \u0026 EDIT THOẢI MÁI TRONG WORD / LIBREOFFICE: Đồng bộ `styles.xml` theo đúng font đã chọn (Arial / Patrick Hand / Mali) để gõ thêm chữ mới tự khớp font 100%; Header \u0026 mọi đoạn văn đều có nền trắng sạch trên họa tiết sổ tay (không dùng bảng lớn khóa trang), đầy đủ `keepNext`/`keepLines` chống rớt cô đơn và dòng kẻ `→ ......` cho 50 câu Transformation.",
-                      "📖 STORY VIẾT LIỀN MẠCH CÙNG ĐOẠN (KHÔNG CÒN XUỐNG DÒNG TỪNG CÂU): Bổ sung `groupStoryBlocksV711` tự động nối liền toàn bộ các câu cùng 1 Hồi thành 1 đoạn văn trôi chảy căn đều 2 bên trên cả `.DOCX` lẫn PDF (có hiệu lực ngay cả với bài đã tạo trước đó!), đồng thời cập nhật Prompt Part 10 cho các bài mới."
+                      "✍️ CHỮ VIẾT TRỰC TIẾP TRÊN TỪNG DÒNG SỔ (0% HỘP TRẮNG ĐÈ SỔ • 0.00px LỆCH DÒNG): Gỡ bỏ hoàn toàn lớp hộp trắng đè nền trên cả `.DOCX` lẫn `Sổ Tay PDF`; đồng bộ toán học lưới 18pt (`360 twips` exact trên Word/LibreOffice \u0026 `24px` trên PDF) để 100% dòng chữ (Story liền mạch, Confusing Words, Cây Word Form/Prep/Vocab/Grammar, 50Q Transformation) ngồi sát ngay trên từng dòng kẻ / hàng chấm bi / ô caro!",
+                      "🖤 6 ẢNH MANGA MỰC TRONG SUỐT HÒA VÀO SỔ TAY: Tự động tách nền trắng thành PNG trong suốt (`alpha = 0`) cho cả 6 ảnh Manga khi xuất `.DOCX` và `PDF` (kèm công tắc bật/tắt 1 chạm `🖤 Mực trong suốt lên sổ`) để nét vẽ đen hiện trực tiếp trên trang sổ thay vì dán tấm hình nền trắng lên trên.",
+                      "🛡️ GIỮ NGUYÊN 100% V7.11.1: PDF xuất mượt không bao giờ 0 KB, Story liền đoạn, 0 lỗi thẻ `strong\u003e`, `.DOCX` mở chỉnh sửa \u0026 thêm bài tự do theo đúng font đang chọn."
                   ],
-    "buildId":  "20261223_133250",
-    "updatedAtVN":  "23/12/2026 13:32:50"
+    "buildId":  "20261223_134537",
+    "updatedAtVN":  "23/12/2026 13:45:37"
 }

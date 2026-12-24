@@ -1,0 +1,34 @@
+========================================================================================
+HƯỚNG DẪN CẬP NHẬT & NGHIỆM THU — ELT STUDIO 2027 V8.6.0 JSON-LOCKED MASTER
+(0% CẦN OCR LẠI — DỮ LIỆU OCR UNIT 7 ĐÃ LƯU SẴN TRÊN DRIVE B2_OCR!)
+========================================================================================
+
+1. CẬP NHẬT (~30 GIÂY — GIỮ NGUYÊN 100% DÀN API KEY, LINK GAS & FULL OCR TRÊN DRIVE!)
+- Giải nén đè toàn bộ tệp trong `ELT_SOAN_BAI_2027_V8_6_0_JSON_LOCKED.zip` vào thư mục
+  dự án trên máy -> bấm đúp `1_CLICK_DAY_LEN_GITHUB.bat` -> đợi Vercel build ~25s.
+- Dán đè `Code_gs_V8_6_0_JSON_LOCKED_FULL.txt` vào `Code.gs` trên Apps Script ->
+  Ctrl+S -> Triển khai -> Quản lý các bản triển khai -> Bút chì -> Phiên bản mới ->
+  Triển khai (giữ nguyên URL cũ).
+- Nhấn `Ctrl + Shift + R` trên trình duyệt -> xác nhận góc trái trên hiện **`V8.6.0`**.
+  (Nhờ Két Vault V8.5.1, toàn bộ dàn API Key + Link GAS được giữ nguyên 100%!)
+
+2. CHẠY THẲNG BƯỚC 3 CHO L9_UNIT_7 (KHÔNG CẦN OCR LẠI!)
+- Toàn bộ Full OCR của Unit 7 đã được Checkpoint & lưu đầy đủ trên Drive `B2_OCR`.
+- Chỉ cần chọn bài `L9_UNIT_7`, kéo xuống **Bước 3** và bấm thẳng:
+  `⚡ CHẠY RADAR 100% & BÓC 3 LIST SONG SONG ➔ BƯỚC 4`
+- Kiểm chứng 6 tiêu chí sau khi chạy (~20–25 giây):
+  [1] Đếm số lượng chính xác tuyệt đối: `25/25 gốc` • `50/50 cụm` • `20/20 cụm`
+      (0% lỗi 104/50, 0% lỗi 80/20, 0% câu ví dụ biến thành từ vựng!).
+  [2] Vocab 50 cụm 100% 2–3 từ, ĐA DẠNG TỪ GỐC (mỗi từ như `NATURAL`, `SCENIC`,
+      `BREATHTAKING` chỉ xuất hiện tối đa 1 lần, không còn gom 4 cụm `NATURAL ...`!).
+  [3] Prep 20 cụm bám sát OCR thật của Unit 7 (từ nào có trong OCR có `(N lần)`, từ nào
+      ngoài OCR được gắn `[Bù SGK]` màu Cam trung thực), sắp chuẩn A–Z bỏ qua `BE `,
+      không còn lỗi `is BE committed TO` hay `Antonyms: N/A`!
+  [4] WF 25 gốc: các danh từ không giàu phái sinh (`coral`, `peak`, `paradise`...) tự
+      động đi sang Vocab; L9 tạo FULL phái sinh tự nhiên, không còn `[V]` trên động từ!
+  [5] Thử xóa tay 1 từ MUST bất kỳ khỏi khung WF -> thấy ngay chip đỏ ở trên hiện nút
+      `➔ Vocab` | `➔ Prep` | `➔ WF` -> bấm `➔ Vocab` để tạo Collocation 2–3 từ và chèn
+      thẳng vào khung Vocab đúng thứ tự A–Z!
+  [6] Thử bấm `🔧 Sửa Format` trên bất kỳ khung nào -> chạy JSON Mode luôn giữ đúng
+      chuẩn 25 / 50 / 20, không bao giờ phình lên 30/25 hay 61/50!
+========================================================================================

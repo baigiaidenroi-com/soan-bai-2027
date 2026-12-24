@@ -1,12 +1,12 @@
 {
-    "version":  "8.5.1",
+    "version":  "8.7.0",
     "autoReloadWhenIdle":  true,
-    "note":  "V8.5.1 VAULT-PROOF (CHỐNG MẤT API KEY VĨNH VIỄN): (1) Két Bảo Vệ 3 Tầng: tự sao lưu kép dàn API Key + Link GAS/Drive/Sheet sang IndexedDB Vault riêng (`ELT_CONFIG_VAULT_DB_V1`, tự hồi phục trong 50ms nếu localStorage trống) + 1-Click Lưu/Kéo Két trên Drive `00_SYSTEM` + Tải/Nạp Backup `.JSON`; (2) Đổi `clearAppCacheKeepDriveV81` sang Blacklist-Only chỉ xóa đúng key nháp tạm — KHÔNG BAO GIỜ chạm tới API Key/Link \u0026 tôn trọng đúng Chế độ đang mở; (3) Khóa chống tự hủy trong `parseApiKeysUI()`, gỡ sạch nút Reset trắng trình duyệt \u0026 `localStorage.clear()`; (4) Chặn Auto-Reload khi đang mở Modal Key Hub/Cài Đặt, fix treo `⏳` khi thiếu GAS, đồng bộ badge màu cho `🌳 Cây Trực Quan` \u0026 xóa bản trùng `fixSingleCurationBoxUI`.",
+    "note":  "V8.7.0 ZERO-ANCHOR / ZERO-LEGACY MASTER (14/14 LỖ HỔNG ĐÃ KHÓA SẠCH): (1) Zero Prompt Anchoring 100% trên cả index.html \u0026 Code.gs (xóa sạch từ vựng mẫu cứng khỏi mọi JSON Schema B3/B4/B5); (2) Kiểm Chứng OCR Thật 2 Chốt Chặn (cửa sổ chặt \u003c=45kt cùng mệnh đề -\u003e diệt 100% từ ảo 0-hit sau T1A + gắn `(N lần)` thật hoặc `[Bù SGK]` trung thực); (3) Khóa cân bằng 25 WF (15+10) | 50 Vocab (17/17/16, 0% trùng WF, Max-1 Content Root chặt) | 20 Prep (10 Prepositions + 10 Phrasal Verbs, 15+5, 0% cắt cụt PhrV); (4) 100% JSON-Locked toàn trình B3 + B4 (kể cả Master Fix, Sửa Format 3 luồng Vocab, Chuyển MUST ➔ Vocab/Prep/WF, tự vá JSON + retry đổi Key) và dọn sạch 25KB code cũ chồng chéo; (5) Vá sạch 6/6 lỗi tên biến/DOM ID ở Chế độ 3 Giải Bài Tập + Modal Auto-Reload Guard + giữ nguyên 100% Két Bảo Vệ 3 Tầng V8.5.1!",
     "changelog":  [
-                      "🔐 KÉT BẢO VỆ 3 TẦNG CHỐNG MẤT API KEY VĨNH VIỄN: Tự sao lưu kép dàn Key + Link GAS/Drive/Sheet sang IndexedDB Vault bất khả xâm phạm (tự khôi phục trong 50ms nếu localStorage trống) + nút `☁️ Lưu Két Drive` / `📥 Khôi Phục Từ Drive` (`00_SYSTEM`) + `💾 Tải .JSON` / `📂 Nạp .JSON` ngay trong Key Hub \u0026 Cài Đặt!",
-                      "🛡️ CHUYỂN DỌN APP SANG BLACKLIST NHÁP \u0026 KHÓA CHỐNG TỰ HỦY: `clearAppCacheKeepDriveV81` chỉ xóa đúng các key nháp bài (`elt_v721_part_ts_`, `elt_v79_unit_title_`...), tôn trọng đúng Chế độ 1/2/3 đang mở; gỡ bỏ hoàn toàn nút xóa cấu hình \u0026 `localStorage.clear()`; thêm khóa chống tự hủy trong `parseApiKeysUI()`.",
-                      "✨ HOÀN THIỆN UX CHỐNG NGẮT QUÃNG: Chặn Auto-Reload khi đang mở bất kỳ Modal nào (không đá mất dữ liệu khi đang dán Key); sửa hết lỗi treo chữ `⏳` \u0026 `Đang đồng bộ...` khi chưa dán Link GAS; đồng bộ badge màu `[Bù OCR]`/`[Bù SGK]`/`[Nạp MUST*]` trên cả `🌳 Cây Trực Quan`."
+                      "🚫 ZERO PROMPT ANCHORING \u0026 0% ẢO GIÁC OCR: Xóa sạch 100% từ vựng mẫu cứng khỏi mọi JSON Schema \u0026 prompt B3/B4/B5/Code.gs; thêm Chốt 1 diệt 100% từ ảo 0-hit sau T1A bằng cửa sổ chặt cùng mệnh đề (\u003c=45kt) và Chốt 2 kiểm toán cân bằng 25 WF / 50 Vocab (Max-1 từ gốc, 0% trùng WF) / 20 Prep (10 Prep + 10 PhrV).",
+                      "🔒 100% JSON-LOCKED TOÀN TRÌNH B3 \u0026 B4 + SINGLE SOURCE OF TRUTH: Chuyển toàn bộ Tầng 2 (5 luồng), `🔧 Sửa Format` (Vocab tách 3 luồng chống chạm trần token), `⚡ Master Fix B4`, `➔ Vocab/Prep/WF` cho từ MUST thiếu sang 100% JSON Mode có tự vá JSON + auto-retry 3 Key; cắt bỏ sạch 25KB code free-text cũ chồng chéo!",
+                      "🎯 VÁ SẠCH 6/6 LỖI CHẾ ĐỘ 3 (`🎯 GIẢI BÀI TẬP`) \u0026 MODAL GUARD: Sửa triệt để lỗi trắng Preview A4 (`#solverA4PreviewStage`), lỗi `collapsedCards`/`masterVault` khi giải Dạng 2 MCQ \u0026 Dạng 3 Transformation, sửa `✨ Mẻ Mới` dọn sạch Chế độ 3 và khóa Auto-Reload khi mở Blackbox/Xưởng Sổ Tay!"
                   ],
-    "buildId":  "20261224_122500",
-    "updatedAtVN":  "24/12/2026 12:25:00"
+    "buildId":  "20261224_203920",
+    "updatedAtVN":  "24/12/2026 20:39:20"
 }

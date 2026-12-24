@@ -1,5 +1,5 @@
 // =========================================================================================
-// ELT STUDIO 2027 V8.5.1 VAULT-PROOF (3-TIER CONFIG VAULT + ZERO KEY-LOSS + 2-TIER 5-STREAM FULL-OCR + L6-L9 WOW) — Code.gs (100% ZERO-NLM • PHASE 3 OOXML DOCX + PHASE 4 SHEETS)
+// ELT STUDIO 2027 V8.7.0 ZERO-ANCHOR MASTER (0% PROMPT ANCHORING • 2-GATE OCR VERIFY • 100% JSON-LOCKED B3/B4 • FULL 3-TYPE SOLVER) — Code.gs (100% ZERO-NLM • PHASE 3 OOXML DOCX + PHASE 4 SHEETS)
 // - GĐ1: 3-Tier Storage (Cache / Properties<1KB / Drive+Sheets) + Auto-Discovery AI Key Hub
 // - GĐ2: Nạp 7 Nguồn + Hybrid OCR 3 Tầng + Checkpoint từng mẻ + Auto-Load Cumulative Memory
 // - GĐ3: Bóc 3 Danh Sách Trực Tiếp bằng Dàn API Keys (100% Zero-NLM, đã xóa sạch Lease-Lock)
@@ -8,7 +8,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "8.5.1",
+  VERSION: "8.7.0",
   DEFAULT_ROOT_FOLDER_ID: "1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
@@ -2970,7 +2970,7 @@ function handleAutoFillMissingMust_(payload) {
     "   - Đồng nghĩa: syn1, syn2\n" +
     "   - Trái nghĩa: ant1, ant2\n" +
     "   - Ví dụ: Simple A1-A2 sentence (8-12 words, explicit S+V) with ROOT*. [Dịch VN]\n\n" +
-    "[VOCAB] (LUẬT CỨNG 100% COLLOCATION 2–3 TỪ — CẤM TUYỆT ĐỐI TỪ ĐƠN 1 TỪ! Nếu từ MUST gốc là 1 từ đơn, BẮT BUỘC ghép thành collocation 2–3 từ tự nhiên giữ nguyên mặt từ MUST + đặt * cuối cụm, VD: privacy => PROTECT PERSONAL PRIVACY*)\n" +
+    "[VOCAB] (LUẬT CỨNG 100% COLLOCATION 2–3 TỪ — CẤM TUYỆT ĐỐI TỪ ĐƠN 1 TỪ! Nếu từ MUST gốc là 1 từ đơn, BẮT BUỘC ghép thành collocation 2–3 từ tự nhiên giữ nguyên mặt từ MUST + đặt * cuối cụm, ghép nguyên mặt từ MUST thành cụm 2–3 từ tự nhiên + đặt 1 dấu * cuối cụm)\n" +
     "COLLOCATION 2-3 WORDS* [Nạp MUST*] (pos) /IPA/ — nghĩa tiếng Việt\n" +
     "   - Đồng nghĩa: syn1, syn2\n" +
     "   - Trái nghĩa: ant1, ant2\n" +
@@ -3005,16 +3005,16 @@ function handleUpgradeVocabCollocations_(payload) {
   var prompt =
     "VAI TRÒ: Chuyên gia biên soạn từ vựng luyện thi THCS/HSG (" + gradeCode + " ➔ trần " + targetCeiling + ").\n" +
     "NHIỆM VỤ: NÂNG CẤP & HOÀN THIỆN DANH SÁCH VOCABULARY CHUẨN COLLOCATION (mục tiêu 46–50 mục chất lượng cao, chia ĐÚNG 3 CHỦ ĐỀ cân đối):\n" +
-    "1. LUẬT COLLOCATION 2–4 TỪ (BẮT BUỘC): ≥75%–85% danh sách PHẢI ở dạng **Collocation / Cụm cố định 2–4 từ** đắt giá (Verb+Noun, Adj+Noun, Noun+Noun — VD: RELEASE LANTERNS, WORSHIP ANCESTORS, KEEP TRADITIONS ALIVE, FAMILY REUNION, COASTAL AREA). CHỈ giữ 1 từ đơn khi từ đó cực kỳ đặc trưng/học thuật đứng độc lập mà ghép thêm sẽ bị gượng (VD: ACROBATICS*, LONGEVITY*, MONK*).\n" +
-    "2. BẢO TOÀN 100% TỪ MUST (*): Mọi từ có dấu `*` trong danh sách hiện tại (và trong MUST) PHẢI giữ nguyên mặt từ khóa + dấu `*` ở cuối (nếu nâng từ đơn MUST lên collocation thì giữ nguyên mặt từ MUST bên trong cụm và đặt `*` cuối cụm, VD: `RELEASE LANTERNS*`).\n" +
+    "1. LUẬT COLLOCATION 2–4 TỪ (BẮT BUỘC): ≥75%–85% danh sách PHẢI ở dạng **Collocation / Cụm cố định 2–4 từ** đắt giá (Verb+Noun, Adj+Noun, Noun+Noun — Verb+Noun, Adj+Noun, Noun+Noun — TỐI ĐA 3 TỪ, CẤM từ đơn 1 từ, CẤM lặp từ gốc nội dung giữa các cụm).\n" +
+    "2. BẢO TOÀN 100% TỪ MUST (*): Mọi từ có dấu `*` trong danh sách hiện tại (và trong MUST) PHẢI giữ nguyên mặt từ khóa + dấu `*` ở cuối (nếu nâng từ đơn MUST lên collocation thì giữ nguyên mặt từ MUST bên trong cụm và đặt `*` cuối cụm).\n" +
     "3. CẤM TRÙNG 100%: TUYỆT ĐỐI KHÔNG lặp bất kỳ từ nào trong DONE_VOCAB hoặc danh sách Word Form / Prep đã chọn.\n" +
     "4. Bù thêm các collocation sát ngữ cảnh Unit (từ trích đoạn OCR bên dưới) để đạt đủ 46–50 mục cân bằng (Danh/Cụm danh từ ~45%, Tính từ ~25%, Cụm động từ/hành động ~30%). Sắp xếp ABC trong từng Chủ đề.\n" +
     "5. Định dạng chuẩn (KHÔNG lời chào, KHÔNG câu hỏi kết):\n" +
     "THEME 1: [ENGLISH THEME NAME IN ALL CAPS]\n" +
-    "1. FAMILY REUNION* (n) /ˈfæməli riːˈjuːniən/ — cuộc sum họp gia đình\n" +
-    "   - Đồng nghĩa: family gathering, get-together\n" +
-    "   - Trái nghĩa: \n" +
-    "   - Ví dụ: Tet is a warm FAMILY REUNION*. [Tết là một cuộc sum họp gia đình ấm áp.]\n\n" +
+    "1. <2_TO_3_WORD_COLLOCATION>* (pos) /<IPA>/ — <Nghĩa tiếng Việt>\n" +
+    "   - Đồng nghĩa: <2 từ đồng nghĩa tiếng Anh>\n" +
+    "   - Trái nghĩa: <2 từ trái nghĩa hoặc để trống>\n" +
+    "   - Ví dụ: <Câu 8–12 từ A1-A2 đủ S+V chứa cụm từ khóa>. [<Dịch tiếng Việt>]\n\n" +
     "=== DANH SÁCH VOCAB HIỆN TẠI CẦN NÂNG CẤP ===\n" + curVocab + "\n\n" +
     "=== TỪ BẮT BUỘC (MUST) ===\n" + (mustText || "(Không có)").slice(0, 2500) + "\n\n" +
     "=== CẤM LẶP (WORD FORM & PREP ĐÃ CHỌN) ===\n" + (excludeOther || "(Không có)").slice(0, 2500) + "\n\n" +
@@ -3069,7 +3069,7 @@ function handleFixSingleCurationBox_(payload) {
     specificRules =
       "LOẠI KHUNG: **3️⃣ PREP & PHRASAL VERBS**.\n" +
       "- Giữ nguyên 2 nhóm `A. PREPOSITIONS` và `B. PHRASAL VERBS`.\n" +
-      "- QUY TẮC VIẾT HOA TUYỆT ĐỐI: CHỈ viết IN HOA duy nhất GIỚI TỪ / TIỂU TỪ mục tiêu trong cụm & câu ví dụ (VD: `AT an early age`, `BY chance`, `dependent ON*`, `stick TO`, `come UP WITH`), tất cả các chữ khác trong cụm viết thường 100%.\n" +
+      "- QUY TẮC VIẾT HOA TUYỆT ĐỐI: CHỈ viết IN HOA duy nhất GIỚI TỪ / TIỂU TỪ mục tiêu trong cụm & câu ví dụ (khuôn: `BE <adj> <PREP>`, `<verb> <PARTICLE>`), tất cả các chữ khác trong cụm viết thường 100%.\n" +
       "- MỌI mục BẮT BUỘC đủ 4 dòng hoàn chỉnh:\n" +
       "  1. phrase PREP* /IPA/ — Nghĩa tiếng Việt\n" +
       "     - Đồng nghĩa: syn1, syn2\n" +
@@ -3205,7 +3205,7 @@ function buildSingleCategoryTraBaiPrompt_(kind, unitNum, compactText, expectedCo
     return commonHead +
       "QUY TẮC RIÊNG CHO VOCAB:\n" +
       "- Cột C: gợi ý/nghĩa tiếng Việt ngắn gọn, tự nhiên.\n" +
-      "- Cột D: đáp án tiếng Anh tương ứng. Nếu là collocation/cụm nhiều từ thì **động từ/từ nối viết thường + TỪ KHÓA CHÍNH VIẾT HOA** (VD: `do DIY*`, `fold ORIGAMI*`, `wear BRACELETS*`, `play PUZZLES*`, `release LANTERNS*`, `family REUNION*`); nếu là 1 từ đơn đặc trưng thì viết IN HOA (VD: `LONGEVITY*`, `ACROBATICS*`).\n" +
+      "- Cột D: đáp án tiếng Anh tương ứng. Nếu là collocation/cụm nhiều từ thì **động từ/từ nối viết thường + TỪ KHÓA CHÍNH VIẾT HOA** (khuôn: `<verb/modifier lowercase> <MAIN_KEYWORD_ALL_CAPS>*`); nếu là 1 từ đơn thì viết IN HOA (`<WORD_ALL_CAPS>*`).\n" +
       "- Cột E và Cột F: ĐỂ TRỐNG (vẫn giữ đủ 2 dấu TAB cuối dòng).\n\n" +
       "DANH SÁCH VOCAB NGUỒN (" + expectedCount + " mục):\n" + compactText;
   }
@@ -4133,16 +4133,13 @@ function buildPart7B50QSub_(ctx, part7AText) {
     "NHIỆM VỤ (NHỊP 7B): Dựa 100% vào cây LÝ THUYẾT bên dưới, viết ĐẦY ĐỦ 2 MỤC:\n\n" +
     "### II. QUESTION BANK — 50 CÂU SENTENCE TRANSFORMATION\n" +
     "- **CHỈ CHIA ĐÚNG 2 LEVEL (`EASY` VÀ `HARD`) VÀ GOM NHÓM LIÊN TIẾP THEO TỪNG CẤU TRÚC / CHỦ ĐIỂM BIẾN ĐỔI (BẮT BUỘC):**\n" +
-    "  * `**PART A: EASY LEVEL (Q1–Q25)**` — chia thành 4–5 nhóm liên tiếp theo từng cấu trúc/mô hình biến đổi (VD: `• Group 1: V + TO-V / V + V-ING (Q1–Q6)`, `• Group 2: IT IS + ADJ + TO-V ⇔ V-ING + IS + ADJ (Q7–Q12)`, `• Group 3: SPEND + TIME + V-ING ⇔ IT TAKES + O + TIME + TO-V (Q13–Q18)`, `• Group 4: PREFER... TO... ⇔ WOULD RATHER... THAN... (Q19–Q25)`).\n" +
-    "  * `**PART B: HARD LEVEL (Q26–Q50)**` — chia thành 4–5 nhóm nâng cao/bẫy thi liên tiếp theo cấu trúc (VD: `• Group 5: NO USE / NO POINT / WORTH / BUSY (Q26–Q31)`, `• Group 6: STOP / REMEMBER / FORGET / REGRET / TRY (Q32–Q38)`, `• Group 7: PASSIVE & PERFECT FORMS (Q39–Q44)`, `• Group 8: ADVANCED EXAM TRAPS & NATURAL EXPRESSIONS (Q45–Q50)`).\n" +
-    "  *(Nếu chủ điểm Unit là Ngữ pháp khác như Bị động, Câu điều kiện, Tường thuật, Mệnh đề quan hệ... hãy đặt tên Group 1–8 khớp 100% các cấu trúc của chủ điểm đó!)*\n" +
+    "  * `**PART A: EASY LEVEL (Q1–Q25)**` — chia thành 4 nhóm liên tiếp (`• Group 1: <Cấu trúc cơ bản 1 của Unit> (Q1–Q6)` ... `• Group 4: <Cấu trúc cơ bản 4 của Unit> (Q19–Q25)`), BÁM 100% các cấu trúc trong cây Lý thuyết 7A bên dưới!\n" +
+    "  * `**PART B: HARD LEVEL (Q26–Q50)**` — chia thành 4 nhóm nâng cao/bẫy thi liên tiếp (`• Group 5: <Cấu trúc nâng cao/bẫy 1 của Unit> (Q26–Q31)` ... `• Group 8: <Ngoại lệ & bẫy tổng hợp của Unit> (Q45–Q50)`), TUYỆT ĐỐI không lạc sang chủ điểm ngữ pháp của Unit khác!\n" +
     "- **CÂU GỐC CHUẨN GỌN 8–12 TỪ:** Từ vựng A1–A2 đơn giản, thú vị, đủ S+V. KHÔNG lộ đáp án ở mục II.\n" +
     "- **LUẬT 1 — VIẾT HOA CỤM TỪ GỢI Ý BIẾN ĐỔI NGAY TRONG CÂU GỐC (100% CÂU):** Để học sinh nhìn 1 giây thấy ngay cấu trúc gốc.\n" +
     "- **LUẬT 2 — ĐÓNG TRỌN `(KEYWORD)` RIÊNG BIỆT + CÔNG THỨC SÚC TÍCH `[A ⇔ B]` KẾ BÊN** *(trên bản Học sinh, hệ thống sẽ tự in ngược 180° phần `[...]` để không gây phân tâm khi làm bài!)*:\n" +
-    "  * Mẫu chuẩn:\n" +
-    "    `1. IT IS EXCITING TO EXPLORE the hidden caves on this island. (EXPLORING) [IT IS + ADJ + TO-V ⇔ V-ING + IS + ADJ]`\n" +
-    "    `→ `\n" +
-    "    `2. I PREFER reading comics TO watching boring news on TV. (RATHER) [PREFER V-ING TO V-ING ⇔ WOULD RATHER V0 THAN V0]`\n" +
+    "  * Khuôn chuẩn bắt buộc cho mọi câu:\n" +
+    "    `<STT>. <Câu gốc 8–12 từ có CỤM GỢI Ý VIẾT HOA>. (<KEYWORD>) [<CÔNG THỨC A ⇔ CÔNG THỨC B>]`\n" +
     "    `→ `\n" +
     "  * CẤM gộp công thức vào chung ngoặc đơn `(...)` với KW; CẤM viết `USE:`; phần `[...]` CHỈ ghi công thức chuyển đổi ngắn gọn, KHÔNG tiếng Việt.\n\n" +
     "### III. ĐÁP ÁN & GIẢI THÍCH CHI TIẾT (Q1–Q50)\n" +
@@ -5901,7 +5898,7 @@ function buildDirectExtractPromptV4_(listType, gradeCode, unitName, targetCeilin
     "VAI TRÒ: Chuyên gia biên soạn giáo án tiếng Anh THCS Việt Nam (Khối " + gradeCode + " — " + unitName + " — Trần năng lực: " + targetCeiling + ").\n" +
     "TUYỆT ĐỐI KHÔNG lời chào, KHÔNG giải thích, KHÔNG markdown code block. Xuất thẳng danh sách sạch.\n" +
     "QUY TẮC BẮT BUỘC:\n" +
-    "- Bảo toàn 100% từ trong MUST LIST phù hợp nhóm này và gắn dấu `*` ngay sau từ khóa (VD: `CULTURE*`).\n" +
+    "- Bảo toàn 100% từ trong MUST LIST phù hợp nhóm này và gắn dấu `*` ngay sau từ khóa (khuôn: `<KEYWORD>*`).\n" +
     "- LOẠI BỎ 100% mọi từ nằm trong DONE_VOCAB (đã học ở Unit trước).\n\n";
 
   var ctxBlock =
@@ -5924,7 +5921,7 @@ function buildDirectExtractPromptV4_(listType, gradeCode, unitName, targetCeilin
   if (listType === "prep") {
     return headerRule +
       "NHIỆM VỤ: Bóc **20–26 cụm PREPOSITIONS & PHRASAL VERBS** trọng tâm nhất của Unit, chia ĐÚNG 2 mục `A. PREPOSITIONS` và `B. PHRASAL VERBS` (chỉ đưa True Phrasal Verbs vào B), sắp xếp A–Z từng mục.\n" +
-      "QUY TẮC VIẾT HOA: CHỈ viết IN HOA duy nhất GIỚI TỪ / TIỂU TỪ mục tiêu (VD: `AT an early age*`, `BY chance`, `prepare FOR*`, `look UP TO`), các từ khác viết thường 100%.\n" +
+      "QUY TẮC VIẾT HOA: CHỈ viết IN HOA duy nhất GIỚI TỪ / TIỂU TỪ mục tiêu (khuôn: `BE <adj> <PREP>`, `<verb> <PARTICLE>`), các từ khác viết thường 100%.\n" +
       "ĐỊNH DẠNG MỖI MỤC:\n" +
       "A. PREPOSITIONS\n" +
       "1. phrase PREP* /IPA/ — nghĩa tiếng Việt\n" +

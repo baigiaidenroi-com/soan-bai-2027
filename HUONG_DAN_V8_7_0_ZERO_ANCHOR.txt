@@ -1,0 +1,32 @@
+========================================================================================
+HƯỚNG DẪN CẬP NHẬT & NGHIỆM THU — ELT STUDIO 2027 V8.7.0 ZERO-ANCHOR MASTER
+(0% CẦN OCR LẠI • 0% MẤT API KEY • 14/14 LỖ HỔNG ĐÃ KHÓA TUYỆT ĐỐI)
+========================================================================================
+
+1. CẬP NHẬT 2 NƠI (~30 GIÂY)
+- Web App: Giải nén đè toàn bộ tệp trong `ELT_SOAN_BAI_2027_V8_7_0_ZERO_ANCHOR.zip`
+  vào thư mục dự án trên máy -> bấm đúp `1_CLICK_DAY_LEN_GITHUB.bat` -> đợi Vercel ~25s.
+- Apps Script: Mở `Code.gs` -> dán đè toàn bộ `Code_gs_V8_7_0_ZERO_ANCHOR_FULL.txt` ->
+  Ctrl+S -> Triển khai -> Quản lý các bản triển khai -> Bút chì -> Phiên bản mới ->
+  Triển khai (giữ nguyên URL cũ).
+- Nhấn `Ctrl + Shift + R` trên trình duyệt -> xác nhận góc trái trên hiện **`V8.7.0`**.
+  (Nhờ Két Bảo Vệ 3 Tầng, 100% API Key + Link GAS + Full OCR trên Drive đều còn nguyên!)
+
+2. NGHIỆM THU NGAY TRÊN L9_UNIT_7 (KHÔNG CẦN OCR LẠI!)
+- Chọn bài `L9_UNIT_7`, kéo xuống **Bước 3** và bấm thẳng:
+  `⚡ CHẠY RADAR 100% & BÓC 3 LIST SONG SONG ➔ BƯỚC 4`
+- Kiểm tra 7 tiêu chí chuẩn vàng:
+  [1] Đúng chuẩn số lượng: `25/25 gốc` • `50/50 cụm` • `20/20 cụm` (10 Prep + 10 PhrV).
+  [2] 0% từ mẫu lạc đề (`account FOR` / `BE committed TO`... sẽ KHÔNG tự xuất hiện nữa
+      trừ khi thật sự có mặt trong OCR của Unit!).
+  [3] 0% lặp từ gốc trong 50 cụm Vocab (không còn gom 4 cụm `NATURAL ...` hay 2 cụm
+      `SCENIC ...`), 0% trùng họ từ với 25 gốc WF, 100% 2–3 từ (0 câu dài, 0 từ đơn).
+  [4] Nhãn nguồn trung thực 100%: có trong OCR thật -> `(N lần)`, ngoài OCR -> `[Bù SGK]`
+      màu Cam rõ ràng; sắp chuẩn A–Z bỏ qua `BE `, 0% lỗi `is BE` hay `[V]`.
+  [5] Nút chuyển 1 chạm `➔ Vocab` / `➔ Prep` / `➔ WF` trên từng chip MUST thiếu (hoặc
+      từ thầy vừa chủ động xóa khỏi cột WF).
+  [6] Bấm `🔧 Sửa Format` hay `⚡ CHUẨN HÓA TOÀN BỘ B4`: chạy 100% JSON Mode (Vocab tách
+      3 luồng), luôn giữ đúng 25 / 50 / 20, không bao giờ phình lên 104/50, 80/20, 30/25.
+  [7] Chế độ 3 (`🎯 GIẢI BÀI TẬP`): Dạng 1 (Phát âm), Dạng 2 (MCQ) & Dạng 3 (Viết lại
+      câu) đều hiện đầy đủ thẻ B3, Preview A4 1:1 và xuất 2 file .DOCX GV/HS không lỗi!
+========================================================================================

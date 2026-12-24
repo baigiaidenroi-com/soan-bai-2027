@@ -1,0 +1,24 @@
+HƯỚNG DẪN CẬP NHẬT & NGHIỆM THU — ELT STUDIO 2027 V8.2.0 (SOLVER PHASE 3: FULL A4 PREVIEW & .DOCX 3 TẦNG)
+===========================================================================================================
+
+1. CẬP NHẬT NHANH (20 GIÂY)
+- Giải nén đè toàn bộ tệp trong ELT_SOAN_BAI_2027_V8_2_0_SOLVER_PHASE3.zip vào thư mục dự án.
+- Bấm đúp 1_CLICK_DAY_LEN_GITHUB.bat để đẩy Web App lên GitHub / Vercel.
+- Mở Google Apps Script -> dán đè toàn bộ nội dung file Code_gs_V8_2_0_SOLVER_PHASE3_FULL.txt vào Code.gs -> Ctrl+S -> Triển khai -> Quản lý các bản triển khai -> Bút chì -> Phiên bản mới -> Triển khai.
+- Đợi ~25 giây rồi bấm Ctrl + Shift + R trên trình duyệt kiểm tra góc trái trên hiện V8.2.0.
+
+2. CHECKLIST NGHIỆM THU PHASE 3 (SECTION 3 — GIẢI BÀI TẬP)
+[1] Mở lại 1 đề đã giải từ Kho Drive GIAI_BAI_TAP (hoặc chạy B1 -> B2 -> B3 trên đề mới) -> cuộn xuống BƯỚC 4.
+[2] Thử các công tắc trên Thanh Tùy Chỉnh:
+    - Chuyển cỡ chữ 9.5pt (gọn giấy in) <-> 10.5pt (thoáng đọc laptop).
+    - Chuyển Thẻ 2 Cột Thông Minh (24% | 76%) <-> Dọc Chuẩn Plain-Style.
+    - Bật/tắt "Ẩn BrE/AmE giống nhau" & "Định nghĩa thuật ngữ ở lần đầu" -> xem bản Preview A4 cập nhật tức thì.
+[3] Bấm "📦 Tải Cả 2 (Key GV + Đề Sạch HS .DOCX)" (hoặc tải riêng từng file):
+    - Mở file KEY_GIAO_VIEN_A4.docx trên MS Word (bật View -> Navigation Pane) hoặc LibreOffice Writer (bấm F5 -> Headings): kiểm tra thanh bên trái hiện ngay danh sách C1 [B] | ... bấm 1 click nhảy thẳng tới câu đó!
+    - Thử Ctrl+Click vào Q1..Q10 trên Trang 1 -> nhảy thẳng xuống Tầng 2; bấm Ctrl+Click vào [↑ Bảng ĐA] -> quay về Trang 1.
+    - Kiểm tra file DE_SACH_HOC_SINH_A4.docx giữ nguyên 100% nét gạch chân thật và 0% lộ đáp án.
+[4] Bấm "📋 Copy Plain Text 100% Chuẩn Prompt" -> dán thử vào Notepad/Word kiểm tra sạch 100% không có **, *, emoji.
+[5] Kiểm tra cả 3 file đã tự đồng bộ lên Drive/GIAI_BAI_TAP/[Tên Đề]/B4_FINAL_DOCX/.
+
+3. BƯỚC TIẾP THEO (PHASE 4)
+- Sau khi kiểm tra bản in thật trên Word/LibreOffice, nhắn "gd4" nếu muốn tinh chỉnh thêm chi tiết in ấn & mở rộng plug-in cho dạng đề Ngữ pháp / Word Form / Viết lại câu!

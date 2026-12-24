@@ -1,0 +1,18 @@
+HƯỚNG DẪN CẬP NHẬT & NGHIỆM THU — ELT STUDIO 2027 V8.0.0 (PHASE 1: SECTION GIẢI BÀI TẬP)
+========================================================================================
+
+1. CẬP NHẬT NHANH (20 GIÂY)
+- Giải nén đè toàn bộ tệp trong ELT_SOAN_BAI_2027_V8_0_0_SOLVER_PHASE1.zip vào thư mục dự án.
+- Bấm đúp 1_CLICK_DAY_LEN_GITHUB.bat để đẩy Web App lên GitHub / Vercel.
+- Mở Google Apps Script -> dán đè toàn bộ nội dung file Code_gs_V8_0_0_SOLVER_PHASE1_FULL.txt vào Code.gs -> Ctrl+S -> Triển khai -> Quản lý các bản triển khai -> Bút chì -> Phiên bản mới -> Triển khai.
+- Đợi ~25 giây rồi bấm Ctrl + Shift + R trên trình duyệt kiểm tra góc trái trên hiện V8.0.0.
+
+2. CHECKLIST NGHIỆM THU PHASE 1 (5 PHÚT)
+[1] Bấm sang tab "3. GIẢI BÀI TẬP" trên thanh đỉnh -> kiểm tra tách biệt hoàn toàn với "1. Soạn Bài Mới".
+[2] Test nạp file .DOCX đề Phát âm có gạch chân -> bấm "⚡ 1-CLICK OCR CẮT MẺ & BÓC CÂU HỎI TỰ ĐỘNG" -> kiểm tra chữ gạch chân hiện nền vàng IN HOA (VD: mEntal, hEAlthy) chính xác 100%.
+[3] Test nạp file PDF scan hoặc ảnh chụp đề Phát âm/Trọng âm -> kiểm tra app tự cắt mẻ <=6 trang, chạy song song đa Key và lưu Checkpoint vào Drive/GIAI_BAI_TAP/.
+[4] Tại Cổng Soát Gạch Chân 10 Giây: thử bôi đen 1-2 chữ cái trong ô A/B/C/D rồi bấm nút U (hoặc Alt+U) -> xem chữ tự động bọc <u>...</u> và sáng nền vàng tức thì; thử chuyển nhanh [🔊 Phát âm <-> 🎯 Trọng âm].
+[5] Bấm "🔒 Chốt & Lưu Bộ Câu Hỏi Lên Drive" -> bấm "🔄 Tải Kho Đề Drive" và mở lại đề vừa lưu để kiểm chứng dữ liệu khôi phục 100%.
+
+3. BƯỚC TIẾP THEO (PHASE 2)
+- Sau khi xác nhận Phase 1 chạy mượt, nhắn "gd2" để triển khai Phase 2: Lõi AI Giải Sâu Đa Mẻ (4-5 câu/lượt bám sát 100% Super Prompt Ngữ âm/Trọng âm) + Bộ Kiểm Toán 3+1 + Tự Tổng Hợp Kho Ngoại Lệ & Thuật Ngữ!

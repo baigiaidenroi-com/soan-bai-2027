@@ -1,5 +1,5 @@
 // =========================================================================================
-// ELT STUDIO 2027 V7.21.0 MASTER PRO — Code.gs (100% ZERO-NLM • PHASE 3 OOXML DOCX + PHASE 4 SHEETS)
+// ELT STUDIO 2027 V8.3.0 ALL-IN-ONE (23 SUPER PROMPTS + SAFE PROD + FULL SOLVER GD4) — Code.gs (100% ZERO-NLM • PHASE 3 OOXML DOCX + PHASE 4 SHEETS)
 // - GĐ1: 3-Tier Storage (Cache / Properties<1KB / Drive+Sheets) + Auto-Discovery AI Key Hub
 // - GĐ2: Nạp 7 Nguồn + Hybrid OCR 3 Tầng + Checkpoint từng mẻ + Auto-Load Cumulative Memory
 // - GĐ3: Bóc 3 Danh Sách Trực Tiếp bằng Dàn API Keys (100% Zero-NLM, đã xóa sạch Lease-Lock)
@@ -8,7 +8,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "7.21.0",
+  VERSION: "8.3.0",
   DEFAULT_ROOT_FOLDER_ID: "1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
@@ -112,6 +112,7 @@ function handleClientRequest(payload) {
 
       // Giai đoạn 4: Curation Station & Lock 1B + Cumulative Memory Sync
       case "loadJobCandidates":        return handleLoadJobCandidates_(payload);
+      case "loadRawB3Backup":          return handleLoadRawB3Backup_(payload);
       case "saveFixedCurationLists":   return handleSaveFixedCurationLists_(payload);
       case "lockApprovedLists":        return handleLockApprovedLists_(payload);
       case "autoFillMissingMust":      return handleAutoFillMissingMust_(payload);
@@ -137,6 +138,15 @@ function handleClientRequest(payload) {
       case "resetAllTestData":          return handleResetAllTestData_(payload);
       case "resumeAllWithDriveAudit":   return handleResumeAllWithDriveAudit_(payload);
       case "clearSysLogs":              return handleClearSysLogs_();
+
+      // CHẾ ĐỘ 3 — SECTION GIẢI BÀI TẬP (PHASE 1: B1 NẠP FILE + B2 OCR CẮT MẺ + CỔNG SOÁT GẠCH CHÂN)
+      case "solverListJobs":                return handleSolverListJobs_(payload);
+      case "solverSaveOcrBatch":            return handleSolverSaveOcrBatch_(payload);
+      case "solverFinalizeOcrAndQuestions": return handleSolverFinalizeOcrAndQuestions_(payload);
+      case "solverLoadJob":                 return handleSolverLoadJob_(payload);
+      case "solverSaveSolvedData":          return handleSolverSaveSolvedData_(payload);
+      case "solverUploadDocxBundle":        return handleSolverUploadDocxBundle_(payload);
+      case "solverDeleteJob":               return handleSolverDeleteJob_(payload);
 
       default:
         return { status: "error", message: "Action không hợp lệ: " + action };
@@ -924,15 +934,16 @@ function handleInitJobAndAux_(payload) {
 }
 
 var VISION_OCR_PROMPT_FAST_ =
-  "Transcribe ALL visible English and Vietnamese text in this worksheet/exam page with 100% fidelity.\n" +
-  "STRICT LAYOUT & EXAM RULES (ELT MASTER V3):\n" +
-  "1. UNDERLINED LETTERS (PHONETICS / STRESS / ERROR IDENTIFICATION): Whenever specific letter(s) or word(s) are underlined in the image, ALWAYS wrap the EXACT underlined characters in HTML <u>...</u> tags (example: `1. A. h<u>ea</u>d   B. br<u>ea</u>d   C. m<u>ea</u>t   D. d<u>ea</u>d`). NEVER drop underlines.\n" +
-  "2. TWO-COLUMN OR 2-PAGE SPREAD: If the image shows a 2-page spread, transcribe the ENTIRE Left Page top-to-bottom FIRST, add a line `--- PAGE BREAK ---`, then transcribe the ENTIRE Right Page top-to-bottom. For 2-column worksheets, read ALL of Column 1 top-to-bottom BEFORE Column 2.\n" +
-  "3. MULTIPLE CHOICE ROWS: For horizontal 4-option rows (A, B, C, D on one line), ALWAYS keep all 4 options of the SAME question together on ONE single line (example: `1. A. joyful   B. absent   C. ideal   D. common`). NEVER scramble options column-by-column.\n" +
-  "4. BLANKS & WORD-FORM HINTS: Keep every fill-in blank as `______` and keep word-form root hints in parentheses like `(explore)` at their exact position.\n" +
-  "5. TABLES & BOXES: Preserve tables strictly using Markdown `| col1 | col2 |` format. Keep word-bank boxes clearly separated.\n" +
-  "6. SIGNS, NOTICES & NOISE: Ignore faint diagonal watermarks. If the image is a traffic/safety sign or notice box (even with no words, e.g. prohibited ladder/smoking icon), transcribe all text AND describe the icon concisely in brackets like `[Biển báo: cấm trèo thang]`. Output `[NO_TEXT]` ONLY for pure decorative clip-art/borders.\n" +
-  "7. Output ONLY the clean transcribed text. No intro, no markdown fences, no commentary.";
+  "ROLE: High-precision English/Vietnamese Exam & Textbook OCR Engine (temperature=0).\n" +
+  "TASK: Transcribe 100% of visible text in this image with exact character-level fidelity.\n" +
+  "NON-NEGOTIABLE LOCKS (SP-01):\n" +
+  "1. UNDERLINED CHARACTERS (CRITICAL): Whenever any letter(s), vowel cluster, suffix, or word is underlined (Phonetics, Stress, Error Identification), wrap ONLY the EXACT underlined characters in HTML <u>...</u> tags (e.g., `1. A. h<u>ea</u>d   B. br<u>ea</u>d   C. m<u>ea</u>t   D. d<u>ea</u>d`). NEVER omit underlines, NEVER underline adjacent letters, NEVER auto-correct deliberate exam typos.\n" +
+  "2. READING ORDER: Two-page spread: transcribe ALL Left Page top-to-bottom first, insert `--- PAGE BREAK ---`, then Right Page. Two-column worksheet: ALL Column 1 top-to-bottom BEFORE Column 2.\n" +
+  "3. HORIZONTAL 4-OPTION MCQ LOCK: Keep all 4 options A, B, C, D of the same question on ONE single line (e.g., `1. A. joyful   B. absent   C. ideal   D. common`). NEVER scramble column-by-column.\n" +
+  "4. BLANKS & WORD-FORM CUES: Keep every blank as `______` and keep parenthetical root hints `(explore)` at their exact position.\n" +
+  "5. TABLES & BOXES: Render every table using strict Markdown `| col1 | col2 |` syntax. Keep word-bank boxes clearly separated.\n" +
+  "6. WATERMARKS & SIGNS: Ignore faint diagonal watermarks/Zalo/page numbers. For traffic/safety/notice signs (even icon-only), transcribe text AND describe icon concisely `[Biển báo: cấm trèo thang]`. Output `[NO_TEXT]` ONLY for pure decorative clip-art/borders.\n" +
+  "7. Output ONLY the clean transcribed text. ZERO intro, ZERO outro, ZERO markdown code fences.";
 
 function parseVisionOcrResponseText_(resp, requestedModel) {
   if (!resp || resp.getResponseCode() !== 200) {
@@ -2745,6 +2756,45 @@ function handleLoadJobCandidates_(payload) {
   };
 }
 
+
+function handleLoadRawB3Backup_(payload) {
+  var jobKey = String(payload.jobKey || "").trim();
+  var idx = getJobsIndex_(false);
+  var job = idx[jobKey];
+  if (!job) return { status: "error", message: "Không tìm thấy Job: " + jobKey };
+
+  var f = getUnitFolders_(payload.driveFolderUrl || "", job.gradeCode, job.unitName, false);
+  var prefix = "[" + jobKey + "]_";
+  var candIds = job.candidateFileIds || {};
+
+  // CHỈ ĐỌC 3 FILE GỐC BẤT BIẾN TỪ B3_AI_LISTS (TUYỆT ĐỐI KHÔNG GHI ĐÈ HAY XÓA!)
+  var rawWf = readDriveTextByName_(f.cand1A, prefix + "CANDIDATES_WORDFORM.txt") || readDriveTextById_(candIds.wordform) || "";
+  var rawVoc = readDriveTextByName_(f.cand1A, prefix + "CANDIDATES_VOCAB.txt") || readDriveTextById_(candIds.vocab) || "";
+  var rawPrep = readDriveTextByName_(f.cand1A, prefix + "CANDIDATES_PREP.txt") || readDriveTextById_(candIds.prep) || "";
+  var fullOcr = readDriveTextByName_(f.ready0B, prefix + "01_SRC_UNIT_FULL_OCR.txt") || readDriveTextById_(job.fullOcrFileId) || "";
+
+  if (!rawWf && !rawVoc && !rawPrep) {
+    return { status: "error", message: "Không tìm thấy bản gốc B3 (CANDIDATES_*.txt) trong Drive B3_AI_LISTS cho [" + jobKey + "]!" };
+  }
+
+  var auxIds = job.auxFileIds || {};
+  var mustRaw = readDriveTextById_(auxIds.mustText) || readDriveTextByName_(f.ready0B, prefix + "02_MUST_LIST.txt");
+  var doneRaw = readDriveTextById_(auxIds.doneVocabText) || readDriveTextByName_(f.ready0B, prefix + "03_DONE_VOCAB_EXCLUDE.txt");
+
+  appendSysLog_("B4-RESTORE", jobKey, "⏪ Khôi phục 100% bản gốc bất biến từ Drive B3_AI_LISTS.");
+  return {
+    status: "success",
+    jobKey: jobKey,
+    wordform: rawWf,
+    vocab: rawVoc,
+    prep: rawPrep,
+    fullOcrText: fullOcr,
+    mustText: stripAuxHeader_(mustRaw),
+    doneVocabText: stripAuxHeader_(doneRaw),
+    b3FolderUrl: f.cand1A ? f.cand1A.getUrl() : ""
+  };
+}
+
 function handleSaveFixedCurationLists_(payload) {
   var lock = LockService.getScriptLock();
   lock.waitLock(15000);
@@ -2905,24 +2955,32 @@ function handleAutoFillMissingMust_(payload) {
   if (!missingWords.length) return { status: "success", filledText: "" };
   var gradeCode = String(payload.gradeCode || "L9").toUpperCase();
   var targetCeiling = (ELT_V2.GRADES[gradeCode] && ELT_V2.GRADES[gradeCode].targetCeiling) || "MAX ADVANCED";
+  var ocrEx = String(payload.fullOcrExcerpt || "").slice(0, 6000);
 
   var prompt =
-    "BẠN LÀ CHUYÊN GIA NGÔN NGỮ TIẾNG ANH THCS VIỆT NAM (KHỐI " + gradeCode + " — TRẦN: " + targetCeiling + ").\n" +
-    "Hãy điền ĐẦY ĐỦ thông tin từ vựng chuẩn (có dấu * ngay sau từ khóa) cho các từ MUST tiếng Anh sau đây:\n" +
+    "VAI TRÒ: Chuyên gia ngôn ngữ Tiếng Anh THCS Việt Nam (Khối " + gradeCode + " — Trần: " + targetCeiling + ").\n" +
+    "NHIỆM VỤ (SP-06): Bổ sung ĐẦY ĐỦ 100% các từ MUST bị thiếu sau đây (KHÔNG BỎ SÓT DÙ CHỈ 1 TỪ):\n" +
     missingWords.join(", ") + "\n\n" +
-    "BẮT BUỘC phân loại mỗi từ vào đúng nhóm [VOCAB] hoặc [PREP] (chỉ đưa vào [PREP] nếu là cụm giới từ/phrasal verb thực sự) theo ĐÚNG mẫu sau (không lời chào, không giải thích thừa):\n" +
-    "[VOCAB]\n" +
-    "WORD* (n/v/adj/adv) /IPA/ — nghĩa tiếng Việt\n" +
-    "   - Đồng nghĩa: syn1, syn2\n" +
-    "   - Trái nghĩa: ant1, ant2 (để trống nếu không có)\n" +
-    "   - Ví dụ: Short natural sentence with WORD*. [Dịch tiếng Việt]\n\n" +
-    "[PREP] (QUY TẮC VIẾT HOA: CHỈ viết IN HOA duy nhất GIỚI TỪ/TIỂU TỪ, kể cả khi giới từ đứng đầu cụm — VD: AT an early age*, BY chance*, prepare FOR*; tất cả các từ khác trong cụm viết thường, CẤM viết kiểu at AN EARLY AGE hay by CHANCE)\n" +
-    "phrase PREP* /IPA/ — nghĩa tiếng Việt\n" +
+    "PHÂN LOẠI CHÍNH XÁC VÀO ĐÚNG 3 THẺ `[WF]`, `[VOCAB]`, `[PREP]` (chỉ xuất thẻ nào có từ, KHÔNG lời chào, KHÔNG code block):\n" +
+    "[WF] (chỉ đưa vào nếu là từ gốc 1 từ giàu phái sinh >=3 dạng N/V/ADJ/ADV)\n" +
+    "ROOT* [Nạp MUST*] (pos) /IPA/ — [C/U nếu là danh từ] nghĩa tiếng Việt\n" +
+    "   - Phát sinh: deriv1 (pos), deriv2 (pos), deriv3 (pos)\n" +
     "   - Đồng nghĩa: syn1, syn2\n" +
     "   - Trái nghĩa: ant1, ant2\n" +
-    "   - Ví dụ: Short natural sentence with phrase PREP*. [Dịch tiếng Việt]";
+    "   - Ví dụ: Simple A1-A2 sentence (8-12 words, explicit S+V) with ROOT*. [Dịch VN]\n\n" +
+    "[VOCAB] (LUẬT CỨNG 100% COLLOCATION 2–3 TỪ — CẤM TUYỆT ĐỐI TỪ ĐƠN 1 TỪ! Nếu từ MUST gốc là 1 từ đơn, BẮT BUỘC ghép thành collocation 2–3 từ tự nhiên giữ nguyên mặt từ MUST + đặt * cuối cụm, VD: privacy => PROTECT PERSONAL PRIVACY*)\n" +
+    "COLLOCATION 2-3 WORDS* [Nạp MUST*] (pos) /IPA/ — nghĩa tiếng Việt\n" +
+    "   - Đồng nghĩa: syn1, syn2\n" +
+    "   - Trái nghĩa: ant1, ant2\n" +
+    "   - Ví dụ: Simple A1-A2 sentence (8-12 words, explicit S+V) with COLLOCATION*. [Dịch VN]\n\n" +
+    "[PREP] (CHỈ đưa vào nếu là cụm giới từ/phrasal verb thật; bắt buộc BE trước tính từ/P2 và CHỈ viết IN HOA BE + giới từ/tiểu từ + * cuối cụm)\n" +
+    "phrase PREP* [Nạp MUST*] /IPA/ — nghĩa tiếng Việt\n" +
+    "   - Đồng nghĩa: syn1, syn2\n" +
+    "   - Trái nghĩa: ant1, ant2\n" +
+    "   - Ví dụ: Simple A1-A2 sentence (8-12 words, explicit S+V) with phrase PREP*. [Dịch VN]" +
+    (ocrEx ? ("\n\n=== NGỮ CẢNH OCR CỦA UNIT ===\n" + ocrEx) : "");
 
-  var aiRes = callGeminiWithRotation_(payload.apiKeys || [], "fast", prompt, 8192, { preferGroq: payload.preferGroq !== false });
+  var aiRes = callGeminiWithRotation_(payload.apiKeys || [], "deep", prompt, 8192, { preferGroq: false });
   return { status: "success", filledText: aiRes.text, usedModel: aiRes.usedModel, usedEndpoint: aiRes.usedEndpoint || "", usedKeyIndex: aiRes.usedKeyIndex, latencyMs: aiRes.latencyMs || 0 };
 }
 
@@ -3346,7 +3404,7 @@ function callGeminiWithRotation_(apiKeysInput, tier, promptText, maxTokens, opts
       primaryModel = (tier === "deep" && !opts.preferStableFast) ? keyDeep : keyFast;
     }
     var liveRanked = rankGeminiModels_(cachedDiscovered);
-    var safeFastBackups = ["gemini-3.1-flash-lite", "gemini-3-flash-preview"];
+    var safeFastBackups = (tier === "deep" && !opts.preferStableFast) ? ["gemini-3-flash-preview", "gemini-2.5-pro", "gemini-2.5-flash", "gemini-3.1-flash-lite"] : ["gemini-3-flash-preview", "gemini-2.5-flash", "gemini-3.1-flash-lite"];
     var rawCandidates = opts.preferStableFast
       ? [keyFast].concat(safeFastBackups, [keyDeep], liveRanked.fastCandidates.slice(0, 3))
       : [primaryModel, keyFast].concat(safeFastBackups, [keyDeep], liveRanked.deepCandidates.slice(0, 2), liveRanked.fastCandidates.slice(0, 2));
@@ -6763,4 +6821,441 @@ function handleSaveStage3DirectCandidates_(payload) {
 
   appendSysLog_("B3-AI", jobKey, "💾 Lưu xong 3 Danh Sách V7 vào B3_AI_LISTS (WF:" + (completedMap.wordform ? completedMap.wordform.chars : 0) + "kt, Voc:" + (completedMap.vocab ? completedMap.vocab.chars : 0) + "kt, Prep:" + (completedMap.prep ? completedMap.prep.chars : 0) + "kt)");
   return { status: "success", jobKey: jobKey, savedUrls: savedUrls, b3FolderUrl: f.cand1A.getUrl(), folderUrls: f.folderUrls };
+}
+
+
+// =========================================================================================
+// 13. CHẾ ĐỘ 3 — SECTION GIẢI BÀI TẬP (GIAI_BAI_TAP — 100% ĐỘC LẬP, ZERO-NLM)
+// =========================================================================================
+var ELT_SOLVER_ROOT_NAME_ = "GIAI_BAI_TAP";
+var ELT_SOLVER_INDEX_FILE_ = "00_SOLVER_INDEX.json";
+
+function getSolverRootAndIndex_(customDriveUrl) {
+  var root = getRootFolder_(customDriveUrl || "");
+  var solverRoot = ensureSubFolder_(root, ELT_SOLVER_ROOT_NAME_);
+  var idxRaw = readDriveTextByName_(solverRoot, ELT_SOLVER_INDEX_FILE_);
+  var idxObj = {};
+  if (idxRaw) {
+    try { idxObj = JSON.parse(idxRaw) || {}; } catch (e) { idxObj = {}; }
+  }
+  return { root: root, solverRoot: solverRoot, index: idxObj };
+}
+
+function saveSolverIndex_(solverRoot, idxObj) {
+  upsertTextFile_(solverRoot, ELT_SOLVER_INDEX_FILE_, JSON.stringify(idxObj || {}, null, 2));
+}
+
+function getSolverJobFolders_(customDriveUrl, gradeCode, rawTitle, explicitKey) {
+  var info = getSolverRootAndIndex_(customDriveUrl);
+  var gCode = ELT_V2.GRADES[gradeCode] ? gradeCode : "L9";
+  var safeTitle = String(rawTitle || "DE_PHAT_AM").trim()
+    .replace(/[^a-zA-Z0-9À-ỹ_-]/g, "_")
+    .replace(/_+/g, "_")
+    .replace(/^_+|_+$/g, "")
+    .slice(0, 48)
+    .toUpperCase() || "DE_PHAT_AM";
+  var solverKey = explicitKey
+    ? String(explicitKey).trim().replace(/[^a-zA-Z0-9À-ỹ_-]/g, "_").toUpperCase()
+    : (gCode + "_" + safeTitle);
+  if (solverKey.indexOf(gCode + "_") !== 0 && !explicitKey) solverKey = gCode + "_" + safeTitle;
+
+  var jobFolder = ensureSubFolder_(info.solverRoot, solverKey);
+  var b1Input = ensureSubFolder_(jobFolder, "B1_INPUT");
+  var b2Ocr = ensureSubFolder_(jobFolder, "B2_OCR");
+  var b3Solved = ensureSubFolder_(jobFolder, "B3_QUESTIONS_SOLVED");
+  var b4Docx = ensureSubFolder_(jobFolder, "B4_FINAL_DOCX");
+
+  return {
+    solverRoot: info.solverRoot,
+    index: info.index,
+    solverKey: solverKey,
+    gradeCode: gCode,
+    title: String(rawTitle || safeTitle).trim(),
+    safeTitle: safeTitle,
+    jobFolder: jobFolder,
+    b1Input: b1Input,
+    b2Ocr: b2Ocr,
+    b3Solved: b3Solved,
+    b4Docx: b4Docx,
+    folderUrls: {
+      job: jobFolder.getUrl(),
+      b1: b1Input.getUrl(),
+      b2: b2Ocr.getUrl(),
+      b3: b3Solved.getUrl(),
+      b4: b4Docx.getUrl()
+    }
+  };
+}
+
+function handleSolverListJobs_(payload) {
+  var info = getSolverRootAndIndex_(payload.driveFolderUrl || "");
+  var idx = info.index || {};
+  var liveFolders = {};
+  var it = info.solverRoot.getFolders();
+  while (it.hasNext()) {
+    var fl = it.next();
+    if (!fl.isTrashed()) liveFolders[fl.getName()] = fl.getUrl();
+  }
+  var list = [];
+  Object.keys(idx).forEach(function(k) {
+    if (liveFolders[k]) {
+      var rec = idx[k];
+      rec.solverKey = k;
+      rec.folderUrl = liveFolders[k];
+      list.push(rec);
+    }
+  });
+  Object.keys(liveFolders).forEach(function(k) {
+    if (!idx[k]) {
+      list.push({
+        solverKey: k,
+        gradeCode: (k.split("_")[0] || "L9"),
+        title: k,
+        exerciseType: "phonetics_stress",
+        questionsCount: 0,
+        solvedCount: 0,
+        folderUrl: liveFolders[k],
+        updatedAt: 0,
+        updatedAtVN: ""
+      });
+    }
+  });
+  list.sort(function(a, b) { return Number(b.updatedAt || 0) - Number(a.updatedAt || 0); });
+  return {
+    status: "success",
+    solverRootUrl: info.solverRoot.getUrl(),
+    jobs: list
+  };
+}
+
+function handleSolverSaveOcrBatch_(payload) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(18000);
+  try {
+    var f = getSolverJobFolders_(payload.driveFolderUrl || "", payload.gradeCode, payload.title, payload.solverKey || "");
+    var batchIndex = Number(payload.batchIndex || 1);
+    var totalBatches = Number(payload.totalBatches || 1);
+    var batchLabel = String(payload.batchLabel || ("Me_" + batchIndex)).trim();
+    var batchText = String(payload.text || "").trim();
+    var nowVN = getVietnamTimeNowStr_();
+    var prefix = "[" + f.solverKey + "]_";
+
+    var txtFile = upsertTextFile_(f.b2Ocr, prefix + "01_OCR_BATCH_" + Utilities.formatString("%03d", batchIndex) + ".txt", batchText);
+
+    var manName = prefix + "01_OCR_MANIFEST.json";
+    var man = null;
+    try { man = JSON.parse(readDriveTextByName_(f.b2Ocr, manName) || "null"); } catch (eM) {}
+    if (!man) man = { version: "8.0", solverKey: f.solverKey, totalBatches: totalBatches, batches: {} };
+    man.totalBatches = totalBatches;
+    man.updatedAtVN = nowVN;
+    man.batches[String(batchIndex)] = {
+      batchIndex: batchIndex,
+      batchLabel: batchLabel,
+      pagesCount: Number(payload.pagesCount || 1),
+      charsCount: batchText.length,
+      fileId: txtFile.id,
+      url: txtFile.url,
+      savedAtVN: nowVN
+    };
+    upsertTextFile_(f.b2Ocr, manName, JSON.stringify(man, null, 2));
+
+    var idx = f.index || {};
+    var prev = idx[f.solverKey] || {};
+    idx[f.solverKey] = {
+      solverKey: f.solverKey,
+      gradeCode: f.gradeCode,
+      title: f.title,
+      exerciseType: String(payload.exerciseType || prev.exerciseType || "phonetics_stress"),
+      batchesDone: Object.keys(man.batches).length,
+      totalBatches: totalBatches,
+      questionsCount: Number(prev.questionsCount || 0),
+      phoneticsCount: Number(prev.phoneticsCount || 0),
+      stressCount: Number(prev.stressCount || 0),
+      solvedCount: Number(prev.solvedCount || 0),
+      phase: prev.phase || "OCR_RUNNING",
+      folderUrl: f.jobFolder.getUrl(),
+      folderUrls: f.folderUrls,
+      updatedAt: Date.now(),
+      updatedAtVN: nowVN
+    };
+    saveSolverIndex_(f.solverRoot, idx);
+
+    appendSysLog_("SOLVER-OCR", f.solverKey, "💾 Chốt Mẻ " + batchIndex + "/" + totalBatches + " (" + batchText.length + "kt • " + nowVN + ")");
+    return {
+      status: "success",
+      solverKey: f.solverKey,
+      batchIndex: batchIndex,
+      fileUrl: txtFile.url,
+      folderUrl: f.jobFolder.getUrl(),
+      folderUrls: f.folderUrls,
+      savedAtVN: nowVN
+    };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function handleSolverFinalizeOcrAndQuestions_(payload) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(18000);
+  try {
+    var f = getSolverJobFolders_(payload.driveFolderUrl || "", payload.gradeCode, payload.title, payload.solverKey || "");
+    var prefix = "[" + f.solverKey + "]_";
+    var fullOcrText = String(payload.fullOcrText || "").trim();
+    var questions = Array.isArray(payload.questions) ? payload.questions : [];
+    var nowVN = getVietnamTimeNowStr_();
+
+    var fOcr = upsertTextFile_(f.b2Ocr, prefix + "01_FULL_OCR.txt", fullOcrText || "(Trống)");
+    var qPayload = {
+      version: "8.0",
+      solverKey: f.solverKey,
+      gradeCode: f.gradeCode,
+      title: f.title,
+      exerciseType: String(payload.exerciseType || "phonetics_stress"),
+      savedAtVN: nowVN,
+      questions: questions
+    };
+    var fQ = upsertTextFile_(f.b3Solved, prefix + "02_VERIFIED_QUESTIONS.json", JSON.stringify(qPayload, null, 2));
+
+    var phonCnt = 0, stressCnt = 0, missingUCnt = 0;
+    questions.forEach(function(q) {
+      if (q.type === "stress") stressCnt++;
+      else {
+        phonCnt++;
+        if (q.needsUnderlineReview) missingUCnt++;
+      }
+    });
+
+    var idx = f.index || {};
+    var prev = idx[f.solverKey] || {};
+    idx[f.solverKey] = {
+      solverKey: f.solverKey,
+      gradeCode: f.gradeCode,
+      title: f.title,
+      exerciseType: String(payload.exerciseType || "phonetics_stress"),
+      batchesDone: Number(payload.batchesDone || prev.batchesDone || 1),
+      totalBatches: Number(payload.totalBatches || prev.totalBatches || 1),
+      questionsCount: questions.length,
+      phoneticsCount: phonCnt,
+      stressCount: stressCnt,
+      missingUnderlineCount: missingUCnt,
+      solvedCount: Number(prev.solvedCount || 0),
+      phase: questions.length > 0 ? "QUESTIONS_VERIFIED" : "OCR_DONE",
+      folderUrl: f.jobFolder.getUrl(),
+      folderUrls: f.folderUrls,
+      ocrFileUrl: fOcr.url,
+      questionsFileUrl: fQ.url,
+      updatedAt: Date.now(),
+      updatedAtVN: nowVN
+    };
+    saveSolverIndex_(f.solverRoot, idx);
+
+    appendSysLog_("SOLVER-B2", f.solverKey, "🔒 Chốt " + questions.length + " câu hỏi (🔊" + phonCnt + " • 🎯" + stressCnt + (missingUCnt ? (" • ⚠️" + missingUCnt + " thiếu gạch chân") : " • 100% đủ <u>✓") + ")");
+    return {
+      status: "success",
+      solverKey: f.solverKey,
+      questionsCount: questions.length,
+      phoneticsCount: phonCnt,
+      stressCount: stressCnt,
+      missingUnderlineCount: missingUCnt,
+      folderUrl: f.jobFolder.getUrl(),
+      folderUrls: f.folderUrls,
+      ocrFileUrl: fOcr.url,
+      questionsFileUrl: fQ.url,
+      savedAtVN: nowVN
+    };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function handleSolverLoadJob_(payload) {
+  var solverKey = String(payload.solverKey || "").trim();
+  if (!solverKey) return { status: "error", message: "Thiếu mã bài tập solverKey!" };
+  var info = getSolverRootAndIndex_(payload.driveFolderUrl || "");
+  var jobFolder = getSubFolderIfExists_(info.solverRoot, solverKey);
+  if (!jobFolder) return { status: "error", message: "Không tìm thấy thư mục bài tập: " + solverKey };
+
+  var b2Ocr = getSubFolderIfExists_(jobFolder, "B2_OCR");
+  var b3Solved = getSubFolderIfExists_(jobFolder, "B3_QUESTIONS_SOLVED");
+  var prefix = "[" + solverKey + "]_";
+
+  var fullOcrText = b2Ocr ? readDriveTextByName_(b2Ocr, prefix + "01_FULL_OCR.txt") : "";
+  var qJsonRaw = b3Solved ? readDriveTextByName_(b3Solved, prefix + "02_VERIFIED_QUESTIONS.json") : "";
+  var solvedJsonRaw = b3Solved ? readDriveTextByName_(b3Solved, prefix + "03_SOLVED_DATA.json") : "";
+
+  var qObj = null, solvedObj = null;
+  if (qJsonRaw) { try { qObj = JSON.parse(qJsonRaw); } catch (eQ) {} }
+  if (solvedJsonRaw) { try { solvedObj = JSON.parse(solvedJsonRaw); } catch (eS) {} }
+
+  var meta = (info.index && info.index[solverKey]) || {
+    solverKey: solverKey,
+    gradeCode: (solverKey.split("_")[0] || "L9"),
+    title: solverKey,
+    exerciseType: "phonetics_stress",
+    folderUrl: jobFolder.getUrl()
+  };
+
+  return {
+    status: "success",
+    meta: meta,
+    fullOcrText: fullOcrText,
+    questions: (qObj && Array.isArray(qObj.questions)) ? qObj.questions : [],
+    solvedData: solvedObj
+  };
+}
+
+function handleSolverDeleteJob_(payload) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    var solverKey = String(payload.solverKey || "").trim();
+    if (!solverKey) return { status: "error", message: "Thiếu mã bài tập cần xóa!" };
+    var info = getSolverRootAndIndex_(payload.driveFolderUrl || "");
+    if (payload.trashDriveFolder === true) {
+      var jobFolder = getSubFolderIfExists_(info.solverRoot, solverKey);
+      if (jobFolder) {
+        try { jobFolder.setTrashed(true); } catch (eT) {}
+      }
+    }
+    if (info.index && info.index[solverKey]) {
+      delete info.index[solverKey];
+      saveSolverIndex_(info.solverRoot, info.index);
+    }
+    appendSysLog_("SOLVER-DEL", solverKey, "🗑️ Đã xóa bài tập Giải Đề khỏi Drive GIAI_BAI_TAP.");
+    return { status: "success", solverKey: solverKey };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function handleSolverSaveSolvedData_(payload) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var f = getSolverJobFolders_(payload.driveFolderUrl || "", payload.gradeCode, payload.title, payload.solverKey || "");
+    var prefix = "[" + f.solverKey + "]_";
+    var solvedData = payload.solvedData || {};
+    var nowVN = getVietnamTimeNowStr_();
+    solvedData.solverKey = f.solverKey;
+    solvedData.gradeCode = f.gradeCode;
+    solvedData.title = f.title;
+    solvedData.savedAtVN = nowVN;
+    solvedData.updatedAt = Date.now();
+
+    var fSolved = upsertTextFile_(f.b3Solved, prefix + "03_SOLVED_DATA.json", JSON.stringify(solvedData, null, 2));
+
+    var items = Array.isArray(solvedData.items) ? solvedData.items : [];
+    var passCnt = items.filter(function(it) { return it && it.audit && it.audit.ok; }).length;
+    var warnCnt = items.length - passCnt;
+    var excCnt = Array.isArray(solvedData.masterExceptions) ? solvedData.masterExceptions.length : 0;
+    var glsCnt = Array.isArray(solvedData.masterGlossary) ? solvedData.masterGlossary.length : 0;
+
+    var idx = f.index || {};
+    var prev = idx[f.solverKey] || {};
+    idx[f.solverKey] = {
+      solverKey: f.solverKey,
+      gradeCode: f.gradeCode,
+      title: f.title,
+      exerciseType: String(payload.exerciseType || prev.exerciseType || "phonetics_stress"),
+      batchesDone: Number(prev.batchesDone || 1),
+      totalBatches: Number(prev.totalBatches || 1),
+      questionsCount: Number(payload.questionsCount || prev.questionsCount || items.length),
+      phoneticsCount: Number(prev.phoneticsCount || 0),
+      stressCount: Number(prev.stressCount || 0),
+      solvedCount: items.length,
+      auditPassCount: passCnt,
+      auditWarnCount: warnCnt,
+      exceptionsCount: excCnt,
+      glossaryCount: glsCnt,
+      phase: items.length > 0 ? "SOLVED_READY_PREVIEW" : (prev.phase || "QUESTIONS_VERIFIED"),
+      folderUrl: f.jobFolder.getUrl(),
+      folderUrls: f.folderUrls,
+      solvedFileUrl: fSolved.url,
+      updatedAt: Date.now(),
+      updatedAtVN: nowVN
+    };
+    saveSolverIndex_(f.solverRoot, idx);
+
+    appendSysLog_("SOLVER-B3", f.solverKey, "💾 Lưu bản giải " + items.length + " câu (✅" + passCnt + " chuẩn 3+1 • 💡" + excCnt + " ngoại lệ • 📖" + glsCnt + " thuật ngữ)");
+    return {
+      status: "success",
+      solverKey: f.solverKey,
+      solvedCount: items.length,
+      auditPassCount: passCnt,
+      auditWarnCount: warnCnt,
+      solvedFileUrl: fSolved.url,
+      folderUrl: f.jobFolder.getUrl(),
+      savedAtVN: nowVN
+    };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function handleSolverUploadDocxBundle_(payload) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(22000);
+  try {
+    var f = getSolverJobFolders_(payload.driveFolderUrl || "", payload.gradeCode, payload.title, payload.solverKey || "");
+    var prefix = "[" + f.solverKey + "]_";
+    var docxMime = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+    var nowVN = getVietnamTimeNowStr_();
+
+    var saveB64Docx = function(b64, fileName) {
+      if (!b64) return null;
+      var oldIt = f.b4Docx.getFilesByName(fileName);
+      while (oldIt.hasNext()) { try { oldIt.next().setTrashed(true); } catch (eD) {} }
+      var blob = Utilities.newBlob(Utilities.base64Decode(b64), docxMime, fileName);
+      var saved = f.b4Docx.createFile(blob);
+      return {
+        id: saved.getId(),
+        viewUrl: saved.getUrl(),
+        downloadUrl: "https://drive.google.com/uc?export=download&id=" + saved.getId()
+      };
+    };
+
+    var tchSaved = saveB64Docx(payload.teacherDocxBase64, prefix + "KEY_GIAO_VIEN_A4.docx");
+    var stuSaved = saveB64Docx(payload.studentDocxBase64, prefix + "DE_SACH_HOC_SINH_A4.docx");
+    var txtSaved = null;
+    if (payload.plainTextContent && String(payload.plainTextContent).trim().length > 20) {
+      txtSaved = upsertTextFile_(f.b4Docx, prefix + "PLAIN_TEXT_SUPER_PROMPT.txt", String(payload.plainTextContent));
+    }
+
+    var idx = f.index || {};
+    var prev = idx[f.solverKey] || {};
+    idx[f.solverKey] = {
+      solverKey: f.solverKey,
+      gradeCode: f.gradeCode,
+      title: f.title,
+      exerciseType: String(payload.exerciseType || prev.exerciseType || "phonetics_stress"),
+      batchesDone: Number(prev.batchesDone || 1),
+      totalBatches: Number(prev.totalBatches || 1),
+      questionsCount: Number(prev.questionsCount || payload.solvedCount || 0),
+      solvedCount: Number(payload.solvedCount || prev.solvedCount || 0),
+      phase: "DOCX_EXPORTED",
+      folderUrl: f.jobFolder.getUrl(),
+      folderUrls: f.folderUrls,
+      teacherDocxUrl: tchSaved ? tchSaved.downloadUrl : (prev.teacherDocxUrl || ""),
+      studentDocxUrl: stuSaved ? stuSaved.downloadUrl : (prev.studentDocxUrl || ""),
+      plainTextUrl: txtSaved ? ("https://drive.google.com/uc?export=download&id=" + txtSaved.id) : (prev.plainTextUrl || ""),
+      b4FolderUrl: f.b4Docx.getUrl(),
+      updatedAt: Date.now(),
+      updatedAtVN: nowVN
+    };
+    saveSolverIndex_(f.solverRoot, idx);
+
+    appendSysLog_("SOLVER-B4", f.solverKey, "📄 Đồng bộ .DOCX lên Drive GIAI_BAI_TAP/B4_FINAL_DOCX (" + nowVN + ")");
+    return {
+      status: "success",
+      solverKey: f.solverKey,
+      teacherDocxUrl: tchSaved ? tchSaved.downloadUrl : "",
+      studentDocxUrl: stuSaved ? stuSaved.downloadUrl : "",
+      plainTextUrl: txtSaved ? ("https://drive.google.com/uc?export=download&id=" + txtSaved.id) : "",
+      b4FolderUrl: f.b4Docx.getUrl(),
+      savedAtVN: nowVN
+    };
+  } finally {
+    lock.releaseLock();
+  }
 }

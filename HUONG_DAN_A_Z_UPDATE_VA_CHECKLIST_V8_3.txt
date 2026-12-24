@@ -1,0 +1,80 @@
+========================================================================================
+HƯỚNG DẪN CẬP NHẬT A–Z & CHECKLIST NGHIỆM THU TOÀN DIỆN
+ELT STUDIO 2027 — V8.3.0 ALL-IN-ONE (GỘP TRỌN GĐ1 + GĐ2 + GĐ3 + GĐ4 + 23 SUPER PROMPTS)
+========================================================================================
+* Vì bạn chưa cập nhật 3 bản GĐ1–GĐ3 trước đó, bản V8.3.0 này đã GỘP ĐỦ 100% mọi nâng cấp
+  vào DUY NHẤT 1 LẦN CẬP NHẬT (chỉ mất ~30 giây).
+
+PHẦN I — CHÍNH XÁC NHỮNG FILE CẦN CẬP NHẬT
+----------------------------------------------------------------------------------------
+1. CẬP NHẬT WEB APP (GITHUB / VERCEL):
+   - Giải nén đè toàn bộ tệp trong `ELT_SOAN_BAI_2027_V8_3_0_ALL_IN_ONE.zip` vào thư mục
+     dự án trên máy tính (2 tệp Web App thay đổi cốt lõi là `index.html` và `version.json`,
+     kèm các file hướng dẫn `.txt`).
+   - Bấm đúp file `1_CLICK_DAY_LEN_GITHUB.bat` để đẩy lên GitHub ➔ Vercel tự build sau ~25s.
+
+2. CẬP NHẬT BACKEND GOOGLE APPS SCRIPT (`Code.gs`):
+   - Mở dự án Google Apps Script đang chạy của app.
+   - Mở tệp `Code_gs_V8_3_0_ALL_IN_ONE_FULL.txt` ➔ Ctrl+A ➔ Ctrl+C ➔ dán đè toàn bộ vào
+     tệp `Code.gs` trên Apps Script ➔ bấm `Ctrl + S`.
+   - Chọn: **Triển khai (Deploy)** ➔ **Quản lý các bản triển khai (Manage deployments)**
+     ➔ bấm biểu tượng **Bút chì (Edit)** ➔ mục Phiên bản chọn **Phiên bản mới (New version)**
+     ➔ bấm **Triển khai (Deploy)** (KHÔNG tạo URL mới, giữ nguyên link Web App cũ).
+
+3. XÁC NHẬN LÊN PHIÊN BẢN MỚI:
+   - Mở trình duyệt vào app ➔ bấm `Ctrl + Shift + R` (Hard Reload).
+   - Kiểm tra góc trái trên cùng hiện đúng thẻ màu xanh **`V8.3.0`**.
+
+PHẦN II — CHECKLIST NGHIỆM THU ĐẦY ĐỦ TẤT CẢ TÍNH NĂNG MỚI (10 PHÚT)
+----------------------------------------------------------------------------------------
+[MỤC 1] AN TOÀN CHẠY THẬT — DỌN SẠCH APP, BẢO VỆ 100% GOOGLE DRIVE
+  [ ] Kiểm tra thanh đỉnh hiện nút `✨ Mẻ Mới (Dọn App)` và cạnh Smart Inbox hiện nút
+      `🧹 Dọn Sạch App (Giữ 100% Drive)` (KHÔNG còn bất kỳ nút đỏ nào xóa thư mục Drive).
+  [ ] Bấm thử `🧹 Dọn Sạch App (Giữ 100% Drive)`:
+      - Xác nhận Ô 1–7, Smart Inbox, Checklist OCR, Bước 3–5 sạch trắng 100% sẵn sàng Unit mới.
+      - Xác nhận dàn API Key, Link GAS/Drive, Link Sheet Trả Bài vẫn giữ nguyên 100%.
+      - Mở Google Drive kiểm tra các bài cũ trước đó vẫn còn nguyên vẹn 100%.
+
+[MỤC 2] BƯỚC 3 & BƯỚC 4 (SOẠN BÀI MỚI) — MODEL XỊN + 4 NÚT RẠCH RÒI + SOI MÀU
+  [ ] Chạy Bước 3 trên 1 Unit mới: kiểm tra `2️⃣ VOCABULARY` bóc ra đủ 45–50 cụm ngay lượt 1
+      (nhờ Tầng Model Xịn + Auto-Continue `MAX_TOKENS`, không còn bị cụt ở 30/50) và 100% là
+      Collocation 2–3 từ (chip `Vocab 2–3 từ: 100% ✓`).
+  [ ] Kiểm tra Bước 4 chỉ còn đúng 4 chức năng rạch ròi không chồng chéo:
+      (1) `⏪ Khôi Phục Bản Gốc B3 (Drive)`: thử sửa bừa 1 dòng ở B4 rồi bấm nút này -> xác
+          nhận khôi phục lại 100% nguyên bản 3 file bất biến `CANDIDATES_*.txt` trên Drive B3!
+      (2) `⚡ CHUẨN HÓA TOÀN BỘ B4 (1-CLICK MASTER FIX)`: bấm 1 click -> tự xóa trùng DONE/chéo,
+          nạp đủ MUST*, nâng 100% từ đơn Vocab lên 2–3 từ, bù đủ 25/50/20 từ Full OCR gốc.
+      (3) `🔧 Sửa Format` trên riêng từng khung (WF / Vocab / Prep): bấm sửa 1 khung -> chạy
+          Browser-Direct nhanh, chỉ chuẩn hóa format khung đó, không đụng 2 khung còn lại.
+      (4) `🔒 CHỐT & KHÓA BƯỚC 4 (LƯU DRIVE B4)`: lưu sang `B4_LOCKED_LISTS` (B3 vẫn nguyên).
+  [ ] Kiểm tra **Khung Soi Màu Nguồn Bổ Sung** ngay dưới Scorecard & trong `👁️ Bảng/Cây`:
+      - Từ rút từ Full OCR của Unit nổi bật màu **Tím (`[Bù OCR]`)**.
+      - Từ bù ngoài đề theo SGK nổi bật màu **Cam (`[Bù SGK]`)**.
+      - Từ MUST* vừa nạp nổi bật màu **Xanh lá (`[Nạp MUST*]`)**.
+      - Nếu có từ đơn 1 từ ở Vocab -> nổi bật **Đỏ** kèm nút `⚡ Nâng 100% Lên 2–3 Từ Ngay`.
+  [ ] Test chip `MUST*: Thiếu N`: bấm vào chip -> bung bảng chi tiết có ngay nút đỏ
+      `➕ Nạp Ngay N Từ MUST Thiếu (Direct • 2–3 Từ)` -> bấm vào nạp trực tiếp vào 3 khung!
+
+[MỤC 3] BƯỚC 5–6 (STUDIO 10 PARTS) — SUPER PROMPTS & MODEL XỊN
+  [ ] Chạy thử Part 1–10 trên Unit đã khóa B4 -> kiểm tra QA 8 đèn xanh, P1–P5 ví dụ 8–12 từ
+      A1–A2 đủ S+V, P4–P5 đủ 100% `S:/A:`, P7 chia 2 level Easy/Hard gom 8 Group, P8–P9 khớp
+      3+1 random đồng bộ, P10 đủ 12 cặp Confusing Words (0 cặp trái nghĩa) & Emoji độc nhất.
+
+[MỤC 4] CHẾ ĐỘ 3 — SECTION `🎯 GIẢI BÀI TẬP` (FULL GĐ1–GĐ4)
+  [ ] Bấm sang tab `3. GIẢI BÀI TẬP` trên thanh đỉnh (độc lập 100%, lưu Drive `GIAI_BAI_TAP`).
+  [ ] Test Dạng 1 `🔊 Phát âm & Trọng âm (SP-21)`:
+      - Kéo 1 file `.DOCX` (bắt thẳng `<w:u>`) hoặc `.PDF`/Ảnh -> bấm `⚡ 1-CLICK OCR CẮT MẺ`.
+      - Tại Cổng Soát Gạch Chân 10 giây: thử bôi đen 1 chữ cái rồi bấm `U` (`Alt+U`) -> sáng vàng.
+      - Bấm `🔒 Chốt & Lưu Bộ Câu Hỏi Lên Drive` -> cuộn xuống B3 bấm `🚀 BẮT ĐẦU AI GIẢI SÂU ĐA MẺ`.
+      - Kiểm tra bộ Kiểm Toán 3+1 tự động, thử bấm `↻ Giải Lại Câu Này` trên 1 câu bất kỳ.
+      - Cuộn xuống B4 **Full A4 Live Preview**: thử đổi `9.5pt / 10.5pt`, `2 Cột 24%|76% / Dọc`,
+        `Ẩn BrE/AmE giống nhau`, `Định nghĩa thuật ngữ lần đầu` -> xem cập nhật tức thì <50ms.
+      - Bấm `📦 Tải Cả 2 (Key GV + Đề Sạch HS .DOCX)` & `📋 Copy Plain Text 100% Chuẩn Prompt`.
+      - Mở file `KEY_GIAO_VIEN_A4.docx` trên MS Word (View -> Navigation Pane) hoặc LibreOffice
+        Writer (bấm F5 -> Headings) -> kiểm tra thanh bên trái hiện ngay danh sách đáp án
+        `C1 [B] | ...` để dò 0.5s & bấm 1 click nhảy thẳng; thử `Ctrl+Click` vào `Q1..Q10` và
+        `[↑ Bảng ĐA]` để kiểm tra Hyperlink nhảy 2 chiều.
+  [ ] Test Dạng 2 `📚 Ngữ pháp / Từ vựng MCQ (SP-22)` & Dạng 3 `✍️ Viết lại câu & Word Form (SP-23)`:
+      - Đổi dropdown chọn dạng đề ở B1 -> nạp đề (hoặc dán text) -> OCR/Bóc câu hỏi -> B3 Giải
+        Sâu Đa Mẻ -> B4 Xem Trước A4 & Xuất `.DOCX` 3 Tầng + lưu Drive `GIAI_BAI_TAP/B4_FINAL_DOCX`.
+========================================================================================

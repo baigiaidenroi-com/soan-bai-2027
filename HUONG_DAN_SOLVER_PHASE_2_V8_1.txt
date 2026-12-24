@@ -1,0 +1,23 @@
+HƯỚNG DẪN CẬP NHẬT & NGHIỆM THU — ELT STUDIO 2027 V8.1.0 (AN TOÀN CHẠY THẬT + SOLVER PHASE 2)
+================================================================================================
+
+1. CẬP NHẬT NHANH (20 GIÂY)
+- Giải nén đè toàn bộ tệp trong ELT_SOAN_BAI_2027_V8_1_0_SAFE_SOLVER_PHASE2.zip vào thư mục dự án.
+- Bấm đúp 1_CLICK_DAY_LEN_GITHUB.bat để đẩy Web App lên GitHub / Vercel.
+- Mở Google Apps Script -> dán đè toàn bộ nội dung file Code_gs_V8_1_0_SAFE_SOLVER_PHASE2_FULL.txt vào Code.gs -> Ctrl+S -> Triển khai -> Quản lý các bản triển khai -> Bút chì -> Phiên bản mới -> Triển khai.
+- Đợi ~25 giây rồi bấm Ctrl + Shift + R trên trình duyệt kiểm tra góc trái trên hiện V8.1.0.
+
+2. NGHIỆM THU 2 HẠNG MỤC CHÍNH
+[A] AN TOÀN CHẠY THẬT (KHÔNG ĐỤNG CHẠM LOGIC SOẠN BÀI MỚI & BẢO VỆ 100% DRIVE):
+- Đầu phiên soạn Unit mới, bấm nút "✨ Mẻ Mới (Dọn App)" ở thanh đỉnh HOẶC nút "🧹 Dọn Sạch App (Giữ 100% Drive)" ngay cạnh Smart Inbox.
+- Toàn bộ Ô 1-7, Smart Inbox, Checklist OCR, ảnh đệm IndexedDB, Bước 3-5 của 4 Khối trên App sẽ sạch trắng 100% để chạy Unit mới — nhưng toàn bộ bài cũ trên Google Drive, dàn API Key & Link Sheet Trả Bài vẫn an toàn 100%.
+
+[B] SECTION 3 "🎯 GIẢI BÀI TẬP" — PHASE 2 (B3 AI GIẢI SÂU ĐA MẺ + KIỂM TOÁN 3+1):
+- Sau khi hoàn tất B1-B2 OCR & chốt câu hỏi ở Cổng Soát Gạch Chân (hoặc bấm "📂 Mở" một đề đã lưu từ Drive GIAI_BAI_TAP), cuộn xuống BƯỚC 3.
+- Chọn cỡ mẻ (4 hoặc 5 câu/mẻ) rồi bấm "🚀 BẮT ĐẦU AI GIẢI SÂU ĐA MẺ (ZERO-NLM)".
+- Xem kết quả kiểm toán 3+1 (xanh = chuẩn 3+1 & đủ 5 ví dụ dấu +; đỏ = có cảnh báo -> bấm "↻ Giải Lại Câu Này" hoặc "🔁 Giải Lại Các Câu Lỗi Kiểm Toán").
+- Xem Khối Tầng 3 tự tổng hợp Bảng Vàng Ngoại Lệ & Từ Điển Thuật Ngữ toàn đề ngay phía dưới.
+- Kiểm tra file 03_SOLVED_DATA.json đã tự lưu vào Drive/GIAI_BAI_TAP/[Tên Đề]/B3_QUESTIONS_SOLVED/.
+
+3. BƯỚC TIẾP THEO (PHASE 3)
+- Khi kiểm tra Phase 2 chạy mượt, nhắn "gd3" để triển khai Phase 3: Full A4 Live Preview ngay trên App + Xuất file .DOCX 3 Tầng Thông Minh (Trang 1 Ma Trận 0.5s + Heading 2 Navigator Laptop + Hyperlink nhảy 2 chiều + Thẻ 2 Cột 24%|76% + Tầng 3 Kho Ngoại Lệ + Copy Plain Text chuẩn gốc)!

@@ -1,12 +1,12 @@
 {
-    "version":  "8.7.3",
+    "version":  "8.7.4",
     "autoReloadWhenIdle":  true,
-    "note":  "V8.7.3 GUARANTEED-50 / 2-STEP TOPUP MASTER: (1) Tách hẳn bước Bù Thiếu trong `Master Fix B4` thành 2 NHỊP SIÊU TỐC: Nhịp A chỉ xin danh sách tên từ/cụm (`{words:[...]}` 35–45 cụm/lượt, nhiệt độ tăng dần 0.45→0.85, xoay 5 góc chủ đề, tối đa 5 vòng siêu nhẹ ~1.5s/vòng) đến khi lọc đủ CHÍNH XÁC 100% số mục thiếu (0 lặp keyword, 0 trùng WF/DONE); Nhịp B mới điền chi tiết song song từng gói \u003c=12 mục -\u003e CHẮC CHẮN ĐẠT ĐỦ 25/25 • 50/50 • 20/20 (chia cân bằng vào 3 Theme 17/17/16), triệt tiêu vĩnh viễn lỗi dừng ở 36/50!; (2) Tự tra cứu tên chủ đề thật của Unit từ `GLOBAL_SUCCESS_UNIT_TITLES_V79` ngay cả khi vừa F5 chưa chạy lại Bước 3; (3) Khóa Zero-Drop cho `feature`/`paradise` trong `moveMissingMustToTargetBoxV86`!",
+    "note":  "V8.7.4 ZERO-KW-DUP MASTER: (1) Xóa gọn hoàn toàn 2 nút thừa `➕ Nạp Ngay ...` và `⚡ Tự Phân Loại Nạp Ngay` ở Bước 4 (chỉ giữ `➔ Chuyển Hết Vào VOCAB` và 3 nút nhỏ đích danh `➔ Vocab / Prep / WF`); (2) Nâng cấp `extractDiversityStemsV87` chặn theo cả gốc từ lẫn họ hình thái (`BREATHTAKING` x3, `TOUR/TOURIST`, `TRAVEL` x2, `WONDER` x4 -\u003e 100% chỉ giữ 1 cụm duy nhất), bổ sung cảm biến cảnh báo trực tiếp `Lặp KW Vocab` trên Scorecard + Tô đỏ từng cụm trùng KW trong khung Màu + khóa cứng cả `Sửa Format` Vocab; (3) Tự động sửa số nhảy cóc (`1, 12, 13, 25`) và lỗi `is be situated IN` ngay khi nạp Bước 4 từ Drive + Điều tiết luồng Bước 3 theo số Key đang sống (\u003c=6 Key chạy 2 luồng chống 429 RPM)!",
     "changelog":  [
-                      "🚀 BÙ THIẾU 2 NHỊP CHẮC CHẮN ĐỦ 50/50 (HẾT DỪNG Ở 36/50): Nhịp A săn tên cụm từ siêu nhẹ (temp 0.45→0.85, 5 góc chủ đề) lọc đủ chính xác 100% chỉ tiêu 0 lặp keyword; Nhịp B điền chi tiết song song gói \u003c=12 mục và tự cân bằng 3 Theme (17/17/16)!",
-                      "🧠 TỰ NHẬN DIỆN CHỦ ĐỀ THẬT SAU F5: Tự tra `GLOBAL_SUCCESS_UNIT_TITLES_V79` (L9_UNIT_7 ➔ `NATURAL WONDERS OF THE WORLD`) nên dù bấm Master Fix ngay sau khi tải lại trang vẫn bù đúng chủ đề 100%.",
-                      "🔒 KHÔNG BAO GIỜ BỎ RƠI TỪ MUST: Sửa `moveMissingMustToTargetBoxV86` để không vứt bỏ `feature`/`paradise` khi từ ghép phụ trùng tính từ."
+                      "🗑️ XÓA GỌN 2 NÚT THỪA: Đã gỡ hoàn toàn nút `➕ Nạp Ngay ...` và `⚡ Tự Phân Loại Nạp Ngay` khỏi Bước 4 theo đúng yêu cầu.",
+                      "🔒 CẤM TUYỆT ĐỐI LẶP TỪ KHÓA TRONG 2️⃣ VOCABULARY: Nâng cấp bộ lọc gốc từ + họ hình thái (diệt triệt để `BREATHTAKING BEAUTY/LANDSCAPE/VIEW`, `TOUR/TOURIST`, `TRAVEL` x2), hiển thị rõ chip `Lặp KW Vocab` trên Scorecard \u0026 tô đỏ ngay trong khung Màu.",
+                      "🛠️ SỬA SẠCH CỘT PREP \u0026 CHỐNG RỚT 429 BƯỚC 3: Tự đánh lại số `1–20` \u0026 xóa `is be` ngay khi tải Drive + điều tiết luồng thông minh khi còn ít Key sống (`\u003c=6 Key`) để Bước 3 chạy trơn không bị rớt giữ lại bản cũ!"
                   ],
-    "buildId":  "20261224_213457",
-    "updatedAtVN":  "24/12/2026 21:34:57"
+    "buildId":  "20261224_234026",
+    "updatedAtVN":  "24/12/2026 23:40:26"
 }

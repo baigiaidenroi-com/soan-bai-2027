@@ -1,5 +1,5 @@
 // =========================================================================================
-// ELT STUDIO 2027 V8.5.0 ZERO-DEFECT MASTER (18/18 BUGS FIXED + 2-TIER 5-STREAM FULL-OCR + L6-L9 WOW + FULL SOLVER 3 TYPES) — Code.gs (100% ZERO-NLM • PHASE 3 OOXML DOCX + PHASE 4 SHEETS)
+// ELT STUDIO 2027 V8.5.1 VAULT-PROOF (3-TIER CONFIG VAULT + ZERO KEY-LOSS + 2-TIER 5-STREAM FULL-OCR + L6-L9 WOW) — Code.gs (100% ZERO-NLM • PHASE 3 OOXML DOCX + PHASE 4 SHEETS)
 // - GĐ1: 3-Tier Storage (Cache / Properties<1KB / Drive+Sheets) + Auto-Discovery AI Key Hub
 // - GĐ2: Nạp 7 Nguồn + Hybrid OCR 3 Tầng + Checkpoint từng mẻ + Auto-Load Cumulative Memory
 // - GĐ3: Bóc 3 Danh Sách Trực Tiếp bằng Dàn API Keys (100% Zero-NLM, đã xóa sạch Lease-Lock)
@@ -8,7 +8,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "8.5.0",
+  VERSION: "8.5.1",
   DEFAULT_ROOT_FOLDER_ID: "1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
@@ -138,6 +138,8 @@ function handleClientRequest(payload) {
       case "resetAllTestData":          return handleResetAllTestData_(payload);
       case "resumeAllWithDriveAudit":   return handleResumeAllWithDriveAudit_(payload);
       case "clearSysLogs":              return handleClearSysLogs_();
+      case "saveConfigVault":           return handleSaveConfigVault_(payload);
+      case "loadConfigVault":           return handleLoadConfigVault_(payload);
 
       // CHẾ ĐỘ 3 — SECTION GIẢI BÀI TẬP (PHASE 1: B1 NẠP FILE + B2 OCR CẮT MẺ + CỔNG SOÁT GẠCH CHÂN)
       case "solverListJobs":                return handleSolverListJobs_(payload);
@@ -7260,4 +7262,37 @@ function handleSolverUploadDocxBundle_(payload) {
   } finally {
     lock.releaseLock();
   }
+}
+
+
+// =========================================================================================
+// V8.5.1 — KÉT BẢO VỆ CẤU HÌNH & API KEY TRÊN DRIVE `00_SYSTEM` (CHỐNG MẤT KEY 100%)
+// =========================================================================================
+function handleSaveConfigVault_(payload) {
+  var sys = ensureSystemInfrastructure_(payload.driveFolderUrl || "");
+  var sysFolder = ensureSubFolder_(sys.root, "00_SYSTEM");
+  var vaultObj = payload.vault || {};
+  vaultObj.savedAtVN = getVietnamTimeNowStr_();
+  vaultObj.version = ELT_V2.VERSION;
+  var raw = JSON.stringify(vaultObj, null, 2);
+  var saved = upsertTextFile_(sysFolder, "ELT_CONFIG_VAULT_BACKUP.json", raw);
+  appendSysLog_("VAULT", "SYSTEM", "🔐 Đã sao lưu Két Cấu Hình & " + Number(vaultObj.keysCount || 0) + " API Key lên Drive 00_SYSTEM!");
+  return {
+    status: "success",
+    fileId: saved.id,
+    fileUrl: saved.url,
+    savedAtVN: vaultObj.savedAtVN,
+    keysCount: Number(vaultObj.keysCount || 0)
+  };
+}
+
+function handleLoadConfigVault_(payload) {
+  var sys = ensureSystemInfrastructure_(payload.driveFolderUrl || "");
+  var sysFolder = ensureSubFolder_(sys.root, "00_SYSTEM");
+  var raw = readDriveTextByName_(sysFolder, "ELT_CONFIG_VAULT_BACKUP.json");
+  if (!raw || raw.trim().length < 10) {
+    return { status: "error", message: "Chưa có bản sao lưu Két Cấu Hình trong Drive 00_SYSTEM — hãy bấm '☁️ Lưu Két Lên Drive' trước!" };
+  }
+  var parsed = JSON.parse(raw);
+  return { status: "success", vault: parsed };
 }

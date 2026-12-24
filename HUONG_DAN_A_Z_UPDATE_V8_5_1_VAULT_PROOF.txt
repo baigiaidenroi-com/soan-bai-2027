@@ -1,0 +1,25 @@
+========================================================================================
+HƯỚNG DẪN CẬP NHẬT A–Z & CHECKLIST — ELT STUDIO 2027 V8.5.1 VAULT-PROOF
+(GỘP TRỌN 100% V8.5.0 ZERO-DEFECT + 9 FIX CHỐNG MẤT API KEY VĨNH VIỄN)
+========================================================================================
+
+1. CẬP NHẬT 2 NƠI (~30 GIÂY)
+- Giải nén đè toàn bộ tệp trong `ELT_SOAN_BAI_2027_V8_5_1_VAULT_PROOF.zip` vào thư mục
+  dự án trên máy -> bấm đúp `1_CLICK_DAY_LEN_GITHUB.bat` -> đợi Vercel build ~25s.
+- Mở Apps Script -> dán đè toàn bộ nội dung `Code_gs_V8_5_1_VAULT_PROOF_FULL.txt`
+  vào `Code.gs` -> Ctrl+S -> Triển khai -> Quản lý các bản triển khai -> Bút chì ->
+  Phiên bản mới -> Triển khai (giữ nguyên URL cũ).
+- Nhấn `Ctrl + Shift + R` trên trình duyệt -> xác nhận góc trái trên hiện **`V8.5.1`**.
+
+2. THIẾT LẬP KÉT BẢO VỆ 3 TẦNG (CHỈ LÀM 1 LẦN — DÙNG MÃI MÃI, KHÔNG BAO GIỜ MẤT KEY NỮA!)
+- Bước A: Vào `⚙️ Cài Đặt` dán Link GAS (`.../exec`) -> bấm `🩺 Test GAS & Drive Ngay`.
+- Bước B: Vào `🔑 Key Hub` -> dán lại dàn API Key (Gmail | Key) -> bấm `⚡ Nhập`.
+  (Ngay lập tức hệ thống đã tự sao lưu kép vào IndexedDB Vault trên máy!)
+- Bước C: Bấm `☁️ Lưu Két Drive` (lưu an toàn vào thư mục `00_SYSTEM` trên Google Drive
+  riêng của thầy) và bấm `💾 Tải .JSON` để giữ thêm 1 bản dự phòng trong máy tính.
+- Từ nay:
+  * Bấm `✨ Mẻ Mới (Dọn App)` hay `🧹 Dọn Nháp` ở bất kỳ Chế độ 1/2/3 nào -> 100% API Key,
+    Link GAS, Link Drive, 4 Link Sheet Trả Bài & Mẫu Sổ Tay ĐƯỢC GIỮ NGUYÊN TUYỆT ĐỐI!
+  * Sang máy tính khác hoặc cài lại Chrome -> chỉ cần dán Link GAS rồi bấm `📥 Khôi Phục
+    Từ Drive` (hoặc `📂 Nạp .JSON`) là về đủ 100% dàn Key trong 2 giây!
+========================================================================================

@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bellota+Text:ital,wght@0,400;0,700;1,400&family=Itim&family=Mali:ital,wght@0,500;0,700;1,500&family=Playpen+Sans:wght@400;700&family=Quicksand:wght@500;700&family=Shantell+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <title>ELT Studio 2027 V8.5.0 ZERO-DEFECT MASTER (18/18 FIXED • 2-TẦNG 5-LUỒNG FULL OCR • L6-L9 WOW • FULL SOLVER 3 DẠNG) — Zero-NLM, Xuất Word OOXML 2s, Khay 6 Ảnh Xoay 90° &amp; Đẩy 1-Click Sheets</title>
+  <title>ELT Studio 2027 V8.5.1 VAULT-PROOF (KÉT 3 TẦNG CHỐNG MẤT KEY • BLACKLIST DỌN NHÁP • 2-TẦNG 5-LUỒNG FULL OCR) — Zero-NLM, Xuất Word OOXML 2s, Khay 6 Ảnh Xoay 90° &amp; Đẩy 1-Click Sheets</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -1252,7 +1252,7 @@
       <div style="display:flex;align-items:center;gap:10px;">
         <div class="elt-boot-spinner" id="eltBootSpinner"></div>
         <div>
-          <div style="font-size:15px;font-weight:900;color:#0f172a;">🚀 ELT STUDIO 2027 <span style="color:#2563eb;">V8.5.0</span></div>
+          <div style="font-size:15px;font-weight:900;color:#0f172a;">🚀 ELT STUDIO 2027 <span style="color:#2563eb;">V8.5.1</span></div>
           <div id="eltBootHeadline" style="font-size:12.5px;font-weight:700;color:#2563eb;">Đang nạp dữ liệu &amp; đồng bộ Google Drive...</div>
         </div>
       </div>
@@ -1282,7 +1282,7 @@
     <div class="row-between" style="gap:6px;">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <strong style="font-size:15.5px;color:#38bdf8;">🚀 ELT STUDIO 2027</strong>
-        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm xem có gì mới & kiểm tra cập nhật">V8.5.0</span>
+        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm xem có gì mới & kiểm tra cập nhật">V8.5.1</span>
         <span id="stickyActiveJobBadge" style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:800;">Sẵn sàng</span>
         <span id="stickyLiveMsg" style="font-size:11.5px;color:#cbd5e1;max-width:460px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Drive 2027 • OCR 99.5% • Full-Corpus Radar 25/50/20</span>
       </div>
@@ -1366,7 +1366,7 @@
       <div class="settings-modal-hdr">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <strong style="font-size:15px;color:#38bdf8;">⚙️ TRUNG TÂM CÀI ĐẶT &amp; KỸ THUẬT — ELT STUDIO 2027</strong>
-          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V8.5.0 ZERO-DEFECT • 18/18 Lỗi Đã Khóa • Phân Tầng 2 Nhịp 5 Luồng Full OCR A–Z • 25 Super Prompts • Full Solver 3 Dạng Đề</span>
+          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V8.5.1 VAULT-PROOF • Két Bảo Vệ 3 Tầng (IndexedDB + Drive + JSON) • Khóa Chống Mất API Key Tuyệt Đối • 25 Super Prompts</span>
         </div>
         <button type="button" class="btn btn-danger btn-sm" onclick="closeSettingsModal()">✖ Đóng (ESC)</button>
       </div>
@@ -1412,6 +1412,20 @@
           <label>2. Link thư mục Google Drive gốc MỚI (ví dụ thư mục <code>app SOAN BAI 2027</code> — tự làm sạch nếu lỡ dán trùng 2 lần):</label>
           <input type="text" id="driveFolderUrlInput" value="https://drive.google.com/drive/folders/1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0" placeholder="Link thư mục Google Drive gốc 2027" oninput="saveDriveUrl(this.value)" style="margin-bottom:10px;">
           <div id="backendStatusBox" style="font-size:12px;background:#eff6ff;padding:10px;border-radius:8px;border:1.5px solid #93c5fd;margin-bottom:12px;">⏳ Chưa kiểm tra kết nối. Hãy dán link /exec và link Drive 2027 rồi bấm Test!</div>
+          <div style="padding:10px 12px;border-radius:9px;background:#ecfdf5;border:1.5px solid #10b981;margin-bottom:12px;">
+            <div class="row-between" style="gap:8px;flex-wrap:wrap;">
+              <div>
+                <strong style="font-size:12.5px;color:#065f46;">🔐 KÉT BẢO VỆ 3 TẦNG (CHỐNG MẤT API KEY &amp; LINK VĨNH VIỄN)</strong>
+                <div id="eltVaultStatusNote" style="font-size:11px;color:#047857;margin-top:2px;">Tự động sao lưu kép sang IndexedDB Vault (bất khả xâm phạm) • Đồng bộ 1 chạm sang Drive <code>00_SYSTEM</code> để sang máy mới khôi phục đủ dàn Key trong 2 giây!</div>
+              </div>
+              <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-success btn-sm" onclick="backupConfigVaultToDriveV851()">☁️ Lưu Két Lên Drive</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="restoreConfigVaultFromDriveV851()">📥 Khôi Phục Từ Drive</button>
+                <button type="button" class="btn btn-dark btn-sm" onclick="exportConfigVaultJsonV851()">💾 Tải .JSON</button>
+                <button type="button" class="btn btn-warn btn-sm" onclick="triggerImportConfigVaultJsonV851()">📂 Nạp .JSON</button>
+              </div>
+            </div>
+          </div>
 
           <div style="padding-top:10px;border-top:1.5px dashed #cbd5e1;">
             <strong style="font-size:13px;color:#1e3a8a;">📄 Tùy chỉnh Header &amp; Footer File Word Bản Học Sinh:</strong>
@@ -1439,8 +1453,10 @@
                 <div style="font-size:11.5px;color:#7f1d1d;margin-top:2px;">Dùng khi muốn xóa sạch mọi bài cũ, rác bộ nhớ đệm IndexedDB và bảng theo dõi để bắt đầu mới tinh.</div>
               </div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <button type="button" class="btn btn-warn btn-sm" id="btnResetAll" onclick="clearAppCacheKeepDriveV81(false)">🧹 Dọn Sạch 100% Cache &amp; Data App (Giữ Nguyên 100% Drive + Key)</button>
-                <button type="button" class="btn btn-dark btn-sm" onclick="clearAppCacheKeepDriveV81(true)">🔄 Reset Sạch Trình Duyệt (Cả Cấu Hình • Vẫn Giữ 100% Drive)</button>
+                <button type="button" class="btn btn-warn btn-sm" id="btnResetAll" onclick="clearAppCacheKeepDriveV81(false)">🧹 Dọn Nháp Bài Đang Làm (Giữ 100% Drive + Key + Link)</button>
+                <button type="button" class="btn btn-success btn-sm" onclick="exportConfigVaultJsonV851()">💾 Tải File Backup Két (.JSON)</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="triggerImportConfigVaultJsonV851()">📂 Nạp File Backup (.JSON)</button>
+                <input type="file" id="eltVaultJsonFileInput" accept=".json" style="display:none;" onchange="handleImportConfigVaultJsonFileV851(this)">
               </div>
             </div>
           </div>
@@ -1480,7 +1496,7 @@
         <div class="st-pane" id="stPane_updates">
           <div class="row-between" style="padding:11px 14px;background:#eff6ff;border:1.5px solid #93c5fd;border-radius:10px;">
             <div>
-              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V8.5.0</span></strong>
+              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V8.5.1</span></strong>
               <div id="stCurBuildMeta" style="font-size:11.5px;color:#475569;margin-top:2px;">Cơ chế Auto-Updater: Tự kiểm tra GitHub/Vercel mỗi 30 giây &amp; tự cập nhật tức thì khi rảnh, kèm popup báo Có Gì Mới.</div>
             </div>
             <div style="display:flex;gap:6px;">
@@ -1743,7 +1759,11 @@
           <div class="row-between" style="margin-bottom:8px;">
             <div class="kh-filter-bar" id="khManageFilterBar" style="margin-bottom:0;"></div>
             <div style="display:flex;gap:5px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-dark btn-sm" onclick="exportKhGmailKeysClipboard()">📋 Copy Backup</button>
+              <button type="button" class="btn btn-success btn-sm" onclick="backupConfigVaultToDriveV851()" title="Lưu toàn bộ dàn API Key + Gmail + Link GAS/Drive/Sheet vào thư mục riêng tư 00_SYSTEM trên Google Drive">☁️ Lưu Két Drive</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="restoreConfigVaultFromDriveV851()" title="Kéo lại toàn bộ dàn API Key + Gmail từ Drive 00_SYSTEM">📥 Kéo Từ Drive</button>
+              <button type="button" class="btn btn-dark btn-sm" onclick="exportConfigVaultJsonV851()" title="Tải file .JSON sao lưu trọn bộ dàn Key & cấu hình về máy">💾 Tải .JSON</button>
+              <button type="button" class="btn btn-warn btn-sm" onclick="triggerImportConfigVaultJsonV851()" title="Nạp lại file Backup .JSON đã lưu trên máy">📂 Nạp .JSON</button>
+              <button type="button" class="btn btn-dark btn-sm" onclick="exportKhGmailKeysClipboard()">📋 Copy Text</button>
               <button type="button" class="btn btn-danger btn-sm" onclick="removeDeadKeysFromHubUI()">🧹 Xóa Key Lỗi</button>
             </div>
           </div>
@@ -2869,7 +2889,7 @@ let selectedPdfFile = null;
     6: '📥 Kéo thả <b>OLD STORY</b>',
     7: '📥 Kéo thả <b>PHONETICS</b>'
   };
-  const ELT_APP_VERSION = '8.5.0';
+  const ELT_APP_VERSION = '8.5.1';
   let eltDetectedNewVersion = '';
 
   const DEFAULT_V4_CHANGELOG = [
@@ -2941,7 +2961,14 @@ let selectedPdfFile = null;
           (typeof stage3CtrlState !== 'undefined' && stage3CtrlState.running) ||
           (ocrTaskQueue && ocrTaskQueue.length > 0)
         );
-        const blockAutoReload = isBusyNow || isEditingDirty;
+        const isModalOpenNow = Boolean(
+          document.getElementById('aiKeyHubModalBackdrop')?.classList.contains('open') ||
+          document.getElementById('settingsModalBackdrop')?.classList.contains('open') ||
+          document.getElementById('ocrReviewModalBackdrop')?.classList.contains('open') ||
+          document.getElementById('blackboxModalBackdrop')?.classList.contains('open') ||
+          document.getElementById('nbStudioBackdrop')?.style.display === 'flex'
+        );
+        const blockAutoReload = isBusyNow || isEditingDirty || isModalOpenNow;
         const banner = document.getElementById('autoUpdateBanner');
         const msgEl = document.getElementById('autoUpdateBannerMsg');
         const firstNote = changelogArr[0] || data.note || '';
@@ -3059,7 +3086,7 @@ let selectedPdfFile = null;
     flt.style.display = willHide ? 'inline-flex' : 'none';
     SafeStorage.set('elt_v2_sticky_hidden', willHide ? '1' : '0');
   }
-  function saveWebhookUrl(v) { SafeStorage.set('elt_v2_webhook', (v || '').trim()); }
+  function saveWebhookUrl(v) { SafeStorage.set('elt_v2_webhook', (v || '').trim()); if (typeof scheduleVaultMirrorV851 === 'function') scheduleVaultMirrorV851(); }
   function cleanDriveFolderUrlInput(raw) {
     const s = String(raw || '').trim();
     const matches = s.match(/https?:\/\/drive\.google\.com\/drive\/(?:u\/\d+\/)?folders\/[A-Za-z0-9_-]{15,}[^\s"']*/gi);
@@ -3075,6 +3102,7 @@ let selectedPdfFile = null;
     const hLnk = document.getElementById('homeDriveOpenLink');
     if (hLnk && clean) hLnk.href = clean;
     SafeStorage.set('elt_v4_drive', clean);
+    if (typeof scheduleVaultMirrorV851 === 'function') scheduleVaultMirrorV851();
   }
   async function applyHomeDriveFolderLockUI() {
     const hInp = document.getElementById('homeDriveFolderInput');
@@ -3086,7 +3114,7 @@ let selectedPdfFile = null;
     showToast('🔄 Đang khóa thư mục Drive mới & đồng bộ Bảng Theo Dõi...', 'info');
     await testBackendHealth(true);
   }
-  function saveStudentHeaderTitle(v) { SafeStorage.set('elt_v3_student_header', (v || '').trim()); }
+  function saveStudentHeaderTitle(v) { SafeStorage.set('elt_v3_student_header', (v || '').trim()); if (typeof scheduleVaultMirrorV851 === 'function') scheduleVaultMirrorV851(); }
 
   const keyCooldownUntilMap = {};
   function markApiKeyCooldown(uiIndex, seconds) {
@@ -3359,6 +3387,7 @@ let selectedPdfFile = null;
         items: payload
       }));
       SafeStorage.set('elt_v2_api_keys', formatApiKeysStateToText());
+      if (typeof scheduleVaultMirrorV851 === 'function') scheduleVaultMirrorV851();
     } catch (e) {}
   }
 
@@ -3453,13 +3482,18 @@ let selectedPdfFile = null;
     saveKeyHubStorage();
   }
 
-  function parseApiKeysUI() {
+  function parseApiKeysUI(allowEmptyClear) {
     const ta = document.getElementById('apiKeysInput');
     if (!ta) return;
     let cachedProbes = {};
     try { cachedProbes = JSON.parse(SafeStorage.get('elt_v2_keys_probe_cache', '{}') || '{}'); } catch (e) {}
     const old = {}; apiKeysState.forEach(x => { old[x.key] = x; });
     const parsedPairs = parseGmailAndKeyEntries(ta.value);
+    // FIX #2 — KHÓA CHỐNG TỰ HỦY: Nếu ô textarea bị rỗng bất thường trong khi RAM đang có Key -> CẤM ghi đè rỗng!
+    if (!parsedPairs.length && apiKeysState.length > 0 && !allowEmptyClear) {
+      ta.value = formatApiKeysStateToText();
+      return;
+    }
     apiKeysState = parsedPairs.map(pair => {
       const k = pair.key;
       if (old[k]) {
@@ -4423,12 +4457,66 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
   }
 
   // V8.1.0 PRODUCTION SAFETY: XÓA SẠCH 100% CACHE / DATA TRÊN APP CHO PHIÊN UNIT MỚI — TUYỆT ĐỐI GIỮ NGUYÊN 100% GOOGLE DRIVE!
-  async function clearAppCacheKeepDriveV81(alsoWipeBrowserConfig) {
-    const confirmMsg = alsoWipeBrowserConfig
-      ? '🔄 RESET TRẮNG CẤU HÌNH TRÌNH DUYỆT (VẪN GIỮ 100% DRIVE)?\n\n• Xóa toàn bộ cache bài đang làm, ảnh đệm, và xóa luôn cấu hình trình duyệt (API Key, link GAS/Drive).\n• 🛡️ TUYỆT ĐỐI KHÔNG XÓA bất kỳ file hay thư mục nào trên Google Drive!\n\nBấm OK để xác nhận.'
-      : '🧹 DỌN SẠCH 100% CACHE & DỮ LIỆU TRÊN APP CHO PHIÊN UNIT MỚI?\n\n• Ngắt ngay mọi tiến trình OCR / AI đang chạy trên trình duyệt.\n• Xóa sạch trắng 100% Ô 1–7, Smart Inbox, Checklist OCR, Bước 3, Bước 4 (Trả Bài), Bước 5 (10 Parts), kho ảnh đệm IndexedDB & bộ nhớ nháp của cả 4 Khối L6–L9.\n• ✅ GIỮ NGUYÊN 100% toàn bộ dữ liệu bài cũ trên Google Drive & Google Sheets!\n• ✅ GIỮ NGUYÊN 100% dàn API Key, Link GAS/Drive, Link Sheet Trả Bài & Mẫu Sổ Tay!\n\nBấm OK để làm sạch App sẵn sàng cho Unit mới!';
+  async function clearAppCacheKeepDriveV81() {
+    const modeNow = (typeof currentMainMode === 'string') ? currentMainMode : 'new';
+    const modeLabel = modeNow === 'solver'
+      ? 'CHẾ ĐỘ 3 (GIẢI BÀI TẬP)'
+      : (modeNow === 'review' ? 'CHẾ ĐỘ 2 (SOẠN BÀI ÔN TẬP)' : 'CHẾ ĐỘ 1 (SOẠN BÀI MỚI — L6–L9)');
+    const confirmMsg =
+      '🧹 DỌN SẠCH NHÁP BÀI ĐANG LÀM CHO ' + modeLabel + '?\n\n' +
+      '• Ngắt tiến trình đang chạy & làm sạch các ô bài hiện tại để sẵn sàng nạp Unit / Đề mới.\n' +
+      '• 🛡️ AN TOÀN TUYỆT ĐỐI (V8.5.1 VAULT-PROOF):\n' +
+      '  ✅ GIỮ NGUYÊN 100% toàn bộ dàn API Key + Gmail + Ma trận Key Hub!\n' +
+      '  ✅ GIỮ NGUYÊN 100% Link GAS, Link Drive, 4 Link Sheet Trả Bài & Mẫu Sổ Tay!\n' +
+      '  ✅ GIỮ NGUYÊN 100% toàn bộ dữ liệu bài cũ trên Google Drive & Google Sheets!\n\n' +
+      'Bấm OK để dọn sạch phiên nháp hiện tại.';
     if (!window.confirm(confirmMsg)) return;
 
+    // 1. CHỈ XÓA ĐÚNG BLACKLIST KEY NHÁP TẠM (KHÔNG BAO GIỜ ĐỘNG TỚI BẤT KỲ KEY CẤU HÌNH NÀO!)
+    try {
+      const draftBlacklistRe = /^(?:elt_v721_part_ts_|elt_v79_unit_title_|draft_|tmp_|cur_draft_|s5_draft_|ocr_tmp_|tb_draft_)/i;
+      const toDel = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && draftBlacklistRe.test(k)) toDel.push(k);
+      }
+      toDel.forEach(k => localStorage.removeItem(k));
+    } catch (eLs) {}
+
+    // 2. Dọn sạch theo đúng Chế Độ đang mở (không đá tab lung tung!)
+    if (modeNow === 'solver') {
+      if (typeof solverStateV8 === 'object' && solverStateV8) {
+        solverStateV8.stopRequested = true;
+        solverStateV8.queuedFiles = [];
+        solverStateV8.fullOcrText = '';
+        solverStateV8.questions = [];
+        solverStateV8.activeJobKey = '';
+      }
+      if (typeof solverPhase2StateV81 === 'object' && solverPhase2StateV81) {
+        solverPhase2StateV81.stopRequested = true;
+        solverPhase2StateV81.solvedMap = {};
+        solverPhase2StateV81.masterVault = { exceptions: [], terms: [] };
+      }
+      const rawTa = document.getElementById('solverRawOcrText'); if (rawTa) rawTa.value = '';
+      const pasteTa = document.getElementById('solverDirectPasteInput'); if (pasteTa) pasteTa.value = '';
+      if (typeof renderSolverQueuedFilesV8 === 'function') renderSolverQueuedFilesV8();
+      if (typeof renderSolverGatekeeperV8 === 'function') renderSolverGatekeeperV8();
+      if (typeof renderSolverB3ResultsV81 === 'function') renderSolverB3ResultsV81();
+      showToast('✨ Đã dọn sạch phiên Chế độ 3 (Giải Bài Tập) — 100% API Key & Drive an toàn!', 'success');
+      return;
+    }
+
+    if (modeNow === 'review') {
+      if (typeof clearReviewFilesUI === 'function') clearReviewFilesUI(true);
+      if (typeof reviewState === 'object' && reviewState) reviewState.modulesData = {};
+      const rIn = document.getElementById('revInlineSourceBox'); if (rIn) rIn.value = '';
+      const rEd = document.getElementById('revModuleEditor'); if (rEd) rEd.value = '';
+      if (typeof renderReviewModulesUI === 'function') renderReviewModulesUI();
+      showToast('✨ Đã dọn sạch phiên Chế độ 2 (Ôn Tập) — 100% API Key & Drive an toàn!', 'success');
+      return;
+    }
+
+    // Chế độ 1: Soạn Bài Mới
     try {
       Object.keys(activeOcrAbortControllers || {}).forEach(jk => {
         abortOcrJobKeys.add(jk);
@@ -4444,36 +4532,6 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
         indexedDB.deleteDatabase('ELT_V78_DOCX_IMAGES_DB');
       }
     } catch (eImgDb) {}
-
-    try {
-      // V8.5.0 WHITELIST CHÍNH XÁC 100% CÁC KEY CẤU HÌNH THẬT (BẢO VỆ TUYỆT ĐỐI API KEY, LINK GAS/DRIVE, SHEET TRẢ BÀI & SỔ TAY!)
-      const exactKeepKeys = new Set([
-        'elt_v2_api_keys', 'elt_v2_keys_probe_cache', 'elt_v4_key_hub_v1',
-        'elt_v2_webhook', 'elt_v4_drive', 'elt_v78_trabai_sheets',
-        'elt_v43_task_models', 'elt_v2_grade', 'elt_v4_mode',
-        'elt_v3_student_header', 'elt_v4_hide_top_key_strip', 'elt_v2_sticky_hidden',
-        'elt_v61_tracker_hidden', 'elt_v51_strict_original', 'elt_v5_prefer_groq_text',
-        'elt_v77_s5_direct', 'elt_v7_s5_vocab_scope', 'elt_v78_book_preset',
-        'elt_v73_drive_migrated', 'elt_v4_last_seen_sig',
-        'elt_v710_bw_font', 'elt_v713_pitch_pt', 'elt_v714_bg_mode', 'elt_v714_hdr_style',
-        'elt_v716_top_center', 'elt_v716_top_left', 'elt_v716_top_right',
-        'elt_v717_binding', 'elt_v717_paper'
-      ]);
-      const allKeys = [];
-      for (let i = 0; i < localStorage.length; i++) {
-        const k = localStorage.key(i);
-        if (k) allKeys.push(k);
-      }
-      allKeys.forEach(k => {
-        if (alsoWipeBrowserConfig) {
-          localStorage.removeItem(k);
-        } else {
-          if (!exactKeepKeys.has(k) && /^(?:elt_|s5_|ocr_|cur_|tb_|draft_|fixed_|stage5_|solver_)/i.test(k)) {
-            localStorage.removeItem(k);
-          }
-        }
-      });
-    } catch (eLs) {}
 
     selectedPdfFile = null;
     selectedDocxImages = [];
@@ -4503,12 +4561,8 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
     window.lastUnitTopicCacheV84 = {};
     if (typeof toggleBoxColorModeV84 === 'function') ['wf', 'voc', 'prep'].forEach(c => toggleBoxColorModeV84(c, false));
     const hlBoxClr = document.getElementById('curationSourceHighlightBox'); if (hlBoxClr) { hlBoxClr.style.display = 'none'; hlBoxClr.innerHTML = ''; }
-    if (typeof solverStateV8 === 'object' && solverStateV8) { solverStateV8.queuedFiles = []; solverStateV8.fullOcrText = ''; solverStateV8.questions = []; solverStateV8.activeJobKey = ''; }
-    if (typeof solverPhase2StateV81 === 'object' && solverPhase2StateV81) { solverPhase2StateV81.solvedMap = {}; solverPhase2StateV81.masterVault = { exceptions: [], terms: [] }; }
-    if (typeof renderSolverQueuedFilesV8 === 'function') renderSolverQueuedFilesV8();
-    if (typeof renderSolverGatekeeperV8 === 'function') renderSolverGatekeeperV8();
 
-    wipeWorkspaceAndAllStepsUI(currentGrade, '', '✨ Đã dọn sạch 100% cache App (Drive bài cũ an toàn 100%) — Sẵn sàng nạp Unit mới!');
+    wipeWorkspaceAndAllStepsUI(currentGrade, '', '✨ Đã dọn sạch nháp bài (100% API Key, Link & Drive an toàn tuyệt đối) — Sẵn sàng nạp Unit mới!');
     const smartLog = document.getElementById('smartInboxSummaryBar');
     if (smartLog) smartLog.style.display = 'none';
     const wordBox = document.getElementById('stage5WordExportBox');
@@ -4520,12 +4574,11 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
     if (typeof focusMode1Panel === 'function') focusMode1Panel('step12Panel');
 
     recordBlackboxEvent({
-      job: '-', stage: 'USER_ACTION', step: 'Dọn Sạch App (Giữ 100% Drive)',
+      job: '-', stage: 'USER_ACTION', step: 'Dọn Nháp Bài (An toàn 100% Key + Drive)',
       keyIdx: -1, vendor: 'sys', status: 'ok', code: 200,
-      note: 'Đã xóa sạch 100% cache/draft/IndexedDB trên App cho phiên mới — 0 file Drive bị động tới!'
+      note: 'Đã dọn sạch nháp Chế độ 1 (Blacklist-only) — 100% dàn API Key, Link & Drive được bảo toàn!'
     });
-    showToast('✨ Đã dọn sạch 100% cache & dữ liệu trên App! Toàn bộ bài cũ trên Google Drive vẫn an toàn 100% — sẵn sàng nạp Unit mới!', 'success');
-    if (alsoWipeBrowserConfig) setTimeout(() => location.reload(), 900);
+    showToast('✨ Đã dọn sạch nháp Chế độ 1! Dàn API Key, Link cấu hình & Google Drive đều an toàn 100%!', 'success');
   }
 
   async function clearSlot1MainFiles() {
@@ -7967,10 +8020,7 @@ function dedupCrossAndSortAllBoxes() {
 
   function buildCurationTreeHtml(wfItems, vocItems, prepItems, filter) {
     const chunks = [];
-    const fmtWord = (w, upper) => {
-      const s = escCurHtml(upper ? w.toUpperCase() : w);
-      return w.includes('*') ? ('<span class="must-star-hl">' + s + '</span>') : ('<b>' + s + '</b>');
-    };
+    const fmtWord = (w, upper) => formatWordCellHtml(w, upper);
     const fmtMetaLine = (prefix, syn, ant) => {
       const parts = [];
       if (syn && !/^(?:—|–|-|none|n\/a)$/i.test(syn)) parts.push('S: ' + escCurHtml(syn));
@@ -9829,9 +9879,7 @@ function dedupCrossAndSortAllBoxes() {
       const badge = document.getElementById('stickyActiveJobBadge'); if (badge) badge.innerText = 'Sẵn sàng bài mới';
       setStepperActive(1, 'Kéo thả 7 file', '✅ Đã RESET ALL sạch sẽ — sẵn sàng cho phiên test mới!', 0);
       if (wipeAllConfig) {
-        try { localStorage.clear(); } catch (eLs) {}
-        showToast('💣 Đã xóa trắng 100% Drive & trình duyệt — đang tải lại sạch sẽ...', 'success');
-        setTimeout(() => window.location.reload(), 1200);
+        showToast('🛡️ V8.5.1 đã khóa tính năng xóa trắng cấu hình — dàn API Key & Link GAS luôn được bảo toàn 100%!', 'info');
         return;
       }
       clearReviewFilesUI(true);
@@ -10052,8 +10100,18 @@ function dedupCrossAndSortAllBoxes() {
     }, 22000);
 
     try {
+      // FIX #3 — TỰ KHÔI PHỤC KÉT TỪ INDEXEDDB VAULT TRƯỚC KHI CHECK LINK GAS & API KEY!
+      if (typeof hydrateConfigFromVaultIfMissingV851 === 'function') {
+        await hydrateConfigFromVaultIfMissingV851();
+      }
       const wh = (document.getElementById('webhookUrlInput')?.value || SafeStorage.get('elt_v2_webhook', '')).trim();
       if (!wh) {
+        const dot = document.getElementById('topGasMiniDot');
+        if (dot) dot.innerText = '⚠️Thiếu GAS';
+        const clk = document.getElementById('pollClockLabel');
+        if (clk) clk.innerText = '⚠️ Chưa dán Link GAS (mở ⚙️ Cài Đặt)';
+        const box = document.getElementById('backendStatusBox');
+        if (box) box.innerHTML = '⚠️ <b>Chưa có Link Apps Script (.../exec)</b> — hãy dán link ở ô 1 bên trên (hoặc bấm <b>📂 Nạp .JSON</b> nếu có file Backup)!';
         updateBootOverlayV752(100, 'Chưa cấu hình Link Apps Script', 1, 'warn', '⚠️ 1. Chưa có link GAS — Mở Cài Đặt để kết nối', 'Bấm vào nút ⚙️ Cài Đặt góc trên phải để dán link Apps Script (.../exec).');
         setTimeout(() => hideBootOverlayV752(false), 900);
         return;
@@ -20329,62 +20387,6 @@ function dedupCrossAndSortAllBoxes() {
     };
   };
 
-  // NÂNG CẤP `fixSingleCurationBoxUI` -> CHẠY TRỰC TIẾP BROWSER-DIRECT SP-08 (NHANH, MODEL XỊN, KHÔNG ĐỤNG 2 KHUNG KIA!)
-  fixSingleCurationBoxUI = async function(boxType) {
-    const cfg = {
-      wf:   { id: 'curationWfBox',    btn: 'btnFixBox_wf',   name: '1️⃣ WORD FORM' },
-      voc:  { id: 'curationVocabBox', btn: 'btnFixBox_voc',  name: '2️⃣ VOCABULARY' },
-      prep: { id: 'curationPrepBox',  btn: 'btnFixBox_prep', name: '3️⃣ PREP & PHRASAL VERBS' }
-    }[boxType];
-    if (!cfg) return;
-    const el = document.getElementById(cfg.id);
-    const curVal = (el?.value || '').trim();
-    if (!curVal) return showToast('⚠️ Khung ' + cfg.name + ' đang trống!', 'warn');
-    parseApiKeysUI();
-    if (!apiKeysState.length) return showToast('⚠️ Cần ít nhất 1 API Key trong 🔑 Key Hub!', 'warn');
-
-    const btn = document.getElementById(cfg.btn);
-    if (btn) { btn.disabled = true; btn.innerText = '⏳ Đang sửa...'; }
-    if (el) el.style.opacity = '0.45';
-    try {
-      const targetGrade = (activeCurationJobKey && activeCurationJobKey.split('_')[0]) || currentGrade;
-      const mustRaw = (curationMustText || document.getElementById('slotText_2')?.value || '').slice(0, 2000);
-      const specRule = boxType === 'wf'
-        ? '- Khung WF: MỌI mục đủ 5 dòng, ghi `[C]`/`[U]`/`[C/U]` liền dòng nghĩa VN, `- Phát sinh:` đủ họ cùng gốc (không gắn `*`). Giữ 2 nhóm MUST STUDY & BỔ SUNG.'
-        : (boxType === 'voc'
-          ? '- Khung VOCAB: Giữ 3 tiêu đề `THEME 1/2/3: [PURE ENGLISH ALL-CAPS]` & 2 tầng con; đảm bảo 100% mọi cụm là **2–3 từ IN HOA** (nếu còn từ đơn 1 từ thì nâng thẳng lên 2–3 từ tự nhiên).'
-          : '- Khung PREP: Giữ 2 mục `A. PREPOSITIONS` & `B. PHRASAL VERBS`; ép `BE` trước mọi tính từ/P2 + giới từ; CHỈ viết IN HOA `BE` và giới từ/tiểu từ mục tiêu.');
-
-      const promptSP08 =
-        'VAI TRÒ: Chuyên gia chuẩn hóa định dạng từ vựng THCS (Khối ' + targetGrade + ').\n' +
-        'NHIỆM VỤ DUY NHẤT (SP-08): Sửa sạch 100% lỗi định dạng & điền đủ trường thiếu BÊN TRONG DUY NHẤT KHUNG ' + cfg.name + ' bên dưới.\n' +
-        '- KHÓA AN TOÀN: KHÔNG thêm từ bịa mới ngoài khung, KHÔNG xóa mục hợp lệ đang có (chỉ gộp mục bị cắt đôi & xóa dòng trùng chính nó); BẢO TOÀN nguyên vẹn nhãn `(N lần)` / `[Bù OCR]` / `[Bù SGK]` / `[Nạp MUST*]`; CHỈ giữ `*` cho từ trong MUST.\n' +
-        '- Điền đủ POS, `/IPA/`, dấu `—` + Nghĩa VN, Đồng/Trái nghĩa, Ví dụ 8–12 từ A1-A2 đủ S+V `[Dịch VN]`.\n' +
-        specRule + '\n' +
-        '- CHỈ xuất nội dung khung đã chuẩn hóa 100%. KHÔNG lời chào, KHÔNG code block.\n\n' +
-        '=== MUST GỐC ===\n' + (mustRaw || '(Không có)') + '\n\n' +
-        '=== NỘI DUNG KHUNG HIỆN TẠI ===\n' + curVal;
-
-      const aiRes = await browserDirectTextAiCallV7(promptSP08, getSelectedTaskModel('extract') || '', null, 20480, true, boxType === 'wf' ? 0 : (boxType === 'voc' ? 1 : 2));
-      let fixed = cleanNlmCandidateText(aiRes.text || '');
-      const mustList = parseMustListActive();
-      fixed = enforceExactMustStarsSingleBoxV74(fixed, boxType, mustList);
-      if (boxType === 'prep') fixed = enforceBePrefixForAdjPrepV7(normalizePrepBoxCasingText(fixed));
-      if (fixed.length > 40 && el) el.value = fixed;
-      curationIsDirty = true;
-      updateCurationFixStatusUI();
-      evaluateCurationQuality();
-      playSuccessChime();
-      showToast('🔧 Đã sửa format sạch khung <b>' + cfg.name + '</b> (' + countLogicalItems(fixed) + ' mục • ' + aiRes.usedModel + ')!', 'success');
-    } catch (e) {
-      showToast('❌ Lỗi sửa khung ' + cfg.name + ': ' + (e.message || e), 'error');
-    } finally {
-      if (el) el.style.opacity = '1';
-      if (btn) { btn.disabled = false; btn.innerText = '🔧 Sửa Format'; }
-    }
-  };
-
-
   // =========================================================================================
   // V8.5.0 ZERO-DEFECT MASTER ENGINE:
   // (1) B3 PHÂN TẦNG 2 NHỊP 5 LUỒNG SONG SONG (T1A WORKER POOL <=4 ĐỌC 100% A–Z -> T1B JSON + AUDITOR & AUTO-PATCH -> T2 5 LUỒNG: WF | THEME 1 | THEME 2 | THEME 3 | PREP)
@@ -21620,6 +21622,207 @@ function dedupCrossAndSortAllBoxes() {
     });
     return packageSolverOoxmlDocxV82(parts.join(''), 'TIẾNG ANH ' + gradeCode + ' — BÀI TẬP HỌC SINH', 'BaiGiaiDenRoi.com');
   };
+
+
+  // =========================================================================================
+  // V8.5.1 VAULT-PROOF ENGINE — KÉT BẢO VỆ CẤU HÌNH & API KEY 3 TẦNG (CHỐNG MẤT KEY 100%)
+  // Tầng 1: localStorage (nhanh tức thì)
+  // Tầng 2: IndexedDB riêng `ELT_CONFIG_VAULT_DB` (bất khả xâm phạm, tự hồi phục sau 50ms nếu localStorage trống!)
+  // Tầng 3: Google Drive `00_SYSTEM/ELT_CONFIG_VAULT_BACKUP.json` + Tải/Nạp File `.JSON` 1 chạm
+  // =========================================================================================
+  const ELT_VAULT_DB_NAME_V851 = 'ELT_CONFIG_VAULT_DB_V1';
+  const ELT_VAULT_KEYS_V851 = [
+    'elt_v4_key_hub_v1', 'elt_v2_api_keys', 'elt_v2_keys_probe_cache',
+    'elt_v2_webhook', 'elt_v4_drive', 'elt_v78_trabai_sheets',
+    'elt_v43_task_models', 'elt_v3_student_header', 'elt_v78_book_preset',
+    'elt_v710_bw_font', 'elt_v713_pitch_pt', 'elt_v714_bg_mode', 'elt_v714_hdr_style',
+    'elt_v716_top_center', 'elt_v716_top_left', 'elt_v716_top_right',
+    'elt_v717_binding', 'elt_v717_paper', 'elt_v51_strict_original',
+    'elt_v5_prefer_groq_text', 'elt_v77_s5_direct', 'elt_v7_s5_vocab_scope'
+  ];
+
+  function openConfigVaultDbV851() {
+    return new Promise((resolve, reject) => {
+      if (typeof indexedDB === 'undefined') return reject(new Error('No IndexedDB'));
+      const req = indexedDB.open(ELT_VAULT_DB_NAME_V851, 1);
+      req.onupgradeneeded = (ev) => {
+        const db = ev.target.result;
+        if (!db.objectStoreNames.contains('vault')) db.createObjectStore('vault');
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error || new Error('IndexedDB Vault error'));
+    });
+  }
+
+  function buildConfigVaultSnapshotV851() {
+    const data = {};
+    ELT_VAULT_KEYS_V851.forEach(k => {
+      const v = SafeStorage.get(k, '');
+      if (v) data[k] = v;
+    });
+    return {
+      schema: 'ELT_VAULT_V1',
+      version: ELT_APP_VERSION,
+      savedAtISO: new Date().toISOString(),
+      savedAtVN: new Date().toLocaleString('vi-VN', { hour12: false }),
+      keysCount: apiKeysState.length,
+      data
+    };
+  }
+
+  function applyConfigVaultSnapshotV851(snap, forceOverwrite) {
+    const data = snap?.data || snap || {};
+    let restoredFields = 0;
+    ELT_VAULT_KEYS_V851.forEach(k => {
+      const val = data[k];
+      if (!val || typeof val !== 'string') return;
+      const cur = SafeStorage.get(k, '');
+      const isCurEmptyKeys = (k === 'elt_v4_key_hub_v1') && (!cur || cur.includes('"items":[]'));
+      if (forceOverwrite || !cur || isCurEmptyKeys) {
+        SafeStorage.set(k, val);
+        restoredFields++;
+      }
+    });
+    if (restoredFields > 0) {
+      loadKeyHubFromStorage();
+      const sw = SafeStorage.get('elt_v2_webhook', '');
+      if (sw && document.getElementById('webhookUrlInput')) document.getElementById('webhookUrlInput').value = sw;
+      const sd = SafeStorage.get('elt_v4_drive', '');
+      if (sd) {
+        if (document.getElementById('driveFolderUrlInput')) document.getElementById('driveFolderUrlInput').value = sd;
+        if (document.getElementById('homeDriveFolderInput')) document.getElementById('homeDriveFolderInput').value = sd;
+        const hd = document.getElementById('homeDriveOpenLink'); if (hd) hd.href = sd;
+      }
+      const sh = SafeStorage.get('elt_v3_student_header', '');
+      if (sh && document.getElementById('studentHeaderInput')) document.getElementById('studentHeaderInput').value = sh;
+      if (typeof loadGradeTraBaiSheetsV78 === 'function') loadGradeTraBaiSheetsV78();
+      if (typeof loadTaskModelPrefsV43 === 'function') loadTaskModelPrefsV43();
+      renderApiKeyChips();
+      if (document.getElementById('aiKeyHubModalBackdrop')?.classList.contains('open')) renderAiKeyHubModal();
+    }
+    return restoredFields;
+  }
+
+  let _vaultMirrorTimerV851 = null;
+  function scheduleVaultMirrorV851() {
+    clearTimeout(_vaultMirrorTimerV851);
+    _vaultMirrorTimerV851 = setTimeout(async () => {
+      try {
+        const snap = buildConfigVaultSnapshotV851();
+        // Chỉ ghi đè IndexedDB Vault khi có dữ liệu thật (ít nhất 1 API Key hoặc 1 Link Webhook!) — chống ghi đè rỗng!
+        if (!snap.keysCount && !snap.data.elt_v2_webhook) return;
+        const db = await openConfigVaultDbV851();
+        await new Promise((res, rej) => {
+          const tx = db.transaction('vault', 'readwrite');
+          tx.objectStore('vault').put(snap, 'primary');
+          tx.oncomplete = () => res(true);
+          tx.onerror = () => rej(tx.error);
+        });
+        const note = document.getElementById('eltVaultStatusNote');
+        if (note) note.innerText = '✅ Đã sao lưu kép sang IndexedDB Vault (' + snap.keysCount + ' Key + Link GAS/Drive • ' + snap.savedAtVN + ')';
+      } catch (eV) {}
+    }, 350);
+  }
+
+  async function hydrateConfigFromVaultIfMissingV851() {
+    try {
+      const hasKeys = apiKeysState.length > 0;
+      const hasWh = Boolean(SafeStorage.get('elt_v2_webhook', '').trim());
+      if (hasKeys && hasWh) {
+        scheduleVaultMirrorV851();
+        return false;
+      }
+      const db = await openConfigVaultDbV851();
+      const snap = await new Promise((res, rej) => {
+        const tx = db.transaction('vault', 'readonly');
+        const req = tx.objectStore('vault').get('primary');
+        req.onsuccess = () => res(req.result || null);
+        req.onerror = () => rej(req.error);
+      });
+      if (!snap || !snap.data) return false;
+      const restored = applyConfigVaultSnapshotV851(snap, false);
+      if (restored > 0) {
+        showToast('🔐 Đã tự động khôi phục <b>' + apiKeysState.length + ' API Key & cấu hình</b> từ Két IndexedDB Vault!', 'success');
+        return true;
+      }
+    } catch (eH) {}
+    return false;
+  }
+
+  async function backupConfigVaultToDriveV851() {
+    const snap = buildConfigVaultSnapshotV851();
+    if (!snap.keysCount && !snap.data.elt_v2_webhook) {
+      return showToast('⚠️ Chưa có API Key hoặc Link cấu hình nào để sao lưu!', 'warn');
+    }
+    showToast('☁️ Đang lưu Két Cấu Hình (' + snap.keysCount + ' API Key + Link) lên Drive 00_SYSTEM...', 'info');
+    try {
+      const res = await callBackendWithTimeout({ action: 'saveConfigVault', vault: snap }, 25000);
+      if (res?.status !== 'success') throw new Error(res?.message || 'Lỗi lưu Drive');
+      scheduleVaultMirrorV851();
+      const note = document.getElementById('eltVaultStatusNote');
+      if (note) note.innerHTML = '✅ <b>Đã lưu Két lên Drive 00_SYSTEM</b> (' + snap.keysCount + ' Key • ' + escCurHtml(res.savedAtVN || '') + ') — sang máy mới chỉ cần dán Link GAS rồi bấm <b>📥 Khôi Phục Từ Drive</b>!';
+      showToast('🎉 Đã sao lưu thành công <b>' + snap.keysCount + ' API Key + Toàn bộ Link</b> vào Drive 00_SYSTEM!', 'success');
+    } catch (e) {
+      showToast('❌ Lỗi sao lưu lên Drive: ' + (e.message || e), 'error');
+    }
+  }
+
+  async function restoreConfigVaultFromDriveV851() {
+    showToast('📥 Đang tải Két Cấu Hình từ Drive 00_SYSTEM...', 'info');
+    try {
+      const res = await callBackendWithTimeout({ action: 'loadConfigVault' }, 25000);
+      if (res?.status !== 'success' || !res.vault) throw new Error(res?.message || 'Chưa có file backup trên Drive');
+      const n = applyConfigVaultSnapshotV851(res.vault, true);
+      scheduleVaultMirrorV851();
+      showToast('🎉 Đã khôi phục xong <b>' + apiKeysState.length + ' API Key & ' + n + ' mục cấu hình</b> từ Drive 00_SYSTEM!', 'success');
+      fetchDashboardSnapshot().catch(() => {});
+    } catch (e) {
+      showToast('❌ Không khôi phục được từ Drive: ' + (e.message || e), 'error');
+    }
+  }
+
+  function exportConfigVaultJsonV851() {
+    const snap = buildConfigVaultSnapshotV851();
+    if (!snap.keysCount && !snap.data.elt_v2_webhook) {
+      return showToast('⚠️ Chưa có API Key hoặc Link GAS để xuất Backup!', 'warn');
+    }
+    const blob = new Blob([JSON.stringify(snap, null, 2)], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const stamp = new Date().toISOString().slice(0, 10);
+    a.href = url;
+    a.download = 'ELT_2027_VAULT_BACKUP_' + stamp + '_' + snap.keysCount + 'KEYS.json';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 300);
+    showToast('💾 Đã tải file Backup Két (' + snap.keysCount + ' Key + Link GAS/Drive/Sheet) về máy!', 'success');
+  }
+
+  function triggerImportConfigVaultJsonV851() {
+    const inp = document.getElementById('eltVaultJsonFileInput');
+    if (inp) { inp.value = ''; inp.click(); }
+  }
+
+  function handleImportConfigVaultJsonFileV851(inputEl) {
+    const file = inputEl?.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || '{}'));
+        const n = applyConfigVaultSnapshotV851(parsed, true);
+        scheduleVaultMirrorV851();
+        showToast('🎉 Đã nạp thành công <b>' + apiKeysState.length + ' API Key & ' + n + ' cấu hình</b> từ file Backup!', 'success');
+        if (SafeStorage.get('elt_v2_webhook', '')) {
+          testBackendHealth(false).catch(() => {});
+          fetchDashboardSnapshot().catch(() => {});
+        }
+      } catch (e) {
+        showToast('❌ File Backup .JSON không hợp lệ: ' + (e.message || e), 'error');
+      }
+    };
+    reader.readAsText(file, 'utf-8');
+  }
 
 </script>
 

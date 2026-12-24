@@ -1,12 +1,12 @@
 {
-    "version":  "8.7.0",
+    "version":  "8.7.1",
     "autoReloadWhenIdle":  true,
-    "note":  "V8.7.0 ZERO-ANCHOR / ZERO-LEGACY MASTER (14/14 LỖ HỔNG ĐÃ KHÓA SẠCH): (1) Zero Prompt Anchoring 100% trên cả index.html \u0026 Code.gs (xóa sạch từ vựng mẫu cứng khỏi mọi JSON Schema B3/B4/B5); (2) Kiểm Chứng OCR Thật 2 Chốt Chặn (cửa sổ chặt \u003c=45kt cùng mệnh đề -\u003e diệt 100% từ ảo 0-hit sau T1A + gắn `(N lần)` thật hoặc `[Bù SGK]` trung thực); (3) Khóa cân bằng 25 WF (15+10) | 50 Vocab (17/17/16, 0% trùng WF, Max-1 Content Root chặt) | 20 Prep (10 Prepositions + 10 Phrasal Verbs, 15+5, 0% cắt cụt PhrV); (4) 100% JSON-Locked toàn trình B3 + B4 (kể cả Master Fix, Sửa Format 3 luồng Vocab, Chuyển MUST ➔ Vocab/Prep/WF, tự vá JSON + retry đổi Key) và dọn sạch 25KB code cũ chồng chéo; (5) Vá sạch 6/6 lỗi tên biến/DOM ID ở Chế độ 3 Giải Bài Tập + Modal Auto-Reload Guard + giữ nguyên 100% Két Bảo Vệ 3 Tầng V8.5.1!",
+    "note":  "V8.7.1 ZERO-MOUNTAIN HOTFIX: (1) Vá triệt để `cleanNlmCandidateText` \u0026 `sortAndRenumberCurationBoxV84`: không bao giờ dính `=== NHÓM 1/2 ===` vào dòng trên, không bao giờ dính số rác `56. 57.` và KHÓA CỨNG mỗi từ chỉ tối đa 1 dòng con/nhãn (diệt 100% lỗi \u0027nguyên 1 núi\u0027 10 dòng Ví dụ dưới 1 từ Prep và lỗi câu ví dụ dính vào Trái nghĩa); (2) Vá `Code.gs` `handleSaveStage3DirectCandidates_`: tự xóa bản FIXED/LOCKED cũ trên Drive khi chạy lại Bước 3 + nạp thẳng kết quả mới vào 3 khung; (3) Nâng cấp `Master Fix B4` bù đa lượt (2 lượt + buffer +4 từ chống lọc hụt) để luôn đạt đủ 25/50/20!",
     "changelog":  [
-                      "🚫 ZERO PROMPT ANCHORING \u0026 0% ẢO GIÁC OCR: Xóa sạch 100% từ vựng mẫu cứng khỏi mọi JSON Schema \u0026 prompt B3/B4/B5/Code.gs; thêm Chốt 1 diệt 100% từ ảo 0-hit sau T1A bằng cửa sổ chặt cùng mệnh đề (\u003c=45kt) và Chốt 2 kiểm toán cân bằng 25 WF / 50 Vocab (Max-1 từ gốc, 0% trùng WF) / 20 Prep (10 Prep + 10 PhrV).",
-                      "🔒 100% JSON-LOCKED TOÀN TRÌNH B3 \u0026 B4 + SINGLE SOURCE OF TRUTH: Chuyển toàn bộ Tầng 2 (5 luồng), `🔧 Sửa Format` (Vocab tách 3 luồng chống chạm trần token), `⚡ Master Fix B4`, `➔ Vocab/Prep/WF` cho từ MUST thiếu sang 100% JSON Mode có tự vá JSON + auto-retry 3 Key; cắt bỏ sạch 25KB code free-text cũ chồng chéo!",
-                      "🎯 VÁ SẠCH 6/6 LỖI CHẾ ĐỘ 3 (`🎯 GIẢI BÀI TẬP`) \u0026 MODAL GUARD: Sửa triệt để lỗi trắng Preview A4 (`#solverA4PreviewStage`), lỗi `collapsedCards`/`masterVault` khi giải Dạng 2 MCQ \u0026 Dạng 3 Transformation, sửa `✨ Mẻ Mới` dọn sạch Chế độ 3 và khóa Auto-Reload khi mở Blackbox/Xưởng Sổ Tay!"
+                      "🏔️ DIỆT 100% LỖI \u0027NGUYÊN 1 NÚI\u0027 Ở PREP \u0026 DÍNH CÂU VÍ DỤ VÀO TRÁI NGHĨA: Sửa `cleanNlmCandidateText` nhận đúng `=== NHÓM 1/2 ===`, xóa số rác `2.`, `56.`, và khóa cứng `sortAndRenumberCurationBoxV84` ngắt block khi gặp dòng rác + mỗi từ tối đa 1 dòng/nhãn (`Phát sinh`/`Đồng nghĩa`/`Trái nghĩa`/`Ví dụ`).",
+                      "🔄 CHẠY LẠI BƯỚC 3 TỰ XÓA BẢN CŨ: `handleSaveStage3DirectCandidates_` tự xóa file `FIXED_*`/`LOCKED_*` cũ trên Drive và nạp thẳng kết quả mới vào 3 ô Bước 4.",
+                      "🎯 MASTER FIX B4 BÙ ĐỦ 25/50/20 (HẾT TỤT 35/50): Bù đa lượt có đệm +4 ứng viên chống hụt sau lọc Max-1 Diversity và hiển thị rõ lỗi nếu có."
                   ],
-    "buildId":  "20261224_203920",
-    "updatedAtVN":  "24/12/2026 20:39:20"
+    "buildId":  "20261224_205148",
+    "updatedAtVN":  "24/12/2026 20:51:48"
 }

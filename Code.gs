@@ -8,7 +8,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "8.7.0",
+  VERSION: "8.7.1",
   DEFAULT_ROOT_FOLDER_ID: "1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
@@ -6807,7 +6807,31 @@ function handleSaveStage3DirectCandidates_(payload) {
     Object.keys(savedIds).forEach(function(typ) {
       job.candidateFileIds[typ] = savedIds[typ];
       job.completedCandidates[typ] = completedMap[typ];
+      if (job.fixedCurationFileIds && job.fixedCurationFileIds[typ]) delete job.fixedCurationFileIds[typ];
+      if (job.lockedFileIds && job.lockedFileIds[typ]) delete job.lockedFileIds[typ];
+      try {
+        var oldFixIt = f.cand1A.getFilesByName(prefix + "FIXED_" + typ.toUpperCase() + ".txt");
+        while (oldFixIt.hasNext()) oldFixIt.next().setTrashed(true);
+      } catch (eTrF) {}
+      try {
+        if (f.lock1B) {
+          var oldLockIt = f.lock1B.getFilesByName(prefix + "LOCKED_" + typ.toUpperCase() + ".txt");
+          while (oldLockIt.hasNext()) oldLockIt.next().setTrashed(true);
+        }
+      } catch (eTrL) {}
     });
+    if (savedIds.wordform && savedIds.vocab && savedIds.prep) {
+      job.fixedCurationFileIds = {};
+      job.curationFixedAt = 0;
+      job.lockedFileIds = {};
+      job.lockedFileUrl = "";
+      try {
+        if (f.lock1B) {
+          var oldMasterIt = f.lock1B.getFilesByName(prefix + "00_APPROVED_LOCKED_LISTS.txt");
+          while (oldMasterIt.hasNext()) oldMasterIt.next().setTrashed(true);
+        }
+      } catch (eTrM) {}
+    }
     job.folderUrls = f.folderUrls;
     job.phaseStatus = "PHASE_1_DONE_CURATION";
     job.assignedAccSlot = "V7 Full-Corpus Radar + AI";

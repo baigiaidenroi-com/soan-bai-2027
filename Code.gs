@@ -1,5 +1,5 @@
 // =========================================================================================
-// ELT STUDIO 2027 V8.3.0 ALL-IN-ONE (23 SUPER PROMPTS + SAFE PROD + FULL SOLVER GD4) — Code.gs (100% ZERO-NLM • PHASE 3 OOXML DOCX + PHASE 4 SHEETS)
+// ELT STUDIO 2027 V8.5.0 ZERO-DEFECT MASTER (18/18 BUGS FIXED + 2-TIER 5-STREAM FULL-OCR + L6-L9 WOW + FULL SOLVER 3 TYPES) — Code.gs (100% ZERO-NLM • PHASE 3 OOXML DOCX + PHASE 4 SHEETS)
 // - GĐ1: 3-Tier Storage (Cache / Properties<1KB / Drive+Sheets) + Auto-Discovery AI Key Hub
 // - GĐ2: Nạp 7 Nguồn + Hybrid OCR 3 Tầng + Checkpoint từng mẻ + Auto-Load Cumulative Memory
 // - GĐ3: Bóc 3 Danh Sách Trực Tiếp bằng Dàn API Keys (100% Zero-NLM, đã xóa sạch Lease-Lock)
@@ -8,7 +8,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "8.3.0",
+  VERSION: "8.5.0",
   DEFAULT_ROOT_FOLDER_ID: "1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
@@ -3092,10 +3092,10 @@ function handleFixSingleCurationBox_(payload) {
     (otherHeads ? ("=== TỪ ĐÃ Ở 2 KHUNG KIA (TRÁNH THÊM TRÙNG) ===\n" + otherHeads.slice(0, 1800) + "\n\n") : "") +
     "=== DỮ LIỆU KHUNG HIỆN TẠI CẦN FIX ===\n" + rawContent;
 
-  var aiRes = callGeminiWithRotation_(payload.apiKeys || [], "fast", prompt, 16384, {
+  var aiRes = callGeminiWithRotation_(payload.apiKeys || [], "deep", prompt, 20480, {
     fastFail: true,
-    noThink: true,
-    preferStableFast: true,
+    noThink: false,
+    preferStableFast: false,
     temperature: 0.15,
     maxTotalMs: 55000,
     preferGroq: payload.preferGroq !== false
@@ -3126,7 +3126,7 @@ function compactTraBaiSourceForAi_(raw, kind) {
       return;
     }
     if (/^\s+[-•]/.test(line)) return;
-    var compactLine = t.replace(/\s*\(\d+\s*(?:x|lần)[^)]*\)/gi, "").replace(/\s*\[Bù[^\]]*\]/gi, "").replace(/\s*\/[^\/\n]{2,55}\/\s*/g, " ").replace(/\s{2,}/g, " ").trim();
+    var compactLine = t.replace(/\s*\(\d+\s*(?:x|lần)[^)]*\)/gi, "").replace(/\s*\[(?:Bù[^\]]*|Nạp\s*MUST\*?)\]/gi, "").replace(/\s*\/[^\/\n]{2,55}\/\s*/g, " ").replace(/\s{2,}/g, " ").trim();
     if (/[a-zA-Z]{2,}/.test(compactLine)) {
       itemCount++;
       kept.push(compactLine);
@@ -3609,7 +3609,7 @@ function sanitizeStage5TextG2_(partNum, rawText) {
       if (!isMarkdownTableRow_(line)) return line;
       var cells = line.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(function(c) { return c.trim(); });
       if (cells.every(function(c) { return /^:?-{2,}:?$/.test(c) || c === ""; })) return line;
-      var isThemeRow = (partNum === 3 && /chủ đề\s*\d*/i.test(cells[0] || "") && cells.slice(1).every(function(x) { return !x; }));
+      var isThemeRow = (partNum === 3 && /(?:chủ đề|theme)\s*\d*/i.test(cells[0] || "") && cells.slice(1).every(function(x) { return !x; }));
       if (isThemeRow) return line;
       var cleanedCells = cells.map(function(c, ci) {
         var s = c.replace(/\*\*([^*]+)\*\*/g, "$1");
@@ -4253,7 +4253,7 @@ function buildStage5SuperPrompt_(partNum, ctx) {
       "- Bảng đúng 8 cột: `| No. | Từ vựng | Từ loại | IPA | Nghĩa tiếng Việt | ĐỒNG NGHĨA | TỪ TRÁI NGHĨA | Ví dụ |`\n" +
       "- Từ gốc: đánh `No.` (1, 2, 3...), viết **IN HOA**, giữ nguyên `*` nếu là MUST. Loại họ từ tầm thường chỉ đổi từ loại giống hệt chính tả.\n" +
       "- Từ phát sinh ngay bên dưới từ gốc: CHỈ GỒM các từ CÙNG GỐC HÌNH THÁI trực tiếp, **để trống ô `No.`**, viết **IN HOA 100%**, **KHÔNG gắn `*`**.\n" +
-      "- BẮT BUỘC hiển thị đầy đủ các từ loại thông dụng (N, V, ADJ, ADV) và trái nghĩa tiền tố phổ biến (un-/in-/im-/dis-...). Không in đậm `**` trong ô bảng.\n" +
+      "- BẮT BUỘC hiển thị đầy đủ các dạng từ phát sinh đúng trình độ Khối " + ctx.gradeCode + " (riêng L9: FULL 100% mọi dạng từ phát sinh tự nhiên thực chiến N/V/ADJ/ADV & phủ định tiền tố, chỉ bỏ từ cực cổ/unnatural; L6-L8 cân bằng nâng cao gây WOW không gây ngợp). Không in đậm `**` trong ô bảng.\n" +
       "- Cột Nghĩa tiếng Việt ghi `[C/U]` khi là danh từ. Cột ĐỒNG NGHĨA / TỪ TRÁI NGHĨA viết `sentence case`, >=2 từ tự nhiên (không có để TRỐNG — cấm `—`).\n" +
       "- Cột Ví dụ: **8–12 từ**, từ xung quanh đơn giản A1-A2, BẮT BUỘC đủ Chủ ngữ + Động từ (S+V, cấm cụm cụt/mệnh lệnh cụt), từ khóa IN HOA, kèm `[Dịch tiếng Việt]`.\n\n" +
       "=== NGUỒN WORD FORM ĐÃ KHÓA (1B) ===\n" + ctx.lockedWf;
@@ -4545,7 +4545,7 @@ function handleRunStage5SinglePart_(payload) {
     p123Combined: p123Combined, p23Combined: p23Combined,
     part4Text: p4Txt, part8Text: p8Txt,
     isWfOnlyTree: isWfOnlyTree,
-    unitExcerpt: (partNum === 7) ? (readDriveTextById_(job.fullOcrFileId) || "").slice(0, 7000) : "",
+    unitExcerpt: (partNum === 7) ? (readDriveTextById_(job.fullOcrFileId) || "").slice(0, 15000) : "",
     grammarText: (partNum === 7) ? stripAuxHeader_(readDriveTextById_(aux.grammarText) || readDriveTextByName_(f.ready0B, prefix + "05_X_GRAMMAR_ONLY_P6.txt")) : "",
     phoneticsText: (partNum === 8) ? stripAuxHeader_(readDriveTextById_(aux.phoneticsText) || readDriveTextByName_(f.ready0B, prefix + "07_X_PHONETICS_ONLY_P7.txt")) : "",
     oldStoryText: (partNum === 10) ? stripAuxHeader_(readDriveTextById_(aux.oldStoryText) || readDriveTextByName_(f.ready0B, prefix + "06_X_OLD_STORY_ONLY_P8.txt")) : "",
@@ -4778,7 +4778,7 @@ function handleGetStage5ExecContext_(payload) {
     grammarText: stripAuxHeader_(readDriveTextById_(aux.grammarText) || readDriveTextByName_(f.ready0B, prefix + "05_X_GRAMMAR_ONLY_P6.txt")),
     phoneticsText: stripAuxHeader_(readDriveTextById_(aux.phoneticsText) || readDriveTextByName_(f.ready0B, prefix + "07_X_PHONETICS_ONLY_P7.txt")),
     oldStoryText: stripAuxHeader_(readDriveTextById_(aux.oldStoryText) || readDriveTextByName_(f.ready0B, prefix + "06_X_OLD_STORY_ONLY_P8.txt")),
-    unitExcerpt: (readDriveTextById_(job.fullOcrFileId) || readDriveTextByName_(f.ready0B, prefix + "01_SRC_UNIT_FULL_OCR.txt") || "").slice(0, 7000),
+    unitExcerpt: (readDriveTextById_(job.fullOcrFileId) || readDriveTextByName_(f.ready0B, prefix + "01_SRC_UNIT_FULL_OCR.txt") || "").slice(0, 15000),
     partsText: partsText
   };
 }
@@ -5061,7 +5061,7 @@ function appendMarkdownTableToDoc_(body, tableLines, partNum) {
   }
   for (var rIdx = 0; rIdx < tbl.getNumRows(); rIdx++) {
     var row = tbl.getRow(rIdx), isHeader = (rIdx === 0);
-    var isThemeRow = !isHeader && /chủ đề\s*\d*/i.test(normalized[rIdx][0] || "") && normalized[rIdx].slice(1).every(function(c) { return !c; });
+    var isThemeRow = !isHeader && /(?:chủ đề|theme)\s*\d*/i.test(normalized[rIdx][0] || "") && normalized[rIdx].slice(1).every(function(c) { return !c; });
     for (var cIdx = 0; cIdx < row.getNumCells(); cIdx++) {
       var cell = row.getCell(cIdx), raw = normalized[rIdx][cIdx] || "";
       var plain = raw.replace(/\*\*(.+?)\*\*/g, "$1").replace(/<br\s*\/?>/gi, "\n");
@@ -6720,7 +6720,9 @@ function handleDiagnoseSingleKeyRaw_(payload) {
 // =========================================================================================
 function prepareLockedListForStage5_(rawText, vocabScope) {
   var txt = String(rawText || "").replace(/\r\n/g, "\n");
-  txt = txt.replace(/\s*\(\d+\s*(?:x|lần)(?:\s*[•·-][^)]*)?\)/gi, "").replace(/\s*\[Bù[^\]]*\]/gi, "");
+  txt = txt
+    .replace(/\s*\(\d+\s*(?:x|lần)(?:\s*[•·-][^)]*)?\)/gi, "")
+    .replace(/\s*\[(?:Bù[^\]]*|Nạp\s*MUST\*?)\]/gi, "");
   if (String(vocabScope || "full").toLowerCase() !== "must_only") return txt.trim();
 
   var lines = txt.split("\n");
@@ -6728,9 +6730,9 @@ function prepareLockedListForStage5_(rawText, vocabScope) {
   var inBonus = false;
   for (var i = 0; i < lines.length; i++) {
     var l = lines[i], t = l.trim();
-    if (/^(?:CHỦ ĐỀ|THEME|===)/i.test(t)) { inBonus = false; out.push(l); continue; }
-    if (/^(?:2\.\s*)?BỔ\s+SUNG\b|---\s*BỔ\s+SUNG/i.test(t)) { inBonus = true; continue; }
-    if (/^(?:1\.\s*)?MUST\s+STUDY\b|---\s*MUST\s+STUDY/i.test(t)) { inBonus = false; out.push(l); continue; }
+    if (/BỔ\s+SUNG/i.test(t) && /^(?:===|---|NHÓM\s*2|2\.)/i.test(t)) { inBonus = true; continue; }
+    if (/MUST\s+STUDY/i.test(t) && /^(?:===|---|NHÓM\s*1|1\.)/i.test(t)) { inBonus = false; out.push(l); continue; }
+    if (/^(?:CHỦ ĐỀ|THEME|A\.\s*PREPOSITIONS|B\.\s*PHRASAL)/i.test(t)) { inBonus = false; out.push(l); continue; }
     if (!inBonus) out.push(l);
   }
   return out.join("\n").replace(/\n{3,}/g, "\n\n").trim();

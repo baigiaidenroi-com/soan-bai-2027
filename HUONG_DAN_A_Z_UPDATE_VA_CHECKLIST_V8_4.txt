@@ -1,0 +1,35 @@
+========================================================================================
+HƯỚNG DẪN CẬP NHẬT A–Z & CHECKLIST NGHIỆM THU — ELT STUDIO 2027 V8.4.0 TIER-2 MASTER
+(ĐÃ GỘP TRỌN 100% GĐ1 + GĐ2 + GĐ3 + GĐ4 + AN TOÀN DRIVE + 2-TIER FULL-OCR + L6-L9 WOW)
+========================================================================================
+
+1. CẬP NHẬT 1 LẦN DUY NHẤT (~30 GIÂY)
+- Giải nén đè toàn bộ tệp trong `ELT_SOAN_BAI_2027_V8_4_0_TIER2_MASTER.zip` vào thư mục
+  dự án trên máy tính -> bấm đúp `1_CLICK_DAY_LEN_GITHUB.bat` -> đợi Vercel build ~25s.
+- Mở Google Apps Script -> dán đè toàn bộ nội dung `Code_gs_V8_4_0_TIER2_MASTER_FULL.txt`
+  vào `Code.gs` -> Ctrl+S -> Triển khai -> Quản lý các bản triển khai -> Bút chì ->
+  Phiên bản mới -> Triển khai (giữ nguyên URL cũ).
+- Bấm `Ctrl + Shift + R` trên trình duyệt -> xác nhận góc trái trên hiện **`V8.4.0`**.
+
+2. CHECKLIST NGHIỆM THU V8.4.0 (TEST NGAY TRÊN LỚP 9 UNIT 7 — NATURAL WONDERS)
+[1] Chạy lại Bước 3 (2-Tầng Full OCR A-Z) trên L9_UNIT_7:
+    - Quan sát log Tầng 1A đọc 100% các lát OCR từ trang 1 đến trang cuối (0% cắt 7.5K).
+    - Quan sát Tầng 1B khóa đúng chủ đề `NATURAL WONDERS OF THE WORLD`.
+    - Quan sát Tầng 2 chạy 4 luồng song song (WF | Vocab 25+25 | Prep) -> ra đủ ngay
+      25/25 WF, 50/50 Vocab (100% 2-3 từ, 0% từ đơn, 0% `LANGUAGE FOCUS`, 0% `GET ALONG WITH`
+      lọt vào Vocab, 0% `BUS STATION/SHOPPING MALL` lạc đề!), 20/20 Prep đúng Level L9 HSG!
+[2] Kiểm tra chất lượng Level L9 WOW:
+    - Khung 1 (WF): Kiểm tra `PERMIT*`, `POSSESS*`, `SUSTAIN*`... có FULL từ phát sinh tự
+      nhiên (không còn cụt 2-3 từ như trước).
+    - Khung 3 (Prep & Phrasal Verbs): Không còn cụm A1/A2 sơ cấp (`BE interested IN`,
+      `BE excited ABOUT`, `BE filled WITH`, `go ON`, `turn INTO`, `set UP`).
+[3] Kiểm tra 3 Khung B4 hiển thị màu & thứ tự ABC:
+    - Cả 3 khung tự động bật chế độ `🎨 Màu` (bấm `📝 Sửa Text` để chuyển qua lại khi cần sửa).
+    - Mọi mục trong từng nhóm/chủ đề đều sắp đúng thứ tự **A -> Z** và đánh số liền mạch
+      (hết lỗi trùng số `50.` 2 lần!).
+    - Từ nào bổ sung được tô màu nổi bật ngay trong khung: Tím `[Bù OCR]`, Cam `[Bù SGK]`,
+      Xanh `[Nạp MUST*]`.
+[4] Kiểm tra nút `✨ Mẻ Mới (Dọn App)` & `🧹 Dọn Sạch App (Giữ 100% Drive)` + Chế độ 3
+    `🎯 Giải Bài Tập` (Full GĐ1–GĐ4: Phát âm/Trọng âm + Grammar MCQ + Transformation +
+    Full A4 Preview & Xuất `.DOCX` 3 Tầng).
+========================================================================================

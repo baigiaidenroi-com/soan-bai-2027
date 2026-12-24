@@ -1,0 +1,57 @@
+========================================================================================
+HƯỚNG DẪN CẬP NHẬT A–Z & CHECKLIST NGHIỆM THU — ELT STUDIO 2027 V8.5.0 ZERO-DEFECT
+(1 LẦN CẬP NHẬT DUY NHẤT — GỘP TRỌN GĐ1–GĐ4 + 18/18 LỖI ĐÃ KHÓA + 25 SUPER PROMPTS)
+========================================================================================
+
+PHẦN I — CẬP NHẬT 2 NƠI (CHỈ ~30 GIÂY)
+----------------------------------------------------------------------------------------
+1. WEB APP (GITHUB / VERCEL):
+   - Giải nén đè toàn bộ tệp trong `ELT_SOAN_BAI_2027_V8_5_0_ZERO_DEFECT.zip` vào thư mục
+     dự án trên máy -> bấm đúp `1_CLICK_DAY_LEN_GITHUB.bat` -> đợi Vercel build ~25s.
+
+2. BACKEND APPS SCRIPT (`Code.gs`):
+   - Mở Apps Script -> dán đè toàn bộ nội dung `Code_gs_V8_5_0_ZERO_DEFECT_FULL.txt`
+     vào `Code.gs` -> Ctrl+S -> Triển khai -> Quản lý các bản triển khai -> Bút chì ->
+     Phiên bản mới -> Triển khai (giữ nguyên URL cũ, không tạo URL mới).
+
+3. TRÌNH DUYỆT:
+   - Nhấn `Ctrl + Shift + R` -> kiểm tra góc trái trên cùng hiện đúng **`V8.5.0`**.
+
+PHẦN II — CHECKLIST NGHIỆM THU 6 HẠNG MỤC CỐT LÕI
+----------------------------------------------------------------------------------------
+[1] TEST AN TOÀN WHITELIST & DRIVE:
+    - Bấm `🧹 Dọn Sạch App (Giữ 100% Drive)` -> kiểm tra Ô 1–7, Smart Inbox, B3–B5 trắng sạch.
+    - Mở `🔑 Key Hub` và `⚙️ Cài Đặt` xác nhận 100% dàn API Key, Link GAS, Link Drive, Link
+      Sheet Trả Bài & Mẫu Sổ Tay VẪN CÒN NGUYÊN VẸN 100% (không bị xóa nhầm!).
+    - Kiểm tra Google Drive: toàn bộ bài cũ còn nguyên 100%.
+
+[2] TEST BƯỚC 3 (PHÂN TẦNG 2 NHỊP — 5 LUỒNG SONG SONG) TRÊN L9_UNIT_7 (NATURAL WONDERS):
+    - Tầng 1A quét 100% các lát OCR A–Z (≤4 luồng song song, JSON Mode).
+    - Tầng 1B khóa chủ đề `NATURAL WONDERS OF THE WORLD`, tự kiểm toán & Auto-Patch đủ
+      25 WF / 50 Vocab (100% 2–3 từ) / 20 Prep chuẩn Level L9 WOW.
+    - Tầng 2 chạy 5 luồng nguyên vẹn (WF | Theme 1 | Theme 2 | Theme 3 | Prep) -> ra đủ
+      25/25 WF, 50/50 Vocab, 20/20 Prep ngay lượt đầu:
+      * WF L9 (`PERMIT*`, `POSSESS*`, `SUSTAIN*`...): FULL toàn bộ dạng từ phát sinh tự nhiên.
+      * Vocab: 0% từ đơn, 0% `LANGUAGE FOCUS`, 0% `GET ALONG WITH` lọt nhầm, 0% từ lạc đề.
+      * Prep L9: 0% cụm A1/A2 sơ cấp (`BE interested IN`, `BE excited ABOUT`, `go ON`, `set UP`...).
+
+[3] TEST BƯỚC 4 (4 NÚT RẠCH RÒI + MÀU TRONG 3 KHUNG + A–Z):
+    - Cả 3 khung tự bật `🎨 Màu`: `[Bù OCR]` Tím, `[Bù SGK]` Cam, `[Nạp MUST*]` Xanh, lỗi Đỏ.
+    - Mọi mục trong từng nhóm xếp đúng **A -> Z** và đánh số liền mạch (0 trùng số `50.`).
+    - Mở `👁️ Bảng/Cây`: KHÔNG còn dòng rác `=== NHÓM 1: MUST STUDY ===` bị đếm thành từ vựng.
+    - Thử nút `⏪ Khôi Phục Bản Gốc B3 (Drive)` -> phục hồi nguyên vẹn bản gốc bất biến B3.
+    - Thử bấm chip `MUST*: Thiếu N` (nếu có) -> có ngay nút `➕ Nạp Ngay N Từ MUST Thiếu`.
+
+[4] TEST TRẠM TRẢ BÀI TSV & BƯỚC 5–6 (10 PARTS):
+    - Thử nút `⭐ Chỉ Lấy Nhóm MUST STUDY` trong Trạm Trả Bài -> chỉ lấy đúng nhóm MUST STUDY
+      (không còn dính nhóm BỔ SUNG); không còn chữ `[Nạp MUST*]` lọt vào TSV hoặc Part 1–3.
+    - Chạy Part 1–3 ở Bước 5–6 -> P1 L9 giữ đủ FULL phái sinh; P3 có `THEME 1/2/3` thuần
+      tiếng Anh và in đậm màu nền chuẩn khi xuất `.DOCX`.
+
+[5] TEST CHẾ ĐỘ 3 — `🎯 GIẢI BÀI TẬP` (ĐỦ CẢ 3 DẠNG ĐỀ):
+    - Dạng 1 `🔊 Phát âm & Trọng âm (SP-21)`: giữ `<w:u>`, Kiểm toán 3+1, Preview A4 & `.DOCX` 3 Tầng.
+    - Dạng 2 `📚 Ngữ pháp / Từ vựng MCQ (SP-22)`: hiển thị câu dẫn `Đề bài:` + phân tích 4 lựa chọn +
+      Mở rộng + `.DOCX` Key GV & Đề Sạch HS (in đề + A/B/C/D).
+    - Dạng 3 `✍️ Viết lại câu & Word Form (SP-23)`: hiển thị khung Đề gốc / Đáp án chuẩn / Tương đương /
+      Công thức / Các bước biến đổi / Bẫy hay sai / Mở rộng + `.DOCX` Đề Sạch HS có sẵn dòng `→ ...`!
+========================================================================================

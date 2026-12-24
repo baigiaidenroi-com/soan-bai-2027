@@ -1,12 +1,12 @@
 {
-    "version":  "8.7.1",
+    "version":  "8.7.2",
     "autoReloadWhenIdle":  true,
-    "note":  "V8.7.1 ZERO-MOUNTAIN HOTFIX: (1) Vá triệt để `cleanNlmCandidateText` \u0026 `sortAndRenumberCurationBoxV84`: không bao giờ dính `=== NHÓM 1/2 ===` vào dòng trên, không bao giờ dính số rác `56. 57.` và KHÓA CỨNG mỗi từ chỉ tối đa 1 dòng con/nhãn (diệt 100% lỗi \u0027nguyên 1 núi\u0027 10 dòng Ví dụ dưới 1 từ Prep và lỗi câu ví dụ dính vào Trái nghĩa); (2) Vá `Code.gs` `handleSaveStage3DirectCandidates_`: tự xóa bản FIXED/LOCKED cũ trên Drive khi chạy lại Bước 3 + nạp thẳng kết quả mới vào 3 khung; (3) Nâng cấp `Master Fix B4` bù đa lượt (2 lượt + buffer +4 từ chống lọc hụt) để luôn đạt đủ 25/50/20!",
+    "note":  "V8.7.2 EXACT-50 / ZERO-DUP MASTER: (1) KHÓA TOÁN HỌC 1:1 CHO TỪ MUST TRONG B3 + B4 (`fillMissingMustDirectV83`, `moveMissingMustToTargetBoxV86`, `auditAndCleanBlueprintV85`): 1 từ MUST chỉ xuất hiện ĐÚNG 1 LẦN duy nhất, CẤM TUYỆT ĐỐI 1 từ đơn lọt vào Vocab (như `34. ANNUAL*`), CẤM lặp 3 cụm cùng 1 keyword (`ANNUAL / ANNUAL EVENT / ANNUAL MEETING`) và CẤM trùng chéo WF↔Vocab; (2) Bù đa lượt 4 vòng + đệm 2x ở cả Bước 3 (T1B+) lẫn Bước 4 (`Master Fix B4`), chia mẻ \u003c=10 từ/lượt chống cắt JSON -\u003e CHẮC CHẮN ĐẠT ĐỦ 25/25 • 50/50 • 20/20 không bao giờ hụt 38/50; (3) `cleanNlmCandidateText` diệt ngay `Trái nghĩa: N/A` lặp từ lúc tải Drive!",
     "changelog":  [
-                      "🏔️ DIỆT 100% LỖI \u0027NGUYÊN 1 NÚI\u0027 Ở PREP \u0026 DÍNH CÂU VÍ DỤ VÀO TRÁI NGHĨA: Sửa `cleanNlmCandidateText` nhận đúng `=== NHÓM 1/2 ===`, xóa số rác `2.`, `56.`, và khóa cứng `sortAndRenumberCurationBoxV84` ngắt block khi gặp dòng rác + mỗi từ tối đa 1 dòng/nhãn (`Phát sinh`/`Đồng nghĩa`/`Trái nghĩa`/`Ví dụ`).",
-                      "🔄 CHẠY LẠI BƯỚC 3 TỰ XÓA BẢN CŨ: `handleSaveStage3DirectCandidates_` tự xóa file `FIXED_*`/`LOCKED_*` cũ trên Drive và nạp thẳng kết quả mới vào 3 ô Bước 4.",
-                      "🎯 MASTER FIX B4 BÙ ĐỦ 25/50/20 (HẾT TỤT 35/50): Bù đa lượt có đệm +4 ứng viên chống hụt sau lọc Max-1 Diversity và hiển thị rõ lỗi nếu có."
+                      "🔒 KHÓA 1:1 TỪ MUST \u0026 CẤM TỪ ĐƠN / LẶP KEYWORD TRONG VOCAB: Mọi từ MUST chỉ xuất hiện đúng 1 lần duy nhất; cột Vocabulary khóa 100% Collocation 2–3 từ và mỗi từ gốc nội dung chỉ xuất hiện 1 lần duy nhất (diệt vĩnh viễn lỗi 3 cụm `ANNUAL` \u0026 lỗi `34. ANNUAL*` đơn lẻ).",
+                      "🎯 CHẮC CHẮN ĐẠT ĐỦ 25/25 • 50/50 • 20/20 (HẾT HỤT 38/50): Nâng lên 4 vòng tự bù có đệm 2x (mỗi lượt \u003c=10 mục) ở cả Bước 3 T1B+ lẫn Master Fix B4, đồng thời chặn trùng WF + DONE + lặp gốc nội dung.",
+                      "🧹 DỌN SẠCH `Trái nghĩa: N/A` LẶP NGAY KHI TẢI TỪ DRIVE: `cleanNlmCandidateText` tự khử `N/A` và chặn lặp nhãn con liên tiếp ngay từ cửa nạp Bước 4."
                   ],
-    "buildId":  "20261224_205148",
-    "updatedAtVN":  "24/12/2026 20:51:48"
+    "buildId":  "20261224_211112",
+    "updatedAtVN":  "24/12/2026 21:11:12"
 }

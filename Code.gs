@@ -8,7 +8,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "8.7.2",
+  VERSION: "8.7.3",
   DEFAULT_ROOT_FOLDER_ID: "1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",

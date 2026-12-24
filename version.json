@@ -1,12 +1,12 @@
 {
-    "version":  "8.7.2",
+    "version":  "8.7.3",
     "autoReloadWhenIdle":  true,
-    "note":  "V8.7.2 EXACT-50 / ZERO-DUP MASTER: (1) KHÓA TOÁN HỌC 1:1 CHO TỪ MUST TRONG B3 + B4 (`fillMissingMustDirectV83`, `moveMissingMustToTargetBoxV86`, `auditAndCleanBlueprintV85`): 1 từ MUST chỉ xuất hiện ĐÚNG 1 LẦN duy nhất, CẤM TUYỆT ĐỐI 1 từ đơn lọt vào Vocab (như `34. ANNUAL*`), CẤM lặp 3 cụm cùng 1 keyword (`ANNUAL / ANNUAL EVENT / ANNUAL MEETING`) và CẤM trùng chéo WF↔Vocab; (2) Bù đa lượt 4 vòng + đệm 2x ở cả Bước 3 (T1B+) lẫn Bước 4 (`Master Fix B4`), chia mẻ \u003c=10 từ/lượt chống cắt JSON -\u003e CHẮC CHẮN ĐẠT ĐỦ 25/25 • 50/50 • 20/20 không bao giờ hụt 38/50; (3) `cleanNlmCandidateText` diệt ngay `Trái nghĩa: N/A` lặp từ lúc tải Drive!",
+    "note":  "V8.7.3 GUARANTEED-50 / 2-STEP TOPUP MASTER: (1) Tách hẳn bước Bù Thiếu trong `Master Fix B4` thành 2 NHỊP SIÊU TỐC: Nhịp A chỉ xin danh sách tên từ/cụm (`{words:[...]}` 35–45 cụm/lượt, nhiệt độ tăng dần 0.45→0.85, xoay 5 góc chủ đề, tối đa 5 vòng siêu nhẹ ~1.5s/vòng) đến khi lọc đủ CHÍNH XÁC 100% số mục thiếu (0 lặp keyword, 0 trùng WF/DONE); Nhịp B mới điền chi tiết song song từng gói \u003c=12 mục -\u003e CHẮC CHẮN ĐẠT ĐỦ 25/25 • 50/50 • 20/20 (chia cân bằng vào 3 Theme 17/17/16), triệt tiêu vĩnh viễn lỗi dừng ở 36/50!; (2) Tự tra cứu tên chủ đề thật của Unit từ `GLOBAL_SUCCESS_UNIT_TITLES_V79` ngay cả khi vừa F5 chưa chạy lại Bước 3; (3) Khóa Zero-Drop cho `feature`/`paradise` trong `moveMissingMustToTargetBoxV86`!",
     "changelog":  [
-                      "🔒 KHÓA 1:1 TỪ MUST \u0026 CẤM TỪ ĐƠN / LẶP KEYWORD TRONG VOCAB: Mọi từ MUST chỉ xuất hiện đúng 1 lần duy nhất; cột Vocabulary khóa 100% Collocation 2–3 từ và mỗi từ gốc nội dung chỉ xuất hiện 1 lần duy nhất (diệt vĩnh viễn lỗi 3 cụm `ANNUAL` \u0026 lỗi `34. ANNUAL*` đơn lẻ).",
-                      "🎯 CHẮC CHẮN ĐẠT ĐỦ 25/25 • 50/50 • 20/20 (HẾT HỤT 38/50): Nâng lên 4 vòng tự bù có đệm 2x (mỗi lượt \u003c=10 mục) ở cả Bước 3 T1B+ lẫn Master Fix B4, đồng thời chặn trùng WF + DONE + lặp gốc nội dung.",
-                      "🧹 DỌN SẠCH `Trái nghĩa: N/A` LẶP NGAY KHI TẢI TỪ DRIVE: `cleanNlmCandidateText` tự khử `N/A` và chặn lặp nhãn con liên tiếp ngay từ cửa nạp Bước 4."
+                      "🚀 BÙ THIẾU 2 NHỊP CHẮC CHẮN ĐỦ 50/50 (HẾT DỪNG Ở 36/50): Nhịp A săn tên cụm từ siêu nhẹ (temp 0.45→0.85, 5 góc chủ đề) lọc đủ chính xác 100% chỉ tiêu 0 lặp keyword; Nhịp B điền chi tiết song song gói \u003c=12 mục và tự cân bằng 3 Theme (17/17/16)!",
+                      "🧠 TỰ NHẬN DIỆN CHỦ ĐỀ THẬT SAU F5: Tự tra `GLOBAL_SUCCESS_UNIT_TITLES_V79` (L9_UNIT_7 ➔ `NATURAL WONDERS OF THE WORLD`) nên dù bấm Master Fix ngay sau khi tải lại trang vẫn bù đúng chủ đề 100%.",
+                      "🔒 KHÔNG BAO GIỜ BỎ RƠI TỪ MUST: Sửa `moveMissingMustToTargetBoxV86` để không vứt bỏ `feature`/`paradise` khi từ ghép phụ trùng tính từ."
                   ],
-    "buildId":  "20261224_211112",
-    "updatedAtVN":  "24/12/2026 21:11:12"
+    "buildId":  "20261224_213457",
+    "updatedAtVN":  "24/12/2026 21:34:57"
 }

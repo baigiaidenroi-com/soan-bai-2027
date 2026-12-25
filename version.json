@@ -1,12 +1,12 @@
 {
-    "version":  "10.3.1",
+    "version":  "10.3.2",
     "autoReloadWhenIdle":  true,
-    "note":  "V10.3.1 HOTFIX: (1) Tự đồng bộ đúng tên Unit từ Drive (`UNIT 7`) vào cả 4 Khối khi mở App/chuyển Tab \u0026 tự bắt đúng `jobKey` thật (`L7_UNIT_7`/`L8_UNIT_7`/`L9_UNIT_7`) khi bấm `🤖 Chạy Lại AI` Bước 3 — diệt 100% lỗi `Chưa có dữ liệu OCR cho L8_UNIT_5 / L7_UNIT_5`; (2) Cô lập hoàn toàn Bản đồ phủ MUST \u0026 KPI Bước 3 theo từng Khối (0% dính từ L9 sang L7/L8); (3) Tôn trọng 100% Model Tier S+/S thầy chọn ở cả Tầng 1 \u0026 Tầng 2 (không tự hạ về flash-lite)!",
+    "note":  "V10.3.2 ZERO-SLICE \u003cu\u003e TAGS • ANTI-TENSE/PREFIX WF CONFUSE • EXACT 50/50 VOCAB: (1) Nối liền 100% thẻ gạch chân \u003cu\u003e...\u003c/u\u003e khi đọc OCR \u0026 bỏ qua dòng phát âm \u003cu\u003e — diệt tận gốc lỗi cắt đôi chữ (`LITY`, `TURE`, `cont ai NER`, `driv AT`); (2) Diệt 100% V-ed/V-ing chia thì (`ARRIVED | ARRIVING`) \u0026 cặp phủ định tiền tố (`NATURAL | UNNATURAL`) khỏi Dễ Nhầm WF; (3) Chặn `JOURNEY early` (trạng từ rời), `make MEANINGFUL` (V + Adj trần), `drive AT` (động từ di chuyển + AT); (4) Tự động bù đủ chính xác 50/50 cụm Vocab (17/17/16) khi bấm `🤖 Chạy Lại AI`!",
     "changelog":  [
-                      "🎯 TỰ ĐỒNG BỘ ĐÚNG UNIT DRIVE (`UNIT 7`): Diệt 100% lỗi báo thiếu OCR `[L8_UNIT_5] / [L7_UNIT_5]` khi bấm `🤖 Chạy Lại AI` ở Bước 3!",
-                      "🛡️ CÔ LẬP BẢN ĐỒ MUST \u0026 KPI BƯỚC 3 THEO TỪNG KHỐI: Chuyển L7/L8 không còn hiện dính từ MUST của L9.",
-                      "👑 TÔN TRỌNG 100% MODEL TIER S+/S THẦY CHỌN Ở CẢ TẦNG 1 \u0026 TẦNG 2 khi bấm `🤖 Chạy Lại AI`!"
+                      "✂️ ZERO-SLICE `\u003cu\u003e`: Nối liền 100% `abi\u003cu\u003elity\u003c/u\u003e ➔ ability`, `na\u003cu\u003eture\u003c/u\u003e ➔ nature`, `cont\u003cu\u003eai\u003c/u\u003ener ➔ container`, `driv\u003cu\u003ee\u003c/u\u003e ➔ drive` — diệt tận gốc `LITY`, `TURE`, `cont ai NER`, `driv AT`!",
+                      "🛡️ DIỆT `ARRIVED | ARRIVING` \u0026 `NATURAL | UNNATURAL` trong Dễ Nhầm WF: Chỉ nhận cặp `-ed/-ing` là TÍNH TỪ THẬT \u0026 cấm cặp phủ định tiền tố đơn giản.",
+                      "🚫 DIỆT `JOURNEY early`, `make MEANINGFUL`, `drive AT` và tự động bù đủ 50/50 cụm Vocab (17/17/16) khi bấm `🤖 Chạy Lại AI`!"
                   ],
-    "buildId":  "20261226_005551",
-    "updatedAtVN":  "26/12/2026 00:55:51"
+    "buildId":  "20261226_011631",
+    "updatedAtVN":  "26/12/2026 01:16:31"
 }

@@ -1,0 +1,39 @@
+================================================================================
+ELT STUDIO 2027 — V10.3.2 ZERO-SLICE <u> • ANTI-TENSE/PREFIX WF • EXACT 50/50 VOC
+Cập nhật: 26/12/2026 01:09:24
+================================================================================
+
+1. VÁ TRIỆT ĐỂ 7 LỖI PHÁT HIỆN TRÊN L7 & L8 (V10.3.1 ➔ V10.3.2):
+--------------------------------------------------------------------------------
+[1] FIX TẬN GỐC LỖI CẮT ĐÔI TỪ (`LITY`, `TURE`, `cont ai NER`, `driv AT`):
+    - Nguyên nhân: Thẻ gạch chân phát âm `<u>...</u>` trong OCR (`abi<u>lity</u>`,
+      `na<u>ture</u>`, `cont<u>ai</u>ner`, `driv<u>e</u>`) bị tách thành khoảng trắng
+      hoặc ranh giới từ khiến bộ quét cắt mất nửa chữ!
+    - V10.3.2 nối liền 100% thẻ `<u>...</u>` thành chuỗi rỗng `''` (`stripHtmlTagsSeamlessV1032`),
+      bỏ qua dòng phát âm có `<u>...</u>` khi bóc WF/Vocab/Prep, đồng thời khóa chặn
+      100% mảnh hậu tố cụt (`lity`, `ture`, `tion`, `driv`, `cont`, `ner`...).
+
+[2] DIỆT 100% `ARRIVED | ARRIVING` & `NATURAL | UNNATURAL` TRONG DỄ NHẦM WF:
+    - Cấm phân biệt V-ed / V-ing chia thì động từ (`ARRIVED | ARRIVING`, `đã... | đang...`),
+      CHỈ cho phép cặp `-ed / -ing` nằm trong danh sách TÍNH TỪ THẬT (`interesting/interested`,
+      `exciting/excited`, `tiring/tired`, `boring/bored`, `exhausting/exhausted`...).
+    - Cấm 100% cặp phủ định tiền tố đơn giản (`NATURAL | UNNATURAL`, `POSSIBLE | IMPOSSIBLE`,
+      `HAPPY | UNHAPPY`) trong mục Dễ Nhầm WF.
+
+[3] DIỆT `JOURNEY early`, `make MEANINGFUL`, `driv AT`:
+    - Chặn cụm Vocab kết thúc bằng trạng từ rời (`early, late, soon, fast, slowly...`).
+    - Mở rộng chặn V + Tính từ trần (mọi tính từ đuôi `-ful/-less/-ous/-able/-ible/-ical/-ish`
+      như `make MEANINGFUL`, `avoid HARMFUL`, `create EFFECTIVE`).
+    - Chặn cụm động từ di chuyển + `AT` (`drive AT`, `ride AT`, `walk AT`...) & chuẩn hóa
+      V0 + khử trùng bỏ `BE ` trong cả lượt `🤖 Chạy Lại AI` Prep.
+
+[4] BẢO ĐẢM ĐỦ CHÍNH XÁC 50/50 CỤM VOCABULARY (17 / 17 / 16):
+    - Khi bấm `🤖 Chạy Lại AI` khung Vocab, tự chạy đủ 4 vòng (AI 68 cụm ➔ Bù OCR nghiêm ngặt
+      ➔ Bù OCR mở rộng ➔ AI Micro-Topup phần thiếu) để luôn đạt đúng 50/50 cụm sạch!
+
+2. CẬP NHẬT NHANH TRONG 20 GIÂY:
+--------------------------------------------------------------------------------
+B1. Giải nén đè ELT_SOAN_BAI_2027_V10_3_2_MASTER.zip vào thư mục code
+    (xóa file HUONG_DAN_V10_3_1_MOI_NHAT.txt cũ cho gọn; không cần dán lại Code.gs).
+B2. Chạy: 1_CLICK_DAY_LEN_GITHUB.bat (đợi Vercel deploy ~25 giây).
+B3. Mở Web App -> Ctrl + Shift + R xác nhận V10.3.2 -> bấm `🤖 Chạy Lại AI` kiểm chứng!

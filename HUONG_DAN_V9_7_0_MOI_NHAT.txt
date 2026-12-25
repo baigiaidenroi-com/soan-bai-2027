@@ -1,0 +1,39 @@
+================================================================================
+ELT STUDIO 2027 — V9.7.0 MASTER DOCX TYPOGRAPHY & INLINE CONFUSING TRAPS (25/12/2026 15:30:57)
+(GỘP TRỌN BỘ V9.5.0 ĐỤC LỖ 1 TỪ + V9.6.0 SPOTLIGHT 6 MÀU + V9.7.0 WORD .DOCX)
+================================================================================
+
+1. CÓ GÌ MỚI TRONG V9.7.0?
+--------------------------------------------------------------------------------
+[1] IN ĐẦY ĐỦ BẪY DỄ NHẦM (CONFUSING) NGAY TRÊN CÂY ASCII (.DOCX) + CHỪA Ô TRỐNG HS ĐIỀN:
+    - Khắc phục 100% lỗi mất bẫy `tour IN (v)` / `wonders OF (n)` do dính nhãn từ loại `(v)/(n)`.
+    - Chèn nhánh nền đen chữ trắng `⚡ BẪY:` cho CẢ `I. WORD FORM` lẫn `II. PREPOSITIONS`:
+      * Bản Học Sinh (P5 HS): `⚡ BẪY: ACCESSIBLE | INACCESSIBLE => _______________`
+        và `⚡ BẪY: TOUR AROUND | TOUR OF => _______________` (ẩn nghĩa VN, chừa 15 gạch để HS điền!).
+      * Bản Giáo Viên (P4 GV): Hiện đầy đủ nghĩa phân biệt `(có thể tiếp cận)` + Phụ lục GV FULL!
+    - Khắc phục triệt để lỗi lộ nghĩa tiếng Việt ở Prep & Vocab trên P5 Bản Học Sinh:
+      tự động xóa sạch nghĩa VN giữa từ khóa và `→`, chừa đều `=> _______________` cuối câu ví dụ!
+
+[2] KHÓA CỠ CHỮ CHUẨN IN ẤN TRÊN TOÀN BỘ CÂY ASCII (.DOCX):
+    - Toàn bộ văn bản trên ALL ASCII Trees (WF, Prep, Vocab, Grammar, Phonetics): đúng `9.5pt`
+      (gọn sắc nét, hết tình trạng rớt `=> _________` lẻ xuống dòng!).
+    - Riêng MỌI TỪ KHÓA CẦN HỌC & TRẢ BÀI (Gốc WF, Từ phái sinh WF, Giới từ mục tiêu Prep,
+      1 Từ đục lỗ trọng tâm Vocab — cả đầu mục lẫn trong câu ví dụ): IN ĐẬM HOA `11pt`!
+
+[3] TÁCH BẠCH NÚT XUẤT WORD P4 & P5 + BỎ HOÀN TOÀN BẢNG PHỤ LỤC VER 1 TRÊN BẢN HỌC SINH:
+    - Mở Tab `P4: Tree A (Full)` -> CHỈ hiện duy nhất 1 nút `📄 Word P4 (GV)`.
+    - Mở Tab `P5: Tree B (HS)`   -> CHỈ hiện duy nhất 1 nút `📄 Word P5 (HS)`.
+    - Bản Học Sinh (`.DOCX HS`) TUYỆT ĐỐI KHÔNG in bảng `SĂN BẪY DỄ NHẦM (CONFUSION TRAPS) — VER 1`.
+
+[4] ĐÃ GỘP SẴN TOÀN BỘ V9.5.0 & V9.6.0:
+    - Vocab Đục Lỗ 1 Từ ưu tiên MUST* + Gợi ý chữ đầu (`preserve b...*`) + 1-Click đổi từ trên B4.
+    - Giao diện dẫn đường Spotlight 6 màu (xong bước nào tự sáng rực + cuộn tới bước kế + nút chính nhấp nháy)
+      và mặc định ẩn 28 nút phụ (bấm 👁️ Hiện Nút Phụ hoặc ⋯ Nút phụ để unhide 1-Click).
+
+2. CÁCH CẬP NHẬT NHANH TRONG 20 GIÂY:
+--------------------------------------------------------------------------------
+B1. Giải nén đè ELT_SOAN_BAI_2027_V9_7_0_MASTER.zip vào thư mục code
+    (xóa các file HUONG_DAN_*.txt cũ trong máy cho sạch).
+B2. Chạy: 1_CLICK_DAY_LEN_GITHUB.bat (đợi Vercel deploy ~25 giây).
+B3. Mở Web App -> Ctrl + Shift + R xác nhận góc trên trái hiện V9.7.0.
+    (Code.gs chỉ nâng số phiên bản lên 9.7.0, không cần dán lại Apps Script nếu đã lên V9.1.0+).

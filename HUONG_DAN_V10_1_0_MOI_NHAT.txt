@@ -1,0 +1,44 @@
+================================================================================
+ELT STUDIO 2027 — V10.1.0 AUDIT-CLEAN MASTER (18 BẢN VÁ KIẾN TRÚC • 0ms CACHE)
+Cập nhật: 25/12/2026 23:12:57
+================================================================================
+
+1. TOÀN BỘ 18 BẢN VÁ KIẾN TRÚC ĐÃ GÓI TRỌN TRONG 1 BẢN DUY NHẤT (V10.1.0):
+--------------------------------------------------------------------------------
+[1] CHUYỂN TAB 4 KHỐI TỨC THỜI 0ms + 0% CƯỚP MÀN HÌNH GIỮA L6–L9:
+    - Tạo RAM Cache độc lập cho 4 Khối (`gradeCurationCacheV101`) + tự nạp ngầm nền
+      ➔ bấm chuyển L6 ↔ L7 ↔ L8 ↔ L9 hiện ngay 0ms, không bị chậm hay kẹt dữ liệu cũ!
+    - Xóa cờ khóa cũ `isCurationLoading`, thay bằng mã tuần tự `curationLoadSeqV101++`
+      và xóa sạch các hộp cảnh báo cũ khi đổi Khối.
+    - Vá triệt để Polling 6s (`fetchDashboardSnapshot`): CHỈ xét đúng `currentGrade`
+      và đủ 3/3 danh sách (không bao giờ tự kéo bài L8/L7 đè lên Khối khác!).
+
+[2] TÁCH RÕ 3 NÚT DỌN / XÓA AN TOÀN + TẢI LOG TỰ XÓA:
+    - `🧹 Dọn Nháp Khối Này` (Bước 1–2): chỉ dọn nháp riêng Khối đang mở (giữ 100% Drive & 3 Khối kia).
+    - `🗑️ Xóa Sạch Drive Unit Này` (ngay kế bên): hỏi xác nhận đích danh tên thư mục
+      (VD: `[L7_UNIT_7] của LỚP 7`) rồi đưa thẳng vào Thùng rác Drive + xóa cache App!
+    - `✨ Mẻ Mới (4 Khối)` (trên TOP): dọn nháp cục bộ cả 4 Khối (giữ 100% Drive & Key).
+    - `📥 Tải Log & Tự Xóa` (trong Nhật Ký Hệ Thống): tải file `.txt` về máy rồi tự xóa sạch Log!
+
+[3] VÁ LỖI GẠCH ĐỎ OAN `BE different FROM` + PHÂN TẦNG CEFR ĐỒNG NHẤT L6 • L7 • L8 • L9:
+    - Làm sạch 100% bộ chặn tiếng Việt (`VIET_ASCII_FRAGMENT_BAN_V10`) — 0% trùng từ tiếng Anh
+      (`BE`, `AM`, `AN`, `SO`, `SONG`, `BAN`, `CON`, `ME`... hoàn toàn sạch xanh!).
+    - Mở khóa chặn sàn A1 cho cả L7 (`old REFRIGERATOR`, `ride the BIKE`, `clean WATER`)
+      và L6 (từ tiểu học siêu đơn giản) bên cạnh L8–L9!
+    - Đồng bộ 11/11 hàm gọi AI Bước 3–4 dùng chung `getMasterRulePromptBlockV99` + Undo + Dạng Màu!
+
+[4] 5/5 CHIP GROQ SÁNG XANH LÁ + NHẤP NHÁY CẢ BƯỚC 5 + CUỘN MƯỢT KHO LUẬT 6 TRỤ CỘT:
+    - Chặn sạch model TTS/Ả Rập (`orpheus`, `canopylabs`, `allam`, `playai`...) ở cả App & `Code.gs`;
+      tự xoay thử tối đa 3 model text chuẩn cho mỗi key Groq + tự soi lại key lỗi khi mở App!
+    - Gắn nhấp nháy chip Key (`markKeyBusyV10`) cho cả Bước 5 Direct (`browserDirectStage5AiCallV77`).
+    - Đưa `#stPane_rules` vào đúng `.settings-modal-body` để cuộn mượt 100% đọc trọn 6 Trụ Cột Luật!
+    - Vá `collectUnitConfusionTrapsV91` không đọc nhầm DOM của Khối khác khi xuất Word `.DOCX`.
+
+2. CẬP NHẬT NHANH TRONG 20 GIÂY:
+--------------------------------------------------------------------------------
+B1. Giải nén đè ELT_SOAN_BAI_2027_V10_1_0_MASTER.zip vào thư mục code
+    (xóa các file HUONG_DAN_*.txt cũ trong máy cho sạch).
+B2. Chạy: 1_CLICK_DAY_LEN_GITHUB.bat (đợi Vercel deploy ~25 giây).
+B3. (Khuyên dùng) Dán `Code_gs_V10_1_0_FULL.js` vào Apps Script -> Lưu -> Phiên bản mới -> Triển khai
+    (để đồng bộ bộ lọc model Groq phía server & version 10.1.0).
+B4. Mở Web App -> Ctrl + Shift + R xác nhận V10.1.0 -> bấm `🔬 Soi LIVE` kiểm tra 5/5 Groq xanh lá!

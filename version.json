@@ -1,13 +1,13 @@
 {
-    "version":  "10.0.0",
+    "version":  "10.1.0",
     "autoReloadWhenIdle":  true,
-    "note":  "V10.0.0 ULTRA-THIN MULTITASK COMMAND • ISOLATED 4-GRADE PROGRESS • ZERO L7 NOISE: (1) Giao diện siêu mỏng gọn 2 thanh + Thanh Chỉ Huy 4 Khối neo cố định với 5 chấm tiến độ \u0026 Progress Bar RIÊNG từng Khối; (2) Đa nhiệm thật 4 Khối độc lập — 0% trộn tiến độ, 0% cướp màn hình giữa L7 và L8; Bước 4 chưa xong 100% tự ẩn, xong 100% luôn mở Dạng Màu + Edit; (3) Chip Key nhấp nháy LIVE trên mọi bước AI + 5 chip Groq sáng xanh lá + diệt treo Tầng 2 (timeout 38s, chạy song song + Groq chia tải); (4) Diệt sạch 6 lỗi L7: tường lửa chống rác tiếng Việt OCR (`ng NHAU`, `TINH th`, `xung QUANH`), miễn nhiễm 100% FILE MUST, chặn danh từ cụ thể lọt WF, 0% `(đang cập nhật nghĩa)`, diệt `avoid SOFT` \u0026 `traffic IN`!",
+    "note":  "V10.1.0 AUDIT-CLEAN MASTER (18 BẢN VÁ TOÀN DIỆN — 1 GÓI DUY NHẤT): (1) Chuyển Tab 4 Khối tức thời 0ms nhờ RAM Cache + khóa cứng Polling chỉ theo `currentGrade` (0% cướp màn hình giữa L6–L9); (2) Tách 3 nút `🧹 Dọn Nháp Khối Này`, `🗑️ Xóa Sạch Drive Unit Này` (hỏi xác nhận đích danh) \u0026 `✨ Mẻ Mới (4 Khối)` + thêm `📥 Tải Log \u0026 Tự Xóa`; (3) Vá lỗi gạch đỏ oan `BE different FROM` (0% trùng từ tiếng Anh trong tường lửa tiếng Việt) + phân tầng CEFR đồng nhất L6/L7/L8/L9 + đồng bộ 11/11 hàm AI dùng chung 1 Hiến pháp; (4) 5/5 chip Groq xanh lá (chặn orpheus/allam), nhấp nháy chip cả Bước 5, sửa cuộn mượt Tab `📜 6. Kho Luật Khóa Cứng` 6 Trụ Cột \u0026 chặn rò bẫy chéo Khối trên `.DOCX`!",
     "changelog":  [
-                      "🎛️ GIAO DIỆN SIÊU MỎNG + THANH CHỈ HUY 4 KHỐI NEO CỐ ĐỊNH (`L6 | L7 | L8 | L9`) có 5 chấm mốc \u0026 Progress Bar RIÊNG từng Khối.",
-                      "🔒 ĐA NHIỆM CÔ LẬP 100% + BƯỚC 4 LUÔN DẠNG MÀU: Chưa xong 100% Bước 3 = ẩn 3 khung; xong 100% = tự mở Dạng Màu + Edit; 0% L7 đè L8!",
-                      "💚 CHIP KEY NHẤP NHÁY LIVE + 5 CHIP GROQ SÁNG XANH LÁ + DIỆT TREO TẦNG 2 (chia mẻ song song + Groq chia tải + timeout 38s).",
-                      "🛡️ DIỆT SẠCH 6 LỖI L7: Tường lửa tiếng Việt OCR (`ng NHAU`/`TINH th`/`xung QUANH`), miễn nhiễm 100% MUST, 0% `(đang cập nhật nghĩa)`, chặn `avoid SOFT` \u0026 `traffic IN`!"
+                      "⚡ CHUYỂN TAB L6↔L7↔L8↔L9 TỨC THỜI 0ms (RAM Cache độc lập + Polling khóa cứng theo Khối đang mở).",
+                      "🗑️ TÁCH RÕ `🧹 Dọn Nháp Khối Này` \u0026 `🗑️ Xóa Sạch Drive Unit Này` (hỏi xác nhận đích danh) + `📥 Tải Log \u0026 Tự Xóa`.",
+                      "🛡️ VÁ GẠCH ĐỎ OAN `BE different FROM` (0% trùng tiếng Anh) + phân tầng CEFR cả 4 Khối L6/L7/L8/L9 + đồng bộ 11/11 prompt AI.",
+                      "💚 5/5 CHIP GROQ XANH LÁ (chặn orpheus/allam), nhấp nháy chip cả Bước 5 \u0026 cuộn mượt Tab `📜 6. Kho Luật Khóa Cứng` 6 Trụ Cột!"
                   ],
-    "buildId":  "20261225_222954",
-    "updatedAtVN":  "25/12/2026 22:29:54"
+    "buildId":  "20261225_231359",
+    "updatedAtVN":  "25/12/2026 23:13:59"
 }

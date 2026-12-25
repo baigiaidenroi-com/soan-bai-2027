@@ -8,7 +8,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "10.0.0",
+  VERSION: "10.1.0",
   DEFAULT_ROOT_FOLDER_ID: "1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
@@ -6459,7 +6459,7 @@ function probeGroqKeysBatch_(groqItems) {
       try {
         var d = JSON.parse(r.getContentText() || "{}");
         (d.data || []).forEach(function(m) {
-          if (m && m.id && !/whisper|guard|tts|audio|prompt-guard|safeguard/i.test(m.id)) avail.push(m.id);
+          if (m && m.id && !/whisper|guard|tts|audio|prompt-guard|safeguard|orpheus|canopylabs|allam|playai|speech|embed|compound|distil/i.test(m.id)) avail.push(m.id);
         });
       } catch (eJ) {}
       var chosen = prefOrder.filter(function(p) { return avail.indexOf(p) !== -1; })[0] || avail[0] || "llama-3.3-70b-versatile";

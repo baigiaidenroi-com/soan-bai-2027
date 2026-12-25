@@ -1,0 +1,47 @@
+================================================================================
+ELT STUDIO 2027 — V9.2.0 MASTER (CẬP NHẬT NGÀY 25/12/2026 12:58:16)
+================================================================================
+
+1. CÓ GÌ MỚI TRONG V9.2.0?
+--------------------------------------------------------------------------------
+[1] NÚT 🤖 AI LỌC LẠI RIÊNG TỪNG KHUNG BƯỚC 4 (CHỌN MODEL XỊN NHẤT + QUÉT 100% OCR):
+    - Trên đầu mỗi khung (1️⃣ WORD FORM • 2️⃣ VOCABULARY • 3️⃣ PREP & PHRASAL VERBS)
+      có nút 🤖 AI Lọc Lại.
+    - Bấm vào để chọn Model AI xịn nhất đang sống từ Key Hub + nhập yêu cầu lọc
+      riêng (VD: bỏ từ dễ A2/B1, lấy toàn collocation B2–C1 cho L9 HSG) -> quét
+      lại 100% Full OCR chỉ cho khung đó, giữ nguyên 2 khung còn lại!
+
+[2] KHÓA CỨNG NGỮ PHÁP WORD FORM & PREP TRỌN NGHĨA ĐỘC LẬP:
+    - 1️⃣ WORD FORM: Cấm tuyệt đối 100% giới từ & từ chức năng (with, within,
+      without, from, into, about, between, during...).
+    - 3️⃣ PREP & PHRASAL VERBS: Chỉ chấp nhận cụm trọn vẹn ý nghĩa độc lập —
+      diệt sạch mảnh cụt vô nghĩa (AT a popular, OF THE CANYON, PARTS OF,
+      IN THE WORLD, FOR PEOPLE, AT THE MOMENT...).
+
+[3] BẪY DỄ NHẦM NỔI BẬT NỀN ĐEN — CHỮ TRẮNG + Ô ĐIỀN KIẾN THỨC TRÊN GIẤY .DOCX:
+    - Xóa sạch bẫy mồ côi (ASK ABOUT ảo giác) & dòng S: — rỗng ở Part 4 & Part 5.
+    - Tự gắn chuẩn xác 1:1 nhánh bẫy ngay dưới đúng từ khóa cha:
+      │   ├── [NỀN ĐEN CHỮ TRẮNG: ⚡ BẪY: BE COVERED WITH | BE COVERED BY] => _________
+    - Vừa cực kỳ nổi bật trên bản in đen-trắng, vừa có chỗ cho HS tự điền kiến thức!
+
+[4] XUẤT FILE WORD .DOCX RIÊNG TỪNG PART (PART 1 -> PART 10):
+    - Ngay trên thanh công cụ trình soạn thảo từng Part có thêm 2 nút:
+        * 📄 Word Part Này (HS)
+        * 📄 Word Part Này (GV)
+    - Xuất riêng file [JOBKEY]_Px_HS.docx / [JOBKEY]_Px_GV.docx trong <1 giây
+      theo đúng Mẫu Sổ Tay, Font, lề A4 và công tắc Bẫy Ver 1 / Ver 2 đang chọn!
+
+[5] TRẠM TSV A–G CHẠY TRỰC TIẾP 5–8s (0% TREO 120s) + GỘP 1 NÚT CHÍNH:
+    - 1 nút chính gộp duy nhất: 🚀 XUẤT & ĐẨY 1-CLICK LÊN SHEET [Khối] (chạy song
+      song 3 luồng Browser-Direct trong 5–8s, kèm Cột G Bẫy Flashcard).
+    - Nổi bật 2 nút hay xài nhất: 📋 Copy Dữ Liệu (Không Header) & 🚀 Đẩy 1-Click Sheet.
+    - Các nút phụ thu gọn vào ⚙️ Công cụ phụ ▾ (HIDE — bấm 1 chạm để UNHIDE đầy đủ).
+
+2. CÁCH CẬP NHẬT NHANH TRONG 30 GIÂY:
+--------------------------------------------------------------------------------
+B1. Giải nén đè file ELT_SOAN_BAI_2027_V9_2_0_MASTER.zip vào thư mục code
+    (xóa file HUONG_DAN_V9_1_0_MOI_NHAT.txt cũ trong máy cho gọn).
+B2. Chạy: 1_CLICK_DAY_LEN_GITHUB.bat (đợi Vercel deploy ~25 giây).
+B3. Nếu chưa cập nhật Code.gs lên V9.1.0+: dán đè Code_gs_V9_2_0_FULL.txt vào
+    Apps Script -> Lưu -> Triển khai phiên bản mới.
+B4. Mở Web App -> Ctrl + Shift + R xác nhận góc trên trái hiện V9.2.0.

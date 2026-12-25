@@ -1,13 +1,14 @@
 {
-    "version":  "9.1.0",
+    "version":  "9.2.0",
     "autoReloadWhenIdle":  true,
-    "note":  "V9.1.0 CONFUSION MASTER: (1) Sinh câu ví dụ đối chiếu Minimal-Pair 8–13 từ A1–A2 + [Dịch VN] cho từng Bẫy Dễ Nhầm ở cả Word Form \u0026 Prep (chia gói 9 WF / 5 Prep / 9 Vocab nhẹ RAM); (2) Vá tận gốc lỗi hụt 20/41/17 -\u003e chốt tròn khít 25/50/20 từ 100% OCR thật; (3) Xuất .DOCX có Mỏ neo 0% lộ nghĩa trên cây Prep HS + Phụ Lục 1-Trang SĂN BẪY DỄ NHẦM + Công tắc 1-Click Ver 1 (Ẩn Dịch VN - mặc định) / Ver 2 (Hiện Dịch VN); (4) Mở rộng Cột G (Bẫy Dễ Nhầm \u0026 Ví Dụ) cho TSV TraBaiVOCAB_Bank \u0026 đẩy 1-Click lên Sheet Khối mà không ảnh hưởng 6 cột A–F cũ!",
+    "note":  "V9.2.0 MASTER: (1) Nút 🤖 AI Lọc Lại riêng từng khung Bước 4 (chọn Model AI xịn nhất + quét 100% Full OCR, giữ nguyên 2 khung kia); (2) Cấm 100% giới từ/từ chức năng (with/within...) khỏi Word Form \u0026 khóa Prep trọn nghĩa độc lập (diệt sạch AT a popular / OF THE CANYON / PARTS OF); (3) Trạm TSV gộp 1 nút chính chạy Browser-Direct 5–8s (0% treo 120s), nổi bật Copy \u0026 Đẩy Sheet, ẩn gọn nút phụ vào ⚙️ Công cụ phụ ▾; (4) Cây P4/P5 xóa sạch bẫy mồ côi \u0026 S: —, tự gắn 1:1 nhánh bẫy dưới đúng từ khóa cha với NỀN ĐEN CHỮ TRẮNG IN ĐẬM + ô trống `=\u003e _________` trên cả web lẫn .DOCX; (5) Thêm nút 📄 Word Part Này (HS / GV) xuất .DOCX riêng từng Part 1–10 trong \u003c1 giây!",
     "changelog":  [
-                      "⚡ CONFUSION MINIMAL-PAIR (8–13 TỪ A1–A2): Mỗi cặp dễ nhầm (WF \u0026 Prep) có câu ví dụ đối chiếu cực dễ hiểu, sửa trực tiếp trên khung Màu.",
-                      "📄 PHỤ LỤC 1-TRANG SĂN BẪY (.DOCX) + CÔNG TẮC VER 1 / VER 2: Mặc định Ver 1 (Ẩn Dịch VN) cho Bản HS + mỏ neo 0% lộ nghĩa trên cây Prep; 1-click đổi Ver 2 không cần chạy lại AI.",
-                      "🎯 CỘT G TSV CHO FLASHCARD \u0026 TRAP QUIZ: Tự động xuất \u0026 đẩy 1-Click Cột G lên Google Sheet Khối, giữ nguyên 100% 6 cột A–F cũ.",
-                      "🎯 CHỐT TRÒN KHÍT 25 / 50 / 20 (100% OCR THẬT): Sửa lỗi gộp Theme Vocab + bổ sung bộ săn toán học OCR cho WF \u0026 Prep."
+                      "🤖 AI LỌC LẠI RIÊNG TỪNG KHUNG (WF / VOCAB / PREP): Chọn Model AI xịn nhất \u0026 ghi chú lọc riêng -\u003e quét lại 100% Full OCR chuẩn Level.",
+                      "🔒 KHÓA NGỮ PHÁP THÉP: Cấm 100% giới từ lọt WF (`with/within`); khóa Prep trọn nghĩa độc lập (diệt `AT a popular`, `OF THE CANYON`, `PARTS OF`).",
+                      "⬛ BẪY NỀN ĐEN CHỮ TRẮNG + `=\u003e _________`: Gắn 1:1 dưới đúng từ khóa cha trên cây P4/P5, xóa ảo giác `ASK ABOUT` \u0026 dòng `S: —` rỗng.",
+                      "📄 XUẤT WORD `.DOCX` RIÊNG TỪNG PART 1–10 (HS / GV): Xem \u0026 chỉnh từng Part riêng trong \u003c1 giây đúng chuẩn Mẫu Sổ Tay \u0026 Font.",
+                      "🚀 TSV BROWSER-DIRECT 5–8s (0% TIMEOUT 120s): Gộp 1 nút chính Xuất \u0026 Đẩy Sheet, nổi bật Copy \u0026 Đẩy Sheet, HIDE gọn nút phụ (1-click UNHIDE)."
                   ],
-    "buildId":  "20261225_112351",
-    "updatedAtVN":  "25/12/2026 11:23:51"
+    "buildId":  "20261225_130001",
+    "updatedAtVN":  "25/12/2026 13:00:01"
 }

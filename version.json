@@ -1,12 +1,13 @@
 {
-    "version":  "10.2.0",
+    "version":  "10.3.0",
     "autoReloadWhenIdle":  true,
-    "note":  "V10.2.0 FULL-PANEL DROP B1-2 • SMART AUTO-DETECT • UNIVERSAL BEST-FIRST MODEL+TIER PICKER: (1) Vá nhận diện thông minh 100% file (nhận `OLD STORIES`, `WORDFORMS`, `MUST`, `DONE`, `NGU PHAP`, `PHAT AM` cả số ít/số nhiều \u0026 soi nội dung tới 4.5MB); (2) Kéo thả file vào BẤT KỲ ĐÂU trên nguyên khung Bước 1–2 (không cần ngắm trúng ô Smart Inbox); (3) Đồng nhất nút `🤖 Chạy Lại AI` ở Bước 5–6 (Single Part, Full 1–10, Image Prompts), Bước 4 (3 khung), Bước 3, Ôn Tập \u0026 Giải Đề — bấm vào mở Bảng Chọn Model Xịn Nhất + Tier xếp tự động từ S+ ➔ S ➔ A+ ➔ A ➔ B+ (ưu tiên Model LIVE lên đầu)!",
+    "note":  "V10.3.0 STRICT LINGUISTIC LOCK • SAME-POS WF CONFUSE • DEEP-DIVE PREP • BEST-FIRST S+ MODEL: (1) WF cấm chia thì V-ed/V-ing (arrived/arriving) \u0026 từ cổ C2 (arrivist), khóa cứng Dễ Nhầm CÙNG TỪ LOẠI \u003e= 2 từ (cấm CROSSING|CROSS, DISTANCE|DISTANT, PRODUCTIVE|PRODUCT); (2) Vocab chuyển 100% V0 (BUILDING a campfire -\u003e build a CAMPFIRE), diệt 100% mệnh đề/từ rỗng (children are EXPECTED, AIRPLANE is ready, car looks AMAZING, WILDLIFE can lead, FATHER goes, police REMIND, blue ONE, boat a LOT, re RIDING, TAYLOR enjoy, HOSPITAL nearby) \u0026 cấm đục lỗ từ rỗng LOT/ONE; (3) Prep chuẩn V0 (turning OFF -\u003e turn OFF, looking AFTER -\u003e look AFTER), 0% trùng far FROM vs BE far FROM, diệt ngắt sai tour IN, Deep-Dive Confusion trọn họ (BE MADE OF/FROM/IN/BY/UP OF/INTO, BE IMPORTANT TO/FOR, BE INTERESTED IN...) \u003e= 2 cụm rõ rệt; (4) Bước 3 chạy Model Xịn Nhất (Tier S+ -\u003e S -\u003e A+) ngay từ đầu + gắn huy hiệu Model+Tier trên từng khung Bước 4 + tự chặn lỗi Groq 413 TPM!",
     "changelog":  [
-                      "🧠 TỰ NHẬN DIỆN FILE SIÊU THÔNG MINH: Fix triệt để `OLD STORIES.docx` vào đúng Ô 6 (hỗ trợ đủ số ít/số nhiều Việt–Anh \u0026 soi nội dung tới 4.5MB).",
-                      "📥 KÉO THẢ NGUYÊN SECTION BƯỚC 1–2: Thả file vào bất kỳ đâu trong Bước 1–2, toàn khung phát sáng xanh lá \u0026 tự phân bổ 7 ô (không cần ngắm trúng ô Smart Inbox!).",
-                      "🏆 NÚT `🤖 Chạy Lại AI` + BẢNG CHỌN MODEL XỊN NHẤT \u0026 TIER TOÀN APP: Đổi gọn nút Bước 5–6 thành `🤖 Chạy Lại AI`; mọi nút `🤖 Chạy Lại AI` (B3, B4, B5–6 Parts \u0026 Ảnh, Ôn Tập, Giải Đề) đều mở bảng chọn Model + Tier xếp từ xịn nhất (Tier S+ ➔ S ➔ A+ ➔ A ➔ B+ / Groq) lên đầu!"
+                      "🛡️ WORD FORM CHUẨN 100%: Cấm V-ed/V-ing chia thì (`arrived/arriving`) \u0026 từ C2 (`arrivist`), khóa cứng Dễ Nhầm CÙNG TỪ LOẠI \u003e= 2 từ.",
+                      "✨ VOCABULARY 0% MỆNH ĐỀ \u0026 TỪ RỖNG: Đưa V về V0 (`build a CAMPFIRE`), diệt `children are EXPECTED / AIRPLANE is ready / car looks AMAZING / blue ONE / boat a LOT / re RIDING / TAYLOR enjoy / HOSPITAL nearby` \u0026 cấm đục lỗ `LOT/ONE`.",
+                      "🔥 PREP V0 + 0% TRÙNG BE + DEEP-DIVE CONFUSION: `turning OFF ➔ turn OFF`, 0% trùng `far FROM` vs `BE far FROM`, diệt `tour IN`, mở full họ `BE MADE OF/FROM/IN/BY/UP OF/INTO` \u0026 \u003e= 2 cụm tách biệt 1 giây.",
+                      "👑 BEST-FIRST MODEL TỪ ĐẦU + HUY HIỆU TỪNG KHUNG + CHỐNG LỖI GROQ 413 TPM: Bước 3 ưu tiên Tier S+ ➔ S ➔ A+, hiện huy hiệu Model+Tier trên 3 khung Bước 4 \u0026 tự tránh lỗi Groq Request too large!"
                   ],
-    "buildId":  "20261225_233711",
-    "updatedAtVN":  "25/12/2026 23:37:11"
+    "buildId":  "20261226_004008",
+    "updatedAtVN":  "26/12/2026 00:40:08"
 }

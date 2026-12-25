@@ -1,0 +1,46 @@
+================================================================================
+ELT STUDIO 2027 — V10.3.0 STRICT LINGUISTIC LOCK • DEEP-DIVE PREP • BEST-FIRST S+
+Cập nhật: 26/12/2026 00:23:54
+================================================================================
+
+1. CÓ GÌ MỚI TRONG V10.3.0 (VÁ TRIỆT ĐỂ 14 CA LỖI THỰC CHIẾN L7 • L8 • L9)?
+--------------------------------------------------------------------------------
+[1] WORD FORM CHUẨN SƯ PHẠM 100%:
+    - Cấm chia thì V-ed (v), V-ing (v), V-s (v) trong Phát sinh (diệt `arrived (v)`,
+      `arriving (v)` và từ cổ C2 `arrivist`) — CHỈ giữ `-ed/-ing` là tính từ thật `(adj)`
+      hoặc danh từ phổ thông.
+    - Khóa cứng Dễ nhầm WF: BẮT BUỘC CÙNG TỪ LOẠI (SAME-POS) & >= 2 từ đối chiếu
+      (VD: `VARIED / VARIOUS / VARIABLE`) — tự động loại bỏ cặp lệch từ loại như
+      `CROSSING (n) | CROSS (v)`, `DISTANCE (n) | DISTANT (adj)`, `PRODUCTIVE (adj) | PRODUCT (n)`.
+
+[2] VOCABULARY 0% MỆNH ĐỀ • 0% TỪ RỖNG • 100% V0 NGUYÊN MẪU • ĐỤC LỖ THÔNG MINH:
+    - Chuyển chuẩn động từ đầu cụm về V0 (`BUILDING a campfire` ➔ `build a CAMPFIRE`).
+    - Tường lửa chặn 100% mệnh đề/động từ nối ở giữa (`children are EXPECTED`,
+      `AIRPLANE is ready`, `car looks AMAZING`, `WILDLIFE can lead`, `FATHER goes`,
+      `police REMIND`), mảnh viết tắt (`re RIDING`), từ thay thế/rỗng (`blue ONE`,
+      `boat a LOT`, `HOSPITAL nearby`), và tên riêng đầu câu (`TAYLOR enjoy`).
+    - Bộ đục lỗ cấm tuyệt đối đục vào từ rỗng như `LOT`, `ONE`, `A`, `THE`.
+
+[3] PREP & PHRASAL VERBS: V0 • 0% TRÙNG BE • NGẮT CHUẨN • DEEP-DIVE CONFUSION:
+    - Đưa 100% động từ đầu cụm Prep về V0 (`turning OFF` ➔ `turn OFF`, `looking AFTER` ➔ `look AFTER`).
+    - Ép `far FROM` ➔ `BE far FROM` & khử trùng lặp bỏ `BE ` ➔ 0% lặp `far FROM` + `BE far FROM`.
+    - Mở rộng chặn danh từ tự do + giới từ địa điểm ➔ diệt 100% ngắt sai như `tour IN`, `trip IN`.
+    - Deep-Dive Confusion (nhất là L8 & L9): BẮT BUỘC >= 2 cụm đối chiếu, ghi nhãn tách biệt
+      1 giây `(+ ĐỐI TƯỢNG: nghĩa ngắn)` & hiện trọn bộ họ siêu dễ nhầm (`BE MADE OF/FROM/IN/BY/UP OF/INTO`,
+      `BE GOOD AT/FOR/TO/WITH`, `BE IMPORTANT TO/FOR`, `BE INTERESTED IN/KEEN ON/FOND OF`,
+      `TURN ON/OFF/UP/DOWN/OUT/INTO`, `LOOK AFTER/FOR/UP/FORWARD TO/INTO`...).
+
+[4] CHẠY MODEL XỊN NHẤT NGAY TỪ BƯỚC 3 + HUY HIỆU MODEL TỪNG KHUNG + CHỐNG LỖI GROQ 413:
+    - Bước 3 tự ưu tiên Model Đang Sống xịn nhất (`Tier S+` ➔ `Tier S` ➔ `Tier A+` ➔ `Tier A`)
+      ngay từ lượt đầu tiên.
+    - Hiển thị huy hiệu `🧠 Tier ... • model` ngay trên đầu mỗi khung WF / VOCAB / PREP!
+    - Tự bỏ qua Groq khi prompt > 13.500 ký tự & tự rẽ sang Gemini nếu gặp `HTTP 413 TPM`
+      (0% lỗi đỏ `Request too large` khi bấm `🤖 Chạy Lại AI`!).
+
+2. CẬP NHẬT NHANH TRONG 20 GIÂY:
+--------------------------------------------------------------------------------
+B1. Giải nén đè ELT_SOAN_BAI_2027_V10_3_0_MASTER.zip vào thư mục code
+    (xóa file HUONG_DAN_V10_2_0_MOI_NHAT.txt cũ cho gọn).
+B2. Chạy: 1_CLICK_DAY_LEN_GITHUB.bat (đợi Vercel deploy ~25 giây).
+B3. Mở Web App -> Ctrl + Shift + R xác nhận V10.3.0.
+    (Code.gs chỉ nâng version lên 10.3.0 — đã lên V10.1.0 không cần dán lại).

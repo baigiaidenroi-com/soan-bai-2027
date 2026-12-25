@@ -1,0 +1,35 @@
+================================================================================
+ELT STUDIO 2027 — V9.8.0 ZERO SAME-ROOT WF • UNIFIED BE TRAPS • +2SZ (25/12/2026 16:22:22)
+================================================================================
+
+1. CÓ GÌ MỚI TRONG V9.8.0?
+--------------------------------------------------------------------------------
+[1] CẤM TUYỆT ĐỐI 2 TỪ CHUNG GỐC TRONG WORD FORM (VD: DIVERSE & DIVERSITY):
+    - Vá tận gốc lỗi bỏ sót âm `-e` câm trong bộ nhận diện gốc từ `morphFamilyKeyV7`
+      (nay DIVERSE = DIVERSITY = DIVERSIFY = DIVERSIFIED; AMAZE = AMAZEMENT;
+      SURVIVE = SURVIVAL; PURE = PURITY; SAFE = SAFETY; CHOOSE = CHOICE...).
+    - Bổ sung kiểm tra chéo danh sách Phát sinh (`areSameWfFamilyV98`): bất kỳ 2 mục
+      nào chứa nhau trong dòng `- Phát sinh:` đều bị chặn trùng 100% ở Bước 3,
+      AI Lọc Lại và Chuẩn Hóa B4!
+    - Trên khung 1️⃣ WORD FORM ở Bước 4: thẻ bị trùng gốc tự tô đỏ gắn nhãn
+      `⚠️ Trùng gốc với DIVERSE` kèm nút 1-Click `🧹 Gộp trùng gốc WF` ngay đầu khung!
+
+[2] TĂNG CỠ CHỮ TOÀN BỘ APP LÊN +2 SIZE — VĂN BẢN TO RÕ DỄ NHÌN:
+    - Cỡ chữ toàn App tăng từ 14px lên 16px; các khung văn bản, thẻ màu Bước 4
+      (`14.5px–15px`), khung soạn Part 1–10 (`15px`), bảng TSV & Preview (`14.5px–15px`)
+      đều tăng rõ +2 đến +2.5 size giúp thầy đọc và duyệt nhanh không mỏi mắt.
+
+[3] ĐỒNG NHẤT 100% `BE + TÍNH TỪ + GIỚI TỪ` TRONG CẢ DÒNG `- Dễ nhầm:`:
+    - Mọi cụm tính từ/P2 + giới từ bên trong `[⚠️ DỄ NHẦM: ...]` (cả trên Bước 4,
+      Cột G TSV lẫn nhánh `⚡ BẪY:` trên `.DOCX`) tự động chuẩn hóa có `BE` đồng nhất:
+      VD `RESPONSIBLE TO` ➔ `BE RESPONSIBLE TO`, `AMAZED AT` ➔ `BE AMAZED AT`,
+      `COVERED WITH` ➔ `BE COVERED WITH` (giữ nguyên `USED TO + V0`).
+    - Có nút 1-Click `✨ Chuẩn BE Dễ Nhầm` ngay đầu khung 3️⃣ PREP để chuẩn hóa tức thì!
+
+2. CÁCH CẬP NHẬT NHANH TRONG 20 GIÂY:
+--------------------------------------------------------------------------------
+B1. Giải nén đè ELT_SOAN_BAI_2027_V9_8_0_MASTER.zip vào thư mục code
+    (xóa file HUONG_DAN_V9_7_1_MOI_NHAT.txt cũ cho sạch).
+B2. Chạy: 1_CLICK_DAY_LEN_GITHUB.bat (đợi Vercel deploy ~25 giây).
+B3. Mở Web App -> Ctrl + Shift + R xác nhận góc trên trái hiện V9.8.0.
+    (Code.gs chỉ nâng số phiên bản lên 9.8.0, không cần dán lại Apps Script).

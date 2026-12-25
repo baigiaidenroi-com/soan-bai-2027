@@ -1,13 +1,10 @@
 {
-    "version":  "9.7.0",
+    "version":  "9.7.1",
     "autoReloadWhenIdle":  true,
-    "note":  "V9.7.0 MASTER DOCX TYPOGRAPHY \u0026 INLINE CONFUSING TRAPS (GỘP FULL V9.5.0 Cloze + V9.6.0 Spotlight + V9.7.0 DOCX): (1) Vá 100% lỗi mất nhánh `⚡ BẪY:` trên Prep (`tour IN (v)`, `wonders OF (n)`) và bổ sung nhánh `⚡ BẪY:` ngay dưới từng họ Word Form (`ACCESSIBLE | INACCESSIBLE =\u003e _______________`); tự động xóa sạch nghĩa VN lộ trên Prep \u0026 Vocab bản HS; (2) Khóa cỡ chữ ALL ASCII Trees = 9.5pt, riêng từ khóa cần học/trả bài (cả đầu mục \u0026 trong câu ví dụ) = 11pt BOLD HOA; (3) Tab P4 CHỈ hiện `📄 Word P4 (GV)`, Tab P5 CHỈ hiện `📄 Word P5 (HS)`, và bản HS KHÔNG in bảng `SĂN BẪY DỄ NHẦM — VER 1`!",
+    "note":  "V9.7.1 HOTFIX: Luôn hiện cố định nút `🤖 Chạy / Chạy Lại Part Này` và `💾 Lưu Sửa Tay` cho cả 10 Tab Part 1–10 ngay cả khi đang bật Chế độ Gọn (Ẩn Nút Phụ)!",
     "changelog":  [
-                      "⚡ IN ĐẦY ĐỦ CONFUSING TRAPS (`⚡ BẪY:`) TRÊN CẢ WORD FORM \u0026 PREP + CHỪA Ô ĐIỀN `=\u003e _______________` CHO HS (và xóa sạch nghĩa VN lộ trên Prep/Vocab bản HS!).",
-                      "🔠 CỠ CHỮ CHUẨN `.DOCX`: Toàn bộ văn bản ALL ASCII Trees = `9.5pt`, riêng Từ khóa cần học/trả bài = `11pt BOLD HOA` (nổi bật tuyệt đối, không rớt dòng!).",
-                      "🎯 P4 CHỈ XUẤT GV (`📄 Word P4 (GV)`) • P5 CHỈ XUẤT HS (`📄 Word P5 (HS)`) • BẢN HS 0% BẢNG PHỤ LỤC VER 1!",
-                      "✨ KẾ THỪA TRỌN BỘ V9.5.0 (Vocab Đục lỗ 1 từ chữ đầu) \u0026 V9.6.0 (Spotlight 6 màu + Ẩn/Hiện nút phụ 1-Click)."
+                      "🤖 Luôn hiện nút `🤖 Chạy / Chạy Lại Part Này` \u0026 `💾 Lưu Sửa Tay` trên thanh từng Tab P1–P10 (không bị ẩn theo chế độ gọn)."
                   ],
-    "buildId":  "20261225_155951",
-    "updatedAtVN":  "25/12/2026 15:59:51"
+    "buildId":  "20261225_160524",
+    "updatedAtVN":  "25/12/2026 16:05:24"
 }

@@ -1,0 +1,19 @@
+================================================================================
+ELT STUDIO 2027 — V9.7.1 HOTFIX: HIỆN CỐ ĐỊNH NÚT AI CHẠY LẠI PART 1–10 (25/12/2026 16:02:56)
+================================================================================
+
+1. CÓ GÌ MỚI TRONG V9.7.1?
+--------------------------------------------------------------------------------
+- Khôi phục hiển thị CỐ ĐỊNH (không bị ẩn ở Chế độ Gọn) 2 nút quan trọng trên
+  thanh từng Tab Part 1–10:
+  * 🤖 Chạy / Chạy Lại Part Này (chạy AI riêng cho từng Part 1 đến 10 bất kỳ)
+  * 💾 Lưu Sửa Tay (lưu nội dung chỉnh sửa trực tiếp lên Drive B5)
+- Giữ nguyên 100% toàn bộ tính năng V9.5.0 + V9.6.0 + V9.7.0 (Vocab đục lỗ 1 từ,
+  Spotlight 6 màu, chữ cây ASCII 9.5pt / từ khóa 11pt đậm hoa, nhánh ⚡ BẪY:
+  trên cả Word Form & Prep, tách riêng P4 GV & P5 HS).
+
+2. CẬP NHẬT TRONG 20 GIÂY:
+--------------------------------------------------------------------------------
+B1. Giải nén đè ELT_SOAN_BAI_2027_V9_7_1_MASTER.zip vào thư mục code
+    (xóa HUONG_DAN_V9_7_0_MOI_NHAT.txt cũ cho sạch).
+B2. Chạy 1_CLICK_DAY_LEN_GITHUB.bat (đợi ~25s) -> Ctrl + Shift + R trên Chrome.

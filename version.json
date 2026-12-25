@@ -1,14 +1,14 @@
 {
-    "version":  "9.2.0",
+    "version":  "9.3.0",
     "autoReloadWhenIdle":  true,
-    "note":  "V9.2.0 MASTER: (1) Nút 🤖 AI Lọc Lại riêng từng khung Bước 4 (chọn Model AI xịn nhất + quét 100% Full OCR, giữ nguyên 2 khung kia); (2) Cấm 100% giới từ/từ chức năng (with/within...) khỏi Word Form \u0026 khóa Prep trọn nghĩa độc lập (diệt sạch AT a popular / OF THE CANYON / PARTS OF); (3) Trạm TSV gộp 1 nút chính chạy Browser-Direct 5–8s (0% treo 120s), nổi bật Copy \u0026 Đẩy Sheet, ẩn gọn nút phụ vào ⚙️ Công cụ phụ ▾; (4) Cây P4/P5 xóa sạch bẫy mồ côi \u0026 S: —, tự gắn 1:1 nhánh bẫy dưới đúng từ khóa cha với NỀN ĐEN CHỮ TRẮNG IN ĐẬM + ô trống `=\u003e _________` trên cả web lẫn .DOCX; (5) Thêm nút 📄 Word Part Này (HS / GV) xuất .DOCX riêng từng Part 1–10 trong \u003c1 giây!",
+    "note":  "V9.3.0 MASTER: (1) Sắp xếp dropdown Model AI Lọc Lại theo THỨ TỰ XỊN GIẢM DẦN + gắn nhãn Tier (`S+`, `S`, `A+`, `A`, `B+`) + nhãn `➕ Bổ sung thêm yêu cầu` bám sát 100% Super Prompt; (2) Chặn cứng mảnh S+V quá khứ (`HUMANS LIVED`, `WONDERED WHETHER`, `HELP BURST`) khỏi Vocab; (3) CHỐT \u0026 KHÓA Bước 4 xong trong 2s (0% treo 5 phút — Vocab \u0026 Prep bóc TSV bằng code 0.01s, chỉ gọi 1 lượt AI nhanh 30s cho WF); (4) Thanh tiến độ đỉnh màn hình đa luồng (chạy P4+P5 song song không bị tắt sớm); (5) Bản HS .DOCX bỏ bảng Săn Bẫy (chỉ giữ bẫy Nền Đen Chữ Trắng + =\u003e _________ trên cây ASCII P5); Bản GV khử 100% trùng lặp \u0026 vá triệt để lỗi rớt dấu `]` làm lộ `[Dịch VN]` dòng 2!",
     "changelog":  [
-                      "🤖 AI LỌC LẠI RIÊNG TỪNG KHUNG (WF / VOCAB / PREP): Chọn Model AI xịn nhất \u0026 ghi chú lọc riêng -\u003e quét lại 100% Full OCR chuẩn Level.",
-                      "🔒 KHÓA NGỮ PHÁP THÉP: Cấm 100% giới từ lọt WF (`with/within`); khóa Prep trọn nghĩa độc lập (diệt `AT a popular`, `OF THE CANYON`, `PARTS OF`).",
-                      "⬛ BẪY NỀN ĐEN CHỮ TRẮNG + `=\u003e _________`: Gắn 1:1 dưới đúng từ khóa cha trên cây P4/P5, xóa ảo giác `ASK ABOUT` \u0026 dòng `S: —` rỗng.",
-                      "📄 XUẤT WORD `.DOCX` RIÊNG TỪNG PART 1–10 (HS / GV): Xem \u0026 chỉnh từng Part riêng trong \u003c1 giây đúng chuẩn Mẫu Sổ Tay \u0026 Font.",
-                      "🚀 TSV BROWSER-DIRECT 5–8s (0% TIMEOUT 120s): Gộp 1 nút chính Xuất \u0026 Đẩy Sheet, nổi bật Copy \u0026 Đẩy Sheet, HIDE gọn nút phụ (1-click UNHIDE)."
+                      "🏆 XẾP MODEL THEO TIER XỊN GIẢM DẦN (`S+ ➔ B`) + NHÃN `➕ Bổ sung thêm` bám sát 100% Super Prompt.",
+                      "🚫 CHẶN MẢNH MỆNH ĐỀ VOCAB: Diệt sạch `HUMANS LIVED`, `WONDERED WHETHER`, `HELP BURST`.",
+                      "⚡ CHỐT \u0026 KHÓA BƯỚC 4 TRONG 2s (0% TREO 5 PHÚT): Bóc TSV Vocab \u0026 Prep tức thì bằng code, chỉ gọi 1 lượt AI nhanh 30s cho WF.",
+                      "📊 THANH TIẾN ĐỘ ĐA LUỒNG: Chạy song song P4 + P5 không bao giờ bị ẩn mất thanh tiến độ khi 1 luồng xong trước.",
+                      "📄 BẢN HS BỎ BẢNG SĂN BẪY + BẢN GV KHỬ 100% TRÙNG LẶP \u0026 VÁ LỖI DẤU `]`."
                   ],
-    "buildId":  "20261225_130001",
-    "updatedAtVN":  "25/12/2026 13:00:01"
+    "buildId":  "20261225_134629",
+    "updatedAtVN":  "25/12/2026 13:46:29"
 }

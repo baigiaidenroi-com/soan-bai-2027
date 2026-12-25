@@ -1,0 +1,42 @@
+================================================================================
+ELT STUDIO 2027 — V9.3.0 MASTER (CẬP NHẬT NGÀY 25/12/2026 13:19:15)
+================================================================================
+
+1. CÓ GÌ MỚI TRONG V9.3.0?
+--------------------------------------------------------------------------------
+[1] XẾP HẠNG MODEL THEO THỨ TỰ XỊN GIẢM DẦN + NHÃN TIER (`S+` ➔ `B`):
+    - Hộp chọn Model trong 🤖 AI Lọc Lại tự động đẩy nhóm Model ĐANG SỐNG (🟢)
+      lên trên cùng và sắp xếp từ XỊN NHẤT xuống:
+      [Tier S+ • Flagship Thế Hệ 4] -> [Tier S • Pro] -> [Tier A+ • Flash Xịn]
+      -> [Tier A • Flash-Lite] -> [Tier B+ • Open/Groq].
+    - Đổi nhãn ô ghi chú thành "➕ Bổ sung thêm yêu cầu (Mặc định ĐÃ BÁM SÁT
+      100% Super Prompt chuẩn của App)".
+
+[2] DIỆT SẠCH MẢNH MỆNH ĐỀ & ĐỘNG TỪ CHIA QUÁ KHỨ TRONG VOCAB:
+    - Chặn 100% mảnh S+V quá khứ (HUMANS LIVED, TOURISTS VISITED...), cụm chứa
+      liên từ phụ (WONDERED WHETHER...), mảnh V+V rời (HELP BURST...).
+
+[3] CHỐT & KHÓA BƯỚC 4 XONG TRONG 2 GIÂY — 0% TREO 5 PHÚT:
+    - Nút CHỐT & KHÓA BƯỚC 4 khóa Drive & mở Bước 5–6 ngay lập tức, đồng bộ TSV
+      chạy nền siêu tốc (~2–5s): bóc Vocab & Prep tức thì bằng code (0.01s,
+      0 tốn quota), chỉ gọi 1 luồng AI nhanh 30s cho WordForm kèm dự phòng tức thì.
+
+[4] THANH TIẾN ĐỘ ĐỈNH MÀN HÌNH ĐA LUỒNG (KHÔNG TẮT SỚM KHI CHẠY P4 + P5 SONG SONG):
+    - Quản lý đồng thời nhiều tác vụ chạy song song (VD: bấm P4 và P5 cùng lúc:
+      P5 xong trước, thanh tiến độ vẫn giữ hiển thị % + đồng hồ của P4 đến khi
+      tất cả luồng hoàn tất!).
+
+[5] CHUẨN HÓA BẢN IN .DOCX (BẢN HS KHÔNG CÒN BẢNG PHỤ LỤC SĂN BẪY):
+    - Bản Học Sinh: Bỏ hoàn toàn bảng Phụ Lục Săn Bẫy ở cuối (vì bẫy đã hiện
+      nổi bật NỀN ĐEN — CHỮ TRẮNG IN ĐẬM + => _________ ngay trên Cây ASCII P5!).
+    - Bản Giáo Viên: Bảng Phụ Lục Săn Bẫy khử trùng lặp 100% (không còn lặp lại
+      chính cụm gốc như BE COVERED IN / AT A POPULAR), lọc sạch cụm Prep cụt,
+      và vá triệt để lỗi sót dấu `]` làm lộ [Dịch VN] ở dòng thứ 2!
+
+2. CÁCH CẬP NHẬT NHANH TRONG 30 GIÂY:
+--------------------------------------------------------------------------------
+B1. Giải nén đè ELT_SOAN_BAI_2027_V9_3_0_MASTER.zip vào thư mục code
+    (xóa file HUONG_DAN_V9_2_0_MOI_NHAT.txt cũ trong máy cho sạch).
+B2. Chạy: 1_CLICK_DAY_LEN_GITHUB.bat (đợi Vercel deploy ~25 giây).
+B3. Mở Web App -> Ctrl + Shift + R xác nhận góc trên trái hiện V9.3.0.
+    (Code.gs không đổi logic so với V9.2.0, chỉ nâng mã phiên bản lên 9.3.0).

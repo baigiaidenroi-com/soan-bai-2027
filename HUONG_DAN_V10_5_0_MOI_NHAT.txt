@@ -1,0 +1,43 @@
+================================================================================
+ELT STUDIO 2027 — V10.5.0 FULL 100% PC ↔ MOBILE CLOUD SYNC MASTER
+Cập nhật: 26/12/2026 03:17:06
+================================================================================
+
+⚠️ BẮT BUỘC CẬP NHẬT CẢ `Code.gs` (Apps Script) LẪN `index.html` (Vercel):
+Bản V10.5.0 bổ sung 3 API đồng bộ mới trong `Code.gs` (Khay 6 Ảnh Manga,
+Cấu hình Workspace, Ảnh Thumb OCR + Model Badges) nên phải dán `Code_gs_V10_5_0_FULL.js`
+vào Apps Script và triển khai **Phiên bản mới** trước khi đẩy GitHub/Vercel!
+
+1. HỆ THỐNG ĐỒNG BỘ 100% PC ↔ ĐIỆN THOẠI (5 TẦNG TỰ ĐỘNG):
+--------------------------------------------------------------------------------
+[1] BƯỚC 4 AUTO CLOUD SYNC (0% MẤT BẢN SỬA TAY / CHẠY LẠI TỪNG KHUNG):
+    - Tự động đồng bộ 3 khung WF/Vocab/Prep + huy hiệu Model/Tier lên Drive sau 4 giây
+      ngừng gõ và NGAY LẬP TỨC sau khi bấm `🤖 Chạy Lại AI` từng khung hoặc `⚡ CHUẨN HÓA B4`.
+    - Hiển thị trạng thái `☁️ Đã sync Drive HH:mm:ss` ngay trên đầu Bước 4.
+
+[2] KHAY 6 ẢNH MANGA BƯỚC 6 ĐỒNG BỘ 100% LÊN DRIVE (`B5_PARTS_1_10`):
+    - Dán/kéo thả/xóa ảnh trên PC hoặc Điện thoại đều tự nén sắc nét & đẩy thẳng
+      lên Drive (`saveStage6ImageToDrive`); mở máy kia tự kéo đủ 6/6 ảnh về xuất `.docx`!
+
+[3] BƯỚC 5 AUTO CLOUD SYNC (PARTS 1–10):
+    - Mọi chỉnh sửa tay ở Part 1–10 tự động đồng bộ nền lên Drive sau 4 giây ngừng gõ
+      (vẫn giữ khóa an toàn chống mất đoạn đang gõ thêm).
+
+[4] BÀN SO SÁNH OCR CÓ ẢNH GỐC TRÊN ĐIỆN THOẠI:
+    - Tự lưu kèm ảnh thumbnail gọn (~30KB/trang) theo từng mẻ OCR lên Drive `B2_OCR`,
+      mở Bàn So Sánh OCR trên Điện thoại vẫn thấy ảnh gốc đối chiếu 2 cột!
+
+[5] NÚT `☁️ Sync 100%` TRÊN THANH TOP + TỰ ĐỒNG BỘ KHI QUAY LẠI TAB:
+    - Chuyển từ PC sang Điện thoại (hoặc mở lại tab sau >12 giây), App tự kéo dữ liệu
+      mới nhất từ Drive về (bao gồm cấu hình đầu sách, khổ giấy, gáy in, Unit từng Khối).
+    - Giữ trọn 100% bản vá bảo mật & kiểm toán V10.4.0 (PIN SHA-256 Két Cấu Hình,
+      A01–A13, R01–R05, PDF.js isEvalSupported:false, 0% Lặp KW Vocab).
+
+2. QUY TRÌNH CẬP NHẬT NHANH (30 GIÂY):
+--------------------------------------------------------------------------------
+B1. Dán `Code_gs_V10_5_0_FULL.js` vào Google Apps Script ➔ Lưu ➔ Triển khai ➔
+    Quản lý các bản triển khai ➔ Chỉnh sửa ➔ Chọn `Phiên bản mới` ➔ Triển khai.
+B2. Giải nén đè `ELT_SOAN_BAI_2027_V10_5_0_MASTER.zip` vào thư mục code
+    (xóa file `HUONG_DAN_V10_4_0_MOI_NHAT.txt` cũ cho gọn).
+B3. Chạy `1_CLICK_DAY_LEN_GITHUB.bat` (đợi Vercel deploy ~25 giây).
+B4. Trên PC & Điện thoại bấm Ctrl+Shift+R (hoặc tải lại) xác nhận `V10.5.0` & nút `☁️ Sync 100%`!

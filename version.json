@@ -1,12 +1,12 @@
 {
-    "version":  "10.4.0",
+    "version":  "10.5.0",
     "autoReloadWhenIdle":  false,
-    "note":  "V10.4.0 AUDITED \u0026 HARDENED MASTER: Hợp nhất 100% bản vá sư phạm V10.3.4 + toàn bộ 13 điểm Audit A01–A13 (39/39 hồi quy) + đóng chặt cả 5 điểm chặn phát hành R01–R05 (PIN SHA-256 Két Cấu Hình, Reset chỉ xóa thư mục App, Audit xác thực file mẻ thật \u0026 pages\u003e0, Chống trộn mẻ cũ bằng runId) + Cô lập Root Drive + Nới chuẩn khuôn `highly qualified / deeply rooted`!",
+    "note":  "V10.5.0 FULL 100% PC↔MOBILE CLOUD SYNC MASTER: (1) Auto Cloud Sync Bước 4 (4s ngừng gõ + ngay sau Chạy Lại AI từng khung / Master Fix) kèm huy hiệu Model/Tier; (2) Đồng bộ 100% Khay 6 Ảnh Manga Bước 6 lên Drive B5 (thêm/xóa trên PC hiện ngay trên Mobile để xuất .docx); (3) Auto Cloud Sync chỉnh sửa tay Bước 5 (Parts 1–10); (4) Lưu ảnh thumbnail gọn cho Bàn So Sánh OCR trên Mobile; (5) Nút `☁️ Sync 100%` trên thanh TOP + tự đồng bộ 2 chiều khi mở lại tab + giữ trọn 100% bản vá kiểm toán V10.4.0!",
     "changelog":  [
-                      "🔐 ĐÓNG CHẶT R01–R05: Bảo vệ Két Cấu Hình bằng PIN SHA-256 (0% nhúng HTML), Reset chỉ xóa 6 thư mục App (0% đụng thư mục lạ), xác thực file mẻ JSON thật \u0026 pages\u003e0, gắn runId chống trộn mẻ cũ!",
-                      "🛡️ HỢP NHẤT 100% 13 ĐIỂM AUDIT A01–A13: Drive-first index \u003c=95KB, Resume giữ nguồn phụ \u0026 metadata, Timeout/HTTP guard, Safe non-auto-reload updater, Toast sanitizer, Debounce 180ms, IndexedDB cap 5000, PDF.js isEvalSupported:false (CVE-2024-4367).",
-                      "🎯 BẢO TOÀN 100% SƯ PHẠM V10.3.4 + NỚI CHUẨN `Adv+P2`: 0% Lặp KW Vocab, Auto 2+ Adj WF Confuse (`PROHIBIT`), cấm `AHEAD`/Adv trong WF, cho phép `highly qualified / deeply rooted / newly appointed`."
+                      "☁️ BƯỚC 4 \u0026 BƯỚC 5 AUTO CLOUD SYNC: Tự đồng bộ nền lên Drive sau 4s ngừng gõ và ngay sau khi Chạy Lại AI từng khung / Master Fix (giữ trọn huy hiệu Model/Tier sang Mobile).",
+                      "🖼️ ĐỒNG BỘ 100% KHAY 6 ẢNH MANGA BƯỚC 6: Nạp/xóa ảnh trên PC hay Điện thoại đều đồng bộ qua Google Drive để xuất Word `.docx` trọn vẹn trên mọi thiết bị!",
+                      "🔎 ẢNH GỐC BÀN SO SÁNH OCR TRÊN MOBILE + NÚT `☁️ Sync 100%` + TỰ ĐỒNG BỘ KHI MỞ LẠI TAB."
                   ],
-    "buildId":  "20261226_025443",
-    "updatedAtVN":  "26/12/2026 02:54:43"
+    "buildId":  "20261226_031820",
+    "updatedAtVN":  "26/12/2026 03:18:20"
 }

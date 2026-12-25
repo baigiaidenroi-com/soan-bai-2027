@@ -8,7 +8,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "10.4.0",
+  VERSION: "10.5.0",
   DEFAULT_ROOT_FOLDER_ID: "1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
@@ -227,6 +227,9 @@ function handleClientRequest(payload) {
       case "clearSysLogs":              return handleClearSysLogs_();
       case "saveConfigVault":           return handleSaveConfigVault_(payload);
       case "loadConfigVault":           return handleLoadConfigVault_(payload);
+      case "saveStage6ImageToDrive":    return handleSaveStage6ImageToDrive_(payload);
+      case "loadStage6ImagesFromDrive": return handleLoadStage6ImagesFromDrive_(payload);
+      case "saveWorkspacePrefs":        return handleSaveWorkspacePrefs_(payload);
 
       // CHẾ ĐỘ 3 — SECTION GIẢI BÀI TẬP (PHASE 1: B1 NẠP FILE + B2 OCR CẮT MẺ + CỔNG SOÁT GẠCH CHÂN)
       case "solverListJobs":                return handleSolverListJobs_(payload);
@@ -821,6 +824,38 @@ function getGradeTraBaiSheetLinksMap_() {
   } catch (e) { return {}; }
 }
 
+function readWorkspacePrefsSafe_(driveFolderUrl) {
+  try {
+    var cache = CacheService.getScriptCache();
+    var cKey = "ELT_V105_WS_PREFS_" + (extractDriveId_(driveFolderUrl || "") || PropertiesService.getScriptProperties().getProperty(ELT_V2.PROP_ROOT_ID) || "DEF");
+    var cRaw = cache.get(cKey);
+    if (cRaw) return JSON.parse(cRaw);
+    var root = getRootFolder_(driveFolderUrl || "");
+    var sysF = getSubFolderIfExists_(root, "00_SYSTEM");
+    if (!sysF) return null;
+    var raw = readDriveTextByName_(sysF, "ELT_WORKSPACE_PREFS.json");
+    if (!raw || raw.trim().length < 2) return null;
+    var parsed = JSON.parse(raw);
+    try { cache.put(cKey, raw, 3600); } catch (eCp) {}
+    return parsed;
+  } catch (e) { return null; }
+}
+
+function handleSaveWorkspacePrefs_(payload) {
+  var sys = ensureSystemInfrastructure_(payload.driveFolderUrl || "");
+  var sysF = ensureSubFolder_(sys.root, "00_SYSTEM");
+  var prefs = (payload.prefs && typeof payload.prefs === "object") ? payload.prefs : {};
+  prefs.updatedAt = Date.now();
+  prefs.updatedAtVN = getVietnamTimeNowStr_();
+  var raw = JSON.stringify(prefs, null, 2);
+  upsertTextFile_(sysF, "ELT_WORKSPACE_PREFS.json", raw);
+  try {
+    var cKey = "ELT_V105_WS_PREFS_" + sys.root.getId();
+    CacheService.getScriptCache().put(cKey, raw, 3600);
+  } catch (eC) {}
+  return { status: "success", updatedAt: prefs.updatedAt, updatedAtVN: prefs.updatedAtVN };
+}
+
 function handleGetDashboardSnapshot_(payload) {
   if (payload && payload.driveFolderUrl) { try { getRootFolder_(payload.driveFolderUrl); } catch (eR) {} }
   var nowMs = Date.now();
@@ -831,6 +866,7 @@ function handleGetDashboardSnapshot_(payload) {
     serverNowMs: nowMs,
     jobsIndex: idx,
     gradeTraBaiSheets: getGradeTraBaiSheetLinksMap_(),
+    workspacePrefs: readWorkspacePrefsSafe_(payload && payload.driveFolderUrl ? payload.driveFolderUrl : ""),
     sysLogs: getSysLogs_()
   };
 }
@@ -2317,6 +2353,12 @@ function handleSaveOcrBatchCheckpoint_(payload) {
 
   var savedTxt = upsertTextFile_(ready0B, batchTxtName, batchTxt);
   var savedJson = upsertTextFile_(ready0B, batchJsonName, JSON.stringify(batchJsonObj, null, 2));
+  if (payload.pageThumbs && typeof payload.pageThumbs === "object" && Object.keys(payload.pageThumbs).length > 0) {
+    try {
+      var thumbsName = prefix + "01_OCR_THUMBS_B" + Utilities.formatString("%03d", batchIndex) + ".json";
+      upsertTextFile_(ready0B, thumbsName, JSON.stringify(payload.pageThumbs));
+    } catch (eThm) {}
+  }
 
   var finalSummary = null;
   var lock = LockService.getScriptLock();
@@ -2520,6 +2562,20 @@ function handleLoadOcrReviewJob_(payload) {
     });
   });
 
+  var pageThumbsMap = {};
+  try {
+    var itTh = f.ready0B.getFiles();
+    while (itTh.hasNext()) {
+      var tf = itTh.next();
+      if (tf.isTrashed && tf.isTrashed()) continue;
+      if (tf.getName().indexOf(prefix + "01_OCR_THUMBS_B") === 0 && /\.json$/i.test(tf.getName())) {
+        try {
+          var tObj = JSON.parse(tf.getBlob().getDataAsString("UTF-8") || "{}");
+          Object.keys(tObj).forEach(function(pk) { if (tObj[pk]) pageThumbsMap[pk] = tObj[pk]; });
+        } catch (eTp) {}
+      }
+    }
+  } catch (eThAll) {}
   return {
     status: "success",
     jobKey: f.unitKey,
@@ -2528,6 +2584,7 @@ function handleLoadOcrReviewJob_(payload) {
     ready0BUrl: f.ready0B.getUrl(),
     manifest: manifest,
     batches: batches,
+    pageThumbs: pageThumbsMap,
     stats: {
       totalBatches: batches.length,
       totalPages: totalPages,
@@ -2919,6 +2976,7 @@ function handleLoadJobCandidates_(payload) {
     isLocked: Boolean(lockedIds.master),
     isCurationFixed: hasFixed,
     curationFixedAt: Number(job.curationFixedAt || 0),
+    boxModelsMap: job.boxModelsMap || {},
     wordform: wf,
     vocab: voc,
     prep: prep,
@@ -2992,13 +3050,18 @@ function handleSaveFixedCurationLists_(payload) {
     var fPrep = upsertTextFile_(f.cand1A, prefix + "FIXED_PREP.txt", prep);
 
     job.fixedCurationFileIds = { wordform: fWf.id, vocab: fVoc.id, prep: fPrep.id };
+    if (payload.boxModelsMap && typeof payload.boxModelsMap === "object") {
+      job.boxModelsMap = Object.assign({}, job.boxModelsMap || {}, payload.boxModelsMap);
+    }
     job.curationFixedAt = nowMs;
     job.updatedAt = nowMs;
     idx[jobKey] = job;
     saveJobsIndex_(idx);
-    appendSysLog_("CURATION", jobKey, "💾 Đã CHỐT FIX 3 khung (WF/Vocab/Prep) lên Drive — sẵn sàng nạp Trạm Trả Bài!");
+    if (!payload.silentAutoSync) {
+      appendSysLog_("CURATION", jobKey, "💾 Đã CHỐT FIX 3 khung (WF/Vocab/Prep) lên Drive — sẵn sàng nạp Trạm Trả Bài!");
+    }
 
-    return { status: "success", jobKey: jobKey, curationFixedAt: nowMs };
+    return { status: "success", jobKey: jobKey, curationFixedAt: nowMs, savedAtVN: getVietnamTimeNowStr_(), boxModelsMap: job.boxModelsMap || {} };
   } finally {
     lock.releaseLock();
   }
@@ -7563,3 +7626,131 @@ function handleLoadConfigVault_(payload) {
   var parsed = JSON.parse(raw);
   return { status: "success", vault: parsed };
 }
+
+
+// =========================================================================================
+// V10.5.0 FULL 100% CLOUD SYNC — ĐỒNG BỘ KHAY 6 ẢNH MANGA BƯỚC 6 GIỮA PC & ĐIỆN THOẠI
+// =========================================================================================
+function handleSaveStage6ImageToDrive_(payload) {
+  var jobKey = String(payload.jobKey || "").trim();
+  if (!jobKey) return { status: "error", message: "Thiếu jobKey để đồng bộ ảnh Bước 6!" };
+  var idx = getJobsIndex_(false);
+  var job = idx[jobKey];
+  if (!job) return { status: "error", message: "Không tìm thấy Job: " + jobKey };
+
+  var f = getUnitFolders_(payload.driveFolderUrl || "", job.gradeCode, job.unitName);
+  var prefix = "[" + jobKey + "]_S6_IMG_";
+  var nowMs = Date.now();
+
+  if (payload.clearAll) {
+    var itAll = f.out2A.getFiles();
+    while (itAll.hasNext()) {
+      var flA = itAll.next();
+      if (flA.getName().indexOf(prefix) === 0) {
+        try { flA.setTrashed(true); } catch (eT) {}
+      }
+    }
+    var lockC = LockService.getScriptLock();
+    lockC.waitLock(12000);
+    try {
+      var idxC = getJobsIndex_(true);
+      if (idxC[jobKey]) {
+        idxC[jobKey].stage6ImageMeta = {};
+        idxC[jobKey].updatedAt = nowMs;
+        saveJobsIndex_(idxC);
+      }
+    } finally { lockC.releaseLock(); }
+    return { status: "success", jobKey: jobKey, clearedAll: true, savedAtVN: getVietnamTimeNowStr_() };
+  }
+
+  var slotKey = String(payload.slotKey || "").replace(/[^a-zA-Z0-9_-]/g, "").toLowerCase();
+  if (!slotKey) return { status: "error", message: "Thiếu slotKey ảnh!" };
+
+  var itOld = f.out2A.getFiles();
+  while (itOld.hasNext()) {
+    var flO = itOld.next();
+    if (flO.getName().indexOf(prefix + slotKey + ".") === 0) {
+      try { flO.setTrashed(true); } catch (eTo) {}
+    }
+  }
+
+  if (payload.deleteSlot) {
+    var lockD = LockService.getScriptLock();
+    lockD.waitLock(12000);
+    try {
+      var idxD = getJobsIndex_(true);
+      if (idxD[jobKey]) {
+        if (!idxD[jobKey].stage6ImageMeta) idxD[jobKey].stage6ImageMeta = {};
+        delete idxD[jobKey].stage6ImageMeta[slotKey];
+        idxD[jobKey].updatedAt = nowMs;
+        saveJobsIndex_(idxD);
+      }
+    } finally { lockD.releaseLock(); }
+    return { status: "success", jobKey: jobKey, slotKey: slotKey, deleted: true, savedAtVN: getVietnamTimeNowStr_() };
+  }
+
+  var dataUrl = String(payload.dataUrl || "").trim();
+  var mData = dataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,([\s\S]+)$/);
+  if (!mData) return { status: "error", message: "Dữ liệu ảnh base64 không hợp lệ!" };
+  var mime = mData[1];
+  var ext = /png/i.test(mime) ? "png" : (/webp/i.test(mime) ? "webp" : "jpg");
+  var fileName = prefix + slotKey + "." + ext;
+  var blob = Utilities.newBlob(Utilities.base64Decode(mData[2]), mime, fileName);
+  var created = f.out2A.createFile(blob);
+
+  var metaRec = {
+    fileId: created.getId(),
+    name: String(payload.name || (slotKey + "." + ext)).slice(0, 80),
+    mimeType: mime,
+    addedAt: Number(payload.addedAt || nowMs)
+  };
+  var lockS = LockService.getScriptLock();
+  lockS.waitLock(12000);
+  try {
+    var idxS = getJobsIndex_(true);
+    if (idxS[jobKey]) {
+      if (!idxS[jobKey].stage6ImageMeta) idxS[jobKey].stage6ImageMeta = {};
+      idxS[jobKey].stage6ImageMeta[slotKey] = metaRec;
+      idxS[jobKey].updatedAt = nowMs;
+      saveJobsIndex_(idxS);
+    }
+  } finally { lockS.releaseLock(); }
+
+  return { status: "success", jobKey: jobKey, slotKey: slotKey, fileId: created.getId(), savedAtVN: getVietnamTimeNowStr_() };
+}
+
+function handleLoadStage6ImagesFromDrive_(payload) {
+  var jobKey = String(payload.jobKey || "").trim();
+  if (!jobKey) return { status: "error", message: "Thiếu jobKey!" };
+  var idx = getJobsIndex_(false);
+  var job = idx[jobKey];
+  if (!job) return { status: "error", message: "Không tìm thấy Job: " + jobKey };
+
+  var f = getUnitFolders_(payload.driveFolderUrl || "", job.gradeCode, job.unitName, false);
+  if (!f.out2A) return { status: "success", jobKey: jobKey, images: {} };
+  var prefix = "[" + jobKey + "]_S6_IMG_";
+  var metaMap = (job.stage6ImageMeta && typeof job.stage6ImageMeta === "object") ? job.stage6ImageMeta : {};
+  var images = {};
+
+  var it = f.out2A.getFiles();
+  while (it.hasNext()) {
+    var fl = it.next();
+    if (fl.isTrashed && fl.isTrashed()) continue;
+    var nm = fl.getName();
+    if (nm.indexOf(prefix) !== 0) continue;
+    var slotKey = nm.slice(prefix.length).replace(/\.[^.]+$/, "").toLowerCase();
+    if (!slotKey) continue;
+    try {
+      var blob = fl.getBlob();
+      var mime = blob.getContentType() || (metaMap[slotKey] && metaMap[slotKey].mimeType) || "image/jpeg";
+      var b64 = Utilities.base64Encode(blob.getBytes());
+      images[slotKey] = {
+        dataUrl: "data:" + mime + ";base64," + b64,
+        name: (metaMap[slotKey] && metaMap[slotKey].name) || nm,
+        addedAt: (metaMap[slotKey] && metaMap[slotKey].addedAt) || fl.getLastUpdated().getTime()
+      };
+    } catch (eImg) {}
+  }
+  return { status: "success", jobKey: jobKey, images: images, count: Object.keys(images).length };
+}
+

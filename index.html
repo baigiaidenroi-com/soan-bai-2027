@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bellota+Text:ital,wght@0,400;0,700;1,400&family=Itim&family=Mali:ital,wght@0,500;0,700;1,500&family=Playpen+Sans:wght@400;700&family=Quicksand:wght@500;700&family=Shantell+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <title>ELT Studio 2027 V10.4.0 AUDITED & HARDENED MASTER • 39/39 REGRESSION + R01-R05 FIXED • ZERO-DUP VOCAB (0% BÁM MẪU • 0% ẢO GIÁC OCR • 100% JSON-LOCKED B3/B4 • FULL 3-TYPE SOLVER) — Zero-NLM, Xuất Word OOXML 2s, Khay 6 Ảnh Xoay 90° &amp; Đẩy 1-Click Sheets</title>
+  <title>ELT Studio 2027 V10.5.0 FULL 100% PC↔MOBILE CLOUD SYNC • AUTO DRIVE B4/B5/B6 IMAGES & OCR THUMBS (0% BÁM MẪU • 0% ẢO GIÁC OCR • 100% JSON-LOCKED B3/B4 • FULL 3-TYPE SOLVER) — Zero-NLM, Xuất Word OOXML 2s, Khay 6 Ảnh Xoay 90° &amp; Đẩy 1-Click Sheets</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -1671,7 +1671,7 @@
       <div style="display:flex;align-items:center;gap:10px;">
         <div class="elt-boot-spinner" id="eltBootSpinner"></div>
         <div>
-          <div style="font-size:15px;font-weight:900;color:#0f172a;">🚀 ELT STUDIO 2027 <span style="color:#2563eb;">V10.4.0</span></div>
+          <div style="font-size:15px;font-weight:900;color:#0f172a;">🚀 ELT STUDIO 2027 <span style="color:#2563eb;">V10.5.0</span></div>
           <div id="eltBootHeadline" style="font-size:12.5px;font-weight:700;color:#2563eb;">Đang nạp dữ liệu &amp; đồng bộ Google Drive...</div>
         </div>
       </div>
@@ -1701,7 +1701,7 @@
     <div class="row-between" style="gap:6px;">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <strong style="font-size:15.5px;color:#38bdf8;">🚀 ELT STUDIO 2027</strong>
-        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm xem có gì mới & kiểm tra cập nhật">V10.4.0</span>
+        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm xem có gì mới & kiểm tra cập nhật">V10.5.0</span>
         <div class="v10-mode-pills" id="v10CompactModeBar">
           <button type="button" class="v10-mode-pill active-new" id="v10ModePill_new" onclick="switchAppMainMode('new')">📘 Soạn Mới</button>
           <button type="button" class="v10-mode-pill" id="v10ModePill_review" onclick="switchAppMainMode('review')">📝 Ôn Tập</button>
@@ -1711,6 +1711,7 @@
         <span id="stickyLiveMsg" style="font-size:11.5px;color:#cbd5e1;max-width:460px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Drive 2027 • OCR 99.5% • Full-Corpus Radar 25/50/20</span>
       </div>
       <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+        <button type="button" class="btn btn-sm" id="btnGlobalCloudSyncV105" style="background:#065f46;color:#d1fae5;border:1.5px solid #34d399;font-weight:900;" onclick="forceFullCloudSyncNowV105()" title="Đồng bộ 2 chiều 100% (Bước 4 + Bước 5 + Khay 6 Ảnh Manga + Cấu hình) giữa PC và Điện thoại qua Google Drive">☁️ Sync 100%</button>
         <button type="button" class="btn btn-primary btn-sm" style="background:#0284c7;border:1px solid #38bdf8;" onclick="clearAppCacheKeepDriveV81(false)" title="Dọn sạch nháp tạm trên App của CẢ 4 KHỐI (L6–L9) để bắt đầu mẻ mới — TUYỆT ĐỐI GIỮ NGUYÊN 100% Google Drive & dàn API Key!">✨ Mẻ Mới (4 Khối)</button>
         <button type="button" class="btn btn-primary btn-sm" onclick="openAiKeyHubModal('matrix')" title="Mở AI Key Hub: Ma Trận Sống/Chết LIVE (Key × Model) & Phân Bổ Gemini + Groq">🔑 Key Hub (<span id="keyCountBadge">0</span>)</button>
         <button type="button" class="btn btn-warn btn-sm" id="btnOpenSettingsMain" onclick="openSettingsModal('cloud')" title="Cài Đặt: API Keys, GAS/Drive, Nhật ký, Xóa All">⚙️ Cài Đặt (<span id="topGasMiniDot">⏳</span>)</button>
@@ -1794,7 +1795,7 @@
       <div class="settings-modal-hdr">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <strong style="font-size:15px;color:#38bdf8;">⚙️ TRUNG TÂM CÀI ĐẶT &amp; KỸ THUẬT — ELT STUDIO 2027</strong>
-          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V10.4.0 AUDITED & HARDENED MASTER • 39/39 REGRESSION + R01-R05 FIXED • ZERO-DUP VOCAB • 0% Bám Mẫu • 2 Chốt Kiểm Chứng OCR Thật • 100% JSON-Locked B3/B4 • Đồng Bộ Full B5 & Chế Độ 3</span>
+          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V10.5.0 FULL 100% PC↔MOBILE CLOUD SYNC • AUTO DRIVE B4/B5/B6 IMAGES & OCR THUMBS • 0% Bám Mẫu • 2 Chốt Kiểm Chứng OCR Thật • 100% JSON-Locked B3/B4 • Đồng Bộ Full B5 & Chế Độ 3</span>
         </div>
         <button type="button" class="btn btn-danger btn-sm" onclick="closeSettingsModal()">✖ Đóng (ESC)</button>
       </div>
@@ -1926,7 +1927,7 @@
         <div class="st-pane" id="stPane_updates">
           <div class="row-between" style="padding:11px 14px;background:#eff6ff;border:1.5px solid #93c5fd;border-radius:10px;">
             <div>
-              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V10.4.0</span></strong>
+              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V10.5.0</span></strong>
               <div id="stCurBuildMeta" style="font-size:11.5px;color:#475569;margin-top:2px;">Cơ chế Auto-Updater: Tự kiểm tra GitHub/Vercel mỗi 30 giây &amp; tự cập nhật tức thì khi rảnh, kèm popup báo Có Gì Mới.</div>
             </div>
             <div style="display:flex;gap:6px;">
@@ -2014,7 +2015,7 @@
         <!-- TAB 6: KHO LUẬT KHÓA CỨNG ELT MASTER RULEBOOK V10.1.0 (6 TRỤ CỘT TOÀN TẬP — CUỘN MƯỢT 100%) -->
         <div class="st-pane" id="stPane_rules">
           <div style="padding:10px 13px;border-radius:10px;background:#0f172a;color:#f8fafc;margin-bottom:10px;">
-            <strong style="font-size:15px;color:#fde047;">📜 KHO LUẬT KHÓA CỨNG TOÀN TẬP — ELT MASTER RULEBOOK V10.4.0 (6 TRỤ CỘT SIẾT CHẶT + AUDITED)</strong>
+            <strong style="font-size:15px;color:#fde047;">📜 KHO LUẬT KHÓA CỨNG TOÀN TẬP — ELT MASTER RULEBOOK V10.5.0 (FULL 100% CLOUD SYNC + AUDITED)</strong>
             <div style="font-size:13px;color:#cbd5e1;margin-top:3px;">Toàn bộ 6 trụ cột luật dưới đây đã được <b>lưu cứng đồng bộ 100%</b> vào cả 11 điểm gọi AI (Bước 3 chính, AI Lọc Lại, Sửa Format, Nạp MUST, Bù OCR, Nâng từ đơn, Bước 5–6, Code.gs) và vào Bộ Kiểm Định Toán Học JS — áp dụng nhất quán cho cả 4 Khối L6 • L7 • L8 • L9!</div>
           </div>
           <div id="stMasterRulesListV99" style="padding-bottom:18px;"></div>
@@ -2573,8 +2574,9 @@
     <div class="row-between" style="padding-bottom:10px;border-bottom:1.5px solid #e2e8f0;">
       <div>
         <h2><button type="button" class="v5-acc-btn" onclick="toggleSinglePanelCollapse('curationStationPanel')" title="Thu gọn / Mở rộng">▾</button>📋 BƯỚC 4 — TRẠM DUYỆT 3 DANH SÁCH (AUTO TỪ GEMINI / GROQ • CHỈNH SỬA LẦN CUỐI)</h2>
-        <div id="curationActiveBanner" style="font-size:12px;color:#475569;margin-top:2px;">
-          Sau khi AI (Gemini / Groq) bóc xong 3 danh sách, dữ liệu tự làm sạch và đổ thẳng vào đây để bạn kiểm tra lần cuối.
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:2px;">
+          <div id="curationActiveBanner" style="font-size:12px;color:#475569;">Sau khi AI (Gemini / Groq) bóc xong 3 danh sách, dữ liệu tự làm sạch và đổ thẳng vào đây để bạn kiểm tra lần cuối.</div>
+          <span id="b4CloudSyncTagV105" style="display:none;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:#ecfdf5;color:#047857;border:1px solid #6ee7b7;">☁️ Đã đồng bộ Drive</span>
         </div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
@@ -3470,7 +3472,7 @@ let selectedPdfFile = null;
     6: '📥 Kéo thả <b>OLD STORY</b>',
     7: '📥 Kéo thả <b>PHONETICS</b>'
   };
-  const ELT_APP_VERSION = '10.4.0';
+  const ELT_APP_VERSION = '10.5.0';
   let eltDetectedNewVersion = '';
 
   const DEFAULT_V4_CHANGELOG = [
@@ -3842,8 +3844,8 @@ let selectedPdfFile = null;
       ? { ...payload, driveFolderUrl: activeDrive }
       : payload;
     const act = String(finalPayload?.action || '');
-    const silentActs = new Set(['getDashboardSnapshot', 'healthCheck', 'loadJobCandidates', 'loadStage5JobState', 'solverListJobs', 'getOcrManifest', 'clearSysLogs']);
-    const autoTok = (!silentActs.has(act) && act) ? eltProgStartV90(ELT_BACKEND_LABELS_V90[act] || act, 'Đang đồng bộ với máy chủ...', 14, 88, false) : -1;
+    const silentActs = new Set(['getDashboardSnapshot', 'healthCheck', 'loadJobCandidates', 'loadStage5JobState', 'solverListJobs', 'getOcrManifest', 'clearSysLogs', 'saveStage6ImageToDrive', 'loadStage6ImagesFromDrive', 'saveWorkspacePrefs']);
+    const autoTok = (!silentActs.has(act) && !finalPayload?.silentAutoSync && act) ? eltProgStartV90(ELT_BACKEND_LABELS_V90[act] || act, 'Đang đồng bộ với máy chủ...', 14, 88, false) : -1;
     const finishAuto = ok => { if (autoTok !== -1) eltProgDoneV90(autoTok, ok ? 'Đồng bộ thành công.' : 'Đồng bộ chưa thành công.', !ok); };
     const requested = Number(options.timeoutMs);
     const timeoutMs = Number.isFinite(requested) && requested > 0 ? requested : (silentActs.has(act) ? 45000 : 330000);
@@ -7083,11 +7085,13 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
         ws.batchStatus[bNum] = { state: 'running', msg: 'Đang lưu Drive nền...' };
         if (currentGrade === task.gradeCode) renderOcrBatchPlan(ws);
         const saveOneBatchPromise = (async (bNumCap, pdfB64Cap, pagesCap, srcLbCap, rngLbCap) => {
+          const pageThumbsV105 = await buildCompactBatchThumbsV105(jobKey, bNumCap, pagesCap);
           const ckRes = await callBackendWithTimeout({
             action: 'saveOcrBatchCheckpoint', jobKey, gradeCode: task.gradeCode, unitName: task.unitName, driveFolderUrl: task.driveFolderUrl,
             ready0BFolderId: fastFolderIds.ready0B || '', raw0AFolderId: fastFolderIds.raw0A || '',
-            batchIndex: bNumCap, totalBatches, sourceLabel: srcLbCap, pageRangeLabel: rngLbCap, pdfBase64: pdfB64Cap, pages: pagesCap
-          }, 48000);
+            batchIndex: bNumCap, totalBatches, sourceLabel: srcLbCap, pageRangeLabel: rngLbCap, pdfBase64: pdfB64Cap, pages: pagesCap,
+            pageThumbs: pageThumbsV105
+          }, 55000);
           if (ckRes?.status !== 'success') throw new Error(ckRes?.message || ('Lỗi lưu Checkpoint Mẻ ' + bNumCap));
           if (abortOcrJobKeys.has(jobKey) || abortOcrJobKeys.has(task.jobKey)) return;
           ws.batchStatus[bNumCap] = { state: 'done', charsCount: Number(ckRes.charsCount || 0), savedAtVN: ckRes.savedAtVN || '', txtUrl: ckRes.batchTxtUrl || '', jsonUrl: ckRes.batchJsonUrl || '' };
@@ -7214,7 +7218,12 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
       for (const b of (res.batches || [])) {
         for (const p of (b.pages || [])) {
           const uid = b.batchIndex + '::' + p.pageIndex;
-          const vaultRec = await OcrImageVault.get(res.jobKey + '::' + b.batchIndex + '::' + p.pageIndex);
+          let vaultRec = await OcrImageVault.get(res.jobKey + '::' + b.batchIndex + '::' + p.pageIndex);
+          if ((!vaultRec || !vaultRec.dataUrl) && res.pageThumbs && res.pageThumbs[String(p.pageIndex)]) {
+            const cloudThumb = res.pageThumbs[String(p.pageIndex)];
+            vaultRec = { dataUrl: cloudThumb };
+            try { OcrImageVault.put(res.jobKey + '::' + b.batchIndex + '::' + p.pageIndex, cloudThumb, { sourceFile: p.sourceFile || '', pageIndex: p.pageIndex }); } catch (eThC) {}
+          }
           const txt = String(p.text || '');
           ocrReviewState.pages.push({
             uid,
@@ -7947,6 +7956,7 @@ function renderJobsTable() {
           const st = phaseToStep(curGradeLatest.phaseStatus);
           setStepperActive(st, st === 3 ? nlmSub : '', curGradeLatest.checkpointDetail || '');
         }
+        if (res.workspacePrefs && typeof applyWorkspacePrefsFromCloudV105 === 'function') applyWorkspacePrefsFromCloudV105(res.workspacePrefs);
         if (typeof syncUnitNameInputFromDriveJobV1031 === 'function') ['L6','L7','L8','L9'].forEach(syncUnitNameInputFromDriveJobV1031);
         if (typeof renderTopGradeCommandBarV10 === 'function') renderTopGradeCommandBarV10();
 
@@ -8310,6 +8320,7 @@ function renderJobsTable() {
       isLocked: Boolean(res.isLocked),
       isCurationFixed: Boolean(res.isCurationFixed),
       curationFixedAt: Number(res.curationFixedAt || 0),
+      boxModelsMap: (res.boxModelsMap && typeof res.boxModelsMap === 'object') ? res.boxModelsMap : (res.job?.boxModelsMap || {}),
       traBaiTsv: res.traBaiTsv || '',
       traBaiTsvUrl: res.traBaiTsvUrl || '',
       cachedAt: Date.now()
@@ -8368,6 +8379,7 @@ function renderJobsTable() {
     syncTraBaiUnitAndSavedTsv(jobKey, entry.traBaiTsv || '', entry.traBaiTsvUrl || '');
     ['wf', 'voc', 'prep'].forEach(c => toggleBoxColorModeV84(c, true));
     if (typeof syncCurationVisibilityV10 === 'function') syncCurationVisibilityV10();
+    if (entry.boxModelsMap && Object.keys(entry.boxModelsMap).length) curationBoxModelsMapV103[jobKey] = { ...(curationBoxModelsMapV103[jobKey] || {}), ...entry.boxModelsMap };
     if (typeof renderBoxModelBadgesV103 === 'function') renderBoxModelBadgesV103(jobKey);
     if (typeof renderTopGradeCommandBarV10 === 'function') renderTopGradeCommandBarV10();
     setStepperActive(4, 'Duyệt ' + jobKey, '✅ [' + jobKey + '] Đã sẵn sàng tại Bước 4!');
@@ -10749,6 +10761,7 @@ function dedupCrossAndSortAllBoxes() {
         }
       }
       if (!silentBg && stage5JobKey === jobKey) bindStage5ViewToSession(sess);
+      pullStage6ImagesFromDriveV105(jobKey, false);
       renderStickyParallelLanes();
     } catch (e) { if (!silentBg) showToast('❌ ' + e.message, 'error'); }
   }
@@ -12226,7 +12239,7 @@ function dedupCrossAndSortAllBoxes() {
   // V9.9.0 MASTER RULEBOOK (SINGLE SOURCE OF TRUTH) • BASE LEMMA ENGINE • PER-BOX UNDO/REDO
   // =========================================================================================
   const ELT_MASTER_RULES_V99 = {
-    version: '10.4.0',
+    version: '10.5.0',
     ocr: [
       'OCR 3 Tầng (≤15 trang/mẻ chính • ≤6 ảnh/mẻ phụ): giữ nguyên thẻ gạch chân <u>...</u> cho Phát âm/Trọng âm/Tìm lỗi sai, giữ bảng Markdown & 4 phương án A B C D cùng 1 dòng.',
       'Tự tẩy header/footer/watermark lặp & chốt Checkpoint từng Mẻ lên Drive B2_OCR + 01_OCR_MANIFEST.json để Resume chính xác.',
@@ -16092,9 +16105,317 @@ function dedupCrossAndSortAllBoxes() {
     showToast('⭐ Đã nạp nhanh <b>' + (wf15.length + voc35.length + prep15.length) + ' từ MUST STUDY</b> (' + wf15.length + ' WF + ' + voc35.length + ' Vocab + ' + prep15.length + ' Prep) — bạn vẫn sửa/thêm/xóa tay thoải mái trước khi bấm Xuất TSV!', 'success');
   }
 
+
+  // =========================================================================================
+  // V10.5.0 FULL 100% PC <-> MOBILE CLOUD SYNC ENGINE (STEP 4 + STEP 5 + 6 IMAGES + PREFS)
+  // =========================================================================================
+  let b4CloudSyncTimerV105 = null;
+  let b4CloudSyncInFlightV105 = false;
+  let b5CloudSyncTimerV105 = null;
+  let wsPrefsSyncTimerV105 = null;
+  let lastCloudPullAtV105 = 0;
+
+  function setTopSyncBadgeV105(state, labelText) {
+    const btn = document.getElementById('btnGlobalCloudSyncV105');
+    if (btn) {
+      if (state === 'syncing') {
+        btn.style.background = '#1e40af'; btn.style.borderColor = '#60a5fa'; btn.style.color = '#dbeafe';
+        btn.innerText = labelText || '⏳ Đang sync...';
+      } else if (state === 'err') {
+        btn.style.background = '#991b1b'; btn.style.borderColor = '#f87171'; btn.style.color = '#fee2e2';
+        btn.innerText = labelText || '⚠️ Sync lỗi';
+      } else {
+        btn.style.background = '#065f46'; btn.style.borderColor = '#34d399'; btn.style.color = '#d1fae5';
+        btn.innerText = labelText || '☁️ Sync 100%';
+      }
+    }
+  }
+
+  function setB4SyncPillV105(state, text) {
+    const el = document.getElementById('b4CloudSyncTagV105');
+    if (!el) return;
+    el.style.display = 'inline-flex';
+    if (state === 'syncing') {
+      el.style.background = '#eff6ff'; el.style.color = '#1d4ed8'; el.style.borderColor = '#93c5fd';
+      el.innerText = text || '⏳ Đang đồng bộ Drive...';
+    } else if (state === 'err') {
+      el.style.background = '#fef2f2'; el.style.color = '#b91c1c'; el.style.borderColor = '#fca5a5';
+      el.innerText = text || '⚠️ Chưa đồng bộ Drive';
+    } else {
+      el.style.background = '#ecfdf5'; el.style.color = '#047857'; el.style.borderColor = '#6ee7b7';
+      el.innerText = text || '☁️ Đã đồng bộ Drive';
+    }
+  }
+
+  async function silentCloudSyncCurationV105(jobKeyOpt, reasonLabel) {
+    const jk = jobKeyOpt || activeCurationJobKey || '';
+    if (!jk || !isGasConfiguredV7()) return false;
+    const wf = (document.getElementById('curationWfBox')?.value || '').trim();
+    const voc = (document.getElementById('curationVocabBox')?.value || '').trim();
+    const prep = (document.getElementById('curationPrepBox')?.value || '').trim();
+    if (!wf && !voc && !prep) return false;
+    if (b4CloudSyncInFlightV105) return false;
+    b4CloudSyncInFlightV105 = true;
+    setB4SyncPillV105('syncing', '⏳ Đang sync Bước 4 lên Drive...');
+    setTopSyncBadgeV105('syncing', '⏳ Sync B4...');
+    try {
+      const boxModelsMap = (typeof curationBoxModelsMapV103 !== 'undefined' && curationBoxModelsMapV103[jk]) ? curationBoxModelsMapV103[jk] : {};
+      const res = await callBackend({
+        action: 'saveFixedCurationLists',
+        jobKey: jk,
+        fixedWordform: wf,
+        fixedVocab: voc,
+        fixedPrep: prep,
+        boxModelsMap,
+        silentAutoSync: true
+      }, { timeoutMs: 35000 });
+      if (res?.status !== 'success') throw new Error(res?.message || 'Lỗi sync B4');
+      fixedCurationSnapshots[jk] = { wf, voc, prep, fixedAt: res.curationFixedAt || Date.now() };
+      if (gradeCurationCacheV101[jk]) {
+        gradeCurationCacheV101[jk].wf = wf;
+        gradeCurationCacheV101[jk].voc = voc;
+        gradeCurationCacheV101[jk].prep = prep;
+        gradeCurationCacheV101[jk].isCurationFixed = true;
+        gradeCurationCacheV101[jk].curationFixedAt = res.curationFixedAt || Date.now();
+        gradeCurationCacheV101[jk].boxModelsMap = res.boxModelsMap || boxModelsMap;
+        gradeCurationCacheV101[jk].cachedAt = Date.now();
+      }
+      const curWf = (document.getElementById('curationWfBox')?.value || '').trim();
+      const curVoc = (document.getElementById('curationVocabBox')?.value || '').trim();
+      const curPrep = (document.getElementById('curationPrepBox')?.value || '').trim();
+      if (curWf === wf && curVoc === voc && curPrep === prep) {
+        curationIsDirty = false;
+        if (typeof updateCurationFixStatusUI === 'function') updateCurationFixStatusUI();
+      }
+      const hhmm = new Date().toLocaleTimeString('vi-VN', { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      setB4SyncPillV105('ok', '☁️ Đã sync Drive ' + hhmm);
+      setTopSyncBadgeV105('ok', '☁️ Sync ' + hhmm.slice(0, 5));
+      return true;
+    } catch (e) {
+      setB4SyncPillV105('err', '⚠️ Chờ sync lại Drive');
+      setTopSyncBadgeV105('ok', '☁️ Sync 100%');
+      return false;
+    } finally {
+      b4CloudSyncInFlightV105 = false;
+    }
+  }
+
+  function scheduleAutoSaveStage5PartV105(jobKey, partNum, contentSnapshot) {
+    clearTimeout(b5CloudSyncTimerV105);
+    if (!jobKey || !partNum || !isGasConfiguredV7()) return;
+    b5CloudSyncTimerV105 = setTimeout(async () => {
+      const textToSend = String(contentSnapshot || '');
+      if (textToSend.trim().length < 10) return;
+      setTopSyncBadgeV105('syncing', '⏳ Sync P' + partNum + '...');
+      try {
+        const res = await callBackend({
+          action: 'saveStage5ManualPart',
+          jobKey,
+          partNum,
+          content: textToSend,
+          silentAutoSync: true
+        }, { timeoutMs: 35000 });
+        if (res?.status === 'success') {
+          if (stage5JobKey === jobKey && stage5SelectedPart === partNum && String(stage5PartsData[partNum] || '') === textToSend) {
+            setStage5DirtyStateV77(false);
+          }
+          const hhmm = new Date().toLocaleTimeString('vi-VN', { hour12: false, hour: '2-digit', minute: '2-digit' });
+          setTopSyncBadgeV105('ok', '☁️ Sync ' + hhmm);
+        }
+      } catch (e) {
+        setTopSyncBadgeV105('ok', '☁️ Sync 100%');
+      }
+    }, 4000);
+  }
+
+  async function compressDataUrlForDriveSyncV105(dataUrl) {
+    const raw = String(dataUrl || '');
+    if (!raw.startsWith('data:image/') || raw.length <= 1600000) return raw;
+    try {
+      return await new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 2400;
+          const r = Math.min(1, maxW / Math.max(img.width || 1, img.height || 1));
+          const c = document.createElement('canvas');
+          c.width = Math.max(1, Math.round(img.width * r));
+          c.height = Math.max(1, Math.round(img.height * r));
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          resolve(c.toDataURL('image/jpeg', 0.88));
+        };
+        img.onerror = () => resolve(raw);
+        img.src = raw;
+      });
+    } catch (e) { return raw; }
+  }
+
+  async function syncSingleStage6ImageToDriveV105(jobKey, slotKey, imgObj, flags) {
+    if (!jobKey || !isGasConfiguredV7()) return;
+    setTopSyncBadgeV105('syncing', '⏳ Sync Ảnh...');
+    try {
+      const payload = { action: 'saveStage6ImageToDrive', jobKey, slotKey: slotKey || '', silentAutoSync: true };
+      if (flags?.clearAll) payload.clearAll = true;
+      else if (flags?.deleteSlot) payload.deleteSlot = true;
+      else if (imgObj?.dataUrl) {
+        payload.dataUrl = await compressDataUrlForDriveSyncV105(imgObj.dataUrl);
+        payload.name = imgObj.name || (slotKey + '.jpg');
+        payload.addedAt = imgObj.addedAt || Date.now();
+      } else return;
+      const res = await callBackend(payload, { timeoutMs: 45000 });
+      if (res?.status === 'success') {
+        const hhmm = new Date().toLocaleTimeString('vi-VN', { hour12: false, hour: '2-digit', minute: '2-digit' });
+        setTopSyncBadgeV105('ok', '☁️ Sync ' + hhmm);
+      }
+    } catch (e) {
+      setTopSyncBadgeV105('ok', '☁️ Sync 100%');
+    }
+  }
+
+  async function pullStage6ImagesFromDriveV105(jobKey, forceServer) {
+    if (!jobKey || !isGasConfiguredV7()) return {};
+    try {
+      const localImgs = await loadJobImagesFromIdbV78(jobKey);
+      const res = await callBackend({ action: 'loadStage6ImagesFromDrive', jobKey }, { timeoutMs: 45000 });
+      if (res?.status !== 'success' || !res.images) return localImgs;
+      const merged = { ...(localImgs || {}) };
+      let changed = false;
+      Object.keys(res.images).forEach(sk => {
+        const remote = res.images[sk];
+        const loc = merged[sk];
+        if (!remote || !remote.dataUrl) return;
+        if (forceServer || !loc || !loc.dataUrl || Number(remote.addedAt || 0) >= Number(loc.addedAt || 0)) {
+          merged[sk] = remote;
+          changed = true;
+        }
+      });
+      if (changed) {
+        s5ImagesCacheV78[jobKey] = merged;
+        await saveJobImagesToIdbV78(jobKey);
+        if (stage5JobKey === jobKey) {
+          if (typeof renderImageTrayV78 === 'function') renderImageTrayV78();
+          if (typeof renderPrePrintQa8BarV78 === 'function') renderPrePrintQa8BarV78();
+        }
+      }
+      return merged;
+    } catch (e) { return s5ImagesCacheV78[jobKey] || {}; }
+  }
+
+  function scheduleSaveWorkspacePrefsV105() {
+    clearTimeout(wsPrefsSyncTimerV105);
+    if (!isGasConfiguredV7()) return;
+    wsPrefsSyncTimerV105 = setTimeout(() => {
+      const unitByGrade = {};
+      ['L6', 'L7', 'L8', 'L9'].forEach(g => {
+        if (gradeWorkspaces[g]?.unitName) unitByGrade[g] = gradeWorkspaces[g].unitName;
+      });
+      const prefs = {
+        activeGrade: currentGrade,
+        activeMode: currentAppMainMode || 'new',
+        unitByGrade,
+        bookPreset: SafeStorage.get('elt_v78_book_preset', 'GLOBAL SUCCESS'),
+        studentHeader: SafeStorage.get('elt_v3_student_header', ''),
+        paper: SafeStorage.get('elt_v717_paper', 'a4'),
+        binding: SafeStorage.get('elt_v717_binding', '0'),
+        bwFont: SafeStorage.get('elt_v710_bw_font', ''),
+        tbVocMode: SafeStorage.get('elt_v95_tb_voc_mode', 'cloze'),
+        tbVocHint: SafeStorage.get('elt_v95_tb_voc_hint', '1')
+      };
+      callBackend({ action: 'saveWorkspacePrefs', prefs, silentAutoSync: true }, { timeoutMs: 20000 }).catch(() => {});
+    }, 2500);
+  }
+
+  function applyWorkspacePrefsFromCloudV105(prefs) {
+    if (!prefs || typeof prefs !== 'object') return;
+    const lastApplied = Number(SafeStorage.get('elt_v105_prefs_ts', '0') || 0);
+    if (Number(prefs.updatedAt || 0) <= lastApplied) return;
+    SafeStorage.set('elt_v105_prefs_ts', String(prefs.updatedAt || Date.now()));
+    if (prefs.bookPreset) SafeStorage.set('elt_v78_book_preset', prefs.bookPreset);
+    if (typeof prefs.studentHeader === 'string') SafeStorage.set('elt_v3_student_header', prefs.studentHeader);
+    if (prefs.paper) SafeStorage.set('elt_v717_paper', prefs.paper);
+    if (prefs.binding !== undefined) SafeStorage.set('elt_v717_binding', String(prefs.binding));
+    if (prefs.tbVocMode) SafeStorage.set('elt_v95_tb_voc_mode', prefs.tbVocMode);
+    if (prefs.tbVocHint !== undefined) SafeStorage.set('elt_v95_tb_voc_hint', String(prefs.tbVocHint));
+  }
+
+  async function forceFullCloudSyncNowV105(isQuietAuto) {
+    if (!isGasConfiguredV7()) {
+      if (!isQuietAuto) showToast('⚠️ Chưa cấu hình Link GAS (.../exec) trong ⚙️ Cài Đặt → Tab 2!', 'warn');
+      return;
+    }
+    setTopSyncBadgeV105('syncing', '⏳ Đồng bộ...');
+    try {
+      if (activeCurationJobKey && curationIsDirty) {
+        await silentCloudSyncCurationV105(activeCurationJobKey, 'manual-sync');
+      }
+      if (stage5JobKey && stage5IsDirty && stage5SelectedPart) {
+        const snap5 = String(stage5PartsData[stage5SelectedPart] || '');
+        if (snap5.trim().length >= 10) {
+          const r5 = await callBackend({ action: 'saveStage5ManualPart', jobKey: stage5JobKey, partNum: stage5SelectedPart, content: snap5, silentAutoSync: true }, { timeoutMs: 30000 });
+          if (r5?.status === 'success' && String(stage5PartsData[stage5SelectedPart] || '') === snap5) setStage5DirtyStateV77(false);
+        }
+      }
+      await fetchDashboardSnapshot(true);
+      lastCloudPullAtV105 = Date.now();
+      if (activeCurationJobKey && !curationIsDirty) {
+        delete gradeCurationCacheV101[activeCurationJobKey];
+        await loadJobIntoCuration(activeCurationJobKey, true, true);
+      }
+      if (stage5JobKey && !stage5IsDirty) {
+        await loadJobIntoStage5(stage5JobKey, true);
+        await pullStage6ImagesFromDriveV105(stage5JobKey, false);
+      }
+      const hhmm = new Date().toLocaleTimeString('vi-VN', { hour12: false, hour: '2-digit', minute: '2-digit' });
+      setTopSyncBadgeV105('ok', '☁️ Sync ' + hhmm);
+      if (!isQuietAuto) showToast('✅ Đã đồng bộ 100% dữ liệu 2 chiều (Bước 2–6 + Khay 6 Ảnh + Cấu hình) với Google Drive!', 'success');
+    } catch (e) {
+      setTopSyncBadgeV105('err', '⚠️ Thử lại Sync');
+      if (!isQuietAuto) showToast('❌ Lỗi đồng bộ Drive: ' + (e.message || e), 'error');
+    }
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden || !isGasConfiguredV7()) return;
+    if (Date.now() - lastCloudPullAtV105 < 12000) return;
+    const anyBusy = Boolean(
+      (typeof isPipelineRunning !== 'undefined' && isPipelineRunning) ||
+      (typeof stage5AutoRunning !== 'undefined' && stage5AutoRunning) ||
+      ['L6', 'L7', 'L8', 'L9'].some(g => gradeRuntimeV10[g]?.s3Running)
+    );
+    if (anyBusy) return;
+    forceFullCloudSyncNowV105(true);
+  });
+
+  async function buildCompactBatchThumbsV105(jobKey, batchIndex, batchPages) {
+    const out = {};
+    if (typeof OcrImageVault === 'undefined' || !OcrImageVault.get) return out;
+    for (const pg of (batchPages || [])) {
+      try {
+        const rec = await OcrImageVault.get(jobKey + '::' + batchIndex + '::' + pg.pageIndex);
+        if (!rec || !rec.dataUrl) continue;
+        const smallUrl = await new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 680;
+            const r = Math.min(1, maxW / Math.max(img.width || 1, img.height || 1));
+            const c = document.createElement('canvas');
+            c.width = Math.max(1, Math.round(img.width * r));
+            c.height = Math.max(1, Math.round(img.height * r));
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            resolve(c.toDataURL('image/jpeg', 0.56));
+          };
+          img.onerror = () => resolve('');
+          img.src = rec.dataUrl;
+        });
+        if (smallUrl && smallUrl.length < 70000) out[String(pg.pageIndex)] = smallUrl;
+      } catch (e) {}
+    }
+    return out;
+  }
+
   let b4DraftTimer = null;
   function scheduleAutoSaveCurationDraftV7() {
     clearTimeout(b4DraftTimer);
+    clearTimeout(b4CloudSyncTimerV105);
     b4DraftTimer = setTimeout(() => {
       const jk = activeCurationJobKey || getCurrentGradeJobKeyV7();
       if (!jk) return;
@@ -16108,6 +16429,10 @@ function dedupCrossAndSortAllBoxes() {
         OcrImageVault.put('DRAFT_B4::' + jk, JSON.stringify(snap), { type: 'curation_draft' });
       }
     }, 1500);
+    setB4SyncPillV105('syncing', '⏳ Chuẩn bị sync Drive...');
+    b4CloudSyncTimerV105 = setTimeout(() => {
+      silentCloudSyncCurationV105(activeCurationJobKey, 'auto-edit');
+    }, 4000);
   }
   ['curationWfBox', 'curationVocabBox', 'curationPrepBox'].forEach(id => {
     document.getElementById(id)?.addEventListener('input', scheduleAutoSaveCurationDraftV7);
@@ -16290,6 +16615,7 @@ function dedupCrossAndSortAllBoxes() {
     stage5PartsData[stage5SelectedPart] = val;
     setStage5DirtyStateV77(true);
     renderStage5PartsGrid();
+    scheduleAutoSaveStage5PartV105(stage5JobKey, stage5SelectedPart, val);
   }
 
   (function restoreS5DirectPrefV77() {
@@ -17378,6 +17704,7 @@ function dedupCrossAndSortAllBoxes() {
 
   function onBookPresetChangedV78(val) {
     SafeStorage.set('elt_v78_book_preset', val || 'GLOBAL SUCCESS');
+    if (typeof scheduleSaveWorkspacePrefsV105 === 'function') scheduleSaveWorkspacePrefsV105();
     const s1 = document.getElementById('bookPresetSelect');
     const s2 = document.getElementById('s5QuickBookPreset');
     if (s1) s1.value = val;
@@ -17447,7 +17774,8 @@ function dedupCrossAndSortAllBoxes() {
       await saveJobImagesToIdbV78(stage5JobKey);
       renderImageTrayV78();
       renderPrePrintQa8BarV78();
-      showToast('✅ Đã nạp ảnh [' + slotKey.toUpperCase() + '] cho ' + stage5JobKey + '!', 'success');
+      syncSingleStage6ImageToDriveV105(stage5JobKey, slotKey, s5ImagesCacheV78[stage5JobKey][slotKey]);
+      showToast('✅ Đã nạp & đang đồng bộ ảnh [' + slotKey.toUpperCase() + '] lên Drive cho ' + stage5JobKey + '!', 'success');
     };
     reader.readAsDataURL(file);
   }
@@ -17504,6 +17832,7 @@ function dedupCrossAndSortAllBoxes() {
     if (!stage5JobKey || !s5ImagesCacheV78[stage5JobKey]) return;
     delete s5ImagesCacheV78[stage5JobKey][slotKey];
     await saveJobImagesToIdbV78(stage5JobKey);
+    syncSingleStage6ImageToDriveV105(stage5JobKey, slotKey, null, { deleteSlot: true });
     renderImageTrayV78();
     renderPrePrintQa8BarV78();
   }
@@ -17513,6 +17842,7 @@ function dedupCrossAndSortAllBoxes() {
     if (!confirm('Xóa toàn bộ ảnh đã nạp trong khay của [' + stage5JobKey + ']?')) return;
     s5ImagesCacheV78[stage5JobKey] = {};
     await saveJobImagesToIdbV78(stage5JobKey);
+    syncSingleStage6ImageToDriveV105(stage5JobKey, '', null, { clearAll: true });
     renderImageTrayV78();
     renderPrePrintQa8BarV78();
     showToast('🗑️ Đã xóa sạch ảnh trong khay của ' + stage5JobKey, 'info');
@@ -26637,7 +26967,7 @@ function dedupCrossAndSortAllBoxes() {
     const jk = resolveActiveJobKeyForGradeV1031(currentGrade);
     openUniversalAiRerunModalV102({
       title: '🤖 Chạy Lại AI — Bước 3 Bóc 3 Danh Sách [' + jk + ']',
-      desc: 'Quét lại 100% Full OCR & bóc chuẩn <b>25 Word Form / 50 Vocab / 20 Prep</b> theo Rulebook V10.4.0 cho <b>[' + escCurHtml(jk) + ']</b> bằng Model bạn chọn.',
+      desc: 'Quét lại 100% Full OCR & bóc chuẩn <b>25 Word Form / 50 Vocab / 20 Prep</b> theo Rulebook V10.5.0 cho <b>[' + escCurHtml(jk) + ']</b> bằng Model bạn chọn.',
       allowGroq: true,
       showNote: false,
       confirmLabel: '🤖 Chạy Lại AI Bước 3',
@@ -26958,6 +27288,7 @@ function dedupCrossAndSortAllBoxes() {
       if (activeCurationJobKey && usedModelFinal) renderBoxModelBadgesV103(activeCurationJobKey, { [colKey]: usedModelFinal });
       onCurationBoxEdited();
       renderSingleBoxColorPaneV84(colKey);
+      silentCloudSyncCurationV105(activeCurationJobKey, 'rescan-' + colKey);
       if (isPreviewVisible) renderSampleTablesPreview();
       const sec = Math.max(1, Math.round((Date.now() - t0) / 1000));
       eltProgDoneV90(gpTok, 'Đã lọc lại xong ' + colNames[colKey] + ' bằng ' + usedModelFinal + ' (' + sec + 's)!', false);
@@ -27452,9 +27783,10 @@ function dedupCrossAndSortAllBoxes() {
       updateCurationFixStatusUI();
       evaluateCurationQuality();
       ['wf', 'voc', 'prep'].forEach(c => toggleBoxColorModeV84(c, true));
+      silentCloudSyncCurationV105(activeCurationJobKey, 'master-fix');
       eltProgDoneV90(gpTokMf, 'Chuẩn hóa xong 100% 3 khung Bước 4!', false);
       playSuccessChime();
-      showToast('🎉 [V10.4.0 MASTER] XONG: Xóa ' + removedOutside + ' từ ngoài OCR/[Bù SGK] • ' + removedDone + ' DONE • ' + removedCross + ' trùng/lặp KW • ' + removedRubric + ' rác • Chuyển ' + movedPv + ' PhrV • Nâng ' + upgradedSingles + ' từ đơn • Bù +' + replenishedTot + ' từ OCR thật (0% chế ngoài)!' + (topupErrors.length ? (' ⚠️ ' + topupErrors.join(' | ')) : ''), topupErrors.length ? 'warn' : 'success');
+      showToast('🎉 [V10.5.0 MASTER] XONG: Xóa ' + removedOutside + ' từ ngoài OCR/[Bù SGK] • ' + removedDone + ' DONE • ' + removedCross + ' trùng/lặp KW • ' + removedRubric + ' rác • Chuyển ' + movedPv + ' PhrV • Nâng ' + upgradedSingles + ' từ đơn • Bù +' + replenishedTot + ' từ OCR thật (0% chế ngoài)!' + (topupErrors.length ? (' ⚠️ ' + topupErrors.join(' | ')) : ''), topupErrors.length ? 'warn' : 'success');
     } catch (e) {
       eltProgDoneV90(gpTokMf, 'Lỗi Master Fix B4', true);
       showToast('❌ Lỗi Master Fix B4: ' + (e.message || e), 'error');

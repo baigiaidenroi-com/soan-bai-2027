@@ -1,12 +1,13 @@
 {
-    "version":  "10.3.2",
+    "version":  "10.3.3",
     "autoReloadWhenIdle":  true,
-    "note":  "V10.3.2 ZERO-SLICE \u003cu\u003e TAGS • ANTI-TENSE/PREFIX WF CONFUSE • EXACT 50/50 VOCAB: (1) Nối liền 100% thẻ gạch chân \u003cu\u003e...\u003c/u\u003e khi đọc OCR \u0026 bỏ qua dòng phát âm \u003cu\u003e — diệt tận gốc lỗi cắt đôi chữ (`LITY`, `TURE`, `cont ai NER`, `driv AT`); (2) Diệt 100% V-ed/V-ing chia thì (`ARRIVED | ARRIVING`) \u0026 cặp phủ định tiền tố (`NATURAL | UNNATURAL`) khỏi Dễ Nhầm WF; (3) Chặn `JOURNEY early` (trạng từ rời), `make MEANINGFUL` (V + Adj trần), `drive AT` (động từ di chuyển + AT); (4) Tự động bù đủ chính xác 50/50 cụm Vocab (17/17/16) khi bấm `🤖 Chạy Lại AI`!",
+    "note":  "V10.3.3 HOTFIX: (1) Xóa thẻ \u003cu\u003e mở thừa gây gạch dưới toàn trang \u0026 khóa thanh cuộn mượt 100% cho Tab 6 Kho Luật Khóa Cứng; (2) Hiện tên Model + Tier LIVE xuyên suốt lúc chạy Radar Bóc 3 List Bước 3 (thanh tiến độ, KPI, 3 thẻ, thông báo xong); (3) Bổ sung bù đủ chính xác 25/25 WF • 50/50 Vocab (17/17/16) • 20/20 Prep ngay từ lượt chạy Bước 3 chính; (4) Chặn tuyệt đối cụm Subject + V-ed/V2 (`pilot REMINDED`) \u0026 cụm kết thúc bằng trạng từ `-ly` (`project COMPLETELY`)!",
     "changelog":  [
-                      "✂️ ZERO-SLICE `\u003cu\u003e`: Nối liền 100% `abi\u003cu\u003elity\u003c/u\u003e ➔ ability`, `na\u003cu\u003eture\u003c/u\u003e ➔ nature`, `cont\u003cu\u003eai\u003c/u\u003ener ➔ container`, `driv\u003cu\u003ee\u003c/u\u003e ➔ drive` — diệt tận gốc `LITY`, `TURE`, `cont ai NER`, `driv AT`!",
-                      "🛡️ DIỆT `ARRIVED | ARRIVING` \u0026 `NATURAL | UNNATURAL` trong Dễ Nhầm WF: Chỉ nhận cặp `-ed/-ing` là TÍNH TỪ THẬT \u0026 cấm cặp phủ định tiền tố đơn giản.",
-                      "🚫 DIỆT `JOURNEY early`, `make MEANINGFUL`, `drive AT` và tự động bù đủ 50/50 cụm Vocab (17/17/16) khi bấm `🤖 Chạy Lại AI`!"
+                      "✨ HẾT SẠCH GẠCH DƯỚI TOÀN TRANG \u0026 CUỘN MƯỢT TAB 6 KHO LUẬT: Xóa thẻ `\u003cu\u003e` mở thừa + khóa `overflow-y:auto; min-height:0` cho Modal Cài Đặt.",
+                      "🧠 HIỂN THỊ TÊN MODEL + TIER LIVE TRONG BƯỚC 3: Hiện ngay Model đang thực thi ở Tầng 1A, 1B, 1B+, Tầng 2 \u0026 thông báo hoàn tất.",
+                      "🎯 BẢO ĐẢM ĐỦ 25/25 WF • 50/50 VOCAB (17/17/16) • 20/20 PREP NGAY TỪ BƯỚC 3 CHÍNH (hết tình trạng hụt 40/50 Vocab hay 20/25 WF).",
+                      "🛡️ DIỆT `pilot REMINDED` (Subject + V-ed/V2) \u0026 `project COMPLETELY` (trạng từ `-ly` cuối cụm)!"
                   ],
-    "buildId":  "20261226_011631",
-    "updatedAtVN":  "26/12/2026 01:16:31"
+    "buildId":  "20261226_013556",
+    "updatedAtVN":  "26/12/2026 01:35:56"
 }

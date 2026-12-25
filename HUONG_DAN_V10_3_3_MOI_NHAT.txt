@@ -1,0 +1,35 @@
+================================================================================
+ELT STUDIO 2027 — V10.3.3 FIX GẠCH DƯỚI & SCROLL • LIVE MODEL B3 • ĐỦ 25/50/20
+Cập nhật: 26/12/2026 01:28:37
+================================================================================
+
+1. VÁ TRIỆT ĐỂ 5 LỖI TRONG V10.3.3:
+--------------------------------------------------------------------------------
+[1] FIX 100% LỖI TOÀN BỘ CHỮ BỊ GẠCH DƯỚI & TAB 6 RULEBOOK KHÔNG CUỘN ĐƯỢC:
+    - Nguyên nhân: Chữ `<u>` chưa đóng trên tiêu đề Modal Cài đặt khiến trình duyệt
+      tự động gạch chân toàn trang và phá vỡ thanh cuộn `.settings-modal-body`!
+    - Đã xóa sạch `<u>` mở thừa + khóa chiều cao `height:90vh` & `min-height:0;
+      overflow-y:auto` cho `.settings-modal-body` ➔ Tab 6 Kho Luật cuộn lên/xuống
+      mượt 100% đủ cả 6 Trụ Cột!
+
+[2] HIỂN THỊ TÊN MODEL LIVE NGAY KHI BẤM CHẠY RADAR BÓC 3 LIST (BƯỚC 3):
+    - Hiện ngay huy hiệu `🧠 Model: Tier ... • model` ở thanh KPI Bước 3, thanh tiến độ
+      nổi trên cùng, 3 thẻ WF/Vocab/Prep đang chạy, và thông báo hoàn tất!
+
+[3] BẢO ĐẢM ĐỦ CHÍNH XÁC 25/25 WF • 50/50 VOCAB (17/17/16) • 20/20 PREP:
+    - Mở rộng quy trình bù thông minh (Pass A mở rộng OCR + Pass B AI Micro-Topup)
+      vào NGAY LƯỢT CHẠY BƯỚC 3 CHÍNH (không chỉ riêng nút Chạy Lại từng khung) ➔
+      chấm dứt tình trạng hụt còn 40/50 Vocab hay 20/25 WF!
+
+[4] DIỆT `pilot REMINDED` (Subject + V-ed/V2) & `project COMPLETELY` (trạng từ -ly cuối):
+    - Tường lửa `getVocabInvalidReasonV89` chặn 100% mọi cụm 2 từ kết thúc bằng
+      động từ quá khứ `-ed` / V2 bất quy tắc (`pilot REMINDED`, `teacher ASKED`...)
+      và mọi cụm kết thúc bằng trạng từ `-ly` (`project COMPLETELY`, `drive CAREFULLY`...).
+
+2. CẬP NHẬT NHANH TRONG 20 GIÂY:
+--------------------------------------------------------------------------------
+B1. Giải nén đè ELT_SOAN_BAI_2027_V10_3_3_MASTER.zip vào thư mục code
+    (xóa file HUONG_DAN_V10_3_2_MOI_NHAT.txt cũ cho gọn; không cần dán lại Code.gs).
+B2. Chạy: 1_CLICK_DAY_LEN_GITHUB.bat (đợi Vercel deploy ~25 giây).
+B3. Mở Web App -> Ctrl + Shift + R xác nhận V10.3.3 -> hết sạch gạch dưới,
+    Tab 6 cuộn mượt & Bước 3 hiện rõ tên Model + đủ 25/50/20!

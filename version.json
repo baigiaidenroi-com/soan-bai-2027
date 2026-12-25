@@ -1,13 +1,12 @@
 {
-    "version":  "10.3.0",
+    "version":  "10.3.1",
     "autoReloadWhenIdle":  true,
-    "note":  "V10.3.0 STRICT LINGUISTIC LOCK • SAME-POS WF CONFUSE • DEEP-DIVE PREP • BEST-FIRST S+ MODEL: (1) WF cấm chia thì V-ed/V-ing (arrived/arriving) \u0026 từ cổ C2 (arrivist), khóa cứng Dễ Nhầm CÙNG TỪ LOẠI \u003e= 2 từ (cấm CROSSING|CROSS, DISTANCE|DISTANT, PRODUCTIVE|PRODUCT); (2) Vocab chuyển 100% V0 (BUILDING a campfire -\u003e build a CAMPFIRE), diệt 100% mệnh đề/từ rỗng (children are EXPECTED, AIRPLANE is ready, car looks AMAZING, WILDLIFE can lead, FATHER goes, police REMIND, blue ONE, boat a LOT, re RIDING, TAYLOR enjoy, HOSPITAL nearby) \u0026 cấm đục lỗ từ rỗng LOT/ONE; (3) Prep chuẩn V0 (turning OFF -\u003e turn OFF, looking AFTER -\u003e look AFTER), 0% trùng far FROM vs BE far FROM, diệt ngắt sai tour IN, Deep-Dive Confusion trọn họ (BE MADE OF/FROM/IN/BY/UP OF/INTO, BE IMPORTANT TO/FOR, BE INTERESTED IN...) \u003e= 2 cụm rõ rệt; (4) Bước 3 chạy Model Xịn Nhất (Tier S+ -\u003e S -\u003e A+) ngay từ đầu + gắn huy hiệu Model+Tier trên từng khung Bước 4 + tự chặn lỗi Groq 413 TPM!",
+    "note":  "V10.3.1 HOTFIX: (1) Tự đồng bộ đúng tên Unit từ Drive (`UNIT 7`) vào cả 4 Khối khi mở App/chuyển Tab \u0026 tự bắt đúng `jobKey` thật (`L7_UNIT_7`/`L8_UNIT_7`/`L9_UNIT_7`) khi bấm `🤖 Chạy Lại AI` Bước 3 — diệt 100% lỗi `Chưa có dữ liệu OCR cho L8_UNIT_5 / L7_UNIT_5`; (2) Cô lập hoàn toàn Bản đồ phủ MUST \u0026 KPI Bước 3 theo từng Khối (0% dính từ L9 sang L7/L8); (3) Tôn trọng 100% Model Tier S+/S thầy chọn ở cả Tầng 1 \u0026 Tầng 2 (không tự hạ về flash-lite)!",
     "changelog":  [
-                      "🛡️ WORD FORM CHUẨN 100%: Cấm V-ed/V-ing chia thì (`arrived/arriving`) \u0026 từ C2 (`arrivist`), khóa cứng Dễ Nhầm CÙNG TỪ LOẠI \u003e= 2 từ.",
-                      "✨ VOCABULARY 0% MỆNH ĐỀ \u0026 TỪ RỖNG: Đưa V về V0 (`build a CAMPFIRE`), diệt `children are EXPECTED / AIRPLANE is ready / car looks AMAZING / blue ONE / boat a LOT / re RIDING / TAYLOR enjoy / HOSPITAL nearby` \u0026 cấm đục lỗ `LOT/ONE`.",
-                      "🔥 PREP V0 + 0% TRÙNG BE + DEEP-DIVE CONFUSION: `turning OFF ➔ turn OFF`, 0% trùng `far FROM` vs `BE far FROM`, diệt `tour IN`, mở full họ `BE MADE OF/FROM/IN/BY/UP OF/INTO` \u0026 \u003e= 2 cụm tách biệt 1 giây.",
-                      "👑 BEST-FIRST MODEL TỪ ĐẦU + HUY HIỆU TỪNG KHUNG + CHỐNG LỖI GROQ 413 TPM: Bước 3 ưu tiên Tier S+ ➔ S ➔ A+, hiện huy hiệu Model+Tier trên 3 khung Bước 4 \u0026 tự tránh lỗi Groq Request too large!"
+                      "🎯 TỰ ĐỒNG BỘ ĐÚNG UNIT DRIVE (`UNIT 7`): Diệt 100% lỗi báo thiếu OCR `[L8_UNIT_5] / [L7_UNIT_5]` khi bấm `🤖 Chạy Lại AI` ở Bước 3!",
+                      "🛡️ CÔ LẬP BẢN ĐỒ MUST \u0026 KPI BƯỚC 3 THEO TỪNG KHỐI: Chuyển L7/L8 không còn hiện dính từ MUST của L9.",
+                      "👑 TÔN TRỌNG 100% MODEL TIER S+/S THẦY CHỌN Ở CẢ TẦNG 1 \u0026 TẦNG 2 khi bấm `🤖 Chạy Lại AI`!"
                   ],
-    "buildId":  "20261226_004008",
-    "updatedAtVN":  "26/12/2026 00:40:08"
+    "buildId":  "20261226_005551",
+    "updatedAtVN":  "26/12/2026 00:55:51"
 }

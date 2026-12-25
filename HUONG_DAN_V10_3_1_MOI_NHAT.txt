@@ -1,0 +1,29 @@
+================================================================================
+ELT STUDIO 2027 — V10.3.1 HOTFIX: ĐỒNG BỘ ĐÚNG UNIT DRIVE • CÔ LẬP MUST B3
+Cập nhật: 26/12/2026 00:53:10
+================================================================================
+
+1. VÁ TRIỆT ĐỂ 3 LỖI PHÁT HIỆN TRÊN ẢNH V10.3.0:
+--------------------------------------------------------------------------------
+[1] FIX LỖI BÁO `Chưa có dữ liệu OCR cho [L8_UNIT_5] / [L7_UNIT_5]` KHI BẤM CHẠY LẠI B3:
+    - Sau khi F5, ô Unit từng Khối mặc định về `UNIT 5` trong khi bài thật trên Drive
+      là `L7_UNIT_7`, `L8_UNIT_7`, `L9_UNIT_7`.
+    - V10.3.1 tự động đồng bộ đúng tên Unit từ Drive (`UNIT 7`) vào cả 4 Khối ngay
+      khi mở App / chuyển Tab, và tự bắt đúng `jobKey` thật (`L7_UNIT_7`, `L8_UNIT_7`,
+      `L9_UNIT_7`) khi bấm `🤖 Chạy Lại AI` ở Bước 3!
+
+[2] FIX LỖI BẢN ĐỒ PHỦ MUST & KPI BƯỚC 3 CỦA L9 DÍNH SANG L7 / L8:
+    - Cô lập hoàn toàn `stage3RadarByGradeV1031[gradeCode]` theo từng Khối — chuyển
+      sang L7/L8 không bao giờ còn hiện dính các từ `access*, biodiversity*, coral*` của L9!
+
+[3] TÔN TRỌNG 100% MODEL THẦY CHỌN (`Tier S+ / Tier S`) Ở CẢ TẦNG 1 & TẦNG 2:
+    - Gỡ bỏ lệnh tự hạ model nặng về `flash-lite` ở Tầng 2 khi bấm `🤖 Chạy Lại AI`,
+      giữ đúng model thầy chọn (chỉ fallback nếu model đó bị 429/503).
+
+2. CẬP NHẬT NHANH TRONG 20 GIÂY:
+--------------------------------------------------------------------------------
+B1. Giải nén đè ELT_SOAN_BAI_2027_V10_3_1_MASTER.zip vào thư mục code
+    (xóa file HUONG_DAN_V10_3_0_MOI_NHAT.txt cũ cho gọn).
+B2. Chạy: 1_CLICK_DAY_LEN_GITHUB.bat (đợi Vercel deploy ~25 giây).
+B3. Mở Web App -> Ctrl + Shift + R xác nhận V10.3.1 -> bấm `🤖 Chạy Lại AI` Bước 3
+    sẽ tự nhận chuẩn `[L7_UNIT_7]` / `[L8_UNIT_7]` / `[L9_UNIT_7]`!

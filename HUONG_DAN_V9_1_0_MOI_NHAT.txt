@@ -1,0 +1,46 @@
+================================================================================
+ELT STUDIO 2027 — V9.1.0 CONFUSION MASTER (CẬP NHẬT NGÀY 25/12/2026 11:22:20)
+================================================================================
+
+1. CÓ GÌ MỚI TRONG V9.1.0?
+--------------------------------------------------------------------------------
+[1] HỆ THỐNG SĂN BẪY DỄ NHẦM MINIMAL-PAIR (8–13 TỪ A1–A2 • 1 NGUỒN -> 3 KÊNH):
+    - Bước 3–4 (ELT Studio):
+        * Cả 1️⃣ WORD FORM (chỉ Bẫy Tính Từ Thật: varied/various/variable,
+          economic/economical, historic/historical...) và 3️⃣ PREP & PHRASAL VERBS
+          (ask FOR/ABOUT/AFTER, wonder OF/AT/ABOUT, success OF/SUCCEED IN...)
+          đều có câu ví dụ đối chiếu 8–13 từ A1–A2 đủ S+V + [Dịch VN].
+        * Chia gói Tầng 2 siêu gọn (WF: 9/gói, Prep: 5/gói, Vocab: 9/gói) nhẹ RAM.
+        * Sửa trực tiếp ngay trên khung 🎨 Màu & gạt Ver 1/Ver 2 ngay trong 👁️ Bảng/Cây.
+    - Giấy In .DOCX (Bước 5–6):
+        * Mỏ neo 0% lộ nghĩa trên Cây ASCII Prep Bản Học Sinh:
+          ├── [⚡ BẪY: ASK ABOUT | ASK AFTER] (xóa sạch nghĩa VN & ví dụ trên cây).
+        * Phụ Lục 1-Trang "SĂN BẪY DỄ NHẦM" tự động chèn ngay sau Cây ASCII:
+          - Mục A (WF): FULL nghĩa phân biệt + câu ví dụ 8–13 từ.
+          - Mục B (Prep): Chừa ô chấm ........ để HS đọc ví dụ rồi mở Flashcard chép.
+        * Nút gạt 1-Click ngay cạnh ⚡ XUẤT WORD 2s:
+          - 🔒 Bẫy HS: Ver 1 (Ẩn Dịch VN — MẶC ĐỊNH)
+          - 🌐 Bẫy HS: Ver 2 (Hiện Dịch VN)
+          (Bản Giáo Viên luôn tự in FULL Ver 2).
+    - App Flashcard & Trả Bài TSV (TraBaiVOCAB_Bank):
+        * Tự động mở rộng Cột G ("Bẫy Dễ Nhầm & Ví Dụ") theo khuôn máy đọc được:
+          CUM_BAY :: Nghĩa gọn :: Câu ví dụ [Dịch VN] || ...
+        * Giữ nguyên 100% 6 cột A–F cũ (đẩy 1-Click lên Sheet tự thêm tiêu đề G1).
+
+[2] KHÓA TRÒN KHÍT 25 WF / 50 VOCAB / 20 PREP (100% OCR THẬT):
+    - Vá triệt để lỗi hụt (20/41/17) do cắt cứng bonus.slice(0,5) & lọc DONE sau.
+    - Bổ sung bộ săn toán học OCR cho cả WF & Prep (loại sẵn DONE + BanList).
+
+[3] GIỮ TRỌN TÍNH NĂNG V9.0.0:
+    - Thanh tiến độ siêu mỏng 28px dính đỉnh màn hình (0% che chữ trên PC & Mobile).
+    - Quy ước màu chuẩn MUST = Đen đậm / BỔ SUNG = Xanh đậm (0 nền vàng chói).
+    - Cấm 100% Tên riêng / Quốc tịch / Địa danh / Thương hiệu + giải thích thuật ngữ.
+
+2. CÁCH CẬP NHẬT NHANH TRONG 30 GIÂY:
+--------------------------------------------------------------------------------
+B1. Giải nén đè file ELT_SOAN_BAI_2027_V9_1_0_CONFUSION_MASTER.zip vào thư mục code.
+B2. Chạy: 1_CLICK_DAY_LEN_GITHUB.bat (đợi Vercel deploy ~25 giây).
+B3. Cập nhật Backend Apps Script (để đẩy tự động Cột G lên Google Sheet):
+    Mở Code_gs_V9_1_0_FULL.txt -> Ctrl+A, Ctrl+C -> dán đè vào Code.gs trên
+    Google Apps Script -> Lưu -> Triển khai -> Quản lý các bản triển khai -> Phiên bản mới.
+B4. Mở Web App trên Chrome -> nhấn Ctrl + Shift + R xác nhận góc trên trái hiện V9.1.0.

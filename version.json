@@ -1,13 +1,13 @@
 {
-    "version":  "9.0.0",
+    "version":  "9.1.0",
     "autoReloadWhenIdle":  true,
-    "note":  "V9.0.0 MASTER (50/50 OCR • LIVE % BAR • INLINE COLOR EDIT): (1) Thanh tiến độ siêu mỏng 28px dính đỉnh màn hình (0% che chữ, tự đẩy sticky-bar xuống 28px) hiển thị % thực + đồng hồ cho MỌI nút (OCR, B3, B4, B5-6, Word, ZIP, KeyHub, callBackend); (2) Thống nhất bảng màu MUST = ĐEN ĐẬM / BỔ SUNG = XANH ĐẬM (bỏ nền vàng chói) \u0026 cho phép SỬA TRỰC TIẾP ngay trên khung 🎨 Màu; (3) Đủ 50/50 Vocab 100% OCR thật + cứu 100% MUST + cấm 100% tên riêng/quốc tịch/thương hiệu + giải thích ngắn thuật ngữ chuyên biệt + WF đủ tính từ dễ nhầm \u0026 chỉ 1-2 ADV thông dụng + Prep tự hiện khung [⚠️ DỄ NHẦM: ...] IN ĐẬM IN HOA xuyên suốt đến Bước 5-6 \u0026 file Word .DOCX; (4) Dọn sạch 15 file hướng dẫn cũ, chỉ giữ duy nhất HUONG_DAN_V9_0_0_MOI_NHAT.txt!",
+    "note":  "V9.1.0 CONFUSION MASTER: (1) Sinh câu ví dụ đối chiếu Minimal-Pair 8–13 từ A1–A2 + [Dịch VN] cho từng Bẫy Dễ Nhầm ở cả Word Form \u0026 Prep (chia gói 9 WF / 5 Prep / 9 Vocab nhẹ RAM); (2) Vá tận gốc lỗi hụt 20/41/17 -\u003e chốt tròn khít 25/50/20 từ 100% OCR thật; (3) Xuất .DOCX có Mỏ neo 0% lộ nghĩa trên cây Prep HS + Phụ Lục 1-Trang SĂN BẪY DỄ NHẦM + Công tắc 1-Click Ver 1 (Ẩn Dịch VN - mặc định) / Ver 2 (Hiện Dịch VN); (4) Mở rộng Cột G (Bẫy Dễ Nhầm \u0026 Ví Dụ) cho TSV TraBaiVOCAB_Bank \u0026 đẩy 1-Click lên Sheet Khối mà không ảnh hưởng 6 cột A–F cũ!",
     "changelog":  [
-                      "📊 THANH TIẾN ĐỘ ĐỈNH MÀN HÌNH 28px (0% CHE CHỮ): Tự hiện % thực + đồng hồ cho MỌI tác vụ (OCR, B3, Master Fix, Sửa Format, TSV, 10 Parts, Word, ZIP, KeyHub).",
-                      "🎨 MÀU CHUẨN \u0026 SỬA TRỰC TIẾP TRÊN KHUNG MÀU: Bỏ nền vàng; MUST = Đen đậm, Bổ sung = Xanh đậm; bấm thẳng vào chữ trên khung 🎨 Màu để sửa \u0026 xóa nhanh tại chỗ.",
-                      "🔒 CHUẨN 50/50 OCR THẬT + 0% TÊN RIÊNG + GIẢI THÍCH \u0026 BẪY DỄ NHẦM: Cấm 100% tên riêng/quốc tịch (`Nepalese, Amazon, Niagara, UNESCO, Jeep...`), giải thích ngắn thuật ngữ chuyên biệt (`CINDER CONE`), WF đủ tính từ dễ nhầm \u0026 chỉ 1-2 ADV thông dụng, Prep hiện `[⚠️ DỄ NHẦM: ...]` IN ĐẬM IN HOA xuyên suốt B4 -\u003e B5-6 -\u003e Word `.DOCX`.",
-                      "🧹 GÓI ZIP SẠCH GỌN: Xóa toàn bộ 15 file hướng dẫn cũ, chỉ giữ duy nhất `HUONG_DAN_V9_0_0_MOI_NHAT.txt`."
+                      "⚡ CONFUSION MINIMAL-PAIR (8–13 TỪ A1–A2): Mỗi cặp dễ nhầm (WF \u0026 Prep) có câu ví dụ đối chiếu cực dễ hiểu, sửa trực tiếp trên khung Màu.",
+                      "📄 PHỤ LỤC 1-TRANG SĂN BẪY (.DOCX) + CÔNG TẮC VER 1 / VER 2: Mặc định Ver 1 (Ẩn Dịch VN) cho Bản HS + mỏ neo 0% lộ nghĩa trên cây Prep; 1-click đổi Ver 2 không cần chạy lại AI.",
+                      "🎯 CỘT G TSV CHO FLASHCARD \u0026 TRAP QUIZ: Tự động xuất \u0026 đẩy 1-Click Cột G lên Google Sheet Khối, giữ nguyên 100% 6 cột A–F cũ.",
+                      "🎯 CHỐT TRÒN KHÍT 25 / 50 / 20 (100% OCR THẬT): Sửa lỗi gộp Theme Vocab + bổ sung bộ săn toán học OCR cho WF \u0026 Prep."
                   ],
-    "buildId":  "20261225_104058",
-    "updatedAtVN":  "25/12/2026 10:40:58"
+    "buildId":  "20261225_112351",
+    "updatedAtVN":  "25/12/2026 11:23:51"
 }

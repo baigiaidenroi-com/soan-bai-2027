@@ -8,7 +8,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "9.0.0",
+  VERSION: "9.1.0",
   DEFAULT_ROOT_FOLDER_ID: "1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
@@ -3122,7 +3122,7 @@ function compactTraBaiSourceForAi_(raw, kind) {
     var t = line.trim();
     if (!t) return;
     if (/^(?:chủ đề|theme|a\.\s*preposition|b\.\s*phrasal|===)/i.test(t) && !/^\d+[.)]/.test(t)) return;
-    if (/^[-•*]?\s*(?:đồng nghĩa|trái nghĩa|ví dụ|syn|ant|ex|s|a)\s*:/i.test(t)) return;
+    if (/^[-•*]?\s*(?:đồng nghĩa|trái nghĩa|ví dụ|dễ\s*nhầm|confus(?:ing|ion|ed)?|syn|ant|ex|s|a)\s*:/i.test(t)) return;
     if (/^[-•*]?\s*phát sinh\s*:/i.test(t)) {
       if (kind === "wordform") kept.push("   " + t.replace(/^[-•*]\s*/, "- "));
       return;
@@ -3231,7 +3231,7 @@ function buildSingleCategoryTraBaiPrompt_(kind, unitNum, compactText, expectedCo
 }
 
 function handleGenerateTraBaiTsv_(payload) {
-  var HEADER = "Unit\tThể loại\tTừ gốc / Tiếng Việt\tĐáp án (Quy tắc điền)\tCâu hỏi Ngữ pháp - Nếu là vocab thì bỏ trống\tNghĩa VN";
+  var HEADER = "Unit\tThể loại\tTừ gốc / Tiếng Việt\tĐáp án (Quy tắc điền)\tCâu hỏi Ngữ pháp - Nếu là vocab thì bỏ trống\tNghĩa VN\tBẫy Dễ Nhầm & Ví Dụ";
   var jobKey = String(payload.jobKey || "").trim();
   var unitNum = String(payload.unitNumber || "").replace(/[^\d]/g, "");
   if (!unitNum && jobKey) {
@@ -3300,6 +3300,53 @@ function handleGenerateTraBaiTsv_(payload) {
     });
   });
 
+  var extractConfuseMapGs_ = function(rawBlock) {
+    var map = {};
+    var curKey = "";
+    String(rawBlock || "").replace(/\r\n/g, "\n").split("\n").forEach(function(ln) {
+      var t = ln.trim();
+      if (!t || /^===|^---|^(?:chủ đề|theme|a\.|b\.|nhóm)/i.test(t)) return;
+      if (/^[-•*]?\s*(?:dễ\s*nhầm|confus(?:ing|ion|ed)?)\s*:/i.test(t) && curKey) {
+        var body = t.replace(/^[-•*]?\s*(?:dễ\s*nhầm|confus(?:ing|ion|ed)?)\s*:\s*/i, "")
+          .replace(/^\[?\s*(?:⚠️|⚡)?\s*(?:DỄ\s*NHẦM|BẪY)\s*:\s*/i, "")
+          .replace(/\]\s*$/, "").trim();
+        if (body) {
+          var serialized = body.split(/\s*\|\s*/).map(function(seg) {
+            var sp = seg.trim().split(/\s*(?:→|->|=>)\s*/);
+            var h = (sp[0] || "").trim();
+            var ex = sp.slice(1).join(" → ").replace(/[\t\r\n]+/g, " ").trim();
+            var mh = h.match(/^([^(\n]+?)\s*\(([^)]+)\)\s*$/);
+            var term = mh ? mh[1].trim().toUpperCase() : h.toUpperCase();
+            var mean = mh ? mh[2].trim() : "";
+            return term + " :: " + mean + " :: " + ex;
+          }).filter(Boolean).join(" || ");
+          if (serialized) {
+            map[curKey] = serialized;
+            map[curKey.replace(/^be\s+/, "")] = serialized;
+          }
+        }
+        return;
+      }
+      if (/^[-•*]?\s*(?:phát sinh|đồng nghĩa|trái nghĩa|ví dụ|syn|ant|ex|s|a)\s*:/i.test(t) || /^\s+[-•]/.test(ln)) return;
+      var head = t.replace(/^\d+[.)]\s*/, "").split(/[—–|\/(]/)[0].replace(/\*/g, "").replace(/\[[^\]]+\]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
+      if (head && /[a-z]{2,}/.test(head)) curKey = head;
+    });
+    return map;
+  };
+  var wfConfMapGs = extractConfuseMapGs_(payload.selectedWordform || "");
+  var prepConfMapGs = extractConfuseMapGs_(payload.selectedPrep || "");
+  allRows.forEach(function(r) {
+    var colG = "";
+    if (r.type === "wordform") {
+      var rk = String(r.cols[2] || "").replace(/\*/g, "").trim().toLowerCase();
+      colG = wfConfMapGs[rk] || "";
+    } else if (r.type === "prep") {
+      var ans = String(r.cols[3] || "").replace(/\*/g, "").trim();
+      var fullP = String(r.cols[2] || "").replace(/\*/g, "").replace(/\.{2,}/g, ans).replace(/\s+/g, " ").trim().toLowerCase();
+      colG = prepConfMapGs[fullP] || prepConfMapGs[fullP.replace(/^be\s+/, "")] || "";
+    }
+    r.cols.push(colG);
+  });
   var dataLines = allRows.map(function(r) { return r.cols.join("\t"); });
   var tsvText = HEADER + (dataLines.length ? ("\n" + dataLines.join("\n")) : "");
   var dataOnlyTsv = dataLines.join("\n");
@@ -4999,7 +5046,7 @@ function normalizeDecodingBulletLine_(rawLine) {
 }
 function appendStyledParaDoc_(body, rawLine, fontSize, boldAll, colorHex, spaceBefore, fontFamily, opts) {
   opts = opts || {};
-  var clean = String(rawLine || "").replace(/<br\s*\/?>/gi, "\n").replace(/(\[\s*⚠️?\s*DỄ\s*NHẦM\s*:[^\]]+\])/gi, "**$1**");
+  var clean = String(rawLine || "").replace(/<br\s*\/?>/gi, "\n").replace(/(\[\s*(?:⚠️|⚡)?\s*(?:DỄ\s*NHẦM|BẪY)\s*:(?:\[[^\]]*\]|[^\]])+\])/gi, "**$1**");
   var boldRanges = [], underRanges = [], plain = "", re = /\*\*(.+?)\*\*|<u>([\s\S]+?)<\/u>/gi, lastIdx = 0, m;
   while ((m = re.exec(clean)) !== null) {
     plain += clean.slice(lastIdx, m.index);
@@ -5509,14 +5556,16 @@ function handlePushTraBaiTsvToGradeSheet_(payload) {
   curMap[gradeCode] = { url: sheetUrl, tabName: tabNameReq };
   PropertiesService.getScriptProperties().setProperty(ELT_V2.PROP_TRABAI_SHEETS, JSON.stringify(curMap));
 
-  var headerCols = ["Unit", "Thể loại", "Từ gốc / Tiếng Việt", "Đáp án (Quy tắc điền)", "Câu hỏi Ngữ pháp - Nếu là vocab thì bỏ trống", "Nghĩa VN"];
+  var headerCols7 = ["Unit", "Thể loại", "Từ gốc / Tiếng Việt", "Đáp án (Quy tắc điền)", "Câu hỏi Ngữ pháp - Nếu là vocab thì bỏ trống", "Nghĩa VN", "Bẫy Dễ Nhầm & Ví Dụ"];
   var dataRows = [];
+  var hasColG = false;
   rawTsv.split("\n").forEach(function(ln) {
     if (!ln.trim()) return;
     var cols = ln.split("\t").map(function(c) { return String(c || "").trim(); });
     if (/^unit$/i.test(cols[0]) && /thể\s*loại/i.test(cols[1] || "")) return;
-    while (cols.length < 6) cols.push("");
-    if (cols.length > 6) cols = cols.slice(0, 5).concat([cols.slice(5).join(" ")]);
+    if (cols.length >= 7 && cols[6]) hasColG = true;
+    while (cols.length < 7) cols.push("");
+    if (cols.length > 7) cols = cols.slice(0, 6).concat([cols.slice(6).join(" | ")]);
     if (!cols[2] && !cols[3]) return;
     if (!unitNumStr && /^\d+$/.test(cols[0])) unitNumStr = cols[0];
     dataRows.push(cols);
@@ -5532,15 +5581,22 @@ function handlePushTraBaiTsvToGradeSheet_(payload) {
     if (!sh) sh = ss.getSheetByName("TraBaiVOCAB_Bank") || ss.getSheetByName("VOCAB_BANK") || ss.getSheets()[0];
     if (!sh) return { status: "error", message: "Không tìm thấy trang tính (tab) trong Google Sheet!" };
 
+    var writeCols = hasColG ? 7 : 6;
     if (sh.getLastRow() === 0) {
-      sh.appendRow(headerCols);
-      sh.getRange(1, 1, 1, 6).setBackground("#0f172a").setFontColor("#ffffff").setFontWeight("bold");
+      sh.appendRow(headerCols7.slice(0, writeCols));
+      sh.getRange(1, 1, 1, writeCols).setBackground("#0f172a").setFontColor("#ffffff").setFontWeight("bold");
       sh.setFrozenRows(1);
+    } else if (hasColG) {
+      var curG1 = String(sh.getRange(1, 7).getValue() || "").trim();
+      if (!curG1) {
+        sh.getRange(1, 7).setValue(headerCols7[6]).setBackground("#0f172a").setFontColor("#ffffff").setFontWeight("bold");
+      }
     }
 
+    var finalWriteRows = dataRows.map(function(r) { return r.slice(0, writeCols); });
     var removedOldCount = 0;
     if (writeMode === "overwrite_unit" && unitNumStr && sh.getLastRow() >= 2) {
-      var existing = sh.getRange(2, 1, sh.getLastRow() - 1, 6).getValues();
+      var existing = sh.getRange(2, 1, sh.getLastRow() - 1, writeCols).getValues();
       var keptRows = [];
       existing.forEach(function(row) {
         var rUnit = String(row[0] || "").replace(/[^\d]/g, "");
@@ -5548,17 +5604,17 @@ function handlePushTraBaiTsvToGradeSheet_(payload) {
         else keptRows.push(row);
       });
       if (removedOldCount > 0) {
-        sh.getRange(2, 1, sh.getLastRow() - 1, 6).clearContent();
+        sh.getRange(2, 1, sh.getLastRow() - 1, writeCols).clearContent();
         if (keptRows.length > 0) {
-          sh.getRange(2, 1, keptRows.length, 6).setValues(keptRows);
+          sh.getRange(2, 1, keptRows.length, writeCols).setValues(keptRows);
         }
         var writeStart = 2 + keptRows.length;
-        sh.getRange(writeStart, 1, dataRows.length, 6).setValues(dataRows);
+        sh.getRange(writeStart, 1, finalWriteRows.length, writeCols).setValues(finalWriteRows);
       } else {
-        sh.getRange(sh.getLastRow() + 1, 1, dataRows.length, 6).setValues(dataRows);
+        sh.getRange(sh.getLastRow() + 1, 1, finalWriteRows.length, writeCols).setValues(finalWriteRows);
       }
     } else {
-      sh.getRange(sh.getLastRow() + 1, 1, dataRows.length, 6).setValues(dataRows);
+      sh.getRange(sh.getLastRow() + 1, 1, finalWriteRows.length, writeCols).setValues(finalWriteRows);
     }
 
     SpreadsheetApp.flush();

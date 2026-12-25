@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bellota+Text:ital,wght@0,400;0,700;1,400&family=Itim&family=Mali:ital,wght@0,500;0,700;1,500&family=Playpen+Sans:wght@400;700&family=Quicksand:wght@500;700&family=Shantell+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <title>ELT Studio 2027 V9.9.0 MASTER RULEBOOK LOCK • BASE LEMMA WF/VOCAB • UNDO CTRL+Z (0% BÁM MẪU • 0% ẢO GIÁC OCR • 100% JSON-LOCKED B3/B4 • FULL 3-TYPE SOLVER) — Zero-NLM, Xuất Word OOXML 2s, Khay 6 Ảnh Xoay 90° &amp; Đẩy 1-Click Sheets</title>
+  <title>ELT Studio 2027 V10.0.0 ULTRA-THIN MULTITASK COMMAND • ISOLATED 4-GRADE PROGRESS • ZERO L7 NOISE (0% BÁM MẪU • 0% ẢO GIÁC OCR • 100% JSON-LOCKED B3/B4 • FULL 3-TYPE SOLVER) — Zero-NLM, Xuất Word OOXML 2s, Khay 6 Ảnh Xoay 90° &amp; Đẩy 1-Click Sheets</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -1491,6 +1491,106 @@
     .v96-active-ribbon { font-size: 12.5px !important; padding: 4px 12px !important; }
     #curationActiveBanner, #stage5ActiveBanner, #tbBoxesSummaryTag { font-size: 14px !important; }
 
+
+    /* =========================================================================
+       V10.0.0 ULTRA-THIN COMMAND CENTER • 4-GRADE MULTITASK BAR • BRIGHT GROQ • RUNNING SPOTLIGHT
+       ========================================================================= */
+    .v7-thin-top { padding: 5px 10px 6px 10px !important; margin-bottom: 8px !important; }
+    .v10-mode-pills { display:inline-flex; align-items:center; gap:4px; background:#1e293b; padding:2px; border-radius:8px; border:1px solid #334155; }
+    .v10-mode-pill {
+      border:none; background:transparent; color:#cbd5e1; font-size:12px !important; font-weight:800;
+      padding:3px 9px !important; border-radius:6px; cursor:pointer; transition:all 0.14s; white-space:nowrap;
+    }
+    .v10-mode-pill:hover { color:#fff; background:rgba(255,255,255,0.08); }
+    .v10-mode-pill.active-new { background:#2563eb; color:#fff; box-shadow:0 1px 6px rgba(37,99,235,0.55); }
+    .v10-mode-pill.active-review { background:#059669; color:#fff; box-shadow:0 1px 6px rgba(5,150,105,0.55); }
+    .v10-mode-pill.active-solver { background:#ea580c; color:#fff; box-shadow:0 1px 6px rgba(234,88,12,0.55); }
+    #mainModeSwitcher { display:none !important; }
+    #gradeSelectorGrid, #activeGradeBanner, #step12Panel .stepper { display:none !important; }
+
+    /* Chip Key LIVE nổi rõ: Gemini xanh lá tròn • Groq xanh lá vuông chữ G trắng • Đang chạy nhấp nháy vàng rực! */
+    .tk-dot { width:13px !important; height:13px !important; font-size:8.5px !important; }
+    .tk-dot.ok { background:#22c55e !important; box-shadow:0 0 6px rgba(34,197,94,0.85) !important; }
+    .tk-dot.ok.groq { background:#22c55e !important; color:#ffffff !important; border-radius:3px !important; border:1.5px solid #bbf7d0 !important; box-shadow:0 0 7px rgba(34,197,94,0.9) !important; }
+    .tk-dot.busy, .tk-dot.busy.groq {
+      background:#facc15 !important; color:#0f172a !important; border-color:#ffffff !important;
+      box-shadow:0 0 11px rgba(250,204,21,1) !important; animation:pulseDotV10 0.72s infinite !important;
+    }
+    @keyframes pulseDotV10 { 0%,100% { transform:scale(1); opacity:1; } 50% { transform:scale(1.45); opacity:0.85; } }
+
+    /* THANH CHỈ HUY 4 KHỐI ĐỘC LẬP NEO CỐ ĐỊNH TRONG TOP BAR */
+    .v10-grade-cmd-bar {
+      display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:6px;
+      margin-top:5px; padding-top:5px; border-top:1px solid rgba(148,163,184,0.22);
+    }
+    .v10-gcard {
+      position:relative; overflow:hidden; text-align:left; cursor:pointer;
+      background:#1e293b; border:1.5px solid #334155; border-radius:8px;
+      padding:5px 8px 8px 8px; color:#e2e8f0; transition:all 0.16s ease;
+      display:flex; flex-direction:column; gap:3px;
+    }
+    .v10-gcard:hover { background:#26354d; border-color:#64748b; }
+    .v10-gcard.active {
+      background:#0f172a; border-width:2px; border-color:var(--gcol, #38bdf8);
+      box-shadow:0 0 0 2px rgba(56,189,248,0.25), 0 4px 12px rgba(0,0,0,0.35);
+    }
+    .v10-gcard.is-running { animation:v10CardPulse 1.6s infinite; }
+    @keyframes v10CardPulse {
+      0%,100% { box-shadow:0 0 0 1px var(--gcol, #facc15), 0 0 8px rgba(250,204,21,0.35); }
+      50% { box-shadow:0 0 0 2.5px #facc15, 0 0 16px rgba(250,204,21,0.65); }
+    }
+    .v10-gcard-top { display:flex; align-items:center; justify-content:space-between; gap:5px; }
+    .v10-gcard-title { font-size:12.5px; font-weight:900; display:flex; align-items:center; gap:5px; white-space:nowrap; }
+    .v10-gcard-unit { font-size:10.5px; font-weight:800; padding:1px 6px; border-radius:99px; background:rgba(255,255,255,0.1); color:#fde047; }
+    .v10-gcard-dots { display:inline-flex; align-items:center; gap:4px; }
+    .v10-mdot {
+      width:8px; height:8px; border-radius:99px; background:#475569; display:inline-block;
+      border:1px solid rgba(255,255,255,0.2);
+    }
+    .v10-mdot.done { background:#22c55e; box-shadow:0 0 4px rgba(34,197,94,0.8); }
+    .v10-mdot.run { background:#facc15; box-shadow:0 0 7px #facc15; animation:pulseDotV10 0.75s infinite; }
+    .v10-mdot.wait { background:#38bdf8; box-shadow:0 0 5px #38bdf8; }
+    .v10-gcard-status {
+      font-size:11.5px; font-weight:700; color:#cbd5e1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+      display:flex; align-items:center; justify-content:space-between; gap:4px;
+    }
+    .v10-gcard-status .v10-pct-pill {
+      font-family:Consolas,monospace; font-size:10.5px; font-weight:900;
+      padding:0 5px; border-radius:99px; background:#0284c7; color:#fff; flex:0 0 auto;
+    }
+    .v10-gcard-status .v10-pct-pill.done { background:#059669; }
+    .v10-gcard-rail {
+      position:absolute; left:0; right:0; bottom:0; height:3.5px; background:rgba(255,255,255,0.1);
+    }
+    .v10-gcard-fill {
+      height:100%; width:0%; background:linear-gradient(90deg, #38bdf8, #22c55e);
+      transition:width 0.3s ease;
+    }
+    .v10-gcard.is-running .v10-gcard-fill { background:linear-gradient(90deg, #facc15, #38bdf8, #22c55e); }
+
+    /* RUNNING-STEP FOCUS: CHỈ BƯỚC ĐANG CHẠY SÁNG ĐÈN RỰC RỠ! */
+    .v10-running-focus {
+      border-width:3px !important; border-color:#f59e0b !important;
+      box-shadow:0 0 0 4px rgba(245,158,11,0.22), 0 10px 28px rgba(15,23,42,0.14) !important;
+      opacity:1 !important; filter:none !important;
+    }
+    .v10-grade-prog-inline {
+      display:none; margin:8px 0; padding:9px 12px; border-radius:9px;
+      background:#0f172a; color:#f8fafc; border:2px solid #38bdf8;
+    }
+    .v10-grade-prog-inline.active { display:block; }
+    .v10-grade-prog-rail { height:7px; background:#1e293b; border-radius:99px; overflow:hidden; margin-top:6px; }
+    .v10-grade-prog-fill { height:100%; width:0%; background:linear-gradient(90deg,#facc15,#38bdf8,#22c55e); transition:width 0.3s ease; }
+
+    #curationWaitingBoxV10 {
+      display:none; margin-top:10px; padding:18px 20px; border-radius:11px;
+      border:2px dashed #60a5fa; background:linear-gradient(135deg,#f8fafc,#eff6ff);
+      text-align:center; color:#1e3a8a;
+    }
+    @media (max-width: 900px) {
+      .v10-grade-cmd-bar { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+    }
+
 </style></head>
 <body>
 <div id="eltGlobalProgressDock" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -1513,7 +1613,7 @@
       <div style="display:flex;align-items:center;gap:10px;">
         <div class="elt-boot-spinner" id="eltBootSpinner"></div>
         <div>
-          <div style="font-size:15px;font-weight:900;color:#0f172a;">🚀 ELT STUDIO 2027 <span style="color:#2563eb;">V9.9.0</span></div>
+          <div style="font-size:15px;font-weight:900;color:#0f172a;">🚀 ELT STUDIO 2027 <span style="color:#2563eb;">V10.0.0</span></div>
           <div id="eltBootHeadline" style="font-size:12.5px;font-weight:700;color:#2563eb;">Đang nạp dữ liệu &amp; đồng bộ Google Drive...</div>
         </div>
       </div>
@@ -1543,7 +1643,12 @@
     <div class="row-between" style="gap:6px;">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <strong style="font-size:15.5px;color:#38bdf8;">🚀 ELT STUDIO 2027</strong>
-        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm xem có gì mới & kiểm tra cập nhật">V9.9.0</span>
+        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm xem có gì mới & kiểm tra cập nhật">V10.0.0</span>
+        <div class="v10-mode-pills" id="v10CompactModeBar">
+          <button type="button" class="v10-mode-pill active-new" id="v10ModePill_new" onclick="switchAppMainMode('new')">📘 Soạn Mới</button>
+          <button type="button" class="v10-mode-pill" id="v10ModePill_review" onclick="switchAppMainMode('review')">📝 Ôn Tập</button>
+          <button type="button" class="v10-mode-pill" id="v10ModePill_solver" onclick="switchAppMainMode('solver')">🎯 Giải Đề</button>
+        </div>
         <span id="stickyActiveJobBadge" style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:800;">Sẵn sàng</span>
         <span id="stickyLiveMsg" style="font-size:11.5px;color:#cbd5e1;max-width:460px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Drive 2027 • OCR 99.5% • Full-Corpus Radar 25/50/20</span>
       </div>
@@ -1570,7 +1675,10 @@
       </div>
     </div>
 
-    <!-- HÀNG 3 TRONG CÙNG TOP BAR: BẢNG THEO DÕI CÁC BÀI (DUY NHẤT — KHÔNG LẶP — MỎNG GỌN) -->
+    <!-- HÀNG 3 V10.0.0: THANH CHỈ HUY ĐA NHIỆM 4 KHỐI (L6 | L7 | L8 | L9) — PROGRESS BAR RIÊNG TỪNG KHỐI -->
+    <div class="v10-grade-cmd-bar" id="v10GradeCommandBar"></div>
+
+    <!-- HÀNG 4 TRONG CÙNG TOP BAR: BẢNG THEO DÕI CÁC BÀI (THU GỌN MẶC ĐỊNH — BẤM ĐỂ XEM) -->
     <div class="v7-top-tracker-inner" id="step3TrackerPanel">
       <div class="row-between" style="padding:2px 2px 3px 2px;">
         <div style="display:flex;align-items:center;gap:7px;">
@@ -1628,7 +1736,7 @@
       <div class="settings-modal-hdr">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <strong style="font-size:15px;color:#38bdf8;">⚙️ TRUNG TÂM CÀI ĐẶT &amp; KỸ THUẬT — ELT STUDIO 2027</strong>
-          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V9.9.0 MASTER RULEBOOK LOCK • BASE LEMMA WF/VOCAB • UNDO CTRL+Z • 0% Bám Mẫu • 2 Chốt Kiểm Chứng OCR Thật • 100% JSON-Locked B3/B4 • Đồng Bộ Full B5 & Chế Độ 3</span>
+          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V10.0.0 ULTRA-THIN MULTITASK COMMAND • ISOLATED 4-GRADE PROGRESS • ZERO L7 NOISE • 0% Bám Mẫu • 2 Chốt Kiểm Chứng OCR Thật • 100% JSON-Locked B3/B4 • Đồng Bộ Full B5 & Chế Độ 3</span>
         </div>
         <button type="button" class="btn btn-danger btn-sm" onclick="closeSettingsModal()">✖ Đóng (ESC)</button>
       </div>
@@ -1759,7 +1867,7 @@
         <div class="st-pane" id="stPane_updates">
           <div class="row-between" style="padding:11px 14px;background:#eff6ff;border:1.5px solid #93c5fd;border-radius:10px;">
             <div>
-              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V9.9.0</span></strong>
+              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V10.0.0</span></strong>
               <div id="stCurBuildMeta" style="font-size:11.5px;color:#475569;margin-top:2px;">Cơ chế Auto-Updater: Tự kiểm tra GitHub/Vercel mỗi 30 giây &amp; tự cập nhật tức thì khi rảnh, kèm popup báo Có Gì Mới.</div>
             </div>
             <div style="display:flex;gap:6px;">
@@ -2311,7 +2419,21 @@
       <a id="s3DriveB3Link" href="#" target="_blank" style="display:none;text-decoration:none;" class="s3-kpi-pill">📂 Mở Drive B3_AI_LISTS</a>
     </div>
 
-    <div class="s3-cards-grid">
+        <div id="s3GradeProgInlineV10" class="v10-grade-prog-inline">
+      <div class="row-between" style="gap:8px;">
+        <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+          <span class="gp-dot"></span>
+          <strong id="s3GradeProgTitleV10" style="font-size:13.5px;color:#fde047;white-space:nowrap;">🤖 Bước 3</strong>
+          <span id="s3GradeProgDetailV10" style="font-size:13px;color:#e2e8f0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Đang chờ...</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex:0 0 auto;">
+          <span id="s3GradeProgPctV10" style="font-family:Consolas,monospace;font-weight:900;color:#4ade80;font-size:13.5px;">0%</span>
+          <span id="s3GradeProgTimeV10" style="font-family:Consolas,monospace;font-size:12px;color:#94a3b8;">⏱ 00:00</span>
+        </div>
+      </div>
+      <div class="v10-grade-prog-rail"><div id="s3GradeProgFillV10" class="v10-grade-prog-fill"></div></div>
+    </div>
+<div class="s3-cards-grid">
       <div class="s3-card" id="s3Card_wordform">
         <div class="row-between">
           <label style="margin:0;cursor:pointer;font-weight:900;color:#1e3a8a;"><input type="checkbox" id="chkDirectWf" checked> 1️⃣ WORD FORM (Đúng 25 gốc)</label>
@@ -2398,7 +2520,10 @@
     <!-- CẢNH BÁO TỪ MUST THIẾU / MẤT DẤU * -->
     <div id="mustAlertBox" style="display:none;margin-top:8px;padding:9px 12px;border-radius:8px;background:#fef2f2;border:1.5px solid #ef4444;color:#991b1b;font-size:12px;font-weight:700;"></div>
 
-    <!-- 3 CỘT DUYỆT & PASTE ĐÈ -->
+    <!-- V10.0.0 STEP 4 WAITING GATE: CHƯA XONG 100% BƯỚC 3 = ẨN 3 KHUNG, CHỈ HIỆN TRẠNG THÁI CHỜ CỦA ĐÚNG KHỐI NÀY -->
+    <div id="curationWaitingBoxV10"></div>
+
+    <!-- 3 CỘT DUYỆT & PASTE ĐÈ (LUÔN MẶC ĐỊNH DẠNG MÀU + EDIT TRỰC TIẾP KHI ĐÃ XONG 100%) -->
     <div class="grid-3" id="curationEditGrid" style="margin-top:10px;">
       <div class="curation-box" style="border-top:4px solid #2563eb;">
         <div class="row-between" style="margin-bottom:5px;">
@@ -3244,7 +3369,7 @@ let selectedPdfFile = null;
     6: '📥 Kéo thả <b>OLD STORY</b>',
     7: '📥 Kéo thả <b>PHONETICS</b>'
   };
-  const ELT_APP_VERSION = '9.9.0';
+  const ELT_APP_VERSION = '10.0.0';
   let eltDetectedNewVersion = '';
 
   const DEFAULT_V4_CHANGELOG = [
@@ -3510,11 +3635,23 @@ let selectedPdfFile = null;
   function eltProgPickLeaderV93() {
     let leader = null;
     eltProgStateV90.tasks.forEach(tk => {
+      if (tk.gradeCode && tk.gradeCode !== currentGrade) return;
       if (!leader || (tk.isExplicit && !leader.isExplicit) || (tk.isExplicit === leader.isExplicit && tk.tok > leader.tok)) {
         leader = tk;
       }
     });
     return leader;
+  }
+
+  function refreshProgressDockForCurrentGradeV10() {
+    const leader = eltProgPickLeaderV93();
+    const dock = document.getElementById('eltGlobalProgressDock');
+    if (leader) {
+      eltProgRenderV90(leader.title, leader.detail, leader.pct, leader.t0);
+    } else if (dock) {
+      dock.classList.remove('active');
+      document.body.classList.remove('gp-active');
+    }
   }
 
   function eltProgRenderV90(title, detail, pct, t0Override) {
@@ -3565,15 +3702,17 @@ let selectedPdfFile = null;
     const tok = ++eltProgStateV90.token;
     const p0 = Math.max(2, Number(startPct || 5));
     const cMax = Math.max(p0, Math.min(96, Number(creepMaxPct || 88)));
-    const rec = { tok, title: String(title || '⏳ Đang xử lý...'), detail: String(detail || ''), pct: p0, creepMax: cMax, t0: Date.now(), isExplicit: Boolean(isExplicit) };
+    const gTag = extractGradeFromTitleV10(title);
+    const rec = { tok, gradeCode: gTag, title: String(title || '⏳ Đang xử lý...'), detail: String(detail || ''), pct: p0, creepMax: cMax, t0: Date.now(), isExplicit: Boolean(isExplicit) };
     eltProgStateV90.tasks.set(tok, rec);
     eltProgStateV90.active = true;
     eltProgStateV90.explicitOwner = hasExplicit || Boolean(isExplicit);
     eltProgStateV90.t0 = rec.t0;
     const fillEl = document.getElementById('gpFill');
     if (fillEl) fillEl.style.background = 'linear-gradient(90deg, #38bdf8, #22c55e, #a855f7)';
-    const leader = eltProgPickLeaderV93() || rec;
-    eltProgRenderV90(leader.title, leader.detail, leader.pct, leader.t0);
+    const leader = eltProgPickLeaderV93();
+    if (leader) eltProgRenderV90(leader.title, leader.detail, leader.pct, leader.t0);
+    else refreshProgressDockForCurrentGradeV10();
     if (!eltProgStateV90.timerId) {
       eltProgStateV90.timerId = setInterval(eltProgTickV93, 800);
     }
@@ -3588,8 +3727,8 @@ let selectedPdfFile = null;
     if (typeof creepMaxPct === 'number') rec.creepMax = Math.max(rec.pct, Math.min(98, creepMaxPct));
     if (detail !== undefined && detail !== null) rec.detail = String(detail);
     if (title !== undefined && title !== null) rec.title = String(title);
-    const leader = eltProgPickLeaderV93() || rec;
-    eltProgRenderV90(leader.title, leader.detail, leader.pct, leader.t0);
+    const leader = eltProgPickLeaderV93();
+    if (leader) eltProgRenderV90(leader.title, leader.detail, leader.pct, leader.t0);
   }
 
   function eltProgDoneV90(tok, finalMsg, isErr) {
@@ -4297,6 +4436,7 @@ function countLoadedSlotsInWorkspace(ws) {
         '<span>' + statusTag + accTag + '</span></button>';
     }).join('');
     updateJobBanner();
+    if (typeof renderTopGradeCommandBarV10 === 'function') renderTopGradeCommandBarV10();
   }
 
   function syncLowerPanelsToGrade(gradeCode) {
@@ -4308,7 +4448,8 @@ function countLoadedSlotsInWorkspace(ws) {
     const jobsOfGrade = Object.values(cloudJobsIndex || {}).filter(j => j.gradeCode === gradeCode).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
     const targetJob = jobsOfGrade[0] || null;
     const c = targetJob?.completedCandidates || {};
-    const hasAnyCand = Boolean(targetJob && (c.wordform?.done || c.prep?.done || c.vocab?.done || targetJob.lockedFileIds?.master));
+    const rtSyncV10 = getGradeRuntimeV10(gradeCode);
+    const hasAnyCand = !rtSyncV10.s3Running && Boolean(targetJob && ((c.wordform?.done && c.vocab?.done && c.prep?.done) || targetJob.lockedFileIds?.master));
     if (hasAnyCand) {
       if (activeCurationJobKey !== targetJob.jobKey) loadJobIntoCuration(targetJob.jobKey, true);
     } else {
@@ -4341,7 +4482,12 @@ function countLoadedSlotsInWorkspace(ws) {
     SafeStorage.set('elt_v2_grade', c);
     loadWorkspaceToDom(c);
     renderGradeSelector();
+    renderTopGradeCommandBarV10();
+    renderStep3InlineProgressForGradeV10(c);
+    if (typeof renderStage3PanelForGradeV73 === 'function') renderStage3PanelForGradeV73(c);
     syncLowerPanelsToGrade(c);
+    refreshProgressDockForCurrentGradeV10();
+    syncCurationVisibilityV10();
     if (typeof syncProgressiveStepGatesUI === 'function') syncProgressiveStepGatesUI();
     if (typeof syncGradeTraBaiSheetBoxV78 === 'function') syncGradeTraBaiSheetBoxV78(c);
   }
@@ -6349,6 +6495,7 @@ async function preprocessBlobForVisionOcrV5(blob, softWatermarkLift) {
       ws.localMsg = 'Khởi tạo thư mục Drive, lưu 6 file phụ & kiểm tra Sổ cái Checkpoint...';
       renderStickyParallelLanes();
       renderGradeSelector();
+      if (typeof renderTopGradeCommandBarV10 === 'function') renderTopGradeCommandBarV10();
       const gpTokOcr = eltProgStartV90('✂️ OCR 3 Tầng [' + task.jobKey + ']', 'Khởi tạo thư mục Drive & ' + totalBatches + ' mẻ OCR...', 8, 18, true);
       if (fillEl && currentGrade === task.gradeCode) fillEl.style.width = '10%';
       pushAppLog('OCR', task.jobKey, '🚀 Bắt đầu OCR 3 Tầng V3 (' + task.mainFiles.length + ' file • ' + totalBatches + ' mẻ ≤ ' + task.chunkPages + ' tr/mẻ)');
@@ -7942,6 +8089,7 @@ function renderJobsTable() {
     try {
       const res = await callBackend({ action:'loadJobCandidates', jobKey });
       if (res?.status !== 'success') throw new Error(res?.message || 'Lỗi tải dữ liệu');
+      if (gCode && gCode !== currentGrade) return;
       activeCurationJobKey = jobKey;
       curationMustText = res.mustText || '';
       curationDoneVocabText = res.doneVocabText || '';
@@ -7998,6 +8146,9 @@ function renderJobsTable() {
           statusTag + ' • MUST: <b>' + mustArr.length + '</b> từ • DONE loại trừ: <b>' + parseDoneVocabKeySet().size + '</b> từ.';
       }
       syncTraBaiUnitAndSavedTsv(jobKey, res.traBaiTsv || '', res.traBaiTsvUrl || '');
+      ['wf', 'voc', 'prep'].forEach(c => toggleBoxColorModeV84(c, true));
+      syncCurationVisibilityV10();
+      renderTopGradeCommandBarV10();
       setStepperActive(4, 'Duyệt ' + jobKey, '✅ [' + jobKey + '] Đã hoàn thiện 3 danh sách (100% MUST* + Collocation) tại Bước 4!');
       if (!isAutoTriggered) document.getElementById('curationStationPanel')?.scrollIntoView({ behavior:'smooth', block:'start' });
     } catch (e) {
@@ -10935,6 +11086,10 @@ function dedupCrossAndSortAllBoxes() {
   // =========================================================================================
   let currentMainMode = 'new';
   function switchAppMainMode(mode) {
+    ['new', 'review', 'solver'].forEach(m => {
+      const pEl = document.getElementById('v10ModePill_' + m);
+      if (pEl) pEl.className = 'v10-mode-pill' + (m === mode ? (' active-' + m) : '');
+    });
     currentMainMode = (mode === 'review') ? 'review' : ((mode === 'solver') ? 'solver' : 'new');
     SafeStorage.set('elt_v4_mode', currentMainMode);
     const wNew = document.getElementById('modeNewLessonWrap');
@@ -11050,19 +11205,18 @@ function dedupCrossAndSortAllBoxes() {
   }
 
   function togglePauseStage3UI() {
-    stage3CtrlState.paused = !stage3CtrlState.paused;
-    const b = document.getElementById('btnPauseStage3');
-    if (b) {
-      b.innerText = stage3CtrlState.paused ? '▶ Tiếp Tục' : '⏸ Tạm Dừng';
-      b.className = 'btn btn-sm ' + (stage3CtrlState.paused ? 'btn-success' : 'btn-warn');
-    }
-    showToast(stage3CtrlState.paused ? '⏸ Đã tạm dừng Bước 3 (sẽ dừng sau lượt đang gọi).' : '▶ Đã tiếp tục Bước 3!', 'info');
+    const rt = getGradeRuntimeV10(currentGrade);
+    rt.s3Paused = !rt.s3Paused;
+    stage3CtrlState.paused = rt.s3Paused;
+    renderStep3InlineProgressForGradeV10(currentGrade);
+    showToast(rt.s3Paused ? ('⏸ Đã tạm dừng Bước 3 của Khối ' + currentGrade + '.') : ('▶ Đã tiếp tục Bước 3 của Khối ' + currentGrade + '!'), 'info');
   }
 
   function stopStage3UI() {
-    stage3CtrlState.paused = false;
-    if (stage3CtrlState.abortCtrl) { try { stage3CtrlState.abortCtrl.abort(); } catch (e) {} }
-    showToast('⏹ Đã gửi lệnh dừng Bước 3!', 'warn');
+    const rt = getGradeRuntimeV10(currentGrade);
+    rt.s3Paused = false;
+    if (rt.s3Abort) { try { rt.s3Abort.abort(); } catch (e) {} }
+    showToast('⏹ Đã gửi lệnh dừng Bước 3 riêng của Khối ' + currentGrade + '!', 'warn');
   }
 
   function setStage3CardStateV7(typ, state, badgeTxt, detailTxt) {
@@ -11090,6 +11244,309 @@ function dedupCrossAndSortAllBoxes() {
   // =========================================================================================
 
   // =========================================================================================
+
+  // =========================================================================================
+  // V10.0.0 ISOLATED 4-GRADE MULTITASK RUNTIME • LIVE KEY PULSING • VIETNAMESE OCR FIREWALL
+  // =========================================================================================
+  const gradeRuntimeV10 = {
+    L6: { s3Running: false, s3Paused: false, s3Abort: null, s3Pct: 0, s3Title: '', s3Detail: '', s3T0: 0, s3BtnTxt: '', s3Cards: {}, s3Radar: null },
+    L7: { s3Running: false, s3Paused: false, s3Abort: null, s3Pct: 0, s3Title: '', s3Detail: '', s3T0: 0, s3BtnTxt: '', s3Cards: {}, s3Radar: null },
+    L8: { s3Running: false, s3Paused: false, s3Abort: null, s3Pct: 0, s3Title: '', s3Detail: '', s3T0: 0, s3BtnTxt: '', s3Cards: {}, s3Radar: null },
+    L9: { s3Running: false, s3Paused: false, s3Abort: null, s3Pct: 0, s3Title: '', s3Detail: '', s3T0: 0, s3BtnTxt: '', s3Cards: {}, s3Radar: null }
+  };
+
+  function getGradeRuntimeV10(gCode) {
+    const g = String(gCode || currentGrade || 'L9').toUpperCase();
+    return gradeRuntimeV10[g] || gradeRuntimeV10.L9;
+  }
+
+  let keyBusyTokenSeqV10 = 0;
+  function markKeyBusyV10(keyIdx, jobKey, tag) {
+    if (typeof keyIdx !== 'number' || keyIdx < 0) return '';
+    const tid = 'V10K_' + (++keyBusyTokenSeqV10) + '_' + keyIdx;
+    activeRunningKeysMap[tid] = { keyIdx, jobKey: String(jobKey || getCurrentGradeJobKeyV7() || ''), partNum: String(tag || 'AI'), mode: 'ai' };
+    if (typeof renderTopLiveKeyStrip === 'function') renderTopLiveKeyStrip();
+      setTimeout(() => {
+        const untestedGroq = apiKeysState.map((k, i) => ({ k, i })).filter(x => (x.k.vendor === 'groq' || x.k.key.startsWith('gsk_')) && !x.k.groqCell).map(x => x.i);
+        if (untestedGroq.length && !khIsProbingMatrix) {
+          Promise.all(untestedGroq.map(i => v43BrowserProbeGroqKey(apiKeysState[i], i))).then(groqRows => {
+            applyMatrixProbeResultToState({ checkedAtVN: new Date().toLocaleString('vi-VN', { hour12: false }), rows: [], groqRows });
+          }).catch(() => {});
+        }
+        renderTopGradeCommandBarV10();
+        syncCurationVisibilityV10();
+      }, 1800);
+    return tid;
+  }
+
+  function unmarkKeyBusyV10(tid) {
+    if (!tid) return;
+    if (activeRunningKeysMap[tid]) {
+      delete activeRunningKeysMap[tid];
+      if (typeof renderTopLiveKeyStrip === 'function') renderTopLiveKeyStrip();
+    }
+  }
+
+  function extractGradeFromTitleV10(title) {
+    const m = String(title || '').match(/\[(L[6-9])_/i);
+    return m ? m[1].toUpperCase() : '';
+  }
+
+  function renderStep3InlineProgressForGradeV10(gCode) {
+    const box = document.getElementById('s3GradeProgInlineV10');
+    const rt = getGradeRuntimeV10(gCode);
+    const btn = document.getElementById('btnRunDirectAi1A');
+    const bP = document.getElementById('btnPauseStage3');
+    const bS = document.getElementById('btnStopStage3');
+    if (gCode !== currentGrade) return;
+    if (box) {
+      if (rt.s3Running) {
+        box.classList.add('active');
+        const tEl = document.getElementById('s3GradeProgTitleV10');
+        const dEl = document.getElementById('s3GradeProgDetailV10');
+        const pEl = document.getElementById('s3GradeProgPctV10');
+        const fEl = document.getElementById('s3GradeProgFillV10');
+        const tmEl = document.getElementById('s3GradeProgTimeV10');
+        const pct = Math.max(2, Math.min(100, Math.round(rt.s3Pct || 0)));
+        if (tEl) tEl.innerText = rt.s3Title || ('🤖 Bước 3 [' + gCode + ']');
+        if (dEl) dEl.innerText = rt.s3Detail || 'Đang xử lý...';
+        if (pEl) pEl.innerText = pct + '%';
+        if (fEl) fEl.style.width = pct + '%';
+        if (tmEl && rt.s3T0) {
+          const sec = Math.max(0, Math.floor((Date.now() - rt.s3T0) / 1000));
+          tmEl.innerText = '⏱ ' + String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+        }
+      } else {
+        box.classList.remove('active');
+      }
+    }
+    if (btn) {
+      btn.disabled = Boolean(rt.s3Running);
+      btn.innerText = rt.s3Running ? (rt.s3BtnTxt || '⏳ Đang chạy Bước 3...') : '⚡ CHẠY RADAR 100% & BÓC 3 LIST SONG SONG ➔ BƯỚC 4';
+    }
+    if (bP) {
+      bP.style.display = rt.s3Running ? 'inline-flex' : 'none';
+      bP.innerText = rt.s3Paused ? '▶ Tiếp Tục' : '⏸ Tạm Dừng';
+      bP.className = 'btn btn-sm ' + (rt.s3Paused ? 'btn-success' : 'btn-warn');
+    }
+    if (bS) bS.style.display = rt.s3Running ? 'inline-flex' : 'none';
+  }
+
+  function setStage3CardForGradeV10(gCode, typ, state, badgeTxt, detailTxt) {
+    const rt = getGradeRuntimeV10(gCode);
+    rt.s3Cards[typ] = { state: state || '', badge: badgeTxt || 'Chờ chạy', detail: detailTxt || '—' };
+    if (gradeWorkspaces[gCode]) {
+      if (!gradeWorkspaces[gCode].stage3Ui) gradeWorkspaces[gCode].stage3Ui = { radar: null, cards: {}, b3Url: '' };
+      gradeWorkspaces[gCode].stage3Ui.cards[typ] = rt.s3Cards[typ];
+    }
+    if (gCode === currentGrade) {
+      setStage3CardStateV7(typ, state, badgeTxt, detailTxt);
+    }
+  }
+
+  function updateStage3RuntimeProgV10(gCode, pct, detail, btnTxt) {
+    const rt = getGradeRuntimeV10(gCode);
+    if (typeof pct === 'number') rt.s3Pct = Math.max(rt.s3Pct, Math.min(99, pct));
+    if (detail !== undefined) rt.s3Detail = String(detail);
+    if (btnTxt !== undefined) rt.s3BtnTxt = String(btnTxt);
+    if (gCode === currentGrade) renderStep3InlineProgressForGradeV10(gCode);
+    renderTopGradeCommandBarV10();
+    if (gCode === currentGrade) syncCurationVisibilityV10();
+  }
+
+  function getGradeLiveStatusObjV10(gCode) {
+    const ws = gradeWorkspaces[gCode] || {};
+    const rt = getGradeRuntimeV10(gCode);
+    const jobsOfG = Object.values(cloudJobsIndex || {}).filter(j => j.gradeCode === gCode).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+    const job = jobsOfG[0] || null;
+    const uRaw = (job && job.unitName) ? job.unitName.replace(/_/g, ' ') : (ws.unitName || 'UNIT 7');
+    const c = (job && job.completedCandidates) || {};
+    const has3Lists = Boolean(c.wordform?.done && c.vocab?.done && c.prep?.done);
+    const hasLock1B = Boolean(job && (job.lockedFileIds?.master || phaseToStep(job.phaseStatus) >= 5));
+    const ocrDone = Boolean((job && (job.fullOcrFileId || phaseToStep(job.phaseStatus) >= 3)) || ws.localPhase === 'ocr_done');
+    const ocrRun = ws.localPhase === 'ocr_running';
+    const s5Sess = (typeof stage5Sessions !== 'undefined' && job && stage5Sessions[job.jobKey]) ? stage5Sessions[job.jobKey] : null;
+    const s5Run = Boolean(s5Sess && s5Sess.running);
+    let p2Done = 0;
+    const mp = (s5Sess && s5Sess.partsState) || (job && job.completedParts2A) || {};
+    for (let p = 1; p <= 10; p++) { if (mp[p] === 'done' || (mp[p] && mp[p].done)) p2Done++; }
+    const hasWord = Boolean((job && job.wordExports && job.wordExports.teacherDocxUrl) || (s5Sess && s5Sess.wordExports && s5Sess.wordExports.teacherDocxUrl));
+
+    const dots = [
+      ocrRun ? 'run' : (ocrDone ? 'done' : ((countLoadedSlotsInWorkspace(ws) > 0) ? 'wait' : '')),
+      rt.s3Running ? 'run' : ((has3Lists || hasLock1B) ? 'done' : (ocrDone ? 'wait' : '')),
+      hasLock1B ? 'done' : (has3Lists ? 'wait' : ''),
+      s5Run ? 'run' : (p2Done >= 10 ? 'done' : (hasLock1B ? 'wait' : '')),
+      hasWord ? 'done' : (p2Done >= 10 ? 'wait' : '')
+    ];
+
+    let isRunning = false, pct = 0, label = 'Trống (chưa nạp file)', pctText = '';
+    if (ocrRun) {
+      isRunning = true;
+      pct = Math.max(5, Math.min(99, Math.round(ws.localPct || 10)));
+      label = '🔥 B2 OCR: ' + (ws.localMsg || 'Đang quét...').slice(0, 34);
+      pctText = pct + '%';
+    } else if (ws.localPhase === 'queued') {
+      isRunning = true; pct = 5; label = '⏳ Đã xếp hàng OCR...'; pctText = 'Chờ';
+    } else if (rt.s3Running) {
+      isRunning = true;
+      pct = Math.max(4, Math.min(99, Math.round(rt.s3Pct || 5)));
+      const sec = rt.s3T0 ? Math.max(0, Math.floor((Date.now() - rt.s3T0) / 1000)) : 0;
+      const tStr = String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+      label = '🔥 B3: ' + (rt.s3Detail || 'AI đang bóc 3 List...').slice(0, 32);
+      pctText = pct + '% • ' + tStr;
+    } else if (s5Run) {
+      isRunning = true;
+      pct = Math.max(10, Math.round((p2Done / 10) * 100));
+      label = '⚡ B5: Đang chạy 10 Parts (' + p2Done + '/10)';
+      pctText = p2Done + '/10';
+    } else if (hasWord) {
+      pct = 100; label = '✅ Xong 100% • Đã xuất Word'; pctText = '100%';
+    } else if (p2Done >= 10) {
+      pct = 92; label = '📄 Xong 10/10 Parts ➔ Xuất Word'; pctText = 'B6';
+    } else if (hasLock1B) {
+      pct = 70; label = '⚡ Đã khóa B4 ➔ Chạy 10 Parts (' + p2Done + '/10)'; pctText = 'B5';
+    } else if (has3Lists) {
+      pct = 55; label = '👉 Xong B3 ➔ Chờ duyệt Bước 4'; pctText = 'B4';
+    } else if (ocrDone) {
+      pct = 32; label = '👉 Xong OCR ➔ Chạy Bước 3'; pctText = 'B3';
+    } else if (countLoadedSlotsInWorkspace(ws) > 0) {
+      pct = 12; label = '📂 Đã nạp ' + countLoadedSlotsInWorkspace(ws) + '/7 file ➔ Chạy OCR'; pctText = 'B1';
+    }
+
+    return { gCode, uRaw, job, isRunning, pct, pctText, label, dots, ocrDone, has3Lists, hasLock1B, s5Run, p2Done, hasWord };
+  }
+
+  function renderTopGradeCommandBarV10() {
+    const bar = document.getElementById('v10GradeCommandBar');
+    if (!bar) return;
+    bar.innerHTML = ['L6', 'L7', 'L8', 'L9'].map(gCode => {
+      const g = GRADE_CONFIGS[gCode];
+      const st = getGradeLiveStatusObjV10(gCode);
+      const isAct = (gCode === currentGrade);
+      const dotTips = ['B1-2 OCR', 'B3 AI 3 List', 'B4 Duyệt & Khóa', 'B5 10 Parts', 'B6 Xuất Word'];
+      const dotsHtml = st.dots.map((d, i) => '<span class="v10-mdot ' + d + '" title="' + dotTips[i] + '"></span>').join('');
+      return '<button type="button" class="v10-gcard' + (isAct ? ' active' : '') + (st.isRunning ? ' is-running' : '') + '" style="--gcol:' + g.color + ';" onclick="selectGrade(\'' + gCode + '\')">' +
+        '<div class="v10-gcard-top">' +
+          '<span class="v10-gcard-title" style="color:' + (isAct ? '#ffffff' : '#cbd5e1') + ';"><span style="width:9px;height:9px;border-radius:99px;background:' + g.color + ';display:inline-block;"></span>LỚP ' + gCode.slice(1) + ' <span class="v10-gcard-unit">' + escCurHtml(st.uRaw) + '</span></span>' +
+          '<span class="v10-gcard-dots">' + dotsHtml + '</span>' +
+        '</div>' +
+        '<div class="v10-gcard-status">' +
+          '<span style="overflow:hidden;text-overflow:ellipsis;">' + escCurHtml(st.label) + '</span>' +
+          (st.pctText ? ('<span class="v10-pct-pill' + (st.pct >= 100 ? ' done' : '') + '">' + escCurHtml(st.pctText) + '</span>') : '') +
+        '</div>' +
+        '<div class="v10-gcard-rail"><div class="v10-gcard-fill" style="width:' + st.pct + '%;' + (st.pct >= 100 ? 'background:#22c55e;' : '') + '"></div></div>' +
+      '</button>';
+    }).join('');
+  }
+
+  function syncCurationVisibilityV10() {
+    const gCode = currentGrade;
+    const rt = getGradeRuntimeV10(gCode);
+    const gridEl = document.getElementById('curationEditGrid');
+    const waitEl = document.getElementById('curationWaitingBoxV10');
+    const scEl = document.getElementById('qualityScorecard');
+    const tbEl = document.getElementById('traBaiStationBox');
+    if (!gridEl || !waitEl) return;
+
+    const wfV = (document.getElementById('curationWfBox')?.value || '').trim();
+    const vocV = (document.getElementById('curationVocabBox')?.value || '').trim();
+    const prepV = (document.getElementById('curationPrepBox')?.value || '').trim();
+    const activeMatchesGrade = Boolean(activeCurationJobKey && activeCurationJobKey.startsWith(gCode + '_'));
+    const hasCompleteData = activeMatchesGrade && (wfV.length > 40 || vocV.length > 40 || prepV.length > 40);
+
+    if (rt.s3Running) {
+      gridEl.style.display = 'none';
+      if (scEl) scEl.style.display = 'none';
+      if (tbEl) tbEl.style.display = 'none';
+      const pct = Math.max(4, Math.min(99, Math.round(rt.s3Pct || 5)));
+      const sec = rt.s3T0 ? Math.max(0, Math.floor((Date.now() - rt.s3T0) / 1000)) : 0;
+      const tStr = String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+      waitEl.style.display = 'block';
+      waitEl.innerHTML =
+        '<div style="font-size:16px;font-weight:900;color:#1d4ed8;">⏳ KHỐI ' + gCode + ' ĐANG CHẠY BƯỚC 3 (' + pct + '% • ⏱ ' + tStr + ')</div>' +
+        '<div style="font-size:14px;color:#334155;margin-top:6px;">' + escCurHtml(rt.s3Detail || 'AI đang phân tích & kiểm định 3 danh sách...') + '</div>' +
+        '<div style="max-width:520px;margin:10px auto 6px;height:8px;background:#dbeafe;border-radius:99px;overflow:hidden;"><div style="height:100%;width:' + pct + '%;background:linear-gradient(90deg,#f59e0b,#2563eb,#10b981);transition:width 0.3s;"></div></div>' +
+        '<div style="font-size:12.5px;color:#64748b;">🔒 3 khung từ vựng Bước 4 tự động ẩn cho đến khi Bước 3 của <b>' + gCode + '</b> hoàn tất 100% — khi thấy hiện ra là chắc chắn đã xong đủ sạch!</div>';
+      return;
+    }
+
+    if (!hasCompleteData) {
+      gridEl.style.display = 'none';
+      if (scEl) scEl.style.display = 'none';
+      if (tbEl) tbEl.style.display = 'none';
+      waitEl.style.display = 'block';
+      waitEl.innerHTML =
+        '<div style="font-size:15.5px;font-weight:900;color:#475569;">⚪ KHỐI ' + gCode + ' CHƯA HOÀN TẤT BƯỚC 3 (KHÔNG HIỆN DỮ LIỆU KHỐI KHÁC)</div>' +
+        '<div style="font-size:13.5px;color:#64748b;margin-top:5px;">Hãy chạy xong Bước 1–2 (OCR) và Bước 3 (AI Bóc 3 List) cho <b>Khối ' + gCode + '</b> — hoàn tất 100% hệ thống sẽ tự mở Dạng Màu tại đây.</div>';
+      return;
+    }
+
+    waitEl.style.display = 'none';
+    gridEl.style.display = '';
+    if (scEl) scEl.style.display = '';
+    if (tbEl) tbEl.style.display = '';
+    ['wf', 'voc', 'prep'].forEach(c => {
+      if (curationColorModeStateV84[c] !== false) toggleBoxColorModeV84(c, true);
+    });
+  }
+
+  const VIET_DIACRITIC_CHAR_RE_V10 = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđÀÁẠẢÃÂẦẤẬẨẪĂẰẮẶẲẴÈÉẸẺẼÊỀẾỆỂỄÌÍỊỈĨÒÓỌỎÕÔỒỐỘỔỖƠỜỚỢỞỠÙÚỤỦŨƯỪỨỰỬỮỲÝỴỶỸĐ]/;
+  const VIET_ASCII_FRAGMENT_BAN_V10 = new Set([
+    'ng','nh','th','ch','tr','ph','kh','gh','gi','qu','khong','nhau','tinh','xung','quanh','lang','thi','nguoi','cung',
+    'nhung','trong','duoc','nhieu','thanh','phong','canh','duong','giao','thong','nghe','nhan','truyen','tranh','hinh',
+    'anh','nghia','tieng','viet','tu','vung','ngu','phap','phat','am','bai','tap','cau','hoi','dap','an','chu','de',
+    'loai','dong','danh','trang','gioi','cum','nghien','cuu','giong','khac','biet','su','viec','cach','dung','vi','du',
+    'luu','y','chu','y','phan','tich','so','sanh','doi','chieu','mau','sac','vat','dung','hang','ngay','hien','nay',
+    'nhien','thoi','gian','dia','diem','phuong','tien','bien','bao','luat','le','toan','nguy','hiem','moi',
+    'truong','thuc','rung','nui','dao','song','ho','pho','nong','thon','gia','dinh',
+    'ban','be','hoc','sinh','vien','cha','me','ong','ba','chi','em','con','cai','nha','cua',
+    'mua','xuan','ha','thu','dem','sang','trua','chieu','toi','nam','thang','tuan','gio','phut','giay'
+  ]);
+
+  function stripVietnameseForEnglishHarvestV10(rawLine) {
+    return String(rawLine || '')
+      .replace(/[^\s,.;:!?()\[\]—–|\/]*[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđÀÁẠẢÃÂẦẤẬẨẪĂẰẮẶẲẴÈÉẸẺẼÊỀẾỆỂỄÌÍỊỈĨÒÓỌỎÕÔỒỐỘỔỖƠỜỚỢỞỠÙÚỤỦŨƯỪỨỰỬỮỲÝỴỶỸĐ][^\s,.;:!?()\[\]—–|\/]*/g, ' | ');
+  }
+
+  function isVietnameseOrBrokenFragmentV10(phraseRaw) {
+    const s = String(phraseRaw || '').replace(/\*/g, '').replace(/\s+/g, ' ').trim();
+    if (!s) return true;
+    if (VIET_DIACRITIC_CHAR_RE_V10.test(s)) return true;
+    const toks = s.toLowerCase().split(/[\s-]+/).filter(Boolean);
+    if (!toks.length) return true;
+    for (let i = 0; i < toks.length; i++) {
+      const tk = toks[i];
+      if (tk.length >= 2 && !/[aeiouy]/.test(tk)) return true;
+      if (VIET_ASCII_FRAGMENT_BAN_V10.has(tk)) return true;
+    }
+    return false;
+  }
+
+  const VOCAB_VERB_LEAD_FOR_BARE_ADJ_V10 = new Set([
+    'avoid','eat','drink','buy','sell','make','take','keep','stay','feel','look','become','get','seem','sound','taste','smell',
+    'wear','use','find','choose','prefer','love','like','hate','enjoy','prevent','reduce','increase','cause','create','build',
+    'protect','save','waste','recycle','cook','serve','order','bring','carry','hold','catch','watch','hear','see','read','write'
+  ]);
+  const VOCAB_BARE_ADJ_TAIL_BAN_V10 = new Set([
+    'soft','hard','hot','cold','warm','cool','sweet','sour','fresh','clean','dirty','fast','slow','loud','quiet','bright','dark',
+    'heavy','light','cheap','expensive','big','small','tall','short','long','wide','narrow','deep','shallow','thick','thin','wet',
+    'dry','rich','poor','safe','dangerous','healthy','unhealthy','local','global','modern','ancient','famous','popular','common',
+    'rare','wild','natural','artificial','physical','mental','social','cultural','traditional','national','international','new','old',
+    'good','bad','nice','fine','great','beautiful','wonderful','interesting','exciting','boring','important','special','simple','main'
+  ]);
+
+  setInterval(() => {
+    const anyRunning = ['L6', 'L7', 'L8', 'L9'].some(g => gradeRuntimeV10[g].s3Running || (gradeWorkspaces[g] && gradeWorkspaces[g].localPhase === 'ocr_running'));
+    if (anyRunning) {
+      renderTopGradeCommandBarV10();
+      if (gradeRuntimeV10[currentGrade].s3Running) {
+        renderStep3InlineProgressForGradeV10(currentGrade);
+        syncCurationVisibilityV10();
+      }
+    }
+  }, 1000);
+
   // V9.9.0 MASTER RULEBOOK (SINGLE SOURCE OF TRUTH) • BASE LEMMA ENGINE • PER-BOX UNDO/REDO
   // =========================================================================================
   const ELT_MASTER_RULES_V99 = {
@@ -11845,6 +12302,7 @@ function dedupCrossAndSortAllBoxes() {
   }
 
   const WF_NON_MORPH_BAN_V7 = new Set([
+    'handlebar','handlebars','lane','passenger','pavement','pedestrian','plane','roof','seatbelt','helmet','vehicle','traffic','sign','jam','rule','rules','station','ticket','bridge','bus','train','boat','ship','truck','subway','metro','footpath','sidewalk','zebra','crossing','intersection','roundabout','motorway','highway','tunnel','ferry','helicopter','scooter','motorbike','motorcycle','tricycle','carriage','cart','wheel','tyre','tire','horn','mirror','brake','pedal','seat','belt','light','lamp','pole','post','fence','wall','gate','floor','ceiling','stairs','lift','elevator','corner','block','square','avenue','alley','accident','crowd','cycle','drive','mean',
     'monk','gap','dye','bicycle','bike','coral','peak','paradise','destination','ecosystem','biodiversity','feature','crazy','annual','landscape','scenery','wonder','heritage','landmark','island','valley','cave','forest','river','ocean','mountain','beach','reef','coast','cliff','waterfall','volcano','desert','glacier','canyon','flora','fauna','wildlife','habitat','species','climate','tourist','tourism','guide','trip','journey','site','park','view','rock','sand','lake','waterfall','sunrise','sunset','cereal','banana','carrot','cattle','fridge','market','food','diet','crop',
     'pond','farm','shoe','shoes','ladder','weight','pagoda','temple','village','city','town','street','road','house',
     'home','school','class','student','teacher','parent','father','mother','aunt','uncle','friend','people','person',
@@ -11885,6 +12343,7 @@ function dedupCrossAndSortAllBoxes() {
     if (!/^[a-z]+$/.test(clean)) return false;
     if (WF_NON_MORPH_BAN_V7.has(clean)) return false;
     if (WF_FORBIDDEN_FUNCTION_PREPS_V92.has(clean)) return false;
+    if (isVietnameseOrBrokenFragmentV10(clean)) return false;
     if (/^[anv]{3,}$/i.test(clean)) return false;
     if (/^(?:adj|adv|prep|n|v|a){2,}$/i.test(clean)) return false;
     if (!/[aeiouy]/.test(clean)) return false;
@@ -12445,23 +12904,40 @@ function dedupCrossAndSortAllBoxes() {
     const shift = Number(keyOffset || 0) % Math.max(1, rawGems.length);
     const gems = rawGems.length > 1 ? rawGems.slice(shift).concat(rawGems.slice(0, shift)) : rawGems;
 
+    const liveGroqs = groqs.filter(g => !isApiKeyInCooldown(g.uiIndex) && (g.status === 'ok' || !g.groqCell));
+    const healthyGems = gems.filter(g => !isApiKeyInCooldown(g.uiIndex));
     const ordered = [];
-    if (forceGeminiOnly || forceJson) ordered.push(...gems, ...groqs);
-    else if (pref.startsWith('groq:')) ordered.push(...groqs, ...gems);
-    else ordered.push(...gems, ...groqs);
+    if (pref.startsWith('groq:')) {
+      ordered.push(...liveGroqs, ...healthyGems, ...gems);
+    } else if (healthyGems.length <= 4 && liveGroqs.length > 0 && !forceGeminiOnly) {
+      const gShift = Number(keyOffset || 0) % liveGroqs.length;
+      const rotGroq = liveGroqs.slice(gShift).concat(liveGroqs.slice(0, gShift));
+      const maxLen = Math.max(healthyGems.length, rotGroq.length);
+      for (let m = 0; m < maxLen; m++) {
+        if (healthyGems[m]) ordered.push(healthyGems[m]);
+        if (rotGroq[m]) ordered.push(rotGroq[m]);
+      }
+      gems.forEach(x => { if (!ordered.includes(x)) ordered.push(x); });
+    } else {
+      ordered.push(...healthyGems, ...liveGroqs, ...gems, ...groqs);
+    }
+    const dedupOrdered = [];
+    const seenUi = new Set();
+    ordered.forEach(x => { if (x && !seenUi.has(x.uiIndex)) { seenUi.add(x.uiIndex); dedupOrdered.push(x); } });
 
     let lastErr = 'Không gọi được AI';
-    const maxKeyTries = Math.min(ordered.length, 12);
+    const maxKeyTries = Math.min(dedupOrdered.length, 14);
     for (let i = 0; i < maxKeyTries; i++) {
       if (jobSignal && jobSignal.aborted) throw new Error('Đã dừng theo lệnh người dùng');
-      const k = ordered[i];
+      const k = dedupOrdered[i];
       if (isApiKeyInCooldown(k.uiIndex)) continue;
       const isGroq = k.key.startsWith('gsk_');
       const t0 = Date.now();
       const ctrl = new AbortController();
       const onAb = () => ctrl.abort();
       if (jobSignal) jobSignal.addEventListener('abort', onAb, { once: true });
-      const timer = setTimeout(() => ctrl.abort(), 95000);
+      const timer = setTimeout(() => ctrl.abort(), 38000);
+      const busyTokV10 = markKeyBusyV10(k.uiIndex, getCurrentGradeJobKeyV7(), forceJson ? 'JSON' : 'AI');
       try {
         if (isGroq) {
           const rawGm = pref.startsWith('groq:') ? pref.slice(5) : (k.fastModel || 'llama-3.3-70b-versatile');
@@ -12561,6 +13037,7 @@ function dedupCrossAndSortAllBoxes() {
         lastErr = e.name === 'AbortError' ? 'Hết thời gian chờ (95s)' : (e.message || String(e));
         if (jobSignal && jobSignal.aborted) throw new Error('Đã dừng theo lệnh người dùng');
       } finally {
+        unmarkKeyBusyV10(busyTokV10);
         clearTimeout(timer);
         if (jobSignal) jobSignal.removeEventListener('abort', onAb);
       }
@@ -13670,7 +14147,7 @@ function dedupCrossAndSortAllBoxes() {
   }
 
   async function v43BrowserProbeGroqKey(it, idx) {
-    const pref = ['openai/gpt-oss-120b', 'llama-3.3-70b-versatile', 'qwen/qwen3-32b', 'llama-3.1-8b-instant'];
+    const pref = ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'qwen/qwen3-32b'];
     const t0 = Date.now();
     try {
       const rL = await fetch('https://api.groq.com/openai/v1/models', { headers: { Authorization: 'Bearer ' + it.key } });
@@ -14536,9 +15013,11 @@ function dedupCrossAndSortAllBoxes() {
     const hasMainInput = Boolean((ws.mainFiles && ws.mainFiles.length) || ws.pdfFile || (ws.slotTexts && String(ws.slotTexts[1] || '').trim().length > 20));
     const hasAuxOnly = !hasMainInput && [2,3,4,5,6,7].some(i => ws.slotTexts && String(ws.slotTexts[i] || '').trim().length > 10);
     const ocrDone = Boolean((job && (job.fullOcrFileId || phaseToStep(job.phaseStatus) >= 3)) || ws.localPhase === 'ocr_done');
-    const ocrRunning = Boolean(ws.localPhase === 'ocr_running' || (job && job.ocrManifestSummary && job.ocrManifestSummary.doneBatches > 0));
+    const rtSpot = getGradeRuntimeV10(currentGrade);
+    const ocrRunning = Boolean(ws.localPhase === 'ocr_running');
+    const s3RunningNow = Boolean(rtSpot && rtSpot.s3Running);
     const c = (job && job.completedCandidates) || {};
-    const hasAny1A = Boolean(c.wordform?.done || c.prep?.done || c.vocab?.done || (document.getElementById('curationWfBox')?.value || '').trim().length > 30);
+    const hasAny1A = !s3RunningNow && Boolean((c.wordform?.done && c.prep?.done && c.vocab?.done) || (activeCurationJobKey && activeCurationJobKey.startsWith(currentGrade + '_') && (document.getElementById('curationWfBox')?.value || '').trim().length > 30));
     const hasLock1B = Boolean((job && (job.lockedFileIds?.master || phaseToStep(job.phaseStatus) >= 5)) || hasAuxOnly);
     const s5Sess = (typeof stage5Sessions !== 'undefined' && activeKey && stage5Sessions[activeKey]) ? stage5Sessions[activeKey] : null;
     const donePartsCnt = (() => {
@@ -14560,7 +15039,11 @@ function dedupCrossAndSortAllBoxes() {
     const step5Open = hasLock1B || hasWord || manualUnlockedSteps.has('step5');
 
     let spotlightStage = '1';
-    if (hasWord || hasAll10Parts) {
+    if (ocrRunning) {
+      spotlightStage = '2';
+    } else if (s3RunningNow) {
+      spotlightStage = '3';
+    } else if (hasWord || hasAll10Parts) {
       spotlightStage = '6';
     } else if (hasLock1B) {
       spotlightStage = (hasSheetLinked && !tsvPushed && donePartsCnt === 0) ? '4b' : '5';
@@ -14580,6 +15063,7 @@ function dedupCrossAndSortAllBoxes() {
       el.classList.toggle('v6-gated', !isOpen);
       el.classList.toggle('v6-stage-active', Boolean(isOpen && isSpot));
       el.classList.toggle('v96-stage-spotlight', Boolean(isOpen && isSpot));
+      el.classList.toggle('v10-running-focus', Boolean(isOpen && isSpot && ((elId === 'ocrStageGateBox' && ocrRunning) || (elId === 'directAiExtractBar' && s3RunningNow))));
       el.classList.toggle('v96-stage-calm', Boolean(isOpen && !isSpot));
     };
 
@@ -21939,7 +22423,7 @@ function dedupCrossAndSortAllBoxes() {
   // (4) CHẾ ĐỘ 3 `🎯 GIẢI BÀI TẬP` — RENDER & XUẤT .DOCX / PLAIN TEXT CHUYÊN BIỆT CHO ĐỦ 3 DẠNG ĐỀ (SP-21 PHÁT ÂM | SP-22 MCQ | SP-23 TRANSFORMATION/WF)
   // =========================================================================================
   window.lastUnitTopicCacheV84 = window.lastUnitTopicCacheV84 || {};
-  const curationColorModeStateV84 = { wf: false, voc: false, prep: false };
+  const curationColorModeStateV84 = { wf: true, voc: true, prep: true };
 
   // =========================================================================================
   // V8.7.0 ZERO-ANCHOR / ZERO-HALLUCINATION / 100% JSON-LOCKED MASTER ENGINE (BƯỚC 3 & BƯỚC 4)
@@ -22437,7 +22921,9 @@ function dedupCrossAndSortAllBoxes() {
     if (toks.some(t => VOCAB_META_NOISE_V89.has(t))) return 'Chứa nhãn từ loại/rác đề';
     if (toks.some(t => t.length < 2 && t !== 'a')) return 'Ký tự lẻ';
 
+    if (isVietnameseOrBrokenFragmentV10(clean)) return 'Mảnh tiếng Việt/rác OCR';
     if (VOCAB_GRAMMAR_PATTERN_BAN_RE_V99.test(low)) return 'Cụm ngữ pháp/giao tiếp';
+    if (toks.length === 2 && VOCAB_VERB_LEAD_FOR_BARE_ADJ_V10.has(toks[0]) && VOCAB_BARE_ADJ_TAIL_BAN_V10.has(toks[1])) return 'Cụt danh từ (V + Adj trần)';
     if (toks.some(t => VOCAB_INNER_DET_PRON_BAN_V94.has(t))) return 'Chứa đại từ/chỉ định';
     if (toks.some(t => VOCAB_TIME_ADV_BAN_V94.has(t))) return 'Trạng từ thời gian rời';
     if (toks.some(t => VOCAB_CLAUSE_CONN_BAN_V94.has(t))) return 'Mảnh mệnh đề/Liên từ';
@@ -22543,7 +23029,8 @@ function dedupCrossAndSortAllBoxes() {
     'village','country','mountain','river','forest','island','canyon','cave','park','beach','sea','ocean','lake',
     'rock','rocks','tree','trees','plant','plants','animal','animals','bird','birds','fish','tourist','tourists',
     'visitor','visitors','student','students','teacher','teachers','child','children','family','friend','friends',
-    'man','men','woman','women','thing','things','story','book','text','word','words','question','answer'
+    'man','men','woman','women','thing','things','story','book','text','word','words','question','answer',
+    'traffic','road','roads','street','streets','lane','lanes','pavement','vehicle','vehicles','car','cars','bus','buses','bike','bikes','train','trains','plane','planes','helmet','seatbelt','sign','signs','rule','rules','jam','jams','accident','accidents','music','art','arts','song','songs','film','films','movie','movies','festival','culture','tradition','history','nature','science','health','sport','sports','game','games','hobby','club','school','class','lesson','exam','test','market','shop','store','station','airport','hotel','hospital','bridge','tunnel','garden','zoo','museum','temple','pagoda'
   ]);
 
   function isInvalidPrepPhraseV89(phraseRaw) {
@@ -22553,7 +23040,7 @@ function dedupCrossAndSortAllBoxes() {
       .replace(/\*/g, '')
       .replace(/\s+/g, ' ')
       .trim();
-    if (!clean || /[<>.?!:;0-9]/.test(clean)) return true;
+    if (!clean || /[<>.?!:;0-9]/.test(clean) || isVietnameseOrBrokenFragmentV10(clean)) return true;
     const low = clean.toLowerCase();
     const toks = low.split(' ').filter(Boolean);
     if (toks.length < 2 || toks.length > 4) return true;
@@ -22625,7 +23112,7 @@ function dedupCrossAndSortAllBoxes() {
       if (inPhon || rubricRe.test(ln) || mcq4SingleRe.test(ln)) return;
 
       const isExamKeyLine = ln.length >= 95 || /<u>[^<]+<\/u>|_{2,}|\(\d{1,2}\)|\b(?:closest|opposite|synonym|antonym|refers?\s+to|according\s+to)\b/i.test(ln);
-      const cleanLn = ln.replace(/<\/?u>/gi, ' ').replace(/\([a-zA-Z0-9\s\/.,-]{1,22}\)/g, ' ').replace(/https?:\/\/\S+/g, ' ');
+      const cleanLn = stripVietnameseForEnglishHarvestV10(ln.replace(/<\/?u>/gi, ' ').replace(/\([a-zA-Z0-9\s\/.,-]{1,22}\)/g, ' ').replace(/https?:\/\/\S+/g, ' '));
       const clauses = cleanLn.split(/[.!?;,:()\[\]—–|\/]+/);
 
       clauses.forEach(cl => {
@@ -22671,22 +23158,39 @@ function dedupCrossAndSortAllBoxes() {
     return out.slice(0, 500);
   }
 
-  async function fillTier2WithZeroEmptyGuaranteeV89(kind, specItems, corpus, profile, lockedTopic, prefModel, signal, keyOffsetBase, batchSize) {
+  async function fillTier2WithZeroEmptyGuaranteeV89(kind, specItems, corpus, profile, lockedTopic, prefModel, signal, keyOffsetBase, batchSize, onProgressCb) {
     if (!specItems || !specItems.length) return { items: [], usedModel: 'Auto' };
-    const bSz = batchSize || (kind === 'prep' ? 10 : (kind === 'wf' ? 13 : 10));
+    const bSz = Math.min(batchSize || 8, kind === 'prep' ? 6 : 8);
     const chunks = [];
     for (let i = 0; i < specItems.length; i += bSz) chunks.push(specItems.slice(i, i + bSz));
 
     let lastModel = 'Auto';
+    const chunkResults = new Array(chunks.length);
+    let doneChunks = 0;
+    let cCursor = 0;
+
+    const runChunkWorker = async () => {
+      while (cCursor < chunks.length) {
+        if (signal && signal.aborted) break;
+        const ci = cCursor++;
+        const ch = chunks[ci];
+        try {
+          const pT2 = buildTier2JsonPromptV86(kind, ch, corpus, profile, lockedTopic);
+          const { parsed, usedModel } = await callJsonAiStrictWithRetryV87(pT2, prefModel, signal, 10240, (keyOffsetBase || 0) + ci * 2, 0.15);
+          if (usedModel) lastModel = usedModel;
+          chunkResults[ci] = mergeJsonDetailsIntoItemsV86(ch, parsed, kind);
+        } catch (eCh) {
+          chunkResults[ci] = mergeJsonDetailsIntoItemsV86(ch, { items: [] }, kind);
+        }
+        doneChunks++;
+        if (typeof onProgressCb === 'function') onProgressCb(doneChunks, chunks.length);
+      }
+    };
+    const chunkConc = Math.min(2, chunks.length);
+    await Promise.all(Array.from({ length: chunkConc }, () => runChunkWorker()));
+
     const filledAll = [];
-    for (let ci = 0; ci < chunks.length; ci++) {
-      if (signal && signal.aborted) break;
-      const ch = chunks[ci];
-      const pT2 = buildTier2JsonPromptV86(kind, ch, corpus, profile, lockedTopic);
-      const { parsed, usedModel } = await callJsonAiStrictWithRetryV87(pT2, prefModel, signal, 12288, (keyOffsetBase || 0) + ci * 2, 0.15);
-      if (usedModel) lastModel = usedModel;
-      filledAll.push(...mergeJsonDetailsIntoItemsV86(ch, parsed, kind));
-    }
+    chunkResults.forEach(arr => { if (Array.isArray(arr)) filledAll.push(...arr); });
 
     const isItemIncomplete = (it) => {
       const m = String(it.meaning || '').trim();
@@ -22697,24 +23201,28 @@ function dedupCrossAndSortAllBoxes() {
       return false;
     };
 
-    for (let repPass = 0; repPass < 2; repPass++) {
+    for (let repPass = 0; repPass < 3; repPass++) {
       if (signal && signal.aborted) break;
       const missIndices = [];
       filledAll.forEach((it, idx) => { if (isItemIncomplete(it)) missIndices.push(idx); });
       if (!missIndices.length) break;
-      const missSpecs = missIndices.map(idx => specItems[idx]);
-      try {
-        const pRep = buildTier2JsonPromptV86(kind, missSpecs, corpus, profile, lockedTopic);
-        const { parsed: repParsed, usedModel: repMod } = await callJsonAiStrictWithRetryV87(pRep, prefModel, signal, 10240, (keyOffsetBase || 0) + 5 + repPass * 2, 0.2);
-        if (repMod) lastModel = repMod;
-        const repaired = mergeJsonDetailsIntoItemsV86(missSpecs, repParsed, kind);
-        missIndices.forEach((origIdx, ri) => {
-          const r = repaired[ri];
-          if (r && r.meaning && !/đang cập nhật/i.test(r.meaning)) {
-            filledAll[origIdx] = r;
-          }
-        });
-      } catch (eRep) { break; }
+      for (let mp = 0; mp < missIndices.length; mp += 6) {
+        if (signal && signal.aborted) break;
+        const subIdx = missIndices.slice(mp, mp + 6);
+        const missSpecs = subIdx.map(idx => specItems[idx]);
+        try {
+          const pRep = buildTier2JsonPromptV86(kind, missSpecs, corpus, profile, lockedTopic);
+          const { parsed: repParsed, usedModel: repMod } = await callJsonAiStrictWithRetryV87(pRep, '', signal, 8192, (keyOffsetBase || 0) + 7 + repPass * 3 + mp, 0.2);
+          if (repMod) lastModel = repMod;
+          const repaired = mergeJsonDetailsIntoItemsV86(missSpecs, repParsed, kind);
+          subIdx.forEach((origIdx, ri) => {
+            const r = repaired[ri];
+            if (r && r.meaning && !/đang cập nhật/i.test(r.meaning)) {
+              filledAll[origIdx] = r;
+            }
+          });
+        } catch (eRep) {}
+      }
     }
 
     return { items: filledAll, usedModel: lastModel };
@@ -22948,7 +23456,7 @@ function dedupCrossAndSortAllBoxes() {
     const floorSet = getGradeCefrFloorSetV74(gradeCode || 'L9');
     const sufRe = /(?:tion|sion|ment|ity|ness|ance|ence|ship|hood|ive|ous|ful|less|able|ible|ize|ise|ify|ate|al|ic|ary|ory|ure|age|dom|ery|ist|ism)$/i;
     const freqMap = new Map();
-    (text.match(/\b[a-z]{4,18}\b/g) || []).forEach(rawTok => {
+    (stripVietnameseForEnglishHarvestV10(text).match(/\b[a-z]{4,18}\b/g) || []).forEach(rawTok => {
       const tok = canonicalizeWfRootLemmaV99(rawTok).toLowerCase();
       if (!tok || floorSet.has(tok) || (!sufRe.test(rawTok) && !sufRe.test(tok))) return;
       if (!isEligibleWordFormRootV7(tok) || isProperNounOrDemonymV90(tok, ocrProperSet)) return;
@@ -22971,7 +23479,7 @@ function dedupCrossAndSortAllBoxes() {
   }
 
   function harvestAllOcrPrepMathV91(fullOcrRaw, ocrIdx, doneSet, banPrepSet) {
-    const text = String(fullOcrRaw || '');
+    const text = stripVietnameseForEnglishHarvestV10(fullOcrRaw || '');
     if (!text || text.length < 120) return [];
     const ptn = /\b(?:(?:am|is|are|was|were|be|been|being|become|feel|get)\s+([a-z]{4,15})\s+(of|for|with|from|to|in|on|at|about|by|into|against)|([a-z]{3,14})\s+(up\s+with|down\s+on|out\s+of|away\s+from|forward\s+to|across|over|through|into|after|about|from|with|against|for|upon|onto|off|out|up|down|in|on|at|of|to))\b/gi;
     const seen = new Set();
@@ -23340,7 +23848,7 @@ function dedupCrossAndSortAllBoxes() {
     for (let att = 0; att < 3; att++) {
       if (signal && signal.aborted) throw new Error('Đã dừng theo lệnh giáo viên');
       try {
-        const res = await browserDirectTextAiCallV7(promptText, prefModel, signal, maxTok || 12288, true, (keyOffset || 0) + att * 2, true, customTemp);
+        const res = await browserDirectTextAiCallV7(promptText, prefModel, signal, maxTok || 12288, false, (keyOffset || 0) + att * 2, true, customTemp);
         const parsed = parseJsonObjectSafeV84(res.text);
         if (parsed && typeof parsed === 'object') return { parsed, usedModel: res.usedModel, usedKeyIndex: res.usedKeyIndex };
       } catch (e) {
@@ -23921,15 +24429,17 @@ function dedupCrossAndSortAllBoxes() {
       if (!k || vocSeen.has(k) || prepSeen.has(k)) return false;
 
       const matchedMusts = mustWords.filter(m => isHeadMatchingMustWordV74(it.word, m, 'voc', it.word));
-      const freshMusts = matchedMusts.filter(m => !wfCoveredMusts.has(m.toLowerCase()) && !prepCoveredMusts.has(m.toLowerCase()) && !vocCoveredMusts.has(m.toLowerCase()));
+      const freshMusts = matchedMusts.filter(m => !prepCoveredMusts.has(m.toLowerCase()) && !vocCoveredMusts.has(m.toLowerCase()) && (m.includes(' ') || !wfCoveredMusts.has(m.toLowerCase())));
       if (matchedMusts.length > 0 && freshMusts.length === 0) return false;
       const isFreshMust = freshMusts.length > 0;
       if (doneSet.has(k) && !isFreshMust) return false;
 
       const stems = extractDiversityStemsV87(it.word);
       if (!stems.length) return false;
-      if (stems.some(st => usedContentRoots.has(st))) return false;
-      if (stems.some(st => wfFamKeys.has(st) || wfFamKeys.has(morphFamilyKeyV7(st)))) return false;
+      if (!isFreshMust) {
+        if (stems.some(st => usedContentRoots.has(st))) return false;
+        if (stems.some(st => wfFamKeys.has(st) || wfFamKeys.has(morphFamilyKeyV7(st)))) return false;
+      }
 
       it.word = it.word.toUpperCase();
       it.isMust = isFreshMust;
@@ -24097,7 +24607,6 @@ function dedupCrossAndSortAllBoxes() {
   }
 
   async function runDirectAiExtractionV4(explicitJobKey) {
-    if (stage3CtrlState.running) return showToast('⏳ Bước 3 đang chạy rồi!', 'warn');
     if (!apiKeysState.length) loadKeyHubFromStorage();
     if (!apiKeysState.length) { openAiKeyHubModal('manage'); return showToast('⚠️ Hãy nạp API Key (Gemini/Groq) trước!', 'warn'); }
 
@@ -24112,26 +24621,43 @@ function dedupCrossAndSortAllBoxes() {
     const jobKey = explicitJobKey || (currentGrade + '_' + safeU);
     const gradeCode = jobKey.split('_')[0] || currentGrade;
     const unitName = jobKey.slice(gradeCode.length + 1) || safeU;
+
+    const myRt = getGradeRuntimeV10(gradeCode);
+    if (myRt.s3Running) return showToast('⏳ Khối ' + gradeCode + ' đang chạy Bước 3 rồi! (Bạn vẫn có thể mở Khối khác chạy song song)', 'warn');
+
     const driveFolderUrl = cleanDriveFolderUrlInput(document.getElementById('driveFolderUrlInput')?.value || '');
     const profile = getGradeProfileV84(gradeCode);
     const isFullAllMode = (document.getElementById('s3ExtractModeSel')?.value === 'full_all');
 
-    stage3CtrlState.running = true;
+    const myAbort = new AbortController();
+    myRt.s3Running = true;
+    myRt.s3Paused = false;
+    myRt.s3Abort = myAbort;
+    myRt.s3Pct = 5;
+    myRt.s3Title = '🤖 Bước 3 [' + jobKey + ']';
+    myRt.s3Detail = 'Đang tải 100% Full OCR từ Drive B2...';
+    myRt.s3T0 = Date.now();
+    myRt.s3BtnTxt = '⏳ Tầng 1A: Quét 100% Full OCR A–Z...';
+    myRt.s3Cards = {};
     stage3RunningGrades.add(gradeCode);
+    stage3CtrlState.running = true;
+    stage3CtrlState.abortCtrl = myAbort;
     if (gradeWorkspaces[gradeCode]) gradeWorkspaces[gradeCode].stage3Ui = { radar: null, cards: {}, b3Url: '' };
-    stage3CtrlState.paused = false;
-    stage3CtrlState.abortCtrl = new AbortController();
+
     const btn = document.getElementById('btnRunDirectAi1A');
     const bP = document.getElementById('btnPauseStage3');
     const bS = document.getElementById('btnStopStage3');
-    if (btn) { btn.disabled = true; btn.innerText = '⏳ Tầng 1A: Quét 100% Full OCR A–Z...'; }
-    if (bP) { bP.style.display = 'inline-flex'; bP.innerText = '⏸ Tạm Dừng'; }
-    if (bS) bS.style.display = 'inline-flex';
+    renderStep3InlineProgressForGradeV10(gradeCode);
+    renderTopGradeCommandBarV10();
+    if (currentGrade === gradeCode) {
+      syncCurationVisibilityV10();
+      if (typeof syncProgressiveStepGatesUI === 'function') syncProgressiveStepGatesUI();
+    }
 
     const gpTokS3 = eltProgStartV90('🤖 Bước 3 [' + jobKey + ']', 'Đang tải 100% Full OCR từ Drive B2...', 5, 14, true);
     const t0All = Date.now();
     try {
-      selectedTypes.forEach(t => setStage3CardStateV7(t, 'running', '📚 Tải 100% OCR Drive...', 'Đọc thẳng từ Drive B2_OCR (0 cần OCR lại)...'));
+      selectedTypes.forEach(t => setStage3CardForGradeV10(gradeCode, t, 'running', '📚 Tải 100% OCR Drive...', 'Đọc thẳng từ Drive B2_OCR (0 cần OCR lại)...'));
       const corpus = await callBackendWithTimeout({ action: 'getFullOcrCorpusForStage3', jobKey, gradeCode, unitName, driveFolderUrl }, 40000);
       if (corpus?.status !== 'success') throw new Error(corpus?.message || 'Không đọc được Full OCR từ Drive!');
 
@@ -24154,7 +24680,7 @@ function dedupCrossAndSortAllBoxes() {
       for (let pos = 0; pos < combinedFull.length; pos += CHUNK_LEN) ocrChunks.push(combinedFull.slice(pos, pos + CHUNK_LEN));
       if (!ocrChunks.length) throw new Error('Văn bản OCR trống!');
 
-      selectedTypes.forEach(t => setStage3CardStateV7(t, 'running', '🔍 Tầng 1A: 0/' + ocrChunks.length + ' lát...', 'Đọc 100% A–Z (' + Math.round(combinedFull.length / 1000) + 'K kt)...'));
+      selectedTypes.forEach(t => setStage3CardForGradeV10(gradeCode, t, 'running', '🔍 Tầng 1A: 0/' + ocrChunks.length + ' lát...', 'Đọc 100% A–Z (' + Math.round(combinedFull.length / 1000) + 'K kt)...'));
       const rawHarvest = { wf: new Set(), vocab: new Set(), prep: new Set() };
       const topicVotes = [];
       let doneChunks = 0, cursor = 0;
@@ -24162,12 +24688,12 @@ function dedupCrossAndSortAllBoxes() {
       const maxWorkers = Math.min(aliveKeyCnt <= 6 ? 2 : 4, Math.max(1, ocrChunks.length));
 
       const workerFn = async () => {
-        while (cursor < ocrChunks.length && !stage3CtrlState.abortCtrl.signal.aborted) {
-          while (stage3CtrlState.paused && !stage3CtrlState.abortCtrl.signal.aborted) await new Promise(r => setTimeout(r, 350));
+        while (cursor < ocrChunks.length && !myAbort.signal.aborted) {
+          while (myRt.s3Paused && !myAbort.signal.aborted) await new Promise(r => setTimeout(r, 350));
           const ci = cursor++;
           const p1A = buildTier1AHarvestPromptV84(ocrChunks[ci], ci + 1, ocrChunks.length, gradeCode, unitName, profile);
           try {
-            const { parsed: obj } = await callJsonAiStrictWithRetryV87(p1A, prefModel, stage3CtrlState.abortCtrl.signal, 8192, ci);
+            const { parsed: obj } = await callJsonAiStrictWithRetryV87(p1A, prefModel, myAbort.signal, 8192, ci);
             if (obj.unitTopic && String(obj.unitTopic).length > 3 && !/<|>/.test(obj.unitTopic)) topicVotes.push(String(obj.unitTopic).trim().toUpperCase());
             (Array.isArray(obj.wf) ? obj.wf : []).forEach(w => { const c = String(w || '').trim(); if (c && !/<|>/.test(c)) rawHarvest.wf.add(c); });
             (Array.isArray(obj.vocab) ? obj.vocab : []).forEach(v => {
@@ -24183,7 +24709,8 @@ function dedupCrossAndSortAllBoxes() {
           doneChunks++;
           const s3P1a = 12 + Math.round((doneChunks / Math.max(1, ocrChunks.length)) * 28);
           eltProgUpdateV90(gpTokS3, s3P1a, 'Tầng 1A: Đã đọc ' + doneChunks + '/' + ocrChunks.length + ' lát Full OCR...', Math.min(44, s3P1a + 5));
-          selectedTypes.forEach(t => setStage3CardStateV7(t, 'running', '🔍 Tầng 1A: ' + doneChunks + '/' + ocrChunks.length + ' lát...', 'Đọc 100% A–Z toàn văn OCR...'));
+          updateStage3RuntimeProgV10(gradeCode, s3P1a, 'Tầng 1A: Đã đọc ' + doneChunks + '/' + ocrChunks.length + ' lát Full OCR...', '⏳ Tầng 1A: ' + doneChunks + '/' + ocrChunks.length + ' lát...');
+          selectedTypes.forEach(t => setStage3CardForGradeV10(gradeCode, t, 'running', '🔍 Tầng 1A: ' + doneChunks + '/' + ocrChunks.length + ' lát...', 'Đọc 100% A–Z toàn văn OCR...'));
         }
       };
       await Promise.all(Array.from({ length: maxWorkers }, () => workerFn()));
@@ -24246,10 +24773,10 @@ function dedupCrossAndSortAllBoxes() {
       };
 
       eltProgUpdateV90(gpTokS3, 46, 'Tầng 1B: Chấm điểm ROI & Chốt Blueprint 25/50/20...', 56);
-      if (btn) btn.innerText = '⏳ Tầng 1B: Chốt Blueprint & Kiểm Chứng OCR Thật...';
-      selectedTypes.forEach(t => setStage3CardStateV7(t, 'running', '🧠 Tầng 1B: Blueprint ' + gradeCode + '...', 'Khóa 0% trùng WF & Max-1 Diversity...'));
+      updateStage3RuntimeProgV10(gradeCode, undefined, undefined, '⏳ Tầng 1B: Chốt Blueprint & Kiểm Chứng OCR Thật...');
+      selectedTypes.forEach(t => setStage3CardForGradeV10(gradeCode, t, 'running', '🧠 Tầng 1B: Blueprint ' + gradeCode + '...', 'Khóa 0% trùng WF & Max-1 Diversity...'));
       const p1B = buildTier1BBlueprintPromptV84(groundedPools, unitTopic, corpus, radar, profile);
-      const { parsed: rawBp } = await callJsonAiStrictWithRetryV87(p1B, prefModel, stage3CtrlState.abortCtrl.signal, 12288, 0);
+      const { parsed: rawBp } = await callJsonAiStrictWithRetryV87(p1B, prefModel, myAbort.signal, 12288, 0);
       let bp = rawBp;
       if (bp.unitTopic && !/<|>/.test(bp.unitTopic)) {
         window.lastUnitTopicCacheV84[corpus.jobKey] = String(bp.unitTopic).toUpperCase().trim();
@@ -24262,7 +24789,7 @@ function dedupCrossAndSortAllBoxes() {
       // V8.8.0 STRICT OCR-ONLY PATCH: CHỈ VÉT THÊM TỪ CÓ THẬT TRONG 100% VĂN BẢN OCR (CẤM CHẾ NGOÀI 100%)!
       for (let patchLoop = 0; patchLoop < 3; patchLoop++) {
         if (!(audit1B.wfMiss > 0 || audit1B.vocMiss > 0 || audit1B.prepMiss > 0 || audit1B.missingMust.length > 0)) break;
-        if (stage3CtrlState.abortCtrl.signal.aborted) break;
+        if (myAbort.signal.aborted) break;
         const prevTot = audit1B.existingAll.length;
         const existSet = new Set(audit1B.existingAll.map(w => buildTermKey(w)));
         const usedRootSet = new Set(audit1B.usedContentRoots || []);
@@ -24277,7 +24804,7 @@ function dedupCrossAndSortAllBoxes() {
         const prepAReq = audit1B.prepAMiss > 0 ? Math.min(12, audit1B.prepAMiss + 3) : 0;
         const prepBReq = audit1B.prepBMiss > 0 ? Math.min(12, audit1B.prepBMiss + 3) : 0;
         eltProgUpdateV90(gpTokS3, 56 + patchLoop * 3, 'Tầng 1B+ (' + (patchLoop + 1) + '/3): Vét thêm từ OCR thật & phủ 100% MUST...', 64);
-        if (btn) btn.innerText = '⏳ Tầng 1B+ (' + (patchLoop + 1) + '/3): Vét thêm từ OCR thật (' + audit1B.wfMiss + ' WF / ' + audit1B.vocMiss + ' Voc / ' + audit1B.prepMiss + ' Prep)...';
+        updateStage3RuntimeProgV10(gradeCode, undefined, undefined, '⏳ Tầng 1B+ (' + (patchLoop + 1) + '/3): Vét thêm từ OCR thật (' + audit1B.wfMiss + ' WF / ' + audit1B.vocMiss + ' Voc / ' + audit1B.prepMiss + ' Prep)...');
 
         const patchPrompt =
           'VAI TRÒ: Tổng biên tập Tiếng Anh THCS (Khối ' + gradeCode + ' | Chủ đề: ' + lockedTopic + ' | Trình độ: ' + profile.cefr + ').\n' +
@@ -24298,7 +24825,7 @@ function dedupCrossAndSortAllBoxes() {
           '=== TRÍCH ĐOẠN VĂN BẢN OCR THẬT (LÁT ' + (patchLoop + 1) + '/3) ===\n' + ocrSliceForPatch;
 
         try {
-          const { parsed: pObj } = await callJsonAiStrictWithRetryV87(patchPrompt, prefModel, stage3CtrlState.abortCtrl.signal, 8192, patchLoop + 1, 0.25);
+          const { parsed: pObj } = await callJsonAiStrictWithRetryV87(patchPrompt, prefModel, myAbort.signal, 8192, patchLoop + 1, 0.25);
           (Array.isArray(pObj.wfAdd) ? pObj.wfAdd : []).forEach(x => {
             if (bp.wordform.mustStudy.length < 15) bp.wordform.mustStudy.push(x);
             else if (bp.wordform.bonus.length < 10) bp.wordform.bonus.push(x);
@@ -24324,10 +24851,11 @@ function dedupCrossAndSortAllBoxes() {
         } catch (ePatch) { break; }
       }
 
-      if (audit1B.missingMust.length > 0 && !stage3CtrlState.abortCtrl.signal.aborted) {
+      if (audit1B.missingMust.length > 0 && !myAbort.signal.aborted) {
         eltProgUpdateV90(gpTokS3, 64, 'Đang khóa 100% ' + audit1B.missingMust.length + ' từ MUST từ câu OCR thật...', 67);
-        if (btn) btn.innerText = '⏳ Khóa 100% ' + audit1B.missingMust.length + ' từ MUST từ câu OCR thật...';
-        bp = await rescueMissingMustIntoBlueprintV90(bp, audit1B, corpus, profile, lockedTopic, ocrIdx, ocrProperSet, combinedFull, prefModel, stage3CtrlState.abortCtrl.signal);
+        updateStage3RuntimeProgV10(gradeCode, 64, 'Khóa 100% ' + audit1B.missingMust.length + ' từ MUST từ OCR thật...');
+        updateStage3RuntimeProgV10(gradeCode, undefined, undefined, '⏳ Khóa 100% ' + audit1B.missingMust.length + ' từ MUST từ câu OCR thật...');
+        bp = await rescueMissingMustIntoBlueprintV90(bp, audit1B, corpus, profile, lockedTopic, ocrIdx, ocrProperSet, combinedFull, prefModel, myAbort.signal);
         audit1B = auditAndCleanBlueprintV85(bp, corpus, profile, ocrIdx);
         bp = audit1B.cleaned;
       }
@@ -24341,18 +24869,19 @@ function dedupCrossAndSortAllBoxes() {
       const sortItemsAlpha = (arr) => (Array.isArray(arr) ? arr.slice() : []).sort((a, b) => getSortAlphaKeyV84(a.word).localeCompare(getSortAlphaKeyV84(b.word), 'en'));
 
       eltProgUpdateV90(gpTokS3, 68, 'Tầng 2: Điền chi tiết IPA / Nghĩa / Giải thích / Bẫy Dễ Nhầm...', 92);
-      if (btn) btn.innerText = '⏳ Tầng 2 (Zero-Empty JSON): Điền chi tiết 100%...';
+      updateStage3RuntimeProgV10(gradeCode, 68, 'Tầng 2: Đang điền chi tiết 0% trống nghĩa (WF / Vocab / Prep)...', '⏳ Tầng 2: Điền chi tiết 100%...');
+      updateStage3RuntimeProgV10(gradeCode, undefined, undefined, '⏳ Tầng 2 (Zero-Empty JSON): Điền chi tiết 100%...');
       const outContents = {};
       const modelsMap = {};
       const tasksT2 = [];
 
       if (selectedTypes.includes('wordform')) {
-        setStage3CardStateV7('wordform', 'running', '🔥 Tầng 2 JSON: 25 WF...', 'Đang viết FULL phái sinh chuẩn ' + gradeCode + '...');
+        setStage3CardForGradeV10(gradeCode, 'wordform', 'running', '🔥 Tầng 2 JSON: 25 WF...', 'Đang viết FULL phái sinh chuẩn ' + gradeCode + '...');
         tasksT2.push(async () => {
           const wfM = sortItemsAlpha(bp.wordform.mustStudy).slice(0, 15);
           const wfB = sortItemsAlpha(bp.wordform.bonus).slice(0, 10);
           const allWf = wfM.concat(wfB);
-          const { items: mergedRawS3, usedModel } = await fillTier2WithZeroEmptyGuaranteeV89('wf', allWf, corpus, profile, lockedTopic, prefModel, stage3CtrlState.abortCtrl.signal, 0, 9);
+          const { items: mergedRawS3, usedModel } = await fillTier2WithZeroEmptyGuaranteeV89('wf', allWf, corpus, profile, lockedTopic, prefModel, myAbort.signal, 0, 9);
           const merged = dedupSameFamilyWfItemsV98(mergedRawS3);
           const mLimS3 = Math.min(15, merged.length);
           const mFilled = merged.slice(0, mLimS3), bFilled = merged.slice(mLimS3);
@@ -24361,12 +24890,12 @@ function dedupCrossAndSortAllBoxes() {
           if (bFilled.length) parts.push('', '=== NHÓM 2: BỔ SUNG (' + bFilled.length + ' từ gốc) ===', ...bFilled.map(x => renderSingleStructuredItemV86(x, seq++, 'wf')));
           outContents.wordform = parts.join('\n');
           modelsMap.wordform = usedModel;
-          setStage3CardStateV7('wordform', 'done', '✅ ' + merged.length + '/25 gốc (JSON ✓ A–Z)', usedModel + ' • 0% ảo giác');
+          setStage3CardForGradeV10(gradeCode, 'wordform', 'done', '✅ ' + merged.length + '/25 gốc (JSON ✓ A–Z)', usedModel + ' • 0% ảo giác');
         });
       }
 
       if (selectedTypes.includes('vocab')) {
-        setStage3CardStateV7('vocab', 'running', '🔥 Tầng 2 JSON: 3 Theme (17+17+16)...', 'Chạy song song 3 luồng JSON nguyên vẹn...');
+        setStage3CardForGradeV10(gradeCode, 'vocab', 'running', '🔥 Tầng 2 JSON: 3 Theme (17+17+16)...', 'Chạy song song 3 luồng JSON nguyên vẹn...');
         tasksT2.push(async () => {
           const themeJobs = bp.vocab.themes.slice(0, 3).map(th => ({
             title: th.title,
@@ -24375,17 +24904,17 @@ function dedupCrossAndSortAllBoxes() {
           })).filter(th => (th.m.length + th.b.length) > 0);
 
           const resThemes = [];
-          if (aliveKeyCnt <= 6) {
+          if (false) {
             for (let idx = 0; idx < themeJobs.length; idx++) {
               const th = themeJobs[idx];
               const allTh = th.m.concat(th.b);
-              const { items: merged, usedModel } = await fillTier2WithZeroEmptyGuaranteeV89('voc', allTh, corpus, profile, lockedTopic, prefModel, stage3CtrlState.abortCtrl.signal, idx * 2 + 1, 9);
+              const { items: merged, usedModel } = await fillTier2WithZeroEmptyGuaranteeV89('voc', allTh, corpus, profile, lockedTopic, prefModel, myAbort.signal, idx * 2 + 1, 9);
               resThemes.push({ title: th.title, m: merged.slice(0, th.m.length), b: merged.slice(th.m.length), model: usedModel });
             }
           } else {
             const parRes = await Promise.all(themeJobs.map(async (th, idx) => {
               const allTh = th.m.concat(th.b);
-              const { items: merged, usedModel } = await fillTier2WithZeroEmptyGuaranteeV89('voc', allTh, corpus, profile, lockedTopic, prefModel, stage3CtrlState.abortCtrl.signal, idx * 2 + 1, 9);
+              const { items: merged, usedModel } = await fillTier2WithZeroEmptyGuaranteeV89('voc', allTh, corpus, profile, lockedTopic, prefModel, myAbort.signal, idx * 2 + 1, 9);
               return { title: th.title, m: merged.slice(0, th.m.length), b: merged.slice(th.m.length), model: usedModel };
             }));
             resThemes.push(...parRes);
@@ -24407,19 +24936,19 @@ function dedupCrossAndSortAllBoxes() {
           });
           outContents.vocab = parts.join('\n');
           modelsMap.vocab = resThemes[0]?.model || 'Auto';
-          setStage3CardStateV7('vocab', 'done', '✅ ' + (seq - 1) + '/50 cụm (JSON ✓ A–Z)', modelsMap.vocab + ' • 0% lặp gốc');
+          setStage3CardForGradeV10(gradeCode, 'vocab', 'done', '✅ ' + (seq - 1) + '/50 cụm (JSON ✓ A–Z)', modelsMap.vocab + ' • 0% lặp gốc');
         });
       }
 
       if (selectedTypes.includes('prep')) {
-        setStage3CardStateV7('prep', 'running', '🔥 Tầng 2 JSON: 20 Prep/PhrV...', 'Cân bằng 10+10 • OCR thật (bỏ qua BE khi xếp A–Z)...');
+        setStage3CardForGradeV10(gradeCode, 'prep', 'running', '🔥 Tầng 2 JSON: 20 Prep/PhrV...', 'Cân bằng 10+10 • OCR thật (bỏ qua BE khi xếp A–Z)...');
         tasksT2.push(async () => {
           const pAM = sortItemsAlpha(bp.prep.prepositions.mustStudy);
           const pAB = sortItemsAlpha(bp.prep.prepositions.bonus);
           const pBM = sortItemsAlpha(bp.prep.phrasalVerbs.mustStudy);
           const pBB = sortItemsAlpha(bp.prep.phrasalVerbs.bonus);
           const allPrep = pAM.concat(pAB, pBM, pBB);
-          const { items: merged, usedModel } = await fillTier2WithZeroEmptyGuaranteeV89('prep', allPrep, corpus, profile, lockedTopic, prefModel, stage3CtrlState.abortCtrl.signal, 4, 5);
+          const { items: merged, usedModel } = await fillTier2WithZeroEmptyGuaranteeV89('prep', allPrep, corpus, profile, lockedTopic, prefModel, myAbort.signal, 4, 5);
           const c1 = pAM.length, c2 = c1 + pAB.length, c3 = c2 + pBM.length;
           const fAM = merged.slice(0, c1), fAB = merged.slice(c1, c2), fBM = merged.slice(c2, c3), fBB = merged.slice(c3);
           let seq = 1;
@@ -24431,67 +24960,91 @@ function dedupCrossAndSortAllBoxes() {
           if (fBB.length) { parts.push('=== NHÓM 2: BỔ SUNG ==='); fBB.forEach(x => parts.push(renderSingleStructuredItemV86(x, seq++, 'prep'))); }
           outContents.prep = parts.join('\n');
           modelsMap.prep = usedModel;
-          setStage3CardStateV7('prep', 'done', '✅ ' + merged.length + '/20 cụm (' + c2 + ' Prep + ' + (merged.length - c2) + ' PhrV)', usedModel + ' • OCR trung thực');
+          setStage3CardForGradeV10(gradeCode, 'prep', 'done', '✅ ' + merged.length + '/20 cụm (' + c2 + ' Prep + ' + (merged.length - c2) + ' PhrV)', usedModel + ' • OCR trung thực');
         });
       }
 
-      // Chạy Tầng 2 theo Pool thích ứng số Key sống (<=6 Key -> tối đa 2 luồng đồng thời, chống 429 RPM rớt Bước 3!)
-      const t2Conc = aliveKeyCnt <= 6 ? 2 : 5;
+      // V10.0.0: Chạy Tầng 2 song song + đếm tiến độ THẬT (`t2DoneCount`, không bao giờ nhảy ảo 92%!)
+      const t2Conc = aliveKeyCnt <= 4 ? 2 : 3;
       let t2Cursor = 0;
+      let t2DoneCount = 0;
       const runT2Worker = async () => {
-        while (t2Cursor < tasksT2.length && !stage3CtrlState.abortCtrl.signal.aborted) {
+        while (t2Cursor < tasksT2.length && !myAbort.signal.aborted) {
           const idxNowT2 = t2Cursor++;
           const fn = tasksT2[idxNowT2];
-          if (idxNowT2 > 0 && aliveKeyCnt <= 6) await new Promise(r => setTimeout(r, 400));
+          if (idxNowT2 > 0 && aliveKeyCnt <= 4) await new Promise(r => setTimeout(r, 300));
           await fn();
-          const pctT2 = 68 + Math.round(((idxNowT2 + 1) / Math.max(1, tasksT2.length)) * 24);
-          eltProgUpdateV90(gpTokS3, pctT2, 'Tầng 2: Xong ' + (idxNowT2 + 1) + '/' + tasksT2.length + ' luồng chi tiết...', Math.min(94, pctT2 + 4));
+          t2DoneCount++;
+          const pctT2 = 68 + Math.round((t2DoneCount / Math.max(1, tasksT2.length)) * 25);
+          const msgT2 = 'Tầng 2: Xong ' + t2DoneCount + '/' + tasksT2.length + ' danh sách chi tiết...';
+          eltProgUpdateV90(gpTokS3, pctT2, msgT2, Math.min(94, pctT2 + 3));
+          updateStage3RuntimeProgV10(gradeCode, pctT2, msgT2, '⏳ ' + msgT2);
         }
       };
       await Promise.all(Array.from({ length: Math.min(t2Conc, tasksT2.length) }, () => runT2Worker()));
+
+      if (myAbort.signal.aborted) throw new Error('Đã dừng theo lệnh giáo viên');
 
       if (outContents.wordform) outContents.wordform = sortAndRenumberCurationBoxV84(outContents.wordform);
       if (outContents.vocab) outContents.vocab = sortAndRenumberCurationBoxV84(outContents.vocab);
       if (outContents.prep) outContents.prep = sortAndRenumberCurationBoxV84(enforceBePrefixForAdjPrepV7(outContents.prep));
 
-      eltProgUpdateV90(gpTokS3, 95, 'Đang lưu 3 danh sách vào Drive B3_AI_LISTS & đổ xuống Bước 4...', 99);
+      eltProgUpdateV90(gpTokS3, 95, 'Đang lưu 3 danh sách vào Drive B3_AI_LISTS...', 99);
+      updateStage3RuntimeProgV10(gradeCode, 96, 'Đang chốt 3 danh sách lên Drive B3_AI_LISTS...', '⏳ Đang lưu Drive B3...');
       const saveRes = await callBackendWithTimeout({
         action: 'saveStage3DirectCandidates', jobKey: corpus.jobKey, gradeCode: corpus.gradeCode, unitName: corpus.unitName,
         driveFolderUrl, contents: outContents, modelsMap
       }, 35000);
       if (saveRes?.status !== 'success') throw new Error(saveRes?.message || 'Lỗi lưu 3 danh sách lên Drive!');
 
+      myRt.s3Running = false;
+      myRt.s3Pct = 100;
+      myRt.s3Detail = '✅ Đã xong 100% Bước 3 & lưu Drive B3!';
       if (gradeWorkspaces[gradeCode] && gradeWorkspaces[gradeCode].stage3Ui) gradeWorkspaces[gradeCode].stage3Ui.b3Url = saveRes.b3FolderUrl || '';
-      const b3Link = document.getElementById('s3DriveB3Link');
-      if (b3Link && saveRes.b3FolderUrl && currentGrade === gradeCode) { b3Link.href = saveRes.b3FolderUrl; b3Link.style.display = 'inline-flex'; }
 
       await fetchDashboardSnapshot();
-      await loadJobIntoCuration(corpus.jobKey, false);
-      if (outContents.wordform) document.getElementById('curationWfBox').value = outContents.wordform;
-      if (outContents.vocab) document.getElementById('curationVocabBox').value = outContents.vocab;
-      if (outContents.prep) document.getElementById('curationPrepBox').value = outContents.prep;
-      evaluateCurationQuality();
-      ['wf', 'voc', 'prep'].forEach(c => toggleBoxColorModeV84(c, true));
-      if (typeof syncProgressiveStepGatesUI === 'function') syncProgressiveStepGatesUI(true);
-      focusMode1Panel('curationStationPanel');
       const secAll = Math.max(1, Math.round((Date.now() - t0All) / 1000));
-      eltProgDoneV90(gpTokS3, 'Xong 100% Bước 3 trong ' + secAll + 's — đã đổ xuống Bước 4!', false);
-      showToast('🎉 [' + corpus.jobKey + '] V9.0.0 MASTER xong trong ' + secAll + 's! (100% OCR thật • 0% tên riêng • 0% trống nghĩa)', 'success');
+      eltProgDoneV90(gpTokS3, 'Xong 100% Bước 3 [' + corpus.jobKey + '] trong ' + secAll + 's!', false);
+
+      // V10.0.0 HARD CROSS-GRADE GUARD: CHỈ ĐỔ XUỐNG BƯỚC 4 & CUỘN MÀN HÌNH NẾU THẦY ĐANG MỞ ĐÚNG KHỐI NÀY!
+      if (currentGrade === gradeCode) {
+        const b3Link = document.getElementById('s3DriveB3Link');
+        if (b3Link && saveRes.b3FolderUrl) { b3Link.href = saveRes.b3FolderUrl; b3Link.style.display = 'inline-flex'; }
+        await loadJobIntoCuration(corpus.jobKey, false);
+        if (currentGrade === gradeCode) {
+          if (outContents.wordform) document.getElementById('curationWfBox').value = outContents.wordform;
+          if (outContents.vocab) document.getElementById('curationVocabBox').value = outContents.vocab;
+          if (outContents.prep) document.getElementById('curationPrepBox').value = outContents.prep;
+          evaluateCurationQuality();
+          ['wf', 'voc', 'prep'].forEach(c => toggleBoxColorModeV84(c, true));
+          syncCurationVisibilityV10();
+          if (typeof syncProgressiveStepGatesUI === 'function') syncProgressiveStepGatesUI(true);
+          focusMode1Panel('curationStationPanel');
+        }
+        showToast('🎉 [' + corpus.jobKey + '] XONG 100% trong ' + secAll + 's — đã tự mở Dạng Màu Bước 4!', 'success');
+      } else {
+        showToast('✅ Khối nền [' + corpus.jobKey + '] đã xong 100% Bước 3 (' + secAll + 's) & lưu Drive! Bấm thẻ ' + gradeCode + ' trên TOP để duyệt.', 'success');
+      }
     } catch (e) {
-      eltProgDoneV90(gpTokS3, 'Lỗi Bước 3: ' + String(e.message || e).slice(0, 60), true);
+      eltProgDoneV90(gpTokS3, 'Lỗi Bước 3 [' + jobKey + ']: ' + String(e.message || e).slice(0, 60), true);
       selectedTypes.forEach(t => {
-        if (document.getElementById('s3Card_' + t)?.classList.contains('running')) {
-          setStage3CardStateV7(t, 'err', '❌ Lỗi', String(e.message || e).slice(0, 80));
+        if ((myRt.s3Cards[t] && myRt.s3Cards[t].state === 'running')) {
+          setStage3CardForGradeV10(gradeCode, t, 'err', '❌ Lỗi', String(e.message || e).slice(0, 80));
         }
       });
-      showToast('❌ Bước 3 DỪNG DO LỖI API (' + e.message + ') — 3 khung Bước 4 chưa bị ghi đè! Hãy bấm Soi LIVE Key hoặc thử lại.', 'error');
+      showToast('❌ Bước 3 [' + jobKey + '] dừng do lỗi (' + e.message + ') — 3 khung Bước 4 không bị ghi đè!', 'error');
     } finally {
+      myRt.s3Running = false;
+      myRt.s3Paused = false;
+      myRt.s3Abort = null;
       stage3RunningGrades.delete(gradeCode);
       stage3CtrlState.running = stage3RunningGrades.size > 0;
-      stage3CtrlState.paused = false;
-      if (btn) { btn.disabled = false; btn.innerText = '⚡ CHẠY RADAR 100% & BÓC 3 LIST SONG SONG ➔ BƯỚC 4'; }
-      if (bP) bP.style.display = 'none';
-      if (bS) bS.style.display = 'none';
+      renderStep3InlineProgressForGradeV10(gradeCode);
+      renderTopGradeCommandBarV10();
+      if (currentGrade === gradeCode) {
+        syncCurationVisibilityV10();
+        if (typeof syncProgressiveStepGatesUI === 'function') syncProgressiveStepGatesUI();
+      }
     }
   }
 
@@ -25020,7 +25573,7 @@ function dedupCrossAndSortAllBoxes() {
             const realM = mustForThisCol.some(m => isHeadMatchingMustWordV74(w, m, 'voc', w));
             if (!k || seenK.has(k) || (doneSet.has(k) && !realM)) return;
             const stems = extractDiversityStemsV87(w);
-            if (!stems.length || stems.some(st => usedRoots.has(st) || wfFamBlock.has(st) || wfFamBlock.has(morphFamilyKeyV7(st)))) return;
+            if (!stems.length || (!realM && stems.some(st => usedRoots.has(st) || wfFamBlock.has(st) || wfFamBlock.has(morphFamilyKeyV7(st))))) return;
             const sc = scoreTermInOcrV88(w, ocrIdx, 'voc');
             if (!realM && sc.hits <= 0) return;
             seenK.add(k); stems.forEach(st => usedRoots.add(st));
@@ -25483,8 +26036,10 @@ function dedupCrossAndSortAllBoxes() {
               const mLow = matchedMust ? matchedMust.toLowerCase() : '';
               if (mLow && wfCoveredMusts.has(mLow)) { removedCross++; mode = 'drop'; continue; }
               const stems = extractDiversityStemsV87(cleanH);
-              if (stems.some(st => usedVocRoots.has(st))) { removedCross++; mode = 'drop'; continue; }
-              if (stems.some(st => wfFamKeys.has(st) || wfFamKeys.has(morphFamilyKeyV7(st)))) { removedCross++; mode = 'drop'; continue; }
+              if (!isMust) {
+                if (stems.some(st => usedVocRoots.has(st))) { removedCross++; mode = 'drop'; continue; }
+                if (stems.some(st => wfFamKeys.has(st) || wfFamKeys.has(morphFamilyKeyV7(st)))) { removedCross++; mode = 'drop'; continue; }
+              }
               stems.forEach(st => usedVocRoots.add(st));
               if (mLow) vocCoveredMusts.add(mLow);
             }

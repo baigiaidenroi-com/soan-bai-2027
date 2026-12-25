@@ -1,0 +1,46 @@
+================================================================================
+ELT STUDIO 2027 — V10.0.0 ULTRA-THIN MULTITASK & ZERO L7 NOISE (25/12/2026 22:28:55)
+================================================================================
+
+1. CÓ GÌ MỚI TRONG V10.0.0 (ĐẠI TU TOÀN DIỆN GIAO DIỆN • ĐA NHIỆM • CHẤT LƯỢNG L6–L9)?
+--------------------------------------------------------------------------------
+[1] GIAO DIỆN MỎNG GỌN 2 THANH NEO CỐ ĐỊNH + THANH CHỈ HUY 4 KHỐI (L6 | L7 | L8 | L9):
+    - Nén 3 thẻ chế độ to 90px thành 3 nút nhỏ gọn ngay trên Hàng 1 (`📘 Soạn Mới` |
+      `📝 Ôn Tập` | `🎯 Giải Đề`), gỡ bỏ các thanh lặp lại bên trong Bước 1–2.
+    - Hàng 3 neo cố định: 4 thẻ Khối `LỚP 6 • LỚP 7 • LỚP 8 • LỚP 9` với 5 chấm tiến
+      trình mini (`B1-2 • B3 • B4 • B5 • B6`) và thanh Progress Bar RIÊNG từng Khối!
+    - Mở Tab Khối nào CHỈ thấy tiến độ của đúng Khối đó (0% hiện nhầm tiến độ L7 trên L9).
+
+[2] ĐA NHIỆM THẬT 4 KHỐI ĐỘC LẬP + BƯỚC 4 "CHƯA XONG 100% = ẨN • XONG = LUÔN DẠNG MÀU":
+    - Chạy đồng thời Bước 3 ở nhiều Khối mà KHÔNG khóa nút nhau, KHÔNG bao giờ để
+      L7 chạy xong ở nền cướp màn hình Bước 4 của L8!
+    - Đúng 1 bước đang chạy sáng đèn viền vàng nổi bật (`v10-running-focus`).
+    - Bước 4 tự động ẨN 3 khung từ vựng khi Khối đó chưa xong 100% Bước 3; cứ thấy
+      3 khung hiện ra là chắc chắn đã xong 100% và LUÔN mở sẵn ở **Dạng Màu + Edit**!
+
+[3] 23 CHIP KEY NHẤP NHÁY LIVE + 5 CHIP GROQ SÁNG XANH LÁ + DIỆT TREO TẦNG 2:
+    - Mọi lượt gọi AI ở Bước 3, AI Lọc Lại, Sửa Format, TSV đều bật nhấp nháy vàng
+      trực tiếp lên đúng chip Key đang chạy kèm tooltip (`🔥 L7:JSON`).
+    - Vá bộ soi Groq (bỏ model lỗi `gpt-oss-120b`, ưu tiên `llama-3.3-70b-versatile`)
+      và tô chip Groq LIVE màu **xanh lá sáng chữ G trắng** + tự động soi khi mở App!
+    - Sửa công thức `%` Tầng 2 dùng số luồng hoàn thành thật (`t2DoneCount`), hạ timeout
+      lẻ còn 38s, chạy song song 2 mẻ + tự rẽ sang Groq chia tải JSON -> nhanh gấp 4–6 lần!
+
+[4] DIỆT SẠCH 6 LỖI CHẤT LƯỢNG DỮ LIỆU CỦA LỚP 7 (ÁP DỤNG CHUNG MỌI KHỐI L6–L9):
+    - Tường lửa chống rác tiếng Việt trong OCR: cắt nguyên từ dính dấu tiếng Việt
+      trước khi tách token + chặn âm tiết Việt không dấu -> 0% `ng NHAU`, `TINH th`,
+      `ng thi LANG`, `xung QUANH`, `ch WORD-BY-WORD`!
+    - Miễn nhiễm 100% cho `FILE MUST` trước Max-1 Root & giao WF -> phủ đủ 100%
+      `obey traffic rules`, `road sign`, `traffic jam`, `traffic rule`!
+    - Chặn danh từ đồ vật/giao thông cụ thể lọt Word Form (`handlebar, lane, seatbelt,
+      helmet, vehicle, pavement, pedestrian, roof, plane...`) và vá vòng repair 3 lượt
+      không bỏ cuộc -> 0% `(đang cập nhật nghĩa)`!
+    - Chặn `avoid SOFT` (V + Adj trần) và `traffic IN` (danh từ tự do + giới từ).
+
+2. CẬP NHẬT NHANH TRONG 20 GIÂY:
+--------------------------------------------------------------------------------
+B1. Giải nén đè ELT_SOAN_BAI_2027_V10_0_0_MASTER.zip vào thư mục code
+    (xóa file HUONG_DAN_V9_9_0_MOI_NHAT.txt cũ cho sạch).
+B2. Chạy: 1_CLICK_DAY_LEN_GITHUB.bat (đợi Vercel deploy ~25 giây).
+B3. Mở Web App -> Ctrl + Shift + R xác nhận góc trên trái hiện V10.0.0.
+    (Bấm `🔬 Soi LIVE` 1 lần để cả 5 chip Groq sáng xanh lá & lưu bộ nhớ đệm).

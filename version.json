@@ -1,13 +1,13 @@
 {
-    "version":  "9.9.0",
+    "version":  "10.0.0",
     "autoReloadWhenIdle":  true,
-    "note":  "V9.9.0 MASTER RULEBOOK LOCK • BASE LEMMA • UNDO CTRL+Z: (1) Rà soát \u0026 xóa sạch 100% tàn dư prompt/bộ lọc cũ trên Bước 3 chính, Harvester OCR, Rescue MUST, Auto-Backfill, AI Lọc Lại, Sửa Format \u0026 Chuẩn Hóa B4 — hợp nhất vào 1 Hiến pháp duy nhất `ELT_MASTER_RULES_V99` + Tab `📜 6. Kho Luật Khóa Cứng`; (2) Khóa 100% nguyên mẫu (Base Lemma) cho Word Form (`ERUPTED` ➔ `ERUPT`) \u0026 Vocabulary (`raising AWARENESS` ➔ `raise AWARENESS`, `coral REEFS` ➔ `coral REEF`) kèm bảo vệ ngoại lệ chuẩn; (3) Diệt 100% cụm ngữ pháp (`do you FANCY`) \u0026 chặn sàn A1/A2 dưới Level L8–L9 (`plastic BOTTLES`, `rare ANIMAL`); (4) Thêm `↩️ Undo (Ctrl+Z)` \u0026 `↪️ Redo (Ctrl+Y)` 40 bước độc lập cho cả 3 khung Từ Vựng Bước 4!",
+    "note":  "V10.0.0 ULTRA-THIN MULTITASK COMMAND • ISOLATED 4-GRADE PROGRESS • ZERO L7 NOISE: (1) Giao diện siêu mỏng gọn 2 thanh + Thanh Chỉ Huy 4 Khối neo cố định với 5 chấm tiến độ \u0026 Progress Bar RIÊNG từng Khối; (2) Đa nhiệm thật 4 Khối độc lập — 0% trộn tiến độ, 0% cướp màn hình giữa L7 và L8; Bước 4 chưa xong 100% tự ẩn, xong 100% luôn mở Dạng Màu + Edit; (3) Chip Key nhấp nháy LIVE trên mọi bước AI + 5 chip Groq sáng xanh lá + diệt treo Tầng 2 (timeout 38s, chạy song song + Groq chia tải); (4) Diệt sạch 6 lỗi L7: tường lửa chống rác tiếng Việt OCR (`ng NHAU`, `TINH th`, `xung QUANH`), miễn nhiễm 100% FILE MUST, chặn danh từ cụ thể lọt WF, 0% `(đang cập nhật nghĩa)`, diệt `avoid SOFT` \u0026 `traffic IN`!",
     "changelog":  [
-                      "📜 1 HIẾN PHÁP LUẬT DUY NHẤT (`ELT_MASTER_RULES_V99`): Đồng bộ 100% vào Bước 3 chính, Harvester, Backfill, AI Lọc Lại, Sửa Format, Chuẩn Hóa B4 \u0026 Tab `📜 6. Kho Luật Khóa Cứng`.",
-                      "🔤 KHÓA NGUYÊN MẪU (BASE LEMMA): WF bỏ `-ed/-ing/-s/-es` (`ERUPTED` ➔ `ERUPT`); Vocab đưa V đầu về V0 (`raising AWARENESS` ➔ `raise AWARENESS`) \u0026 N cuối về số ít (`coral REEFS` ➔ `coral REEF`) có Whitelist ngoại lệ.",
-                      "🛡️ DIỆT 100% CỤM NGỮ PHÁP \u0026 SÀN A1/A2: Chặn sạch `do you FANCY`, `plastic BOTTLES`, `rare ANIMAL`, `wild ANIMALS` trên L8–L9 ở MỌI cổng lọc!",
-                      "↩️ UNDO (Ctrl+Z) \u0026 REDO (Ctrl+Y) 40 BƯỚC ĐỘC LẬP cho từng khung 1️⃣ Word Form, 2️⃣ Vocabulary, 3️⃣ Prep!"
+                      "🎛️ GIAO DIỆN SIÊU MỎNG + THANH CHỈ HUY 4 KHỐI NEO CỐ ĐỊNH (`L6 | L7 | L8 | L9`) có 5 chấm mốc \u0026 Progress Bar RIÊNG từng Khối.",
+                      "🔒 ĐA NHIỆM CÔ LẬP 100% + BƯỚC 4 LUÔN DẠNG MÀU: Chưa xong 100% Bước 3 = ẩn 3 khung; xong 100% = tự mở Dạng Màu + Edit; 0% L7 đè L8!",
+                      "💚 CHIP KEY NHẤP NHÁY LIVE + 5 CHIP GROQ SÁNG XANH LÁ + DIỆT TREO TẦNG 2 (chia mẻ song song + Groq chia tải + timeout 38s).",
+                      "🛡️ DIỆT SẠCH 6 LỖI L7: Tường lửa tiếng Việt OCR (`ng NHAU`/`TINH th`/`xung QUANH`), miễn nhiễm 100% MUST, 0% `(đang cập nhật nghĩa)`, chặn `avoid SOFT` \u0026 `traffic IN`!"
                   ],
-    "buildId":  "20261225_172701",
-    "updatedAtVN":  "25/12/2026 17:27:01"
+    "buildId":  "20261225_222954",
+    "updatedAtVN":  "25/12/2026 22:29:54"
 }

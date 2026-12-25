@@ -1,0 +1,29 @@
+================================================================================
+ELT STUDIO 2027 — V10.2.0 FULL-PANEL DROP • SMART DETECT • UNIVERSAL CHẠY LẠI AI
+Cập nhật: 25/12/2026 23:36:10
+================================================================================
+
+1. CÓ GÌ MỚI TRONG V10.2.0?
+--------------------------------------------------------------------------------
+[1] TỰ NHẬN DIỆN FILE THÔNG MINH 100% (FIX LỖI `OLD STORIES` VÀO NHẦM Ô 1):
+    - Tự chuẩn hóa dấu chấm/gạch (`........OLD STORIES.docx` ➔ Ô 6 Old Story)
+      và nhận đủ số ít/số nhiều Việt–Anh cho cả 7 ô + soi nội dung tới 4.5MB.
+
+[2] KÉO THẢ FILE VÀO BẤT KỲ ĐÂU TRONG NGUYÊN SECTION BƯỚC 1–2:
+    - Thả 1 hoặc nhiều file vào BẤT KỲ vị trí nào trong khung Bước 1–2 -> toàn
+      khung phát sáng viền xanh lá và Smart Inbox tự phân bổ chuẩn vào 7 ô.
+
+[3] ĐỒNG NHẤT NÚT `🤖 Chạy Lại AI` + BẢNG CHỌN MODEL XỊN NHẤT & TIER TOÀN APP:
+    - Đổi gọn nút Bước 5–6 thành `🤖 Chạy Lại AI` (Single Part, FULL 1–10, Image
+      Prompts P6/P7/P8/P10), cùng 3 khung Bước 4, Bước 3, Ôn Tập & Giải Đề.
+    - Bấm vào MỌI nút `🤖 Chạy Lại AI` đều mở Bảng Chọn Model & Tier được sắp xếp
+      tự động XỊN NHẤT LÊN ĐẦU: `Tier S+` ➔ `Tier S` ➔ `Tier A+` ➔ `Tier A` ➔ `Tier B+`
+      (ưu tiên Model 🟢 Đang Sống lên đầu + số Key sống + ghi chú thêm tùy chọn).
+
+2. CẬP NHẬT NHANH TRONG 20 GIÂY:
+--------------------------------------------------------------------------------
+B1. Giải nén đè ELT_SOAN_BAI_2027_V10_2_0_MASTER.zip vào thư mục code
+    (xóa file HUONG_DAN_V10_1_0_MOI_NHAT.txt cũ cho gọn).
+B2. Chạy: 1_CLICK_DAY_LEN_GITHUB.bat (đợi Vercel deploy ~25 giây).
+B3. Mở Web App -> Ctrl + Shift + R xác nhận góc trên trái hiện V10.2.0.
+    (Code.gs chỉ nâng version lên 10.2.0 — đã lên V10.1.0 không cần dán lại).

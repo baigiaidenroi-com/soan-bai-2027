@@ -1,13 +1,12 @@
 {
-    "version":  "10.1.0",
+    "version":  "10.2.0",
     "autoReloadWhenIdle":  true,
-    "note":  "V10.1.0 AUDIT-CLEAN MASTER (18 BẢN VÁ TOÀN DIỆN — 1 GÓI DUY NHẤT): (1) Chuyển Tab 4 Khối tức thời 0ms nhờ RAM Cache + khóa cứng Polling chỉ theo `currentGrade` (0% cướp màn hình giữa L6–L9); (2) Tách 3 nút `🧹 Dọn Nháp Khối Này`, `🗑️ Xóa Sạch Drive Unit Này` (hỏi xác nhận đích danh) \u0026 `✨ Mẻ Mới (4 Khối)` + thêm `📥 Tải Log \u0026 Tự Xóa`; (3) Vá lỗi gạch đỏ oan `BE different FROM` (0% trùng từ tiếng Anh trong tường lửa tiếng Việt) + phân tầng CEFR đồng nhất L6/L7/L8/L9 + đồng bộ 11/11 hàm AI dùng chung 1 Hiến pháp; (4) 5/5 chip Groq xanh lá (chặn orpheus/allam), nhấp nháy chip cả Bước 5, sửa cuộn mượt Tab `📜 6. Kho Luật Khóa Cứng` 6 Trụ Cột \u0026 chặn rò bẫy chéo Khối trên `.DOCX`!",
+    "note":  "V10.2.0 FULL-PANEL DROP B1-2 • SMART AUTO-DETECT • UNIVERSAL BEST-FIRST MODEL+TIER PICKER: (1) Vá nhận diện thông minh 100% file (nhận `OLD STORIES`, `WORDFORMS`, `MUST`, `DONE`, `NGU PHAP`, `PHAT AM` cả số ít/số nhiều \u0026 soi nội dung tới 4.5MB); (2) Kéo thả file vào BẤT KỲ ĐÂU trên nguyên khung Bước 1–2 (không cần ngắm trúng ô Smart Inbox); (3) Đồng nhất nút `🤖 Chạy Lại AI` ở Bước 5–6 (Single Part, Full 1–10, Image Prompts), Bước 4 (3 khung), Bước 3, Ôn Tập \u0026 Giải Đề — bấm vào mở Bảng Chọn Model Xịn Nhất + Tier xếp tự động từ S+ ➔ S ➔ A+ ➔ A ➔ B+ (ưu tiên Model LIVE lên đầu)!",
     "changelog":  [
-                      "⚡ CHUYỂN TAB L6↔L7↔L8↔L9 TỨC THỜI 0ms (RAM Cache độc lập + Polling khóa cứng theo Khối đang mở).",
-                      "🗑️ TÁCH RÕ `🧹 Dọn Nháp Khối Này` \u0026 `🗑️ Xóa Sạch Drive Unit Này` (hỏi xác nhận đích danh) + `📥 Tải Log \u0026 Tự Xóa`.",
-                      "🛡️ VÁ GẠCH ĐỎ OAN `BE different FROM` (0% trùng tiếng Anh) + phân tầng CEFR cả 4 Khối L6/L7/L8/L9 + đồng bộ 11/11 prompt AI.",
-                      "💚 5/5 CHIP GROQ XANH LÁ (chặn orpheus/allam), nhấp nháy chip cả Bước 5 \u0026 cuộn mượt Tab `📜 6. Kho Luật Khóa Cứng` 6 Trụ Cột!"
+                      "🧠 TỰ NHẬN DIỆN FILE SIÊU THÔNG MINH: Fix triệt để `OLD STORIES.docx` vào đúng Ô 6 (hỗ trợ đủ số ít/số nhiều Việt–Anh \u0026 soi nội dung tới 4.5MB).",
+                      "📥 KÉO THẢ NGUYÊN SECTION BƯỚC 1–2: Thả file vào bất kỳ đâu trong Bước 1–2, toàn khung phát sáng xanh lá \u0026 tự phân bổ 7 ô (không cần ngắm trúng ô Smart Inbox!).",
+                      "🏆 NÚT `🤖 Chạy Lại AI` + BẢNG CHỌN MODEL XỊN NHẤT \u0026 TIER TOÀN APP: Đổi gọn nút Bước 5–6 thành `🤖 Chạy Lại AI`; mọi nút `🤖 Chạy Lại AI` (B3, B4, B5–6 Parts \u0026 Ảnh, Ôn Tập, Giải Đề) đều mở bảng chọn Model + Tier xếp từ xịn nhất (Tier S+ ➔ S ➔ A+ ➔ A ➔ B+ / Groq) lên đầu!"
                   ],
-    "buildId":  "20261225_231359",
-    "updatedAtVN":  "25/12/2026 23:13:59"
+    "buildId":  "20261225_233711",
+    "updatedAtVN":  "25/12/2026 23:37:11"
 }

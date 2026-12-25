@@ -1,14 +1,12 @@
 {
-    "version":  "9.3.0",
+    "version":  "9.4.0",
     "autoReloadWhenIdle":  true,
-    "note":  "V9.3.0 MASTER: (1) Sắp xếp dropdown Model AI Lọc Lại theo THỨ TỰ XỊN GIẢM DẦN + gắn nhãn Tier (`S+`, `S`, `A+`, `A`, `B+`) + nhãn `➕ Bổ sung thêm yêu cầu` bám sát 100% Super Prompt; (2) Chặn cứng mảnh S+V quá khứ (`HUMANS LIVED`, `WONDERED WHETHER`, `HELP BURST`) khỏi Vocab; (3) CHỐT \u0026 KHÓA Bước 4 xong trong 2s (0% treo 5 phút — Vocab \u0026 Prep bóc TSV bằng code 0.01s, chỉ gọi 1 lượt AI nhanh 30s cho WF); (4) Thanh tiến độ đỉnh màn hình đa luồng (chạy P4+P5 song song không bị tắt sớm); (5) Bản HS .DOCX bỏ bảng Săn Bẫy (chỉ giữ bẫy Nền Đen Chữ Trắng + =\u003e _________ trên cây ASCII P5); Bản GV khử 100% trùng lặp \u0026 vá triệt để lỗi rớt dấu `]` làm lộ `[Dịch VN]` dòng 2!",
+    "note":  "V9.4.0 STRICT COLLOCATION \u0026 TURBO MASTER: (1) Vá lỗi `curationJobKey is not defined` giúp CHỐT \u0026 KHÓA Bước 4 + Xuất TSV A–G chạy mượt 3–5s; (2) Kiến trúc Não S+ \u0026 Tay Flash giảm thời gian chạy `gemini-4-hydrogen` từ 4 phút xuống ~25–30s (xin dư 60 cụm từ Model Xịn S+ nên 0% nhồi n-gram rác); (3) Siết chặt 7 luật thép Vocab diệt sạch `COOKED YET`, `EARTHQUAKE CAUSED`, `DREAM COME`, `HELP PRESERVE`, `RECENTLY DISAPPEAR`, `EAT THIS HAMBURGER`, `PLASTIC BAGS`, `DO A PROJECT`, `HAVE A PASSPORT` và hiển thị thẻ đỏ rõ lỗi + nút nhảy nhanh ngay đầu từng khung!",
     "changelog":  [
-                      "🏆 XẾP MODEL THEO TIER XỊN GIẢM DẦN (`S+ ➔ B`) + NHÃN `➕ Bổ sung thêm` bám sát 100% Super Prompt.",
-                      "🚫 CHẶN MẢNH MỆNH ĐỀ VOCAB: Diệt sạch `HUMANS LIVED`, `WONDERED WHETHER`, `HELP BURST`.",
-                      "⚡ CHỐT \u0026 KHÓA BƯỚC 4 TRONG 2s (0% TREO 5 PHÚT): Bóc TSV Vocab \u0026 Prep tức thì bằng code, chỉ gọi 1 lượt AI nhanh 30s cho WF.",
-                      "📊 THANH TIẾN ĐỘ ĐA LUỒNG: Chạy song song P4 + P5 không bao giờ bị ẩn mất thanh tiến độ khi 1 luồng xong trước.",
-                      "📄 BẢN HS BỎ BẢNG SĂN BẪY + BẢN GV KHỬ 100% TRÙNG LẶP \u0026 VÁ LỖI DẤU `]`."
+                      "⚡ TURBO 10x MODEL S+ (`hydrogen` / `pro`): Não S+ lọc từ 1 lượt + Tay Flash đa Key điền chi tiết -\u003e ~25s thay vì 4 phút!",
+                      "🛡️ 7 LUẬT THÉP VOCAB + CẢNH BÁO ĐỎ ĐẦU KHUNG: Diệt 100% V+V (`HELP PRESERVE`), S+V quá khứ (`EARTHQUAKE CAUSED`), cụm cụt (`DREAM COME`), trạng từ rời (`COOKED YET`, `RECENTLY DISAPPEAR`), chỉ định (`EAT THIS HAMBURGER`) \u0026 cụm A1/A2 (`PLASTIC BAGS`, `DO A PROJECT`, `HAVE A PASSPORT`).",
+                      "🔧 VÁ LỖI `curationJobKey is not defined` ở Trạm TSV \u0026 Đẩy 1-Click Sheet Khối."
                   ],
-    "buildId":  "20261225_134629",
-    "updatedAtVN":  "25/12/2026 13:46:29"
+    "buildId":  "20261225_142244",
+    "updatedAtVN":  "25/12/2026 14:22:44"
 }

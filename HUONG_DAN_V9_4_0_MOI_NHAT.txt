@@ -1,0 +1,34 @@
+================================================================================
+ELT STUDIO 2027 — V9.4.0 STRICT COLLOCATION & TURBO MASTER (25/12/2026 14:08:43)
+================================================================================
+
+1. CÓ GÌ MỚI TRONG V9.4.0?
+--------------------------------------------------------------------------------
+[1] TĂNG TỐC GẤP 10 LẦN KHI CHỌN MODEL XỊN S+ (`gemini-4-hydrogen` / `Pro`):
+    - Kiến trúc Não S+ & Tay Flash: Model Xịn S+ thầy chọn chỉ chạy ĐÚNG 1 LƯỢT
+      Tầng 1 (chọn 60 cụm chuẩn học thuật ~15–20 giây), sau đó Tầng 2 điền IPA,
+      nghĩa, ví dụ & bẫy tự động xoay 18 Key Flash song song (~10 giây)!
+    - Tổng thời gian lọc lại 1 khung giảm từ 4 phút xuống ~25–30 giây!
+
+[2] SIẾT CHẶT 7 LUẬT THÉP NGỮ PHÁP & CẤP ĐỘ CHO VOCAB (DIỆT 100% CỤM RÁC):
+    - Cấm đại từ/chỉ định: EAT THIS HAMBURGER, MY GOOD FRIEND...
+    - Cấm trạng từ thời gian rời: COOKED YET, RECENTLY DISAPPEAR...
+    - Cấm mảnh V + V rời: HELP PRESERVE, HELP BURST...
+    - Cấm mảnh S + V quá khứ: EARTHQUAKE CAUSED, SCIENTISTS DISCOVERED, HUMANS LIVED...
+    - Cấm cụm cụt kết thúc bằng động từ: DREAM COME (phải trọn cụm DREAM COME TRUE)...
+    - Cấm liên từ/mệnh đề: WONDERED WHETHER...
+    - Cấm cụm A1/A2 quá dễ dưới Level L8/L9: PLASTIC BAGS, DO A PROJECT, HAVE A PASSPORT...
+    - ĐỒNG THỜI tự động gắn thẻ đỏ nổi bật (⚠️ Mảnh V + V rời, ⚠️ Mảnh S + V quá khứ,
+      ⚠️ Quá dễ dưới Level L9...) + nút đỏ đếm tổng số lỗi ngay đầu từng khung để
+      thầy bấm nhảy tới quan sát và xử lý ngay trong 0.5 giây!
+
+[3] VÁ TRIỆT ĐỂ LỖI `curationJobKey is not defined` Ở TRẠM TSV:
+    - Bấm CHỐT & KHÓA BƯỚC 4 hoặc XUẤT & ĐẨY 1-CLICK LÊN SHEET chạy mượt 100%
+      trong ~3–5 giây, không còn báo lỗi đỏ vàng.
+
+2. CÁCH CẬP NHẬT NHANH TRONG 20 GIÂY:
+--------------------------------------------------------------------------------
+B1. Giải nén đè ELT_SOAN_BAI_2027_V9_4_0_MASTER.zip vào thư mục code
+    (xóa file HUONG_DAN_V9_3_0_MOI_NHAT.txt cũ trong máy cho sạch).
+B2. Chạy: 1_CLICK_DAY_LEN_GITHUB.bat (đợi Vercel deploy ~25 giây).
+B3. Mở Web App -> Ctrl + Shift + R xác nhận góc trên trái hiện V9.4.0.

@@ -1,12 +1,12 @@
 {
-    "version":  "9.4.0",
+    "version":  "9.5.0",
     "autoReloadWhenIdle":  true,
-    "note":  "V9.4.0 STRICT COLLOCATION \u0026 TURBO MASTER: (1) Vá lỗi `curationJobKey is not defined` giúp CHỐT \u0026 KHÓA Bước 4 + Xuất TSV A–G chạy mượt 3–5s; (2) Kiến trúc Não S+ \u0026 Tay Flash giảm thời gian chạy `gemini-4-hydrogen` từ 4 phút xuống ~25–30s (xin dư 60 cụm từ Model Xịn S+ nên 0% nhồi n-gram rác); (3) Siết chặt 7 luật thép Vocab diệt sạch `COOKED YET`, `EARTHQUAKE CAUSED`, `DREAM COME`, `HELP PRESERVE`, `RECENTLY DISAPPEAR`, `EAT THIS HAMBURGER`, `PLASTIC BAGS`, `DO A PROJECT`, `HAVE A PASSPORT` và hiển thị thẻ đỏ rõ lỗi + nút nhảy nhanh ngay đầu từng khung!",
+    "note":  "V9.5.0 VOCAB CLOZE \u0026 BOLD-TARGET MASTER: (1) Tự động chọn ĐÚNG 1 TỪ đục lỗ cho mỗi collocation Vocab (ưu tiên #1 MUST* \u003e #2 từ khó/học thuật B1–C1) + nút chọn 1-Click ngay trên từng thẻ màu Bước 4; (2) Xuất TSV Trả Bài đục lỗ 1 từ giống Prep kèm gợi ý chữ cái đầu chống nhầm đồng nghĩa (`preserve b...* — bảo tồn đa dạng sinh học` | `BIODIVERSITY*`), có 3 chế độ chọn nhanh; (3) Trên tài liệu `.DOCX` (Part 2/3 \u0026 Cây Part 4/5), chỉ IN ĐẬM HOA đúng từ cần HS điền (`preserve **BIODIVERSITY***`, `**SCENIC** landscape`, `be covered **IN***`) ở cả đầu mục lẫn câu ví dụ!",
     "changelog":  [
-                      "⚡ TURBO 10x MODEL S+ (`hydrogen` / `pro`): Não S+ lọc từ 1 lượt + Tay Flash đa Key điền chi tiết -\u003e ~25s thay vì 4 phút!",
-                      "🛡️ 7 LUẬT THÉP VOCAB + CẢNH BÁO ĐỎ ĐẦU KHUNG: Diệt 100% V+V (`HELP PRESERVE`), S+V quá khứ (`EARTHQUAKE CAUSED`), cụm cụt (`DREAM COME`), trạng từ rời (`COOKED YET`, `RECENTLY DISAPPEAR`), chỉ định (`EAT THIS HAMBURGER`) \u0026 cụm A1/A2 (`PLASTIC BAGS`, `DO A PROJECT`, `HAVE A PASSPORT`).",
-                      "🔧 VÁ LỖI `curationJobKey is not defined` ở Trạm TSV \u0026 Đẩy 1-Click Sheet Khối."
+                      "🎯 VOCAB ĐỤC LỖ 1 TỪ (ƯU TIÊN MUST* \u003e TỪ KHÓ): 1-Click đổi từ đục lỗ trực tiếp trên từng thẻ Vocab ở Bước 4.",
+                      "💡 TSV TRẢ BÀI GIỐNG PREP + GỢI Ý CHỮ ĐẦU (`b...`): HS chỉ gõ 1 từ duy nhất, hiện đủ các từ còn lại của collocation, chống nhầm đồng nghĩa (`scenic` vs `beautiful`).",
+                      "📄 WORD `.DOCX` IN ĐẬM HOA ĐÚNG TỪ CẦN ĐIỀN: Đồng bộ 1:1 giữa tài liệu ôn bài trên giấy (`preserve **BIODIVERSITY***`) và đề kiểm tra Trả Bài!"
                   ],
-    "buildId":  "20261225_142244",
-    "updatedAtVN":  "25/12/2026 14:22:44"
+    "buildId":  "20261225_145703",
+    "updatedAtVN":  "25/12/2026 14:57:03"
 }

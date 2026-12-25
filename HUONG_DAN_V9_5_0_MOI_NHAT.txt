@@ -1,0 +1,38 @@
+================================================================================
+ELT STUDIO 2027 — V9.5.0 VOCAB CLOZE & BOLD-TARGET MASTER (25/12/2026 14:47:05)
+================================================================================
+
+1. CÓ GÌ MỚI TRONG V9.5.0?
+--------------------------------------------------------------------------------
+[1] ĐỤC LỖ 1 TỪ TRỌNG TÂM CHO VOCAB (GIỐNG PREP — GIẢM 65% LƯỢNG GÕ CHO HỌC SINH!):
+    - Hệ thống tự động chọn ĐÚNG 1 TỪ ĐẮT GIÁ NHẤT trong mỗi collocation 2–3 từ:
+      * Ưu tiên #1: Từ nằm trong danh sách MUST* của thầy (VD: preserve BIODIVERSITY*).
+      * Ưu tiên #2: Từ khó / học thuật B1–C1 nhất (VD: SCENIC landscape, coral BLEACHING).
+    - Trên mỗi thẻ Vocab ở Bước 4 có nút từ nhỏ (🎯 Đục lỗ: [preserve] [★ BIODIVERSITY])
+      — thầy bấm 1 chạm vào chữ bất kỳ để đổi từ cần điền ngay lập tức!
+    - Có nút 🎯 Tự chọn từ đục lỗ ngay đầu khung Vocab để chuyển nhanh cả 50 cụm cũ.
+
+[2] TRẠM TSV A–G TƯƠNG THÍCH NGAY APP TRẢ BÀI + GỢI Ý CHỮ CÁI ĐẦU (`b...`):
+    - Mặc định xuất chuẩn đục lỗ 1 từ kèm gợi ý chữ cái đầu để chống nhầm từ đồng nghĩa:
+      * Cột C: `preserve b...* — bảo tồn đa dạng sinh học`
+      * Cột D: `BIODIVERSITY*` (học sinh chỉ phải gõ đúng 1 từ duy nhất!)
+      * Cột F: `bảo tồn đa dạng sinh học`
+      * Cột G: Tự trích giải thích thuật ngữ chuyên biệt `(đồi hình nón...)` nếu có!
+    - Trong ⚙️ Công cụ phụ có 2 hộp chọn nhanh:
+      * Chế độ Vocab: Đục lỗ + Nghĩa Cột C (mặc định) / Đục lỗ Chuẩn Prep / Gõ Full cụm.
+      * Gợi ý: Chữ cái đầu (`preserve b...` — mặc định) / Ẩn hoàn toàn (`preserve ...`).
+
+[3] TÀI LIỆU WORD `.DOCX` IN ĐẬM HOA TỪ CẦN ĐIỀN (HỌC GÌ — KIỂM TRA ĐÚNG CHỮ ĐÓ!):
+    - Trong cả Bảng Part 2/3 lẫn Cây ASCII Part 4/5 (Bản HS & Bản GV):
+      * Các từ ngữ cảnh đi kèm in thường nhẹ nhàng.
+      * CHỈ ĐÚNG 1 TỪ CẦN HỌC SINH ĐIỀN được in **ĐẬM + VIẾT HOA** ở cả từ khóa
+        lẫn bên trong câu ví dụ (VD: `preserve **BIODIVERSITY***`, `**SCENIC** landscape`,
+        `be covered **IN***`), giúp mắt học sinh bám trúng trọng tâm khi ôn bài!
+
+2. CÁCH CẬP NHẬT NHANH TRONG 20 GIÂY:
+--------------------------------------------------------------------------------
+B1. Giải nén đè ELT_SOAN_BAI_2027_V9_5_0_MASTER.zip vào thư mục code
+    (xóa file HUONG_DAN_V9_4_0_MOI_NHAT.txt cũ cho sạch).
+B2. Chạy: 1_CLICK_DAY_LEN_GITHUB.bat (đợi Vercel deploy ~25 giây).
+B3. Mở Web App -> Ctrl + Shift + R xác nhận góc trên trái hiện V9.5.0.
+    (Code.gs chỉ tăng mã phiên bản lên 9.5.0, không đổi logic API).

@@ -1,0 +1,49 @@
+================================================================================
+ELT STUDIO 2027 — V9.0.0 MASTER (CẬP NHẬT NGÀY 25/12/2026 10:31:42)
+================================================================================
+
+1. CÓ GÌ MỚI TRONG V9.0.0?
+--------------------------------------------------------------------------------
+[1] THANH TIẾN ĐỘ SIÊU MỎNG ĐỈNH MÀN HÌNH (28px • 0% CHE CHỮ):
+    - Tự xuất hiện trên cùng màn hình mỗi khi bấm BẤT KỲ nút nào (OCR, Bước 3,
+      Master Fix, Sửa Format, Xuất TSV, Auto 1->10 Parts, Xuất Word, Soi LIVE...).
+    - Hiển thị % thực + tên bước đang chạy + đồng hồ đếm thời gian, đẩy gọn
+      nội dung trang xuống 28px nên KHÔNG BAO GIỜ che chữ trên PC hay điện thoại.
+
+[2] QUY ƯỚC MÀU RÕ RÀNG & SỬA TRỰC TIẾP NGAY TRÊN KHUNG 🎨 MÀU:
+    - Bỏ nền vàng chói; thống nhất cả 3 khung (🎨 Màu & 👁️ Bảng/Cây):
+        * MUST (NHÓM 1 / có dấu *): CHỮ ĐEN ĐẬM (#0f172a).
+        * BỔ SUNG (NHÓM 2): CHỮ XANH ĐẬM (#1d4ed8).
+    - Bấm thẳng vào bất kỳ dòng chữ nào trên khung 🎨 Màu để sửa tại chỗ (bấm
+      Enter để chốt, bấm nút ✕ góc phải để xóa nhanh 1 mục).
+
+[3] CHUẨN HÓA TRIỆT ĐỂ 3 KHUNG TỪ VỰNG (XUYÊN SUỐT B3 -> B4 -> B5-6 -> WORD):
+    - 1️⃣ WORD FORM (25 gốc • 100% OCR + MUST):
+        * Liệt kê ĐỦ tất cả TÍNH TỪ DỄ NHẦM cùng họ kèm nghĩa phân biệt gọn
+          (VD: varied / various / variable, diverse / diversified...).
+        * TRẠNG TỪ (adv): CHỈ liệt kê 1-2 trạng từ thông dụng nhất.
+        * Khối L6: 3-4 dạng thông dụng + Phủ định thông dụng (un-/im-/in-/dis-).
+        * Khóa cứng WF ∩ VOCAB = ∅ kể cả từ MUST.
+    - 2️⃣ VOCABULARY (Đủ 50/50 cụm 2-3 từ • 100% OCR thật + 100% MUST):
+        * CẤM 100% giới từ ở mọi vị trí (đầu/giữa/cuối), cấm modal, cấm nhãn từ loại.
+        * CẤM 100% Tên riêng / Quốc tịch / Địa danh / Thương hiệu (Nepalese,
+          Amazon, Niagara, UNESCO, Jeep... + tự quét chữ viết hoa giữa câu OCR).
+        * Thuật ngữ chuyên biệt (CINDER CONE, CORAL BLEACHING...): tự ghi thêm
+          giải thích ngắn 6-14 từ dễ hiểu cho học sinh, giữ nguyên đến file Word.
+        * Chia Tầng 2 Vocab thành 6 gói nhỏ (9 cụm/gói) chống cụt JSON & nhẹ RAM.
+    - 3️⃣ PREP & PHRASAL VERBS (20 cụm • 100% OCR thật + 0% trống nghĩa):
+        * Cấm cụm Danh từ + giới từ rời (trip TO, permission TO) & cụm A1/A2 ở L9.
+        * Tự thêm dòng bẫy đổi giới từ IN ĐẬM IN HOA: [⚠️ DỄ NHẦM: ...]
+          (VD: success OF -> [⚠️ DỄ NHẦM: SUCCEED IN (v) | BE SUCCESSFUL IN (adj)])
+          và tự động hiển thị nổi bật xuyên suốt Bước 4, Part 2, Part 4-5 & Word!
+
+2. CÁCH CẬP NHẬT NHANH TRONG 30 GIÂY:
+--------------------------------------------------------------------------------
+B1. Giải nén đè file ELT_SOAN_BAI_2027_V9_0_0_MASTER.zip vào thư mục code của thầy
+    (xóa bớt các file HUONG_DAN_*.txt cũ trong thư mục máy tính cho sạch gọn).
+B2. Chạy file: 1_CLICK_DAY_LEN_GITHUB.bat (đợi Vercel deploy ~25 giây).
+B3. Đồng bộ Backend Google Apps Script (khuyến nghị cho P1-P3 & Word):
+    Mở file Code_gs_V9_0_0_FULL.txt -> Ctrl+A, Ctrl+C -> dán đè vào Code.gs trên
+    Apps Script -> Lưu -> Triển khai -> Quản lý các bản triển khai -> Chọn phiên bản mới.
+B4. Mở Web App trên Chrome -> nhấn Ctrl + Shift + R xác nhận góc trên trái hiện V9.0.0.
+B5. Bấm 🔍 Soi LIVE (nếu cần) -> chạy ⚡ CHẠY RADAR 100% & BÓC 3 LIST SONG SONG ➔ BƯỚC 4.

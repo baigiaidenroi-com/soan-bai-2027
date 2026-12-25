@@ -8,7 +8,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "8.9.0",
+  VERSION: "9.0.0",
   DEFAULT_ROOT_FOLDER_ID: "1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
@@ -4252,7 +4252,7 @@ function buildStage5SuperPrompt_(partNum, ctx) {
       "- Bảng đúng 8 cột: `| No. | Từ vựng | Từ loại | IPA | Nghĩa tiếng Việt | ĐỒNG NGHĨA | TỪ TRÁI NGHĨA | Ví dụ |`\n" +
       "- Từ gốc: đánh `No.` (1, 2, 3...), viết **IN HOA**, giữ nguyên `*` nếu là MUST. Loại họ từ tầm thường chỉ đổi từ loại giống hệt chính tả.\n" +
       "- Từ phát sinh ngay bên dưới từ gốc: CHỈ GỒM các từ CÙNG GỐC HÌNH THÁI trực tiếp, **để trống ô `No.`**, viết **IN HOA 100%**, **KHÔNG gắn `*`**.\n" +
-      "- BẮT BUỘC hiển thị đầy đủ các dạng từ phát sinh đúng trình độ Khối " + ctx.gradeCode + " (riêng L9: FULL 100% mọi dạng từ phát sinh tự nhiên thực chiến N/V/ADJ/ADV & phủ định tiền tố, chỉ bỏ từ cực cổ/unnatural; L6-L8 cân bằng nâng cao gây WOW không gây ngợp). Không in đậm `**` trong ô bảng.\n" +
+      "- BẮT BUỘC hiển thị đầy đủ các dạng từ phát sinh đúng trình độ Khối " + ctx.gradeCode + " (L6: 3-4 dạng + phủ định thông dụng; L7-L9: đủ dạng thực chiến + phủ định thông dụng). **BẮT BUỘC liệt kê ĐỦ TẤT CẢ TÍNH TỪ DỄ NHẦM cùng họ kèm nghĩa phân biệt gọn (VD: varied/various/variable, diverse/diversified...); TRẠNG TỪ (adv): CHỈ liệt kê 1–2 adv thông dụng nhất, KHÔNG tự đẻ adv cho mọi adj!** Không in đậm `**` trong ô bảng.\n" +
       "- Cột Nghĩa tiếng Việt ghi `[C/U]` khi là danh từ. Cột ĐỒNG NGHĨA / TỪ TRÁI NGHĨA viết `sentence case`, >=2 từ tự nhiên (không có để TRỐNG — cấm `—`).\n" +
       "- Cột Ví dụ: **8–12 từ**, từ xung quanh đơn giản A1-A2, BẮT BUỘC đủ Chủ ngữ + Động từ (S+V, cấm cụm cụt/mệnh lệnh cụt), từ khóa IN HOA, kèm `[Dịch tiếng Việt]`.\n\n" +
       "=== NGUỒN WORD FORM ĐÃ KHÓA (1B) ===\n" + ctx.lockedWf;
@@ -4269,7 +4269,8 @@ function buildStage5SuperPrompt_(partNum, ctx) {
       "- Cột `Giới từ` ở 2A viết chữ thường (`for`, `with`, `in`, `of`...).\n" +
       "- Trong `Cụm từ` và `Ví dụ`: CHỈ viết **IN HOA DUY NHẤT giới từ / tiểu từ mục tiêu** (VD: `AT an early age`, `BE based ON`, `BE dependent ON*`, `pass down THROUGH`, `stay away FROM`), viết thường các từ khác trong cụm; giữ `*` nếu là MUST.\n" +
       "- `ĐỒNG NGHĨA / TỪ TRÁI NGHĨA`: `sentence case`, >=2 từ chuẩn khớp toàn cụm, không có để TRỐNG.\n" +
-      "- Ví dụ **8–12 từ**, từ xung quanh đơn giản A1-A2, BẮT BUỘC đủ Chủ ngữ + Động từ (S+V), kèm `[Dịch tiếng Việt]`.\n\n" +
+      "- Ví dụ **8–12 từ**, từ xung quanh đơn giản A1-A2, BẮT BUỘC đủ Chủ ngữ + Động từ (S+V), kèm `[Dịch tiếng Việt]`.\n" +
+      "- **BẮT BUỘC GIỮ 100% BẪY ĐỔI GIỚI TỪ DỄ NHẦM (`[⚠️ DỄ NHẦM: ...]`):** Nếu mục có dòng `- Dễ nhầm:` trong nguồn 1B, giữ nguyên văn IN HOA đặt ngay cuối ô `Nghĩa tiếng Việt` (VD: `[⚠️ DỄ NHẦM: SUCCEED IN (v) | BE SUCCESSFUL IN (adj)]`).\n\n" +
       "=== NGUỒN PREP & PHRASAL VERBS ĐÃ KHÓA (1B) ===\n" + ctx.lockedPrep;
   }
   if (partNum === 3) {
@@ -4280,7 +4281,8 @@ function buildStage5SuperPrompt_(partNum, ctx) {
       "- Mở đầu mỗi nhóm chủ đề bằng 1 dòng riêng: `| **THEME 1: [ENGLISH THEME NAME IN ALL CAPS]** | | | | | | |` (100% PURE ENGLISH — NEVER Vietnamese `Chủ đề`) (dùng 100% từ đã khóa ở 1B).\n" +
       "- `Cụm từ (KW)`: **IN HOA 100%**, giữ `*` cho MUST. Không in đậm `**` trong ô dữ liệu.\n" +
       "- `ĐỒNG NGHĨA / TỪ TRÁI NGHĨA`: `sentence case`, >=2 từ chuẩn khớp ngữ cảnh, không có để TRỐNG.\n" +
-      "- `Ví dụ`: **8–12 từ**, dùng từ đơn giản A1-A2 quanh từ khóa IN HOA, BẮT BUỘC đủ Chủ ngữ + Động từ (S+V), kèm `[Dịch tiếng Việt]`.\n\n" +
+      "- `Ví dụ`: **8–12 từ**, dùng từ đơn giản A1-A2 quanh từ khóa IN HOA, BẮT BUỘC đủ Chủ ngữ + Động từ (S+V), kèm `[Dịch tiếng Việt]`.\n" +
+      "- **BẮT BUỘC GIỮ 100% GIẢI THÍCH THUẬT NGỮ CHUYÊN BIỆT:** Mọi cụm có phần giải thích ngắn trong ngoặc `(...)` sau nghĩa tiếng Việt trong nguồn 1B PHẢI GIỮ NGUYÊN VĂN 100%.\n\n" +
       "=== NGUỒN VOCABULARY ĐÃ KHÓA (1B) ===\n" + ctx.lockedVoc;
   }
   if (partNum === 4) {
@@ -4997,7 +4999,7 @@ function normalizeDecodingBulletLine_(rawLine) {
 }
 function appendStyledParaDoc_(body, rawLine, fontSize, boldAll, colorHex, spaceBefore, fontFamily, opts) {
   opts = opts || {};
-  var clean = String(rawLine || "").replace(/<br\s*\/?>/gi, "\n");
+  var clean = String(rawLine || "").replace(/<br\s*\/?>/gi, "\n").replace(/(\[\s*⚠️?\s*DỄ\s*NHẦM\s*:[^\]]+\])/gi, "**$1**");
   var boldRanges = [], underRanges = [], plain = "", re = /\*\*(.+?)\*\*|<u>([\s\S]+?)<\/u>/gi, lastIdx = 0, m;
   while ((m = re.exec(clean)) !== null) {
     plain += clean.slice(lastIdx, m.index);

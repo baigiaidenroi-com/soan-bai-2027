@@ -1,13 +1,13 @@
 {
-    "version":  "8.9.0",
+    "version":  "9.0.0",
     "autoReloadWhenIdle":  true,
-    "note":  "V8.9.0 ZERO-LOOPHOLE \u0026 CLEAN-UI MASTER: (1) Đóng kín 100% lỗ hổng ngữ pháp 3 khung: Vocab CẤM TUYỆT ĐỐI mọi giới từ ở đầu/giữa/cuối (`INTO A PARADISE`, `BIODIVERSITY FOR`), cấm modal (`MUST OCCUR`), cấm nhãn từ loại (`PERMISSION NOUN`), khóa cứng WF ∩ VOCAB = ∅ kể cả MUST (nâng cấp `morphFamilyKeyV7` nhận diện `locate↔location`, `permit↔permission`...); Prep CẤM cụm danh từ+giới từ rời (`trip TO`, `permission TO`), cấm bẫy infinitive `V+to-V`, nâng bộ chặn L9 (`be keen on`, `be fond of`...); WF L6 bổ sung Phủ định thông dụng + tự lọc bỏ `V-ing (n)` giả (`accessing`) \u0026 từ tài chính cổ (`annuitant/annuity`); (2) Tách mẻ Tầng 2 (10+10 Prep, 13+12 WF, ≤10 Vocab) + cơ chế tự sửa Zero-Empty -\u003e DIỆT 100% lỗi `— (đang cập nhật nghĩa)` \u0026 dòng trống; (3) Quét toán học toàn văn OCR (`harvestAllOcrCollocationsMathV89`) ưu tiên từ phổ biến lặp nhiều lần \u0026 KEY bài Reading -\u003e đạt tối đa mốc 25/50/20 chỉ bằng 100% OCR thật (0% chế ngoài); (4) Tái thiết kế giao diện tinh gọn: nổi bật to rõ các nút hành động chính mỗi bước, ẩn gọn các công cụ ít dùng vào ngăn `⚙️ ... ▾` 1-click (giữ đủ 100% tính năng)!",
+    "note":  "V9.0.0 MASTER (50/50 OCR • LIVE % BAR • INLINE COLOR EDIT): (1) Thanh tiến độ siêu mỏng 28px dính đỉnh màn hình (0% che chữ, tự đẩy sticky-bar xuống 28px) hiển thị % thực + đồng hồ cho MỌI nút (OCR, B3, B4, B5-6, Word, ZIP, KeyHub, callBackend); (2) Thống nhất bảng màu MUST = ĐEN ĐẬM / BỔ SUNG = XANH ĐẬM (bỏ nền vàng chói) \u0026 cho phép SỬA TRỰC TIẾP ngay trên khung 🎨 Màu; (3) Đủ 50/50 Vocab 100% OCR thật + cứu 100% MUST + cấm 100% tên riêng/quốc tịch/thương hiệu + giải thích ngắn thuật ngữ chuyên biệt + WF đủ tính từ dễ nhầm \u0026 chỉ 1-2 ADV thông dụng + Prep tự hiện khung [⚠️ DỄ NHẦM: ...] IN ĐẬM IN HOA xuyên suốt đến Bước 5-6 \u0026 file Word .DOCX; (4) Dọn sạch 15 file hướng dẫn cũ, chỉ giữ duy nhất HUONG_DAN_V9_0_0_MOI_NHAT.txt!",
     "changelog":  [
-                      "🔒 VOCABULARY ZERO-PREP \u0026 ZERO-LOOPHOLE: Cấm cứng 100% giới từ ở mọi vị trí (đầu/giữa/cuối), modal verb, nhãn từ loại `NOUN/VERB`, cụm A1 tầm thường; khóa tuyệt đối WF ∩ VOCAB = ∅ kể cả từ MUST (`locate↔location`, `permit↔permission` không bao giờ lặp bản sao sang Vocab).",
-                      "🛠️ DIỆT 100% LỖI PREP (`(đang cập nhật nghĩa)` \u0026 `trip TO / permission TO / BE keen ON`): Tách mẻ Tầng 2 + cơ chế tự vá Zero-Empty 2 vòng, chặn cụm Danh từ+giới từ rời \u0026 bẫy infinitive, bổ sung bộ lọc L9.",
-                      "📚 ĐẠT TỐI ĐA 50/50 CHỈ TỪ 100% OCR THẬT \u0026 READING KEY: Bộ săn toán học `harvestAllOcrCollocationsMathV89` quét 100% toàn văn OCR ưu tiên từ phổ biến lặp cao \u0026 đáp án bài Reading/Vocab — 0% chế ngoài, 0% [Bù SGK]!",
-                      "✨ GIAO DIỆN TINH GỌN, KHOA HỌC: Nút quan trọng dùng hàng ngày phóng to nổi bật (Hero CTA); nút ít dùng thu gọn vào ngăn `⚙️ ... ▾` ở mỗi bước — giữ nguyên 100% mọi tính năng!"
+                      "📊 THANH TIẾN ĐỘ ĐỈNH MÀN HÌNH 28px (0% CHE CHỮ): Tự hiện % thực + đồng hồ cho MỌI tác vụ (OCR, B3, Master Fix, Sửa Format, TSV, 10 Parts, Word, ZIP, KeyHub).",
+                      "🎨 MÀU CHUẨN \u0026 SỬA TRỰC TIẾP TRÊN KHUNG MÀU: Bỏ nền vàng; MUST = Đen đậm, Bổ sung = Xanh đậm; bấm thẳng vào chữ trên khung 🎨 Màu để sửa \u0026 xóa nhanh tại chỗ.",
+                      "🔒 CHUẨN 50/50 OCR THẬT + 0% TÊN RIÊNG + GIẢI THÍCH \u0026 BẪY DỄ NHẦM: Cấm 100% tên riêng/quốc tịch (`Nepalese, Amazon, Niagara, UNESCO, Jeep...`), giải thích ngắn thuật ngữ chuyên biệt (`CINDER CONE`), WF đủ tính từ dễ nhầm \u0026 chỉ 1-2 ADV thông dụng, Prep hiện `[⚠️ DỄ NHẦM: ...]` IN ĐẬM IN HOA xuyên suốt B4 -\u003e B5-6 -\u003e Word `.DOCX`.",
+                      "🧹 GÓI ZIP SẠCH GỌN: Xóa toàn bộ 15 file hướng dẫn cũ, chỉ giữ duy nhất `HUONG_DAN_V9_0_0_MOI_NHAT.txt`."
                   ],
-    "buildId":  "20261225_084427",
-    "updatedAtVN":  "25/12/2026 08:44:27"
+    "buildId":  "20261225_104058",
+    "updatedAtVN":  "25/12/2026 10:40:58"
 }

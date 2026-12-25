@@ -1,12 +1,13 @@
 {
-    "version":  "8.8.0",
+    "version":  "8.9.0",
     "autoReloadWhenIdle":  true,
-    "note":  "V8.8.0 STRICT-OCR-ONLY \u0026 READING-KEY MASTER: (1) XÓA SỔ 100% TỪ CHẾ NGOÀI / [Bù SGK] TRÊN CẢ 3 KHUNG (Word Form, Vocabulary, Prep \u0026 Phrasal Verbs): mọi từ không thuộc FILE MUST BẮT BUỘC phải vượt qua cổng kiểm chứng toán học `countTermHitsInOcr \u003e 0` (có mặt thật trong 100% Full OCR + Slot 4 WordForm), tuyệt đối không bao giờ chế thêm từ chuyên ngành ngoài đề như `SEISMIC ACTIVITY`, `SUBTERRANEAN CAVERN`; (2) Xếp hạng toàn bộ ứng viên theo `scoreTermInOcrV88` = Tần suất lặp cao nhất `(Nx)` + Từ khóa đáp án bài Reading/Cloze/MCQ/Word-Form `(Key)` + Độ phủ đa trang; (3) `Master Fix B4` tự động quét xóa sạch mọi từ `[Bù SGK]` / 0-hit OCR cũ trên Drive và chỉ vét bù từ lát OCR thật (0% chế ngoài)!",
+    "note":  "V8.9.0 ZERO-LOOPHOLE \u0026 CLEAN-UI MASTER: (1) Đóng kín 100% lỗ hổng ngữ pháp 3 khung: Vocab CẤM TUYỆT ĐỐI mọi giới từ ở đầu/giữa/cuối (`INTO A PARADISE`, `BIODIVERSITY FOR`), cấm modal (`MUST OCCUR`), cấm nhãn từ loại (`PERMISSION NOUN`), khóa cứng WF ∩ VOCAB = ∅ kể cả MUST (nâng cấp `morphFamilyKeyV7` nhận diện `locate↔location`, `permit↔permission`...); Prep CẤM cụm danh từ+giới từ rời (`trip TO`, `permission TO`), cấm bẫy infinitive `V+to-V`, nâng bộ chặn L9 (`be keen on`, `be fond of`...); WF L6 bổ sung Phủ định thông dụng + tự lọc bỏ `V-ing (n)` giả (`accessing`) \u0026 từ tài chính cổ (`annuitant/annuity`); (2) Tách mẻ Tầng 2 (10+10 Prep, 13+12 WF, ≤10 Vocab) + cơ chế tự sửa Zero-Empty -\u003e DIỆT 100% lỗi `— (đang cập nhật nghĩa)` \u0026 dòng trống; (3) Quét toán học toàn văn OCR (`harvestAllOcrCollocationsMathV89`) ưu tiên từ phổ biến lặp nhiều lần \u0026 KEY bài Reading -\u003e đạt tối đa mốc 25/50/20 chỉ bằng 100% OCR thật (0% chế ngoài); (4) Tái thiết kế giao diện tinh gọn: nổi bật to rõ các nút hành động chính mỗi bước, ẩn gọn các công cụ ít dùng vào ngăn `⚙️ ... ▾` 1-click (giữ đủ 100% tính năng)!",
     "changelog":  [
-                      "🔒 LUẬT THÉP 100% STRICT OCR-ONLY CHO CẢ 3 KHUNG (WF • VOCAB • PREP): Khóa cứng toán học `hits \u003e 0` tại cả Bước 3 lẫn Bước 4 (`auditAndCleanBlueprintV85`, `topupSingleBoxJsonV87`, `fixSingleCurationBoxUI`, `runStage4MasterFixV83`) — XÓA SỔ vĩnh viễn `[Bù SGK]` và mọi từ chuyên ngành ngoài OCR!",
-                      "🎯 CHẤM ĐIỂM ĐỘ ĐẮT GIÁ THI CỬ (`scoreTermInOcrV88`): Ưu tiên tuyệt đối từ/cụm lặp đi lặp lại cao nhất trong OCR + từ khóa đáp án bài Đọc hiểu (Reading), Cloze, MCQ, Word-Form `(word)` \u0026 độ phủ đa trang.",
-                      "🧹 MASTER FIX B4 TỰ THANH LỌC TỪ NGOÀI OCR: Bấm 1 chạm sẽ tự xóa sạch các từ `[Bù SGK]` cũ (như `PLATEAU REGION`, `SEISMIC ACTIVITY`, `SUBTERRANEAN CAVERN`) và chỉ vét bù từ văn bản OCR thật của thầy."
+                      "🔒 VOCABULARY ZERO-PREP \u0026 ZERO-LOOPHOLE: Cấm cứng 100% giới từ ở mọi vị trí (đầu/giữa/cuối), modal verb, nhãn từ loại `NOUN/VERB`, cụm A1 tầm thường; khóa tuyệt đối WF ∩ VOCAB = ∅ kể cả từ MUST (`locate↔location`, `permit↔permission` không bao giờ lặp bản sao sang Vocab).",
+                      "🛠️ DIỆT 100% LỖI PREP (`(đang cập nhật nghĩa)` \u0026 `trip TO / permission TO / BE keen ON`): Tách mẻ Tầng 2 + cơ chế tự vá Zero-Empty 2 vòng, chặn cụm Danh từ+giới từ rời \u0026 bẫy infinitive, bổ sung bộ lọc L9.",
+                      "📚 ĐẠT TỐI ĐA 50/50 CHỈ TỪ 100% OCR THẬT \u0026 READING KEY: Bộ săn toán học `harvestAllOcrCollocationsMathV89` quét 100% toàn văn OCR ưu tiên từ phổ biến lặp cao \u0026 đáp án bài Reading/Vocab — 0% chế ngoài, 0% [Bù SGK]!",
+                      "✨ GIAO DIỆN TINH GỌN, KHOA HỌC: Nút quan trọng dùng hàng ngày phóng to nổi bật (Hero CTA); nút ít dùng thu gọn vào ngăn `⚙️ ... ▾` ở mỗi bước — giữ nguyên 100% mọi tính năng!"
                   ],
-    "buildId":  "20261225_075532",
-    "updatedAtVN":  "25/12/2026 07:55:32"
+    "buildId":  "20261225_084427",
+    "updatedAtVN":  "25/12/2026 08:44:27"
 }

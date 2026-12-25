@@ -1,0 +1,56 @@
+================================================================================
+ELT STUDIO 2027 — V10.4.0 MASTER (AUDITED & HARDENED • HỢP NHẤT 100% AUDIT + V10.3.4)
+Cập nhật: 26/12/2026 02:52:23
+================================================================================
+
+⚠️ LƯU Ý QUAN TRỌNG KHI LÊN V10.4.0:
+Bản này nâng cấp SÂU CẢ `index.html` LẪN `Code.gs` (vá toàn bộ 13 điểm A01–A13
++ 5 điểm chặn R01–R05 + cô lập Root Drive)!
+➔ BẮT BUỘC dán lại file `Code_gs_V10_4_0_FULL.js` vào Apps Script và bấm:
+   `Triển khai ➔ Quản lý các bản triển khai ➔ Chỉnh sửa ➔ Phiên bản mới`!
+
+1. TỔNG HỢP NÂNG CẤP TRONG V10.4.0 MASTER:
+--------------------------------------------------------------------------------
+[A] TOÀN BỘ 13 BẢN VÁ TỪ KIỂM TOÁN HỆ THỐNG (A01–A13 • 39/39 HỒI QUY):
+    - A01: Bổ sung đủ `getGasWebAppUrl()` / `getSavedDriveFolderUrl()` & kiểm tra
+           URL `/exec` chuẩn cho Chế độ 3 Solver.
+    - A02: Ghi `jobs_index.json` lên Drive TRƯỚC, chỉ cache <= 95KB UTF-8; lỗi cache
+           không làm mất dữ liệu đọc/ghi; chỉ mục hỏng/trống báo lỗi rõ ràng.
+    - A03: Resume giữ nguyên nguồn phụ trên Drive khi local rỗng & giữ trọn metadata cũ.
+    - A04: Chốt OCR giữ đủ hợp mọi mẻ `completedPdfParts` & chặn chốt nếu còn mẻ thiếu.
+    - A05: Bảo toàn `confidence = 0` (không biến thành 100).
+    - A06: Không xóa câu bài tập hợp lệ chỉ vì xuất hiện lặp lại >= 3 lần.
+    - A07: Chụp snapshot khi lưu OCR từng trang (gõ thêm lúc đang lưu vẫn giữ cờ dirty)
+           + sửa `saveAllDirtyOcrPagesToDrive` & chặn đẩy Bước 3 nếu còn trang lưu lỗi.
+    - A08: Thêm AbortController + timeout vận chuyển (45s/330s) + kiểm tra HTTP `r.ok`
+           + không báo xanh "Đồng bộ xong" khi backend trả `status: "error"`.
+    - A09: Tắt tự động reload (`autoReloadWhenIdle: false`), chỉ báo banner & hỏi
+           xác nhận khi bấm Cập nhật để 0% mất bài đang sửa.
+    - A10: Whitelist sanitizer cho `showToast` & escape tên file nguồn phụ (chống XSS).
+    - A11: Debounce 180ms cho `evaluateCurationQuality` khi gõ mượt hơn.
+    - A12: Giới hạn đọc & lưu trên đĩa IndexedDB telemetry đúng 5.000 bản ghi.
+    - A13: Tắt `isEvalSupported: false` tại cả 3 điểm `pdfjsLib.getDocument` (CVE-2024-4367).
+
+[B] VÁ TRIỆT ĐỂ CẢ 5 ĐIỂM CHẶN PHÁT HÀNH (R01–R05) + CÔ LẬP ROOT + NGỮ PHÁP:
+    - R01: Xác thực PIN quản trị (SHA-256 trên ScriptProperties, 0% nhúng vào HTML)
+           bảo vệ `loadConfigVault`, `saveConfigVault`, `resetAllTestData`, xóa bài!
+    - R02: Reset CHỈ xóa đúng 6 thư mục thuộc App (`00_SYSTEM`, `KHOI_6..9`,
+           `SOLVER_CHAM_DE`), hỗ trợ `dryRun` & mã xác nhận `RESET_ELT_APP_DATA`,
+           TUYỆT ĐỐI KHÔNG đụng thư mục cá nhân khác trong Drive Root!
+    - R03 & R04: `auditOcrManifestOnDrive_` chỉ công nhận DONE khi có file JSON thật
+           trên Drive và `pages.length > 0` (chặn mẻ rỗng & manifest giả).
+    - R05: Sinh `ocrRunId` khi chạy mới, dọn mẻ cũ và chỉ gộp đúng các mẻ của
+           manifest hiện hành (0% trộn mẻ của lần chạy trước).
+    - Cô lập khóa cache `ELT_V6_FIDS_<rootId>_<unitKey>` theo từng Drive Root.
+    - Giữ trọn 100% nâng cấp sư phạm V10.3.4 (0% Lặp KW Vocab, Auto 2+ Adj WF Confuse
+      cho PROHIBIT, cấm AHEAD/Adv trong WF, bỏ giải thích ngoặc thừa) + nới chuẩn
+      khuôn `Adv(-ly) + P2 Adj` (`highly qualified`, `deeply rooted`, `newly appointed`).
+
+2. QUY TRÌNH CẬP NHẬT CHUẨN AN TOÀN:
+--------------------------------------------------------------------------------
+B1. Dán `Code_gs_V10_4_0_FULL.js` vào Google Apps Script ➔ Lưu ➔ Triển khai ➔
+    Quản lý các bản triển khai ➔ Chỉnh sửa ➔ Chọn `Phiên bản mới` ➔ Triển khai.
+B2. Giải nén đè `ELT_SOAN_BAI_2027_V10_4_0_MASTER.zip` vào thư mục code
+    (xóa file `HUONG_DAN_V10_3_4_MOI_NHAT.txt` cũ cho gọn).
+B3. Chạy `1_CLICK_DAY_LEN_GITHUB.bat` (đợi Vercel deploy ~25 giây).
+B4. Mở Web App -> Ctrl + Shift + R xác nhận `V10.4.0`.

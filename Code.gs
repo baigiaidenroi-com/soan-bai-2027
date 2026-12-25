@@ -8,7 +8,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "10.3.4",
+  VERSION: "10.4.0",
   DEFAULT_ROOT_FOLDER_ID: "1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
@@ -78,11 +78,98 @@ function doPost(e) {
   }
 }
 
+
+var ELT_APP_OWNED_FOLDERS_ = ["00_SYSTEM", "KHOI_6", "KHOI_7", "KHOI_8", "KHOI_9", "SOLVER_CHAM_DE"];
+var ELT_PROP_ADMIN_PIN_HASH_ = "ELT_V104_ADMIN_PIN_HASH";
+
+function sha256HexServer_(str) {
+  var bytes = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(str || ""), Utilities.Charset.UTF_8);
+  return bytes.map(function(b) {
+    var v = (b < 0 ? b + 256 : b).toString(16);
+    return v.length === 1 ? ("0" + v) : v;
+  }).join("");
+}
+
+function isSameGoogleOwnerSession_() {
+  try {
+    if (typeof Session === "undefined" || !Session.getActiveUser || !Session.getEffectiveUser) return false;
+    var act = String(Session.getActiveUser().getEmail() || "").trim().toLowerCase();
+    var eff = String(Session.getEffectiveUser().getEmail() || "").trim().toLowerCase();
+    return Boolean(act && eff && act === eff);
+  } catch (e) { return false; }
+}
+
+function verifySensitiveActionAuth_(payload, action) {
+  var isVaultLoad = (action === "loadConfigVault");
+  var isVaultSave = (action === "saveConfigVault");
+  var isReset = (action === "resetAllTestData");
+  var isDeleteJob = (action === "controlJob" && String(payload.subAction || "").trim() === "delete");
+  if (!isVaultLoad && !isVaultSave && !isReset && !isDeleteJob) return { ok: true };
+
+  var props = PropertiesService.getScriptProperties();
+  var storedHash = String(props.getProperty(ELT_PROP_ADMIN_PIN_HASH_) || "").trim();
+  var rawPin = String(payload.vaultPin || payload.adminPin || "").trim();
+  var ownerOk = isSameGoogleOwnerSession_();
+
+  if (isReset) {
+    if (!payload.dryRun && String(payload.confirmPhrase || "").trim() !== "RESET_ELT_APP_DATA") {
+      return { ok: false, code: "CONFIRM_REQUIRED", message: "Thiếu mã xác nhận chủ động (RESET_ELT_APP_DATA) để chạy Reset." };
+    }
+    if (storedHash && !ownerOk) {
+      if (!rawPin || sha256HexServer_(rawPin) !== storedHash) {
+        return { ok: false, code: "AUTH_REQUIRED", message: "Sai hoặc thiếu Mã PIN Quản Trị để thực hiện Reset!" };
+      }
+    }
+    return { ok: true };
+  }
+
+  if (isDeleteJob) {
+    if (storedHash && !ownerOk) {
+      if (!rawPin || sha256HexServer_(rawPin) !== storedHash) {
+        return { ok: false, code: "AUTH_REQUIRED", message: "Sai hoặc thiếu Mã PIN Quản Trị để xóa bài!" };
+      }
+    }
+    return { ok: true };
+  }
+
+  if (isVaultSave) {
+    if (ownerOk) {
+      if (rawPin.length >= 4 && !storedHash) props.setProperty(ELT_PROP_ADMIN_PIN_HASH_, sha256HexServer_(rawPin));
+      return { ok: true };
+    }
+    if (!storedHash) {
+      if (rawPin.length < 4) {
+        return { ok: false, code: "PIN_SETUP_REQUIRED", message: "Lần đầu lưu Két từ Web App ngoài: vui lòng đặt Mã PIN Két tối thiểu 4 ký tự để bảo vệ API Key!" };
+      }
+      props.setProperty(ELT_PROP_ADMIN_PIN_HASH_, sha256HexServer_(rawPin));
+      return { ok: true };
+    }
+    if (!rawPin || sha256HexServer_(rawPin) !== storedHash) {
+      return { ok: false, code: "AUTH_REQUIRED", message: "Sai hoặc thiếu Mã PIN Két Cấu Hình!" };
+    }
+    return { ok: true };
+  }
+
+  if (isVaultLoad) {
+    if (ownerOk) return { ok: true };
+    if (!storedHash) {
+      return { ok: false, code: "AUTH_REQUIRED", message: "Két Cấu Hình yêu cầu xác thực: hãy đặt Mã PIN khi lưu Két hoặc mở bằng tài khoản Google chủ sở hữu!" };
+    }
+    if (!rawPin || sha256HexServer_(rawPin) !== storedHash) {
+      return { ok: false, code: "AUTH_REQUIRED", message: "Sai hoặc thiếu Mã PIN để mở Két Cấu Hình!" };
+    }
+    return { ok: true };
+  }
+  return { ok: true };
+}
+
 function handleClientRequest(payload) {
   payload = payload || {};
   var action = String(payload.action || "").trim();
 
   try {
+    var authChk = verifySensitiveActionAuth_(payload, action);
+    if (!authChk.ok) return { status: "error", code: authChk.code || "AUTH_REQUIRED", message: authChk.message };
     switch (action) {
       // Giai đoạn 1: Health Check & AI Router & Cloud-Relay
       case "healthCheck":          return handleHealthCheck_(payload);
@@ -305,37 +392,54 @@ function ensureSystemInfrastructure_(customUrlOrId) {
   return { root: root, rootFolderUrl: root.getUrl(), sheetUrl: ss.getUrl(), indexFileId: idxFile.getId() };
 }
 
+function cacheJobsIndexBestEffort_(raw) {
+  try {
+    var cache = CacheService.getScriptCache();
+    if (Utilities.newBlob(raw).getBytes().length <= 95000) cache.put(ELT_V2.CACHE_INDEX_JSON, raw, 21600);
+    else cache.remove(ELT_V2.CACHE_INDEX_JSON);
+  } catch (err) {
+    try { CacheService.getScriptCache().remove(ELT_V2.CACHE_INDEX_JSON); } catch (ignored) {}
+  }
+}
+
 function getJobsIndex_(forceDriveRead) {
   var cache = CacheService.getScriptCache();
   if (!forceDriveRead) {
-    var cached = cache.get(ELT_V2.CACHE_INDEX_JSON);
-    if (cached) {
-      try { return JSON.parse(cached); } catch (e) {}
-    }
+    try {
+      var cached = cache.get(ELT_V2.CACHE_INDEX_JSON);
+      if (cached) {
+        var cachedObj = JSON.parse(cached);
+        if (cachedObj && typeof cachedObj === "object" && !Array.isArray(cachedObj)) return cachedObj;
+      }
+    } catch (cacheError) {}
   }
-var props = PropertiesService.getScriptProperties();
+  var props = PropertiesService.getScriptProperties();
   var idxFileId = props.getProperty(ELT_V2.PROP_INDEX_FILE_ID);
   if (!idxFileId) {
     if (!forceDriveRead) return {};
     idxFileId = ensureSystemInfrastructure_("").indexFileId;
   }
-  try {
-    var txt = DriveApp.getFileById(idxFileId).getBlob().getDataAsString("UTF-8") || "{}";
-    var parsed = JSON.parse(txt);
-    cache.put(ELT_V2.CACHE_INDEX_JSON, txt, 21600);
-    return parsed;
-  } catch (e) {
-    return {};
-  }
+  var txt = DriveApp.getFileById(idxFileId).getBlob().getDataAsString("UTF-8");
+  if (!txt || !txt.trim()) throw new Error("CHỈ MỤC TRỐNG: dừng ghi để bảo vệ dữ liệu.");
+  var parsed = JSON.parse(txt);
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("Chỉ mục không hợp lệ; không tự ghi đè.");
+  cacheJobsIndexBestEffort_(txt);
+  return parsed;
 }
 
 function saveJobsIndex_(indexObj) {
-  var str = JSON.stringify(indexObj || {});
-  CacheService.getScriptCache().put(ELT_V2.CACHE_INDEX_JSON, str, 21600);
+  if (!indexObj || typeof indexObj !== "object" || Array.isArray(indexObj)) throw new Error("Chỉ mục không hợp lệ.");
+  var str = JSON.stringify(indexObj);
   var props = PropertiesService.getScriptProperties();
   var idxFileId = props.getProperty(ELT_V2.PROP_INDEX_FILE_ID);
   if (!idxFileId) idxFileId = ensureSystemInfrastructure_("").indexFileId;
-  DriveApp.getFileById(idxFileId).setContent(str);
+  try {
+    DriveApp.getFileById(idxFileId).setContent(str);
+  } catch (driveError) {
+    try { CacheService.getScriptCache().remove(ELT_V2.CACHE_INDEX_JSON); } catch (ignored) {}
+    throw driveError;
+  }
+  cacheJobsIndexBestEffort_(str);
 }
 
 function syncJobToMonitorSheet_(jobObj) {
@@ -400,7 +504,7 @@ function getUnitFolders_(customDriveUrl, gradeCode, unitName, createAllStages) {
 
   // Cache fast folder IDs in RAM for 6h so batch checkpoints save in ~2s instead of 12s!
   try {
-    CacheService.getScriptCache().put("ELT_V6_FIDS_" + unitKey, JSON.stringify({
+    CacheService.getScriptCache().put("ELT_V6_FIDS_" + root.getId() + "_" + unitKey, JSON.stringify({
       unitId: uFolder.getId(), unitUrl: uFolder.getUrl(),
       raw0AId: raw0A.getId(), raw0AUrl: raw0A.getUrl(),
       ready0BId: ready0B.getId(), ready0BUrl: ready0B.getUrl()
@@ -875,7 +979,7 @@ function handleInitJobAndAux_(payload) {
     var gPre = ELT_V2.GRADES[payload.gradeCode] ? payload.gradeCode : "L6";
     var uPre = String(payload.unitName || "UNIT_6").trim().replace(/[^a-zA-Z0-9À-ỹ_-]/g, "_").replace(/_+/g, "_").toUpperCase();
     if (!payload.isResumeMode) {
-      try { CacheService.getScriptCache().remove("ELT_V6_FIDS_" + gPre + "_" + uPre); } catch (eClr) {}
+      try { var curRId = PropertiesService.getScriptProperties().getProperty(ELT_V2.PROP_ROOT_ID) || ""; CacheService.getScriptCache().remove("ELT_V6_FIDS_" + curRId + "_" + gPre + "_" + uPre); } catch (eClr) {}
     }
     var f = getUnitFolders_(payload.driveFolderUrl || "", payload.gradeCode, payload.unitName, Boolean(payload.standaloneAuxOnly || payload.isResumeMode));
     var prefix = "[" + f.unitKey + "]_";
@@ -884,9 +988,13 @@ function handleInitJobAndAux_(payload) {
     var auxMeta = getAuxMetaList_(prefix);
     var savedFileIds = {};
     var savedFileUrls = {};
+    var clearSlots = Array.isArray(payload.clearAuxSlots) ? payload.clearAuxSlots : [];
     auxMeta.forEach(function(item) {
       var val = String(payload[item.key] || "").trim();
-      var content = item.head + (val || "(Không có dữ liệu)");
+      var preserve = Boolean(payload.isResumeMode) && !val && clearSlots.indexOf(item.slot) === -1;
+      var previous = preserve ? readDriveTextByName_(f.ready0B, item.name) : "";
+      if (preserve && !previous) previous = readDriveTextByName_(f.raw0A, item.name);
+      var content = previous || (item.head + (val || "(Không có dữ liệu)"));
       upsertTextFile_(f.raw0A, item.name, content);
       var f0B = upsertTextFile_(f.ready0B, item.name, content);
       savedFileIds[item.key] = f0B.id;
@@ -896,6 +1004,19 @@ function handleInitJobAndAux_(payload) {
     var idx = getJobsIndex_(true);
     var oldJob = idx[f.unitKey] || {};
     var isResume = Boolean(payload.isResumeMode);
+    var ocrRunId = (isResume && oldJob.ocrRunId) ? oldJob.ocrRunId : ("RUN_" + Date.now());
+    if (!isResume && !payload.standaloneAuxOnly && f.ready0B && typeof f.ready0B.getFiles === "function") {
+      try {
+        var oldBIt = f.ready0B.getFiles();
+        while (oldBIt.hasNext()) {
+          var obf = oldBIt.next();
+          var obn = obf.getName();
+          if (obn.indexOf(prefix + "01_OCR_BATCH_") === 0 || obn === (prefix + "01_OCR_MANIFEST.json")) {
+            try { obf.setTrashed(true); } catch (eTrOld) {}
+          }
+        }
+      } catch (eCleanOld) {}
+    }
 
     var jobObj = {
       jobKey: f.unitKey,
@@ -922,9 +1043,11 @@ function handleInitJobAndAux_(payload) {
       assignedWorkerId: "",
       notebookUrl: "",
       claimTimestamp: 0,
+      ocrRunId: ocrRunId,
       updatedAt: Date.now()
     };
 
+    if (isResume) jobObj = Object.assign({}, oldJob, jobObj);
     idx[f.unitKey] = jobObj;
     saveJobsIndex_(idx);
     syncJobToMonitorSheet_(jobObj);
@@ -1231,7 +1354,7 @@ function stripRepeatedOcrNoiseLines_(rawText) {
     if (pageNumRe.test(t) || watermarkRe.test(t)) { removedCount++; return; }
     if (t.length >= 8 && t.length <= 95 && !/^(?:===|---|\||\d+[.)]|Q\d|[A-D][.)]|Exercise|Part|Unit|Test\s+\d)/i.test(t)) {
       var norm = t.toLowerCase().replace(/\d+/g, "#").replace(/\s+/g, " ");
-      if (freq[norm] >= 3) { removedCount++; return; }
+      // V10.4.0 AUDIT A06: Giữ nguyên nội dung bài tập lặp lại; chỉ lọc dòng số trang & watermark rõ ràng.
     }
     cleaned.push(ln);
   });
@@ -1251,8 +1374,47 @@ function mergeAllPartTxtIntoSingleFullOcr_(f, prefix) {
     else if (nm.indexOf(prefix + "01_IMG_OCR_BATCH_") === 0) imgFiles.push(file);
   }
   if (batchTxtFiles.length) {
-    batchTxtFiles.sort(function(a, b) { return a.getName().localeCompare(b.getName(), "vi", { numeric: true }); });
-    var rawMergedBatch = batchTxtFiles.map(function(bf) { return bf.getBlob().getDataAsString("UTF-8"); }).join("\n\n");
+    var activeMan = null;
+    try {
+      var rawManM = readDriveTextByName_(f.ready0B, prefix + "01_OCR_MANIFEST.json");
+      if (rawManM) activeMan = JSON.parse(rawManM);
+    } catch (eManM) { activeMan = null; }
+    var allowedBatchNums = null;
+    if (activeMan && activeMan.batches && Object.keys(activeMan.batches).length > 0) {
+      allowedBatchNums = {};
+      var manTotal = Number(activeMan.totalBatches || 0);
+      Object.keys(activeMan.batches).forEach(function(bk) {
+        var bm = activeMan.batches[bk];
+        var bi = Number((bm && bm.batchIndex) || bk);
+        if (bi > 0 && (!manTotal || bi <= manTotal)) allowedBatchNums[bi] = true;
+      });
+    } else {
+      var newestTotal = 0;
+      var itMJson = f.ready0B.getFiles();
+      while (itMJson.hasNext()) {
+        var fj = itMJson.next();
+        if (fj.isTrashed && fj.isTrashed()) continue;
+        if (fj.getName().indexOf(prefix + "01_OCR_BATCH_") === 0 && /\.json$/i.test(fj.getName())) {
+          try {
+            var jo = JSON.parse(fj.getBlob().getDataAsString("UTF-8") || "{}");
+            if (jo && Number(jo.totalBatches || 0) > 0) newestTotal = Number(jo.totalBatches);
+          } catch (eJo) {}
+        }
+      }
+      if (newestTotal > 0) {
+        allowedBatchNums = {};
+        for (var ai = 1; ai <= newestTotal; ai++) allowedBatchNums[ai] = true;
+      }
+    }
+    var filteredBatchTxts = batchTxtFiles.filter(function(bf) {
+      if (!allowedBatchNums) return true;
+      var mIdx = bf.getName().match(/01_OCR_BATCH_(\d+)\.txt$/i);
+      if (!mIdx) return false;
+      return Boolean(allowedBatchNums[parseInt(mIdx[1], 10)]);
+    });
+    if (!filteredBatchTxts.length) filteredBatchTxts = batchTxtFiles;
+    filteredBatchTxts.sort(function(a, b) { return a.getName().localeCompare(b.getName(), "vi", { numeric: true }); });
+    var rawMergedBatch = filteredBatchTxts.map(function(bf) { return bf.getBlob().getDataAsString("UTF-8"); }).join("\n\n");
     var cleanedBatch = stripRepeatedOcrNoiseLines_(rawMergedBatch);
     var fullBatchFile = upsertTextFile_(f.ready0B, prefix + "01_SRC_UNIT_FULL_OCR.txt", cleanedBatch.text);
     if (cleanedBatch.removedCount > 0) {
@@ -1713,7 +1875,12 @@ function finalizeUnitOcrRecord_(f, totalParts, partIndex, fullFileId, ocrMethod,
       targetCeiling: ELT_V2.GRADES[f.gradeCode].targetCeiling,
       unitFolderUrl: f.unitFolder.getUrl(), completedPdfParts: [], candidateFileIds: {}, completedCandidates: {}
     };
-    jobObj.completedPdfParts = [partIndex];
+    var completed = (Array.isArray(jobObj.completedPdfParts) ? jobObj.completedPdfParts : []).map(Number).filter(function(n) { return Number.isInteger(n) && n > 0; });
+    var pFin = Number(partIndex);
+    if (Number.isInteger(pFin) && pFin > 0 && completed.indexOf(pFin) === -1) completed.push(pFin);
+    completed.sort(function(a, b) { return a - b; });
+    jobObj.completedPdfParts = completed;
+    totalParts = Math.max(Number(totalParts) || 1, Number(jobObj.totalPdfParts) || 1, completed.length ? completed[completed.length - 1] : 1);
     jobObj.totalPdfParts = totalParts;
     jobObj.fullOcrFileId = fullFileId;
     jobObj.phaseStatus = "PHASE_1_WAITING_NLM";
@@ -1799,10 +1966,14 @@ function handleOcrEmbeddedImageBatch_(payload) {
 function handleFinalizeUnitOcrFile_(payload) {
   var f = getUnitFolders_(payload.driveFolderUrl || "", payload.gradeCode, payload.unitName);
   var prefix = "[" + f.unitKey + "]_";
+  var summary = auditOcrManifestOnDrive_(f.ready0B, prefix);
+  if (summary && summary.missingBatchIndices && summary.missingBatchIndices.length) {
+    throw new Error("Chưa đủ mẻ OCR: thiếu mẻ " + summary.missingBatchIndices.join(", ") + ". Không chốt hoàn tất.");
+  }
   var fullFileId = mergeAllPartTxtIntoSingleFullOcr_(f, prefix);
   var fullLen = readDriveTextById_(fullFileId).length;
   appendSysLog_("OCR", f.unitKey, "✅ Đã gộp xong 01_SRC_UNIT_FULL_OCR (" + fullLen + "kt) + Smart Radar ➔ Sẵn sàng Bóc 3 List AI!");
-  return finalizeUnitOcrRecord_(f, 1, 1, fullFileId, "DOCX Text + Parallel Vision OCR", fullLen);
+  return finalizeUnitOcrRecord_(f, summary ? summary.totalBatches : 1, (summary && summary.doneBatchIndices.length) ? summary.doneBatchIndices[summary.doneBatchIndices.length - 1] : 1, fullFileId, "DOCX Text + Parallel Vision OCR", fullLen);
 }
 
 // =========================================================================================
@@ -2065,7 +2236,8 @@ function handleSaveOcrBatchCheckpoint_(payload) {
   var fastRawId = String(payload.raw0AFolderId || "").trim();
   if (!fastReadyId) {
     try {
-      var cF = JSON.parse(CacheService.getScriptCache().get("ELT_V6_FIDS_" + unitKey) || "null");
+      var curRIdCk = extractDriveId_(payload.driveFolderUrl || "") || PropertiesService.getScriptProperties().getProperty(ELT_V2.PROP_ROOT_ID) || "";
+      var cF = JSON.parse(CacheService.getScriptCache().get("ELT_V6_FIDS_" + curRIdCk + "_" + unitKey) || "null");
       if (cF && cF.ready0BId) {
         fastReadyId = cF.ready0BId;
         fastRawId = cF.raw0AId || "";
@@ -2171,7 +2343,7 @@ function handleSaveOcrBatchCheckpoint_(payload) {
       status: "DONE",
       savedAtVN: nowVN,
       // V6.0: KHÔNG gắn cờ nghi ngờ cho ảnh biển báo/minh họa không chữ (noText === true)!
-      lowConfPages: pages.filter(function(p) { return !p.noText && (Number(p.confidence || 100) < 85 || p.truncated); }).map(function(p) { return p.pageIndex; })
+      lowConfPages: pages.filter(function(p) { return !p.noText && ((p.confidence == null ? 0 : Number(p.confidence)) < 85 || p.truncated); }).map(function(p) { return p.pageIndex; })
     };
     upsertTextFile_(ready0B, manifestName, JSON.stringify(manifest, null, 2));
 
@@ -2468,7 +2640,7 @@ function handleUpdateOcrPageCheckpoint_(payload) {
       jsonFileId: savedJson.id,
       status: "DONE",
       savedAtVN: nowVN,
-      lowConfPages: batchObj.pages.filter(function(p) { return Number(p.confidence || 100) < 85 || p.truncated; }).map(function(p) { return p.pageIndex; })
+      lowConfPages: batchObj.pages.filter(function(p) { return !p.noText && ((p.confidence == null ? 0 : Number(p.confidence)) < 85 || p.truncated); }).map(function(p) { return p.pageIndex; })
     };
     upsertTextFile_(f.ready0B, manifestName, JSON.stringify(manifest, null, 2));
 
@@ -2552,7 +2724,7 @@ function handleControlJob_(payload) {
       }
 
       if (idx[jobKey]) delete idx[jobKey];
-      cache.remove("ELT_V6_FIDS_" + jobKey);
+      cache.remove("ELT_V6_FIDS_" + (PropertiesService.getScriptProperties().getProperty(ELT_V2.PROP_ROOT_ID) || "") + "_" + jobKey);
       saveJobsIndex_(idx);
       appendSysLog_("DELETE", jobKey, "🗑️ Đã xóa sạch Job" + (trashedDrive ? (" + đưa " + trashedItems + " thư mục Drive vào Thùng rác!") : " khỏi Index."));
       return { status: "success", jobsIndex: idx, trashedDrive: trashedDrive, trashedItems: trashedItems, deletedJobKey: jobKey };
@@ -5654,14 +5826,30 @@ function handleResetAllTestData_(payload) {
       });
     } catch (eLease) {}
 
-    // 2. Đưa toàn bộ thư mục con (00_SYSTEM, KHOI_6..9...) trong folder gốc vào Thùng rác (KHÔNG đụng file lẻ như app SOAN BAI)
+    // 2. V10.4.0 AUDIT R02: CHỈ đưa vào Thùng rác ĐÚNG thư mục thuộc App (`ELT_APP_OWNED_FOLDERS_`), TUYỆT ĐỐI KHÔNG chạm thư mục lạ!
     var root = getRootFolder_(payload.driveFolderUrl || "");
     var trashedFolders = [];
+    var skippedForeignFolders = [];
+    var isDryRun = Boolean(payload.dryRun);
     var fIt = root.getFolders();
     while (fIt.hasNext()) {
       var sub = fIt.next();
-      trashedFolders.push(sub.getName());
-      sub.setTrashed(true);
+      var subName = String(sub.getName() || "").trim();
+      if (ELT_APP_OWNED_FOLDERS_.indexOf(subName) !== -1) {
+        trashedFolders.push(subName);
+        if (!isDryRun) sub.setTrashed(true);
+      } else {
+        skippedForeignFolders.push(subName);
+      }
+    }
+    if (isDryRun) {
+      return {
+        status: "success",
+        dryRun: true,
+        wouldTrashFolders: trashedFolders,
+        skippedForeignFolders: skippedForeignFolders,
+        serverNowMs: Date.now()
+      };
     }
 
     // 3. Xóa trắng dữ liệu cũ trong bảng ELT_Master_Database_V2 (giữ lại dòng tiêu đề hàng 1)
@@ -5693,6 +5881,7 @@ function handleResetAllTestData_(payload) {
       status: "success",
       trashedFoldersCount: trashedFolders.length,
       trashedFolders: trashedFolders,
+      skippedForeignFolders: skippedForeignFolders,
       serverNowMs: Date.now()
     };
   } finally {
@@ -5724,6 +5913,7 @@ function auditOcrManifestOnDrive_(f0B, prefix) {
   var totalPages = 0;
   var lowConfSet = {};
   var updatedAtVN = (manifest && manifest.updatedAtVN) ? String(manifest.updatedAtVN) : "";
+  var activeRunId = (manifest && manifest.runId) ? String(manifest.runId) : "";
 
   if (manifest && manifest.batches) {
     Object.keys(manifest.batches).forEach(function(bk) {
@@ -5731,18 +5921,13 @@ function auditOcrManifestOnDrive_(f0B, prefix) {
       if (!bm) return;
       var bi = Number(bm.batchIndex || bk);
       if (bi > maxBatchIdx) maxBatchIdx = bi;
-      if (bm.status === "DONE") {
-        doneSet[bi] = true;
-        batchDetails[bi] = bm;
-      }
     });
   }
 
-  // Kiểm chứng chéo file thật trên Drive 0B (phòng trường hợp mất điện trước khi ghi MANIFEST)
   var it = f0B.getFiles();
   while (it.hasNext()) {
     var fl = it.next();
-    if (fl.isTrashed()) continue;
+    if (fl.isTrashed && fl.isTrashed()) continue;
     var nm = fl.getName();
     var mJson = nm.match(/01_OCR_BATCH_(\d+)\.json$/i);
     if (nm.indexOf(prefix) === 0 && mJson) {
@@ -5750,11 +5935,14 @@ function auditOcrManifestOnDrive_(f0B, prefix) {
       if (bNum > maxBatchIdx) maxBatchIdx = bNum;
       try {
         var obj = JSON.parse(fl.getBlob().getDataAsString("UTF-8") || "{}");
-        if (obj && Array.isArray(obj.pages)) {
+        if (activeRunId && obj && obj.runId && String(obj.runId) !== activeRunId) continue;
+        if (obj && Array.isArray(obj.pages) && obj.pages.length > 0) {
           doneSet[bNum] = true;
           if (Number(obj.totalBatches || 0) > maxBatchIdx) maxBatchIdx = Number(obj.totalBatches);
           if (!updatedAtVN && obj.savedAtVN) updatedAtVN = String(obj.savedAtVN);
-          var lowP = obj.pages.filter(function(p) { return !p.noText && (Number(p.confidence || 100) < 85 || p.truncated || String(p.text || "").trim().length < 15); }).map(function(p) { return Number(p.pageIndex); });
+          var lowP = obj.pages.filter(function(p) {
+            return !p.noText && ((p.confidence == null ? 0 : Number(p.confidence)) < 85 || p.truncated || String(p.text || "").trim().length < 15);
+          }).map(function(p) { return Number(p.pageIndex); });
           batchDetails[bNum] = { pagesCount: obj.pages.length, lowConfPages: lowP };
         }
       } catch (eJ) {}

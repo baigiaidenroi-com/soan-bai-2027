@@ -1,12 +1,13 @@
 {
-    "version":  "9.8.0",
+    "version":  "9.9.0",
     "autoReloadWhenIdle":  true,
-    "note":  "V9.8.0 ZERO SAME-ROOT WF • UNIFIED BE PREP TRAPS • +2SZ READABILITY: (1) Vá triệt để lỗi Word Form sinh 2 mục cùng gốc (DIVERSE \u0026 DIVERSITY, PERMIT \u0026 PERMISSION...) bằng cắt âm -e câm + kiểm tra chéo danh sách Phát sinh + nút 1-Click `🧹 Gộp trùng gốc WF`; (2) Tăng cỡ chữ toàn App +2 size (văn bản, thẻ màu Bước 4, khung Part 1–10, bảng TSV lên 14.5px–16px siêu rõ); (3) Tự động đồng nhất 100% `BE + tính từ + giới từ` trong cả dòng `- Dễ nhầm:` (`RESPONSIBLE TO` ➔ `BE RESPONSIBLE TO`) trên B4, TSV \u0026 DOCX!",
+    "note":  "V9.9.0 MASTER RULEBOOK LOCK • BASE LEMMA • UNDO CTRL+Z: (1) Rà soát \u0026 xóa sạch 100% tàn dư prompt/bộ lọc cũ trên Bước 3 chính, Harvester OCR, Rescue MUST, Auto-Backfill, AI Lọc Lại, Sửa Format \u0026 Chuẩn Hóa B4 — hợp nhất vào 1 Hiến pháp duy nhất `ELT_MASTER_RULES_V99` + Tab `📜 6. Kho Luật Khóa Cứng`; (2) Khóa 100% nguyên mẫu (Base Lemma) cho Word Form (`ERUPTED` ➔ `ERUPT`) \u0026 Vocabulary (`raising AWARENESS` ➔ `raise AWARENESS`, `coral REEFS` ➔ `coral REEF`) kèm bảo vệ ngoại lệ chuẩn; (3) Diệt 100% cụm ngữ pháp (`do you FANCY`) \u0026 chặn sàn A1/A2 dưới Level L8–L9 (`plastic BOTTLES`, `rare ANIMAL`); (4) Thêm `↩️ Undo (Ctrl+Z)` \u0026 `↪️ Redo (Ctrl+Y)` 40 bước độc lập cho cả 3 khung Từ Vựng Bước 4!",
     "changelog":  [
-                      "🚫 0% TRÙNG GỐC WORD FORM: Chặn \u0026 gộp sạch các cặp cùng họ (DIVERSE/DIVERSITY, AMAZE/AMAZEMENT, SURVIVE/SURVIVAL...) bằng kiểm tra gốc + chéo Phát sinh + nút `🧹 Gộp trùng gốc WF`.",
-                      "🔎 CỠ CHỮ TOÀN APP +2 SIZE: Nâng toàn bộ giao diện \u0026 khung văn bản (B4 thẻ màu, textarea, Part 1–10, bảng TSV/Preview) lên 14.5px–16px cực dễ đọc.",
-                      "✨ ĐỒNG NHẤT `BE` CHO DÒNG `- Dễ nhầm:` PREP: Tự động chuẩn hóa `RESPONSIBLE TO` ➔ `BE RESPONSIBLE TO`, `AMAZED AT` ➔ `BE AMAZED AT` trên B4, TSV \u0026 `.DOCX` + nút `✨ Chuẩn BE Dễ Nhầm`."
+                      "📜 1 HIẾN PHÁP LUẬT DUY NHẤT (`ELT_MASTER_RULES_V99`): Đồng bộ 100% vào Bước 3 chính, Harvester, Backfill, AI Lọc Lại, Sửa Format, Chuẩn Hóa B4 \u0026 Tab `📜 6. Kho Luật Khóa Cứng`.",
+                      "🔤 KHÓA NGUYÊN MẪU (BASE LEMMA): WF bỏ `-ed/-ing/-s/-es` (`ERUPTED` ➔ `ERUPT`); Vocab đưa V đầu về V0 (`raising AWARENESS` ➔ `raise AWARENESS`) \u0026 N cuối về số ít (`coral REEFS` ➔ `coral REEF`) có Whitelist ngoại lệ.",
+                      "🛡️ DIỆT 100% CỤM NGỮ PHÁP \u0026 SÀN A1/A2: Chặn sạch `do you FANCY`, `plastic BOTTLES`, `rare ANIMAL`, `wild ANIMALS` trên L8–L9 ở MỌI cổng lọc!",
+                      "↩️ UNDO (Ctrl+Z) \u0026 REDO (Ctrl+Y) 40 BƯỚC ĐỘC LẬP cho từng khung 1️⃣ Word Form, 2️⃣ Vocabulary, 3️⃣ Prep!"
                   ],
-    "buildId":  "20261225_163452",
-    "updatedAtVN":  "25/12/2026 16:34:52"
+    "buildId":  "20261225_172701",
+    "updatedAtVN":  "25/12/2026 17:27:01"
 }

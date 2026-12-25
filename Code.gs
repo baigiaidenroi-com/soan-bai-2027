@@ -8,7 +8,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "9.8.0",
+  VERSION: "9.9.0",
   DEFAULT_ROOT_FOLDER_ID: "1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
@@ -5968,7 +5968,7 @@ function buildDirectExtractPromptV4_(listType, gradeCode, unitName, targetCeilin
 
   if (listType === "wordform") {
     return headerRule +
-      "NHIỆM VỤ: Bóc trọn bộ **20–28 họ từ gốc WORD FORM** giá trị nhất (lấy 100% từ trong Nguồn Word Form & MUST phù hợp, bổ sung thêm từ giàu phái sinh trong OCR, sắp xếp A–Z).\n" +
+      "NHIỆM VỤ: Bóc trọn bộ **25 họ từ gốc WORD FORM NGUYÊN MẪU (BASE LEMMA)** giá trị nhất (bỏ hoàn toàn -ed/-ing/-s/-es & số nhiều; 0% trùng gốc như DIVERSE/DIVERSITY; 0% giới từ; lấy 100% từ trong Nguồn Word Form & MUST phù hợp, sắp xếp A–Z).\n" +
       "ĐỊNH DẠNG MỖI MỤC (đủ 5 dòng, KHÔNG bỏ dòng nào):\n" +
       "1. ROOT_WORD* (pos) /IPA/ — [C/U nếu là danh từ] nghĩa tiếng Việt\n" +
       "   - Phát sinh: deriv1 (pos), deriv2 (pos), deriv3 (pos)... (CHỈ gồm từ cùng gốc hình thái thông dụng, không gắn *)\n" +
@@ -5993,7 +5993,7 @@ function buildDirectExtractPromptV4_(listType, gradeCode, unitName, targetCeilin
       "   - Ví dụ: Short sentence with verb PARTICLE*. [Dịch tiếng Việt]\n\n" + ctxBlock;
   }
   return headerRule +
-    "NHIỆM VỤ: Bóc **46–52 từ/cụm VOCABULARY** đắt giá nhất của Unit, chia ĐÚNG 3 CHỦ ĐỀ (`THEME 1: [ENGLISH]`, `THEME 2: [ENGLISH]`, `THEME 3: [ENGLISH]` — 100% PURE ENGLISH, ZERO VIETNAMESE!), ưu tiên ≥75% ở dạng Collocation 2–4 từ tự nhiên, KHÔNG lặp các từ đã là Word Form/Prep thuần túy, sắp xếp A–Z trong từng Chủ đề.\n" +
+    "NHIỆM VỤ: Bóc **50 cụm COLLOCATION 2–3 TỪ NGUYÊN MẪU** đắt giá nhất đúng Level (động từ đầu về V0, danh từ đếm được cuối về số ít; 0% cụm ngữ pháp như `do you fancy`, 0% cụm A1/A2 quá dễ như `plastic bottles`/`rare animal`, 0% giới từ, 0% trùng gốc WF), chia ĐÚNG 3 CHỦ ĐỀ (`THEME 1`, `THEME 2`, `THEME 3` — 100% PURE ENGLISH), sắp xếp A–Z trong từng Chủ đề.\n" +
     "ĐỊNH DẠNG MỖI MỤC:\n" +
     "THEME 1: [ENGLISH THEME NAME IN ALL CAPS]\n" +
     "1. KEYWORD COLLOCATION* (pos) /IPA/ — nghĩa tiếng Việt\n" +

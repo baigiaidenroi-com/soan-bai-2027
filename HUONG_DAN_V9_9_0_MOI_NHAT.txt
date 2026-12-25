@@ -1,0 +1,47 @@
+================================================================================
+ELT STUDIO 2027 — V9.9.0 MASTER RULEBOOK LOCK • BASE LEMMA • UNDO (25/12/2026 17:12:12)
+================================================================================
+
+1. CÓ GÌ MỚI TRONG V9.9.0 (ĐÃ RÀ SOÁT & ĐỒNG BỘ 100% TOÀN BỘ MÃ NGUỒN)?
+--------------------------------------------------------------------------------
+[1] 1 HIẾN PHÁP LUẬT DUY NHẤT (`ELT_MASTER_RULES_V99`) — 0% TÀN DƯ CODE CŨ:
+    - Đồng bộ 100% bộ luật mới nhất vào TẤT CẢ các điểm gọi AI & bộ lọc toán học:
+      Bước 3 chính (Tầng 1A, Tầng 1B, Tầng 2), Harvester OCR, Rescue MUST,
+      Auto-Backfill, AI Lọc Lại, Sửa Format, Chuẩn Hóa B4, và Code.gs!
+    - Xem minh bạch toàn bộ luật đang khóa trong: ⚙️ Cài Đặt ➔ 📜 6. Kho Luật Khóa Cứng.
+
+[2] KHÓA NGUYÊN MẪU (BASE LEMMA) CHO CẢ WORD FORM & VOCABULARY + FIX OCR COUNTER:
+    - Word Form: Tự quy về gốc nguyên mẫu (ERUPTED ➔ ERUPT, EXPLORED ➔ EXPLORE,
+      LOCATED ➔ LOCATE, ACTIVITIES ➔ ACTIVITY; bảo vệ ngoại lệ gốc thật ACCESS,
+      POSSESS, DIVERSE, VARIOUS...); gỡ `|ing|ed` khỏi bộ quét gốc WF cũ!
+    - Vocabulary: Động từ đầu cụm về V0 (raising AWARENESS ➔ raise AWARENESS),
+      danh từ đếm được cuối cụm về số ít (coral REEFS ➔ coral REEF; giữ nguyên
+      ngoại lệ cố định như endangered SPECIES, natural RESOURCES, stunning SCENERY).
+    - Vá bộ đếm tần suất OCR `countTermHitsInOcrV86`: `raise awareness` tự khớp
+      đủ mọi biến thể `raising/raised awareness` trong đề nên 0% bị loại oan!
+
+[3] DIỆT 100% CỤM NGỮ PHÁP (`do you FANCY`) & KHÓA SÀN A1/A2 (`plastic BOTTLES`, `rare ANIMAL`):
+    - Bổ sung 7 đại từ chủ ngữ (`i/you/he/she/it/we/they`) + bộ chặn mẫu ngữ pháp
+      & giao tiếp (`do you...`, `would you...`, `how about...`, `let's...`, `used to`).
+    - Mở rộng sàn A1/A2 thực thụ cho Lớp 8–9 và truyền `gradeCode` vào TẤT CẢ các cổng
+      kiểm định (audit, backfill, rescue, master fix, rescan, sửa format).
+
+[4] NÚT `↩️ UNDO (Ctrl+Z)` & `↪️ REDO (Ctrl+Y)` ĐỘC LẬP 40 BƯỚC CHO 3 KHUNG BƯỚC 4:
+    - Luôn hiện trên đầu cả 3 cột WF / Vocab / Prep (không bị ẩn ở Chế độ Gọn).
+    - Tự lưu mốc trước mọi thao tác: xóa thẻ, sửa inline, đổi từ đục lỗ, gộp WF,
+      chuẩn BE, AI Lọc Lại, Sửa Format, Chuẩn Hóa B4, sắp A–Z, sửa text!
+
+[5] KẾ THỪA 100% CÁC BẢN TRƯỚC:
+    - V9.5.0 Đục lỗ 1 từ ưu tiên MUST* + chữ đầu (`preserve b...*`).
+    - V9.6.0 Spotlight 6 màu + nút chính nhấp nháy + Ẩn/Hiện nút phụ 1-Click.
+    - V9.7.0–V9.7.1 Word `.DOCX` 9.5pt / từ khóa 11pt đậm hoa + nhánh `⚡ BẪY:`
+      trên cả WF & Prep + P4 chỉ xuất GV / P5 chỉ xuất HS + nút AI Part 1–10 luôn hiện.
+    - V9.8.0 Chặn 0% trùng gốc WF + Đồng nhất `BE` trong `- Dễ nhầm:` + Chữ toàn App +2 size.
+
+2. CẬP NHẬT NHANH TRONG 20 GIÂY:
+--------------------------------------------------------------------------------
+B1. Giải nén đè ELT_SOAN_BAI_2027_V9_9_0_MASTER.zip vào thư mục code
+    (xóa các file HUONG_DAN_*.txt cũ trong máy cho sạch).
+B2. Chạy: 1_CLICK_DAY_LEN_GITHUB.bat (đợi Vercel deploy ~25 giây).
+B3. Mở Web App -> Ctrl + Shift + R xác nhận góc trên trái hiện V9.9.0.
+    (Code.gs đã đồng bộ prompt V9.9.0 & version 9.9.0 — có thể dán bản mới từ Code_gs_V9_9_0_FULL.js).

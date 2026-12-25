@@ -1,12 +1,12 @@
 {
-    "version":  "8.7.4",
+    "version":  "8.8.0",
     "autoReloadWhenIdle":  true,
-    "note":  "V8.7.4 ZERO-KW-DUP MASTER: (1) Xóa gọn hoàn toàn 2 nút thừa `➕ Nạp Ngay ...` và `⚡ Tự Phân Loại Nạp Ngay` ở Bước 4 (chỉ giữ `➔ Chuyển Hết Vào VOCAB` và 3 nút nhỏ đích danh `➔ Vocab / Prep / WF`); (2) Nâng cấp `extractDiversityStemsV87` chặn theo cả gốc từ lẫn họ hình thái (`BREATHTAKING` x3, `TOUR/TOURIST`, `TRAVEL` x2, `WONDER` x4 -\u003e 100% chỉ giữ 1 cụm duy nhất), bổ sung cảm biến cảnh báo trực tiếp `Lặp KW Vocab` trên Scorecard + Tô đỏ từng cụm trùng KW trong khung Màu + khóa cứng cả `Sửa Format` Vocab; (3) Tự động sửa số nhảy cóc (`1, 12, 13, 25`) và lỗi `is be situated IN` ngay khi nạp Bước 4 từ Drive + Điều tiết luồng Bước 3 theo số Key đang sống (\u003c=6 Key chạy 2 luồng chống 429 RPM)!",
+    "note":  "V8.8.0 STRICT-OCR-ONLY \u0026 READING-KEY MASTER: (1) XÓA SỔ 100% TỪ CHẾ NGOÀI / [Bù SGK] TRÊN CẢ 3 KHUNG (Word Form, Vocabulary, Prep \u0026 Phrasal Verbs): mọi từ không thuộc FILE MUST BẮT BUỘC phải vượt qua cổng kiểm chứng toán học `countTermHitsInOcr \u003e 0` (có mặt thật trong 100% Full OCR + Slot 4 WordForm), tuyệt đối không bao giờ chế thêm từ chuyên ngành ngoài đề như `SEISMIC ACTIVITY`, `SUBTERRANEAN CAVERN`; (2) Xếp hạng toàn bộ ứng viên theo `scoreTermInOcrV88` = Tần suất lặp cao nhất `(Nx)` + Từ khóa đáp án bài Reading/Cloze/MCQ/Word-Form `(Key)` + Độ phủ đa trang; (3) `Master Fix B4` tự động quét xóa sạch mọi từ `[Bù SGK]` / 0-hit OCR cũ trên Drive và chỉ vét bù từ lát OCR thật (0% chế ngoài)!",
     "changelog":  [
-                      "🗑️ XÓA GỌN 2 NÚT THỪA: Đã gỡ hoàn toàn nút `➕ Nạp Ngay ...` và `⚡ Tự Phân Loại Nạp Ngay` khỏi Bước 4 theo đúng yêu cầu.",
-                      "🔒 CẤM TUYỆT ĐỐI LẶP TỪ KHÓA TRONG 2️⃣ VOCABULARY: Nâng cấp bộ lọc gốc từ + họ hình thái (diệt triệt để `BREATHTAKING BEAUTY/LANDSCAPE/VIEW`, `TOUR/TOURIST`, `TRAVEL` x2), hiển thị rõ chip `Lặp KW Vocab` trên Scorecard \u0026 tô đỏ ngay trong khung Màu.",
-                      "🛠️ SỬA SẠCH CỘT PREP \u0026 CHỐNG RỚT 429 BƯỚC 3: Tự đánh lại số `1–20` \u0026 xóa `is be` ngay khi tải Drive + điều tiết luồng thông minh khi còn ít Key sống (`\u003c=6 Key`) để Bước 3 chạy trơn không bị rớt giữ lại bản cũ!"
+                      "🔒 LUẬT THÉP 100% STRICT OCR-ONLY CHO CẢ 3 KHUNG (WF • VOCAB • PREP): Khóa cứng toán học `hits \u003e 0` tại cả Bước 3 lẫn Bước 4 (`auditAndCleanBlueprintV85`, `topupSingleBoxJsonV87`, `fixSingleCurationBoxUI`, `runStage4MasterFixV83`) — XÓA SỔ vĩnh viễn `[Bù SGK]` và mọi từ chuyên ngành ngoài OCR!",
+                      "🎯 CHẤM ĐIỂM ĐỘ ĐẮT GIÁ THI CỬ (`scoreTermInOcrV88`): Ưu tiên tuyệt đối từ/cụm lặp đi lặp lại cao nhất trong OCR + từ khóa đáp án bài Đọc hiểu (Reading), Cloze, MCQ, Word-Form `(word)` \u0026 độ phủ đa trang.",
+                      "🧹 MASTER FIX B4 TỰ THANH LỌC TỪ NGOÀI OCR: Bấm 1 chạm sẽ tự xóa sạch các từ `[Bù SGK]` cũ (như `PLATEAU REGION`, `SEISMIC ACTIVITY`, `SUBTERRANEAN CAVERN`) và chỉ vét bù từ văn bản OCR thật của thầy."
                   ],
-    "buildId":  "20261224_234026",
-    "updatedAtVN":  "24/12/2026 23:40:26"
+    "buildId":  "20261225_075532",
+    "updatedAtVN":  "25/12/2026 07:55:32"
 }

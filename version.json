@@ -1,13 +1,13 @@
 {
-    "version":  "10.3.3",
+    "version":  "10.3.4",
     "autoReloadWhenIdle":  true,
-    "note":  "V10.3.3 HOTFIX: (1) Xóa thẻ \u003cu\u003e mở thừa gây gạch dưới toàn trang \u0026 khóa thanh cuộn mượt 100% cho Tab 6 Kho Luật Khóa Cứng; (2) Hiện tên Model + Tier LIVE xuyên suốt lúc chạy Radar Bóc 3 List Bước 3 (thanh tiến độ, KPI, 3 thẻ, thông báo xong); (3) Bổ sung bù đủ chính xác 25/25 WF • 50/50 Vocab (17/17/16) • 20/20 Prep ngay từ lượt chạy Bước 3 chính; (4) Chặn tuyệt đối cụm Subject + V-ed/V2 (`pilot REMINDED`) \u0026 cụm kết thúc bằng trạng từ `-ly` (`project COMPLETELY`)!",
+    "note":  "V10.3.4 ZERO-DUP VOCAB • AUTO 2+ ADJ WF CONFUSE • NO ADV/PREP IN WF: (1) Khóa cứng 100% Max-1 Content Root trên cả Bước 3 chính lẫn Chạy Lại AI (diệt 12 nhóm Lặp KW) + chống trùng mạo từ ở giữa (`wear a HELMET` == `wear HELMET`) + cấm ghép giả `HANDLEBARS roof / PAVEMENT plane`; (2) Chặn `AHEAD` \u0026 toàn bộ trạng từ/giới từ đơn dạng khỏi WF, chặn `-er/-est` (`stricter/strictest`) \u0026 `warned (adj)` trong Phát sinh; (3) Tự phát hiện mọi gốc WF có \u003e= 2 tính từ cùng họ (`PROHIBITIVE vs PROHIBITORY`...) \u0026 tự điền `Dễ nhầm:` bằng kho mở rộng + AI Micro-Confuse; (4) Tự tẩy giải thích ngoặc thừa cho từ đời thường ở Vocab!",
     "changelog":  [
-                      "✨ HẾT SẠCH GẠCH DƯỚI TOÀN TRANG \u0026 CUỘN MƯỢT TAB 6 KHO LUẬT: Xóa thẻ `\u003cu\u003e` mở thừa + khóa `overflow-y:auto; min-height:0` cho Modal Cài Đặt.",
-                      "🧠 HIỂN THỊ TÊN MODEL + TIER LIVE TRONG BƯỚC 3: Hiện ngay Model đang thực thi ở Tầng 1A, 1B, 1B+, Tầng 2 \u0026 thông báo hoàn tất.",
-                      "🎯 BẢO ĐẢM ĐỦ 25/25 WF • 50/50 VOCAB (17/17/16) • 20/20 PREP NGAY TỪ BƯỚC 3 CHÍNH (hết tình trạng hụt 40/50 Vocab hay 20/25 WF).",
-                      "🛡️ DIỆT `pilot REMINDED` (Subject + V-ed/V2) \u0026 `project COMPLETELY` (trạng từ `-ly` cuối cụm)!"
+                      "🚫 DIỆT 100% LẶP KW VOCAB (0 NHÓM LẶP): Khóa cứng Max-1 Content Root + chống trùng mạo từ giữa (`wear a HELMET` == `wear HELMET`) + cấm ghép giả `HANDLEBARS roof / PAVEMENT plane`.",
+                      "🛡️ CẤM `AHEAD` / GIỚI TỪ / TRẠNG TỪ VÀO WF + CẤM `-er/-est` (`stricter/strictest`) \u0026 `warned (adj)` trong Phát sinh.",
+                      "✨ TỰ ĐỘNG TẠO `Dễ nhầm:` CHO MỌI GỐC WF CÓ ≥ 2 TÍNH TỪ CÙNG HỌ (như `PROHIBITIVE` vs `PROHIBITORY`) bằng kho mở rộng + AI Micro-Confuse!",
+                      "🧹 TỰ TẨY GIẢI THÍCH NGOẶC RƯỜM RÀ cho đồ vật đời thường ở Vocab (`traffic light`, `traffic rule`...)."
                   ],
-    "buildId":  "20261226_013556",
-    "updatedAtVN":  "26/12/2026 01:35:56"
+    "buildId":  "20261226_015706",
+    "updatedAtVN":  "26/12/2026 01:57:06"
 }

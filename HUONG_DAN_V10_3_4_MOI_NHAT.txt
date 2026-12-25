@@ -1,0 +1,37 @@
+================================================================================
+ELT STUDIO 2027 — V10.3.4 ZERO-DUP VOCAB • AUTO 2+ ADJ WF CONFUSE • NO ADV IN WF
+Cập nhật: 26/12/2026 01:54:45
+================================================================================
+
+1. VÁ TRIỆT ĐỂ 6 LỖI PHÁT HIỆN TRÊN L7 (V10.3.3 ➔ V10.3.4):
+--------------------------------------------------------------------------------
+[1] DIỆT 100% LỖI `Lặp KW Vocab: 12 nhóm` (22 lỗi cần xem):
+    - Khóa cứng `Max-1 Content Root` xuyên suốt cả Bước 3 chính lẫn `🤖 Chạy Lại AI`
+      (không bao giờ nhồi thêm cụm lặp `TRAFFIC / ROAD / CROSS / AVOID / WEAR`!).
+    - Chuẩn hóa bỏ mạo từ ở giữa (`wear a HELMET` == `wear HELMET`, `cross a ROAD`
+      == `cross the ROAD`) ngay trong `normalizeEnTerm`.
+    - Khóa cấm ghép 2 từ MUST rời thành cụm giả kiểu `HANDLEBARS roof` / `PAVEMENT plane`.
+
+[2] CẤM 100% TRẠNG TỪ / GIỚI TỪ ĐƠN DẠNG VÀO WORD FORM (`AHEAD`) + CẤM `-er/-est`:
+    - Chặn sạch `ahead, abroad, aside, apart, forward, backward, upstairs, downstairs,
+      indoors, outdoors, nearby, straight, alone, together...` khỏi Word Form.
+    - Chặn so sánh hơn/nhất (`stricter/strictest`) & phân từ động từ giả (`warned (adj)`)
+      trong `Phát sinh:`, tự loại bỏ gốc WF chỉ có 1 mặt chữ duy nhất!
+
+[3] TỰ ĐỘNG TẠO `Dễ nhầm:` CHO MỌI GỐC WF CÓ >= 2 TÍNH TỪ CÙNG HỌ (`PROHIBIT`):
+    - Khi 1 gốc WF có >= 2 tính từ thật khác nghĩa trong `Phát sinh:` (VD: `prohibitive`
+      vs `prohibitory`) mà AI quên viết `Dễ nhầm:`, hệ thống tự tra kho mở rộng
+      (`PROHIBIT, ADVISE, RESTRICT, PREVENT, EFFECT, COMPARE, INFORM, PRACTICE, RELY,
+      REGRET, VALUE...`) hoặc TỰ GỌI 1 lượt AI Micro-Confuse điền đủ câu đối chiếu 8–13 từ!
+
+[4] TỰ TẨY GIẢI THÍCH NGOẶC RƯỜM RÀ TRÊN ĐỒ VẬT ĐỜI THƯỜNG Ở VOCAB:
+    - Tự cắt bỏ giải thích ngoặc thừa trên `traffic light`, `traffic rule`, `important rule`,
+      `traffic delay` — chỉ giữ giải thích ngắn `(...)` cho thuật ngữ khoa học/địa lý/chuyên biệt!
+
+2. CẬP NHẬT NHANH TRONG 20 GIÂY:
+--------------------------------------------------------------------------------
+B1. Giải nén đè ELT_SOAN_BAI_2027_V10_3_4_MASTER.zip vào thư mục code
+    (xóa file HUONG_DAN_V10_3_3_MOI_NHAT.txt cũ cho gọn; không cần dán lại Code.gs).
+B2. Chạy: 1_CLICK_DAY_LEN_GITHUB.bat (đợi Vercel deploy ~25 giây).
+B3. Mở Web App -> Ctrl + Shift + R xác nhận V10.3.4 -> bấm `🤖 Chạy Lại AI` Bước 3
+    kiểm chứng: 0 nhóm Lặp KW, 0 AHEAD trong WF, PROHIBIT tự có Dễ nhầm!

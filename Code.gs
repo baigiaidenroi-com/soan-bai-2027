@@ -1,5 +1,5 @@
 // =========================================================================================
-// ELT STUDIO 2027 V10.9.8 MASTER DOCX-FIDELITY & ANTI-AMNESIA (STORY CONFUSING-WORDS BORDERED BOX + NHO VAY CHO DE NE • P8 BOLD-UPPERCASE + P9 BOLD-ANSWER PHONETICS • FULL + FORMULA 180-DEG FLIP & ZERO-ABSURDITY 50Q • STORY COMIC PROMPT 100% LOCKED) — Code.gs
+// ELT STUDIO 2027 V10.9.11 MASTER ALL-IN-ONE (BOTH-KW NHO VAY • 100% 180-DEG FORMULA FLIP • ZERO DUP S:/A: • ZERO OCR GARBAGE WF LUS/RSSQU/RZZJII • 100% NUMBERED-BRACKET WF COVERAGE) — Code.gs
 // - GĐ1: 3-Tier Storage (Cache / Properties<1KB / Drive+Sheets) + Auto-Discovery AI Key Hub
 // - GĐ2: Nạp 7 Nguồn + Hybrid OCR 3 Tầng + Checkpoint từng mẻ + Auto-Load Cumulative Memory
 // - GĐ3: Bóc 3 Danh Sách Trực Tiếp bằng Dàn API Keys (100% Zero-NLM, đã xóa sạch Lease-Lock)
@@ -8,7 +8,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "10.9.8",
+  VERSION: "10.9.11",
   DEFAULT_ROOT_FOLDER_ID: "1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
@@ -34,8 +34,8 @@ var ELT_V2 = {
 // V10.7.0 UNIFIED SERVER RULEBOOK (1:1 PARITY WITH FRONTEND ELT_RULE_ENGINE / ELT_MASTER_RULES_V99)
 // =========================================================================================
 var ELT_SERVER_RULEBOOK_ = {
-  version: "10.9.8",
-  visualStoryLock: "PERMANENT ANTI-AMNESIA LOCK: (1) Special terms MUST include concise plain-VN [explanation] after translation; (2) Story 4 Acts (10A): right after EACH Act write EXACTLY 3 Confusing Words pairs (single words OR phrases, maximally exam-confusing) ALWAYS using `Nhớ vầy cho dễ nè:` (NEVER `Quy tắc nhận biết:`), rendered in DOCX inside crisp bordered box + bold-underline; (3) Phonetics Mindmap 1:1 `├── RULE 1: /sound/` -> `│   ├── PATTERN | Ex: Word (/IPA/), ...`; P8 50Q uppercase rule letters BOLD; P9 Self-Check uppercase rule letters + odd-one-out answer BOLD; (4) Part 7B 50Q Transformation: exact Mr. Tien greeting, 2 levels EASY/HARD, FULL `+`-separated `[FORMULA_A ⇔ FORMULA_B]` flipped 180° in Student DOCX, 100% truth-preserving logic (ZERO same-keyword no-op, ZERO WHO<->WHICH absurdity); (5) Story Comic 12-panel prompt stays 100% locked to V10.9.7 1-bit 2.2pt B&W + 36 story-synced VOCAB + asymmetric triangle bubbles + youthful Mr. Tien.",
+  version: "10.9.11",
+  visualStoryLock: "PERMANENT ANTI-AMNESIA LOCK: (1) Special terms MUST include concise plain-VN [explanation] after translation; (2) Story 4 Acts (10A): right after EACH Act write EXACTLY 3 Confusing Words pairs (single words OR phrases, maximally exam-confusing) ALWAYS using `Nhớ vầy cho dễ nè:` contrasting BOTH Keyword A AND Keyword B in 1 crisp symmetric formula (`[ý A] -> KW A; [ý B] -> KW B`, NEVER mentioning only 1 keyword!), rendered in DOCX inside crisp bordered box + bold-underline; (3) Phonetics Mindmap 1:1 `├── RULE 1: /sound/` -> `│   ├── PATTERN | Ex: Word (/IPA/), ...`; P8 50Q uppercase rule letters BOLD; P9 Self-Check uppercase rule letters + odd-one-out answer BOLD; (4) Part 7B 50Q Transformation: exact Mr. Tien greeting, 2 levels EASY/HARD, FULL `+`-separated `[FORMULA_A ⇔ FORMULA_B]` flipped 180° in Student DOCX, 100% truth-preserving logic (ZERO same-keyword no-op, ZERO WHO<->WHICH absurdity); (5) Story Comic 12-panel prompt stays 100% locked to V10.9.7 1-bit 2.2pt B&W + 36 story-synced VOCAB + asymmetric triangle bubbles + youthful Mr. Tien.",
   spec: {
     wfTotal: 25, wfMust: 15, wfBonus: 10,
     vocTotal: 50, vocThemeCaps: [17, 17, 16], vocThemeMust: [12, 12, 11], vocMinW: 2, vocMaxW: 3,
@@ -2423,7 +2423,7 @@ function handleSaveOcrBatchCheckpoint_(payload) {
   if (!incomingRunId) incomingRunId = "RUN_" + Date.now();
 
   var batchJsonObj = {
-    version: "10.9.8",
+    version: "10.9.11",
     jobKey: unitKey,
     runId: incomingRunId,
     batchIndex: batchIndex,
@@ -2454,7 +2454,7 @@ function handleSaveOcrBatchCheckpoint_(payload) {
     var manifest = null;
     if (rawMan) { try { manifest = JSON.parse(rawMan); } catch (eM) {} }
     if (!manifest || (manifest.runId && incomingRunId && String(manifest.runId) !== incomingRunId)) {
-      manifest = { version: "10.9.8", jobKey: unitKey, runId: incomingRunId, gradeCode: gCode, unitName: safeUnit, totalBatches: totalBatches, batches: {} };
+      manifest = { version: "10.9.11", jobKey: unitKey, runId: incomingRunId, gradeCode: gCode, unitName: safeUnit, totalBatches: totalBatches, batches: {} };
     }
     manifest.runId = incomingRunId;
     manifest.totalBatches = totalBatches;
@@ -4866,7 +4866,7 @@ function buildStage5SuperPrompt_(partNum, ctx) {
     "       (2) **Cùng động từ / tính từ nhưng khác giới từ / tiểu từ (bẫy điền giới từ)**: `BE BASED ON vs BE FOUNDED ON`, `PASS DOWN vs PASS AWAY / PASS OUT`, `TURN OUT vs TURN UP / TURN INTO`, `TAKE PART IN vs TAKE PLACE / TAKE CARE OF`, `BE FAMOUS FOR vs BE FAMOUS AS`, `BE IMPORTANT TO vs BE NECESSARY FOR`, `BE PACKED WITH vs BE CROWDED WITH`.\n" +
     "       (3) **Gần nghĩa nhưng khác ngữ cảnh / collocation**: `SEIZE AN OPPORTUNITY vs TAKE A CHANCE`, `PURSUE EDUCATION vs ATTEND SCHOOL`, `DYE FABRIC vs PAINT`, `CLOSE-KNIT vs INTIMATE`, `ACCESS INFORMATION vs APPROACH`.\n" +
     "     * **CẤM TUYỆT ĐỐI TẠO CẶP TỪ TRÁI NGHĨA (ANTONYMS)** như `✗ EXTENDED FAMILY vs NUCLEAR FAMILY`, `✗ MEET DEADLINES vs MISS DEADLINES`, `✗ BE DEPENDENT ON vs BE INDEPENDENT OF`, `✗ BE EXCITED ABOUT vs BE BORED WITH`, `✗ EAT OUT vs EAT IN` — và CẤM ghép 2 từ không liên quan!\n" +
-    "   - Định dạng chuẩn 1 dòng bullet (BẮT BUỘC dùng đúng cụm `Nhớ vầy cho dễ nè:` — CẤM tuyệt đối viết `Quy tắc nhận biết:` hay `Mẹo nhớ:`!): `• **KEYWORD A VS KEYWORD B =>** [Phân tích ngắn gọn sắc bén điểm khác biệt cốt lõi & bẫy hay sai]. Nhớ vầy cho dễ nè: [1 câu chốt cực dễ nhớ]. Ví dụ KEYWORD A: [Câu ngắn 8–12 từ đủ S+V] [Dịch VN]. Ví dụ KEYWORD B: [Câu ngắn 8–12 từ đủ S+V] [Dịch VN].`\n" +
+    "   - Định dạng chuẩn 1 dòng bullet (BẮT BUỘC dùng đúng cụm `Nhớ vầy cho dễ nè:` — CẤM viết `Quy tắc nhận biết:`/`Mẹo nhớ:`! Phần `Nhớ vầy cho dễ nè:` BẮT BUỘC viết tương phản cho **CẢ 2 TỪ KHÓA A VÀ B** — TUYỆT ĐỐI CẤM chỉ nhắc 1 từ — thật súc tích theo khuôn `[Ý cốt lõi A] → KEYWORD A; [Ý cốt lõi B] → KEYWORD B.` để đọc 1 phát hiểu ngay FULL điểm khác biệt, VD: `Nhớ vầy cho dễ nè: Hăng hái muốn làm ngay → KEEN ON; thích nhẹ nhàng lâu dài → FOND OF.` hoặc `Nhớ vầy cho dễ nè: Thuốc đắng → BITTER; ớt cay → SPICY.`): `• **KEYWORD A VS KEYWORD B =>** [Phân tích ngắn gọn sắc bén điểm khác biệt cốt lõi]. Nhớ vầy cho dễ nè: [Ý cốt lõi A] → KEYWORD A; [Ý cốt lõi B] → KEYWORD B. Ví dụ KEYWORD A: [Câu ngắn 8–12 từ đủ S+V] [Dịch VN]. Ví dụ KEYWORD B: [Câu ngắn 8–12 từ đủ S+V] [Dịch VN].`\n" +
     "   - Xưng hô chỉ dùng `thầy` và `các bạn`.\n" +
     "6. Cuối cùng ghi đúng 4 dòng Blacklist chống trùng tuyệt đối cho các Unit sau:\n" +
     "=== TÓM TẮT CỐT TRUYỆN (OLD_STORY) ===\n- Nhân vật: [Liệt kê đầy đủ tên tất cả nhân vật]\n- Bối cảnh: [Địa danh & không gian chính]\n- Bảo bối/Vật phẩm: [Các vật phẩm trung tâm]\n- Cú Twist/Mô-típ: [Tóm tắt 2-3 cú twist & cốt truyện chính]\n\n" +

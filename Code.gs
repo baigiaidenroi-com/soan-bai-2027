@@ -1,5 +1,5 @@
 // =========================================================================================
-// ELT STUDIO 2027 V10.8.2 MASTER RULE-LOCKED (ZERO-BYPASS 5-GATE ENGINE • STRICT VOCAB/MUST/WF PARITY • TRUE MODEL-FIRST • FAIL-CLOSED AUTH) — Code.gs
+// ELT STUDIO 2027 V10.8.4 MASTER ZERO-CONFLICT (ZERO-BYPASS 5-GATE SSOT • EXACT STAR PARITY • SUBSUMPTION UPGRADE • PLURAL/MULTI-MUST LOCK • TRUE MODEL-FIRST) — Code.gs
 // - GĐ1: 3-Tier Storage (Cache / Properties<1KB / Drive+Sheets) + Auto-Discovery AI Key Hub
 // - GĐ2: Nạp 7 Nguồn + Hybrid OCR 3 Tầng + Checkpoint từng mẻ + Auto-Load Cumulative Memory
 // - GĐ3: Bóc 3 Danh Sách Trực Tiếp bằng Dàn API Keys (100% Zero-NLM, đã xóa sạch Lease-Lock)
@@ -8,7 +8,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "10.8.2",
+  VERSION: "10.8.4",
   DEFAULT_ROOT_FOLDER_ID: "1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
@@ -34,7 +34,7 @@ var ELT_V2 = {
 // V10.7.0 UNIFIED SERVER RULEBOOK (1:1 PARITY WITH FRONTEND ELT_RULE_ENGINE / ELT_MASTER_RULES_V99)
 // =========================================================================================
 var ELT_SERVER_RULEBOOK_ = {
-  version: "10.8.2",
+  version: "10.8.4",
   spec: {
     wfTotal: 25, wfMust: 15, wfBonus: 10,
     vocTotal: 50, vocThemeCaps: [17, 17, 16], vocThemeMust: [12, 12, 11], vocMinW: 2, vocMaxW: 3,
@@ -42,7 +42,7 @@ var ELT_SERVER_RULEBOOK_ = {
     allowOutsideOcr: false, exampleWords: [8, 12], confuseWords: [8, 13]
   },
   wf: [
-    "Đúng 25 gốc NGUYÊN MẪU (BASE LEMMA: 15 MUST STUDY + 10 BỔ SUNG), 100% OCR thật (0% [Bù SGK] chế ngoài) + FILE MUST, loại 100% DONE_VOCAB.",
+    "Đúng 25 gốc NGUYÊN MẪU (BASE LEMMA: 15 MUST STUDY + 10 BỔ SUNG), 100% OCR thật (0% [Bù SGK] chế ngoài) + FILE MUST, loại 100% DONE_VOCAB; đối chiếu MUST* CHỈ kiểm tra trên từ gốc + dòng Phát sinh (tuyệt đối không gắn nhầm * vì chữ xuất hiện trong Đồng nghĩa/Trái nghĩa/Ví dụ).",
     "Bỏ hoàn toàn -ED/-ING/-S/-ES & số nhiều (ERUPTED -> ERUPT, ACTIVITIES -> ACTIVITY); 0% trùng gốc/cùng họ (CẤM cả DIVERSE lẫn DIVERSITY); 0% giới từ/trạng từ đơn dạng (AHEAD, ABROAD, AWAY, NEARBY, ALONE...) & 0% danh từ cụ thể không phái sinh.",
     "Phát sinh: CẤM 100% chia thì động từ V-ed/V-ing/V-s (arrived/arriving), dạng so sánh -er/-est (stricter/strictest), phân từ giả (warned (adj)), từ cổ C2 (arrivist); CHỈ 1-2 ADV thông dụng nhất.",
     "Dễ nhầm WF: BẮT BUỘC CÙNG TỪ LOẠI (SAME-POS) & >= 2 từ dễ nhầm thật (VARIED/VARIOUS/VARIABLE, PROHIBITIVE/PROHIBITORY) kèm câu đối chiếu 8-13 từ A1-A2 đủ S+V + [Dịch VN]; CẤM lệch từ loại, CẤM chia thì, CẤM cặp tiền tố đơn giản (NATURAL/UNNATURAL)."
@@ -51,12 +51,12 @@ var ELT_SERVER_RULEBOOK_ = {
     "Đúng 50 cụm COLLOCATION 2-3 TỪ NGUYÊN MẪU A-Z chia 3 Theme TIẾNG ANH THUẦN (17/17/16), 100% OCR thật (0% chế ngoài) + FILE MUST, loại 100% DONE_VOCAB.",
     "CHỈ 3 khuôn: Adj+N (cho phép Adv-ly/well + P2 Adj như highly qualified, deeply rooted, newly appointed), N+N, V0+N (động từ đầu về V0, danh từ đếm được cuối về số ít trừ số nhiều cố định).",
     "CẤM 100%: mệnh đề S+V-ed/V2 (pilot REMINDED), trạng từ -ly/rời cuối cụm (project COMPLETELY, JOURNEY early), V+Adj trần và V+a/an/the+Adj cụt danh từ (avoid SOFT, make MEANINGFUL, make a MEANINGFUL), Adj+Động từ nguyên mẫu (sudden ACCELERATE), cụm ngữ pháp/giới từ/tên riêng, và cụm Frankenstein ghép 2 từ MUST rời từ bảng từ vựng (handlebars PASSENGER, PAVEMENT plane, roof SEATBELT, fine VEHICLE).",
-    "0% lặp từ khóa nội dung (Max-1 Content Root cho CẢ MUST lẫn Bổ sung — chỉ ngoại lệ 2 cụm MUST nhiều từ độc lập không bao hàm nhau), 0% trùng gốc Word Form (kể cả họ ngắn safe/safety, fly/flight); ưu tiên cụm MUST dài phủ cụm con (obey TRAFFIC rule phủ TRAFFIC rule); miễn lọc dễ A1/A2 cho từ MUST gốc SGK (fine, plane, handlebars...); CHỈ giải thích ngoặc (...) cho thuật ngữ chuyên biệt."
+    "0% lặp từ khóa nội dung (Max-1 Content Root cho CẢ MUST lẫn Bổ sung — chỉ ngoại lệ 2 cụm MUST nhiều từ độc lập không bao hàm nhau), 0% trùng gốc Word Form (kể cả họ ngắn safe/safety, fly/flight); giữ nguyên danh từ luôn số nhiều (handlebars, glasses, scissors...), khớp chuẩn số ít/số nhiều (lanes↔lane, planes↔plane, vehicles↔vehicle); cấm từ ghép phụ của MUST đơn cướp gốc cụm MUST đa từ (cấm pedestrian CROSSING khi zebra crossing là MUST); giữ nguyên cụm MUST >=2 từ (ZEBRA CROSSING, không thêm USE) và tự nâng cấp cụm dài thay thế cụm con (obey TRAFFIC rule* thay TRAFFIC rule*); miễn lọc dễ A1/A2 cho từ MUST gốc SGK; chặn rác đề thi (quiz/quizzes); CHỈ giải thích ngoặc (...) cho thuật ngữ chuyên biệt."
   ],
   prep: [
     "Đúng 20 cụm TRỌN NGHĨA ĐỘC LẬP A-Z (bỏ qua BE): 15 MUST STUDY + 5 BỔ SUNG, cân bằng Prepositions & Phrasal Verbs, 100% OCR thật + FILE MUST.",
     "Động từ đầu về V0; 0% trùng `far FROM` vs `BE far FROM`; 0% ngắt danh từ tự do + giới từ (`tour IN`, `road IN`) & 0% `drive AT / ride AT / walk AT`.",
-    "ĐỒNG NHẤT 100% `BE + <adj/P2> + <PREP>` ở CẢ cụm chính lẫn dòng `- Dễ nhầm:` (trừ `USED TO + V0`); CHỈ viết IN HOA BE và giới từ/tiểu từ mục tiêu; ví dụ 8-12 từ A1-A2 đủ S+V (KHÔNG `is BE`)."
+    "ĐỒNG NHẤT 100% `BE + <adj/P2> + <PREP>` ở CẢ cụm chính lẫn tiêu đề cặp trong `- Dễ nhầm:` (trừ `USED TO + V0`), nhưng giữ nguyên động từ chia thì (is/are/was/were) trong câu ví dụ (KHÔNG `is BE`, KHÔNG biến `was delayed` thành `BE delayed`); CHỈ viết IN HOA BE và giới từ/tiểu từ mục tiêu; ví dụ 8-12 từ A1-A2 đủ S+V."
   ],
   stage5Docx: [
     "Xưng hô bắt buộc: luôn xưng \"thầy\", luôn gọi \"các bạn\" (0% em/các em/bạn lẻ/mình/tôi).",
@@ -2419,7 +2419,7 @@ function handleSaveOcrBatchCheckpoint_(payload) {
   if (!incomingRunId) incomingRunId = "RUN_" + Date.now();
 
   var batchJsonObj = {
-    version: "10.8.2",
+    version: "10.8.4",
     jobKey: unitKey,
     runId: incomingRunId,
     batchIndex: batchIndex,
@@ -2450,7 +2450,7 @@ function handleSaveOcrBatchCheckpoint_(payload) {
     var manifest = null;
     if (rawMan) { try { manifest = JSON.parse(rawMan); } catch (eM) {} }
     if (!manifest || (manifest.runId && incomingRunId && String(manifest.runId) !== incomingRunId)) {
-      manifest = { version: "10.8.2", jobKey: unitKey, runId: incomingRunId, gradeCode: gCode, unitName: safeUnit, totalBatches: totalBatches, batches: {} };
+      manifest = { version: "10.8.4", jobKey: unitKey, runId: incomingRunId, gradeCode: gCode, unitName: safeUnit, totalBatches: totalBatches, batches: {} };
     }
     manifest.runId = incomingRunId;
     manifest.totalBatches = totalBatches;

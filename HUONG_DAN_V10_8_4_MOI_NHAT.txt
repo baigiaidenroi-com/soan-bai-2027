@@ -1,0 +1,19 @@
+================================================================================
+ELT STUDIO 2027 — V10.8.4 MASTER ZERO-CONFLICT
+Cập nhật: 26/12/2026 12:40:00 (Giờ VN)
+================================================================================
+
+BƯỚC 1 — CẬP NHẬT APPS SCRIPT (15 GIÂY):
+1. Dán `Code_gs_V10_8_4_FULL.js` vào `Code.gs` -> Lưu -> Triển khai -> Quản lý các bản triển khai -> ✏️ -> Chọn **Phiên bản mới** -> Triển khai.
+
+BƯỚC 2 — ĐẨY FRONTEND GITHUB / VERCEL (15 GIÂY):
+1. Giải nén đè `ELT_SOAN_BAI_2027_V10_8_4_MASTER_FULL_AZ.zip` vào thư mục dự án (xóa file `HUONG_DAN_V10_8_3_MOI_NHAT.txt` cũ).
+2. Nhấp đúp `1_CLICK_DAY_LEN_GITHUB.bat` (chuẩn Windows CRLF 100%) -> đợi Vercel deploy ~25 giây.
+
+BƯỚC 3 — NGHIỆM THU 5 PHÚT TRÊN BÀI L7_UNIT_7:
+1. Mở Web App -> `Ctrl + Shift + R` xác nhận huy hiệu **`V10.8.4`**.
+2. Vào **⚙️ Cài Đặt -> Tab 2 -> 🩺 Test GAS & Drive Ngay** xác nhận **`Code.gs V10.8.4 • OCR OK✓`**.
+3. Mở bài `L7_UNIT_7` -> bấm **⚡ CHẠY MASTER FIX B4** (hoặc `Chạy Lại AI` Vocab):
+   - Xác nhận `0` gắn nhầm dấu `*` (`DANGER`, `FASTEN`, `PROHIBIT`, `handlebars` sạch 100%);
+   - Xác nhận `0` lặp `TRAFFIC rule*` / `obey TRAFFIC rule*` và `0` kẹt `lane` / `zebra crossing`;
+   - Xác nhận đủ `WF 25/25 • Vocab 50/50 • Prep 20/20 • MUST 100%`.

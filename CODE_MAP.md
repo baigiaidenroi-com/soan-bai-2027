@@ -1,4 +1,4 @@
-# BẢN ĐỒ MÃ NGUỒN (CODE MAP) — ELT STUDIO 2027 V10.8.2
+# BẢN ĐỒ MÃ NGUỒN (CODE MAP) — ELT STUDIO 2027 V10.8.4
 
 *Cập nhật: 26/12/2026 • Kiến trúc: Single-File SPA (`index.html`) + Google Apps Script Backend (`Code.gs`) + Vercel Static Deploy*
 
@@ -6,11 +6,11 @@
 | Tệp | Vai trò | Ghi chú triển khai |
 |---|---|---|
 | `index.html` | Giao diện 3 chế độ (Soạn Mới / Ôn Tập / Giải Đề), OCR 3 Tầng, Rule Engine 5 Cổng, Sync Engine, Xuất `.DOCX` OOXML | Đẩy GitHub → Vercel tự deploy |
-| `Code.gs` | Backend Web App (`doGet` / `doPost`), Drive/Sheets, AI Router dự phòng, Auth PIN SHA-256 | Dán `Code_gs_V10_8_2_FULL.js` vào Apps Script → Chọn **Phiên bản mới** |
-| `version.json` | Bản tin phiên bản & Auto-Updater (`no-store`) | Khớp `ELT_APP_VERSION = '10.8.2'` |
+| `Code.gs` | Backend Web App (`doGet` / `doPost`), Drive/Sheets, AI Router dự phòng, Auth PIN SHA-256 | Dán `Code_gs_V10_8_4_FULL.js` vào Apps Script → Chọn **Phiên bản mới** |
+| `version.json` | Bản tin phiên bản & Auto-Updater (`no-store`) | Khớp `ELT_APP_VERSION = '10.8.4'` |
 | `manifest.json` | Cấu hình PWA cho PC / iOS / Android | `short_name: ELT Studio V10.8` |
 | `vercel.json` | Header chống cache cho `/`, `/index.html`, `/version.json`, `/manifest.json` | Giữ nguyên |
-| `1_CLICK_DAY_LEN_GITHUB.bat` | Đẩy code lên GitHub 1-Click không cần cài Git | Nhãn `V10.8.2` |
+| `1_CLICK_DAY_LEN_GITHUB.bat` | Đẩy code lên GitHub 1-Click không cần cài Git | Nhãn `V10.8.4` |
 | `BUG_LEDGER.md` / `CODE_MAP.md` / `PROGRESS_LOG.md` / `ACCEPTANCE_REPORT.md` | Bộ 4 hồ sơ quản trị chống lặp lỗi | Bắt buộc cập nhật theo từng phiên bản |
 
 ## 2. Các Trung Tâm Xử Lý Duy Nhất (Single Source of Truth)
@@ -30,6 +30,8 @@
    - `OcrImageVault` (trần 250 trang / 30 ngày) & `ELT_IMG_IDB_NAME_V78` (`elt_v78_images_db`, trần 15 Unit + `clearAllJobImagesIdbV78()`).
    - `safeHttpsUrlV108()` + `escCurHtml()` cho mọi sink `innerHTML`.
 
-## 3. Chốt Đồng Bộ Rule Engine ↔ Scorecard (V10.8.2)
+## 3. Chốt Đồng Bộ Rule Engine ↔ Scorecard (V10.8.4)
 - `morphFamilyKeyV7` ↔ `collectWfFamilyTokensV75` ↔ `ELT_RULE_ENGINE.validateCandidate` ↔ `evaluateCurationQuality`: dùng chung 1 thước đo họ từ ngắn (`safe↔safety`), 1 quy tắc Max-1 Content Root + chống bao hàm cụm con↔dài, 1 quy tắc miễn lọc dễ A1/A2 cho từ MUST gốc SGK, và 1 quy tắc chặn `V + a/an/the + bare Adj` (`make a meaningful`).
 - `1_CLICK_DAY_LEN_GITHUB.bat`: bắt buộc giữ chuẩn xuống dòng Windows CRLF (`\r\n`) và phần đầu `cmd.exe` thuần ASCII 100%.
+- `ELT_RULE_ENGINE.buildVocabBoxState` & `pruneSubsumedVocabBlocks` (V10.8.4): Trung tâm trạng thái Vocab dùng chung cho `fillMissingMustDirectV83`, `moveMissingMustToTargetBoxV86`, `upgradeSingleWordsInVocabV83`, `rescueMissingMustIntoBlueprintV90`.
+- `enforceExactMustStarsSingleBoxV74` ↔ `evaluateCurationQuality`: Khớp 1:1 phạm vi đối chiếu WF MUST (CHỈ Head + `Phát sinh:`).

@@ -1,12 +1,12 @@
 {
-    "version":  "10.8.2",
+    "version":  "10.8.4",
     "autoReloadWhenIdle":  false,
-    "note":  "V10.8.2 MASTER RULE-LOCKED: Khóa tận gốc 5 lỗi thực chiến Bước 3–4 ngay trong ELT_RULE_ENGINE — miễn lọc dễ A1/A2 cho từ MUST gốc SGK (hết lỗi chuyển fine/handlebars/plane sang Vocab + retry báo đúng lý do), chặn triệt để V+a/an/the+Adj cụt danh từ (make a MEANINGFUL), chuẩn hóa họ ngắn safe↔safety/fly↔flight \u0026 khóa WF↔Vocab kể cả MUST đơn, khóa tuyệt đối Max-1 Content Root + chống bao hàm cụm con↔dài ở cả MUST lẫn Bổ sung (hết TRAFFIC x4/RULE x2/JAM x2/SAFETY x2), mở rộng 6 lát OCR có bộ đệm bù hao hụt Tầng 2 + khóa Windows CRLF cho 1_CLICK_DAY_LEN_GITHUB.bat!",
+    "note":  "V10.8.4 MASTER ZERO-CONFLICT: Hoàn thiện đủ 4 Chốt Khóa Vĩnh Viễn — (1) Chấm dứt hoàn toàn xung đột gắn nhầm dấu * trên WF (DANGER*/FASTEN*/PROHIBIT*) bằng cách đồng nhất enforceExactMustStarsSingleBoxV74 chỉ kiểm trên Head + Phát sinh giống 1:1 Scorecard, (2) Sửa lightStemWord đuôi -es (planes==plane, vehicles==vehicle), (3) Bổ sung SSOT buildVocabBoxState \u0026 pruneSubsumedVocabBlocks ngay trong ELT_RULE_ENGINE để mọi đường nạp/nâng cấp MUST đều có seenKeys/wfFamKeys và tự thay cụm con bằng cụm MUST dài (obey TRAFFIC rule* thay TRAFFIC rule*), (4) Chặn rác đề thi quiz/quizzes, (5) Đồng bộ 100% Rulebook FE (ELT_MASTER_RULES_V99) ↔ BE (ELT_SERVER_RULEBOOK_) + 4 hồ sơ quản trị + .bat chuẩn Windows CRLF!",
     "changelog":  [
-                      "🎯 SỬA TẬN GỐC CHUYỂN TỪ MUST (`fine`, `handlebars`, `plane`): Miễn lọc dễ A1/A2 cho từ MUST gốc SGK trong `getVocabInvalidReasonV89`, mở whitelist `plane crash/flight/landing`, và nâng cấp `moveMissingMustToTargetBoxV86` tự chạy lại 1 lượt báo đúng lý do bị từ chối.",
-                      "🛡️ DIỆT CỤM CỤT `make a MEANINGFUL` \u0026 TRÙNG LẶP KW/WF: Chặn `V + a/an/the + Adj trần` ngay trong Gate 2 \u0026 Gate 4; chuẩn hóa họ ngắn `safe↔safety`, `fly↔flight`, `live↔life` trong `morphFamilyKeyV7`; khóa chặt Max-1 Content Root \u0026 bao hàm cụm con↔dài (`obey TRAFFIC rule*` phủ `TRAFFIC rule*`, `TRAFFIC jam*` chặn `MORNING traffic jam*`) khớp 1:1 với Scorecard.",
-                      "📦 ĐỦ CHỈ TIÊU 25/50/20 \u0026 ĐỒNG BỘ RULEBOOK/BAT CRLF: Mở rộng `topupSingleBoxJsonV87` lên 6 lát OCR với bộ đệm bù hao hụt Tầng 2; bọc `p9Opts` giữ `preferredModel` trong `Code.gs`; cập nhật đủ Rulebook, 4 hồ sơ quản trị, Cẩm Nang và khóa chuẩn Windows CRLF cho `1_CLICK_DAY_LEN_GITHUB.bat`."
+                      "🎯 CHỐT SSOT CHỐNG GẮN NHẦM DẤU `*` \u0026 LỖI STEM `-es` (L0-11, L0-12): `enforceExactMustStarsSingleBoxV74` chỉ đối chiếu MUST trên Head + `Phát sinh:` (khớp 1:1 `evaluateCurationQuality`, diệt sạch `[WF] DANGER*/FASTEN*/PROHIBIT*` gắn nhầm `*`); sửa `lightStemWord` chỉ cắt `-es` cho âm xuýt (`planes==plane`, `vehicles==vehicle`).",
+                      "🛡️ SSOT `buildVocabBoxState` + `pruneSubsumedVocabBlocks` (L0-13, L0-14): Bít kín 100% caller còn thiếu `seenKeys`/`wfFamKeys` (`fillMissingMustDirectV83`, `upgradeSingleWordsInVocabV83`, `rescueMissingMustIntoBlueprintV90`); tự nâng cấp thay thế cụm con khi nạp cụm MUST dài (`obey TRAFFIC rule*` thay `TRAFFIC rule*`, giữ nguyên `TRAFFIC jam*`); chặn `quiz/quizzes` (diệt `take the QUIZ`).",
+                      "📜 ĐỒNG BỘ 100% RULEBOOK FE ↔ BE \u0026 4 HỒ SƠ CHỐNG LẶP LỖI: Cập nhật đủ toàn bộ luật V10.8.3–V10.8.4 vào `ELT_MASTER_RULES_V99`, `ELT_SERVER_RULEBOOK_`, `BUG_LEDGER.md`, `CODE_MAP.md`, `PROGRESS_LOG.md`, `ACCEPTANCE_REPORT.md` và giữ chuẩn Windows CRLF 100% cho `1_CLICK_DAY_LEN_GITHUB.bat`."
                   ],
-    "buildId":  "20261226_120713",
-    "updatedAtVN":  "26/12/2026 12:07:13"
+    "buildId":  "20261226_123126",
+    "updatedAtVN":  "26/12/2026 12:31:26"
 }

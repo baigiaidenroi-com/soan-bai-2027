@@ -1,5 +1,5 @@
 // =========================================================================================
-// ELT STUDIO 2027 V10.8.6 MASTER FULL-SUITE (ZERO-BYPASS 5-GATE SSOT • FULL 10-PART SUPER PROMPTS • SHONEN MANGA • FULL TRAP ASCII TREES 9.5/11pt • 2-BRANCH PREP A-Z • PER-GRADE UNDO) — Code.gs
+// ELT STUDIO 2027 V10.8.7 MASTER WORKFLOW-COMPLETE (HIGH-CONTRAST CLEAN-LINE B&W MANGA • PER-SLOT RE-OCR • MANUAL AUGMENT B4 • FULL B4->B5 SYNC • BE-ENFORCED PREP • ZERO UI LEAK) — Code.gs
 // - GĐ1: 3-Tier Storage (Cache / Properties<1KB / Drive+Sheets) + Auto-Discovery AI Key Hub
 // - GĐ2: Nạp 7 Nguồn + Hybrid OCR 3 Tầng + Checkpoint từng mẻ + Auto-Load Cumulative Memory
 // - GĐ3: Bóc 3 Danh Sách Trực Tiếp bằng Dàn API Keys (100% Zero-NLM, đã xóa sạch Lease-Lock)
@@ -8,7 +8,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "10.8.6",
+  VERSION: "10.8.7",
   DEFAULT_ROOT_FOLDER_ID: "1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
@@ -34,7 +34,7 @@ var ELT_V2 = {
 // V10.7.0 UNIFIED SERVER RULEBOOK (1:1 PARITY WITH FRONTEND ELT_RULE_ENGINE / ELT_MASTER_RULES_V99)
 // =========================================================================================
 var ELT_SERVER_RULEBOOK_ = {
-  version: "10.8.6",
+  version: "10.8.7",
   spec: {
     wfTotal: 25, wfMust: 15, wfBonus: 10,
     vocTotal: 50, vocThemeCaps: [17, 17, 16], vocThemeMust: [12, 12, 11], vocMinW: 2, vocMaxW: 3,
@@ -2419,7 +2419,7 @@ function handleSaveOcrBatchCheckpoint_(payload) {
   if (!incomingRunId) incomingRunId = "RUN_" + Date.now();
 
   var batchJsonObj = {
-    version: "10.8.6",
+    version: "10.8.7",
     jobKey: unitKey,
     runId: incomingRunId,
     batchIndex: batchIndex,
@@ -2450,7 +2450,7 @@ function handleSaveOcrBatchCheckpoint_(payload) {
     var manifest = null;
     if (rawMan) { try { manifest = JSON.parse(rawMan); } catch (eM) {} }
     if (!manifest || (manifest.runId && incomingRunId && String(manifest.runId) !== incomingRunId)) {
-      manifest = { version: "10.8.6", jobKey: unitKey, runId: incomingRunId, gradeCode: gCode, unitName: safeUnit, totalBatches: totalBatches, batches: {} };
+      manifest = { version: "10.8.7", jobKey: unitKey, runId: incomingRunId, gradeCode: gCode, unitName: safeUnit, totalBatches: totalBatches, batches: {} };
     }
     manifest.runId = incomingRunId;
     manifest.totalBatches = totalBatches;
@@ -3964,7 +3964,7 @@ function shiftApiKeysForSubCall_(keysArr, offset) {
   return out;
 }
 function sanitizeStage5TextG2_(partNum, rawText) {
-  var t = String(rawText || "").replace(/\r\n/g, "\n").trim();
+  var t = String(rawText || "").replace(/\r\n/g, "\n").replace(/^\s*(?:🤖|⚡|🔄)?\s*Chạy\s*\/\s*Chạy\s*Lại\s*Part\s*Này[^\n]*$/gim, "").trim();
   t = t
     .replace(/\bCác\s+em\b/g, "Các bạn")
     .replace(/\bcác\s+em\b/g, "các bạn")
@@ -4385,7 +4385,9 @@ var STAGE5_A4_IMAGE_MASTER_LOCK_ =
   "- EXACT CANVAS & ORIENTATION: Full ISO A4 Landscape page (297mm x 210mm, exact 1.414:1 horizontal aspect ratio — NEVER square, NEVER 4:3, NEVER portrait). Flat 2D straight-on upright frontal graphic (0-degree tilt; ZERO 3D desk/paper mockup, ZERO angled perspective, ZERO drop shadows).\n" +
   "- READING FLOW: Strictly LEFT-TO-RIGHT, TOP-TO-BOTTOM across the entire A4 sheet (Western educational reading order — NEVER right-to-left).\n" +
   "- 100% EDGE-TO-EDGE FULL-A4 UTILIZATION: Razor-thin 0-1mm outer margins, ZERO thick blank borders, ZERO wasted dead whitespace anywhere on the A4 sheet.\n" +
-  "- PUBLISHED SHONEN/SEINEN MANGA INK MASTERPIECE (PURE 1-BIT #000000 INK & #FFFFFF PAPER — NEVER CHILDISH DOODLES!): Master-grade Japanese tankobon editorial inkwork (Weekly Shonen Jump / Dr. Stone / Slam Dunk / Demon Slayer visual fidelity) using expressive variable-weight G-pen & Maru-pen strokes: bold 1.8pt-2.4pt foreground silhouettes, crisp 0.8pt anatomical & costume detail, fine 0.45pt speed-lines & clean architectural line-hatching. Strictly ONLY pure jet-black ink (#000000) on bright crisp white paper (#FFFFFF) for razor-sharp laser printing — ZERO muddy gray washes, ZERO color tint (ZERO cyan/blue/yellow/gold/beige). Mature anime/manga proportions (6.5-7 head ratio, sharp expressive eyes, cinematic camera angles — STRICTLY FORBIDDEN: stick figures, childish kindergarten drawings, clumsy clipart, or generic chibis!).\n" +
+  "- HIGH-CONTRAST CLEAN-LINE JAPANESE MANGA (BRIGHT OPEN WHITE BACKGROUNDS + BOLD CRISP CHARACTERS — ZERO DARK CLUTTER!): Polished modern Japanese anime/shonen clean-line inkwork (pure jet-black #000000 ink on bright open #FFFFFF white paper — NEVER childish stick-figures AND NEVER dark heavy crosshatched clutter!).\n" +
+  "  * BOLD HIGH-CONTRAST FOREGROUND SUBJECTS: Draw well-proportioned, expressive anime/shonen characters with bold confident 1.8-2.2pt outer contour lines, crisp clean 0.8pt facial & outfit outlines, PURE SOLID JET-BLACK HAIR WITH CLEAN WHITE HIGHLIGHT STREAKS, and PURE CLEAN WHITE SKIN & SIMPLE UNCLUTTERED WHITE CLOTHING (STRICTLY ZERO crosshatching on faces/necks/jackets, ZERO scratchy shading lines, ZERO excessive costume folds or dark ink scribbles!).\n" +
+  "  * BRIGHT AIRY OPEN-WHITE BACKGROUNDS (75-80% PURE #FFFFFF PAPER): Keep backgrounds wide open, bright, and breathable behind every character using only clean sparse prop/landmark outlines. STRICTLY FORBIDDEN: dense crosshatching, dark hatched skies, heavy black smoke clouds, cluttered background crowds, speed-line overload, muddy gray washes, screentone, or color tint!\n" +
   "- COLOSSAL GIANT TYPOGRAPHY & 100% VERBATIM COMPLETENESS LOCK (PRIORITY #1): Scale EVERY keyword, derivative, preposition, heading, formula, and bubble text to the ABSOLUTE LARGEST LEGIBLE SIZE (extra-bold condensed comic sans-serif with crisp pure-white halo so artwork never touches letters). NEVER omit a single derivative or preposition from [6. INPUT DATA]!\n";
 
 function buildPart6SubPrompt_(subType, ctx, inv) {
@@ -4594,11 +4596,12 @@ function buildPart10ComicSubPrompt_(ctx, part8AText, p23Inv) {
     "1. **EXACT 4-COLUMNS-WIDE × 3-ROWS-TALL LANDSCAPE GRID (4 PANELS PER ROW × 3 ROWS — NEVER 3×4!):**\n" +
     "   - Row 1: P1 | P2 | P3 | P4 (MR. TIEN) • Row 2: P5 | P6 | P7 | P8 • Row 3: P9 | P10 (MR. TIEN) | P11 (MR. TIEN) | P12 (Cliffhanger). `0-1mm` bleed, crisp `1.2pt` borders, `2mm` pure-white gutters. ZERO page title, ZERO panel numbers.\n" +
     "   - **FLEXIBLE, BALANCED BUBBLE & SFX CHOREOGRAPHY (STRICTLY FORBIDDEN TO STACK ALL BUBBLES ON THE RIGHT!):** Vary bubble positions organically across **TOP-LEFT, TOP-RIGHT, BOTTOM-LEFT, and BOTTOM-RIGHT** from panel to panel (2–3 crisp rounded oval speech bubbles/panel curving naturally around the characters, NEVER a rigid stacked column on the right side!). Also vary hand-drawn comic SFX (`RUSTLE!`, `WHOOSH!`, `SWOOSH!`, `ZAP!`, `CLANG!`, `BOOM!`, `CRASH!`) freely across top-right, bottom-left, or bottom-center integrated naturally with the action.\n" +
-    "2. **PUBLISHED SHONEN/XIANXIA CHARACTER ART & MANDATORY CHUBBY MR. TIEN LOCK (NEVER CHILDISH!):**\n" +
-    "   - **MR. TIEN (STRICTLY CHUBBY — ONLY PANELS 4, 10, 11):** MUST ALWAYS be drawn **visibly CHUBBY/PLUMP with a warm round friendly face**, cheerful big anime smile, round/oval glasses, neat short hair, crisp jacket/robe, holding a chalkboard/wooden scroll/megaphone stamped **`BAIGIAIDENROI.COM`** (STRICTLY FORBIDDEN: slim, skinny, or muscular Mr. Tien!).\n" +
-    "   - **MATURE SHONEN/XIANXIA ANATOMY & CINEMATIC SHOTS:** Draw protagonists/elders with sharp published-manga anatomy (6.5-7 head ratio, detailed flowing robes/gear, dramatic hair motion with crisp white ink highlights, expressive fierce/funny faces, varied camera angles: wide establishing shot, low-angle hero pose, dramatic close-up eyes, action slash — STRICTLY FORBIDDEN: childish cartoons, chibis, or stick figures!).\n" +
-    "3. **CRISP PRINTABLE ARCHITECTURAL BACKGROUNDS (PURE `#000000` INK & `#FFFFFF` PAPER) & ZERO VIETNAMESE:**\n" +
-    "   - Render clean, detailed Xianxia/traditional manga environments (curving temple eaves, mountain peaks, stone courtyards, kinetic speed-lines, impact bursts) using crisp variable-weight G-pen lines & fine architectural line-hatching — ZERO muddy gray fills, ZERO color-trigger words (`hologram/neon/glow/laser/gold`).\n" +
+    "2. **BOLD HIGH-CONTRAST CLEAN-LINE SHONEN/XIANXIA CHARACTERS & CHUBBY MR. TIEN LOCK:**\n" +
+    "   - **MR. TIEN (STRICTLY CHUBBY — ONLY PANELS 4, 10, 11):** ALWAYS visibly CHUBBY/PLUMP with warm round face, cheerful anime smile, round/oval glasses, solid-black neat hair with crisp white highlights, clean white shirt/jacket, holding wooden scroll/chalkboard/megaphone stamped **`BAIGIAIDENROI.COM`** (NEVER slim/skinny!).\n" +
+    "   - **CRISP CLEAN-LINE ANIME HEROES & ELDERS:** Well-proportioned expressive shonen/xianxia characters with bold 1.8-2.2pt pure-black outer outlines, solid jet-black hair with clean white highlight streaks, clean uncluttered robes & pure-white faces (STRICTLY ZERO dark crosshatching on faces/clothes, ZERO gritty scribbles, ZERO childish stick-figures!).\n" +
+    "3. **BRIGHT AIRY OPEN-WHITE BACKGROUNDS (75% PURE `#FFFFFF`) & ZERO CORNER KEYWORD TAG BOXES:**\n" +
+    "   - Keep 75% of every panel bright, open, breathable pure-white paper (`#FFFFFF`) with ONLY clean, sparse architectural contours (a crisp temple roof eave, distant mountain outline, single prop — STRICTLY ZERO dark hatched skies, ZERO dense foliage hatching, ZERO heavy black smoke, ZERO cluttered crowds, ZERO gray fills/screentone, ZERO color-trigger words).\n" +
+    "   - **STRICTLY ZERO FLOATING KEYWORD TAGS/PILL BOXES IN PANEL CORNERS:** Place ALL keywords ONLY inside the characters' crisp rounded oval speech bubbles (NEVER draw separate legend/tag boxes at the bottom of panels!). **100% PURE ENGLISH ONLY.**\n" +
     "   - **100% PURE ENGLISH ONLY:** ABSOLUTE ZERO Vietnamese words anywhere in the comic.\n" +
     "4. **PUNCHY 2–4 WORD KW-FIRST SPEECH BALLOONS + SMART CONJUGATION ONLY WHEN SUBJECT IS PRESENT (ZERO `*`):**\n" +
     "   - Use **100% OF THE PRE-ALLOCATED UNIQUE ENGLISH KEYWORDS** below across Panels 1–12 (2–3 per panel, **0% DUPLICATES**, **ZERO `*` asterisks**).\n" +

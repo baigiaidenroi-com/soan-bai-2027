@@ -1,0 +1,18 @@
+================================================================================
+ELT STUDIO 2027 — V10.8.7 MASTER WORKFLOW-COMPLETE
+Cập nhật: 26/12/2026 16:20:00 (Giờ VN)
+================================================================================
+
+BƯỚC 1 — CẬP NHẬT APPS SCRIPT (15 GIÂY):
+1. Dán `Code_gs_V10_8_7_FULL.js` vào `Code.gs` -> Lưu -> Triển khai -> Quản lý các bản triển khai -> ✏️ -> Chọn **Phiên bản mới** -> Triển khai.
+
+BƯỚC 2 — ĐẨY FRONTEND GITHUB / VERCEL (15 GIÂY):
+1. Giải nén đè `ELT_SOAN_BAI_2027_V10_8_7_MASTER_FULL_AZ.zip` vào thư mục dự án (xóa file `HUONG_DAN_V10_8_6_MOI_NHAT.txt` cũ).
+2. Nhấp đúp `1_CLICK_DAY_LEN_GITHUB.bat` (chuẩn Windows CRLF 100%) -> đợi ~25 giây.
+
+BƯỚC 3 — NGHIỆM THU 5 PHÚT:
+1. Mở Web App -> `Ctrl + Shift + R` xác nhận huy hiệu **`V10.8.7`**.
+2. Xuất lại `.DOCX` bài `L8_UNIT_7`: sạch `🤖 Chạy / Chạy Lại Part Này`, cây Prep đủ `BE aware OF` / `BE careful IN` / `BE made FROM` và sạch dòng `S:` tràn bẫy.
+3. Gõ tay `29. park`, `30. pedestrian`, `31. sign`, `32. strict`, `33. warn` vào khung WF (hoặc Vocab/Prep) -> bấm `🤖 Chạy Lại AI` -> chọn mặc định `✨ CHỈ Bổ Sung & Chuẩn Hóa Từ Mới Nhập Tay` -> chạy ~6–10s giữ nguyên 100% bài đã sửa.
+4. Thả file Word Form mới vào Ô 4 -> bấm `⚡ OCR & Cập nhật WF` -> chỉ OCR file mới & tự cập nhật riêng WF sang B3/B4.
+5. Bấm `🔒 CHỐT & KHÓA BƯỚC 4` -> xác nhận B5–6 báo `🔒 Đã đồng bộ B4 mới nhất (...)` -> chạy lại P1 / P6 / P10C xác nhận ảnh nền trắng thông thoáng + nhân vật đậm nét tương phản B&W chuẩn bộ mẫu!

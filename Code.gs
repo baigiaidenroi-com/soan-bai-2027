@@ -1,5 +1,5 @@
 // =========================================================================================
-// ELT STUDIO 2027 V10.9.3 MASTER VISUAL-ARCHITECTURE & DIVERSE-CAST (30/70 B&W + 0.5pt HORIZON • DIVERSE POLISHED MANGA CAST • CHUBBY KIND MR. TIEN NO-CENTER-PART • 1:1 WF/VOCAB/PREP/PHON LAYOUTS • VOCAB-ONLY 3-KW STORY COMIC) — Code.gs
+// ELT STUDIO 2027 V10.9.4 MASTER RULEBOOK-LOCKED & ZERO-LEAK (ZERO IPA WF GARBAGE • 100% B1-B6 GRADE ISOLATION • ZERO 90% PROGRESS HANG • MIDDLE-AGED MR. TIEN 1X CONTEXTUAL • LOGICAL 3-BUBBLE STORY RULEBOOK) — Code.gs
 // - GĐ1: 3-Tier Storage (Cache / Properties<1KB / Drive+Sheets) + Auto-Discovery AI Key Hub
 // - GĐ2: Nạp 7 Nguồn + Hybrid OCR 3 Tầng + Checkpoint từng mẻ + Auto-Load Cumulative Memory
 // - GĐ3: Bóc 3 Danh Sách Trực Tiếp bằng Dàn API Keys (100% Zero-NLM, đã xóa sạch Lease-Lock)
@@ -8,7 +8,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "10.9.3",
+  VERSION: "10.9.4",
   DEFAULT_ROOT_FOLDER_ID: "1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
@@ -34,7 +34,8 @@ var ELT_V2 = {
 // V10.7.0 UNIFIED SERVER RULEBOOK (1:1 PARITY WITH FRONTEND ELT_RULE_ENGINE / ELT_MASTER_RULES_V99)
 // =========================================================================================
 var ELT_SERVER_RULEBOOK_ = {
-  version: "10.9.3",
+  version: "10.9.4",
+  visualStoryLock: "30% solid black / 70% pure white foreground + low-horizon 0.5pt unshaded background (top 65% blank white); middle-aged respectable chubby kind Mr. Tien (round glasses, neat short hair, ZERO center part, collared shirt or T-shirt) appearing EXACTLY ONCE blended naturally into 1 keyword cell per non-story image (ZERO megaphone motif in vocab); Story Comic 12 panels = 3 logical interactive VOCAB-only bubbles/panel alternating verb phrases, zero random keyword dumping.",
   spec: {
     wfTotal: 25, wfMust: 15, wfBonus: 10,
     vocTotal: 50, vocThemeCaps: [17, 17, 16], vocThemeMust: [12, 12, 11], vocMinW: 2, vocMaxW: 3,
@@ -2419,7 +2420,7 @@ function handleSaveOcrBatchCheckpoint_(payload) {
   if (!incomingRunId) incomingRunId = "RUN_" + Date.now();
 
   var batchJsonObj = {
-    version: "10.9.3",
+    version: "10.9.4",
     jobKey: unitKey,
     runId: incomingRunId,
     batchIndex: batchIndex,
@@ -2450,7 +2451,7 @@ function handleSaveOcrBatchCheckpoint_(payload) {
     var manifest = null;
     if (rawMan) { try { manifest = JSON.parse(rawMan); } catch (eM) {} }
     if (!manifest || (manifest.runId && incomingRunId && String(manifest.runId) !== incomingRunId)) {
-      manifest = { version: "10.9.3", jobKey: unitKey, runId: incomingRunId, gradeCode: gCode, unitName: safeUnit, totalBatches: totalBatches, batches: {} };
+      manifest = { version: "10.9.4", jobKey: unitKey, runId: incomingRunId, gradeCode: gCode, unitName: safeUnit, totalBatches: totalBatches, batches: {} };
     }
     manifest.runId = incomingRunId;
     manifest.totalBatches = totalBatches;
@@ -4403,7 +4404,9 @@ var STAGE5_A4_IMAGE_MASTER_LOCK_ =
   "  * 1. RICH CHARACTER & STYLE DIVERSITY (ZERO REPETITIVE CLONE FACES!): Draw refined, detailed, mature modern Japanese editorial manga characters (blending elegant Shojo, Slice-of-Life, Shonen & Seinen manga craft — NEVER stubby 4-head kids-book cartoons, NEVER baby clipart, AND NEVER repeating one identical angular male face across cells!). Actively vary EVERY adjacent cell with distinct genders, ages, facial structures, hairstyles, outfits, poses & emotions: stylish female characters (long flowing hair, ponytails, bob cuts, braids, hair clips, expressive graceful eyes — students, young women, female doctors/engineers/singers/mothers/grandmothers), varied male characters (neat schoolboys, gentle scholars with glasses, athletes, chefs, workmen, calm monks, kind grandfathers), plus crisp iconic objects/landmarks where fitting!\n" +
   "  * 2. EXACT 30% SOLID BLACK / 70% PURE WHITE FOREGROUND CONTRAST: Ink foreground figures with confident uniform-crisp 1.5-1.7pt outer black contours + 0.7pt clean interior detail. Place FLAT SOLID JET-BLACK (#000000) ONLY on (a) hair with 2-3 crisp white highlight streaks and (b) ONE dark garment accent (vest/jacket/sash/ribbon/skirt) contrasting starkly against PURE 100% UNSHADED WHITE SKIN and clean white shirts/outfits (only 3-5 clean fold lines — STRICTLY ZERO crosshatching, ZERO stippling, ZERO gray shading!).\n" +
   "  * 3. LOW-HORIZON 0.5pt UNSHADED BACKGROUND SEPARATION (TOP 65% PURE BLANK WHITE #FFFFFF): Keep the UPPER 65% of EVERY cell/panel 100% BLANK PURE WHITE (#FFFFFF) for instant readability. Draw any minimal architectural/scenic context cue ONLY LOW in the bottom 25-35% using THIN 0.5pt UNSHADED CONTOUR LINES with ZERO solid-black fills in the background! STRICTLY BANNED: rain streaks, black smoke clouds, hatched skies, dense trees/coral/waves, ink splatters, screentone, or gray washes!\n" +
-  "  * 4. MR. TIEN CHARACTER LOCK (WHEN FEATURED): ALWAYS visibly CHUBBY/PLUMP friendly adult teacher with warm, kind-hearted, gentle beaming face ('phuc hau, than thien'), ROUND GLASSES, neat short swept-back or side-cropped solid-black hair (STRICTLY NEVER middle-parted curtain hair / 're toc 2 mai'!), wearing a neat collared button-up shirt (or occasionally a clean casual T-shirt), holding a scroll/chalkboard/megaphone stamped `BAIGIAIDENROI.COM`.\n" +
+  "  * 4. MR. TIEN CHARACTER LOCK (MIDDLE-AGED, RESPECTABLE, KIND — EXACTLY 1 CONTEXTUAL CAMEO PER NON-STORY IMAGE!):\n" +
+  "     - LOOK: Visibly CHUBBY/PLUMP **middle-aged Vietnamese teacher (~40-45 yrs old)** with warm, kind-hearted, gentle beaming friendly face ('phuc hau, de thuong, than thien'), ROUND GLASSES, **neat respectable short middle-aged combed/swept-back solid-black hair (STRICTLY NEVER middle-parted curtain hair / 're toc 2 mai'!)**, dressed in a neat collared button-up shirt (or clean casual T-shirt).\n" +
+  "     - NON-STORY INFOGRAPHICS (WF / VOCAB / PREP / PHONETICS): Feature Mr. Tien **EXACTLY ONCE (1 single cell per image — NEVER repeated across cells & STRICTLY NEVER holding a megaphone/sign!)**. In that 1 cell, Mr. Tien MUST blend naturally into the setting, action, and meaning of that specific keyword!\n" +
   "  * 5. SPEECH BUBBLES ONLY IN STORY COMIC: Non-story infographics (Word Form, Vocab, Prep, Phonetics, Grammar) MUST NEVER use dialogue speech bubbles — use ONLY clean rounded label capsules/pills & tree branches matching their exact blueprint layouts!\n" +
   "- COLOSSAL GIANT TYPOGRAPHY & 100% VERBATIM COMPLETENESS LOCK (PRIORITY #1): Scale EVERY keyword, derivative, preposition, heading, formula, and bubble text to the ABSOLUTE LARGEST LEGIBLE SIZE (extra-bold condensed comic sans-serif with crisp pure-white halo so artwork never touches letters). NEVER omit a single derivative or preposition from [6. INPUT DATA]!\n";
 
@@ -4412,7 +4415,7 @@ function buildPart6SubPrompt_(subType, ctx, inv) {
   var outputDiscipline =
     "OUTPUT DISCIPLINE (MASTER EDITORIAL MANGA INFOGRAPHIC ARCHITECT — EXACT 1:1 BLUEPRINT LOCK): Emit ONE complete, hyper-detailed, copy-paste-ready English image-generation prompt using the EXACT 7 numbered bracket headers (`[1. FORMAT & MEDIUM]` through `[7. FINAL RENDERING & TYPOGRAPHY QA CHECKLIST]`).\n" +
     "- STRICT NON-STORY RULES: ZERO speech bubbles or dialogue tails! Use ONLY clean white rounded header capsules/pills & tree labels. Keep exact 30% solid jet-black / 70% pure white foreground contrast + low-horizon 0.5pt unshaded thin backgrounds (upper 65% pure blank white).\n" +
-    "- **DIVERSE POLISHED MANGA CAST (ZERO CLONES, NEVER CHILDISH):** In `[6. INPUT DATA]`, include **100% OF ALL APPROVED ENGLISH ITEMS** (ZERO omitting, ZERO numbers `1.`/`2.`, ZERO IPA, ZERO Vietnamese, ZERO POS tags, ZERO grade codes L6-L9). For EVERY item specify a DIFFERENT polished anime/manga character (varying gender — many stylish girls/women + varied boys/men/elders/professions, distinct hairstyles, outfits, poses & emotions — OR a clean iconic object/landmark scene) so NO two neighboring cells look alike!\n" +
+    "- **DIVERSE POLISHED MANGA CAST + EXACTLY 1 CONTEXTUAL MR. TIEN CAMEO (ZERO CLONES, ZERO MEGAPHONE IN VOCAB!):** In `[6. INPUT DATA]`, include **100% OF ALL APPROVED ENGLISH ITEMS** (ZERO omitting, ZERO numbers `1.`/`2.`, ZERO IPA, ZERO Vietnamese, ZERO POS tags, ZERO grade codes L6-L9). Pick **EXACTLY ONE (1) fitting item** in the entire sheet to feature **Middle-aged kind chubby Mr. Tien** (round glasses, respectable neat short hair with NO center part, collared shirt or clean T-shirt) **blending naturally into that keyword's real-life setting & action — STRICTLY NEVER holding a megaphone or appearing in >1 cell!** For ALL other items, rotate DIFFERENT polished non-childish anime/manga characters (many stylish girls/women + varied boys/men/elders/professions, varied outfits/expressions) or crisp iconic objects so NO two neighboring cells look alike!\n" +
     "- Output ONLY the heading + the 7-section prompt. NO intro, NO commentary, NO markdown code fence.\n\n";
 
   if (subType === "WF") {
@@ -4617,14 +4620,15 @@ function buildPart10ComicSubPrompt_(ctx, part8AText, p23Inv) {
     "1. **EXACT 4-COLUMNS-WIDE × 3-ROWS-TALL LANDSCAPE GRID (4 PANELS PER ROW × 3 ROWS — NEVER 3×4!):**\n" +
     "   - Row 1: P1 | P2 | P3 | P4 (MR. TIEN) • Row 2: P5 | P6 | P7 | P8 • Row 3: P9 | P10 (MR. TIEN) | P11 (MR. TIEN) | P12 (Cliffhanger). `0-1mm` bleed, crisp `1.2pt` borders, `2mm` pure-white gutters. ZERO page title, ZERO panel numbers.\n" +
     "   - **FLEXIBLE, BALANCED BUBBLE & SFX CHOREOGRAPHY (STRICTLY FORBIDDEN TO STACK ALL BUBBLES ON THE RIGHT!):** Vary bubble positions organically across **TOP-LEFT, TOP-RIGHT, BOTTOM-LEFT, and BOTTOM-RIGHT** from panel to panel (2–3 crisp rounded oval speech bubbles/panel curving naturally around the characters, NEVER a rigid stacked column on the right side!). Also vary hand-drawn comic SFX (`RUSTLE!`, `WHOOSH!`, `SWOOSH!`, `ZAP!`, `CLANG!`, `BOOM!`, `CRASH!`) freely across top-right, bottom-left, or bottom-center integrated naturally with the action.\n" +
-    "2. **DIVERSE POLISHED MANGA CAST & EXACT CHUBBY KIND MR. TIEN LOCK (ZERO CLONE FACES, NEVER CHILDISH!):**\n" +
-    "   - **MR. TIEN (STRICTLY CHUBBY KIND ADULT TEACHER — ONLY PANELS 4, 10, 11):** Visibly CHUBBY/PLUMP adult Vietnamese teacher with **warm, kind-hearted, gentle, beaming friendly face ('phuc hau, de thuong, than thien')**, **round glasses**, **neat short swept-back or side-cropped solid-black hair (STRICTLY NEVER middle-parted curtain hair / 're toc 2 mai'!)**, wearing a neat collared button-up shirt (or clean casual T-shirt), holding wooden scroll/chalkboard/megaphone stamped **`BAIGIAIDENROI.COM`**!\n" +
-    "   - **DIVERSE HEROES, HEROINES, MENTORS & CITIZENS (RICH MULTI-STYLE ANIME/MANGA CAST):** Feature a vivid varied cast across the 12 panels — graceful expressive female companion/heroine (flowing hair or ponytail, refined bright anime eyes), heroic young protagonist, kind bearded elder, stylish rival, villagers/students of varied faces, hairstyles, outfits & emotions — ALL inked in polished editorial B&W manga with 30% solid black (hair + 1 dark garment accent) / 70% pure white foreground contrast (ZERO crosshatching, ZERO childish cartoons!).\n" +
-    "3. **LOW-HORIZON 0.5pt UNSHADED BACKGROUND SEPARATION (TOP 65% BLANK PURE WHITE #FFFFFF) & SPEECH BUBBLES ONLY HERE:**\n" +
-    "   - Keep the UPPER 65% of EVERY panel 100% EMPTY PURE-WHITE PAPER (`#FFFFFF`) around characters' heads and crisp oval speech bubbles. Draw any minimal architectural/mountain outline ONLY LOW in the bottom 25-35% using THIN 0.5pt UNSHADED CONTOUR LINES with ZERO solid-black fills in the background! STRICTLY BANNED: rain streaks/hatching, black smoke clouds, hatched skies, dense forests/coral/waves, ink splatters, screentone, or gray washes!\n" +
+    "2. **CLEAN 30/70 B&W STORY CAST & MIDDLE-AGED RESPECTABLE KIND MR. TIEN LOCK (EXACT BENCHMARK: CLEAN UNCLUTTERED MANGA!):**\n" +
+    "   - **MR. TIEN (ONLY PANELS 4, 10, 11):** Visibly CHUBBY/PLUMP **middle-aged (~40-45 yrs old) Vietnamese teacher** with **warm, kind-hearted, gentle beaming face ('phuc hau, de thuong, than thien')**, **round glasses**, **neat respectable short combed/swept-back solid-black hair (STRICTLY NEVER middle-parted curtain hair / 're toc 2 mai'!)**, neat collared button-up shirt (or clean T-shirt), holding wooden scroll/board/megaphone stamped **`BAIGIAIDENROI.COM`** matching the comedic mentoring moment!\n" +
+    "   - **DIVERSE HEROES, HEROINES, ELDERS & RIVALS (30% SOLID BLACK / 70% PURE WHITE FOREGROUND):** Expressive varied cast — graceful female heroine/companion, determined young hero, wise bearded elder, slick rival, varied villagers — inked cleanly with 1.5pt outer contours, flat solid black ONLY on hair (with crisp white highlights) + 1 dark outer garment piece, 100% pure unshaded white skin & white inner robes (STRICTLY ZERO crosshatching, ZERO busy costume clutter!).\n" +
+    "3. **LOW-HORIZON 0.5pt UNSHADED BACKGROUND SEPARATION (TOP 65% PURE BLANK WHITE #FFFFFF — ZERO VISUAL CLUTTER!):**\n" +
+    "   - Keep the UPPER 65% of EVERY panel 100% EMPTY PURE-WHITE PAPER (`#FFFFFF`) framing characters' heads and crisp oval speech bubbles. Place any minimal architectural/mountain/skyline outline ONLY LOW in the bottom 25-35% using THIN 0.5pt UNSHADED CONTOUR LINES with ZERO solid-black fills in the background! STRICTLY BANNED: rain hatching, dark smoke clouds, dense trees/rocks/waves, speed-line grids, cluttered crowds, screentone, or gray washes!\n" +
     "   - **STRICTLY ZERO FLOATING KEYWORD TAGS/PILL BOXES IN PANEL CORNERS:** ALL keywords live ONLY inside crisp oval speech bubbles! **100% PURE ENGLISH ONLY.**\n" +
-    "4. **EXACTLY 3 VOCAB-ONLY SPEECH BUBBLES PER PANEL (12 × 3 = 36 UNIQUE VOCAB COLLOCATIONS — ZERO WORD FORM, ZERO PREP/PHRASAL VERBS, ZERO `*`):**\n" +
-    "   - **EVERY SINGLE PANEL (P1–P12) MUST HAVE EXACTLY 3 SPEECH BUBBLES**, each featuring 1 of the 3 PRE-ALLOCATED **VOCABULARY COLLOCATIONS** below (**100% STRICTLY FROM PART 3 VOCABULARY** — STRICTLY FORBIDDEN to use Word Form single words or Prepositions/Phrasal Verbs!).\n" +
+    "4. **EXACTLY 3 LOGICALLY INTERACTIVE VOCAB-ONLY SPEECH BUBBLES PER PANEL (12 × 3 = 36 VOCAB — ZERO RANDOM KEYWORD DUMPING!):**\n" +
+    "   - **STEP 1 — GROUP BY PLOT BEAT BEFORE SCRIPTING:** You may freely REORDER the 36 VOCAB collocations below across Panels 1–12 so the 3 keywords inside EACH panel belong 100% LOGICALLY to the SAME scene & conversation (ZERO random unrelated keywords dumped together!). Use ONLY VOCABULARY collocations (ZERO Word Form single words, ZERO Prep/Phrasal Verbs, ZERO `*`).\n" +
+    "   - **STEP 2 — REAL CHARACTER INTERACTION & ALTERNATING VERB PHRASES:** Every panel's 3 bubbles MUST read as a **genuine, clear back-and-forth exchange between characters** (Character A warns/tempts/asks ➔ Character B reacts/refutes/acts ➔ Punchline/lesson!), prioritizing **alternating strong VERB PHRASES / action imperatives** (`KEEP LONG-STANDING CUSTOMS!`, `MEET DEADLINES, HERO!`, `EAT DEEP-FRIED DISHES!`, `STAY AWAY FROM JUNK!`, `TAKE NOTES FAST!`, `SEIZE OPPORTUNITY!`) alongside natural reactions (`OUR EXTENDED FAMILY!`, `A VIRTUAL REALITY TRAP!`, `CLOSE-KNIT COMMUNITY!`). Reading ONLY Panels 1–12 in order MUST tell a crystal-clear, entertaining, 100% logical story!\n" +
     "   - **PREFER CRISP, SHORT, GIANT KW PHRASES / IMPERATIVES (2–4 words/bubble — NEVER forced long sentences!):** Direct punchy bubbles like `OUR EXTENDED FAMILY!`, `STAY FAMILY-ORIENTED!`, `SUCH A GENERATION GAP!`, `A BUDDHIST MONK!`, `WELL-PRESERVED TRADITIONS!`, `PASS DOWN THROUGH US!`, `MEET DEADLINES, HERO!`, `EAT DEEP-FRIED DISHES!`, `STAY AWAY FROM JUNK!`, `ACCESS INFORMATION WISELY!`, `CLOSE-KNIT COMMUNITY!` keep text huge and clean.\n" +
     "   - **GRAMMAR RULE WHEN SUBJECT IS PRESENT:** Whenever a bubble includes a subject (`I`, `YOU`, `WE`, `HE`, `SHE`, `IT`, `THEY`), MUST conjugate `BE` / verb & articles naturally (`✗ YOU BE DEPENDENT ON IT!` ➔ `✓ YOU ARE DEPENDENT ON IT!`, `✗ SAVE THIS DYE FABRIC!` ➔ `✓ WE DYE THIS FABRIC!`, `✗ I KEEP PROMISE!` ➔ `✓ I KEEP MY PROMISE!`, `✗ TURN OUT TO FAIL?!` ➔ `✓ IT TURNED OUT TO FAIL?!`).\n" +
     "5. **OUTPUT STRUCTURE:** `[SECTION A — 4-COL × 3-ROW LANDSCAPE CANVAS & CLEAN HIGH-KEY SPEC]` | `[SECTION B — CHARACTER BIBLE (CHUBBY MR. TIEN + SHARP CLEAN HEROES)]` | `[SECTION C — PANEL-BY-PANEL SCRIPT 1 TO 12 (VARIED L/R BUBBLE & SFX PLACEMENT)]` | `[SECTION D — FINAL PURE-ENGLISH QA LOCK]`.\n" +

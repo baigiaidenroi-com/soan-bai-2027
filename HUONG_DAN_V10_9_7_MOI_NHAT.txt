@@ -1,0 +1,19 @@
+================================================================================
+ELT STUDIO 2027 — V10.9.7 MASTER ZERO-AMNESIA & STORY-COMIC-SYNC
+Cập nhật: 26/12/2026 23:18:00 (Giờ VN)
+================================================================================
+
+BƯỚC 1 — CẬP NHẬT APPS SCRIPT (15 GIÂY):
+1. Dán `Code_gs_V10_9_7_FULL.js` vào `Code.gs` -> Lưu -> Triển khai -> Quản lý các bản triển khai -> ✏️ -> Chọn **Phiên bản mới** -> Triển khai.
+
+BƯỚC 2 — ĐẨY FRONTEND GITHUB / VERCEL (15 GIÂY):
+1. Giải nén đè `ELT_SOAN_BAI_2027_V10_9_7_MASTER_FULL_AZ.zip` vào thư mục dự án (xóa file `HUONG_DAN_V10_9_6_MOI_NHAT.txt` cũ).
+2. Nhấp đúp `1_CLICK_DAY_LEN_GITHUB.bat` (chuẩn Windows CRLF 100%) -> đợi ~25 giây.
+
+BƯỚC 3 — NGHIỆM THU 6 ĐIỂM ĐÃ KHÓA CỨNG:
+1. Mở Web App -> `Ctrl + Shift + R` xác nhận huy hiệu **`V10.9.7`**.
+2. **Đổi từ đục lỗ Vocab (Bước 4):** Bấm thử vào chữ `rush` của `rush HOUR` -> đổi ngay sang **`★ RUSH`** `hour` trong 0.01s!
+3. **Special Term `[giải thích]`:** Chạy lại Vocab hoặc thêm từ mới -> các cụm như `rock FORMATION`, `sand DUNE` tự có `[giải thích súc tích 6–15 từ]` và không bị cắt mất.
+4. **Word HS Biến Đổi Câu (Part 7):** Xuất Word HS -> 100% `[CÔNG THỨC]` cuối mỗi câu biến đổi đều lật ngược 180° (kể cả câu cũ có `**...**`).
+5. **Phonetics Mindmap (Part 8):** Chạy lại P8 -> cây chuẩn 1:1 `├── RULE 1: /âm/` -> `│   ├── PATTERN | Ex: Word1 (/IPA/), Word2 (/IPA/), Word3 (/IPA/)`, 0 chữ `(MÍM MÔI)`, 0 câu dài.
+6. **Story (10A) + Comic (10C):** Chạy lại P10 -> Truyện 4 Hồi nhúng đúng 36 cụm thuần VOCAB IN HOA điền khuyết, Comic 12 khung tự trích 1:1 theo trình tự (Act 1=P1–3 .. Act 4=P10–12), bóng thoại tam giác bất đối xứng + viền đậm 2.2pt thuần 1-bit B&W + nền 0.5pt siêu thoáng!

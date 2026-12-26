@@ -1,5 +1,5 @@
 // =========================================================================================
-// ELT STUDIO 2027 V10.9.6 MASTER ZERO-404 & ZERO-90%-STALL (PURGE RETIRED 404 MODELS • GUARANTEED FLASH-LITE BROWSER DIRECT • FAST GAS FALLBACK • INSTANT CANCEL PROGRESS BAR) — Code.gs
+// ELT STUDIO 2027 V10.9.7 MASTER ZERO-AMNESIA & STORY-COMIC-SYNC (SPECIAL-TERM GLOSS • 1:1 PHONETICS MINDMAP • 180-DEG FORMULA FLIP • 1:1 STORY-TO-COMIC 36 VOCAB SYNC • 1-BIT 2.2PT B&W TRIANGLE BUBBLES • PERMANENT RULEBOOK INJECTION) — Code.gs
 // - GĐ1: 3-Tier Storage (Cache / Properties<1KB / Drive+Sheets) + Auto-Discovery AI Key Hub
 // - GĐ2: Nạp 7 Nguồn + Hybrid OCR 3 Tầng + Checkpoint từng mẻ + Auto-Load Cumulative Memory
 // - GĐ3: Bóc 3 Danh Sách Trực Tiếp bằng Dàn API Keys (100% Zero-NLM, đã xóa sạch Lease-Lock)
@@ -8,7 +8,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "10.9.6",
+  VERSION: "10.9.7",
   DEFAULT_ROOT_FOLDER_ID: "1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
@@ -34,8 +34,8 @@ var ELT_V2 = {
 // V10.7.0 UNIFIED SERVER RULEBOOK (1:1 PARITY WITH FRONTEND ELT_RULE_ENGINE / ELT_MASTER_RULES_V99)
 // =========================================================================================
 var ELT_SERVER_RULEBOOK_ = {
-  version: "10.9.6",
-  visualStoryLock: "30% solid black / 70% pure white foreground + low-horizon 0.5pt unshaded background (top 65% blank white); YOUTHFUL late-20s/early-30s smooth wrinkle-free chubby kind Mr. Tien (round glasses, neat short swept-back hair, ZERO center part, collared shirt or T-shirt) appearing 1x contextually per non-story image (ZERO megaphone in vocab) and P4/P10/P11 in Story; Story Comic 12 panels locked to L9_UNIT_6_STORY_6 published manga style with mandatory 12-panel diverse camera/gaze choreography (ZERO repeated facing directions!) + 3 logical interactive VOCAB-only bubbles/panel.",
+  version: "10.9.7",
+  visualStoryLock: "PERMANENT ANTI-AMNESIA LOCK: (1) Special terms MUST include concise plain-VN [explanation] after translation; (2) Phonetics Mindmap MUST match exact compact tree `RULE 1: /sound/ -> PATTERN | Ex: Word (/IPA/), ...` (ZERO VN mouth notes, ZERO sentences); (3) Story 4 Acts (10A) = 12 continuous scenes embedding EXACTLY 36 UPPERCASE VOCAB fill-in-the-blank keywords synced 1:1 chronologically to Comic Panels 1-12 (10C); (4) STRICT 1-BIT pure #000000/#FFFFFF threshold B&W, BOLD 2.0-2.4pt foreground outlines, 30% flat solid black / 70% pure white foreground, ultra-sparse 0.5pt low-horizon background (top 65-70% pure blank white), ASYMMETRIC TRIANGLE BUBBLE SCATTER (NEVER 3 bubbles in a flat neat row!), and YOUTHFUL ~28-32 smooth wrinkle-free kind chubby Mr. Tien (round glasses, neat short swept-back hair, ZERO center part, 1x contextual per vocab sheet without megaphone).",
   spec: {
     wfTotal: 25, wfMust: 15, wfBonus: 10,
     vocTotal: 50, vocThemeCaps: [17, 17, 16], vocThemeMust: [12, 12, 11], vocMinW: 2, vocMaxW: 3,
@@ -83,7 +83,10 @@ function getServerRulePromptBlock_(scope, gradeCode, targetCeiling) {
   if (scope === "all" || scope === "wf") out.push("[LUẬT WORD FORM]:\n- " + ELT_SERVER_RULEBOOK_.wf.join("\n- "));
   if (scope === "all" || scope === "voc") out.push("[LUẬT VOCABULARY]:\n- " + ELT_SERVER_RULEBOOK_.voc.join("\n- "));
   if (scope === "all" || scope === "prep") out.push("[LUẬT PREP & PHRASAL VERBS]:\n- " + ELT_SERVER_RULEBOOK_.prep.join("\n- "));
-  if (scope === "stage5") out.push("[LUẬT STUDIO 10 PARTS]:\n- " + ELT_SERVER_RULEBOOK_.stage5Docx.join("\n- "));
+  if (scope === "stage5") {
+    out.push("[LUẬT STUDIO 10 PARTS]:\n- " + ELT_SERVER_RULEBOOK_.stage5Docx.join("\n- "));
+    if (ELT_SERVER_RULEBOOK_.visualStoryLock) out.push("[LUẬT MỸ THUẬT & ĐỒNG BỘ STORY–COMIC — KHÓA VĨNH VIỄN]:\n- " + ELT_SERVER_RULEBOOK_.visualStoryLock);
+  }
   return out.join("\n") + "\n\n";
 }
 
@@ -2420,7 +2423,7 @@ function handleSaveOcrBatchCheckpoint_(payload) {
   if (!incomingRunId) incomingRunId = "RUN_" + Date.now();
 
   var batchJsonObj = {
-    version: "10.9.6",
+    version: "10.9.7",
     jobKey: unitKey,
     runId: incomingRunId,
     batchIndex: batchIndex,
@@ -2451,7 +2454,7 @@ function handleSaveOcrBatchCheckpoint_(payload) {
     var manifest = null;
     if (rawMan) { try { manifest = JSON.parse(rawMan); } catch (eM) {} }
     if (!manifest || (manifest.runId && incomingRunId && String(manifest.runId) !== incomingRunId)) {
-      manifest = { version: "10.9.6", jobKey: unitKey, runId: incomingRunId, gradeCode: gCode, unitName: safeUnit, totalBatches: totalBatches, batches: {} };
+      manifest = { version: "10.9.7", jobKey: unitKey, runId: incomingRunId, gradeCode: gCode, unitName: safeUnit, totalBatches: totalBatches, batches: {} };
     }
     manifest.runId = incomingRunId;
     manifest.totalBatches = totalBatches;
@@ -4584,42 +4587,61 @@ function buildPart8StepBImagePromptSub_(ctx, asciiTree) {
     "=== EXACT STEP A ASCII TREE (MAP 1:1) ===\n" + asciiTree;
 }
 
-function allocateUnique12PanelKeywords_(vocOnlyInv) {
-  var rawList = [], seen = {};
+function allocateUnique12PanelKeywords_(vocOnlyInv, part8ATextOpt) {
+  var storyOrdered = [], seenStory = {};
+  if (part8ATextOpt) {
+    var storyOnly = String(part8ATextOpt || "").split(/===\s*TÓM\s*TẮT\s*CỐT\s*TRUYỆN/i)[0];
+    storyOnly.split("\n").forEach(function(ln) {
+      var t = ln.trim();
+      if (!t || /^[•\-*]|^(?:AN\s+)?INTERESTING\s+STORY/i.test(t)) return;
+      var reEm = /[\u2600-\u27BF\uD83C-\uDBFF][\uDC00-\uDFFF]?(?:\uFE0F|\u200D[\u2600-\u27BF\uD83C-\uDBFF][\uDC00-\uDFFF]?)*\s+([A-Z][A-Z0-9\s'-]{2,42})(?=\s*\()/g;
+      var m;
+      while ((m = reEm.exec(t)) !== null) {
+        var kw = m[1].replace(/\*/g, "").replace(/\s+/g, " ").trim();
+        if (!kw || /^BE\s+/i.test(kw) || kw.split(/\s+/).length < 2) continue;
+        var k = kw.toLowerCase();
+        if (!seenStory[k]) { seenStory[k] = true; storyOrdered.push(kw.toUpperCase()); }
+      }
+    });
+  }
+  var pool = [], seen = {};
+  storyOrdered.forEach(function(kw) { seen[kw.toLowerCase()] = true; pool.push(kw); });
   String(vocOnlyInv || "").split("\n").forEach(function(ln) {
     var t = ln.trim();
     if (!/^-\s+/.test(t)) return;
     var clean = t.replace(/^-\s+/, "").replace(/\{[^}]*\}/g, "").replace(/\*/g, "").trim();
     if (!clean || clean.length < 3 || clean.length > 44) return;
     if (/[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]|CHỦ ĐỀ|THEME\s*\d|PHẦN\s*\d|TOTAL\s+VOCAB/i.test(clean)) return;
-    // V10.9.3 VOCAB-ONLY LOCK: Cấm tuyệt đối Word Form đơn (1 từ) & Prep (`BE ...`) / Phrasal Verb lọt vào Comic!
-    if (/^be\s+/i.test(clean)) return;
-    if (clean.split(/\s+/).length < 2) return;
+    if (/^be\s+/i.test(clean) || clean.split(/\s+/).length < 2) return;
     var key = clean.toLowerCase();
     if (seen[key]) return;
     seen[key] = true;
-    rawList.push(clean.toUpperCase());
+    pool.push(clean.toUpperCase());
   });
-  var total = Math.min(36, rawList.length);
-  var picked = rawList.slice(0, total);
+  var picked = pool.slice(0, Math.min(36, pool.length));
   var perPanel = [];
   for (var i = 0; i < 12; i++) perPanel.push([]);
-  for (var j = 0; j < picked.length; j++) {
-    perPanel[j % 12].push(picked[j]);
+  for (var p = 0; p < 12; p++) {
+    for (var s = 0; s < 3; s++) {
+      var idx = p * 3 + s;
+      if (idx < picked.length) perPanel[p].push(picked[idx]);
+    }
   }
   return perPanel.map(function(arr, idx) {
-    return "- Panel " + (idx + 1) + " (EXACTLY 3 UNIQUE VOCAB COLLOCATIONS): " + (arr.length ? arr.join(" | ") : "(use 3 unique VOCAB collocations from Part 3)");
+    var actNum = Math.floor(idx / 3) + 1;
+    return "- Panel " + (idx + 1) + " [Act " + actNum + " — EXACTLY 3 STORY-SYNCED VOCAB KWS]: " + (arr.length ? arr.join(" | ") : "(use 3 unique VOCAB collocations from Act " + actNum + ")");
   }).join("\n");
 }
 
 function buildPart10ComicSubPrompt_(ctx, part8AText, p23Inv) {
-  var panelAllocation = allocateUnique12PanelKeywords_(p23Inv);
-  return "ROLE: Master Published Shonen/Xianxia Action-Comedy 12-Panel Manga Director (EXACT BENCHMARK: L9_UNIT_6_STORY_6 CLEAN TANKOBON STYLE!).\n" +
-    "TASK: Convert the written story below into **ONE HYPER-DETAILED, PANEL-BY-PANEL (PANELS 1 TO 12) ENGLISH MANGA PRODUCTION PROMPT** (minimum 4,500+ characters with explicit per-panel camera/gaze choreography!) on a **FULL ISO A4 LANDSCAPE (297mm x 210mm, exact 1.414:1)** sheet:\n" +
-    "1. **EXACT CANVAS, ART STYLE & 30/70 B&W HIGH-KEY LOCK (DEDICATED STORY SPEC — ZERO CONTRADICTIONS!):**\n" +
-    "   - **EXACT GRID:** Full ISO A4 Landscape (`1.414:1`), flat 2D upright (`0°`), `0-1mm` outer margins, **4-COLUMNS-WIDE × 3-ROWS-TALL** (Row 1: P1|P2|P3|P4 • Row 2: P5|P6|P7|P8 • Row 3: P9|P10|P11|P12), crisp `1.4pt` black panel frames, `2mm` pure-white gutters, ZERO page title, ZERO panel numbers.\n" +
-    "   - **EXACT LINEART & 30/70 B&W CONTRAST:** Published Japanese Shonen / Xianxia clean-ink tankobon style (pure jet-black `#000000` on pure `#FFFFFF` paper — ZERO gray washes, ZERO screentone, ZERO crosshatching on faces/skin!). Foreground characters inked with crisp `1.5-1.7pt` outer contours + `0.7pt` clean facial/cloth lines, FLAT SOLID JET-BLACK ONLY on hair (with 2-3 sharp white highlight streaks) + ONE dark garment/sash accent against 100% pure unshaded white skin & white inner robes!\n" +
-    "   - **LOW-HORIZON 0.5pt UNSHADED BACKGROUND SEPARATION:** Keep the UPPER 65% of EVERY panel 100% EMPTY PURE-WHITE PAPER (`#FFFFFF`) framing heads & crisp oval speech bubbles (`1.3pt` outline). Draw minimal context cues (temple roof eave, clean thin-line city skyline, mountain peak) ONLY LOW in the bottom 25-35% using THIN `0.5pt` UNSHADED CONTOUR LINES with ZERO black fills in the background! Bold hand-lettered white-outlined black comic SFX (`RUSTLE!`, `WHOOSH!`, `BOOM!`, `SWOOSH!`, `ZAP!`, `CLANG!`, `CRASH!`) integrated dynamically with action.\n" +
+  var panelAllocation = allocateUnique12PanelKeywords_(p23Inv, part8AText);
+  return "ROLE: Master Published Shonen/Xianxia Action-Comedy 12-Panel Manga Director (EXACT 1:1 VISUAL BENCHMARK: L9_UNIT_6_STORY_7 ULTRA-CRISP 1-BIT B&W TANKOBON!).\n" +
+    "TASK: Convert the written 4-Act story below into **ONE HYPER-DETAILED, PANEL-BY-PANEL (PANELS 1 TO 12) ENGLISH MANGA PRODUCTION PROMPT** (4,800+ characters) on a **FULL ISO A4 LANDSCAPE (297mm x 210mm, exact 1.414:1)** sheet so Panels 1–12 tell the EXACT SAME STORY & USE THE EXACT SAME 36 UPPERCASE FILL-IN-THE-BLANK VOCABULARY KEYWORDS IN CHRONOLOGICAL ORDER (Act 1 = P1–P3, Act 2 = P4–P6, Act 3 = P7–P9, Act 4 = P10–P12)!\n" +
+    "1. **STRICT 1-BIT THRESHOLD PURE B&W, BOLD 2.2pt OUTLINES & ULTRA-SPARSE 0.5pt BACKGROUND LOCK (ZERO CLUTTER / ZERO GRAY!):**\n" +
+    "   - **EXACT GRID:** Full ISO A4 Landscape (`1.414:1`), flat 2D upright (`0°`), `0-1mm` outer margins, **4-COLUMNS-WIDE × 3-ROWS-TALL** (Row 1: P1|P2|P3|P4 • Row 2: P5|P6|P7|P8 • Row 3: P9|P10|P11|P12), crisp `1.8pt` black panel frames, `2mm` pure-white gutters, ZERO page title, ZERO panel numbers.\n" +
+    "   - **TRUE 1-BIT HIGH-CONTRAST INKWORK (NOT SOFT PENCIL!):** Pure binary `#000000` ink on `#FFFFFF` paper ONLY — **ZERO gray tones, ZERO midtones, ZERO halftone/screentone, ZERO hatching/crosshatching, ZERO extra surface texture!** Draw foreground characters with **BOLD THICK `2.0–2.4pt` JET-BLACK OUTER CONTOURS** + clean `0.8pt` inner lines so figures jump off the page! Lock **30% FLAT SOLID JET-BLACK** (hair with 2–3 razor-sharp white triangles + ONE solid-black vest/coat/sash) vs **70% PURE UNSHADED BLANK WHITE** (faces, hands, white robes/shirts with at most 3–4 crisp fold lines — ZERO clutter!).\n" +
+    "   - **ULTRA-SPARSE `0.5pt` LOW-HORIZON BACKGROUND:** Keep the **UPPER 65–70% of EVERY panel 100% BLANK EMPTY WHITE PAPER (`#FFFFFF`)**! Place at most **1–2 minimalist thin `0.5pt` contour silhouettes** (e.g., 1 temple eave corner, 3 simple thin-line buildings, or 1 distant hill line) ONLY in the bottom 25–30% with **ZERO solid-black fills, ZERO busy rooms, ZERO dense foliage/crowds/smoke/rain!**\n" +
+    "   - **ANTI-NEAT-ROW ORGANIC BUBBLE SCATTER (EXACT L9_UNIT_6_STORY_7 CHOREOGRAPHY!):** **STRICTLY FORBIDDEN to line up 3 speech bubbles in a flat neat horizontal row across the top!** Place the 3 crisp rounded oval speech bubbles (`1.6pt` black outline, organic slightly varied oval sizes) in an **ASYMMETRIC TRIANGLE SCATTER** weaving naturally around character heads & bodies: **2 staggered upper bubbles (top-left & top-right at slightly different heights) + 1 lower bubble anchored BOTTOM-RIGHT or BOTTOM-LEFT** (plus bold hand-lettered white-outlined black comic SFX `RUSTLE!`, `WHOOSH!`, `BOOM!`, `SWOOSH!`, `ZAP!`, `CLANG!`, `CRASH!` dynamically balancing the opposite corner!).\n" +
     "2. **MANDATORY 12-PANEL CINEMATIC CAMERA & GAZE CHOREOGRAPHY MATRIX (STRICTLY ZERO REPETITIVE FACING DIRECTIONS OR CLONE BUST SHOTS!):**\n" +
     "   - **NEVER let two consecutive panels share the same camera shot, framing distance, or character facing direction!** You MUST assign EVERY panel a distinct dynamic manga camera angle & gaze direction modeled directly on published action-comedy comics:\n" +
     "     * **P1:** Wide establishing 3/4 group shot (Elder LEFT facing RIGHT, Hero CENTER bowing LEFT, villagers background RIGHT) + `RUSTLE!`\n" +
@@ -4784,16 +4806,19 @@ function buildStage5SuperPrompt_(partNum, ctx) {
       "### II. SUMMARY\n" +
       "- 1 bảng 4 cột (`| Rule | IPA | Letter pattern | Quick rule |`).\n" +
       "### III. MINDMAP\n" +
-      "- **Step A: ASCII Tree** — Bọc trong khối ```text, dùng nhánh gọn `├ `, `└ `, `│ ` (KHÔNG dòng trống). **VIẾT HOA `RULE` VÀ `KW`**, viết cực gọn dạng **CÔNG THỨC TRỰC QUAN** (bỏ câu giải thích dài dòng như `Cụm fl đứng đầu từ | fl-` ➔ đổi thành `RULE 1: FL đầu từ : FL-`):\n" +
+      "- **Step A: ASCII Tree — BẮT BUỘC 1:1 KHUÔN CHUẨN (CẤM CHỮ TIẾNG VIỆT MÔ TẢ MIỆNG NHƯ `(MÍM MÔI)` VÀ CẤM VIẾT CÂU VÍ DỤ DÀI!):**\n" +
+      "  Bọc trong khối ```text dùng đúng nhánh `├── `, `└── `, `│   `. Mọi công thức mặt chữ viết IN HOA (`I_E`, `IE`, `AI`, `AY`, `BL-`, `-BL-`, `CL-`), sau `| Ex:` ghi ĐÚNG 3 TỪ VÍ DỤ kèm `(/IPA/)` trên CÙNG 1 DÒNG, chỉ IN HOA đúng chữ cái kiểm tra (CASING LOCK):\n" +
       "```text\n" +
-      "PHONETICS/PRONUNCIATION\n" +
-      "├ SOUND GROUP 1: /[âm 1]/\n" +
-      "│ ├ **RULE 1: [KW] đầu từ : [CÔNG THỨC IN HOA]** | Ex: Word1 (/IPA/), Word2 (/IPA/), Word3 (/IPA/)\n" +
-      "│ └ **RULE 2: [KW] giữa từ : [CÔNG THỨC IN HOA]** | Ex: Word1 (/IPA/), Word2 (/IPA/), Word3 (/IPA/)\n" +
-      "└ SOUND GROUP 2: /[âm 2]/\n" +
-      "  ├ **RULE 1: [KW] đầu từ : [CÔNG THỨC IN HOA]** | Ex: Word1 (/IPA/), Word2 (/IPA/), Word3 (/IPA/)\n" +
-      "  └ **RULE 2: [KW] giữa từ : [CÔNG THỨC IN HOA]** | Ex: Word1 (/IPA/), Word2 (/IPA/), Word3 (/IPA/)\n" +
+      "├── RULE 1: /[âm 1]/\n" +
+      "│   ├── [PATTERN_1] | Ex: [Word1] (/[IPA]/), [Word2] (/[IPA]/), [Word3] (/[IPA]/)\n" +
+      "│   ├── [PATTERN_2] | Ex: [Word1] (/[IPA]/), [Word2] (/[IPA]/), [Word3] (/[IPA]/)\n" +
+      "│   └── [PATTERN_3] | Ex: [Word1] (/[IPA]/), [Word2] (/[IPA]/), [Word3] (/[IPA]/)\n" +
+      "└── RULE 2: /[âm 2]/\n" +
+      "    ├── [PATTERN_1] | Ex: [Word1] (/[IPA]/), [Word2] (/[IPA]/), [Word3] (/[IPA]/)\n" +
+      "    ├── [PATTERN_2] | Ex: [Word1] (/[IPA]/), [Word2] (/[IPA]/), [Word3] (/[IPA]/)\n" +
+      "    └── [PATTERN_3] | Ex: [Word1] (/[IPA]/), [Word2] (/[IPA]/), [Word3] (/[IPA]/)\n" +
       "```\n" +
+      "  (VD chuẩn: `├── RULE 1: /aɪ/` ➔ `│   ├── I_E | Ex: bIkE (/baɪk/), kItE (/kaɪt/), sIdE (/saɪd/)`, hoặc phụ âm kép `├── RULE 1: /bl/` ➔ `│   ├── BL- | Ex: BLue (/bluː/), BLack (/blæk/), BLock (/blɒk/)`. TUYỆT ĐỐI KHÔNG ghi `(MÍM MÔI)` hay câu dài `BLue sky is...`!).\n" +
       "[[STEP_B_IMAGE_PROMPT]]\n" +
       "### IV. COMPARISON\n" +
       "- 1 bảng Markdown 3 cột (`| Từ vựng | Chữ cái giống nhau | Nguyên nhân phát âm khác |`).\n" +
@@ -4821,9 +4846,9 @@ function buildStage5SuperPrompt_(partNum, ctx) {
     "2. **CỐT TRUYỆN 4 HỒI LIÊN HOÀN GIÀU TWIST LOGIC & CẤM TRÙNG TUYỆT ĐỐI OLD STORY:**\n" +
     "   - ĐỌC KỸ `KHO TRUYỆN CŨ CẤM LẶP` bên dưới: **CẤM TUYỆT ĐỐI** tái sử dụng dù chỉ 1 **Nhân vật**, 1 **Bối cảnh**, 1 **Bảo bối/Vật phẩm** hay 1 **Mô-típ/Twist** nào đã xuất hiện ở các Unit trước dưới mọi hình thức!\n" +
     "   - Thể loại: **Thần thoại Trung Hoa / Tiên hiệp (Chinese mythology / xianxia)** hoàn toàn mới mẻ, lôi cuốn, chỉnh chu, hài hước thông minh, triển khai mạch lạc theo **4 Hồi liên hoàn** (Hồi 1: Mở màn & Xung đột -> Hồi 2: Bước ngoặt bất ngờ 1 -> Hồi 3: Phản twist lật kèo logic 2 -> Hồi 4: Cao trào bẻ lái & Kết mở gây tò mò). CẤM: space rift, dimensional crack, VR simulation, dream ending.\n" +
-    "3. **PART 8A — 4 ĐOẠN VĂN KỂ CHUYỆN LIỀN MẠCH (MỖI HỒI = 1 ĐOẠN VĂN DUY NHẤT VIẾT LIỀN NHAU):**\n" +
-    "   - Viết ĐÚNG **4 đoạn văn kể chuyện liền mạch** ứng với 4 Hồi (KHÔNG ghi nhãn `P1:`, `Hồi 1:`...). TẤT CẢ các câu trong cùng 1 Hồi (6–9 câu/đoạn) BẮT BUỘC viết LIỀN NHAU trên CÙNG 1 ĐOẠN VĂN TRÔI CHẢY — TUYỆT ĐỐI KHÔNG xuống dòng sau từng 1–2 câu lẻ!\n" +
-    "   - Từ mục tiêu lấy từ P2 + P3 theo cú pháp: `[emoji] [EXACT UPPERCASE TARGET] (nghĩa tiếng Việt)` — toàn bộ từ khóa **IN HOA 100%**, CẤM dấu `*` trong truyện, luôn có đúng 1 dấu cách giữa emoji và từ khóa.\n" +
+    "3. **PART 8A — 4 ĐOẠN VĂN KỂ CHUYỆN LIỀN MẠCH ĐỒNG BỘ 1:1 VỚI COMIC 12 KHUNG (MỖI HỒI = 3 NHỊP CẢNH × 3 CỤM VOCAB = 9 CỤM/HỒI ➔ TỔNG 36 CỤM THUẦN VOCABULARY):**\n" +
+    "   - Viết ĐÚNG **4 đoạn văn kể chuyện liền mạch** ứng với 4 Hồi (Hồi 1 = Khung 1–3, Hồi 2 = Khung 4–6, Hồi 3 = Khung 7–9, Hồi 4 = Khung 10–12; KHÔNG ghi nhãn `P1:`, `Hồi 1:`...). TẤT CẢ các câu trong cùng 1 Hồi (6–9 câu/đoạn) BẮT BUỘC viết LIỀN NHAU thành 1 đoạn văn trôi chảy!\n" +
+    "   - **KHÓA ĐỒNG BỘ TỪ KHÓA ĐIỀN KHUYẾT 100% THUẦN VOCABULARY (CẤM WORD FORM & CẤM PREP/PHRASAL VERB!):** CHỈ chọn đúng **36 cụm từ khóa từ danh sách PART 3 VOCABULARY** bên dưới (MỖI HỒI lồng ghép ĐÚNG **9 cụm VOCAB độc nhất**, không lặp lại cụm nào, theo cú pháp `[emoji] [EXACT UPPERCASE VOCAB KW] (nghĩa tiếng Việt)` — CẤM dấu `*`!). 36 cụm IN HOA này sẽ được hệ thống khóa 1:1 làm ĐÚNG 36 bóng thoại cho Truyện tranh 12 khung ở nhịp sau để học sinh đọc Comic ➔ làm bài điền khuyết Story khớp 100% từng cảnh!\n" +
     "4. **LUẬT EMOJI ĐÚNG NGHĨA & ĐỘC NHẤT 100% (UNIQUE SEMANTIC EMOJI LOCK):**\n" +
     "   - MỌI từ khóa trong truyện PHẢI đi với **1 emoji phản ánh CHÍNH XÁC nghĩa hành động/vật thể của từ khóa đó** (VD: `🔓 BREAK INTO`, `🎨 DYE FABRIC`, `👨‍👩‍👧‍👦 EXTENDED FAMILY`, `⏳ GENERATION GAP`, `🤝 STRENGTHEN BONDS`, `🏛️ ANCIENT TEMPLES`).\n" +
     "   - **TUYỆT ĐỐI KHÔNG TRÙNG LẶP EMOJI** xuyên suốt cả truyện (mỗi emoji chỉ xuất hiện ĐÚNG 1 LẦN DUY NHẤT!). CẤM dùng emoji vô nghĩa/lệch pha (`🛑`, `🐒`, `🍵` nếu không đúng nghĩa!).\n" +
@@ -4841,7 +4866,7 @@ function buildStage5SuperPrompt_(partNum, ctx) {
     "6. Cuối cùng ghi đúng 4 dòng Blacklist chống trùng tuyệt đối cho các Unit sau:\n" +
     "=== TÓM TẮT CỐT TRUYỆN (OLD_STORY) ===\n- Nhân vật: [Liệt kê đầy đủ tên tất cả nhân vật]\n- Bối cảnh: [Địa danh & không gian chính]\n- Bảo bối/Vật phẩm: [Các vật phẩm trung tâm]\n- Cú Twist/Mô-típ: [Tóm tắt 2-3 cú twist & cốt truyện chính]\n\n" +
     "=== KHO TRUYỆN CŨ CẤM LẶP (06_X_OLD_STORY) ===\n" + (ctx.oldStoryText || "(Chưa có truyện cũ)") +
-    "\n\n=== TỪ VỰNG MỤC TIÊU P2 + P3 ===\n" + ctx.p23Combined;
+    "\n\n=== KHO TỪ VỰNG MỤC TIÊU (CHỈ DÙNG PART 3 VOCABULARY — CẤM WF & PREP!) ===\n" + (ctx.p3Only || ctx.lockedVoc || ctx.p23Combined);
 }
 function appendOldStoryToCumulativeSheet_(gradeCode, unitName, summaryText) {
   try {
@@ -4966,7 +4991,7 @@ function handleRunStage5SinglePart_(payload) {
     lockedWf: prepareLockedListForStage5_(readDriveTextById_(lockedIds.wordform) || readDriveTextByName_(f.lock1B, prefix + "LOCKED_WORDFORM.txt") || lockedMaster, payload.vocabScope),
     lockedVoc: prepareLockedListForStage5_(readDriveTextById_(lockedIds.vocab) || readDriveTextByName_(f.lock1B, prefix + "LOCKED_VOCAB.txt") || lockedMaster, payload.vocabScope),
     lockedPrep: prepareLockedListForStage5_(readDriveTextById_(lockedIds.prep) || readDriveTextByName_(f.lock1B, prefix + "LOCKED_PREP.txt") || lockedMaster, payload.vocabScope),
-    p123Combined: p123Combined, p23Combined: p23Combined,
+    p123Combined: p123Combined, p23Combined: p23Combined, p3Only: p3Txt || lockedVoc,
     part4Text: p4Txt, part8Text: p8Txt,
     isWfOnlyTree: isWfOnlyTree,
     unitExcerpt: (partNum === 7) ? (readDriveTextById_(job.fullOcrFileId) || "").slice(0, 15000) : "",

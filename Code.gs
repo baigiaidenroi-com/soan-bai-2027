@@ -1,5 +1,5 @@
 // =========================================================================================
-// ELT STUDIO 2027 V10.8.9 MASTER PRECISION & SOLO-FLOW (RED FILE-WF HIGHLIGHT • SIDE-BY-SIDE WF MAP • B1-B6 CHECK DRIVE • LIVE MULTI-PROMPT PROGRESS & MODEL BADGES • MATURE SHONEN 85% WHITE • SOLO WF-ONLY FLOW) — Code.gs
+// ELT STUDIO 2027 V10.9.0 MASTER ZERO-TRUNCATION (CONTINUOUS DOCX 0-BLANK-PAGE • PHONETICS SELF-CHECK BOLD+CASING • 100% FULL P1-P6 COMPILER • UPSIDE-DOWN 50Q FORMULA • THAY TIEN GREETING) — Code.gs
 // - GĐ1: 3-Tier Storage (Cache / Properties<1KB / Drive+Sheets) + Auto-Discovery AI Key Hub
 // - GĐ2: Nạp 7 Nguồn + Hybrid OCR 3 Tầng + Checkpoint từng mẻ + Auto-Load Cumulative Memory
 // - GĐ3: Bóc 3 Danh Sách Trực Tiếp bằng Dàn API Keys (100% Zero-NLM, đã xóa sạch Lease-Lock)
@@ -8,7 +8,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "10.8.9",
+  VERSION: "10.9.0",
   DEFAULT_ROOT_FOLDER_ID: "1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
@@ -34,7 +34,7 @@ var ELT_V2 = {
 // V10.7.0 UNIFIED SERVER RULEBOOK (1:1 PARITY WITH FRONTEND ELT_RULE_ENGINE / ELT_MASTER_RULES_V99)
 // =========================================================================================
 var ELT_SERVER_RULEBOOK_ = {
-  version: "10.8.9",
+  version: "10.9.0",
   spec: {
     wfTotal: 25, wfMust: 15, wfBonus: 10,
     vocTotal: 50, vocThemeCaps: [17, 17, 16], vocThemeMust: [12, 12, 11], vocMinW: 2, vocMaxW: 3,
@@ -2419,7 +2419,7 @@ function handleSaveOcrBatchCheckpoint_(payload) {
   if (!incomingRunId) incomingRunId = "RUN_" + Date.now();
 
   var batchJsonObj = {
-    version: "10.8.9",
+    version: "10.9.0",
     jobKey: unitKey,
     runId: incomingRunId,
     batchIndex: batchIndex,
@@ -2450,7 +2450,7 @@ function handleSaveOcrBatchCheckpoint_(payload) {
     var manifest = null;
     if (rawMan) { try { manifest = JSON.parse(rawMan); } catch (eM) {} }
     if (!manifest || (manifest.runId && incomingRunId && String(manifest.runId) !== incomingRunId)) {
-      manifest = { version: "10.8.9", jobKey: unitKey, runId: incomingRunId, gradeCode: gCode, unitName: safeUnit, totalBatches: totalBatches, batches: {} };
+      manifest = { version: "10.9.0", jobKey: unitKey, runId: incomingRunId, gradeCode: gCode, unitName: safeUnit, totalBatches: totalBatches, batches: {} };
     }
     manifest.runId = incomingRunId;
     manifest.totalBatches = totalBatches;
@@ -3974,7 +3974,7 @@ function shiftApiKeysForSubCall_(keysArr, offset) {
   return out;
 }
 function sanitizeStage5TextG2_(partNum, rawText) {
-  var t = String(rawText || "").replace(/\r\n/g, "\n").replace(/^\s*(?:🤖|⚡|🔄)?\s*Chạy\s*\/\s*Chạy\s*Lại\s*Part\s*Này[^\n]*$/gim, "").trim();
+  var t = String(rawText || "").replace(/\r\n/g, "\n").replace(/^\s*(?:🤖|⚡|🔄)?\s*Chạy\s*\/\s*Chạy\s*Lại\s*Part\s*Này[^\n]*$/gim, "").replace(/Chào các bạn,\s*thầy(?:\s+Tiến)?\s+đã soạn xong bộ bài tập biến đổi câu\s*\(Sentence Transformation\)\s*bám sát\s*([^.\n]+)\.[^\n]*/gi, "Chào các bạn, thầy Tiến đã soạn xong bộ bài tập biến đổi câu (Sentence Transformation) bám sát $1. Các bạn nhớ học bài + làm bài luyện tập để đạt kết quả tốt nhất nha.").trim();
   t = t
     .replace(/\bCác\s+em\b/g, "Các bạn")
     .replace(/\bcác\s+em\b/g, "các bạn")

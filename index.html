@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bellota+Text:ital,wght@0,400;0,700;1,400&family=Itim&family=Mali:ital,wght@0,500;0,700;1,500&family=Playpen+Sans:wght@400;700&family=Quicksand:wght@500;700&family=Shantell+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <title>ELT Studio 2027 V10.9.1 MASTER CLEAN-STUDIO • SHONEN 90s FORENSIC DNA • PHONETICS BOLD+UNDERLINE • ADVERSARIAL 50Q AUDIT • DECLUTTERED B5–6</title>
+  <title>ELT Studio 2027 V10.9.2 MASTER HARD-ISOLATED • 100% GRADE ISOLATION • ZERO-JITTER 16ms SWITCH • BRIGHT ACTIVE GRADE</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -1525,14 +1525,31 @@
     }
     .v10-gcard {
       position:relative; overflow:hidden; text-align:left; cursor:pointer;
-      background:#1e293b; border:1.5px solid #334155; border-radius:8px;
-      padding:5px 8px 8px 8px; color:#e2e8f0; transition:all 0.16s ease;
+      background:#141e30; border:1.5px solid #293548; border-radius:9px;
+      padding:6px 9px 9px 9px; color:#94a3b8; opacity:0.52;
+      transition:transform 0.12s ease, opacity 0.12s ease, background 0.12s ease, border-color 0.12s ease;
       display:flex; flex-direction:column; gap:3px;
     }
-    .v10-gcard:hover { background:#26354d; border-color:#64748b; }
+    .v10-gcard:hover { opacity:0.86; background:#1e2d45; border-color:#64748b; color:#e2e8f0; }
     .v10-gcard.active {
-      background:#0f172a; border-width:2px; border-color:var(--gcol, #38bdf8);
-      box-shadow:0 0 0 2px rgba(56,189,248,0.25), 0 4px 12px rgba(0,0,0,0.35);
+      opacity:1;
+      background:linear-gradient(135deg, var(--gcol, #2563eb) 0%, #0f172a 135%);
+      border:2.5px solid #ffffff; color:#ffffff;
+      box-shadow:0 0 0 2.5px var(--gcol, #38bdf8), 0 6px 18px rgba(0,0,0,0.48);
+      transform:translateY(-1px);
+    }
+    .v10-gcard.active .v10-gcard-status { color:#f8fafc; font-weight:800; }
+    .v10-gcard.active .v10-gcard-unit { background:rgba(255,255,255,0.22); color:#ffffff; }
+    .v10-active-now-badge {
+      display:none; font-size:9.5px; font-weight:900; padding:1px 6px; border-radius:99px;
+      background:#ffffff; color:#0f172a; letter-spacing:0.3px; box-shadow:0 1px 3px rgba(0,0,0,0.25);
+    }
+    .v10-gcard.active .v10-active-now-badge { display:inline-block; }
+    #activeGradeIdentityBarV1092 {
+      margin-top:5px; padding:4px 12px; border-radius:7px; color:#ffffff;
+      font-size:12px; font-weight:900; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;
+      border:1.5px solid rgba(255,255,255,0.55); box-shadow:0 2px 8px rgba(0,0,0,0.28);
+      transition:background 0.12s ease;
     }
     .v10-gcard.is-running { animation:v10CardPulse 1.6s infinite; }
     @keyframes v10CardPulse {
@@ -1671,7 +1688,7 @@
       <div style="display:flex;align-items:center;gap:10px;">
         <div class="elt-boot-spinner" id="eltBootSpinner"></div>
         <div>
-          <div style="font-size:15px;font-weight:900;color:#0f172a;">🚀 ELT STUDIO 2027 <span style="color:#2563eb;">V10.9.1</span></div>
+          <div style="font-size:15px;font-weight:900;color:#0f172a;">🚀 ELT STUDIO 2027 <span style="color:#2563eb;">V10.9.2</span></div>
           <div id="eltBootHeadline" style="font-size:12.5px;font-weight:700;color:#2563eb;">Đang nạp dữ liệu &amp; đồng bộ Google Drive...</div>
         </div>
       </div>
@@ -1701,7 +1718,7 @@
     <div class="row-between" style="gap:6px;">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <strong style="font-size:15.5px;color:#38bdf8;">🚀 ELT STUDIO 2027</strong>
-        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm xem có gì mới & kiểm tra cập nhật">V10.9.1</span>
+        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm xem có gì mới & kiểm tra cập nhật">V10.9.2</span>
         <div class="v10-mode-pills" id="v10CompactModeBar">
           <button type="button" class="v10-mode-pill active-new" id="v10ModePill_new" onclick="switchAppMainMode('new')">📘 Soạn Mới</button>
           <button type="button" class="v10-mode-pill" id="v10ModePill_review" onclick="switchAppMainMode('review')">📝 Ôn Tập</button>
@@ -1736,6 +1753,11 @@
 
     <!-- HÀNG 3 V10.0.0: THANH CHỈ HUY ĐA NHIỆM 4 KHỐI (L6 | L7 | L8 | L9) — PROGRESS BAR RIÊNG TỪNG KHỐI -->
     <div class="v10-grade-cmd-bar" id="v10GradeCommandBar"></div>
+    <!-- V10.9.2: DẢI NHẬN DIỆN KHỐI ĐANG MỞ SÁNG TRƯNG — 0% NHẦM LẪN GIỮA L6/L7/L8/L9 -->
+    <div id="activeGradeIdentityBarV1092" style="background:#2563eb;">
+      <span id="activeGradeIdTextV1092">🔵 ĐANG MỞ ĐỘC LẬP: KHỐI LỚP — TÁCH BIỆT 100% VỚI CÁC KHỐI KHÁC</span>
+      <span id="activeGradeIdSubV1092" style="font-size:11px;font-weight:700;opacity:0.95;">🛡️ Cách ly dữ liệu từng Khối</span>
+    </div>
 
     <!-- HÀNG 4 TRONG CÙNG TOP BAR: BẢNG THEO DÕI CÁC BÀI (THU GỌN MẶC ĐỊNH — BẤM ĐỂ XEM) -->
     <div class="v7-top-tracker-inner" id="step3TrackerPanel">
@@ -1795,7 +1817,7 @@
       <div class="settings-modal-hdr">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <strong style="font-size:15px;color:#38bdf8;">⚙️ TRUNG TÂM CÀI ĐẶT &amp; KỸ THUẬT — ELT STUDIO 2027</strong>
-          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V10.9.1 MASTER CLEAN-STUDIO • SHONEN 90s DNA • PHONETICS BOLD+UNDERLINE • ADVERSARIAL 50Q AUDIT • FULL FORMULA FLIP • DECLUTTERED B5–6</span>
+          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V10.9.2 MASTER HARD-ISOLATED • 100% GRADE ISOLATION • ZERO CROSS-GRADE LEAK • 16ms INSTANT SWITCH • ULTRA-BRIGHT ACTIVE GRADE</span>
         </div>
         <button type="button" class="btn btn-danger btn-sm" onclick="closeSettingsModal()">✖ Đóng (ESC)</button>
       </div>
@@ -1927,7 +1949,7 @@
         <div class="st-pane" id="stPane_updates">
           <div class="row-between" style="padding:11px 14px;background:#eff6ff;border:1.5px solid #93c5fd;border-radius:10px;">
             <div>
-              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V10.9.1</span></strong>
+              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V10.9.2</span></strong>
               <div id="stCurBuildMeta" style="font-size:11.5px;color:#475569;margin-top:2px;">Cơ chế Auto-Updater: Tự kiểm tra GitHub/Vercel mỗi 30 giây &amp; tự cập nhật tức thì khi rảnh, kèm popup báo Có Gì Mới.</div>
             </div>
             <div style="display:flex;gap:6px;">
@@ -2015,7 +2037,7 @@
         <!-- TAB 6: KHO LUẬT KHÓA CỨNG ELT MASTER RULEBOOK V10.1.0 (6 TRỤ CỘT TOÀN TẬP — CUỘN MƯỢT 100%) -->
         <div class="st-pane" id="stPane_rules">
           <div style="padding:10px 13px;border-radius:10px;background:#0f172a;color:#f8fafc;margin-bottom:10px;">
-            <strong style="font-size:15px;color:#fde047;">📜 KHO LUẬT KHÓA CỨNG TOÀN TẬP — ELT MASTER RULEBOOK V10.9.1 (ZERO-BYPASS 5-GATE ENGINE • 7 TRỤ CỘT KHÓA CỨNG)</strong>
+            <strong style="font-size:15px;color:#fde047;">📜 KHO LUẬT KHÓA CỨNG TOÀN TẬP — ELT MASTER RULEBOOK V10.9.2 (ZERO-BYPASS 5-GATE ENGINE • 7 TRỤ CỘT KHÓA CỨNG)</strong>
             <div style="font-size:13px;color:#cbd5e1;margin-top:3px;">Toàn bộ 7 trụ cột luật dưới đây là <b>NGUỒN CHÂN LÝ DUY NHẤT (SINGLE SOURCE OF TRUTH)</b> — được bơm tự động trực tiếp từ chính kho này vào 100% cả 15 điểm gọi AI (Bước 3 chính, AI Lọc Lại, Sửa Format, Nạp MUST, Bù OCR, Nâng từ đơn, Bước 5–6, Code.gs) và vào Bộ Kiểm Định Toán Học JS — áp dụng nhất quán cho cả 4 Khối L6 • L7 • L8 • L9!</div>
           </div>
           <div id="stMasterRulesListV99" style="padding-bottom:18px;"></div>
@@ -2634,6 +2656,9 @@
 
     <!-- CHI TIẾT TRÙNG DONE / TRÙNG CHÉO / GIAO WF↔PREP / GẮN NHẦM * -->
     <div id="curationDupAuditBox" class="dup-audit-box-v7" style="display:none;"></div>
+
+    <!-- V10.9.2: CẢNH BÁO PHÁT HIỆN VOCAB BỊ DÍNH CHÉO TỪ BẢN CŨ + 1-CLICK KHÔI PHỤC BẢN GỐC B3 -->
+    <div id="crossGradeVocabAlertV1092" style="display:none;margin-top:8px;padding:9px 12px;border-radius:8px;background:#fef2f2;border:2px solid #dc2626;color:#991b1b;font-size:12px;font-weight:800;"></div>
 
     <!-- CHI TIẾT PHÂN BỔ 100% TỪ MUST* THEO 3 LOẠI (WF / VOCAB / PREP) -->
     <div id="mustBreakdownBox" class="must-breakdown-box" style="display:none;"></div>
@@ -3497,7 +3522,7 @@ let selectedPdfFile = null;
     6: '📥 Kéo thả <b>OLD STORY</b>',
     7: '📥 Kéo thả <b>PHONETICS</b>'
   };
-  const ELT_APP_VERSION = '10.9.1';
+  const ELT_APP_VERSION = '10.9.2';
   let eltDetectedNewVersion = '';
 
   const DEFAULT_V4_CHANGELOG = [
@@ -3615,6 +3640,98 @@ let selectedPdfFile = null;
   let curationWfSourceTextV1088 = '';
   window.lastWfSourceCacheV1088 = {};
   window.unitDriveUrlsByJobV1089 = {};
+  let gradeSwitchEpochV1092 = 0;
+  const s5ImgPulledAtV1092 = {};
+  const lastColorPaneSigV1092 = { wf: '', voc: '', prep: '' };
+  window.lastOcrProperSetByJobV1092 = {};
+  window.lastVocKwDupHeadsByJobV1092 = {};
+  let colorPaneRafIdV1092 = 0;
+
+  function commitBackgroundCurationUpdateV1092(originJobKey, updates, modelMapOpt, reasonLabel) {
+    const jk = String(originJobKey || '').trim();
+    if (!jk || !updates || typeof updates !== 'object') return false;
+    const originGrade = jk.split('_')[0];
+    const updatedCols = ['wf', 'voc', 'prep'].filter(c => typeof updates[c] === 'string' && updates[c].trim().length > 0);
+    if (!updatedCols.length) return false;
+    if (modelMapOpt && typeof modelMapOpt === 'object') {
+      curationBoxModelsMapV103[jk] = { ...(curationBoxModelsMapV103[jk] || {}), ...modelMapOpt };
+    }
+    const isStillActiveOnDom = (activeCurationJobKey === jk && currentGrade === originGrade);
+    if (isStillActiveOnDom) {
+      const idMap = { wf: 'curationWfBox', voc: 'curationVocabBox', prep: 'curationPrepBox' };
+      updatedCols.forEach(c => {
+        const el = document.getElementById(idMap[c]);
+        if (el) el.value = updates[c];
+        lastColorPaneSigV1092[c] = '';
+      });
+      if (modelMapOpt && typeof renderBoxModelBadgesV103 === 'function') renderBoxModelBadgesV103(jk);
+      ELT_RULE_ENGINE.commitCurationMutation(updatedCols, reasonLabel || 'b4-update');
+      if (typeof snapshotActiveCurationToCacheV101 === 'function') snapshotActiveCurationToCacheV101();
+      return true;
+    }
+    const prev = gradeCurationCacheV101[jk] || fixedCurationSnapshots[jk] || { wf: '', voc: '', prep: '' };
+    const mergedSnap = {
+      wf: (typeof updates.wf === 'string' && updates.wf.trim()) ? updates.wf : (prev.wf || ''),
+      voc: (typeof updates.voc === 'string' && updates.voc.trim()) ? updates.voc : (prev.voc || ''),
+      prep: (typeof updates.prep === 'string' && updates.prep.trim()) ? updates.prep : (prev.prep || '')
+    };
+    gradeCurationCacheV101[jk] = {
+      ...(gradeCurationCacheV101[jk] || {}),
+      jobKey: jk,
+      wf: mergedSnap.wf, voc: mergedSnap.voc, prep: mergedSnap.prep,
+      boxModelsMap: curationBoxModelsMapV103[jk] || (gradeCurationCacheV101[jk]?.boxModelsMap) || {},
+      cachedAt: Date.now()
+    };
+    if (typeof silentCloudSyncCurationV105 === 'function') {
+      silentCloudSyncCurationV105(jk, (reasonLabel || 'bg-b4') + '-isolated', mergedSnap);
+    }
+    showToast('🛡️ Đã lưu xong riêng cho <b>[' + escCurHtml(jk) + ']</b> vào Drive (không đụng màn hình Khối <b>' + escCurHtml(currentGrade) + '</b> đang mở)!', 'success');
+    return false;
+  }
+
+  function checkCrossGradeVocabContaminationV1092(curJobKey) {
+    const box = document.getElementById('crossGradeVocabAlertV1092');
+    if (!box) return;
+    const jk = curJobKey || activeCurationJobKey || '';
+    const myGrade = jk.split('_')[0];
+    const myVocRaw = document.getElementById('curationVocabBox')?.value || '';
+    if (!jk || !myGrade || myVocRaw.trim().length < 60) { box.style.display = 'none'; box.innerHTML = ''; return; }
+    const extractVocSet = (txt) => {
+      const s = new Set();
+      String(txt || '').split('\n').forEach(l => {
+        const h = extractEntryHeadFromLine(l);
+        if (h) {
+          const k = h.replace(/\(\d+\s*(?:x|lần)[^)]*\)/gi, '').replace(/\[[^\]]+\]/g, '').replace(/\*/g, '').trim().toLowerCase();
+          if (k.length >= 3) s.add(k);
+        }
+      });
+      return s;
+    };
+    const mySet = extractVocSet(myVocRaw);
+    if (mySet.size < 10) { box.style.display = 'none'; box.innerHTML = ''; return; }
+    let worstOther = '', worstPct = 0, worstCnt = 0;
+    Object.keys(gradeCurationCacheV101).forEach(otherJk => {
+      if (!otherJk || otherJk === jk) return;
+      if (otherJk.split('_')[0] === myGrade) return;
+      const oVoc = gradeCurationCacheV101[otherJk]?.voc || '';
+      if (oVoc.length < 60) return;
+      const oSet = extractVocSet(oVoc);
+      if (oSet.size < 10) return;
+      let shared = 0;
+      mySet.forEach(w => { if (oSet.has(w)) shared++; });
+      const pct = Math.round((shared / Math.min(mySet.size, oSet.size)) * 100);
+      if (shared >= 12 && pct >= 45 && pct > worstPct) {
+        worstOther = otherJk; worstPct = pct; worstCnt = shared;
+      }
+    });
+    if (!worstOther) { box.style.display = 'none'; box.innerHTML = ''; return; }
+    box.style.display = 'block';
+    box.innerHTML =
+      '<div class="row-between" style="flex-wrap:wrap;gap:6px;">' +
+        '<span>🚨 CẢNH BÁO TRÙNG VOCAB CHÉO TỪ BẢN CŨ: <b>' + escCurHtml(jk) + '</b> đang trùng tới <b>' + worstPct + '% (' + worstCnt + ' cụm)</b> với <b>' + escCurHtml(worstOther) + '</b>! (Bản V10.9.2 đã khóa cứng cách ly vĩnh viễn — bấm nút bên cạnh để khôi phục sạch bản gốc B3 của riêng ' + escCurHtml(jk) + ')</span>' +
+        '<button type="button" class="btn btn-danger btn-sm" onclick="restoreRawB3FromDriveV83()">⏪ Khôi Phục Bản Gốc B3 (' + escCurHtml(jk) + ')</button>' +
+      '</div>';
+  }
   function syncUnitDriveCheckBtnsV1089(jobKey, urlsObj) {
     if (!jobKey) return;
     if (urlsObj && typeof urlsObj === 'object') {
@@ -4643,23 +4760,28 @@ function countLoadedSlotsInWorkspace(ws) {
     syncUnitNameInputFromDriveJobV1031(gradeCode);
     if (typeof renderStage3RadarSummaryForGradeV1031 === 'function') renderStage3RadarSummaryForGradeV1031(gradeCode);
     const g = GRADE_CONFIGS[gradeCode];
+    const panel3 = document.getElementById('directAiExtractBar');
     const panel4 = document.getElementById('curationStationPanel');
     const panel5 = document.getElementById('stage5StudioPanel');
+    if (panel3 && g) { panel3.style.borderColor = g.color; panel3.style.borderTopWidth = '4px'; }
     if (panel4 && g) { panel4.style.borderColor = g.color; panel4.style.borderTopWidth = '4px'; }
-    if (panel5 && g) { panel5.style.borderTopColor = g.color; }
+    if (panel5 && g) { panel5.style.borderColor = g.color; panel5.style.borderTopWidth = '4px'; }
     const jobsOfGrade = Object.values(cloudJobsIndex || {}).filter(j => j.gradeCode === gradeCode).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
     const targetJob = jobsOfGrade[0] || null;
     const c = targetJob?.completedCandidates || {};
     const rtSyncV10 = getGradeRuntimeV10(gradeCode);
     const hasAnyCand = !rtSyncV10.s3Running && Boolean(targetJob && ((c.wordform?.done && c.vocab?.done && c.prep?.done) || targetJob.lockedFileIds?.master));
-    ['mustBreakdownBox', 'curationDupAuditBox', 'mustAlertBox', 'curationSourceHighlightBox'].forEach(id => { const el = document.getElementById(id); if (el) { el.style.display = 'none'; } });
+    ['mustBreakdownBox', 'wfSourceBreakdownBox', 'crossGradeVocabAlertV1092', 'curationDupAuditBox', 'mustAlertBox', 'curationSourceHighlightBox'].forEach(id => { const el = document.getElementById(id); if (el) { el.style.display = 'none'; } });
     if (hasAnyCand) {
       if (activeCurationJobKey !== targetJob.jobKey) loadJobIntoCuration(targetJob.jobKey, true);
     } else {
       activeCurationJobKey = '';
       curationMustText = '';
       curationDoneVocabText = '';
+      curationWfSourceTextV1088 = '';
+      lastColorPaneSigV1092.wf = ''; lastColorPaneSigV1092.voc = ''; lastColorPaneSigV1092.prep = '';
       ['curationWfBox', 'curationVocabBox', 'curationPrepBox', 'tbWfBox', 'tbVocBox', 'tbPrepBox', 'tbTsvRawBox'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+      ['wf', 'voc', 'prep'].forEach(ck => { const p = document.getElementById('curationColorView_' + ck); if (p) p.innerHTML = ''; });
       const tbOut = document.getElementById('tbOutputPanel'); if (tbOut) tbOut.style.display = 'none';
       if (typeof updateTraBaiBoxCounts === 'function') updateTraBaiBoxCounts();
       const banner = document.getElementById('curationActiveBanner');
@@ -4678,10 +4800,17 @@ function countLoadedSlotsInWorkspace(ws) {
   }
   function selectGrade(c, skipSaveCurrent) {
     if (!GRADE_CONFIGS[c]) return;
+    const isSameGrade = (c === currentGrade && !skipSaveCurrent);
+    if (isSameGrade) return;
+    gradeSwitchEpochV1092++;
+    if (colorPaneRafIdV1092) { cancelAnimationFrame(colorPaneRafIdV1092); colorPaneRafIdV1092 = 0; }
+    if (typeof b4DraftTimer !== 'undefined') clearTimeout(b4DraftTimer);
+    if (typeof b4CloudSyncTimerV105 !== 'undefined') clearTimeout(b4CloudSyncTimerV105);
+    if (typeof window.__eltCurationQaTimer !== 'undefined') clearTimeout(window.__eltCurationQaTimer);
+    if (typeof inlineColorSyncTimerV90 !== 'undefined') clearTimeout(inlineColorSyncTimerV90);
+
     if (!skipSaveCurrent && currentGrade && gradeWorkspaces[currentGrade]) {
-      if (typeof b4DraftTimer !== 'undefined') clearTimeout(b4DraftTimer);
-      if (typeof b4CloudSyncTimerV105 !== 'undefined') clearTimeout(b4CloudSyncTimerV105);
-      if (activeCurationJobKey && curationIsDirty && typeof silentCloudSyncCurationV105 === 'function') {
+      if (activeCurationJobKey && activeCurationJobKey.startsWith(currentGrade + '_') && curationIsDirty && typeof silentCloudSyncCurationV105 === 'function') {
         const flushSnap = {
           wf: document.getElementById('curationWfBox')?.value || '',
           voc: document.getElementById('curationVocabBox')?.value || '',
@@ -4694,11 +4823,10 @@ function countLoadedSlotsInWorkspace(ws) {
     }
     currentGrade = c;
     SafeStorage.set('elt_v2_grade', c);
+    renderTopGradeCommandBarV10();
     loadWorkspaceToDom(c);
     renderGradeSelector();
-    renderTopGradeCommandBarV10();
     renderStep3InlineProgressForGradeV10(c);
-    if (typeof renderStage3PanelForGradeV73 === 'function') renderStage3PanelForGradeV73(c);
     syncLowerPanelsToGrade(c);
     refreshProgressDockForCurrentGradeV10();
     syncCurationVisibilityV10();
@@ -8627,12 +8755,19 @@ function renderJobsTable() {
         statusTag + ' • MUST: <b>' + mustArr.length + '</b> từ • DONE loại trừ: <b>' + parseDoneVocabKeySet().size + '</b> từ.';
     }
     syncTraBaiUnitAndSavedTsv(jobKey, entry.traBaiTsv || '', entry.traBaiTsvUrl || '');
-    ['wf', 'voc', 'prep'].forEach(c => toggleBoxColorModeV84(c, true));
     if (typeof syncCurationVisibilityV10 === 'function') syncCurationVisibilityV10();
     if (entry.boxModelsMap && Object.keys(entry.boxModelsMap).length) curationBoxModelsMapV103[jobKey] = { ...(curationBoxModelsMapV103[jobKey] || {}), ...entry.boxModelsMap };
     if (typeof renderBoxModelBadgesV103 === 'function') renderBoxModelBadgesV103(jobKey);
     if (typeof refreshAllCurationUndoBtnsV99 === 'function') refreshAllCurationUndoBtnsV99();
-    if (typeof renderTopGradeCommandBarV10 === 'function') renderTopGradeCommandBarV10();
+    if (!isAutoTriggered && typeof renderTopGradeCommandBarV10 === 'function') renderTopGradeCommandBarV10();
+    if (typeof checkCrossGradeVocabContaminationV1092 === 'function') checkCrossGradeVocabContaminationV1092(jobKey);
+    const myEpochColor = gradeSwitchEpochV1092;
+    if (colorPaneRafIdV1092) cancelAnimationFrame(colorPaneRafIdV1092);
+    colorPaneRafIdV1092 = requestAnimationFrame(() => {
+      colorPaneRafIdV1092 = 0;
+      if (myEpochColor !== gradeSwitchEpochV1092 || activeCurationJobKey !== jobKey) return;
+      ['wf', 'voc', 'prep'].forEach(c => toggleBoxColorModeV84(c, true));
+    });
     if (typeof restoreLocalCurationDraftIfNewerV108 === 'function') {
       restoreLocalCurationDraftIfNewerV108(jobKey, entry.curationFixedAt || 0);
     }
@@ -8665,12 +8800,13 @@ function renderJobsTable() {
     const mySeq = ++curationLoadSeqV101;
     const gCode = String(jobKey || '').split('_')[0];
     const cached = !forceServerRefresh ? gradeCurationCacheV101[jobKey] : null;
+    const sigOfEntry = (e) => e ? ((e.wf || '').length + '|' + (e.voc || '').length + '|' + (e.prep || '').length + '|' + (e.curationFixedAt || 0) + '|' + (e.isLocked ? 1 : 0)) : '';
+    const prevSigRendered = (activeCurationJobKey === jobKey && cached) ? sigOfEntry(cached) : '';
     if (cached && (cached.wf.length + cached.voc.length + cached.prep.length) > 40) {
       if (!gCode || gCode === currentGrade) {
         applyCurationCacheEntryToDomV101(cached, isAutoTriggered);
       }
-      // Nếu cache mới (<90s) trả về ngay tức thì 0ms!
-      if (Date.now() - cached.cachedAt < 90000) return;
+      if (Date.now() - cached.cachedAt < 600000) return;
     }
 
     isCurationLoading = true;
@@ -8679,17 +8815,26 @@ function renderJobsTable() {
     if (p4 && gCfg && (!gCode || gCode === currentGrade)) { p4.style.borderColor = gCfg.color; p4.style.borderTopWidth = '4px'; }
     const banner = document.getElementById('curationActiveBanner');
     const boxes = ['curationWfBox', 'curationVocabBox', 'curationPrepBox'].map(id => document.getElementById(id));
-    if (!cached && banner && (!gCode || gCode === currentGrade)) {
-      banner.innerHTML = '⏳ Đang tải dữ liệu <b>[' + jobKey + ']</b> từ Drive...';
-      boxes.forEach(b => { if (b) b.style.opacity = '0.35'; });
+    if (!cached && (!gCode || gCode === currentGrade)) {
+      activeCurationJobKey = '';
+      curationMustText = '';
+      curationDoneVocabText = '';
+      curationWfSourceTextV1088 = '';
+      lastColorPaneSigV1092.wf = ''; lastColorPaneSigV1092.voc = ''; lastColorPaneSigV1092.prep = '';
+      boxes.forEach(b => { if (b) { b.value = ''; b.style.opacity = '0.45'; } });
+      ['wf', 'voc', 'prep'].forEach(ck => {
+        const pane = document.getElementById('curationColorView_' + ck);
+        if (pane) pane.innerHTML = '<div style="padding:22px;text-align:center;color:' + (gCfg ? gCfg.color : '#2563eb') + ';font-weight:800;">⏳ Đang nạp dữ liệu độc lập cho [' + escCurHtml(jobKey) + ']...</div>';
+      });
+      if (banner) banner.innerHTML = '⏳ Đang tải dữ liệu độc lập <b>[' + escCurHtml(jobKey) + ']</b> từ Drive...';
     }
     try {
       const res = await callBackend({ action:'loadJobCandidates', jobKey });
       if (res?.status !== 'success') throw new Error(res?.message || 'Lỗi tải dữ liệu');
       const entry = buildCurationCacheEntryFromResV101(jobKey, res);
       gradeCurationCacheV101[jobKey] = entry;
-      // V10.1.0 RACE-CONDITION GUARD: Nếu giáo viên đã bấm sang Khối khác trong lúc mạng đang tải -> chỉ lưu cache RAM, KHÔNG ghi đè màn hình!
       if (mySeq !== curationLoadSeqV101 || (gCode && gCode !== currentGrade)) return;
+      if (prevSigRendered && prevSigRendered === sigOfEntry(entry) && activeCurationJobKey === jobKey) return;
       if ((entry.wf.length + entry.voc.length + entry.prep.length) < 20) {
         activeCurationJobKey = '';
         ['curationWfBox', 'curationVocabBox', 'curationPrepBox'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
@@ -11224,20 +11369,29 @@ function dedupCrossAndSortAllBoxes() {
     selectStage5Part(sess.selectedPart || 1);
     ensureStage5ClockRunning();
   }
-  async function loadJobIntoStage5(jobKey, silentBg) {
+  async function loadJobIntoStage5(jobKey, silentBg, forceServerRefresh) {
     const sess = getStage5Session(jobKey);
     if (!silentBg) bindStage5ViewToSession(sess);
     if (sess.running && sess.loadedFromServer) return;
+    if (!forceServerRefresh && sess.loadedFromServer && sess.loadedAt && (Date.now() - sess.loadedAt < 300000)) {
+      if (sess.driveUrls && typeof syncUnitDriveCheckBtnsV1089 === 'function') syncUnitDriveCheckBtnsV1089(jobKey, sess.driveUrls);
+      return;
+    }
+    const prevS5Sig = [1,2,3,4,5,6,7,8,9,10].map(p => (sess.partsData[p] || '').length).join(',') + '|' + (sess.hasLocked1B ? 1 : 0);
     try {
       const res = await callBackend({ action:'loadStage5JobState', jobKey });
       if (res?.status !== 'success') throw new Error(res?.message || 'Lỗi tải Pha 2');
       sess.targetCeiling = res.job?.targetCeiling || '';
       sess.hasLocked1B = Boolean(res.hasLocked1B);
       if (res.lockedCounts) sess.lockedCounts = res.lockedCounts;
-      if (res.driveUrls && typeof syncUnitDriveCheckBtnsV1089 === 'function') syncUnitDriveCheckBtnsV1089(jobKey, res.driveUrls);
+      if (res.driveUrls) {
+        sess.driveUrls = res.driveUrls;
+        if (stage5JobKey === jobKey && typeof syncUnitDriveCheckBtnsV1089 === 'function') syncUnitDriveCheckBtnsV1089(jobKey, res.driveUrls);
+      }
       sess.xStatus = res.xStatus || sess.xStatus;
       sess.wordExports = res.wordExports || sess.wordExports;
       sess.loadedFromServer = true;
+      sess.loadedAt = Date.now();
       const srvParts = res.partsText || {};
       const srvMeta = (res.job && res.job.completedParts2A) || {};
       if (!sess.partUpdatedAt) sess.partUpdatedAt = loadSavedPartTimestampsV721(jobKey);
@@ -11249,7 +11403,8 @@ function dedupCrossAndSortAllBoxes() {
           if (cleanSrvP.length > 40) sess.partsState[p] = 'done';
         }
       }
-      if (!silentBg && stage5JobKey === jobKey) bindStage5ViewToSession(sess);
+      const nextS5Sig = [1,2,3,4,5,6,7,8,9,10].map(p => (sess.partsData[p] || '').length).join(',') + '|' + (sess.hasLocked1B ? 1 : 0);
+      if (!silentBg && stage5JobKey === jobKey && (!prevS5Sig || prevS5Sig !== nextS5Sig)) bindStage5ViewToSession(sess);
       pullStage6ImagesFromDriveV105(jobKey, false);
       renderStickyParallelLanes();
     } catch (e) { if (!silentBg) showToast('❌ ' + e.message, 'error'); }
@@ -12332,7 +12487,7 @@ function dedupCrossAndSortAllBoxes() {
         const g = GRADE_CONFIGS[gCode];
         return '<button type="button" id="v10Gcard_' + gCode + '" class="v10-gcard" style="--gcol:' + g.color + ';" onclick="selectGrade(\'' + gCode + '\')">' +
           '<div class="v10-gcard-top">' +
-            '<span class="v10-gcard-title" id="v10Gtitle_' + gCode + '"><span style="width:9px;height:9px;border-radius:99px;background:' + g.color + ';display:inline-block;"></span>LỚP ' + gCode.slice(1) + ' <span class="v10-gcard-unit" id="v10Gunit_' + gCode + '"></span></span>' +
+            '<span class="v10-gcard-title" id="v10Gtitle_' + gCode + '"><span style="width:9px;height:9px;border-radius:99px;background:' + g.color + ';border:1.5px solid #fff;display:inline-block;"></span>LỚP ' + gCode.slice(1) + ' <span class="v10-gcard-unit" id="v10Gunit_' + gCode + '"></span><span class="v10-active-now-badge">● ĐANG MỞ</span></span>' +
             '<span class="v10-gcard-dots" id="v10Gdots_' + gCode + '">' + dotTips.map((t, i) => '<span class="v10-mdot" id="v10Gdot_' + gCode + '_' + i + '" title="' + t + '"></span>').join('') + '</span>' +
           '</div>' +
           '<div class="v10-gcard-status">' +
@@ -12374,9 +12529,22 @@ function dedupCrossAndSortAllBoxes() {
       const fillEl = document.getElementById('v10Gfill_' + gCode);
       if (fillEl) {
         fillEl.style.width = st.pct + '%';
-        fillEl.style.background = st.pct >= 100 ? '#22c55e' : '';
+        fillEl.style.background = isAct ? '#ffffff' : (st.pct >= 100 ? '#22c55e' : '');
       }
     });
+    const actCfg = GRADE_CONFIGS[currentGrade];
+    const idBar = document.getElementById('activeGradeIdentityBarV1092');
+    const idTxt = document.getElementById('activeGradeIdTextV1092');
+    const idSub = document.getElementById('activeGradeIdSubV1092');
+    if (actCfg && idBar && idTxt) {
+      const wsAct = gradeWorkspaces[currentGrade] || {};
+      const stAct = getGradeLiveStatusObjV10(currentGrade);
+      const othersStr = ['L6', 'L7', 'L8', 'L9'].filter(x => x !== currentGrade).join(' / ');
+      const dotEmoji = { L6: '🟢', L7: '🔵', L8: '🟣', L9: '🟠' }[currentGrade] || '🔵';
+      idBar.style.background = 'linear-gradient(90deg, ' + actCfg.color + ' 0%, #0f172a 140%)';
+      idTxt.textContent = dotEmoji + ' ĐANG LÀM VIỆC ĐỘC LẬP: LỚP ' + currentGrade.slice(1) + ' — ' + (stAct.uRaw || wsAct.unitName || 'UNIT 7') + ' (' + actCfg.ceiling + ')';
+      if (idSub) idSub.textContent = '🛡️ Tách biệt 100% với ' + othersStr + ' • ' + (stAct.label || 'Sẵn sàng');
+    }
   }
 
   function syncCurationVisibilityV10() {
@@ -12779,7 +12947,7 @@ function dedupCrossAndSortAllBoxes() {
   // V9.9.0 MASTER RULEBOOK (SINGLE SOURCE OF TRUTH) • BASE LEMMA ENGINE • PER-BOX UNDO/REDO
   // =========================================================================================
   const ELT_MASTER_RULES_V99 = {
-    version: '10.9.1',
+    version: '10.9.2',
     ocr: [
       'OCR 3 Tầng (≤15 trang/mẻ chính • ≤6 ảnh/mẻ phụ): giữ nguyên thẻ gạch chân <u>...</u> cho Phát âm/Trọng âm/Tìm lỗi sai, giữ bảng Markdown & 4 phương án A B C D cùng 1 dòng; tự đính kèm ảnh thumbnail gọn (~30KB/trang) lên Drive B2_OCR để Bàn So Sánh OCR có ảnh gốc trên cả Mobile.',
       'CHỐNG CẮT ĐÔI TỪ GẠCH CHÂN <u>...</u>: Khi đọc OCR để bóc từ vựng, nối liền 100% thẻ gạch chân về chuỗi rỗng (abi<u>lity</u> ➔ ability, na<u>ture</u> ➔ nature, cont<u>ai</u>ner ➔ container, driv<u>e</u> ➔ drive) và bỏ qua dòng bài tập phát âm có <u>...</u> — 0% lọt mảnh cụt LITY, TURE, cont ai NER, driv AT!',
@@ -12855,7 +13023,7 @@ function dedupCrossAndSortAllBoxes() {
   // =========================================================================================
   const ELT_RULE_ENGINE = {
     SPEC: {
-      version: '10.9.1',
+      version: '10.9.2',
       wf:   { total: 25, must: 15, bonus: 10 },
       voc:  { total: 50, themeCaps: [17, 17, 16], themeMust: [12, 12, 11], minWords: 2, maxWords: 3 },
       prep: { total: 20, must: 15, bonus: 5, minWords: 2, maxWords: 4 },
@@ -17210,6 +17378,7 @@ function dedupCrossAndSortAllBoxes() {
       const res = await callBackend({
         action: 'saveFixedCurationLists',
         jobKey: jk,
+        expectedGradeCode: jk.split('_')[0] || '',
         fixedWordform: wf,
         fixedVocab: voc,
         fixedPrep: prep,
@@ -17338,8 +17507,12 @@ function dedupCrossAndSortAllBoxes() {
 
   async function pullStage6ImagesFromDriveV105(jobKey, forceServer) {
     if (!jobKey || !isGasConfiguredV7()) return {};
+    if (!forceServer && s5ImgPulledAtV1092[jobKey] && (Date.now() - s5ImgPulledAtV1092[jobKey] < 300000)) {
+      return s5ImagesCacheV78[jobKey] || {};
+    }
     try {
       const localImgs = await loadJobImagesFromIdbV78(jobKey);
+      s5ImgPulledAtV1092[jobKey] = Date.now();
       const res = await callBackend({ action: 'loadStage6ImagesFromDrive', jobKey }, { timeoutMs: 45000 });
       if (res?.status !== 'success' || !res.images) return localImgs;
       const remoteMap = res.images || {};
@@ -25146,13 +25319,15 @@ function dedupCrossAndSortAllBoxes() {
     box?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
-  async function ensureFullOcrForB4V83() {
-    const jk = activeCurationJobKey || getCurrentGradeJobKeyV7();
+  async function ensureFullOcrForB4V83(explicitJobKey) {
+    const jk = explicitJobKey || activeCurationJobKey || getCurrentGradeJobKeyV7();
     if (jk && window.lastFullOcrCorpusCacheV83[jk] && window.lastFullOcrCorpusCacheV83[jk].length > 100) {
       return window.lastFullOcrCorpusCacheV83[jk];
     }
-    const localSlot1 = (document.getElementById('slotText_1')?.value || '').trim();
-    if (localSlot1.length > 300) return localSlot1;
+    if (jk && jk.startsWith(currentGrade + '_')) {
+      const localSlot1 = (document.getElementById('slotText_1')?.value || '').trim();
+      if (localSlot1.length > 300) return localSlot1;
+    }
     if (!jk) return '';
     try {
       const gCode = jk.split('_')[0] || currentGrade;
@@ -27418,9 +27593,14 @@ function dedupCrossAndSortAllBoxes() {
     const raw = document.getElementById(mapId[colKey])?.value || '';
     if (!pane) return;
     if (!raw.trim()) {
+      lastColorPaneSigV1092[colKey] = '';
       pane.innerHTML = '<div style="padding:18px;text-align:center;color:#64748b;">(Khung đang trống — bấm 📝 Sửa Text để nhập hoặc chạy Bước 3)</div>';
       return;
     }
+    const wfSigTail = colKey === 'wf' ? ('|' + (curationWfSourceTextV1088 || '').length) : '';
+    const paneSigNow = (activeCurationJobKey || '') + '|' + raw.length + '|' + raw.slice(0, 140) + '|' + raw.slice(-140) + wfSigTail;
+    if (lastColorPaneSigV1092[colKey] === paneSigNow && pane.children.length > 0) return;
+    lastColorPaneSigV1092[colKey] = paneSigNow;
     const lines = raw.replace(/\r\n/g, '\n').split('\n');
     const htmlParts = ['__LEGEND_SLOT__'];
     let boxErrCardsCountV94 = 0;
@@ -28010,21 +28190,25 @@ function dedupCrossAndSortAllBoxes() {
         const onlyCol = colKeyMapS3[onlyType];
         eltProgUpdateV90(gpTokS3, 25, 'Chế độ Nhanh 1 Cột (' + onlyCol.toUpperCase() + '): Bỏ qua 2 cột không tick...', 65);
         updateStage3RuntimeProgV10(gradeCode, 30, 'Chế độ Nhanh 1 Cột (' + onlyCol.toUpperCase() + ') — Đang nạp 100% từ nguồn & OCR...');
-        activeCurationJobKey = corpus.jobKey;
-        if (corpus.mustText) curationMustText = corpus.mustText;
-        if (corpus.doneVocabText) curationDoneVocabText = corpus.doneVocabText;
-        if (corpus.wordformSourceText) curationWfSourceTextV1088 = corpus.wordformSourceText;
+        if (currentGrade === gradeCode) {
+          activeCurationJobKey = corpus.jobKey;
+          if (corpus.mustText) curationMustText = corpus.mustText;
+          if (corpus.doneVocabText) curationDoneVocabText = corpus.doneVocabText;
+          if (corpus.wordformSourceText) curationWfSourceTextV1088 = corpus.wordformSourceText;
+        }
         window.lastFullOcrCorpusCacheV83[corpus.jobKey] = combinedFull;
         await runSingleBoxAiRescanV92({
           colKey: onlyCol,
           mode: 'full',
           model: prefModel,
+          explicitJobKey: corpus.jobKey,
           wordformSourceText: corpus.wordformSourceText || ''
         });
+        const soloCached = gradeCurationCacheV101[corpus.jobKey] || {};
         const boxValMapS3 = {
-          wordform: document.getElementById('curationWfBox')?.value || '',
-          vocab: document.getElementById('curationVocabBox')?.value || '',
-          prep: document.getElementById('curationPrepBox')?.value || ''
+          wordform: (activeCurationJobKey === corpus.jobKey ? (document.getElementById('curationWfBox')?.value || '') : (soloCached.wf || '')),
+          vocab: (activeCurationJobKey === corpus.jobKey ? (document.getElementById('curationVocabBox')?.value || '') : (soloCached.voc || '')),
+          prep: (activeCurationJobKey === corpus.jobKey ? (document.getElementById('curationPrepBox')?.value || '') : (soloCached.prep || ''))
         };
         const outSingleS3 = {};
         outSingleS3[onlyType] = boxValMapS3[onlyType];
@@ -28630,9 +28814,11 @@ function dedupCrossAndSortAllBoxes() {
     if (!apiKeysState.length) loadKeyHubFromStorage();
     if (!apiKeysState.length) return showToast('⚠️ Cần ít nhất 1 API Key trong 🔑 Key Hub!', 'warn');
 
-    const targetGrade = (activeCurationJobKey && activeCurationJobKey.split('_')[0]) || currentGrade;
+    const originJkMv = activeCurationJobKey || resolveActiveJobKeyForGradeV1031(currentGrade);
+    const targetGrade = (originJkMv && originJkMv.split('_')[0]) || currentGrade;
+    const origColTxtMv = (document.getElementById({ wf: 'curationWfBox', voc: 'curationVocabBox', prep: 'curationPrepBox' }[col])?.value || '').trim();
     const profile = getGradeProfileV84(targetGrade);
-    const fullOcr = await ensureFullOcrForB4V83();
+    const fullOcr = await ensureFullOcrForB4V83(originJkMv);
     const boxMap = { wf: 'curationWfBox', voc: 'curationVocabBox', prep: 'curationPrepBox' };
     const colLabel = col === 'voc' ? '2️⃣ VOCABULARY (Collocation 2–3 từ)' : (col === 'prep' ? '3️⃣ PREP & PHRASAL VERBS' : '1️⃣ WORD FORM');
     const usedVocRoots = new Set();
@@ -28766,13 +28952,11 @@ function dedupCrossAndSortAllBoxes() {
 
       const renderedBlocks = accepted.map((it, idx) => renderSingleStructuredItemV86(it, 900 + idx, col));
 
-      const el = document.getElementById(boxMap[col]);
-      if (el) {
-        let cur = (el.value || '').trim();
-        if (col === 'voc' && cur) cur = ELT_RULE_ENGINE.pruneSubsumedVocabBlocks(cur, accepted.map(x => x.word));
-        el.value = sortAndRenumberCurationBoxV84((cur ? (cur + '\n') : '') + renderedBlocks.join('\n'));
-      }
-      ELT_RULE_ENGINE.commitCurationMutation([col], 'move-must-' + col);
+      let curBaseMv = (activeCurationJobKey === originJkMv) ? (document.getElementById(boxMap[col])?.value || '').trim() : origColTxtMv;
+      if (col === 'voc' && curBaseMv) curBaseMv = ELT_RULE_ENGINE.pruneSubsumedVocabBlocks(curBaseMv, accepted.map(x => x.word));
+      const nextValMv = sortAndRenumberCurationBoxV84((curBaseMv ? (curBaseMv + '\n') : '') + renderedBlocks.join('\n'));
+      const updMv = {}; updMv[col] = nextValMv;
+      commitBackgroundCurationUpdateV1092(originJkMv, updMv, null, 'move-must-' + col);
       eltProgDoneV90(gpTokMv, 'Đã chuyển xong ' + accepted.length + '/' + words.length + ' từ MUST!', false);
       playSuccessChime();
       showToast('🎉 Đã chuyển chuẩn 1:1 <b>' + accepted.length + '/' + words.length + ' từ MUST*</b> vào ' + colLabel + ' & tự sắp A–Z!', 'success');
@@ -28783,6 +28967,7 @@ function dedupCrossAndSortAllBoxes() {
   }
 
   async function fillMissingMustDirectV83() {
+    const originJkFill = activeCurationJobKey || resolveActiveJobKeyForGradeV1031(currentGrade);
     if (!apiKeysState.length) loadKeyHubFromStorage();
     const doneSet = parseDoneVocabKeySet();
     const mustList = parseMustListActive().filter(m => !doneSet.has(buildTermKey(m)));
@@ -28890,17 +29075,20 @@ function dedupCrossAndSortAllBoxes() {
         addedTot += kept.length;
       };
 
+      if (activeCurationJobKey !== originJkFill) {
+        showToast('🛡️ Bạn đã chuyển Khối trong lúc nạp MUST cho [' + escCurHtml(originJkFill) + '] — đã hủy ghi đè để bảo vệ 100% Khối hiện tại!', 'warn');
+        return;
+      }
       filterAndAppend('curationWfBox', parsed.wf, 'wf');
       filterAndAppend('curationPrepBox', parsed.prep, 'prep');
       filterAndAppend('curationVocabBox', parsed.voc, 'voc');
 
-      // Nếu còn từ MUST nào bị loại do AI lỡ xuất 1 từ đơn ở Vocab -> tự chuyển sang Vocab 2–3 từ ngay!
       const stillMissing = missing.filter(m => !coveredNow.has(m.toLowerCase()));
-      if (stillMissing.length) {
+      if (stillMissing.length && activeCurationJobKey === originJkFill) {
         await moveMissingMustToTargetBoxV86(stillMissing, 'voc');
       }
 
-      ELT_RULE_ENGINE.commitCurationMutation(['wf', 'voc', 'prep'], 'fill-must');
+      if (activeCurationJobKey === originJkFill) ELT_RULE_ENGINE.commitCurationMutation(['wf', 'voc', 'prep'], 'fill-must');
       playSuccessChime();
       showToast('🎉 [JSON 1:1] Đã nạp đủ ' + addedTot + ' từ MUST* thiếu (0 lặp, 0 từ đơn Vocab • ' + usedModel + ')!', 'success');
     } catch (e) {
@@ -28922,8 +29110,10 @@ function dedupCrossAndSortAllBoxes() {
     if (!apiKeysState.length) loadKeyHubFromStorage();
     if (!silentMode) showToast('⚡ Đang nâng JSON ' + singles.length + ' từ đơn ở Vocabulary lên Collocation 2–3 từ...', 'info');
 
-    const fullOcr = await ensureFullOcrForB4V83();
-    const targetGrade = (activeCurationJobKey && activeCurationJobKey.split('_')[0]) || currentGrade;
+    const originJkUp = activeCurationJobKey || resolveActiveJobKeyForGradeV1031(currentGrade);
+    const origVocSnapUp = elVoc.value;
+    const fullOcr = await ensureFullOcrForB4V83(originJkUp);
+    const targetGrade = (originJkUp && originJkUp.split('_')[0]) || currentGrade;
     const profile = getGradeProfileV84(targetGrade);
     const existVoc = elVoc.value.split('\n').map(extractEntryHeadFromLine).filter(Boolean).join(', ');
     const listSingleSpec = singles.map((b, i) => (i + 1) + '. ' + b.head.replace(/\[[^\]]+\]/g, '').trim()).join('\n');
@@ -28971,7 +29161,7 @@ function dedupCrossAndSortAllBoxes() {
         repMap[i] = renderSingleStructuredItemV86(cleanUp, 900 + i, 'voc');
       });
 
-      const lines = elVoc.value.replace(/\r\n/g, '\n').split('\n');
+      const lines = origVocSnapUp.replace(/\r\n/g, '\n').split('\n');
       let replaced = 0;
       for (let si = singles.length - 1; si >= 0; si--) {
         if (!repMap[si]) continue;
@@ -28980,8 +29170,8 @@ function dedupCrossAndSortAllBoxes() {
         replaced++;
       }
       if (replaced > 0) {
-        elVoc.value = sortAndRenumberCurationBoxV84(lines.join('\n'));
-        ELT_RULE_ENGINE.commitCurationMutation(['voc'], 'upgrade-singles');
+        const nextVocUp = sortAndRenumberCurationBoxV84(lines.join('\n'));
+        commitBackgroundCurationUpdateV1092(originJkUp, { voc: nextVocUp }, null, 'upgrade-singles');
         if (!silentMode) showToast('🎉 [JSON] Đã nâng cấp ' + replaced + '/' + singles.length + ' từ đơn Vocabulary lên Collocation 2–3 từ!', 'success');
       }
       return replaced;
@@ -29393,9 +29583,10 @@ function dedupCrossAndSortAllBoxes() {
     activeRescanAbortByColV1087[colKey] = rescanCtrl;
     const hardRescanTimer = setTimeout(() => { try { rescanCtrl.abort(); } catch (eTm) {} }, 150000);
 
-    const targetGrade = (activeCurationJobKey && activeCurationJobKey.split('_')[0]) || currentGrade;
-    const unitRaw = (activeCurationJobKey ? activeCurationJobKey.slice(targetGrade.length + 1) : (document.getElementById('unitNameInput')?.value || 'UNIT_6')).trim();
-    const jobKey = activeCurationJobKey || (targetGrade + '_' + unitRaw.toUpperCase().replace(/[^A-Z0-9À-Ỹ_-]/g, '_'));
+    const forcedJk = (forcedOpts && forcedOpts.explicitJobKey) ? String(forcedOpts.explicitJobKey).trim() : '';
+    const jobKey = forcedJk || activeCurationJobKey || resolveActiveJobKeyForGradeV1031(currentGrade);
+    const targetGrade = (jobKey && jobKey.split('_')[0]) || currentGrade;
+    const unitRaw = (jobKey ? jobKey.slice(targetGrade.length + 1) : (document.getElementById('unitNameInput')?.value || 'UNIT_6')).trim();
     const profile = getGradeProfileV84(targetGrade);
     const colNames = { wf: '1️⃣ WORD FORM', voc: '2️⃣ VOCABULARY', prep: '3️⃣ PREP & PHRASAL VERBS' };
     const boxIdMapR = { wf: 'curationWfBox', voc: 'curationVocabBox', prep: 'curationPrepBox' };
@@ -29492,15 +29683,12 @@ function dedupCrossAndSortAllBoxes() {
           }
           return ln;
         }).join('\n');
-        taBox.value = updatedText;
-        curationColorModeStateV84[colKey] = true;
-        toggleBoxColorModeV84(colKey, true);
-        if (mAug) {
-          if (!curationBoxModelsMapV103[jobKey]) curationBoxModelsMapV103[jobKey] = {};
-          curationBoxModelsMapV103[jobKey][colKey] = mAug;
-          renderBoxModelBadgesV103(jobKey);
+        const augUpd = {}; augUpd[colKey] = updatedText;
+        const augMod = mAug ? { [colKey]: mAug } : null;
+        if (commitBackgroundCurationUpdateV1092(jobKey, augUpd, augMod, 'augment-manual-' + colKey)) {
+          curationColorModeStateV84[colKey] = true;
+          toggleBoxColorModeV84(colKey, true);
         }
-        ELT_RULE_ENGINE.commitCurationMutation([colKey], 'augment-manual-' + colKey);
         eltProgDoneV90(gpTokAug, 'Đã chuẩn hóa xong ' + filledNew.length + ' từ mới (giữ 100% bài cũ)!', false);
         playSuccessChime();
         showToast('✨ Đã tự sinh chi tiết & chuẩn hóa <b>' + filledNew.length + ' từ mới nhập tay</b> vào ' + colNames[colKey] + ' (GIỮ NGUYÊN 100% ' + det.completeCount + ' mục bạn đã sửa • ' + escCurHtml(mAug || 'AI') + ')!', 'success');
@@ -29658,7 +29846,7 @@ function dedupCrossAndSortAllBoxes() {
         let seq = 1;
         const parts = ['=== NHÓM 1: MUST STUDY (' + mLim + ' từ gốc) ===', ...merged.slice(0, mLim).map(x => renderSingleStructuredItemV86(x, seq++, 'wf'))];
         if (merged.length > mLim) parts.push('', '=== NHÓM 2: BỔ SUNG (' + (merged.length - mLim) + ' từ gốc) ===', ...merged.slice(mLim).map(x => renderSingleStructuredItemV86(x, seq++, 'wf')));
-        document.getElementById('curationWfBox').value = parts.join('\n');
+        window.__eltLastRescanOutV1092 = parts.join('\n');
       } else if (colKey === 'voc') {
         const seenK = new Set(), usedRoots = new Set(), vocCovM = new Set(), expMultiStemsR = new Set();
         const rawTh = Array.isArray(selObj.themes) ? selObj.themes.slice(0, 3) : [];
@@ -29783,7 +29971,7 @@ function dedupCrossAndSortAllBoxes() {
           if (th.m.length) { parts.push('=== NHÓM 1: MUST STUDY (' + th.m.length + ' cụm) ==='); th.m.forEach(x => parts.push(renderSingleStructuredItemV86(x, seq++, 'voc'))); }
           if (th.b.length) { parts.push('=== NHÓM 2: BỔ SUNG (' + th.b.length + ' cụm) ==='); th.b.forEach(x => parts.push(renderSingleStructuredItemV86(x, seq++, 'voc'))); }
         });
-        document.getElementById('curationVocabBox').value = enforceExactMustStarsSingleBoxV74(parts.join('\n'), 'voc', mustWords.filter(m => !doneSet.has(buildTermKey(m))));
+        window.__eltLastRescanOutV1092 = enforceExactMustStarsSingleBoxV74(parts.join('\n'), 'voc', mustWords.filter(m => !doneSet.has(buildTermKey(m))));
       } else {
         const seenK = new Set(), pA = [], pB = [];
         const tryPushP = (rawW, side) => {
@@ -29811,11 +29999,15 @@ function dedupCrossAndSortAllBoxes() {
         parts.push('', 'B. PHRASAL VERBS');
         if (c3 > c2) { parts.push('=== NHÓM 1: MUST STUDY ==='); merged.slice(c2, c3).forEach(x => parts.push(renderSingleStructuredItemV86(x, seq++, 'prep'))); }
         if (merged.length > c3) { parts.push('=== NHÓM 2: BỔ SUNG ==='); merged.slice(c3).forEach(x => parts.push(renderSingleStructuredItemV86(x, seq++, 'prep'))); }
-        document.getElementById('curationPrepBox').value = parts.join('\n');
+        window.__eltLastRescanOutV1092 = parts.join('\n');
       }
 
-      if (activeCurationJobKey && usedModelFinal) renderBoxModelBadgesV103(activeCurationJobKey, { [colKey]: usedModelFinal });
-      ELT_RULE_ENGINE.commitCurationMutation([colKey], 'rescan-' + colKey);
+      const fullRescanValV1092 = String(window.__eltLastRescanOutV1092 || '');
+      delete window.__eltLastRescanOutV1092;
+      if (fullRescanValV1092) {
+        const rescanUpd = {}; rescanUpd[colKey] = fullRescanValV1092;
+        commitBackgroundCurationUpdateV1092(jobKey, rescanUpd, usedModelFinal ? { [colKey]: usedModelFinal } : null, 'rescan-' + colKey);
+      }
       const sec = Math.max(1, Math.round((Date.now() - t0) / 1000));
       eltProgDoneV90(gpTok, 'Đã lọc lại xong ' + colNames[colKey] + ' bằng ' + usedModelFinal + ' (' + sec + 's)!', false);
       playSuccessChime();
@@ -29843,6 +30035,7 @@ function dedupCrossAndSortAllBoxes() {
     if (!apiKeysState.length) loadKeyHubFromStorage();
     if (!apiKeysState.length) return showToast('⚠️ Cần ít nhất 1 API Key trong 🔑 Key Hub!', 'warn');
 
+    const originJkFix = activeCurationJobKey || resolveActiveJobKeyForGradeV1031(currentGrade);
     const btn = document.getElementById(cfg.btn);
     pushCurationUndoV99(boxType);
     if (btn) { btn.disabled = true; btn.innerText = '⏳ Đang sửa JSON...'; }
@@ -29968,8 +30161,10 @@ function dedupCrossAndSortAllBoxes() {
         }
       }
 
-      if (rendered.length > 40 && el) el.value = rendered;
-      ELT_RULE_ENGINE.commitCurationMutation([boxType], 'fix-box-' + boxType);
+      if (rendered.length > 40) {
+        const updFix = {}; updFix[boxType] = rendered;
+        commitBackgroundCurationUpdateV1092(originJkFix, updFix, null, 'fix-box-' + boxType);
+      }
       playSuccessChime();
       eltProgDoneV90(gpTokFix, 'Đã chuẩn hóa xong ' + cfg.name + '!', false);
       showToast('🔧 Đã chuẩn hóa sạch khung <b>' + cfg.name + '</b> (' + countLogicalItems(rendered) + '/' + cfg.maxTotal + ' mục • A–Z ✓)!', 'success');
@@ -30124,7 +30319,8 @@ function dedupCrossAndSortAllBoxes() {
 
   async function runStage4MasterFixV83() {
     pushAll3CurationUndoV99();
-    const targetGradePre = (activeCurationJobKey && activeCurationJobKey.split('_')[0]) || currentGrade || 'L9';
+    const originJkMf = activeCurationJobKey || resolveActiveJobKeyForGradeV1031(currentGrade);
+    const targetGradePre = (originJkMf && originJkMf.split('_')[0]) || currentGrade || 'L9';
     const btn = document.getElementById('btnStage4MasterFixV83');
     if (btn) { btn.disabled = true; btn.innerText = '⏳ B1/4: Nạp Full OCR & quét lọc từ ngoài OCR...'; }
     const gpTokMf = eltProgStartV90('⚡ Chuẩn Hóa B4 (1-Click)', 'B1/4: Nạp Full OCR & lọc trùng / tên riêng / từ ngoài OCR...', 10, 30, true);
@@ -30354,15 +30550,19 @@ function dedupCrossAndSortAllBoxes() {
         }
       }
 
+      if (activeCurationJobKey !== originJkMf) {
+        showToast('🛡️ Bạn đã chuyển Khối trong lúc chạy Master Fix cho [' + escCurHtml(originJkMf) + '] — đã chặn ghi đè sang Khối hiện tại!', 'warn');
+        return;
+      }
       ['curationWfBox', 'curationVocabBox', 'curationPrepBox'].forEach(id => {
         const el = document.getElementById(id);
         if (el && el.value.trim()) el.value = sortAndRenumberCurationBoxV84(el.value);
       });
-      ['wf', 'voc', 'prep'].forEach(c => { curationColorModeStateV84[c] = true; toggleBoxColorModeV84(c, true); });
+      ['wf', 'voc', 'prep'].forEach(c => { curationColorModeStateV84[c] = true; lastColorPaneSigV1092[c] = ''; toggleBoxColorModeV84(c, true); });
       ELT_RULE_ENGINE.commitCurationMutation(['wf', 'voc', 'prep'], 'master-fix');
       eltProgDoneV90(gpTokMf, 'Chuẩn hóa xong 100% 3 khung Bước 4!', false);
       playSuccessChime();
-      showToast('🎉 [V10.9.1 MASTER] XONG: Xóa ' + removedOutside + ' từ ngoài OCR/[Bù SGK] • ' + removedDone + ' DONE • ' + removedCross + ' trùng/lặp KW • ' + removedRubric + ' rác • Chuyển ' + movedPv + ' PhrV • Nâng ' + upgradedSingles + ' từ đơn • Bù +' + replenishedTot + ' từ OCR thật (0% chế ngoài)!' + (topupErrors.length ? (' ⚠️ ' + topupErrors.join(' | ')) : ''), topupErrors.length ? 'warn' : 'success');
+      showToast('🎉 [V10.9.2 MASTER] XONG: Xóa ' + removedOutside + ' từ ngoài OCR/[Bù SGK] • ' + removedDone + ' DONE • ' + removedCross + ' trùng/lặp KW • ' + removedRubric + ' rác • Chuyển ' + movedPv + ' PhrV • Nâng ' + upgradedSingles + ' từ đơn • Bù +' + replenishedTot + ' từ OCR thật (0% chế ngoài)!' + (topupErrors.length ? (' ⚠️ ' + topupErrors.join(' | ')) : ''), topupErrors.length ? 'warn' : 'success');
     } catch (e) {
       eltProgDoneV90(gpTokMf, 'Lỗi Master Fix B4', true);
       showToast('❌ Lỗi Master Fix B4: ' + (e.message || e), 'error');

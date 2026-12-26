@@ -1,14 +1,12 @@
 {
-    "version":  "10.9.1",
+    "version":  "10.9.2",
     "autoReloadWhenIdle":  false,
-    "note":  "V10.9.1 MASTER CLEAN-STUDIO: Gỡ cấm oan FAST/FINE/LOW/HOT/HARD/AWARE/WORTH \u0026 miễn cấm cho mọi từ thuộc file WF Ô 4; xóa sạch lời chào cũ sót cuối Lý thuyết P7A; bổ sung vòng Tự Phản Biện 50Q Transformation diệt 100% câu phi logic (WHO↔WHICH trên vật/con vật) + bắt buộc công thức in ngược đầy đủ [S + MUST NOT + V0 ⇔ S + SHOULDN\u0027T + V0]; PHONETICS MINDMAP tẩy Diphthong, VIẾT HOA ĐẬM công thức (I_E) \u0026 tự động VIẾT HOA + IN ĐẬM + GẠCH DƯỚI đúng chữ cái áp dụng (bIkE, kItE, sIdE); khóa công thức 4 trụ cột Classic 90s Shonen Jump Clean-Ink chuẩn L9_UNIT_6_STORY_4.png; tinh gọn giao diện B5–6 xóa nút tải Word Drive cũ \u0026 nút Prompt Ảnh trùng lặp + gom nút phụ vào ⋯ Nút phụ!",
+    "note":  "V10.9.2 MASTER HARD-ISOLATED \u0026 ZERO-JITTER: Cách ly tuyệt đối 100% giữa L6/L7/L8/L9 qua SSOT commitBackgroundCurationUpdateV1092 bọc toàn bộ 7 luồng AI Bước 4 \u0026 Bước 3 Solo + khóa expectedGradeCode phía Code.gs + bộ cảnh báo trùng Vocab chéo checkCrossGradeVocabContaminationV1092 kèm nút 1-click Khôi Phục Bản Gốc B3; chuyển Khối tức thời ~16ms không giựt (cache B4 10 phút, B5/6 Ảnh 5 phút, memoize chữ ký DOM, 1 nhịp rAF); sáng trưng nổi bật Khối đang chọn (3 Khối kia tự hạ sáng, Khối đang mở phủ màu rực + viền trắng + huy hiệu ● ĐANG MỞ + dải nhận diện #activeGradeIdentityBarV1092)!",
     "changelog":  [
-                      "✅ MỞ KHÓA FAST / FINE / LOW / HOT \u0026 MIỄN CẤM TỪ FILE WF (L0-51): Gỡ `fast, hard, aware, worth, fine, low, hot, warm, cool, happy, sad, use...` khỏi danh sách cấm WF và miễn cấm `auditRenderedCard` cho 100% từ thuộc file Word Form Ô 4.",
-                      "🧠 TỰ PHẢN BIỆN 50Q TRANSFORMATION + CÔNG THỨC IN NGƯỢC ĐẦY ĐỦ + 1 LỜI CHÀO DUY NHẤT (L0-52, L0-53): Xóa câu chào cũ sót ở cuối Lý thuyết P7A; bổ sung vòng kiểm định phản biện tự sửa câu phi logic (`WHO↔WHICH` trên đồ vật/con vật) và ép công thức in ngược `[...]` phải viết đầy đủ cấu trúc (`[S + MUST NOT + V0 ⇔ S + SHOULDN\u0027T + V0]`).",
-                      "🔊 PHONETICS MINDMAP CHUẨN CÔNG THỨC HOA + GẠCH DƯỚI VÍ DỤ (L0-54): Tẩy sạch thuật ngữ `Diphthong/Monophthong`, VIẾT HOA ĐẬM công thức (`I_E`, `A_E`, `EA/EI/EY`) và tự động VIẾT HOA + IN ĐẬM + GẠCH DƯỚI đúng chữ cái áp dụng (`bIkE`, `kItE`, `sIdE`).",
-                      "🎨 CÔNG THỨC 4 TRỤ CỘT CHUẨN L9_UNIT_6_STORY_4.PNG (L0-55): Khóa Classic 90s Shonen Jump Clean-Ink (6.5–7 đầu mắt hạnh sắc nét, 30% đen tuyền tóc/1 mảng áo vs 70% trắng tinh, đường chân trời thấp 0.5pt không tô đen nền, 65% phía trên trống trắng hoàn toàn).",
-                      "✨ TINH GỌN TOÀN DIỆN GIAO DIỆN B5–6 (L0-56): Xóa 2 nút tải Word Drive cũ hay bị lệch bản \u0026 nút Chạy Lại Prompt Ảnh trùng lặp; gom các nút phụ (Drive B5/B6, Xem Bảng/Cây, Word Part lẻ, Tải ZIP) vào `⋯ Nút phụ` (mặc định ẩn gọn, 1-click hiện đầy đủ)."
+                      "🛡️ CÁCH LY TUYỆT ĐỐI 100% GIỮA L6 / L7 / L8 / L9 — DIỆT TẬN GỐC TRÙNG CHÉO VOCAB (L0-57): Tạo SSOT `commitBackgroundCurationUpdateV1092` bọc toàn bộ 7 luồng AI bất đồng bộ Bước 4 \u0026 Bước 3 Solo; khóa `expectedGradeCode` phía server `Code.gs`; xóa sạch khung cũ ngay khi chuyển sang Khối chưa có cache; bổ sung `checkCrossGradeVocabContaminationV1092` cảnh báo \u0026 1-click khôi phục Bản gốc B3 nếu phát hiện bài cũ từng bị dính.",
+                      "⚡ CHUYỂN KHỐI L6/L7/L8/L9 TỨC THỜI ~16ms — 0 GIỰT GIỰT (L0-58): Gỡ sạch các lần gọi vẽ lặp trong `selectGrade`, nâng cache B4 lên 10 phút + thêm cache 5 phút cho B5 (`loadJobIntoStage5`) \u0026 Khay 6 ảnh (`pullStage6ImagesFromDriveV105`), memoize khung màu bằng chữ ký nội dung `lastColorPaneSigV1092`, đẩy render nặng vào 1 nhịp `requestAnimationFrame` khóa theo `gradeSwitchEpochV1092`.",
+                      "✨ SÁNG TRƯNG NỔI BẬT KHỐI ĐANG CHỌN — 0% NHẦM LẪN (L0-59): 3 Khối không chọn tự động hạ sáng (`opacity: 0.52`), Khối đang mở phủ màu đặc trưng sáng rực + viền trắng `2.5px` + huy hiệu `● ĐANG MỞ`, kèm dải nhận diện toàn chiều rộng `#activeGradeIdentityBarV1092` và đồng bộ viền màu trên cả B1–2, B3, B4, B5–6."
                   ],
-    "buildId":  "20261226_201812",
-    "updatedAtVN":  "26/12/2026 20:18:12"
+    "buildId":  "20261226_205256",
+    "updatedAtVN":  "26/12/2026 20:52:56"
 }

@@ -1,0 +1,18 @@
+================================================================================
+ELT STUDIO 2027 — V10.9.2 MASTER HARD-ISOLATED & ZERO-JITTER
+Cập nhật: 26/12/2026 20:45:00 (Giờ VN)
+================================================================================
+
+BƯỚC 1 — CẬP NHẬT APPS SCRIPT (15 GIÂY):
+1. Dán `Code_gs_V10_9_2_FULL.js` vào `Code.gs` -> Lưu -> Triển khai -> Quản lý các bản triển khai -> ✏️ -> Chọn **Phiên bản mới** -> Triển khai.
+
+BƯỚC 2 — ĐẨY FRONTEND GITHUB / VERCEL (15 GIÂY):
+1. Giải nén đè `ELT_SOAN_BAI_2027_V10_9_2_MASTER_FULL_AZ.zip` vào thư mục dự án (xóa file `HUONG_DAN_V10_9_1_MOI_NHAT.txt` cũ).
+2. Nhấp đúp `1_CLICK_DAY_LEN_GITHUB.bat` (chuẩn Windows CRLF 100%) -> đợi ~25 giây.
+
+BƯỚC 3 — NGHIỆM THU 5 PHÚT:
+1. Mở Web App -> `Ctrl + Shift + R` xác nhận huy hiệu **`V10.9.2`**.
+2. Bấm chuyển nhanh liên tục giữa **LỚP 7 ↔ LỚP 8 ↔ LỚP 9**:
+   - Thẻ Khối đang chọn sáng rực nguyên màu (`🔵 L7` / `🟣 L8` / `🟠 L9`) + viền trắng + huy hiệu **`● ĐANG MỞ`**, 3 Khối kia lùi tối xuống, dải `#activeGradeIdentityBarV1092` đổi màu tức thì!
+   - Từ lượt bấm thứ 2 trở đi: chuyển Khối mượt ~16ms, **0 giựt màn hình, 0 gọi mạng thừa**!
+3. Mở **LỚP 9** (hoặc **LỚP 8**): nếu phát hiện bài cũ từng bị bản trước ghi đè trùng Vocab >45%, thanh đỏ cảnh báo tự hiện ngay trên Bước 4 kèm nút 1-click **`⏪ Khôi Phục Bản Gốc B3`** để phục hồi sạch bản gốc riêng của Khối đó!

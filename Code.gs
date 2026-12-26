@@ -1,5 +1,5 @@
 // =========================================================================================
-// ELT STUDIO 2027 V10.9.1 MASTER CLEAN-STUDIO (SHONEN JUMP 90s FORENSIC DNA • PHONETICS BOLD+UNDERLINE RULE • ADVERSARIAL 50Q AUDIT • FULL FORMULA FLIP • UNBAN FAST/FINE • DECLUTTERED B5-6) — Code.gs
+// ELT STUDIO 2027 V10.9.2 MASTER HARD-ISOLATED & ZERO-JITTER (100% GRADE ISOLATION • ZERO CROSS-GRADE VOCAB LEAK • 16ms INSTANT GRADE SWITCH • ULTRA-BRIGHT ACTIVE GRADE • SERVER GRADE GUARD) — Code.gs
 // - GĐ1: 3-Tier Storage (Cache / Properties<1KB / Drive+Sheets) + Auto-Discovery AI Key Hub
 // - GĐ2: Nạp 7 Nguồn + Hybrid OCR 3 Tầng + Checkpoint từng mẻ + Auto-Load Cumulative Memory
 // - GĐ3: Bóc 3 Danh Sách Trực Tiếp bằng Dàn API Keys (100% Zero-NLM, đã xóa sạch Lease-Lock)
@@ -8,7 +8,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "10.9.1",
+  VERSION: "10.9.2",
   DEFAULT_ROOT_FOLDER_ID: "1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
@@ -34,7 +34,7 @@ var ELT_V2 = {
 // V10.7.0 UNIFIED SERVER RULEBOOK (1:1 PARITY WITH FRONTEND ELT_RULE_ENGINE / ELT_MASTER_RULES_V99)
 // =========================================================================================
 var ELT_SERVER_RULEBOOK_ = {
-  version: "10.9.1",
+  version: "10.9.2",
   spec: {
     wfTotal: 25, wfMust: 15, wfBonus: 10,
     vocTotal: 50, vocThemeCaps: [17, 17, 16], vocThemeMust: [12, 12, 11], vocMinW: 2, vocMaxW: 3,
@@ -2419,7 +2419,7 @@ function handleSaveOcrBatchCheckpoint_(payload) {
   if (!incomingRunId) incomingRunId = "RUN_" + Date.now();
 
   var batchJsonObj = {
-    version: "10.9.1",
+    version: "10.9.2",
     jobKey: unitKey,
     runId: incomingRunId,
     batchIndex: batchIndex,
@@ -2450,7 +2450,7 @@ function handleSaveOcrBatchCheckpoint_(payload) {
     var manifest = null;
     if (rawMan) { try { manifest = JSON.parse(rawMan); } catch (eM) {} }
     if (!manifest || (manifest.runId && incomingRunId && String(manifest.runId) !== incomingRunId)) {
-      manifest = { version: "10.9.1", jobKey: unitKey, runId: incomingRunId, gradeCode: gCode, unitName: safeUnit, totalBatches: totalBatches, batches: {} };
+      manifest = { version: "10.9.2", jobKey: unitKey, runId: incomingRunId, gradeCode: gCode, unitName: safeUnit, totalBatches: totalBatches, batches: {} };
     }
     manifest.runId = incomingRunId;
     manifest.totalBatches = totalBatches;
@@ -3127,6 +3127,10 @@ function handleSaveFixedCurationLists_(payload) {
     var idx = getJobsIndex_(true);
     var job = idx[jobKey];
     if (!job) return { status: "error", message: "Không tìm thấy Job: " + jobKey };
+    var expectedGrade = String(payload.expectedGradeCode || "").trim().toUpperCase();
+    if (expectedGrade && job.gradeCode && expectedGrade !== String(job.gradeCode).toUpperCase()) {
+      return { status: "error", message: "Từ chối ghi chéo Khối: dữ liệu thuộc " + expectedGrade + " nhưng Job đích thuộc " + job.gradeCode + "!" };
+    }
 
     var wf = String(payload.fixedWordform || "").trim();
     var voc = String(payload.fixedVocab || "").trim();

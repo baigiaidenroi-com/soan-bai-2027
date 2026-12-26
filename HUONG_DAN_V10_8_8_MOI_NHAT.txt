@@ -1,0 +1,20 @@
+================================================================================
+ELT STUDIO 2027 — V10.8.8 MASTER ULTRA-FAST & CLEAN-LINE
+Cập nhật: 26/12/2026 17:05:00 (Giờ VN)
+================================================================================
+
+BƯỚC 1 — CẬP NHẬT APPS SCRIPT (15 GIÂY):
+1. Dán `Code_gs_V10_8_8_FULL.js` vào `Code.gs` -> Lưu -> Triển khai -> Quản lý các bản triển khai -> ✏️ -> Chọn **Phiên bản mới** -> Triển khai.
+
+BƯỚC 2 — ĐẨY FRONTEND GITHUB / VERCEL (15 GIÂY):
+1. Giải nén đè `ELT_SOAN_BAI_2027_V10_8_8_MASTER_FULL_AZ.zip` vào thư mục dự án (xóa file `HUONG_DAN_V10_8_7_MOI_NHAT.txt` cũ).
+2. Nhấp đúp `1_CLICK_DAY_LEN_GITHUB.bat` (chuẩn Windows CRLF 100%) -> đợi ~25 giây.
+
+BƯỚC 3 — NGHIỆM THU 5 PHÚT:
+1. Mở Web App -> `Ctrl + Shift + R` xác nhận huy hiệu **`V10.8.8`**.
+2. Vào `L7_UNIT_7` (có sẵn 5 từ `29. park`..`33. warn`) -> bấm `🤖 Chạy Lại AI` -> xác nhận popup báo đúng **5 từ mới nhập tay** (KHÔNG còn 33 từ!) -> bấm chạy: xong trong ~6–8 giây, sinh đủ Phát sinh/IPA/Ví dụ và giữ 100% 28 mục cũ!
+3. Vào `L8_UNIT_7` -> thả `L8 WORDFORM.docx` vào Ô 4 -> bấm `⚡ OCR & Cập nhật WF`:
+   - Ô 4 hiện link **`📂 Mở file Drive`** trực tiếp tới `04_WORDFORM_SOURCE.txt` (trong Drive `B2_OCR`, nằm dưới nhóm `01_OCR_...`).
+   - Thanh **`📘 ĐỐI CHIẾU 100% TỪ KHÓA TRONG FILE WORDFORM Ô 4`** hiện đủ mọi từ (`annoy, choose, danger, diverse, drama, edit, environment, extinct, fortunate, globe, habitat, hot, instruct, interest, invite, low, pollute, produce, protect, toxic, value...`) giống hệt Bản đồ MUST, có nút `✨ Tự Sinh & Thêm Hết Vào WF` 1-click!
+4. Thử tick CHỈ `Word Form` ở Bước 3 -> bấm Chạy: xong nhanh trong ~15–25 giây (không còn chạy 10 phút!).
+5. Chạy lại riêng `P10C` (hoặc `P6`) -> tạo ảnh xác nhận nền trắng trống thoáng 80–85% + nhân vật nét đậm tương phản B&W giống hệt `L9_UNIT_6_STORY_2.png` và hết `I BE IMPRESSED`!

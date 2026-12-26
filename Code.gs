@@ -1,5 +1,5 @@
 // =========================================================================================
-// ELT STUDIO 2027 V10.9.2 MASTER HARD-ISOLATED & ZERO-JITTER (100% GRADE ISOLATION • ZERO CROSS-GRADE VOCAB LEAK • 16ms INSTANT GRADE SWITCH • ULTRA-BRIGHT ACTIVE GRADE • SERVER GRADE GUARD) — Code.gs
+// ELT STUDIO 2027 V10.9.3 MASTER VISUAL-ARCHITECTURE & DIVERSE-CAST (30/70 B&W + 0.5pt HORIZON • DIVERSE POLISHED MANGA CAST • CHUBBY KIND MR. TIEN NO-CENTER-PART • 1:1 WF/VOCAB/PREP/PHON LAYOUTS • VOCAB-ONLY 3-KW STORY COMIC) — Code.gs
 // - GĐ1: 3-Tier Storage (Cache / Properties<1KB / Drive+Sheets) + Auto-Discovery AI Key Hub
 // - GĐ2: Nạp 7 Nguồn + Hybrid OCR 3 Tầng + Checkpoint từng mẻ + Auto-Load Cumulative Memory
 // - GĐ3: Bóc 3 Danh Sách Trực Tiếp bằng Dàn API Keys (100% Zero-NLM, đã xóa sạch Lease-Lock)
@@ -8,7 +8,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "10.9.2",
+  VERSION: "10.9.3",
   DEFAULT_ROOT_FOLDER_ID: "1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
@@ -34,7 +34,7 @@ var ELT_V2 = {
 // V10.7.0 UNIFIED SERVER RULEBOOK (1:1 PARITY WITH FRONTEND ELT_RULE_ENGINE / ELT_MASTER_RULES_V99)
 // =========================================================================================
 var ELT_SERVER_RULEBOOK_ = {
-  version: "10.9.2",
+  version: "10.9.3",
   spec: {
     wfTotal: 25, wfMust: 15, wfBonus: 10,
     vocTotal: 50, vocThemeCaps: [17, 17, 16], vocThemeMust: [12, 12, 11], vocMinW: 2, vocMaxW: 3,
@@ -2419,7 +2419,7 @@ function handleSaveOcrBatchCheckpoint_(payload) {
   if (!incomingRunId) incomingRunId = "RUN_" + Date.now();
 
   var batchJsonObj = {
-    version: "10.9.2",
+    version: "10.9.3",
     jobKey: unitKey,
     runId: incomingRunId,
     batchIndex: batchIndex,
@@ -2450,7 +2450,7 @@ function handleSaveOcrBatchCheckpoint_(payload) {
     var manifest = null;
     if (rawMan) { try { manifest = JSON.parse(rawMan); } catch (eM) {} }
     if (!manifest || (manifest.runId && incomingRunId && String(manifest.runId) !== incomingRunId)) {
-      manifest = { version: "10.9.2", jobKey: unitKey, runId: incomingRunId, gradeCode: gCode, unitName: safeUnit, totalBatches: totalBatches, batches: {} };
+      manifest = { version: "10.9.3", jobKey: unitKey, runId: incomingRunId, gradeCode: gCode, unitName: safeUnit, totalBatches: totalBatches, batches: {} };
     }
     manifest.runId = incomingRunId;
     manifest.totalBatches = totalBatches;
@@ -4399,18 +4399,20 @@ var STAGE5_A4_IMAGE_MASTER_LOCK_ =
   "- EXACT CANVAS & ORIENTATION: Full ISO A4 Landscape page (297mm x 210mm, exact 1.414:1 horizontal aspect ratio — NEVER square, NEVER 4:3, NEVER portrait). Flat 2D straight-on upright frontal graphic (0-degree tilt; ZERO 3D desk/paper mockup, ZERO angled perspective, ZERO drop shadows).\n" +
   "- READING FLOW: Strictly LEFT-TO-RIGHT, TOP-TO-BOTTOM across the entire A4 sheet (Western educational reading order — NEVER right-to-left).\n" +
   "- 100% EDGE-TO-EDGE FULL-A4 UTILIZATION: Razor-thin 0-1mm outer margins, ZERO thick blank borders, ZERO wasted dead whitespace anywhere on the A4 sheet.\n" +
-  "- CLASSIC 90s WEEKLY SHONEN JUMP CLEAN-INK MANGA FORMULA (EXACT VISUAL DNA: RUROUNI KENSHIN / SLAM DUNK / DETECTIVE CONAN CLEAN B&W TANKOBON — ZERO CHILDISH CARTOONS & ZERO CLUTTERED BACKGROUNDS!):\n" +
-  "  * 1. MATURE HEROIC FACIAL & BODY ANATOMY (6.5-7 HEAD RATIO): Handsome/sharp older-teen & young-adult anime characters with narrow sharp almond eyes, crisp angled eyebrows, slender pointed jawlines, straight nose bridges, and athletic proportions. STRICTLY BANNED: big round cute baby eyes, chubby-cheek kids-book drawings, stubby 4-head textbook cartoons, chibis, or generic clipart!\n" +
-  "  * 2. EXACT 30% SOLID BLACK / 70% PURE WHITE FOREGROUND CONTRAST: Ink foreground characters with confident uniform-crisp 1.5-1.7pt outer black contours + 0.7pt clean interior lines. Place FLAT SOLID JET-BLACK (#000000) ONLY on (a) dynamic angular spiky/flowing hair with 2-3 sharp white triangular shine cuts and (b) ONE dark garment piece per character (black outer jacket/haori/vest/sash) contrasting starkly against PURE 100% UNSHADED WHITE SKIN and PURE WHITE INNER SHIRTS/ROBES (only 3-5 clean structural fold lines — STRICTLY ZERO crosshatching, ZERO stippling, ZERO gray shading!).\n" +
-  "  * 3. LOW-HORIZON 0.5pt UNSHADED BACKGROUND SEPARATION (65-70% BLANK PURE WHITE UPPER SPACE): Keep the TOP 65% of EVERY cell/panel 100% BLANK PURE WHITE (#FFFFFF) framing characters' heads and crisp oval speech bubbles. Place any minimal context cue (a distant temple eave, horizon line, or simple building outline) LOW in the bottom 25-35% using ONLY THIN 0.5pt PURE UNSHADED CONTOUR LINES with ZERO solid-black fills in the background — this thin-vs-thick contrast makes foreground characters pop forward in 3D clarity! STRICTLY BANNED: rain streaks, black smoke clouds, hatched skies, dense trees/coral/waves, ink splatters, speed-line grids, screentone, or gray washes!\n" +
+  "- POLISHED EDITORIAL JAPANESE MANGA INKWORK WITH DIVERSE MULTI-STYLE CAST (EXACT 30/70 B&W CONTRAST + LOW-HORIZON 0.5pt BACKGROUND — ZERO CLONE FACES & NEVER CHILDISH!):\n" +
+  "  * 1. RICH CHARACTER & STYLE DIVERSITY (ZERO REPETITIVE CLONE FACES!): Draw refined, detailed, mature modern Japanese editorial manga characters (blending elegant Shojo, Slice-of-Life, Shonen & Seinen manga craft — NEVER stubby 4-head kids-book cartoons, NEVER baby clipart, AND NEVER repeating one identical angular male face across cells!). Actively vary EVERY adjacent cell with distinct genders, ages, facial structures, hairstyles, outfits, poses & emotions: stylish female characters (long flowing hair, ponytails, bob cuts, braids, hair clips, expressive graceful eyes — students, young women, female doctors/engineers/singers/mothers/grandmothers), varied male characters (neat schoolboys, gentle scholars with glasses, athletes, chefs, workmen, calm monks, kind grandfathers), plus crisp iconic objects/landmarks where fitting!\n" +
+  "  * 2. EXACT 30% SOLID BLACK / 70% PURE WHITE FOREGROUND CONTRAST: Ink foreground figures with confident uniform-crisp 1.5-1.7pt outer black contours + 0.7pt clean interior detail. Place FLAT SOLID JET-BLACK (#000000) ONLY on (a) hair with 2-3 crisp white highlight streaks and (b) ONE dark garment accent (vest/jacket/sash/ribbon/skirt) contrasting starkly against PURE 100% UNSHADED WHITE SKIN and clean white shirts/outfits (only 3-5 clean fold lines — STRICTLY ZERO crosshatching, ZERO stippling, ZERO gray shading!).\n" +
+  "  * 3. LOW-HORIZON 0.5pt UNSHADED BACKGROUND SEPARATION (TOP 65% PURE BLANK WHITE #FFFFFF): Keep the UPPER 65% of EVERY cell/panel 100% BLANK PURE WHITE (#FFFFFF) for instant readability. Draw any minimal architectural/scenic context cue ONLY LOW in the bottom 25-35% using THIN 0.5pt UNSHADED CONTOUR LINES with ZERO solid-black fills in the background! STRICTLY BANNED: rain streaks, black smoke clouds, hatched skies, dense trees/coral/waves, ink splatters, screentone, or gray washes!\n" +
+  "  * 4. MR. TIEN CHARACTER LOCK (WHEN FEATURED): ALWAYS visibly CHUBBY/PLUMP friendly adult teacher with warm, kind-hearted, gentle beaming face ('phuc hau, than thien'), ROUND GLASSES, neat short swept-back or side-cropped solid-black hair (STRICTLY NEVER middle-parted curtain hair / 're toc 2 mai'!), wearing a neat collared button-up shirt (or occasionally a clean casual T-shirt), holding a scroll/chalkboard/megaphone stamped `BAIGIAIDENROI.COM`.\n" +
+  "  * 5. SPEECH BUBBLES ONLY IN STORY COMIC: Non-story infographics (Word Form, Vocab, Prep, Phonetics, Grammar) MUST NEVER use dialogue speech bubbles — use ONLY clean rounded label capsules/pills & tree branches matching their exact blueprint layouts!\n" +
   "- COLOSSAL GIANT TYPOGRAPHY & 100% VERBATIM COMPLETENESS LOCK (PRIORITY #1): Scale EVERY keyword, derivative, preposition, heading, formula, and bubble text to the ABSOLUTE LARGEST LEGIBLE SIZE (extra-bold condensed comic sans-serif with crisp pure-white halo so artwork never touches letters). NEVER omit a single derivative or preposition from [6. INPUT DATA]!\n";
 
 function buildPart6SubPrompt_(subType, ctx, inv) {
   var unitLabel = formatCleanUnitTitle_(ctx.unitName);
   var outputDiscipline =
-    "OUTPUT DISCIPLINE (CRISP AIRY MANGA BURST INFOGRAPHIC ARCHITECT — MANDATORY): Emit ONE complete, hyper-detailed, copy-paste-ready English image-generation prompt using the EXACT 7 numbered bracket headers (`[1. FORMAT & MEDIUM]` through `[7. FINAL RENDERING & TYPOGRAPHY QA CHECKLIST]`).\n" +
-    "- Preserve EVERY specification below: FULL ISO A4 LANDSCAPE (297x210mm, 1.414:1), 0-degree flat 2D left-to-right, 0-1mm outer margins (0 dead space), STRICT 1-BIT PURE #000000/#FFFFFF ZERO-GRAY AIRY LIGHT LINEWORK (0.4-0.85pt G-pen/Maru-pen, bright clean white background — NOT dark/heavy!), DEDICATED SLIM TOP TITLE BAR (4.5% height across the very top edge: `" + unitLabel + ": ... — BAIGIAIDENROI.COM`) completely SEPARATED ABOVE all section ribbons (ZERO overlap with ANY topic text!), slanted black ribbon theme banners with bold white ALL-CAPS headers, and COLOSSAL 1.8x-2.2x GIANT EXTRA-BOLD ALL-CAPS keywords inside clean white rounded bubbles.\n" +
-    "- **HYPER-DETAILED PER-ITEM VISUAL CHOREOGRAPHY (NO LAZY 1-LINE CUES!):** In `[6. INPUT DATA]`, include **100% OF ALL APPROVED ENGLISH ITEMS** (ZERO omitting, ZERO merging, ZERO duplicating, ZERO inventing, ZERO item numbers like `1.`, `2.`, ZERO IPA, ZERO Vietnamese, ZERO POS tags, ZERO grade codes L6-L9). For EVERY item write: exact spelling/casing (+ `*` if MUST), concrete cheerful expressive school-life manga character pose/emotion & recognizable everyday props matching the `{internal concept only}` meaning (NEVER print Vietnamese; NEVER use color-trigger words like neon/hologram/glow/gold!).\n" +
+    "OUTPUT DISCIPLINE (MASTER EDITORIAL MANGA INFOGRAPHIC ARCHITECT — EXACT 1:1 BLUEPRINT LOCK): Emit ONE complete, hyper-detailed, copy-paste-ready English image-generation prompt using the EXACT 7 numbered bracket headers (`[1. FORMAT & MEDIUM]` through `[7. FINAL RENDERING & TYPOGRAPHY QA CHECKLIST]`).\n" +
+    "- STRICT NON-STORY RULES: ZERO speech bubbles or dialogue tails! Use ONLY clean white rounded header capsules/pills & tree labels. Keep exact 30% solid jet-black / 70% pure white foreground contrast + low-horizon 0.5pt unshaded thin backgrounds (upper 65% pure blank white).\n" +
+    "- **DIVERSE POLISHED MANGA CAST (ZERO CLONES, NEVER CHILDISH):** In `[6. INPUT DATA]`, include **100% OF ALL APPROVED ENGLISH ITEMS** (ZERO omitting, ZERO numbers `1.`/`2.`, ZERO IPA, ZERO Vietnamese, ZERO POS tags, ZERO grade codes L6-L9). For EVERY item specify a DIFFERENT polished anime/manga character (varying gender — many stylish girls/women + varied boys/men/elders/professions, distinct hairstyles, outfits, poses & emotions — OR a clean iconic object/landmark scene) so NO two neighboring cells look alike!\n" +
     "- Output ONLY the heading + the 7-section prompt. NO intro, NO commentary, NO markdown code fence.\n\n";
 
   if (subType === "WF") {
@@ -4448,13 +4450,12 @@ function buildPart6SubPrompt_(subType, ctx, inv) {
       "Full ISO A4 Landscape (297mm x 210mm, exact 1.414:1), flat 2D straight-on upright (0-degree), strictly left-to-right, 0-1mm outer margins (100% canvas fill). STRICT 1-BIT PURE BLACK (#000000) & PURE WHITE (#FFFFFF) ONLY — light airy 0.4-0.85pt G-pen & Maru-pen ink on bright clean white paper, ZERO gray fills/shading, ZERO screentone/halftone, ZERO color tint.\n\n" +
       "[2. ART STYLE — CRISP AIRY MANGA BURST INFOGRAPHIC]\n" +
       "Cheerful, expressive modern Japanese school-life manga vignettes with bright clean white backgrounds, crisp light contours, crystal-clear facial emotions and everyday props next to each word cluster (render dark hair with lively white highlight strands — NEVER heavy dark black blobs).\n\n" +
-      "[3. MACRO LAYOUT — TIGHT MULTI-ROW BURST MOSAIC & COMPACT STARBURST HUB]\n" +
-      "- **DEDICATED SLIM TOP TITLE BAR (4.5% HEIGHT — ZERO OVERLAP):** Full-width crisp solid-black pill across the VERY TOP EDGE containing bold pure-white text: \"" + unitLabel + ": WORD FORM — BAIGIAIDENROI.COM\" (NO grade labels). NEVER float a hub over any word cluster or title!\n" +
-      "- **INTERLOCKING HORIZONTAL TIERS (ZERO DEAD CORRIDORS / ZERO LONG SPOKES):**\n" + tierRules + "\n\n" +
-      "[4. COLOSSAL ENGLISH-ONLY TYPOGRAPHY & CLUSTER ANATOMY]\n" +
-      "- **COLOSSAL ROOT WORD (TOP-LEFT):** Ultra-heavy extra-bold condensed ALL-CAPS (`#000000`, keep `*` if MUST) inside a clean white rounded badge.\n" +
-      "- **LARGE BOLD ALL-CAPS DERIVATIVES (BELOW ROOT):** Crisp vertical black stem branching rightward (`↳`) listing EVERY derivative in **LARGE, HEAVY ALL-CAPS ENGLISH** (>=65% height of root — NEVER tiny).\n" +
-      "- **AIRY MANGA VIGNETTE (RIGHT SIDE):** One expressive bright pure-B&W drawing of the ROOT's core meaning filling the remaining space cleanly.\n\n" +
+      "[3. MACRO LAYOUT — EXACT 5-ROW MOSAIC + CENTRAL JAGGED MANGA STARBURST HUB]\n" +
+      "- Full-bleed A4 Landscape comic-grid mosaic with crisp 2pt black borders (NO separate top title strip!): place a bold **CENTRAL JAGGED MANGA STARBURST EMBLEM** right in the center middle row containing 2 stacked extra-bold black lines on pure white: `BAIGIAIDENROI.COM` / `" + unitLabel + ": WORD FORM` (NO grade codes, ZERO overlap over any cell text!).\n" +
+      "- **INTERLOCKING HORIZONTAL TIERS AROUND THE CENTRAL STARBURST:**\n" + tierRules + "\n\n" +
+      "[4. EXACT CELL ANATOMY — LEFT 42% TEXT TREE / RIGHT 58% DIVERSE MANGA SCENE (ZERO SPEECH BUBBLES!)]\n" +
+      "- **LEFT 42% OF CELL:** Top-left crisp white **rounded pill capsule** (`1.6pt` black outline, NO bubble tail) with colossal extra-bold ALL-CAPS ROOT (`#000000`, keep `*` if MUST) ➔ directly underneath, a clean **vertical black L-branch tree stem (`├──`, `└──`)** listing 100% OF EVERY DERIVATIVE stacked vertically in bold ALL-CAPS (`>=65%` root height).\n" +
+      "- **RIGHT 58% OF CELL:** Detailed, polished, non-childish B&W manga character(s) & concrete visual props illustrating the root's meaning (rotating diverse female/male characters, professions, ages, outfits & expressions — ZERO clone faces, 30/70 B&W contrast, 0.5pt minimal background!).\n\n" +
       "[5. NEGATIVE CONSTRAINTS]\n" +
       "ZERO gray fills/shading, ZERO screentone/halftone, ZERO color tint, ZERO dark muddy areas, ZERO blank outer borders, ZERO 3D mockup, ZERO numbers (`1.`, `2.`), ZERO Vietnamese, ZERO IPA, ZERO POS tags, ZERO grade codes.\n\n" +
       "[6. INPUT DATA]\n" +
@@ -4474,13 +4475,13 @@ function buildPart6SubPrompt_(subType, ctx, inv) {
       "Full ISO A4 Landscape (297mm x 210mm, exact 1.414:1), flat 2D straight-on upright (0-degree), strictly left-to-right, 0-1mm outer margins (100% canvas fill). STRICT 1-BIT PURE BLACK (#000000) & PURE WHITE (#FFFFFF) ONLY — light airy 0.4-0.85pt G-pen & Maru-pen linework on bright clean white paper, ZERO gray fills/shading, ZERO screentone/halftone, ZERO color tint.\n\n" +
       "[2. ART STYLE — CRISP AIRY MANGA BURST INFOGRAPHIC]\n" +
       "Cheerful expressive school-life manga comic vignettes with bright pure-white backgrounds, crisp light black ink contours, unmistakable action poses/props, and crisp white rounded speech/label bubbles.\n\n" +
-      "[3. MACRO LAYOUT — 2 FULL-BLEED SIDE-BY-SIDE GROUPS + COMPACT STARBURST HUB]\n" +
-      "- LEFT HALF: Slanted solid-black ribbon banner **`1. PREPOSITIONS`** hugging top edge; tight 3-column grid of airy manga vignettes.\n" +
-      "- RIGHT HALF: Slanted solid-black ribbon banner **`2. PHRASAL VERBS`** hugging top edge; tight grid + 1 full-width bottom panoramic vignette.\n" +
-      "- **DEDICATED SLIM TOP TITLE BAR (4.5% HEIGHT — ZERO OVERLAP):** Full-width solid-black header strip across the VERY TOP EDGE (ABOVE both `1. PREPOSITIONS` and `2. PHRASAL VERBS` ribbons) reading: \"" + unitLabel + ": PREP & PHRASAL VERBS — BAIGIAIDENROI.COM\" (NO grade codes). STRICT ZERO-OVERLAP LOCK: NEVER place BAIGIAIDENROI.COM over any section ribbon or text!\n\n" +
-      "[4. COLOSSAL MIXED-CASE TYPOGRAPHY LOCK]\n" +
-      "- Inside every clean white rounded bubble, print ONLY the English phrase in `#000000` spanning **90-95% of bubble width** (stack onto 2 giant lines for 3-word phrases rather than shrinking!).\n" +
-      "- Preserve exact mixed-case: bold lowercase base words + **GIGANTIC EXTRA-BOLD ALL-CAPS preposition/particle** (keep `*` if MUST — e.g., `AT an early age`, `be dependent ON*`, `pass down THROUGH`).\n\n" +
+      "[3. MACRO LAYOUT — EXACT ASYMMETRIC 60% LEFT / 40% RIGHT SPLIT + CENTER-RIGHT JAGGED STARBURST]\n" +
+      "- **LEFT 60% (`1. PREPOSITIONS`):** Slanted solid-black ribbon banner at top reading `1. PREPOSITIONS` in bold white ALL-CAPS, followed by 3–4 tight rows of 3–4 crisp black-bordered manga cells covering 100% ALL Prepositions.\n" +
+      "- **RIGHT 40% (`2. PHRASAL VERBS & VERB PHRASES`):** Solid-black rectangular top banner reading `2. PHRASAL VERBS & VERB PHRASES` in bold white ALL-CAPS, followed by a 2-column grid + **1 wide panoramic bottom showcase panel** covering 100% ALL Phrasal Verbs.\n" +
+      "- **CENTER-RIGHT JAGGED STARBURST HUB:** Crisp jagged manga starburst anchored cleanly in the center-right open junction reading `BAIGIAIDENROI.COM` / `" + unitLabel + ": PREP & PHRASAL VERBS` (ZERO overlap with ANY header ribbon or cell text!).\n\n" +
+      "[4. EXACT CELL ANATOMY — TOP 28% ROUNDED LABEL CAPSULE + BOTTOM 72% DIVERSE ACTION SCENE (ZERO SPEECH BUBBLES!)]\n" +
+      "- Top 28% of EVERY cell: crisp white **rounded rectangular pill box** (NO speech bubble tail!) printing ONLY the English phrase in `#000000` with exact 2-line hierarchy: bold lowercase base words on Line 1 + **GIGANTIC EXTRA-BOLD ALL-CAPS PREPOSITION/PARTICLE** on Line 2 (keep `*` if MUST — e.g., `be based` / **`ON`**, `be dependent` / **`ON*`**, `stay away` / **`FROM`**).\n" +
+      "- Bottom 72%: expressive, diverse, polished manga character(s) acting out the phrase (varying women/girls/boys/chefs/elders/families — ZERO repetitive clone faces, 30/70 B&W contrast, 0.5pt minimal background!).\n\n" +
       "[5. NEGATIVE CONSTRAINTS]\n" +
       "ZERO gray fills/shading, ZERO screentone/halftone, ZERO color tint, ZERO dark heavy blobs, ZERO blank borders, ZERO 3D mockup, ZERO numbers (`1.`, `2.`), ZERO Vietnamese, ZERO IPA, ZERO POS tags, ZERO grade codes.\n\n" +
       "[6. INPUT DATA]\n" +
@@ -4499,13 +4500,15 @@ function buildPart6SubPrompt_(subType, ctx, inv) {
     "Full ISO A4 Landscape (297mm x 210mm, exact 1.414:1), flat 2D straight-on upright (0-degree), strictly left-to-right, 0-1mm outer margins (100% full-page fill). STRICT 1-BIT PURE BLACK (#000000) & PURE WHITE (#FFFFFF) ONLY — light airy 0.4-0.85pt G-pen & Maru-pen linework on bright clean white paper, ZERO gray fills/shading, ZERO screentone/halftone, ZERO color tint.\n\n" +
     "[2. ART STYLE — CRISP AIRY MANGA BURST INFOGRAPHIC]\n" +
     "Energetic, friendly modern Japanese school-life manga infographic: expressive teen characters, super-clear everyday objects/actions on clean pure-white backgrounds, crisp slanted black ribbon headers with bold white ALL-CAPS titles, and clean white rounded bubbles for every keyword.\n\n" +
-    "[3. MACRO LAYOUT — 3 FULL-BLEED THEME ZONES + COMPACT STARBURST CENTRAL HUB]\n" +
-    "- **ZONE 1 (TOP-LEFT):** Slanted black ribbon **`1. [ENGLISH THEME 1]`** hugging top-left edge; tightly packed airy manga grid.\n" +
-    "- **ZONE 2 (TOP-RIGHT):** Slanted black ribbon **`2. [ENGLISH THEME 2]`** hugging top-right edge; tightly packed airy manga grid.\n" +
-    "- **ZONE 3 (BOTTOM FULL-WIDTH STRIP):** Slanted black ribbon **`3. [ENGLISH THEME 3]`** spanning 100% width below hub; tight horizontal rows edge-to-edge.\n" +
-    "- **DEDICATED SLIM TOP TITLE BAR (4.5% HEIGHT — ZERO OVERLAP):** Full-width solid-black header strip across the VERY TOP EDGE (COMPLETELY ABOVE Zone 1, Zone 2, and Zone 3 ribbons) reading: \"" + unitLabel + ": VOCABULARY — BAIGIAIDENROI.COM\" (NO grade codes). STRICT ZERO-OVERLAP LOCK: BAIGIAIDENROI.COM MUST NEVER overlap, touch, or cover ANY theme ribbon (`1.`, `2.`, `3.`) or topic title!\n\n" +
-    "[4. COLOSSAL ALL-CAPS KEYWORDS IN CLEAN BUBBLES]\n" +
-    "- Print ONLY the exact **ALL-CAPS ENGLISH KEYWORD (+ `*` if MUST)** in ultra-heavy extra-bold condensed `#000000` spanning **90-95% of each bubble's width** (stack multi-word phrases onto 2 giant lines rather than shrinking font!).\n" +
+    "[3. MACRO LAYOUT — EXACT 3-THEME GRID (TOP 4×4 + 4×4 / BOTTOM FULL-WIDTH 8×2) + COMPACT CENTER-LOWER STARBURST]\n" +
+    "- **TOP HALF (58% HEIGHT) SPLIT VERTICALLY BY BOLD DOUBLE DIVIDER:**\n" +
+    "  * **TOP-LEFT ZONE 1:** Slanted solid-black ribbon **`1. [ENGLISH THEME 1]`** directly above a crisp **4-column × 4-row grid** (16 cells).\n" +
+    "  * **TOP-RIGHT ZONE 2:** Slanted solid-black ribbon **`2. [ENGLISH THEME 2]`** directly above a crisp **4-column × 4-row grid** (16 cells).\n" +
+    "- **COMPACT CENTER-LOWER JAGGED STARBURST EMBLEM:** Crisp jagged starburst sitting neatly at the center junction right above Zone 3 reading `BAIGIAIDENROI.COM` / `" + unitLabel + ": VOCABULARY` (NEVER covering any cell label or theme banner!).\n" +
+    "- **BOTTOM HALF (42% HEIGHT) FULL-WIDTH ZONE 3:** Wide slanted solid-black ribbon **`3. [ENGLISH THEME 3]`** spanning 100% page width directly above an **8-column × 2-row grid** (16–18 cells).\n\n" +
+    "[4. EXACT CELL ANATOMY — TOP 25% LABEL CAPSULE + BOTTOM 75% DIVERSE SCENE (ZERO SPEECH BUBBLES!)]\n" +
+    "- Top 25% of EVERY cell: crisp white rounded pill box (NO dialogue tail!) containing ONLY the exact **ALL-CAPS ENGLISH COLLOCATION (+ `*` if MUST)** stacked cleanly onto 1–2 bold lines.\n" +
+    "- Bottom 75%: polished, diverse manga illustration (rotating varied women/girls/men/boys/families/monks/farmers OR crisp iconic objects/buildings — ZERO clone faces, 30/70 B&W contrast, 0.5pt minimal background!).\n" +
     "- ZERO item numbers (`1.`, `2.`), ZERO Vietnamese, ZERO IPA, ZERO POS tags, ZERO example sentences.\n\n" +
     "[5. NEGATIVE CONSTRAINTS]\n" +
     "ZERO gray fills/shading, ZERO screentone/halftone, ZERO color tint, ZERO heavy black blobs, ZERO blank borders, ZERO 3D mockup, ZERO numbers, ZERO Vietnamese/IPA/POS/grade codes.\n\n" +
@@ -4570,22 +4573,25 @@ function buildPart8StepBImagePromptSub_(ctx, asciiTree) {
     "TASK: Convert the EXACT Step A ASCII Tree below 1:1 into **ONE COMPLETE, COPY-PASTE-READY ENGLISH IMAGE-GENERATION PROMPT** engineered specifically for the **TOP HALF OF A STANDARD A4 PORTRAIT WORKSHEET (HORIZONTAL 3:2 / 1.5:1 ASPECT RATIO — 192mm wide x 128mm tall, UNROTATED)**.\n" +
     "ABSOLUTE LOCKS:\n" +
     "1. **EXACT 3:2 HORIZONTAL HALF-PAGE CANVAS (UNROTATED):** Flat 2D straight-on upright (`0°`), reading strictly **LEFT-TO-RIGHT, TOP-TO-BOTTOM**, razor-thin `0-1mm` margins (100% canvas fill). STRICTLY FORBIDDEN: vertical portrait, square, radial bicycle-wheel mindmap, 3D mockup.\n" +
-    "2. **STRICT 1-BIT PURE BLACK (#000000) & PURE WHITE (#FFFFFF) — LIGHT AIRY INK:** Crisp 0.45-0.9pt G-pen lines on bright clean pure-white background; ABSOLUTE ZERO gray fills/shading, ZERO screentone/halftone, ZERO color tint, ZERO Vietnamese text.\n" +
-    "3. **SLIM COMPACT TOP BANNER (<7% HEIGHT):** Crisp solid-black bar with bold pure-white text: `PHONETICS — BAIGIAIDENROI.COM`.\n" +
-    "4. **2 EQUAL SIDE-BY-SIDE HALVES (`SOUND GROUP 1` Left | `SOUND GROUP 2` Right):** Inside each half, stack clean horizontal rule rows (`RULE 1`, `RULE 2`...); each row displays a bold pill header + **3 crisp side-by-side visual tiles** pairing **COLOSSAL EXTRA-BOLD CASING-LOCK WORD + IPA** (e.g., `FLash /flæʃ/`, `reFLect /rɪˈflekt/`) directly above ONE bright airy pure-B&W mini manga illustration.\n" +
+    "2. **EXACT 30% BLACK / 70% WHITE FOREGROUND + PURE BLANK WHITE BACKGROUND (ZERO SPEECH BUBBLES!):** Confident 1.5pt clean contours, flat solid black ONLY on hair/1 dark accent, 100% pure blank white `#FFFFFF` background inside every card, diverse polished manga characters (girls, boys, objects) — NEVER childish, ZERO crosshatching/gray/color/Vietnamese.\n" +
+    "3. **FULL-WIDTH SLIM TOP BLACK BAR (<7% HEIGHT):** Solid black strip reading `PHONETICS: /sound1/ & /sound2/ — BAIGIAIDENROI.COM` in bold white ALL-CAPS.\n" +
+    "4. **EXACT 50/50 SYMMETRIC SPLIT (`SOUND GROUP 1` Left | `SOUND GROUP 2` Right):** Each half starts with a solid-black rounded pill (`SOUND GROUP 1: /.../`) followed by **2 stacked horizontal Rule rows** (`RULE 1: ...` / `RULE 2: ...` compact solid-black angled tab at top-left of each row), each row divided into **3 equal vertical white cards**. Inside each card (TOP-TO-BOTTOM): (1) Colossal **CASING-LOCK WORD** (`FLash`, `reFLect`), (2) crisp **IPA** (`/flæʃ/`), (3) ONE ultra-clean diverse manga figure or iconic object on 100% blank white paper!\n" +
     "5. **STRICT CASING LOCK:** Print ONLY the target tested letter(s) in UPPERCASE and all other letters in lowercase — preserve 100% of every rule and all 3 examples per rule from Step A.\n" +
     "NO intro/outro chatter. Start directly with exact heading:\n#### Step B: Image Prompt\n\n" +
     "=== EXACT STEP A ASCII TREE (MAP 1:1) ===\n" + asciiTree;
 }
 
-function allocateUnique12PanelKeywords_(p23Inv) {
+function allocateUnique12PanelKeywords_(vocOnlyInv) {
   var rawList = [], seen = {};
-  String(p23Inv || "").split("\n").forEach(function(ln) {
+  String(vocOnlyInv || "").split("\n").forEach(function(ln) {
     var t = ln.trim();
     if (!/^-\s+/.test(t)) return;
     var clean = t.replace(/^-\s+/, "").replace(/\{[^}]*\}/g, "").replace(/\*/g, "").trim();
-    if (!clean || clean.length < 2 || clean.length > 42) return;
+    if (!clean || clean.length < 3 || clean.length > 44) return;
     if (/[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]|CHỦ ĐỀ|THEME\s*\d|PHẦN\s*\d|TOTAL\s+VOCAB/i.test(clean)) return;
+    // V10.9.3 VOCAB-ONLY LOCK: Cấm tuyệt đối Word Form đơn (1 từ) & Prep (`BE ...`) / Phrasal Verb lọt vào Comic!
+    if (/^be\s+/i.test(clean)) return;
+    if (clean.split(/\s+/).length < 2) return;
     var key = clean.toLowerCase();
     if (seen[key]) return;
     seen[key] = true;
@@ -4599,7 +4605,7 @@ function allocateUnique12PanelKeywords_(p23Inv) {
     perPanel[j % 12].push(picked[j]);
   }
   return perPanel.map(function(arr, idx) {
-    return "- Panel " + (idx + 1) + " (LOCKED UNIQUE KEYWORDS): " + (arr.length ? arr.join(" | ") : "(use 2 unique P2/P3 keywords)");
+    return "- Panel " + (idx + 1) + " (EXACTLY 3 UNIQUE VOCAB COLLOCATIONS): " + (arr.length ? arr.join(" | ") : "(use 3 unique VOCAB collocations from Part 3)");
   }).join("\n");
 }
 
@@ -4611,15 +4617,14 @@ function buildPart10ComicSubPrompt_(ctx, part8AText, p23Inv) {
     "1. **EXACT 4-COLUMNS-WIDE × 3-ROWS-TALL LANDSCAPE GRID (4 PANELS PER ROW × 3 ROWS — NEVER 3×4!):**\n" +
     "   - Row 1: P1 | P2 | P3 | P4 (MR. TIEN) • Row 2: P5 | P6 | P7 | P8 • Row 3: P9 | P10 (MR. TIEN) | P11 (MR. TIEN) | P12 (Cliffhanger). `0-1mm` bleed, crisp `1.2pt` borders, `2mm` pure-white gutters. ZERO page title, ZERO panel numbers.\n" +
     "   - **FLEXIBLE, BALANCED BUBBLE & SFX CHOREOGRAPHY (STRICTLY FORBIDDEN TO STACK ALL BUBBLES ON THE RIGHT!):** Vary bubble positions organically across **TOP-LEFT, TOP-RIGHT, BOTTOM-LEFT, and BOTTOM-RIGHT** from panel to panel (2–3 crisp rounded oval speech bubbles/panel curving naturally around the characters, NEVER a rigid stacked column on the right side!). Also vary hand-drawn comic SFX (`RUSTLE!`, `WHOOSH!`, `SWOOSH!`, `ZAP!`, `CLANG!`, `BOOM!`, `CRASH!`) freely across top-right, bottom-left, or bottom-center integrated naturally with the action.\n" +
-    "2. **CLASSIC 90s SHONEN/WUXIA CLEAN-INK CHARACTERS & CHUBBY MR. TIEN LOCK (NEVER CHILDISH!):**\n" +
-    "   - **MR. TIEN (STRICTLY CHUBBY ADULT TEACHER — ONLY PANELS 4, 10, 11):** Warm plump adult teacher with round glasses, friendly anime smile, clean collared shirt, holding wooden scroll/chalkboard/megaphone stamped **`BAIGIAIDENROI.COM`** (NEVER slim/skinny and NEVER a toddler cartoon!).\n" +
-    "   - **HANDSOME MATURE WUXIA/SHONEN HEROES & WISE ELDERS (6.5-7 HEAD RATIO — RUROUNI KENSHIN / INUYASHA CLEAN INK):** Sharp narrow almond eyes, angled brows, defined chins, confident 1.5-1.7pt outer contours, flat solid jet-black angular spiky/flowing hair with 2-3 clean triangular white shine cuts, ONE solid-black vest/haori/sash contrasting against 100% PURE UNSHADED WHITE SKIN & WHITE ROBES with only 3-5 clean fold lines (ZERO crosshatching, ZERO childish round baby faces!).\n" +
-    "3. **LOW-HORIZON 0.5pt UNSHADED BACKGROUND SEPARATION (TOP 65% BLANK PURE WHITE #FFFFFF) & ZERO CORNER TAG BOXES:**\n" +
-    "   - Keep the UPPER 65% of EVERY panel 100% EMPTY PURE-WHITE PAPER (`#FFFFFF`) around characters' heads and crisp oval speech bubbles. Draw any minimal architectural/mountain outline ONLY in the bottom 25-35% using THIN 0.5pt UNSHADED CONTOUR LINES with ZERO solid-black fills in the background so bold foreground characters POP forward cleanly! STRICTLY BANNED: rain streaks/hatching, black smoke clouds, hatched skies, dense forests/coral/waves, ink splatters, screentone, or gray washes!\n" +
-    "   - **STRICTLY ZERO FLOATING KEYWORD TAGS/PILL BOXES IN PANEL CORNERS:** ALL keywords live ONLY inside speech bubbles! **ZERO UNCONJUGATED `BE`:** NEVER write `I BE IMPRESSED`, `WEAPONS BE MADE`, `I BE RESPONSIBLE` — ALWAYS conjugate (`I AM IMPRESSED BY...`, `WEAPONS ARE MADE FROM...`, `I AM RESPONSIBLE FOR...`) or use imperative (`BE CAREFUL IN THERE!`). **100% PURE ENGLISH ONLY.**\n" +
-    "   - **100% PURE ENGLISH ONLY:** ABSOLUTE ZERO Vietnamese words anywhere in the comic.\n" +
-    "4. **PUNCHY 2–4 WORD KW-FIRST SPEECH BALLOONS + SMART CONJUGATION ONLY WHEN SUBJECT IS PRESENT (ZERO `*`):**\n" +
-    "   - Use **100% OF THE PRE-ALLOCATED UNIQUE ENGLISH KEYWORDS** below across Panels 1–12 (2–3 per panel, **0% DUPLICATES**, **ZERO `*` asterisks**).\n" +
+    "2. **DIVERSE POLISHED MANGA CAST & EXACT CHUBBY KIND MR. TIEN LOCK (ZERO CLONE FACES, NEVER CHILDISH!):**\n" +
+    "   - **MR. TIEN (STRICTLY CHUBBY KIND ADULT TEACHER — ONLY PANELS 4, 10, 11):** Visibly CHUBBY/PLUMP adult Vietnamese teacher with **warm, kind-hearted, gentle, beaming friendly face ('phuc hau, de thuong, than thien')**, **round glasses**, **neat short swept-back or side-cropped solid-black hair (STRICTLY NEVER middle-parted curtain hair / 're toc 2 mai'!)**, wearing a neat collared button-up shirt (or clean casual T-shirt), holding wooden scroll/chalkboard/megaphone stamped **`BAIGIAIDENROI.COM`**!\n" +
+    "   - **DIVERSE HEROES, HEROINES, MENTORS & CITIZENS (RICH MULTI-STYLE ANIME/MANGA CAST):** Feature a vivid varied cast across the 12 panels — graceful expressive female companion/heroine (flowing hair or ponytail, refined bright anime eyes), heroic young protagonist, kind bearded elder, stylish rival, villagers/students of varied faces, hairstyles, outfits & emotions — ALL inked in polished editorial B&W manga with 30% solid black (hair + 1 dark garment accent) / 70% pure white foreground contrast (ZERO crosshatching, ZERO childish cartoons!).\n" +
+    "3. **LOW-HORIZON 0.5pt UNSHADED BACKGROUND SEPARATION (TOP 65% BLANK PURE WHITE #FFFFFF) & SPEECH BUBBLES ONLY HERE:**\n" +
+    "   - Keep the UPPER 65% of EVERY panel 100% EMPTY PURE-WHITE PAPER (`#FFFFFF`) around characters' heads and crisp oval speech bubbles. Draw any minimal architectural/mountain outline ONLY LOW in the bottom 25-35% using THIN 0.5pt UNSHADED CONTOUR LINES with ZERO solid-black fills in the background! STRICTLY BANNED: rain streaks/hatching, black smoke clouds, hatched skies, dense forests/coral/waves, ink splatters, screentone, or gray washes!\n" +
+    "   - **STRICTLY ZERO FLOATING KEYWORD TAGS/PILL BOXES IN PANEL CORNERS:** ALL keywords live ONLY inside crisp oval speech bubbles! **100% PURE ENGLISH ONLY.**\n" +
+    "4. **EXACTLY 3 VOCAB-ONLY SPEECH BUBBLES PER PANEL (12 × 3 = 36 UNIQUE VOCAB COLLOCATIONS — ZERO WORD FORM, ZERO PREP/PHRASAL VERBS, ZERO `*`):**\n" +
+    "   - **EVERY SINGLE PANEL (P1–P12) MUST HAVE EXACTLY 3 SPEECH BUBBLES**, each featuring 1 of the 3 PRE-ALLOCATED **VOCABULARY COLLOCATIONS** below (**100% STRICTLY FROM PART 3 VOCABULARY** — STRICTLY FORBIDDEN to use Word Form single words or Prepositions/Phrasal Verbs!).\n" +
     "   - **PREFER CRISP, SHORT, GIANT KW PHRASES / IMPERATIVES (2–4 words/bubble — NEVER forced long sentences!):** Direct punchy bubbles like `OUR EXTENDED FAMILY!`, `STAY FAMILY-ORIENTED!`, `SUCH A GENERATION GAP!`, `A BUDDHIST MONK!`, `WELL-PRESERVED TRADITIONS!`, `PASS DOWN THROUGH US!`, `MEET DEADLINES, HERO!`, `EAT DEEP-FRIED DISHES!`, `STAY AWAY FROM JUNK!`, `ACCESS INFORMATION WISELY!`, `CLOSE-KNIT COMMUNITY!` keep text huge and clean.\n" +
     "   - **GRAMMAR RULE WHEN SUBJECT IS PRESENT:** Whenever a bubble includes a subject (`I`, `YOU`, `WE`, `HE`, `SHE`, `IT`, `THEY`), MUST conjugate `BE` / verb & articles naturally (`✗ YOU BE DEPENDENT ON IT!` ➔ `✓ YOU ARE DEPENDENT ON IT!`, `✗ SAVE THIS DYE FABRIC!` ➔ `✓ WE DYE THIS FABRIC!`, `✗ I KEEP PROMISE!` ➔ `✓ I KEEP MY PROMISE!`, `✗ TURN OUT TO FAIL?!` ➔ `✓ IT TURNED OUT TO FAIL?!`).\n" +
     "5. **OUTPUT STRUCTURE:** `[SECTION A — 4-COL × 3-ROW LANDSCAPE CANVAS & CLEAN HIGH-KEY SPEC]` | `[SECTION B — CHARACTER BIBLE (CHUBBY MR. TIEN + SHARP CLEAN HEROES)]` | `[SECTION C — PANEL-BY-PANEL SCRIPT 1 TO 12 (VARIED L/R BUBBLE & SFX PLACEMENT)]` | `[SECTION D — FINAL PURE-ENGLISH QA LOCK]`.\n" +
@@ -5084,7 +5089,7 @@ function handleRunStage5SinglePart_(payload) {
     var part8ABlock = enforceUniqueSemanticEmojisP10_(p10Raw.replace(/\n*(?:━+\s*|#{1,3}\s*)?(?:PART\s*(?:8B|10C|8\s*[—–-]\s*COMIC)|12-PANEL\s+COMIC|===\s*TÓM TẮT CỐT TRUYỆN)[\s\S]*$/i, "").trim());
     var part8BBlock = generateLiteralPart8BFrom8A_(part8ABlock);
     var inv10 = extractPlainInventoryP123_(p1Txt, p2Txt, p3Txt, ctx.lockedWf, ctx.lockedPrep, ctx.lockedVoc);
-    var r10Comic = callGeminiWithRotation_(shiftApiKeysForSubCall_(apiKeys, 1), "deep", buildPart10ComicSubPrompt_(ctx, part8ABlock, inv10.prepInv + "\n\n" + inv10.vocInv), 20480, imgSubOpts);
+    var r10Comic = callGeminiWithRotation_(shiftApiKeysForSubCall_(apiKeys, 1), "deep", buildPart10ComicSubPrompt_(ctx, part8ABlock, inv10.vocInv), 20480, imgSubOpts);
     finalText = part8ABlock +
       "\n\n━━━━━━━━ PART 8B — BẢN HỌC SINH TỰ ĐIỀN NGHĨA (LITERAL COPY) ━━━━━━━━\n\n" + part8BBlock +
       "\n\n" + r10Comic.text.trim() + sumBlock;
@@ -5318,7 +5323,7 @@ function handleRerunStage5ImagePromptOnly_(payload) {
     var head8ABPre = curText.replace(/\n*(?:#{1,4}\s*|━+\s*)?(?:PART\s*(?:10C|8\s*[—–-]\s*COMIC)|12-PANEL\s+COMIC|===\s*TÓM TẮT CỐT TRUYỆN)[\s\S]*$/i, "").trim();
     var story8AOnly = head8ABPre.replace(/\n*(?:━+\s*|#{1,3}\s*)?PART\s*8B[\s\S]*$/i, "").trim();
     var inv10 = extractPlainInventoryP123_(p1Txt, p2Txt, p3Txt, ctx.lockedWf, ctx.lockedPrep, ctx.lockedVoc);
-    aiRes = callGeminiWithRotation_(apiKeys, "deep", buildPart10ComicSubPrompt_(ctx, story8AOnly, inv10.prepInv + "\n\n" + inv10.vocInv), 16384, imgCallOpts);
+    aiRes = callGeminiWithRotation_(apiKeys, "deep", buildPart10ComicSubPrompt_(ctx, story8AOnly, inv10.vocInv), 16384, imgCallOpts);
     promptOnly = aiRes.text.trim();
   }
   var updatedText = "";

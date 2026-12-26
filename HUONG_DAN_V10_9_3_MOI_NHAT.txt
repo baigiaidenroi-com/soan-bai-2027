@@ -1,0 +1,20 @@
+================================================================================
+ELT STUDIO 2027 — V10.9.3 MASTER VISUAL-ARCHITECTURE & DIVERSE-CAST
+Cập nhật: 26/12/2026 21:00:00 (Giờ VN)
+================================================================================
+
+BƯỚC 1 — CẬP NHẬT APPS SCRIPT (15 GIÂY):
+1. Dán `Code_gs_V10_9_3_FULL.js` vào `Code.gs` -> Lưu -> Triển khai -> Quản lý các bản triển khai -> ✏️ -> Chọn **Phiên bản mới** -> Triển khai.
+
+BƯỚC 2 — ĐẨY FRONTEND GITHUB / VERCEL (15 GIÂY):
+1. Giải nén đè `ELT_SOAN_BAI_2027_V10_9_3_MASTER_FULL_AZ.zip` vào thư mục dự án (xóa file `HUONG_DAN_V10_9_2_MOI_NHAT.txt` cũ).
+2. Nhấp đúp `1_CLICK_DAY_LEN_GITHUB.bat` (chuẩn Windows CRLF 100%) -> đợi ~25 giây.
+
+BƯỚC 3 — NGHIỆM THU 5 PHÚT TRÊN BƯỚC 5 (P6 / P8B / P10C):
+1. Mở Web App -> `Ctrl + Shift + R` xác nhận huy hiệu **`V10.9.3`**.
+2. Bấm chạy lại riêng **P6** (WF / PREP / VOCAB), **P8B** (Phonetics) và **P10C** (Story Comic):
+   - **P6 WF:** Bố cục lưới 5 hàng + starburst trung tâm + mỗi ô trái 42% (pill gốc + cây L phái sinh) / phải 58% tranh đa nhân vật (nữ/nam/nghề nghiệp khác nhau, 0 bóng thoại).
+   - **P6 VOCAB:** Trên 2 khu 4×4 + dưới full-width 8×2 + starburst giữa-dưới + nhãn pill trên không đuôi thoại + dàn nhân vật/đồ vật đa dạng.
+   - **P6 PREP:** Chia 60% trái / 40% phải + starburst giữa-phải + nhãn 2 dòng chữ thường + GIỚI TỪ HOA ĐẬM (0 bóng thoại).
+   - **P8B PHONETICS:** Thanh đen trên + chia 50/50 × 2 hàng × 3 thẻ dọc 3 tầng (Từ Casing Lock / IPA / Tranh sạch trên nền trắng).
+   - **P10C STORY:** Duy nhất có bóng thoại, mỗi khung ĐÚNG 3 cụm từ khóa 100% THUẦN VOCAB (0 WF, 0 Prep/Phrasal Verb), Thầy Tiến mũm mĩm phúc hậu kính tròn tóc ngắn gọn KHÔNG rẽ 2 mái!

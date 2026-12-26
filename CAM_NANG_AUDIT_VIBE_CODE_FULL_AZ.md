@@ -162,3 +162,17 @@ Tôi đính kèm gói `.zip` phiên bản mới vừa được sửa lỗi. Đ�
 - **Gemini Pro/Neon:** Ngữ cảnh rộng, xử lý tốt file dài 20.000–30.000 dòng và đóng gói `.zip` nhanh ➔ Hợp làm **AI thi công chính (Prompt B)**.
 - **ChatGPT Business/Pro:** Phản biện sâu, bắt lỗi logic & race condition sắc ➔ Hợp làm **AI Kiểm Toán Độc Lập (Prompt A & Prompt C)**.
 - **Tránh đụng giới hạn lượt (Usage Limit):** Luôn tách thành 3 lượt độc lập `Prompt A (chỉ Audit)` ➔ `Prompt B (chỉ Vá lô 5–8 lỗi)` ➔ `Prompt C (chỉ Kiểm định cuối)` thay vì gộp chung trong 1 tin nhắn.
+
+---
+
+## 7. QUY TẮC KHÓA LUẬT VĨNH VIỄN (CHỐNG LỖI LẶP LẠI SAU MỖI LẦN PHÁT HIỆN LỖI THẬT)
+
+Mỗi khi bấm chạy thật phát hiện lỗi (như lặp từ, thiếu từ, lọt từ sai ngữ pháp, nút phụ báo lỗi), dán kèm đúng **Khối Lệnh 4 Chốt** này cho AI để mọi bản vá được khắc vĩnh viễn vào kiến trúc:
+
+```text
+KHI VÁ LỖI NÀY, BẮT BUỘC THỰC HIỆN ĐỦ 4 CHỐT KHÓA VĨNH VIỄN (ZERO RECURRENCE):
+1. SỬA TẠI 1 TRUNG TÂM DUY NHẤT: Đưa luật mới vào đúng Cổng trung tâm (`ELT_RULE_ENGINE` / validator dùng chung), CẤM vá `if` lẻ ở từng nút; đối chiếu 1:1 giữa bộ lọc đầu vào (Gate 2) và bộ chấm điểm hiển thị (Gate 4 / Scorecard) để hai bên không bao giờ đánh nhau.
+2. CẬP NHẬT ĐỒNG BỘ RULEBOOK & PROMPT: Cập nhật ngay quy tắc vừa phát hiện vào Kho Luật hiển thị & bơm AI ở cả Frontend (`ELT_MASTER_RULES_V99`) lẫn Backend (`ELT_SERVER_RULEBOOK_`).
+3. VIẾT BÀI TEST MẪU TRONG PYTHON TÁI HIỆN CHÍNH XÁC CA LỖI VỪA CHỤP ẢNH: Chạy Python chứng minh 100% ca lỗi thật đã bị chặn/xử lý đúng VÀ các ca hợp lệ gần giống không bị chặn oan (kèm kiểm định Windows CRLF cho file `.bat`).
+4. GHI SỔ CHỐNG TÁI DIỄN: Ghi nguyên nhân gốc + chốt phòng ngừa vào `BUG_LEDGER.md`, cập nhật `CODE_MAP.md`, `PROGRESS_LOG.md`, `ACCEPTANCE_REPORT.md` trước khi đóng gói `.zip`.
+```

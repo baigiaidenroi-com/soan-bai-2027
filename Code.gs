@@ -1,5 +1,5 @@
 // =========================================================================================
-// ELT STUDIO 2027 V10.8.1 MASTER AUDIT-HARDENED (ZERO-BYPASS 5-GATE ENGINE • TRUE MODEL-FIRST • FAIL-CLOSED AUTH • RUNID CHECKPOINT) — Code.gs
+// ELT STUDIO 2027 V10.8.2 MASTER RULE-LOCKED (ZERO-BYPASS 5-GATE ENGINE • STRICT VOCAB/MUST/WF PARITY • TRUE MODEL-FIRST • FAIL-CLOSED AUTH) — Code.gs
 // - GĐ1: 3-Tier Storage (Cache / Properties<1KB / Drive+Sheets) + Auto-Discovery AI Key Hub
 // - GĐ2: Nạp 7 Nguồn + Hybrid OCR 3 Tầng + Checkpoint từng mẻ + Auto-Load Cumulative Memory
 // - GĐ3: Bóc 3 Danh Sách Trực Tiếp bằng Dàn API Keys (100% Zero-NLM, đã xóa sạch Lease-Lock)
@@ -8,7 +8,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "10.8.1",
+  VERSION: "10.8.2",
   DEFAULT_ROOT_FOLDER_ID: "1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
@@ -34,7 +34,7 @@ var ELT_V2 = {
 // V10.7.0 UNIFIED SERVER RULEBOOK (1:1 PARITY WITH FRONTEND ELT_RULE_ENGINE / ELT_MASTER_RULES_V99)
 // =========================================================================================
 var ELT_SERVER_RULEBOOK_ = {
-  version: "10.8.1",
+  version: "10.8.2",
   spec: {
     wfTotal: 25, wfMust: 15, wfBonus: 10,
     vocTotal: 50, vocThemeCaps: [17, 17, 16], vocThemeMust: [12, 12, 11], vocMinW: 2, vocMaxW: 3,
@@ -50,8 +50,8 @@ var ELT_SERVER_RULEBOOK_ = {
   voc: [
     "Đúng 50 cụm COLLOCATION 2-3 TỪ NGUYÊN MẪU A-Z chia 3 Theme TIẾNG ANH THUẦN (17/17/16), 100% OCR thật (0% chế ngoài) + FILE MUST, loại 100% DONE_VOCAB.",
     "CHỈ 3 khuôn: Adj+N (cho phép Adv-ly/well + P2 Adj như highly qualified, deeply rooted, newly appointed), N+N, V0+N (động từ đầu về V0, danh từ đếm được cuối về số ít trừ số nhiều cố định).",
-    "CẤM 100%: mệnh đề S+V-ed/V2 (pilot REMINDED), trạng từ -ly/rời cuối cụm (project COMPLETELY, JOURNEY early), V+Adj trần (avoid SOFT, make MEANINGFUL), Adj+Động từ nguyên mẫu (sudden ACCELERATE), cụm ngữ pháp/giới từ/tên riêng, và cụm Frankenstein ghép 2 từ MUST rời từ bảng từ vựng (handlebars PASSENGER, PAVEMENT plane, roof SEATBELT, fine VEHICLE).",
-    "0% lặp từ khóa nội dung (Max-1 Content Root), 0% trùng gốc Word Form; ưu tiên cụm MUST dài phủ cụm con; CHỈ giải thích ngoặc (...) cho thuật ngữ khoa học/địa lý/sinh học/văn hóa chuyên biệt."
+    "CẤM 100%: mệnh đề S+V-ed/V2 (pilot REMINDED), trạng từ -ly/rời cuối cụm (project COMPLETELY, JOURNEY early), V+Adj trần và V+a/an/the+Adj cụt danh từ (avoid SOFT, make MEANINGFUL, make a MEANINGFUL), Adj+Động từ nguyên mẫu (sudden ACCELERATE), cụm ngữ pháp/giới từ/tên riêng, và cụm Frankenstein ghép 2 từ MUST rời từ bảng từ vựng (handlebars PASSENGER, PAVEMENT plane, roof SEATBELT, fine VEHICLE).",
+    "0% lặp từ khóa nội dung (Max-1 Content Root cho CẢ MUST lẫn Bổ sung — chỉ ngoại lệ 2 cụm MUST nhiều từ độc lập không bao hàm nhau), 0% trùng gốc Word Form (kể cả họ ngắn safe/safety, fly/flight); ưu tiên cụm MUST dài phủ cụm con (obey TRAFFIC rule phủ TRAFFIC rule); miễn lọc dễ A1/A2 cho từ MUST gốc SGK (fine, plane, handlebars...); CHỈ giải thích ngoặc (...) cho thuật ngữ chuyên biệt."
   ],
   prep: [
     "Đúng 20 cụm TRỌN NGHĨA ĐỘC LẬP A-Z (bỏ qua BE): 15 MUST STUDY + 5 BỔ SUNG, cân bằng Prepositions & Phrasal Verbs, 100% OCR thật + FILE MUST.",
@@ -2419,7 +2419,7 @@ function handleSaveOcrBatchCheckpoint_(payload) {
   if (!incomingRunId) incomingRunId = "RUN_" + Date.now();
 
   var batchJsonObj = {
-    version: "10.8.1",
+    version: "10.8.2",
     jobKey: unitKey,
     runId: incomingRunId,
     batchIndex: batchIndex,
@@ -2450,7 +2450,7 @@ function handleSaveOcrBatchCheckpoint_(payload) {
     var manifest = null;
     if (rawMan) { try { manifest = JSON.parse(rawMan); } catch (eM) {} }
     if (!manifest || (manifest.runId && incomingRunId && String(manifest.runId) !== incomingRunId)) {
-      manifest = { version: "10.8.1", jobKey: unitKey, runId: incomingRunId, gradeCode: gCode, unitName: safeUnit, totalBatches: totalBatches, batches: {} };
+      manifest = { version: "10.8.2", jobKey: unitKey, runId: incomingRunId, gradeCode: gCode, unitName: safeUnit, totalBatches: totalBatches, batches: {} };
     }
     manifest.runId = incomingRunId;
     manifest.totalBatches = totalBatches;
@@ -5010,7 +5010,7 @@ function handleRunStage5SinglePart_(payload) {
         }
       });
     };
-    var p9Opts = { fastFail: true, noThink: true, preferStableFast: true, noContinue: true, temperature: 0.1, maxTotalMs: 42000, preferGroq: payload.preferGroq !== false };
+    var p9Opts = buildServerAiOpts_(payload, { fastFail: true, noThink: true, preferStableFast: true, noContinue: true, temperature: 0.1, maxTotalMs: 42000, preferGroq: payload.preferGroq !== false });
     ctx.part8Text = ex8.tableText;
     var r9 = callGeminiWithRotation_(apiKeys, "fast", buildStage5SuperPrompt_(9, ctx), 8192, p9Opts);
     collectValidP9Rows(r9.text);

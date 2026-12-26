@@ -1,0 +1,23 @@
+================================================================================
+ELT STUDIO 2027 — V10.8.2 MASTER RULE-LOCKED
+Cập nhật: 26/12/2026 12:00:00 (Giờ VN)
+================================================================================
+
+⚠️ CẬP NHẬT ĐỒNG BỘ CẢ 2 ĐẦU (`Code_gs_V10_8_2_FULL.js` + `ELT_SOAN_BAI_2027_V10_8_2_MASTER_FULL_AZ.zip`):
+
+BƯỚC 1 — CẬP NHẬT GOOGLE APPS SCRIPT (15 GIÂY):
+1. Mở Apps Script -> chọn `Code.gs` -> `Ctrl+A` -> xóa trắng -> dán toàn bộ `Code_gs_V10_8_2_FULL.js` -> `Ctrl+S`.
+2. Bấm **Triển khai** -> **Quản lý các bản triển khai** -> Biểu tượng bút chì -> Chọn **Phiên bản mới** -> **Triển khai**.
+
+BƯỚC 2 — ĐẨY FRONTEND LÊN GITHUB / VERCEL (15 GIÂY):
+1. Giải nén đè `ELT_SOAN_BAI_2027_V10_8_2_MASTER_FULL_AZ.zip` vào thư mục dự án (xóa file `HUONG_DAN_V10_8_1_MOI_NHAT.txt` cũ).
+2. Nhấp đúp `1_CLICK_DAY_LEN_GITHUB.bat` (chuẩn Windows CRLF 100%) -> đợi Vercel deploy ~25 giây.
+
+BƯỚC 3 — BẤM TEST NGAY TRÊN BÀI L7_UNIT_7:
+1. Mở Web App -> `Ctrl + Shift + R` xác nhận huy hiệu **`V10.8.2`**.
+2. Vào bài `L7_UNIT_7` -> bấm **⚡ CHẠY MASTER FIX B4** (hoặc bấm `➔ Vocab` cho `fine`, `handlebars`, `plane`) để xác nhận:
+   - `0` lỗi chuyển MUST (`fine`, `handlebars`, `plane` vào mượt 100%);
+   - `0` cụm cụt `make a MEANINGFUL`;
+   - `0` trùng chéo `SAFE ↔ own SAFETY*`;
+   - `0` lặp KW `TRAFFIC / RULE / JAM / SAFETY`;
+   - Đủ chỉ tiêu `WF 25/25 • Vocab 50/50 • Prep 20/20`.

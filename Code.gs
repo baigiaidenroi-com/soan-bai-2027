@@ -1,5 +1,5 @@
 // =========================================================================================
-// ELT STUDIO 2027 V10.9.11 MASTER ALL-IN-ONE (BOTH-KW NHO VAY • 100% 180-DEG FORMULA FLIP • ZERO DUP S:/A: • ZERO OCR GARBAGE WF LUS/RSSQU/RZZJII • 100% NUMBERED-BRACKET WF COVERAGE) — Code.gs
+// ELT STUDIO 2027 V10.9.12 MASTER STORY-COMIC 1:1 COHESION (ZERO STALE PROMPT META • PLOT-AGNOSTIC 12-CAMERA STORY-FAITHFUL COMIC • STRICT VN-EN STORY GRAMMAR & 12-BEAT LOGIC • 1-BIT 2.2PT STYLE PRESERVED) — Code.gs
 // - GĐ1: 3-Tier Storage (Cache / Properties<1KB / Drive+Sheets) + Auto-Discovery AI Key Hub
 // - GĐ2: Nạp 7 Nguồn + Hybrid OCR 3 Tầng + Checkpoint từng mẻ + Auto-Load Cumulative Memory
 // - GĐ3: Bóc 3 Danh Sách Trực Tiếp bằng Dàn API Keys (100% Zero-NLM, đã xóa sạch Lease-Lock)
@@ -8,7 +8,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "10.9.11",
+  VERSION: "10.9.12",
   DEFAULT_ROOT_FOLDER_ID: "1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
@@ -34,8 +34,8 @@ var ELT_V2 = {
 // V10.7.0 UNIFIED SERVER RULEBOOK (1:1 PARITY WITH FRONTEND ELT_RULE_ENGINE / ELT_MASTER_RULES_V99)
 // =========================================================================================
 var ELT_SERVER_RULEBOOK_ = {
-  version: "10.9.11",
-  visualStoryLock: "PERMANENT ANTI-AMNESIA LOCK: (1) Special terms MUST include concise plain-VN [explanation] after translation; (2) Story 4 Acts (10A): right after EACH Act write EXACTLY 3 Confusing Words pairs (single words OR phrases, maximally exam-confusing) ALWAYS using `Nhớ vầy cho dễ nè:` contrasting BOTH Keyword A AND Keyword B in 1 crisp symmetric formula (`[ý A] -> KW A; [ý B] -> KW B`, NEVER mentioning only 1 keyword!), rendered in DOCX inside crisp bordered box + bold-underline; (3) Phonetics Mindmap 1:1 `├── RULE 1: /sound/` -> `│   ├── PATTERN | Ex: Word (/IPA/), ...`; P8 50Q uppercase rule letters BOLD; P9 Self-Check uppercase rule letters + odd-one-out answer BOLD; (4) Part 7B 50Q Transformation: exact Mr. Tien greeting, 2 levels EASY/HARD, FULL `+`-separated `[FORMULA_A ⇔ FORMULA_B]` flipped 180° in Student DOCX, 100% truth-preserving logic (ZERO same-keyword no-op, ZERO WHO<->WHICH absurdity); (5) Story Comic 12-panel prompt stays 100% locked to V10.9.7 1-bit 2.2pt B&W + 36 story-synced VOCAB + asymmetric triangle bubbles + youthful Mr. Tien.",
+  version: "10.9.12",
+  visualStoryLock: "PERMANENT ANTI-AMNESIA LOCK: (1) Special terms MUST include concise plain-VN [explanation] after translation; (2) Story 4 Acts (10A): 1 unified logical world/timeline with STRICT VN-EN grammar (English NOUNS MUST follow a natural Vietnamese verb — NEVER use an English noun as a Vietnamese verb!), structured as 4 Acts x 3 consecutive visual beats = 12 beats (36 VOCAB total, 9/Act), followed after EACH Act by EXACTLY 3 Confusing Words pairs (single words OR phrases) using `Nhớ vầy cho dễ nè:` contrasting BOTH KW A & B (`[ý A] -> KW A; [ý B] -> KW B`); (3) Comic 12 Panels (10C) MUST adapt the ACTUAL Written Story 10A 1:1 chronologically (Act 1=P1-3 .. Act 4=P10-12, ZERO inventing unrelated characters/monks/scrolls, ZERO reordering keywords!) using plot-agnostic 12-panel varied camera/gaze shots, 1-bit 2.2pt B&W, 30/70 contrast, 0.5pt low-horizon background, asymmetric triangle bubbles & youthful Mr. Tien; (4) Phonetics 1:1 + P8 bold uppercase + P9 bold answer; (5) Part 7B 50Q FULL `+` formula flipped 180° in Student DOCX.",
   spec: {
     wfTotal: 25, wfMust: 15, wfBonus: 10,
     vocTotal: 50, vocThemeCaps: [17, 17, 16], vocThemeMust: [12, 12, 11], vocMinW: 2, vocMaxW: 3,
@@ -2423,7 +2423,7 @@ function handleSaveOcrBatchCheckpoint_(payload) {
   if (!incomingRunId) incomingRunId = "RUN_" + Date.now();
 
   var batchJsonObj = {
-    version: "10.9.11",
+    version: "10.9.12",
     jobKey: unitKey,
     runId: incomingRunId,
     batchIndex: batchIndex,
@@ -2454,7 +2454,7 @@ function handleSaveOcrBatchCheckpoint_(payload) {
     var manifest = null;
     if (rawMan) { try { manifest = JSON.parse(rawMan); } catch (eM) {} }
     if (!manifest || (manifest.runId && incomingRunId && String(manifest.runId) !== incomingRunId)) {
-      manifest = { version: "10.9.11", jobKey: unitKey, runId: incomingRunId, gradeCode: gCode, unitName: safeUnit, totalBatches: totalBatches, batches: {} };
+      manifest = { version: "10.9.12", jobKey: unitKey, runId: incomingRunId, gradeCode: gCode, unitName: safeUnit, totalBatches: totalBatches, batches: {} };
     }
     manifest.runId = incomingRunId;
     manifest.totalBatches = totalBatches;
@@ -4647,26 +4647,27 @@ function buildPart10ComicSubPrompt_(ctx, part8AText, p23Inv) {
     "   - **TRUE 1-BIT HIGH-CONTRAST INKWORK (NOT SOFT PENCIL!):** Pure binary `#000000` ink on `#FFFFFF` paper ONLY — **ZERO gray tones, ZERO midtones, ZERO halftone/screentone, ZERO hatching/crosshatching, ZERO extra surface texture!** Draw foreground characters with **BOLD THICK `2.0–2.4pt` JET-BLACK OUTER CONTOURS** + clean `0.8pt` inner lines so figures jump off the page! Lock **30% FLAT SOLID JET-BLACK** (hair with 2–3 razor-sharp white triangles + ONE solid-black vest/coat/sash) vs **70% PURE UNSHADED BLANK WHITE** (faces, hands, white robes/shirts with at most 3–4 crisp fold lines — ZERO clutter!).\n" +
     "   - **ULTRA-SPARSE `0.5pt` LOW-HORIZON BACKGROUND:** Keep the **UPPER 65–70% of EVERY panel 100% BLANK EMPTY WHITE PAPER (`#FFFFFF`)**! Place at most **1–2 minimalist thin `0.5pt` contour silhouettes** (e.g., 1 temple eave corner, 3 simple thin-line buildings, or 1 distant hill line) ONLY in the bottom 25–30% with **ZERO solid-black fills, ZERO busy rooms, ZERO dense foliage/crowds/smoke/rain!**\n" +
     "   - **ANTI-NEAT-ROW ORGANIC BUBBLE SCATTER (EXACT L9_UNIT_6_STORY_7 CHOREOGRAPHY!):** **STRICTLY FORBIDDEN to line up 3 speech bubbles in a flat neat horizontal row across the top!** Place the 3 crisp rounded oval speech bubbles (`1.6pt` black outline, organic slightly varied oval sizes) in an **ASYMMETRIC TRIANGLE SCATTER** weaving naturally around character heads & bodies: **2 staggered upper bubbles (top-left & top-right at slightly different heights) + 1 lower bubble anchored BOTTOM-RIGHT or BOTTOM-LEFT** (plus bold hand-lettered white-outlined black comic SFX `RUSTLE!`, `WHOOSH!`, `BOOM!`, `SWOOSH!`, `ZAP!`, `CLANG!`, `CRASH!` dynamically balancing the opposite corner!).\n" +
-    "2. **MANDATORY 12-PANEL CINEMATIC CAMERA & GAZE CHOREOGRAPHY MATRIX (STRICTLY ZERO REPETITIVE FACING DIRECTIONS OR CLONE BUST SHOTS!):**\n" +
-    "   - **NEVER let two consecutive panels share the same camera shot, framing distance, or character facing direction!** You MUST assign EVERY panel a distinct dynamic manga camera angle & gaze direction modeled directly on published action-comedy comics:\n" +
-    "     * **P1:** Wide establishing 3/4 group shot (Elder LEFT facing RIGHT, Hero CENTER bowing LEFT, villagers background RIGHT) + `RUSTLE!`\n" +
-    "     * **P2:** **Diagonal lightning-bolt split-screen close-up** (Mentor/Elder LEFT facing RIGHT | sharp jagged diagonal divider | Hero RIGHT facing 3/4 FRONT-LEFT with intense determination)\n" +
-    "     * **P3:** Medium two-shot interaction (Companion/Monk LEFT handing item RIGHT, Hero RIGHT facing LEFT receiving with both hands) + `WHOOSH!`\n" +
-    "     * **P4 (MR. TIEN):** Comedic reaction shot (Hero LEFT in sharp profile facing RIGHT shocked, giant dynamic prop center-top, **YOUTHFUL CHUBBY MR. TIEN** RIGHT leaning forward facing FRONT-LEFT holding `BAIGIAIDENROI.COM` board) + `BOOM!`\n" +
-    "     * **P5:** Full-body kinetic airborne action shot (Hero mid-air leap across upper center facing RIGHT, rushing vehicle/creature/obstacle underneath moving LEFT) + `SWOOSH!`\n" +
-    "     * **P6:** **Over-the-shoulder confrontation** (Slick black-coated rival LEFT facing RIGHT, Hero foreground-RIGHT seen in 3/4 BACK-PROFILE looking LEFT, thin-line clean horizon behind) + `ZAP!`\n" +
-    "     * **P7:** Dynamic lunge & dodge action shot (Rival LEFT lunging RIGHT tossing flying props mid-air, Hero RIGHT leaning back facing LEFT deflecting with raised hands) + `CLANG!`\n" +
-    "     * **P8:** 3-character crowding standoff (Antagonists LEFT pushing tempting props RIGHT, Hero/Heroine RIGHT raising palms defensively looking LEFT) + `WHOOSH!`\n" +
-    "     * **P9:** **Dead-center 0° STRAIGHT FRONT-FACING CLOSE-UP** (Hero staring STRAIGHT dead-center into camera clutching key prop, dynamic floating icon right, breaking chains/lines behind)\n" +
-    "     * **P10 (MR. TIEN):** **Low-angle rear over-the-shoulder mentoring shot** (Hero & Elder seen from BEHIND at bottom foreground looking UP at **YOUTHFUL CHUBBY MR. TIEN** centered above behind `BAIGIAIDENROI.COM` banner) + `ZAP!`\n" +
-    "     * **P11 (MR. TIEN):** Diagonal comedic climax panel (**YOUTHFUL CHUBBY MR. TIEN** LEFT shouting into `BAIGIAIDENROI.COM` megaphone facing RIGHT, Hero dashing mid-ground RIGHT, rival tumbling defeated bottom-right) + `CRASH!`\n" +
-    "     * **P12 (Finale):** **Heroic FULL BACK-VIEW wide panoramic finale** (Hero seen from BEHIND raising scroll/trophy high toward distant mountain temple & mysterious silhouette cliffhanger, Elder left & cheering villagers bottom-right!)\n" +
-    "3. **COHESIVE POLISHED CAST & YOUTHFUL CHUBBY KIND MR. TIEN LOCK (NEVER OLD / ZERO WRINKLES!):**\n" +
+    "2. **100% STORY-FAITHFUL 12-PANEL ADAPTATION + PLOT-AGNOSTIC CINEMATIC CAMERA MATRIX (ZERO UNRELATED PLOT / ZERO REPETITIVE ANGLES!):**\n" +
+    "   - **ABSOLUTE STORY-FIDELITY LOCK:** Extract the **EXACT protagonist, companion, antagonist, setting, props, and 4-Act plot** DIRECTLY from `=== WRITTEN STORY (PART 8A) ===` below! **STRICTLY FORBIDDEN** to invent unrelated characters/props not in the story (NEVER draw a random monk, random scroll, or random black-coated rival unless they ACTUALLY exist in the Written Story!).\n" +
+    "   - **CHRONOLOGICAL 1:1 ACT-TO-PANEL MAPPING & 12 DISTINCT CAMERA SHOTS (NEVER 2 consecutive panels with the same angle or facing direction!):**\n" +
+    "     * **P1 (Act 1 • Beat 1 — Opening):** Wide establishing 3/4 shot showing the story's ACTUAL hero & setting (figures arranged LEFT→RIGHT, hero introducing the quest) + `RUSTLE!`\n" +
+    "     * **P2 (Act 1 • Beat 2 — Inciting Incident):** **Diagonal lightning-bolt split-screen close-up** (LEFT figure/threat facing RIGHT | sharp jagged diagonal divider | Protagonist RIGHT facing 3/4 FRONT-LEFT reacting)\n" +
+    "     * **P3 (Act 1 • Beat 3 — Departure/Discovery):** Medium two-shot interaction (Character A LEFT facing RIGHT interacting with Character B RIGHT facing LEFT over the story's key object/clue) + `WHOOSH!`\n" +
+    "     * **P4 (Act 2 • Beat 1 — MR. TIEN Cameo 1):** Comedic reaction shot (Story hero LEFT in sharp profile facing RIGHT surprised + **YOUTHFUL CHUBBY MR. TIEN** RIGHT leaning forward FRONT-LEFT with `BAIGIAIDENROI.COM` board explaining Act 2's first challenge!) + `BOOM!`\n" +
+    "     * **P5 (Act 2 • Beat 2 — Kinetic Action):** Full-body dynamic action shot directly illustrating Act 2's travel/movement/obstacle from the Written Story (strong left-to-right motion!) + `SWOOSH!`\n" +
+    "     * **P6 (Act 2 • Beat 3 — Midpoint Twist):** **Over-the-shoulder 3/4 rear confrontation** (Opposition/obstacle LEFT facing RIGHT, Hero foreground-RIGHT seen in 3/4 BACK-PROFILE looking LEFT) + `ZAP!`\n" +
+    "     * **P7 (Act 3 • Beat 1 — Clash/Test):** Dynamic action clash/dodge shot directly from Act 3 (opposing motion LEFT vs RIGHT, flying props/effects from the story!) + `CLANG!`\n" +
+    "     * **P8 (Act 3 • Beat 2 — Escalating Crisis):** Tense multi-character standoff directly from Act 3 (characters facing each other across the frame, urgent expressions!) + `WHOOSH!`\n" +
+    "     * **P9 (Act 3 • Beat 3 — Turning Point):** **Dead-center 0° STRAIGHT FRONT-FACING CLOSE-UP** (Protagonist staring STRAIGHT into camera having the Act 3 realization/breakthrough with the story's key prop!)\n" +
+    "     * **P10 (Act 4 • Beat 1 — MR. TIEN Cameo 2):** **Low-angle rear over-the-shoulder mentoring shot** (Story heroes seen from BEHIND at bottom foreground looking UP at **YOUTHFUL CHUBBY MR. TIEN** centered above with `BAIGIAIDENROI.COM` banner delivering the Act 4 key tip!) + `ZAP!`\n" +
+    "     * **P11 (Act 4 • Beat 2 — MR. TIEN Cameo 3 & Climax):** Diagonal comedic victory climax (**YOUTHFUL CHUBBY MR. TIEN** LEFT cheering/calling into `BAIGIAIDENROI.COM` megaphone facing RIGHT while story heroes execute the Act 4 winning move!) + `CRASH!`\n" +
+    "     * **P12 (Act 4 • Beat 3 — Resolution & Cliffhanger):** **Heroic FULL BACK-VIEW wide panoramic finale** (Story hero seen from BEHIND celebrating Act 4's exact ending & cliffhanger with the story's companions/setting!)\n" +
+    "3. **STORY-ACCURATE POLISHED CAST & YOUTHFUL CHUBBY KIND MR. TIEN LOCK (NEVER OLD / ZERO WRINKLES!):**\n" +
     "   - **MR. TIEN (ONLY PANELS 4, 10, 11):** Visibly CHUBBY/PLUMP **youthful young-adult Vietnamese teacher (~28-32 years old)** with a **smooth, wrinkle-free, youthful, warm, kind-hearted, beaming friendly round face ('tre trung, phuc hau, de thuong' — ZERO wrinkles, ZERO aging lines!)**, **round glasses**, **neat short swept-back / side-cropped solid-black hair (STRICTLY NEVER middle-parted curtain hair / 're toc 2 mai'!)**, crisp white collared button-up shirt (or clean casual T-shirt), holding `BAIGIAIDENROI.COM` board/banner/megaphone!\n" +
-    "   - **DIVERSE SUPPORTING CAST:** Include expressive young protagonist, graceful female heroine/companion (long hair or ponytail, lively eyes), wise elder, slick dark-coated rival, and varied villagers — distinct silhouettes, facial angles & lively manga expressions across every panel!\n" +
-    "   - **STRICTLY ZERO FLOATING KEYWORD TAGS/PILL BOXES IN PANEL CORNERS:** ALL keywords live ONLY inside crisp oval speech bubbles varied across TOP-LEFT, TOP-RIGHT, BOTTOM-LEFT, BOTTOM-RIGHT! **100% PURE ENGLISH ONLY.**\n" +
-    "4. **EXACTLY 3 LOGICALLY INTERACTIVE VOCAB-ONLY SPEECH BUBBLES PER PANEL (12 × 3 = 36 VOCAB — ZERO RANDOM KEYWORD DUMPING!):**\n" +
-    "   - **STEP 1 — GROUP BY PLOT BEAT BEFORE SCRIPTING:** You may freely REORDER the 36 VOCAB collocations below across Panels 1–12 so the 3 keywords inside EACH panel belong 100% LOGICALLY to the SAME scene & conversation (ZERO random unrelated keywords dumped together!). Use ONLY VOCABULARY collocations (ZERO Word Form single words, ZERO Prep/Phrasal Verbs, ZERO `*`).\n" +
+    "   - **STORY CAST BIBLE:** Define EVERY character in `[SECTION B]` strictly from the Written Story (use their EXACT names, roles, costumes, and props from Part 8A; ensure distinct silhouettes, genders & expressive manga faces)!\n" +
+    "   - **STRICTLY ZERO FLOATING KEYWORD TAGS/PILL BOXES IN PANEL CORNERS:** ALL keywords live ONLY inside crisp oval speech bubbles! **100% PURE ENGLISH ONLY.**\n" +
+    "4. **EXACTLY 3 CHRONOLOGICALLY STORY-SYNCED INTERACTIVE VOCAB SPEECH BUBBLES PER PANEL (12 × 3 = 36 VOCAB — ZERO REORDERING / ZERO RANDOM DUMPING!):**\n" +
+    "   - **STEP 1 — STRICT 1:1 CHRONOLOGICAL SYNC WITH WRITTEN STORY:** Each panel MUST use the **EXACT 3 PRE-ALLOCATED VOCABULARY KEYWORDS** listed for that panel below (which already match Act 1=P1–3, Act 2=P4–6, Act 3=P7–9, Act 4=P10–12 of the Written Story in exact chronological order — DO NOT shuffle keywords to wrong Acts!). ZERO Word Form single words, ZERO Prep/Phrasal Verbs, ZERO `*`.\n" +
     "   - **STEP 2 — REAL CHARACTER INTERACTION & ALTERNATING VERB PHRASES:** Every panel's 3 bubbles MUST read as a **genuine, clear back-and-forth exchange between characters** (Character A warns/tempts/asks ➔ Character B reacts/refutes/acts ➔ Punchline/lesson!), prioritizing **alternating strong VERB PHRASES / action imperatives** (`KEEP LONG-STANDING CUSTOMS!`, `MEET DEADLINES, HERO!`, `EAT DEEP-FRIED DISHES!`, `STAY AWAY FROM JUNK!`, `TAKE NOTES FAST!`, `SEIZE OPPORTUNITY!`) alongside natural reactions (`OUR EXTENDED FAMILY!`, `A VIRTUAL REALITY TRAP!`, `CLOSE-KNIT COMMUNITY!`). Reading ONLY Panels 1–12 in order MUST tell a crystal-clear, entertaining, 100% logical story!\n" +
     "   - **PREFER CRISP, SHORT, GIANT KW PHRASES / IMPERATIVES (2–4 words/bubble — NEVER forced long sentences!):** Direct punchy bubbles like `OUR EXTENDED FAMILY!`, `STAY FAMILY-ORIENTED!`, `SUCH A GENERATION GAP!`, `A BUDDHIST MONK!`, `WELL-PRESERVED TRADITIONS!`, `PASS DOWN THROUGH US!`, `MEET DEADLINES, HERO!`, `EAT DEEP-FRIED DISHES!`, `STAY AWAY FROM JUNK!`, `ACCESS INFORMATION WISELY!`, `CLOSE-KNIT COMMUNITY!` keep text huge and clean.\n" +
     "   - **GRAMMAR RULE WHEN SUBJECT IS PRESENT:** Whenever a bubble includes a subject (`I`, `YOU`, `WE`, `HE`, `SHE`, `IT`, `THEY`), MUST conjugate `BE` / verb & articles naturally (`✗ YOU BE DEPENDENT ON IT!` ➔ `✓ YOU ARE DEPENDENT ON IT!`, `✗ SAVE THIS DYE FABRIC!` ➔ `✓ WE DYE THIS FABRIC!`, `✗ I KEEP PROMISE!` ➔ `✓ I KEEP MY PROMISE!`, `✗ TURN OUT TO FAIL?!` ➔ `✓ IT TURNED OUT TO FAIL?!`).\n" +
@@ -4851,9 +4852,12 @@ function buildStage5SuperPrompt_(partNum, ctx) {
     "2. **CỐT TRUYỆN 4 HỒI LIÊN HOÀN GIÀU TWIST LOGIC & CẤM TRÙNG TUYỆT ĐỐI OLD STORY:**\n" +
     "   - ĐỌC KỸ `KHO TRUYỆN CŨ CẤM LẶP` bên dưới: **CẤM TUYỆT ĐỐI** tái sử dụng dù chỉ 1 **Nhân vật**, 1 **Bối cảnh**, 1 **Bảo bối/Vật phẩm** hay 1 **Mô-típ/Twist** nào đã xuất hiện ở các Unit trước dưới mọi hình thức!\n" +
     "   - Thể loại: **Thần thoại Trung Hoa / Tiên hiệp (Chinese mythology / xianxia)** hoàn toàn mới mẻ, lôi cuốn, chỉnh chu, hài hước thông minh, triển khai mạch lạc theo **4 Hồi liên hoàn** (Hồi 1: Mở màn & Xung đột -> Hồi 2: Bước ngoặt bất ngờ 1 -> Hồi 3: Phản twist lật kèo logic 2 -> Hồi 4: Cao trào bẻ lái & Kết mở gây tò mò). CẤM: space rift, dimensional crack, VR simulation, dream ending.\n" +
-    "3. **PART 8A — 4 ĐOẠN VĂN KỂ CHUYỆN LIỀN MẠCH ĐỒNG BỘ 1:1 VỚI COMIC 12 KHUNG (MỖI HỒI = 3 NHỊP CẢNH × 3 CỤM VOCAB = 9 CỤM/HỒI ➔ TỔNG 36 CỤM THUẦN VOCABULARY):**\n" +
-    "   - Viết ĐÚNG **4 đoạn văn kể chuyện liền mạch** ứng với 4 Hồi (Hồi 1 = Khung 1–3, Hồi 2 = Khung 4–6, Hồi 3 = Khung 7–9, Hồi 4 = Khung 10–12; KHÔNG ghi nhãn `P1:`, `Hồi 1:`...). TẤT CẢ các câu trong cùng 1 Hồi (6–9 câu/đoạn) BẮT BUỘC viết LIỀN NHAU thành 1 đoạn văn trôi chảy!\n" +
-    "   - **KHÓA ĐỒNG BỘ TỪ KHÓA ĐIỀN KHUYẾT 100% THUẦN VOCABULARY (CẤM WORD FORM & CẤM PREP/PHRASAL VERB!):** CHỈ chọn đúng **36 cụm từ khóa từ danh sách PART 3 VOCABULARY** bên dưới (MỖI HỒI lồng ghép ĐÚNG **9 cụm VOCAB độc nhất**, không lặp lại cụm nào, theo cú pháp `[emoji] [EXACT UPPERCASE VOCAB KW] (nghĩa tiếng Việt)` — CẤM dấu `*`!). 36 cụm IN HOA này sẽ được hệ thống khóa 1:1 làm ĐÚNG 36 bóng thoại cho Truyện tranh 12 khung ở nhịp sau để học sinh đọc Comic ➔ làm bài điền khuyết Story khớp 100% từng cảnh!\n" +
+    "3. **PART 8A — 4 ĐOẠN VĂN KỂ CHUYỆN LIỀN MẠCH SIÊU LOGIC, NGỮ PHÁP VIỆT–ANH CHUẨN 100% & ĐỒNG BỘ 1:1 VỚI 12 KHUNG COMIC:**\n" +
+    "   - **1 BỐI CẢNH THỐNG NHẤT & 12 NHỊP CẢNH LIỀN MẠCH (4 HỒI × 3 CẢNH = 12 KHUNG TRANH):** Giữ nguyên 1 thế giới & dòng thời gian nhất quán từ đầu đến cuối (CẤM nhảy bối cảnh phi lý kiểu đang cổ đại bỗng nhảy sang Thượng Hải 2099 rồi nhảy sang hồ băng!). Viết ĐÚNG **4 đoạn văn kể chuyện liền mạch** (KHÔNG ghi nhãn `P1:`, `Hồi 1:`...), mỗi đoạn 6–9 câu liền mạch nhưng tuần tự qua **3 cảnh hành động rõ ràng** để chuyển thể 1:1 sang Comic: Hồi 1 = Cảnh 1–3 (Mở màn & biến cố), Hồi 2 = Cảnh 4–6 (Thầy Tiến gợi ý & thử thách đầu), Hồi 3 = Cảnh 7–9 (Đối đầu gay cấn & bước ngoặt), Hồi 4 = Cảnh 10–12 (Thầy Tiến chốt bí kíp, chiến thắng & kết mở).\n" +
+    "   - **LUẬT NGỮ PHÁP VIỆT–ANH TUYỆT ĐỐI (CẤM DÙNG DANH TỪ TIẾNG ANH THAY ĐỘNG TỪ TIẾNG VIỆT!):**\n" +
+    "     * Nếu từ khóa là **DANH TỪ / CỤM DANH TỪ** (`ANCIENT CITY`, `ART EXHIBITION`, `ECOLOGICAL FOOTPRINT`, `RECOGNISABLE LANDMARK`, `ROCK FORMATION`), BẮT BUỘC phải có **động từ tiếng Việt tự nhiên đứng trước** (`tình cờ đến một 🗺️ RECOGNISABLE LANDMARK`, `đang tham quan 🖼️ ART EXHIBITION`, `để lại 👣 ECOLOGICAL FOOTPRINT`) — **CẤM TUYỆT ĐỐI** viết cụt ngớ ngẩn kiểu `✗ tình cờ RECOGNISABLE LANDMARK một nhóm thanh niên đang ART EXHIBITION` hay `✗ luôn ECOLOGICAL FOOTPRINT`!\n" +
+    "     * Chỉ đặt ở vị trí động từ khi từ khóa là **ĐỘNG TỪ / CỤM ĐỘNG TỪ** (`RAISE AWARENESS`, `TAKE ACTION`, `PROTECT WILDLIFE`).\n" +
+    "   - **KHÓA 36 CỤM THUẦN VOCABULARY (PART 3 ONLY — 9 CỤM/HỒI = 3 CỤM/CẢNH):** Chọn đúng **36 cụm từ khóa từ PART 3 VOCABULARY** (nhóm 3 cụm cùng bối cảnh vào cùng 1 cảnh hành động, KHÔNG lặp, CẤM Word Form & Prep/Phrasal Verb!), cú pháp `[emoji] [EXACT UPPERCASE VOCAB KW] (nghĩa tiếng Việt)` (CẤM `*`!). 36 cụm này sẽ được khóa 1:1 theo đúng thứ tự thành 36 bóng thoại của Truyện tranh 12 khung để đọc Comic và đọc Truyện khớp nhau 100%!\n" +
     "4. **LUẬT EMOJI ĐÚNG NGHĨA & ĐỘC NHẤT 100% (UNIQUE SEMANTIC EMOJI LOCK):**\n" +
     "   - MỌI từ khóa trong truyện PHẢI đi với **1 emoji phản ánh CHÍNH XÁC nghĩa hành động/vật thể của từ khóa đó** (VD: `🔓 BREAK INTO`, `🎨 DYE FABRIC`, `👨‍👩‍👧‍👦 EXTENDED FAMILY`, `⏳ GENERATION GAP`, `🤝 STRENGTHEN BONDS`, `🏛️ ANCIENT TEMPLES`).\n" +
     "   - **TUYỆT ĐỐI KHÔNG TRÙNG LẶP EMOJI** xuyên suốt cả truyện (mỗi emoji chỉ xuất hiện ĐÚNG 1 LẦN DUY NHẤT!). CẤM dùng emoji vô nghĩa/lệch pha (`🛑`, `🐒`, `🍵` nếu không đúng nghĩa!).\n" +

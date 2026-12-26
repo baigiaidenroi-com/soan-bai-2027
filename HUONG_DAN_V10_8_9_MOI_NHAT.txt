@@ -1,0 +1,18 @@
+================================================================================
+ELT STUDIO 2027 — V10.8.9 MASTER PRECISION & SOLO-FLOW
+Cập nhật: 26/12/2026 18:55:00 (Giờ VN)
+================================================================================
+
+BƯỚC 1 — CẬP NHẬT APPS SCRIPT (15 GIÂY):
+1. Dán `Code_gs_V10_8_9_FULL.js` vào `Code.gs` -> Lưu -> Triển khai -> Quản lý các bản triển khai -> ✏️ -> Chọn **Phiên bản mới** -> Triển khai.
+
+BƯỚC 2 — ĐẨY FRONTEND GITHUB / VERCEL (15 GIÂY):
+1. Giải nén đè `ELT_SOAN_BAI_2027_V10_8_9_MASTER_FULL_AZ.zip` vào thư mục dự án (xóa file `HUONG_DAN_V10_8_8_MOI_NHAT.txt` cũ).
+2. Nhấp đúp `1_CLICK_DAY_LEN_GITHUB.bat` (chuẩn Windows CRLF 100%) -> đợi ~25 giây.
+
+BƯỚC 3 — NGHIỆM THU 5 PHÚT:
+1. Mở Web App -> `Ctrl + Shift + R` xác nhận huy hiệu **`V10.8.9`**.
+2. Mở `L8_UNIT_7`: thấy 100% từ thuộc file Word Form Ô 4 được **IN ĐỎ ĐẬM + huy hiệu `📘 File WF`**, bấm **`🧹 Chỉ Dọn Lỗi Khung WF`** (dọn 16 dấu * nhầm cũ mà KHÔNG đụng Vocab/Prep!), và kiểm tra 2 cột **`❌ CHƯA CÓ ↔ ✅ ĐÃ CÓ`** nằm cạnh nhau.
+3. Mở `L7_UNIT_7`: thanh đối chiếu WF Ô 4 sạch bóng 30 từ rác câu văn.
+4. Kiểm tra đủ 5 nút **`📂 Check Drive`** từ B2 -> B3 -> B4 -> B5 -> B6.
+5. Bấm chạy lại P6 / P10C: thấy ngay Progress Bar trên cùng + thanh tiến độ trên từng thẻ Prompt + huy hiệu **`🧠 <tên model>`**; tạo ảnh xác nhận nhân vật Shonen sắc nét (hết nét trẻ con) + nền 85% trắng thoáng chuẩn `L9_UNIT_6_STORY_3.png` và hết `I BE`.

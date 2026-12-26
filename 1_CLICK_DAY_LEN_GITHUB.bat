@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul
-title ELT STUDIO 2027 V10.8.8 - 1-CLICK ZERO-GIT DEPLOYER (KHONG CAN CAI GIT)
+title ELT STUDIO 2027 V10.8.9 - 1-CLICK ZERO-GIT DEPLOYER (KHONG CAN CAI GIT)
 color 0A
 set "SELF_BAT=%~f0"
 set "WORK_DIR=%~dp0"
@@ -28,7 +28,7 @@ $workDir = $env:WORK_DIR.TrimEnd('\')
 Set-Location $workDir
 
 Write-Host "================================================================================" -ForegroundColor Cyan
-Write-Host "  ELT STUDIO 2027 V10.8.8 - 1-CLICK DAY CODE LEN GITHUB (ZERO-GIT 100%)" -ForegroundColor Green
+Write-Host "  ELT STUDIO 2027 V10.8.9 - 1-CLICK DAY CODE LEN GITHUB (ZERO-GIT 100%)" -ForegroundColor Green
 Write-Host "  Khong can cai Git for Windows | Chay thang qua GitHub API | Tu cap nhat PC+MB" -ForegroundColor Yellow
 Write-Host "================================================================================" -ForegroundColor Cyan
 Write-Host ""
@@ -240,7 +240,7 @@ try {
   $giPath = Join-Path $workDir ".gitignore"
   $giBytes = if (Test-Path $giPath) { [System.IO.File]::ReadAllBytes($giPath) } else { [System.Text.Encoding]::UTF8.GetBytes(".github_deploy_config.json`n*.zip`n") }
   $initBody = @{
-    message = "Khoi tao Repo ELT Studio 2027 V10.8.8 ($nowVN)"
+    message = "Khoi tao Repo ELT Studio 2027 V10.8.9 ($nowVN)"
     content = [System.Convert]::ToBase64String($giBytes)
     branch  = $branch
   }
@@ -311,7 +311,7 @@ if ($treeEntries.Count -eq 0) {
       tree      = $treeArray
     }
     $newCommit = Invoke-GhApi "POST" "$apiBase/git/commits" @{
-      message = "Cap nhat ELT Studio 2027 V10.8.8 ($nowVN)"
+      message = "Cap nhat ELT Studio 2027 V10.8.9 ($nowVN)"
       tree    = $newTree.sha
       parents = [object[]]@($parentSha)
     }

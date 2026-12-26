@@ -1,13 +1,14 @@
 {
-    "version":  "10.8.8",
+    "version":  "10.8.9",
     "autoReloadWhenIdle":  false,
-    "note":  "V10.8.8 MASTER ULTRA-FAST \u0026 CLEAN-LINE: Vá lỗi regex \\S{8,} -\u003e [^\\n]{8,} để chuẩn hóa đúng 5 từ nhập tay trong ~6–8s; tăng tốc Bước 3 1-cột (~15–25s thay vì 10 phút) + 4 luồng Tier 2; thêm Bản đồ đối chiếu 100% từ khóa file Word Form Ô 4 giống Bản đồ MUST + ưu tiên khóa 100% từ file WF + link mở thẳng Drive; nâng cấp 6 Image Prompts sang Cel-Line 80–85% nền trắng trống giống L9_UNIT_6_STORY_2.png + tự sửa lỗi I BE trong Comic; tẩy Chạy / Chạy Lại Part Này ngay khi nạp từ Drive!",
+    "note":  "V10.8.9 MASTER PRECISION \u0026 SOLO-FLOW: In ĐỎ NỔI BẬT + huy hiệu 📘 File WF cho 100% từ thuộc file Word Form Ô 4 và bỏ gắn nhầm dấu *; lọc tinh sạch từ file WF Ô 4 (hết 30 từ rác câu văn trên L7) + lưới 2 cột đối chiếu Chưa Có / Đã Có cạnh nhau + nút 🧹 Chỉ Dọn Lỗi Khung WF/Vocab/Prep không đụng khung khác; bật Progress Bar + đếm số prompt + hiện rõ Model 🧠 trên mọi thẻ Prompt \u0026 nhãn tốc độ ⚡ Nhanh vs 🐢 Suy luận sâu + Việt hóa thanh đồng bộ saveStage5DirectResult; gắn nút 📂 Check Drive xuyên suốt B1→B6; khóa phong cách Mature Sharp Shonen/Xianxia (6.5–7 đầu, cấm tranh con nít) trên nền 85% trắng trống chuẩn L9_UNIT_6_STORY_3.png + sửa I BE trên cả rerun P10C; hỗ trợ chạy riêng chỉ 1 file Word Form từ B1→P1!",
     "changelog":  [
-                      "⚡ SỬA TẬN GỐC LỖI BỔ SUNG TỪ NHẬP TAY (L0-35): Sửa regex `ví dụ:\\s*\\S{8,}` thành `[^\\n]{8,}` để nhận diện CHÍNH XÁC chỉ các từ mới nhập tay (không gửi nhầm cả 33 từ gây timeout) — sinh đủ IPA, Phát sinh, Dễ nhầm, Ví dụ trong ~6–8 giây và giữ 100% bài đã sửa.",
-                      "🚀 TĂNG TỐC AI BƯỚC 3 \u0026 TIER 2 GẤP 3–10 LẦN (L0-36): Thêm Chế độ Nhanh 1 Cột khi Bước 3 chỉ tick 1 danh sách (chỉ tick Word Form chạy ~15–25s thay vì 10 phút); nâng song song Tier 2 lên 4 luồng; rút trần timeout JSON xuống 38s/62s.",
-                      "📘 BẢN ĐỒ ĐỐI CHIẾU 100% TỪ FILE WORDFORM Ô 4 GIỐNG BẢN ĐỒ MUST (L0-37): `extractAllWfKeywordsFromSourceV1088` bóc 100% từ khóa từ bảng \u0026 ngoặc đơn `(interest)`, `(annoy)`, `(hot)`, `(low)`, `(globe)`, `(value)` trong `04_WORDFORM_SOURCE.txt` (kèm link mở trực tiếp file Drive ngay trên Ô 4), ưu tiên khóa 100% vào WF và hiện thanh chip Xanh/Đỏ + nút `✨ Tự Sinh \u0026 Thêm Hết Vào WF` ngay trên Bước 3 \u0026 Bước 4!",
-                      "🎨 CEL-LINE HIGH-CONTRAST 80–85% NỀN TRẮNG TINH \u0026 SỬA `I BE` COMIC (L0-38, L0-39): Chuẩn hóa 6 Image Prompts đúng 2 yếu tố đồ họa (viền đậm + mảng đen tóc/áo trên 80–85% nền trắng trống, cấm tuyệt đối mưa gạch/khói tối/rừng dày/crosshatching đúng chuẩn `L9_UNIT_6_STORY_2.png`); thêm `s5FixComicBeGrammarV1088` tự sửa `I BE`/`WEAPONS BE` → `I AM`/`WEAPONS ARE`; tự tẩy `Chạy / Chạy Lại Part Này` ngay khi nạp bài cũ từ Drive."
+                      "🟥 TỪ FILE WF IN ĐỎ NỔI BẬT + HẾT GẮN NHẦM * (L0-40): Sửa `fromWfFile` không ép `forceMust: true` (diệt 16 lỗi gắn nhầm `*` trên L8); in chữ ĐỎ ĐẬM `#dc2626` + huy hiệu `📘 File WF` cho 100% từ thuộc file Word Form Ô 4 ngay trong khung WF.",
+                      "📘 ĐỐI CHIẾU 2 CỘT CHƯA CÓ ↔ ĐÃ CÓ + DỌN LỖI RIÊNG TỪNG KHUNG (L0-41): Lọc sạch câu văn xuống dòng trên L7 (0% từ rác); xếp 2 cột Chưa có / Đã có đặt cạnh nhau; thêm nút `🧹 Chỉ Dọn Lỗi Khung WF / Vocab / Prep` không đụng khung còn lại.",
+                      "📊 PROGRESS BAR + HIỆN TÊN MODEL 🧠 KHẮP APP + NHÃN TỐC ĐỘ (L0-42): Hiện progress bar khi chạy lại Image Prompt (P6/P7C/P8B/P10C), lưu \u0026 hiển thị `🧠 \u003cmodel\u003e` trên mọi thẻ Prompt, gắn nhãn `⚡ Nhanh ~10–25s` vs `🐢 Suy luận sâu ~60–120s`, Việt hóa `saveStage5DirectResult` thành `☁️ Lưu kết quả Part vào Drive B5`.",
+                      "📂 NÚT CHECK DRIVE XUYÊN SUỐT B1→B6 \u0026 CHẠY RIÊNG 1 FILE WORD FORM (L0-43, L0-45): Trả đầy đủ `driveUrls` B1–B6 gắn nút `📂 Check Drive` ở mọi bước; mở khóa chạy độc lập chỉ 1 file Word Form từ Ô 4 → B3 WF → B4 → P1: Word Form.",
+                      "🎨 MATURE SHARP SHONEN/XIANXIA TRÊN 85% NỀN TRẮNG TRỐNG \u0026 SỬA `I BE` RERUN P10C (L0-44): Khóa tỷ lệ 6.5–7 đầu sắc nét (cấm tuyệt đối nét vẽ trẻ con) + 85% nền trắng trống chuẩn `L9_UNIT_6_STORY_3.png`; nối `s5FixComicBeGrammarV1088` vào cả luồng rerun P10C."
                   ],
-    "buildId":  "20261226_180706",
-    "updatedAtVN":  "26/12/2026 18:07:06"
+    "buildId":  "20261226_185756",
+    "updatedAtVN":  "26/12/2026 18:57:56"
 }

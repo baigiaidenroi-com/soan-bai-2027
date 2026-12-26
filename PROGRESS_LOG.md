@@ -1,4 +1,4 @@
-# NHẬT KÝ TIẾN ĐỘ — ELT STUDIO 2027 (V10.8.5)
+# NHẬT KÝ TIẾN ĐỘ — ELT STUDIO 2027 (V10.8.6)
 
 - [x] **V3.0.0-FINAL — LÕI OCR 3 TẦNG, BÀN SO SÁNH & MOBILE:** Lõi OCR 3 tầng, IndexedDB, Auto-Updater, 1-Click GitHub Deployer.
 - [x] **V7.x → V10.5.0 — ZERO-NLM, 4-GRADE MULTITASK, SOLVER & CLOUD SYNC:** Chạy trực tiếp 18+ Key Gemini/Groq, TSV Trả Bài đẩy Google Sheets, Giải Đề 3 dạng, xuất `.DOCX` OOXML A4 + 6 ảnh manga, đồng bộ PC ↔ Mobile.
@@ -8,3 +8,4 @@
 - [x] **V10.8.3 — MASTER ZERO-LOOPHOLE (26/12/2026):** Vá tận gốc `L0-06`→`L0-10` từ 6 ảnh chụp thực tế `L7_UNIT_7` (khớp MUST số ít/số nhiều `lane/lanes`/`handlebars`, bảo vệ MUST đa từ `zebra crossing`, timeout 90s + thông báo hạ cấp minh bạch cho `hydrogen`/`pro`, `Chạy Lại AI` Vocab đủ 50/50 + Rescue 100% MUST, bảo vệ dòng `Dễ nhầm:` Prep).
 - [x] **V10.8.4 — MASTER ZERO-CONFLICT (26/12/2026):** Hoàn thiện đủ 4 Chốt Khóa Vĩnh Viễn cho toàn bộ lỗi `L0-06`→`L0-14` (xóa xung đột gắn nhầm `*` WF, sửa stem `-es`, bổ sung SSOT `buildVocabBoxState` + `pruneSubsumedVocabBlocks` cho 100% caller `validateCandidate`, chặn `quiz/quizzes`, đồng bộ Rulebook FE↔BE & 4 hồ sơ quản trị).
 - [x] **V10.8.5 — MASTER ZERO-DROP (26/12/2026):** Vá tận gốc `L0-15`→`L0-19` từ 5 ảnh chụp thực tế `V10.8.4` (chuẩn hóa CEFR L7 đạt đủ 50/50 Vocab, ưu tiên MUST toàn cục 3 Theme không còn rớt 5 MUST, `collidingStems` + `findEmergencyMustColloc` diệt 100% lỗi kẹt `CAR ROOF`, chặn `definitions EXPLANATION`, đồng bộ Bản đồ MUST & dấu `*` trung thực sau Bước 3).
+- [x] **V10.8.6 — MASTER FULL-SUITE (26/12/2026):** Đối chiếu 1:1 trọn bộ 13 Super Prompts Part 1–10 & vá trọn `L0-20`→`L0-28`: Tường lửa Vocab 10 lớp, Rescan Vocab 100% MUST + Prep đúng 20/20, cô lập UNDO/REDO riêng từng Khối/Bài, Word `.DOCX` ASCII Tree 9.5pt/11pt + tiêu đề Phát Âm + 2 nhánh lớn `[PREPOSITIONS]` & `[PHRASAL VERBS]` xếp A–Z + FULL `⚡ BẪY:` cả 3 cây, khôi phục khung 7 mục Part 6 + Shonen/Seinen Manga + khóa 100% phái sinh WF & cụm Prep đủ giới từ.

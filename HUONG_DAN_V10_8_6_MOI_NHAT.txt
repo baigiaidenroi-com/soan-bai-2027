@@ -1,0 +1,18 @@
+================================================================================
+ELT STUDIO 2027 — V10.8.6 MASTER FULL-SUITE
+Cập nhật: 26/12/2026 14:55:00 (Giờ VN)
+================================================================================
+
+BƯỚC 1 — CẬP NHẬT APPS SCRIPT (15 GIÂY):
+1. Dán `Code_gs_V10_8_6_FULL.js` vào `Code.gs` -> Lưu -> Triển khai -> Quản lý các bản triển khai -> ✏️ -> Chọn **Phiên bản mới** -> Triển khai.
+
+BƯỚC 2 — ĐẨY FRONTEND GITHUB / VERCEL (15 GIÂY):
+1. Giải nén đè `ELT_SOAN_BAI_2027_V10_8_6_MASTER_FULL_AZ.zip` vào thư mục dự án (xóa file `HUONG_DAN_V10_8_5_MOI_NHAT.txt` cũ).
+2. Nhấp đúp `1_CLICK_DAY_LEN_GITHUB.bat` (chuẩn Windows CRLF 100%) -> đợi ~25 giây.
+
+BƯỚC 3 — NGHIỆM THU 5 PHÚT:
+1. Mở Web App -> `Ctrl + Shift + R` xác nhận huy hiệu **`V10.8.6`**.
+2. Đổi qua lại L7 <-> L8 <-> L9 xác nhận nút `↩️ Undo` tách riêng hoàn toàn từng Khối/Bài.
+3. Chạy lại Vocab hoặc Master Fix B4 xác nhận sạch `have LOWER`, `turn DEVICE`, `UNDERSTAND long`, `DURE the day`, `keep BOTH`, Prep đúng 20/20, MUST 20/20.
+4. Xuất `.DOCX` xác nhận: có tiêu đề `PHẦN PHÁT ÂM — PHONETICS MINDMAP` phía trên mindmap; ASCII tree chữ 9.5pt & chỉ từ khóa/giới từ IN ĐẬM 11pt; Prep đúng 2 nhánh lớn `[PREPOSITIONS]` & `[PHRASAL VERBS]` xếp A–Z; đủ nhánh `⚡ BẪY: ... => _______________` trên cả WF/Prep/Vocab.
+5. Chạy lại Part 6 & Part 10C xác nhận 100% phái sinh WF & cụm Prep đủ giới từ, phong cách Shonen/Seinen Manga sắc nét.

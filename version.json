@@ -1,12 +1,13 @@
 {
-    "version":  "10.8.5",
+    "version":  "10.8.6",
     "autoReloadWhenIdle":  false,
-    "note":  "V10.8.5 MASTER ZERO-DROP: Diệt tận gốc tình trạng hụt 31/50 Vocab, rớt 5 MUST sau Bước 3 và kẹt `CAR ROOF (voc_dup_content_root)` — (1) Chuẩn hóa trần CEFR riêng cho Lớp 7 (ngừng kế thừa nhầm kho A1+A2 của L8/L9) + 3 vòng vét OCR toàn văn để Vocab luôn đạt 50/50, (2) Xếp ưu tiên MUST toàn cục trên cả 3 Theme trong `auditAndCleanBlueprintV85` (MUST đa từ \u003e MUST đơn \u003e Bổ sung) để từ thường ở Theme 1 không bao giờ xóa MUST ở Theme 2–3, (3) `validateCandidate` trả về chính xác `collidingStems` + `moveMissingMustToTargetBoxV86` \u0026 `rescueMissingMustIntoBlueprintV90` retry 2 vòng cấm đích danh từ phụ đụng gốc + dự phòng SSOT `findEmergencyMustColloc` đạt 100% thành công, (4) Chặn rác đề thi `definitions/explanation`, (5) Tự chốt dấu `*` \u0026 cập nhật Bản đồ phủ MUST trung thực 100% sau Bước 3!",
+    "note":  "V10.8.6 MASTER FULL-SUITE: Đối chiếu 1:1 trọn bộ 13 Super Prompts Part 1–10 \u0026 khóa triệt để 8 nhóm lỗi — Tường lửa Vocab 10 lớp, Rescan Vocab 100% MUST + Prep 20/20, cô lập UNDO/REDO theo Khối/Bài, Word .DOCX ASCII Tree 9.5/11pt + tiêu đề Phát Âm + 2 nhánh Prep A–Z + FULL ⚡ BẪY trên cả 3 cây, khôi phục khung 7 mục Part 6 + Shonen/Seinen Manga + tự vá 100% phái sinh WF \u0026 cụm Prep đủ giới từ!",
     "changelog":  [
-                      "📦 KHẮC PHỤC TRIỆT ĐỂ HỤT 31/50 VOCAB Ở LỚP 7 (L0-15): Tách riêng trần A1 cho L7 (ngừng kế thừa nhầm kho A1+A2 của L8/L9 tại `getVocabInvalidReasonV89` \u0026 `getGradeCefrFloorSetV74`); mở `allowSubsumedPool` ở `rankGrounded` và nâng vòng vét OCR Bước 3 lên 3 lượt toàn văn để đạt đủ 50/50.",
-                      "🎯 XẾP ƯU TIÊN MUST TOÀN CỤC TRÊN CẢ 3 THEME \u0026 ĐỒNG BỘ BẢN ĐỒ MUST THẬT (L0-16, L0-19): `auditAndCleanBlueprintV85` xử lý toàn bộ MUST đa từ \u003e MUST đơn trước mọi từ bổ sung trên cả 3 Theme (0% mất 5 MUST như `obey traffic rules, passenger, pedestrian, roof, vehicle`); chạy `enforceExactMustStarsSingleBoxV74` \u0026 cập nhật `s3MustCoverageBox` theo kết quả thực tế sau Bước 3.",
-                      "🛡️ CHỐNG KẸT `CAR ROOF (voc_dup_content_root)` 100% \u0026 DIỆT `definitions EXPLANATION` (L0-17, L0-18): `ELT_RULE_ENGINE.validateCandidate` trả `collidingStems` chính xác để retry 2 lượt cấm đích danh cụm/từ phụ đụng gốc + dự phòng SSOT `findEmergencyMustColloc` đạt tỷ lệ chuyển MUST 100%; thêm `definition/explanation/instruction/worksheet/glossary/rubric` vào `VOCAB_META_NOISE_V89`."
+                      "🛡️ TƯỜNG LỬA VOCAB 10 LỚP \u0026 ZERO-DROP MUST RESCAN (L0-20, L0-21): Chặn `have LOWER`, `UNDERSTAND long`, `turn DEVICE`, `keep BOTH`, `DURE the day`; nối `findEmergencyMustColloc` vào `Chạy Lại AI Vocab`; khóa trần Prep 20/20; mở rộng pool L6/L7 \u0026 4 vòng vét Bước 3.",
+                      "↩️ CÔ LẬP HOÀN TOÀN UNDO/REDO THEO KHỐI \u0026 BÀI (L0-22): Chuyển `curationHistoryV99` sang `curationHistoryByJobV1086[jobKey]` để L6/L7/L8/L9 độc lập 100%.",
+                      "📄 WORD .DOCX ASCII TREE 9.5pt/11pt + 2 NHÁNH PREP A–Z + FULL ⚡ BẪY + TIÊU ĐỀ PHÁT ÂM (L0-23→L0-25): Banner PHẦN PHÁT ÂM — PHONETICS MINDMAP trên đầu mindmap; 9.5pt toàn văn \u0026 11pt BOLD từ khóa/giới từ; 2 nhánh lớn [PREPOSITIONS] \u0026 [PHRASAL VERBS] xếp A–Z; FULL ⚡ BẪY trên cả 3 cây WF/Prep/Vocab.",
+                      "🎨 ĐỒNG BỘ 13 SUPER PROMPTS PART 1–10 + SHONEN/SEINEN MANGA \u0026 KHÓA 100% PHÁI SINH / GIỚI TỪ (L0-27, L0-28): Khôi phục đầy đủ khung 7 mục + 4-row/3-row Part 6 trên Frontend; nâng cấp 6 Image Prompts (Part 6, 7C, 8B, 10C) sang Published Shonen/Seinen Manga; hậu kiểm tự vá 100% phái sinh WF \u0026 cụm Prep đủ giới từ."
                   ],
-    "buildId":  "20261226_124326",
-    "updatedAtVN":  "26/12/2026 12:43:26"
+    "buildId":  "20261226_151901",
+    "updatedAtVN":  "26/12/2026 15:19:01"
 }

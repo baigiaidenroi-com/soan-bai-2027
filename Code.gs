@@ -1,5 +1,5 @@
 // =========================================================================================
-// ELT STUDIO 2027 V10.8.5 MASTER ZERO-DROP (ZERO-BYPASS 5-GATE SSOT • GLOBAL MUST PRIORITY • L7 CEFR CALIBRATED • ZERO-DEAD-END MUST COLLOC • 50/50 VOCAB) — Code.gs
+// ELT STUDIO 2027 V10.8.6 MASTER FULL-SUITE (ZERO-BYPASS 5-GATE SSOT • FULL 10-PART SUPER PROMPTS • SHONEN MANGA • FULL TRAP ASCII TREES 9.5/11pt • 2-BRANCH PREP A-Z • PER-GRADE UNDO) — Code.gs
 // - GĐ1: 3-Tier Storage (Cache / Properties<1KB / Drive+Sheets) + Auto-Discovery AI Key Hub
 // - GĐ2: Nạp 7 Nguồn + Hybrid OCR 3 Tầng + Checkpoint từng mẻ + Auto-Load Cumulative Memory
 // - GĐ3: Bóc 3 Danh Sách Trực Tiếp bằng Dàn API Keys (100% Zero-NLM, đã xóa sạch Lease-Lock)
@@ -8,7 +8,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "10.8.5",
+  VERSION: "10.8.6",
   DEFAULT_ROOT_FOLDER_ID: "1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
@@ -34,7 +34,7 @@ var ELT_V2 = {
 // V10.7.0 UNIFIED SERVER RULEBOOK (1:1 PARITY WITH FRONTEND ELT_RULE_ENGINE / ELT_MASTER_RULES_V99)
 // =========================================================================================
 var ELT_SERVER_RULEBOOK_ = {
-  version: "10.8.5",
+  version: "10.8.6",
   spec: {
     wfTotal: 25, wfMust: 15, wfBonus: 10,
     vocTotal: 50, vocThemeCaps: [17, 17, 16], vocThemeMust: [12, 12, 11], vocMinW: 2, vocMaxW: 3,
@@ -50,7 +50,7 @@ var ELT_SERVER_RULEBOOK_ = {
   voc: [
     "Đúng 50 cụm COLLOCATION 2-3 TỪ NGUYÊN MẪU A-Z chia 3 Theme TIẾNG ANH THUẦN (17/17/16), 100% OCR thật (0% chế ngoài) + FILE MUST, loại 100% DONE_VOCAB.",
     "CHỈ 3 khuôn: Adj+N (cho phép Adv-ly/well + P2 Adj như highly qualified, deeply rooted, newly appointed), N+N, V0+N (động từ đầu về V0, danh từ đếm được cuối về số ít trừ số nhiều cố định).",
-    "CẤM 100%: mệnh đề S+V-ed/V2 (pilot REMINDED), trạng từ -ly/rời cuối cụm (project COMPLETELY, JOURNEY early), V+Adj trần và V+a/an/the+Adj cụt danh từ (avoid SOFT, make MEANINGFUL, make a MEANINGFUL), Adj+Động từ nguyên mẫu (sudden ACCELERATE), cụm ngữ pháp/giới từ/tên riêng, và cụm Frankenstein ghép 2 từ MUST rời từ bảng từ vựng (handlebars PASSENGER, PAVEMENT plane, roof SEATBELT, fine VEHICLE).",
+    "CẤM 100%: mệnh đề S+V-ed/V2 (pilot REMINDED), trạng từ -ly/rời cuối cụm (project COMPLETELY, JOURNEY early), V+Adj/so sánh hơn trần & V+a/an/the+Adj cụt danh từ (avoid SOFT, have LOWER, understand LONG, make a MEANINGFUL), V+lượng từ cụt (keep BOTH, need SOME), phrasal verb cắt cụt tiểu từ (turn DEVICE), lỗi OCR (DURE the day), Adj+Động từ nguyên mẫu (sudden ACCELERATE), cụm ngữ pháp/giới từ/tên riêng, và cụm Frankenstein ghép 2 từ MUST rời.",
     "0% lặp từ khóa nội dung (Max-1 Content Root cho CẢ MUST lẫn Bổ sung — chỉ ngoại lệ 2 cụm MUST nhiều từ độc lập không bao hàm nhau), 0% trùng gốc Word Form (kể cả họ ngắn safe/safety, fly/flight); xếp ưu tiên toàn cục trên cả 3 Theme (MUST đa từ > MUST đơn > Bổ sung để từ thường không bao giờ cướp gốc của MUST); chuẩn hóa trần CEFR riêng cho L7 (chỉ chặn cụm tiểu học A1, giữ cụm giao thông/đời sống chuẩn Lớp 7 để đạt đủ 50/50); giữ nguyên danh từ luôn số nhiều (handlebars, glasses...), khớp chuẩn số ít/số nhiều; cấm từ phụ MUST đơn cướp gốc MUST đa từ; giữ nguyên cụm MUST >=2 từ và tự thay cụm con; chặn rác đề thi (quiz/definitions/explanation/instruction/worksheet); tự báo chính xác từ phụ bị đụng gốc & dự phòng sạch để 100% MUST vào mượt; CHỈ giải thích ngoặc (...) cho thuật ngữ chuyên biệt."
   ],
   prep: [
@@ -62,7 +62,7 @@ var ELT_SERVER_RULEBOOK_ = {
     "Xưng hô bắt buộc: luôn xưng \"thầy\", luôn gọi \"các bạn\" (0% em/các em/bạn lẻ/mình/tôi).",
     "Câu ví dụ vàng (P1-P5, P7, P10): 8-12 từ A1-A2 đơn giản, vui/thú vị, đủ Chủ ngữ + Động từ (S+V), từ khóa IN HOA kèm [Dịch VN].",
     "Part 2 & Part 3: giữ nguyên 100% [⚠️ DỄ NHẦM: ...] và giải thích thuật ngữ chuyên biệt; Theme Part 3 100% TIẾNG ANH THUẦN (`THEME 1`, `THEME 2`, `THEME 3`).",
-    "Part 4 & Part 5: giữ đủ 100% nhánh `├── `/`└── ` và dòng `└── S: ... | A: ...`; Part 5 đặt `=> _________` ở CUỐI dòng sau câu ví dụ."
+    "Part 4 & Part 5 & Phonetics Word: toàn bộ chữ ASCII tree cỡ 9.5pt, CHỈ từ khóa/giới từ IN ĐẬM 11pt; II. PREPOSITIONS & PHRASAL VERBS đúng 2 nhánh lớn [PREPOSITIONS] & [PHRASAL VERBS] xếp A-Z (bỏ qua BE); gắn đầy đủ nhánh ⚡ BẪY trên mọi cây (WF/Prep/Vocab); luôn có tiêu đề PHẦN PHÁT ÂM — PHONETICS MINDMAP phía trên mindmap phát âm; Part 5 đặt `=> _______________` cuối dòng sau câu ví dụ; 6 Image Prompts phong cách Shonen/Seinen Manga khóa 100% phái sinh WF & cụm Prep đủ giới từ."
   ]
 };
 
@@ -2419,7 +2419,7 @@ function handleSaveOcrBatchCheckpoint_(payload) {
   if (!incomingRunId) incomingRunId = "RUN_" + Date.now();
 
   var batchJsonObj = {
-    version: "10.8.5",
+    version: "10.8.6",
     jobKey: unitKey,
     runId: incomingRunId,
     batchIndex: batchIndex,
@@ -2450,7 +2450,7 @@ function handleSaveOcrBatchCheckpoint_(payload) {
     var manifest = null;
     if (rawMan) { try { manifest = JSON.parse(rawMan); } catch (eM) {} }
     if (!manifest || (manifest.runId && incomingRunId && String(manifest.runId) !== incomingRunId)) {
-      manifest = { version: "10.8.5", jobKey: unitKey, runId: incomingRunId, gradeCode: gCode, unitName: safeUnit, totalBatches: totalBatches, batches: {} };
+      manifest = { version: "10.8.6", jobKey: unitKey, runId: incomingRunId, gradeCode: gCode, unitName: safeUnit, totalBatches: totalBatches, batches: {} };
     }
     manifest.runId = incomingRunId;
     manifest.totalBatches = totalBatches;
@@ -4317,11 +4317,12 @@ function extractPlainInventoryP123_(p1Txt, p2Txt, p3Txt, lockedWf, lockedPrep, l
     var word = cells[1].replace(/\s*[\[(][^\]\)]+[\])]\s*/g, "").trim();
     var meaning = (cells[4] || "").replace(/\s+/g, " ").trim().slice(0, 60);
     if (!word) return;
-    if (/^\d+$/.test(cells[0])) {
-      curFam = { root: word, meaning: meaning, derivs: [] };
+    if (/^\d+\.?$/.test(cells[0])) {
+      curFam = { root: word.toUpperCase(), meaning: meaning, derivs: [] };
       wfFamilies.push(curFam);
     } else if (curFam) {
-      curFam.derivs.push(word);
+      var wUpG = word.replace(/\*/g, "").trim().toUpperCase();
+      if (wUpG && wUpG !== curFam.root.replace(/\*/g, "") && curFam.derivs.indexOf(wUpG) === -1) curFam.derivs.push(wUpG);
     }
   });
   var wfInv = wfFamilies.length
@@ -4338,7 +4339,11 @@ function extractPlainInventoryP123_(p1Txt, p2Txt, p3Txt, lockedWf, lockedPrep, l
     if (!isMarkdownTableRow_(t)) return;
     var cells = t.replace(/^\|/, "").replace(/\|$/, "").split("|").map(function(c) { return c.replace(/\*\*/g, "").trim(); });
     if (cells.length < 3 || /^no\.?$/i.test(cells[0]) || /^:?-{2,}:?$/.test(cells[0])) return;
+    var prepColG = (modeP2 === "A" && cells.length >= 8) ? cells[1].trim() : "";
     var phrase = (modeP2 === "A" && cells.length >= 8) ? cells[2] : cells[1];
+    if (prepColG && phrase && !new RegExp("\\b" + prepColG.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "i").test(phrase)) {
+      phrase = phrase + " " + prepColG.toUpperCase();
+    }
     var meaningP = (modeP2 === "A" && cells.length >= 8) ? (cells[4] || "") : (cells[3] || "");
     if (phrase) {
       var entryP = phrase + (meaningP ? (" {internal concept only, DO NOT print Vietnamese: " + meaningP.slice(0, 55) + "}") : "");
@@ -4380,8 +4385,8 @@ var STAGE5_A4_IMAGE_MASTER_LOCK_ =
   "- EXACT CANVAS & ORIENTATION: Full ISO A4 Landscape page (297mm x 210mm, exact 1.414:1 horizontal aspect ratio — NEVER square, NEVER 4:3, NEVER portrait). Flat 2D straight-on upright frontal graphic (0-degree tilt; ZERO 3D desk/paper mockup, ZERO angled perspective, ZERO drop shadows).\n" +
   "- READING FLOW: Strictly LEFT-TO-RIGHT, TOP-TO-BOTTOM across the entire A4 sheet (Western educational reading order — NEVER right-to-left).\n" +
   "- 100% EDGE-TO-EDGE FULL-A4 UTILIZATION: Razor-thin 0-1mm outer margins, ZERO thick blank borders, ZERO wasted dead whitespace anywhere on the A4 sheet.\n" +
-  "- STRICT 1-BIT PURE BLACK (#000000) & PURE WHITE (#FFFFFF) — LIGHT AIRY FINE-TO-MEDIUM INK (NOT DARK / NOT HEAVY): Strictly ONLY 2 tones exist across the entire image: PURE SOLID WHITE PAPER (#FFFFFF) and PURE JET-BLACK INK (#000000). ABSOLUTE ZERO gray fills, ZERO gray shading on hair/clothes/furniture/clouds/walls, ZERO screentone/halftone dots, ZERO color tint (ZERO cyan/blue/yellow/gold/beige). Ink with crisp airy 0.4pt-0.85pt G-pen & Maru-pen lines; keep 65-75% of every scene bright clean white paper; render dark hair with lively white highlight strands instead of heavy solid black blobs.\n" +
-  "- COLOSSAL GIANT TYPOGRAPHY (PRIORITY #1): Scale EVERY keyword, heading, formula, and bubble text to the ABSOLUTE LARGEST LEGIBLE SIZE (extra-bold condensed ALL-CAPS comic sans-serif with crisp pure-white halo so artwork never touches letters).\n";
+  "- PUBLISHED SHONEN/SEINEN MANGA INK MASTERPIECE (PURE 1-BIT #000000 INK & #FFFFFF PAPER — NEVER CHILDISH DOODLES!): Master-grade Japanese tankobon editorial inkwork (Weekly Shonen Jump / Dr. Stone / Slam Dunk / Demon Slayer visual fidelity) using expressive variable-weight G-pen & Maru-pen strokes: bold 1.8pt-2.4pt foreground silhouettes, crisp 0.8pt anatomical & costume detail, fine 0.45pt speed-lines & clean architectural line-hatching. Strictly ONLY pure jet-black ink (#000000) on bright crisp white paper (#FFFFFF) for razor-sharp laser printing — ZERO muddy gray washes, ZERO color tint (ZERO cyan/blue/yellow/gold/beige). Mature anime/manga proportions (6.5-7 head ratio, sharp expressive eyes, cinematic camera angles — STRICTLY FORBIDDEN: stick figures, childish kindergarten drawings, clumsy clipart, or generic chibis!).\n" +
+  "- COLOSSAL GIANT TYPOGRAPHY & 100% VERBATIM COMPLETENESS LOCK (PRIORITY #1): Scale EVERY keyword, derivative, preposition, heading, formula, and bubble text to the ABSOLUTE LARGEST LEGIBLE SIZE (extra-bold condensed comic sans-serif with crisp pure-white halo so artwork never touches letters). NEVER omit a single derivative or preposition from [6. INPUT DATA]!\n";
 
 function buildPart6SubPrompt_(subType, ctx, inv) {
   var unitLabel = formatCleanUnitTitle_(ctx.unitName);
@@ -4589,11 +4594,11 @@ function buildPart10ComicSubPrompt_(ctx, part8AText, p23Inv) {
     "1. **EXACT 4-COLUMNS-WIDE × 3-ROWS-TALL LANDSCAPE GRID (4 PANELS PER ROW × 3 ROWS — NEVER 3×4!):**\n" +
     "   - Row 1: P1 | P2 | P3 | P4 (MR. TIEN) • Row 2: P5 | P6 | P7 | P8 • Row 3: P9 | P10 (MR. TIEN) | P11 (MR. TIEN) | P12 (Cliffhanger). `0-1mm` bleed, crisp `1.2pt` borders, `2mm` pure-white gutters. ZERO page title, ZERO panel numbers.\n" +
     "   - **FLEXIBLE, BALANCED BUBBLE & SFX CHOREOGRAPHY (STRICTLY FORBIDDEN TO STACK ALL BUBBLES ON THE RIGHT!):** Vary bubble positions organically across **TOP-LEFT, TOP-RIGHT, BOTTOM-LEFT, and BOTTOM-RIGHT** from panel to panel (2–3 crisp rounded oval speech bubbles/panel curving naturally around the characters, NEVER a rigid stacked column on the right side!). Also vary hand-drawn comic SFX (`RUSTLE!`, `WHOOSH!`, `SWOOSH!`, `ZAP!`, `CLANG!`, `BOOM!`, `CRASH!`) freely across top-right, bottom-left, or bottom-center integrated naturally with the action.\n" +
-    "2. **SHARP, CLEAN, EXPRESSIVE CHARACTER ART & MANDATORY CHUBBY MR. TIEN LOCK:**\n" +
-    "   - **MR. TIEN (STRICTLY CHUBBY — NON-NEGOTIABLE!):** Appears **ONLY in Panels 4, 10, 11** — MUST ALWAYS be drawn **visibly CHUBBY/PLUMP with a warm round friendly face**, cheerful big smile, round/oval glasses, neat short hair, holding a chalkboard/wooden scroll/megaphone stamped **`BAIGIAIDENROI.COM`** (STRICTLY FORBIDDEN: slim, skinny, or muscular Mr. Tien!).\n" +
-    "   - **CRISP, SHARP, UNCLUTTERED CHARACTER LINEWORK:** Draw protagonists/elders with sharp expressive faces, clean dynamic poses, and **AIRY LIGHT HAIR WITH GENEROUS WHITE HIGHLIGHT STREAKS** (STRICTLY FORBIDDEN: heavy dense black hair masses or overly intricate crosshatching that make panels look dark or messy!).\n" +
-    "3. **ULTRA-CLEAN BRIGHT WHITE BACKGROUNDS (70–75% PURE `#FFFFFF`) & ZERO VIETNAMESE:**\n" +
-    "   - Keep **70–75% of every panel bright clean pure-white paper** (`#FFFFFF`) with ONLY **1–3 minimalist crisp background contour strokes** (a simple roof eave, a clean horizon line, 1–2 minimalist clouds — ZERO cluttered bookshelves, ZERO busy crowds, ZERO heavy dark skies, ZERO gray fills/screentone, ZERO color-trigger words like `hologram/neon/glow/laser/gold/digital screen`).\n" +
+    "2. **PUBLISHED SHONEN/XIANXIA CHARACTER ART & MANDATORY CHUBBY MR. TIEN LOCK (NEVER CHILDISH!):**\n" +
+    "   - **MR. TIEN (STRICTLY CHUBBY — ONLY PANELS 4, 10, 11):** MUST ALWAYS be drawn **visibly CHUBBY/PLUMP with a warm round friendly face**, cheerful big anime smile, round/oval glasses, neat short hair, crisp jacket/robe, holding a chalkboard/wooden scroll/megaphone stamped **`BAIGIAIDENROI.COM`** (STRICTLY FORBIDDEN: slim, skinny, or muscular Mr. Tien!).\n" +
+    "   - **MATURE SHONEN/XIANXIA ANATOMY & CINEMATIC SHOTS:** Draw protagonists/elders with sharp published-manga anatomy (6.5-7 head ratio, detailed flowing robes/gear, dramatic hair motion with crisp white ink highlights, expressive fierce/funny faces, varied camera angles: wide establishing shot, low-angle hero pose, dramatic close-up eyes, action slash — STRICTLY FORBIDDEN: childish cartoons, chibis, or stick figures!).\n" +
+    "3. **CRISP PRINTABLE ARCHITECTURAL BACKGROUNDS (PURE `#000000` INK & `#FFFFFF` PAPER) & ZERO VIETNAMESE:**\n" +
+    "   - Render clean, detailed Xianxia/traditional manga environments (curving temple eaves, mountain peaks, stone courtyards, kinetic speed-lines, impact bursts) using crisp variable-weight G-pen lines & fine architectural line-hatching — ZERO muddy gray fills, ZERO color-trigger words (`hologram/neon/glow/laser/gold`).\n" +
     "   - **100% PURE ENGLISH ONLY:** ABSOLUTE ZERO Vietnamese words anywhere in the comic.\n" +
     "4. **PUNCHY 2–4 WORD KW-FIRST SPEECH BALLOONS + SMART CONJUGATION ONLY WHEN SUBJECT IS PRESENT (ZERO `*`):**\n" +
     "   - Use **100% OF THE PRE-ALLOCATED UNIQUE ENGLISH KEYWORDS** below across Panels 1–12 (2–3 per panel, **0% DUPLICATES**, **ZERO `*` asterisks**).\n" +
@@ -4678,7 +4683,7 @@ function buildStage5SuperPrompt_(partNum, ctx) {
       "    └── VARIOUS (adj) /ˈveəriəs/ - đa dạng → Our school offers VARIOUS clubs for every student.\n" +
       "        └── S: diverse, different\n" +
       "```\n" +
-      "2. `II. PREPOSITIONS` — Nhóm giới từ `[IN]`, `[TO]`, `[FOR]`, `[ON]`, `[WITH]`, `[PHRASAL VERBS]` đặt **SÁT LỀ TRÁI** và IN ĐẬM (`**[IN]**`), cụm con dùng `├── ` / `└── `, kèm đầy đủ dòng `└── S: ...`:\n" +
+      "2. `II. PREPOSITIONS & PHRASAL VERBS` — BẮT BUỘC chia ĐÚNG 2 NHÁNH LỚN SÁT LỀ TRÁI: `**[PREPOSITIONS]**` và `**[PHRASAL VERBS]**` (CẤM tách từng cụm `[BE amazed BY]` riêng lẻ!), sắp xếp toàn bộ cụm con đúng thứ tự A–Z (bỏ qua BE khi xếp A–Z), CHỈ IN HOA giới từ/tiểu từ mục tiêu (`be amazed BY`, `WITH permission*`, `ask FOR`), kèm đầy đủ nhánh `⚡ BẪY:` và dòng `└── S: ... | A: ...`:\n" +
       "```text\n" +
       "II. PREPOSITIONS\n" +
       "**[IN]**\n" +
@@ -5471,7 +5476,7 @@ function filterPartContentForStudentDoc_(pNum, content) {
     var m50 = txt.match(/(?:^|\n)(?:#{1,4}\s*)?V\.\s*50Q[\s\S]*$/i);
     if (mMind || m50) {
       var keepParts = [];
-      if (mMind) keepParts.push(mMind[0].replace(/(?:^|\n)(?:#{1,4}\s*)?III\.\s*MINDMAP\s*/i, "### PHONETICS MINDMAP\n").replace(/\*{0,2}Step\s*A\s*:\s*ASCII\s*Tree\*{0,2}/i, "").trim());
+      if (mMind) keepParts.push(mMind[0].replace(/(?:^|\n)(?:#{1,4}\s*)?III\.\s*MINDMAP\s*/i, "### PHẦN PHÁT ÂM — PHONETICS MINDMAP\n").replace(/\*{0,2}Step\s*A\s*:\s*ASCII\s*Tree\*{0,2}/i, "").trim());
       if (m50) keepParts.push(m50[0].replace(/(?:^|\n)(?:#{1,4}\s*)?V\.\s*50Q/i, "### BÀI TẬP PHÁT ÂM (50 CÂU)").trim());
       txt = keepParts.join("\n\n");
     } else {

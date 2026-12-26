@@ -1,4 +1,4 @@
-# NHẬT KÝ TIẾN ĐỘ — ELT STUDIO 2027 (V10.8.4)
+# NHẬT KÝ TIẾN ĐỘ — ELT STUDIO 2027 (V10.8.5)
 
 - [x] **V3.0.0-FINAL — LÕI OCR 3 TẦNG, BÀN SO SÁNH & MOBILE:** Lõi OCR 3 tầng, IndexedDB, Auto-Updater, 1-Click GitHub Deployer.
 - [x] **V7.x → V10.5.0 — ZERO-NLM, 4-GRADE MULTITASK, SOLVER & CLOUD SYNC:** Chạy trực tiếp 18+ Key Gemini/Groq, TSV Trả Bài đẩy Google Sheets, Giải Đề 3 dạng, xuất `.DOCX` OOXML A4 + 6 ảnh manga, đồng bộ PC ↔ Mobile.
@@ -7,3 +7,4 @@
 - [x] **V10.8.2 — MASTER RULE-LOCKED (26/12/2026):** Khóa tận gốc 5 lỗi nghiệp vụ Bước 3–4 (`L0-01`→`L0-05`) ngay trong `ELT_RULE_ENGINE` + `ELT_MASTER_RULES_V99` + `ELT_SERVER_RULEBOOK_` + `Code.gs`; đồng bộ 1:1 Cổng 2 ↔ Scorecard; giữ chặt Windows CRLF cho `1_CLICK_DAY_LEN_GITHUB.bat`.
 - [x] **V10.8.3 — MASTER ZERO-LOOPHOLE (26/12/2026):** Vá tận gốc `L0-06`→`L0-10` từ 6 ảnh chụp thực tế `L7_UNIT_7` (khớp MUST số ít/số nhiều `lane/lanes`/`handlebars`, bảo vệ MUST đa từ `zebra crossing`, timeout 90s + thông báo hạ cấp minh bạch cho `hydrogen`/`pro`, `Chạy Lại AI` Vocab đủ 50/50 + Rescue 100% MUST, bảo vệ dòng `Dễ nhầm:` Prep).
 - [x] **V10.8.4 — MASTER ZERO-CONFLICT (26/12/2026):** Hoàn thiện đủ 4 Chốt Khóa Vĩnh Viễn cho toàn bộ lỗi `L0-06`→`L0-14` (xóa xung đột gắn nhầm `*` WF, sửa stem `-es`, bổ sung SSOT `buildVocabBoxState` + `pruneSubsumedVocabBlocks` cho 100% caller `validateCandidate`, chặn `quiz/quizzes`, đồng bộ Rulebook FE↔BE & 4 hồ sơ quản trị).
+- [x] **V10.8.5 — MASTER ZERO-DROP (26/12/2026):** Vá tận gốc `L0-15`→`L0-19` từ 5 ảnh chụp thực tế `V10.8.4` (chuẩn hóa CEFR L7 đạt đủ 50/50 Vocab, ưu tiên MUST toàn cục 3 Theme không còn rớt 5 MUST, `collidingStems` + `findEmergencyMustColloc` diệt 100% lỗi kẹt `CAR ROOF`, chặn `definitions EXPLANATION`, đồng bộ Bản đồ MUST & dấu `*` trung thực sau Bước 3).

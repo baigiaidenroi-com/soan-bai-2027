@@ -1,0 +1,19 @@
+================================================================================
+ELT STUDIO 2027 — V10.8.5 MASTER ZERO-DROP
+Cập nhật: 26/12/2026 12:55:00 (Giờ VN)
+================================================================================
+
+BƯỚC 1 — CẬP NHẬT APPS SCRIPT (15 GIÂY):
+1. Dán `Code_gs_V10_8_5_FULL.js` vào `Code.gs` -> Lưu -> Triển khai -> Quản lý các bản triển khai -> ✏️ -> Chọn **Phiên bản mới** -> Triển khai.
+
+BƯỚC 2 — ĐẨY FRONTEND GITHUB / VERCEL (15 GIÂY):
+1. Giải nén đè `ELT_SOAN_BAI_2027_V10_8_5_MASTER_FULL_AZ.zip` vào thư mục dự án (xóa file `HUONG_DAN_V10_8_4_MOI_NHAT.txt` cũ).
+2. Nhấp đúp `1_CLICK_DAY_LEN_GITHUB.bat` (chuẩn Windows CRLF 100%) -> đợi Vercel deploy ~25 giây.
+
+BƯỚC 3 — NGHIỆM THU NGAY TRÊN BÀI L7_UNIT_7:
+1. Mở Web App -> `Ctrl + Shift + R` xác nhận huy hiệu **`V10.8.5`**.
+2. Chạy lại Bước 3 (hoặc bấm **⚡ CHẠY MASTER FIX B4**) trên `L7_UNIT_7` để xác nhận:
+   - Vocab chạm chuẩn `50/50` (hết hụt 31/50 ở Lớp 7);
+   - Phủ đủ `20/20` MUST ngay sau Bước 3 (`0` quên `*`, Bản đồ MUST trên Bước 3 khớp 1:1 với Bước 4);
+   - Bấm `roof -> Vocab` (hoặc bất kỳ từ MUST nào) vào mượt 100%, không còn kẹt lặp `CAR ROOF (voc_dup_content_root)`;
+   - Sạch hoàn toàn `definitions EXPLANATION`.

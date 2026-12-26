@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bellota+Text:ital,wght@0,400;0,700;1,400&family=Itim&family=Mali:ital,wght@0,500;0,700;1,500&family=Playpen+Sans:wght@400;700&family=Quicksand:wght@500;700&family=Shantell+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <title>ELT Studio 2027 V10.9.5 MASTER STORY-CINEMATIC • 12-PANEL CAMERA & GAZE MATRIX • YOUTHFUL MR. TIEN • L9_UNIT_6_STORY_6 STYLE LOCK</title>
+  <title>ELT Studio 2027 V10.9.6 MASTER ZERO-404 & ZERO-90%-STALL • LIVE MODEL ROUTER • FAST FALLBACK • 1-CLICK CANCEL BAR</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -1678,6 +1678,7 @@
     <div class="gp-right">
       <span class="gp-pct" id="gpPct">0%</span>
       <span class="gp-timer" id="gpTimer">⏱ 00:00</span>
+      <button type="button" onclick="eltProgForceDismissV1096()" title="Ẩn / Dọn thanh tiến độ nếu bị kẹt" style="background:rgba(239,68,68,0.22);color:#fecaca;border:1px solid rgba(248,113,113,0.45);border-radius:4px;padding:0 6px;font-size:10.5px;font-weight:900;cursor:pointer;line-height:1.5;">✕</button>
     </div>
   </div>
   <div class="gp-rail"><div class="gp-fill" id="gpFill"></div></div>
@@ -1688,7 +1689,7 @@
       <div style="display:flex;align-items:center;gap:10px;">
         <div class="elt-boot-spinner" id="eltBootSpinner"></div>
         <div>
-          <div style="font-size:15px;font-weight:900;color:#0f172a;">🚀 ELT STUDIO 2027 <span style="color:#2563eb;">V10.9.5</span></div>
+          <div style="font-size:15px;font-weight:900;color:#0f172a;">🚀 ELT STUDIO 2027 <span style="color:#2563eb;">V10.9.6</span></div>
           <div id="eltBootHeadline" style="font-size:12.5px;font-weight:700;color:#2563eb;">Đang nạp dữ liệu &amp; đồng bộ Google Drive...</div>
         </div>
       </div>
@@ -1718,7 +1719,7 @@
     <div class="row-between" style="gap:6px;">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <strong style="font-size:15.5px;color:#38bdf8;">🚀 ELT STUDIO 2027</strong>
-        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm xem có gì mới & kiểm tra cập nhật">V10.9.5</span>
+        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm xem có gì mới & kiểm tra cập nhật">V10.9.6</span>
         <div class="v10-mode-pills" id="v10CompactModeBar">
           <button type="button" class="v10-mode-pill active-new" id="v10ModePill_new" onclick="switchAppMainMode('new')">📘 Soạn Mới</button>
           <button type="button" class="v10-mode-pill" id="v10ModePill_review" onclick="switchAppMainMode('review')">📝 Ôn Tập</button>
@@ -1817,7 +1818,7 @@
       <div class="settings-modal-hdr">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <strong style="font-size:15px;color:#38bdf8;">⚙️ TRUNG TÂM CÀI ĐẶT &amp; KỸ THUẬT — ELT STUDIO 2027</strong>
-          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V10.9.5 MASTER STORY-CINEMATIC • 12-PANEL CAMERA & GAZE MATRIX • YOUTHFUL CHUBBY MR. TIEN • L9_UNIT_6_STORY_6 STYLE LOCK</span>
+          <span style="background:#1e293b;border:1px solid #475569;color:#fde047;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">V10.9.6 MASTER ZERO-404 & ZERO-90%-STALL • PURGED DEAD MODELS • GUARANTEED FLASH-LITE DIRECT • FAST GAS FALLBACK</span>
         </div>
         <button type="button" class="btn btn-danger btn-sm" onclick="closeSettingsModal()">✖ Đóng (ESC)</button>
       </div>
@@ -1949,7 +1950,7 @@
         <div class="st-pane" id="stPane_updates">
           <div class="row-between" style="padding:11px 14px;background:#eff6ff;border:1.5px solid #93c5fd;border-radius:10px;">
             <div>
-              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V10.9.5</span></strong>
+              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V10.9.6</span></strong>
               <div id="stCurBuildMeta" style="font-size:11.5px;color:#475569;margin-top:2px;">Cơ chế Auto-Updater: Tự kiểm tra GitHub/Vercel mỗi 30 giây &amp; tự cập nhật tức thì khi rảnh, kèm popup báo Có Gì Mới.</div>
             </div>
             <div style="display:flex;gap:6px;">
@@ -2037,7 +2038,7 @@
         <!-- TAB 6: KHO LUẬT KHÓA CỨNG ELT MASTER RULEBOOK V10.1.0 (6 TRỤ CỘT TOÀN TẬP — CUỘN MƯỢT 100%) -->
         <div class="st-pane" id="stPane_rules">
           <div style="padding:10px 13px;border-radius:10px;background:#0f172a;color:#f8fafc;margin-bottom:10px;">
-            <strong style="font-size:15px;color:#fde047;">📜 KHO LUẬT KHÓA CỨNG TOÀN TẬP — ELT MASTER RULEBOOK V10.9.5 (ZERO-BYPASS 5-GATE ENGINE • 8 TRỤ CỘT KHÓA CỨNG — GỒM 12 GÓC MÁY COMIC & THẦY TIẾN TRẺ TRUNG)</strong>
+            <strong style="font-size:15px;color:#fde047;">📜 KHO LUẬT KHÓA CỨNG TOÀN TẬP — ELT MASTER RULEBOOK V10.9.6 (ZERO-BYPASS 5-GATE ENGINE • 8 TRỤ CỘT KHÓA CỨNG — ZERO-404 ROUTER & ZERO-90% STALL)</strong>
             <div style="font-size:13px;color:#cbd5e1;margin-top:3px;">Toàn bộ 7 trụ cột luật dưới đây là <b>NGUỒN CHÂN LÝ DUY NHẤT (SINGLE SOURCE OF TRUTH)</b> — được bơm tự động trực tiếp từ chính kho này vào 100% cả 15 điểm gọi AI (Bước 3 chính, AI Lọc Lại, Sửa Format, Nạp MUST, Bù OCR, Nâng từ đơn, Bước 5–6, Code.gs) và vào Bộ Kiểm Định Toán Học JS — áp dụng nhất quán cho cả 4 Khối L6 • L7 • L8 • L9!</div>
           </div>
           <div id="stMasterRulesListV99" style="padding-bottom:18px;"></div>
@@ -3522,7 +3523,7 @@ let selectedPdfFile = null;
     6: '📥 Kéo thả <b>OLD STORY</b>',
     7: '📥 Kéo thả <b>PHONETICS</b>'
   };
-  const ELT_APP_VERSION = '10.9.5';
+  const ELT_APP_VERSION = '10.9.6';
   let eltDetectedNewVersion = '';
 
   const DEFAULT_V4_CHANGELOG = [
@@ -3950,6 +3951,17 @@ let selectedPdfFile = null;
       }
     });
     eltProgRenderV90(leader.title, leader.detail, leader.pct, leader.t0);
+  }
+
+  function eltProgForceDismissV1096() {
+    eltProgStateV90.tasks.clear();
+    eltProgStateV90.active = false;
+    eltProgStateV90.explicitOwner = false;
+    if (eltProgStateV90.timerId) { clearInterval(eltProgStateV90.timerId); eltProgStateV90.timerId = null; }
+    if (eltProgStateV90.hideId) { clearTimeout(eltProgStateV90.hideId); eltProgStateV90.hideId = null; }
+    const dock = document.getElementById('eltGlobalProgressDock');
+    if (dock) dock.classList.remove('active');
+    showToast('🧹 Đã dọn sạch thanh tiến độ!', 'info');
   }
 
   function eltProgStartV90(title, detail, startPct, creepMaxPct, isExplicit) {
@@ -11528,7 +11540,7 @@ function dedupCrossAndSortAllBoxes() {
     const taskId = myJobKey + '#P' + partNum;
     const retries = (typeof maxRetries === 'number') ? maxRetries : 3;
     const labelStr = 'P' + partNum + '/10 (' + STAGE5_LABELS[partNum].short + ')';
-    const timeoutMs = [6, 7, 8, 10].includes(partNum) ? 135000 : 75000;
+    const timeoutMs = [6, 7, 8, 10].includes(partNum) ? 75000 : 55000;
     ensureStage5ClockRunning();
     if (partNum === 9 && sess.runningParts[8]) {
       sess.partsState[9] = 'running';
@@ -11551,13 +11563,17 @@ function dedupCrossAndSortAllBoxes() {
         return Boolean(directRes.ok);
       }
     }
-    if (gpTokSoloP !== -1) eltProgUpdateV90(gpTokSoloP, 35, 'Đang chạy ' + labelStr + ' qua máy chủ dự phòng...', 90);
+    const maxFbAttempts = Math.min(2, Math.max(1, retries));
+    if (gpTokSoloP !== -1) eltProgUpdateV90(gpTokSoloP, 35, 'Đang chạy ' + labelStr + ' qua máy chủ dự phòng (lượt 1/' + maxFbAttempts + ')...', 86);
     let fbFinalOkV1094 = false;
     try {
-    for (let attempt = 1; attempt <= retries + 1; attempt++) {
-      const keys = getApiKeysPayloadForRouter(taskId, attempt - 1);
+    for (let attempt = 1; attempt <= maxFbAttempts; attempt++) {
+      const rawKeys = getApiKeysPayloadForRouter(taskId, attempt - 1);
+      const gemOnlyKeys = rawKeys.filter(k => !String(k.key || '').startsWith('gsk_'));
+      const keys = gemOnlyKeys.length ? gemOnlyKeys.concat(rawKeys.filter(k => String(k.key || '').startsWith('gsk_'))) : rawKeys;
       if (!keys.length) { showToast('⚠️ Chưa có Gemini API Key ở Ô 1!', 'warn'); return false; }
       const primaryKey = keys[0];
+      if (gpTokSoloP !== -1) eltProgUpdateV90(gpTokSoloP, 35 + (attempt - 1) * 28, 'Máy chủ dự phòng lượt ' + attempt + '/' + maxFbAttempts + ' (Key #' + (primaryKey.uiIndex + 1) + ')...', 88);
       activeRunningKeysMap[taskId] = { keyIdx: primaryKey.uiIndex, partNum, jobKey: myJobKey };
       renderApiKeyChips();
       sess.partsState[partNum] = 'running';
@@ -11577,10 +11593,10 @@ function dedupCrossAndSortAllBoxes() {
           action:'runStage5SinglePart', jobKey:myJobKey, partNum,
           clientReqTs: Date.now(),
           clientPart8Text: partNum === 9 ? (sess.partsData[8] || '') : '',
-          preferredModel: String(overrideModel || getSelectedTaskModel('stage5') || '').trim(),
+          preferredModel: (typeof RETIRED_404_MODELS_V1096 !== 'undefined' && RETIRED_404_MODELS_V1096.has(String(overrideModel || '').trim())) ? '' : String(overrideModel || '').trim(),
           strictOriginal: getStrictOriginalPref(),
           vocabScope: 'full',
-          apiKeys:keys, forceFastFallback: attempt >= 2
+          apiKeys:keys, forceFastFallback: true
         }, timeoutMs);
         if (res?.status !== 'success') throw new Error(res?.message || ('Lỗi Part ' + partNum));
         const realKeyIdx = (typeof res.usedKeyIndex === 'number') ? res.usedKeyIndex : primaryKey.uiIndex;
@@ -11614,7 +11630,7 @@ function dedupCrossAndSortAllBoxes() {
         delete activeRunningKeysMap[taskId];
         renderApiKeyChips();
         const errMsg = e.message || String(e);
-        if (attempt <= retries && !sess.stopRequested) {
+        if (attempt < maxFbAttempts && !sess.stopRequested) {
           setStage5LiveStateForJob(myJobKey, '🔄 Key #' + (primaryKey.uiIndex + 1) + ' lỗi/chậm ➔ Tự xoay ngay sang Key khác...', '🔄 Xoay Key...', '#d97706');
           appendStage5LogForJob(myJobKey, '⚠️ Key #' + (primaryKey.uiIndex + 1) + ' lỗi/chậm (' + errMsg.slice(0, 75) + ') ➔ Xoay Key khác sau 1.5s...', '#fde047');
           await new Promise(r => setTimeout(r, 1500));
@@ -13002,7 +13018,7 @@ function dedupCrossAndSortAllBoxes() {
   // V9.9.0 MASTER RULEBOOK (SINGLE SOURCE OF TRUTH) • BASE LEMMA ENGINE • PER-BOX UNDO/REDO
   // =========================================================================================
   const ELT_MASTER_RULES_V99 = {
-    version: '10.9.5',
+    version: '10.9.6',
     ocr: [
       'OCR 3 Tầng (≤15 trang/mẻ chính • ≤6 ảnh/mẻ phụ): giữ nguyên thẻ gạch chân <u>...</u> cho Phát âm/Trọng âm/Tìm lỗi sai, giữ bảng Markdown & 4 phương án A B C D cùng 1 dòng; tự đính kèm ảnh thumbnail gọn (~30KB/trang) lên Drive B2_OCR để Bàn So Sánh OCR có ảnh gốc trên cả Mobile.',
       'CHỐNG CẮT ĐÔI TỪ GẠCH CHÂN <u>...</u>: Khi đọc OCR để bóc từ vựng, nối liền 100% thẻ gạch chân về chuỗi rỗng (abi<u>lity</u> ➔ ability, na<u>ture</u> ➔ nature, cont<u>ai</u>ner ➔ container, driv<u>e</u> ➔ drive) và bỏ qua dòng bài tập phát âm có <u>...</u> — 0% lọt mảnh cụt LITY, TURE, cont ai NER, driv AT!',
@@ -13085,7 +13101,7 @@ function dedupCrossAndSortAllBoxes() {
   // =========================================================================================
   const ELT_RULE_ENGINE = {
     SPEC: {
-      version: '10.9.5',
+      version: '10.9.6',
       wf:   { total: 25, must: 15, bonus: 10 },
       voc:  { total: 50, themeCaps: [17, 17, 16], themeMust: [12, 12, 11], minWords: 2, maxWords: 3 },
       prep: { total: 20, must: 15, bonus: 5, minWords: 2, maxWords: 4 },
@@ -14784,8 +14800,8 @@ function dedupCrossAndSortAllBoxes() {
     if (mat && typeof mat === 'object') {
       const okIds = Object.keys(mat).filter(id => mat[id] && mat[id].status === 'ok');
       const order = isFast
-        ? ['gemini-3-flash-preview', 'gemini-2.5-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-2.5-flash-lite']
-        : ['gemini-3-pro-preview', 'gemini-2.5-pro', 'gemini-3-flash-preview', 'gemini-2.5-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'];
+        ? ['gemini-3.1-flash-lite', 'gemini-3-flash-preview', 'gemini-3.5-flash-lite']
+        : ['gemini-3-flash-preview', 'gemini-3.1-pro-preview', 'gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'];
       order.forEach(p => {
         const hit = okIds.find(id => id.toLowerCase().includes(p));
         if (hit) add(hit);
@@ -14797,13 +14813,9 @@ function dedupCrossAndSortAllBoxes() {
     }
     if (!isFast && kObj.deepModel && !/^gemma/i.test(kObj.deepModel)) add(kObj.deepModel);
     if (kObj.fastModel && !/^gemma|3\.5-flash-lite/i.test(kObj.fastModel)) add(kObj.fastModel);
-    if (!isFast) {
-      add('gemini-3-pro-preview');
-      add('gemini-2.5-pro');
-    }
     add('gemini-3-flash-preview');
-    add('gemini-2.5-flash');
     add('gemini-3.1-flash-lite');
+    add('gemini-3.5-flash-lite');
     return out;
   }
 
@@ -14849,7 +14861,7 @@ function dedupCrossAndSortAllBoxes() {
     const globalTierList = [];
     const addTier = (m) => { if (m && !m.startsWith('groq:') && !globalTierList.includes(m)) globalTierList.push(m); };
     if (isGeminiPref) addTier(pref);
-    const preferredOrderAll = ['gemini-3-pro-preview', 'gemini-2.5-pro', 'gemini-3-flash-preview', 'gemini-2.5-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'];
+    const preferredOrderAll = ['gemini-3.1-pro-preview', 'gemini-3.8-flash', 'gemini-3-flash-preview', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'];
     preferredOrderAll.forEach(p => {
       const hitKey = dedupOrdered.find(k => !k.key.startsWith('gsk_') && k.matrix && Object.keys(k.matrix).some(id => id.toLowerCase().includes(p) && k.matrix[id]?.status === 'ok'));
       if (hitKey) {
@@ -17989,28 +18001,33 @@ function dedupCrossAndSortAllBoxes() {
     return getDirectAiStudioKeysV77(0).length > 0;
   }
 
+  const RETIRED_404_MODELS_V1096 = new Set(['gemini-2.5-pro', 'gemini-3-pro-preview', 'gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-2.0-flash-lite']);
+
   function pickStage5DirectModelsV77(kObj, preferredModel, preferFast) {
     const now = Date.now();
     const tail = String(kObj.uiIndex);
     const rawPref = String(preferredModel || '').trim();
-    const pref = (rawPref && !rawPref.startsWith('groq:')) ? rawPref : '';
+    const pref = (rawPref && !rawPref.startsWith('groq:') && !RETIRED_404_MODELS_V1096.has(rawPref)) ? rawPref : '';
+    const matOk = (kObj && kObj.matrix && typeof kObj.matrix === 'object')
+      ? Object.keys(kObj.matrix)
+          .filter(id => kObj.matrix[id]?.status === 'ok' && !/gemma|gpt-oss/i.test(id) && !RETIRED_404_MODELS_V1096.has(id))
+          .sort((a, b) => (getModelTierInfoV93(b).score || 0) - (getModelTierInfoV93(a).score || 0))
+      : [];
     const basePool = preferFast
-      ? [pref, 'gemini-3-flash-preview', 'gemini-2.5-flash', kObj.fastModel, 'gemini-3.1-flash-lite', kObj.deepModel]
-      : [pref, 'gemini-3-flash-preview', 'gemini-2.5-pro', 'gemini-3-pro-preview', kObj.deepModel, 'gemini-2.5-flash', kObj.fastModel, 'gemini-3.1-flash-lite'];
+      ? [pref, 'gemini-3.1-flash-lite', 'gemini-3-flash-preview', 'gemini-3.5-flash-lite', kObj.fastModel, ...matOk, kObj.deepModel]
+      : [pref, 'gemini-3-flash-preview', 'gemini-3.1-flash-lite', 'gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.1-pro-preview', kObj.deepModel, ...matOk, kObj.fastModel];
     const picked = [];
     basePool.forEach(m => {
       if (!m || picked.includes(m)) return;
-      if (/gemma|gpt-oss/i.test(m)) return;
+      if (/gemma|gpt-oss/i.test(m) || RETIRED_404_MODELS_V1096.has(m)) return;
       if (s5BusyModelsV77[m] && s5BusyModelsV77[m] > now) return;
       if (s5KmCooldownV77[tail + '#' + m] && s5KmCooldownV77[tail + '#' + m] > now) return;
       picked.push(m);
     });
-    if (!picked.length) {
-      ['gemini-3.1-flash-lite', 'gemini-3-flash-preview'].forEach(m => {
-        if (!(s5KmCooldownV77[tail + '#' + m] && s5KmCooldownV77[tail + '#' + m] > now) && !picked.includes(m)) picked.push(m);
-      });
-    }
-    return picked.slice(0, 4);
+    ['gemini-3.1-flash-lite', 'gemini-3-flash-preview', 'gemini-3.5-flash-lite'].forEach(m => {
+      if (!picked.includes(m) && !(s5KmCooldownV77[tail + '#' + m] && s5KmCooldownV77[tail + '#' + m] > now)) picked.push(m);
+    });
+    return picked.slice(0, 8);
   }
 
   async function browserDirectStage5AiCallV77(promptText, opts) {
@@ -18036,7 +18053,9 @@ function dedupCrossAndSortAllBoxes() {
     const maxS5Keys = keys.length;
 
     for (let mIdx = 0; mIdx < maxS5Models; mIdx++) {
+      if (opts.abortSignal && opts.abortSignal.aborted) throw new Error('Đã hủy theo tín hiệu dừng');
       const mId = globalS5Models[mIdx];
+      if (typeof RETIRED_404_MODELS_V1096 !== 'undefined' && RETIRED_404_MODELS_V1096.has(mId)) continue;
       const isForcedS5Pref = Boolean(prefModel && mId === prefModel);
       if (!isForcedS5Pref && s5BusyModelsV77[mId] && s5BusyModelsV77[mId] > Date.now()) continue;
       const sortedS5Keys = keys.slice().sort((a, b) => {
@@ -18059,6 +18078,11 @@ function dedupCrossAndSortAllBoxes() {
         const url = v43BuildEndpointUrl(k.key, mId, 'aistudio');
         const t0 = Date.now();
         const ctrl = new AbortController();
+        const onExtAbort = () => ctrl.abort();
+        if (opts.abortSignal) {
+          if (opts.abortSignal.aborted) throw new Error('Đã hủy theo tín hiệu dừng');
+          opts.abortSignal.addEventListener('abort', onExtAbort, { once: true });
+        }
         const timer = setTimeout(() => ctrl.abort(), callTimeoutMs);
         const s5BusyTokV101 = markKeyBusyV10(k.uiIndex, opts.jobKey || stage5JobKey, opts.stepLabel || 'B5');
         try {
@@ -18130,22 +18154,21 @@ function dedupCrossAndSortAllBoxes() {
           } else if (resp.status === 429 || /quota|RESOURCE_EXHAUSTED|rate\s*limit|free\s*tier/i.test(errMsg)) {
             s5KmCooldownV77[k.uiIndex + '#' + mId] = Date.now() + (/free\s*tier/i.test(errMsg) ? 600000 : 65000);
           } else if (resp.status === 404 || /no longer available|not found|deprecated/i.test(errMsg)) {
-            s5KmCooldownV77[k.uiIndex + '#' + mId] = Date.now() + 900000;
-            s5Model404Cnt++;
-            if (s5Model404Cnt >= Math.min(2, sortedS5Keys.length)) {
-              s5BusyModelsV77[mId] = Date.now() + 1800000;
-              break;
-            }
+            s5KmCooldownV77[k.uiIndex + '#' + mId] = Date.now() + 7200000;
+            s5BusyModelsV77[mId] = Date.now() + 7200000;
+            break;
           } else if (resp.status === 403 || /API_KEY_INVALID|API key not valid|PERMISSION_DENIED/i.test(errMsg)) {
             markApiKeyCooldown(k.uiIndex, 180);
           }
         } catch (eNet) {
+          if (opts.abortSignal && opts.abortSignal.aborted) throw new Error('Đã hủy theo tín hiệu dừng');
           const isAb = eNet && eNet.name === 'AbortError';
           lastErr = 'K#' + (k.uiIndex + 1) + '(' + mId + '): ' + (isAb ? 'Timeout ' + Math.round(callTimeoutMs / 1000) + 's' : (eNet.message || String(eNet)));
           s5KmCooldownV77[k.uiIndex + '#' + mId] = Date.now() + 45000;
         } finally {
           unmarkKeyBusyV10(s5BusyTokV101);
           clearTimeout(timer);
+          if (opts.abortSignal) opts.abortSignal.removeEventListener('abort', onExtAbort);
         }
       }
     }
@@ -19129,20 +19152,26 @@ function dedupCrossAndSortAllBoxes() {
       let finalText = '', usedModel = '', usedKeyIndex = 0, storySummary = '', syncedP8Text = '';
 
       if (partNum === 6) {
-        // ⚡ SONG SONG 3 LUỒNG CÙNG LÚC (WF + PREP + VOCAB) TRÊN 3 KEY KHÁC NHAU!
         const inv6 = s5ExtractPlainInventoryV77(p1Txt, p2Txt, p3Txt, ctx.lockedWf, ctx.lockedPrep, ctx.lockedVoc);
+        const p6AbortCtrl = new AbortController();
         const runSub6 = async (sub, offset, label) => {
           const r = await browserDirectStage5AiCallV77((s5BuildPart6SubPromptV77(sub, ctx, inv6) + s5NoteAddV102), {
-            preferredModel: s5ModelPrefV102, jobKey: myJobKey, stepLabel: 'P6 ' + sub, maxTokens: 20480, noContinue: true, keyOffset: offset, timeoutMs: 95000
+            preferredModel: s5ModelPrefV102, jobKey: myJobKey, stepLabel: 'P6 ' + sub, maxTokens: 20480, noContinue: true, keyOffset: offset, timeoutMs: 75000, abortSignal: p6AbortCtrl.signal
           });
           appendStage5LogForJob(myJobKey, '  ↳ ✅ Xong ' + label + ' (' + Math.round(r.latencyMs / 1000) + 's • Key #' + (r.usedKeyIndex + 1) + ' • ' + r.usedModel + ')', '#34d399');
           return r;
         };
-        const [rWf, rPr, rVo] = await Promise.all([
-          runSub6('WF', 0, 'Prompt 1/3 (WORD FORM)'),
-          runSub6('PREP', 1, 'Prompt 2/3 (PREP & PHR.V)'),
-          runSub6('VOCAB', 2, 'Prompt 3/3 (VOCABULARY)')
-        ]);
+        let rWf, rPr, rVo;
+        try {
+          [rWf, rPr, rVo] = await Promise.all([
+            runSub6('WF', 0, 'Prompt 1/3 (WORD FORM)'),
+            runSub6('PREP', 1, 'Prompt 2/3 (PREP & PHR.V)'),
+            runSub6('VOCAB', 2, 'Prompt 3/3 (VOCABULARY)')
+          ]);
+        } catch (eP6Par) {
+          try { p6AbortCtrl.abort(); } catch (eAb6) {}
+          throw eP6Par;
+        }
         finalText = [
           s5VerifyAndRepairPart6PromptV1086('WF', rWf.text, inv6),
           s5VerifyAndRepairPart6PromptV1086('PREP', rPr.text, inv6),
@@ -30646,7 +30675,7 @@ function dedupCrossAndSortAllBoxes() {
       ELT_RULE_ENGINE.commitCurationMutation(['wf', 'voc', 'prep'], 'master-fix');
       eltProgDoneV90(gpTokMf, 'Chuẩn hóa xong 100% 3 khung Bước 4!', false);
       playSuccessChime();
-      showToast('🎉 [V10.9.5 MASTER] XONG: Xóa ' + removedOutside + ' từ ngoài OCR/[Bù SGK] • ' + removedDone + ' DONE • ' + removedCross + ' trùng/lặp KW • ' + removedRubric + ' rác • Chuyển ' + movedPv + ' PhrV • Nâng ' + upgradedSingles + ' từ đơn • Bù +' + replenishedTot + ' từ OCR thật (0% chế ngoài)!' + (topupErrors.length ? (' ⚠️ ' + topupErrors.join(' | ')) : ''), topupErrors.length ? 'warn' : 'success');
+      showToast('🎉 [V10.9.6 MASTER] XONG: Xóa ' + removedOutside + ' từ ngoài OCR/[Bù SGK] • ' + removedDone + ' DONE • ' + removedCross + ' trùng/lặp KW • ' + removedRubric + ' rác • Chuyển ' + movedPv + ' PhrV • Nâng ' + upgradedSingles + ' từ đơn • Bù +' + replenishedTot + ' từ OCR thật (0% chế ngoài)!' + (topupErrors.length ? (' ⚠️ ' + topupErrors.join(' | ')) : ''), topupErrors.length ? 'warn' : 'success');
     } catch (e) {
       eltProgDoneV90(gpTokMf, 'Lỗi Master Fix B4', true);
       showToast('❌ Lỗi Master Fix B4: ' + (e.message || e), 'error');

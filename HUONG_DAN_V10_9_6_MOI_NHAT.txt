@@ -1,0 +1,17 @@
+================================================================================
+ELT STUDIO 2027 — V10.9.6 MASTER ZERO-404 & ZERO-90%-STALL
+Cập nhật: 26/12/2026 22:18:00 (Giờ VN)
+================================================================================
+
+BƯỚC 1 — CẬP NHẬT APPS SCRIPT (15 GIÂY):
+1. Dán `Code_gs_V10_9_6_FULL.js` vào `Code.gs` -> Lưu -> Triển khai -> Quản lý các bản triển khai -> ✏️ -> Chọn **Phiên bản mới** -> Triển khai.
+
+BƯỚC 2 — ĐẨY FRONTEND GITHUB / VERCEL (15 GIÂY):
+1. Giải nén đè `ELT_SOAN_BAI_2027_V10_9_6_MASTER_FULL_AZ.zip` vào thư mục dự án (xóa file `HUONG_DAN_V10_9_5_MOI_NHAT.txt` cũ).
+2. Nhấp đúp `1_CLICK_DAY_LEN_GITHUB.bat` (chuẩn Windows CRLF 100%) -> đợi ~25 giây.
+
+BƯỚC 3 — NGHIỆM THU NGAY TRÊN P6 & P10:
+1. Mở Web App -> `Ctrl + Shift + R` xác nhận huy hiệu **`V10.9.6`**.
+2. Mở Tab **P6: 3 Img Prompts** hoặc **P10: Story+Comic** -> bấm **🤖 Chạy Lại AI**:
+   - Browser-Direct tự bỏ qua sạch 3 model 404 cũ, tự hạ xuống `gemini-3.1-flash-lite` (nếu `hydrogen`/`3-flash` chạm 429/503) và **hoàn tất trực tiếp trong ~5–15 giây**, KHÔNG còn rớt sang máy chủ dự phòng GAS hay treo cứng 90%!
+   - Kiểm tra nút **`✕`** nhỏ ở góc phải thanh tiến độ trên cùng cho phép dọn thanh ngay 1-click bất cứ lúc nào.

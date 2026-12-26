@@ -1,5 +1,5 @@
 // =========================================================================================
-// ELT STUDIO 2027 V10.9.5 MASTER STORY-CINEMATIC & YOUTHFUL-MR-TIEN (DEDICATED L9_UNIT_6_STORY_6 STYLE LOCK • 12-PANEL CAMERA & GAZE MATRIX • YOUTHFUL KIND CHUBBY MR. TIEN ~28-32 • ZERO CONTRADICTING PROMPT LOCKS) — Code.gs
+// ELT STUDIO 2027 V10.9.6 MASTER ZERO-404 & ZERO-90%-STALL (PURGE RETIRED 404 MODELS • GUARANTEED FLASH-LITE BROWSER DIRECT • FAST GAS FALLBACK • INSTANT CANCEL PROGRESS BAR) — Code.gs
 // - GĐ1: 3-Tier Storage (Cache / Properties<1KB / Drive+Sheets) + Auto-Discovery AI Key Hub
 // - GĐ2: Nạp 7 Nguồn + Hybrid OCR 3 Tầng + Checkpoint từng mẻ + Auto-Load Cumulative Memory
 // - GĐ3: Bóc 3 Danh Sách Trực Tiếp bằng Dàn API Keys (100% Zero-NLM, đã xóa sạch Lease-Lock)
@@ -8,7 +8,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "10.9.5",
+  VERSION: "10.9.6",
   DEFAULT_ROOT_FOLDER_ID: "1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
@@ -34,7 +34,7 @@ var ELT_V2 = {
 // V10.7.0 UNIFIED SERVER RULEBOOK (1:1 PARITY WITH FRONTEND ELT_RULE_ENGINE / ELT_MASTER_RULES_V99)
 // =========================================================================================
 var ELT_SERVER_RULEBOOK_ = {
-  version: "10.9.5",
+  version: "10.9.6",
   visualStoryLock: "30% solid black / 70% pure white foreground + low-horizon 0.5pt unshaded background (top 65% blank white); YOUTHFUL late-20s/early-30s smooth wrinkle-free chubby kind Mr. Tien (round glasses, neat short swept-back hair, ZERO center part, collared shirt or T-shirt) appearing 1x contextually per non-story image (ZERO megaphone in vocab) and P4/P10/P11 in Story; Story Comic 12 panels locked to L9_UNIT_6_STORY_6 published manga style with mandatory 12-panel diverse camera/gaze choreography (ZERO repeated facing directions!) + 3 logical interactive VOCAB-only bubbles/panel.",
   spec: {
     wfTotal: 25, wfMust: 15, wfBonus: 10,
@@ -698,8 +698,8 @@ function getFallbackDynamicCandidates_(isVertexKey) {
     }
   } catch (e) {}
   var defaults = isVertexKey
-    ? ["gemini-3-flash-preview", "gemini-3.1-flash-lite", "gemini-2.5-flash", "gemini-3-pro-preview"]
-    : ["gemini-3-flash-preview", "gemini-3.1-flash-lite", "gemini-flash-latest", "gemini-2.5-flash", "gemini-3-pro-preview"];
+    ? ["gemini-3.1-flash-lite", "gemini-3-flash-preview", "gemini-3.5-flash-lite"]
+    : ["gemini-3.1-flash-lite", "gemini-3-flash-preview", "gemini-3.5-flash-lite", "gemini-flash-latest"];
   defaults.forEach(function(m) { if (list.indexOf(m) === -1) list.push(m); });
   if (isVertexKey) {
     list = list.filter(function(m) { return !/latest/i.test(m); });
@@ -2420,7 +2420,7 @@ function handleSaveOcrBatchCheckpoint_(payload) {
   if (!incomingRunId) incomingRunId = "RUN_" + Date.now();
 
   var batchJsonObj = {
-    version: "10.9.5",
+    version: "10.9.6",
     jobKey: unitKey,
     runId: incomingRunId,
     batchIndex: batchIndex,
@@ -2451,7 +2451,7 @@ function handleSaveOcrBatchCheckpoint_(payload) {
     var manifest = null;
     if (rawMan) { try { manifest = JSON.parse(rawMan); } catch (eM) {} }
     if (!manifest || (manifest.runId && incomingRunId && String(manifest.runId) !== incomingRunId)) {
-      manifest = { version: "10.9.5", jobKey: unitKey, runId: incomingRunId, gradeCode: gCode, unitName: safeUnit, totalBatches: totalBatches, batches: {} };
+      manifest = { version: "10.9.6", jobKey: unitKey, runId: incomingRunId, gradeCode: gCode, unitName: safeUnit, totalBatches: totalBatches, batches: {} };
     }
     manifest.runId = incomingRunId;
     manifest.totalBatches = totalBatches;
@@ -3775,8 +3775,8 @@ function callGeminiWithRotation_(apiKeysInput, tier, promptText, maxTokens, opts
   var rotOffset = (keyObjs[0] && keyObjs[0].pinFirst) ? 0 : (Number(cache.get("ELT_V2_KEY_ROT_OFFSET") || 0) % Math.max(1, keyObjs.length));
   var liveRanked = rankGeminiModels_(cachedDiscovered);
   var safeBackups = (tier === "deep" && !opts.preferStableFast)
-    ? ["gemini-3-pro-preview", "gemini-2.5-pro", "gemini-3-flash-preview", "gemini-2.5-flash", "gemini-3.1-flash-lite"]
-    : ["gemini-3-flash-preview", "gemini-2.5-flash", "gemini-3.1-flash-lite"];
+    ? ["gemini-3-flash-preview", "gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.1-pro-preview"]
+    : ["gemini-3.1-flash-lite", "gemini-3-flash-preview", "gemini-3.5-flash-lite"];
   var globalModelOrder = [];
   var addServerModel = function(m, isForced) {
     if (!m || m.indexOf("groq:") === 0 || globalModelOrder.indexOf(m) !== -1) return;
@@ -3790,7 +3790,7 @@ function callGeminiWithRotation_(apiKeysInput, tier, promptText, maxTokens, opts
   });
   safeBackups.forEach(addServerModel);
   (opts.preferStableFast ? liveRanked.fastCandidates : liveRanked.deepCandidates).slice(0, 4).forEach(addServerModel);
-  if (!globalModelOrder.length) globalModelOrder = ["gemini-3-flash-preview", "gemini-2.5-flash", "gemini-3.1-flash-lite"];
+  if (!globalModelOrder.length) globalModelOrder = ["gemini-3.1-flash-lite", "gemini-3-flash-preview", "gemini-3.5-flash-lite"];
   if (fastFail && globalModelOrder.length > 5) globalModelOrder = globalModelOrder.slice(0, 5);
 
   for (var mIdx = 0; mIdx < globalModelOrder.length; mIdx++) {
@@ -7132,7 +7132,7 @@ function handleDiagnoseSingleKeyRaw_(payload) {
     method: "get", muteHttpExceptions: true
   });
   var listCode = rList.getResponseCode();
-  var sampleModel = "gemini-2.5-flash";
+  var sampleModel = "gemini-3.1-flash-lite";
   var modelCount = 0;
   if (listCode === 200) {
     try {

@@ -1,5 +1,5 @@
 // =========================================================================================
-// ELT STUDIO 2027 V10.9.0 MASTER ZERO-TRUNCATION (CONTINUOUS DOCX 0-BLANK-PAGE • PHONETICS SELF-CHECK BOLD+CASING • 100% FULL P1-P6 COMPILER • UPSIDE-DOWN 50Q FORMULA • THAY TIEN GREETING) — Code.gs
+// ELT STUDIO 2027 V10.9.1 MASTER CLEAN-STUDIO (SHONEN JUMP 90s FORENSIC DNA • PHONETICS BOLD+UNDERLINE RULE • ADVERSARIAL 50Q AUDIT • FULL FORMULA FLIP • UNBAN FAST/FINE • DECLUTTERED B5-6) — Code.gs
 // - GĐ1: 3-Tier Storage (Cache / Properties<1KB / Drive+Sheets) + Auto-Discovery AI Key Hub
 // - GĐ2: Nạp 7 Nguồn + Hybrid OCR 3 Tầng + Checkpoint từng mẻ + Auto-Load Cumulative Memory
 // - GĐ3: Bóc 3 Danh Sách Trực Tiếp bằng Dàn API Keys (100% Zero-NLM, đã xóa sạch Lease-Lock)
@@ -8,7 +8,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "10.9.0",
+  VERSION: "10.9.1",
   DEFAULT_ROOT_FOLDER_ID: "1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
@@ -34,7 +34,7 @@ var ELT_V2 = {
 // V10.7.0 UNIFIED SERVER RULEBOOK (1:1 PARITY WITH FRONTEND ELT_RULE_ENGINE / ELT_MASTER_RULES_V99)
 // =========================================================================================
 var ELT_SERVER_RULEBOOK_ = {
-  version: "10.9.0",
+  version: "10.9.1",
   spec: {
     wfTotal: 25, wfMust: 15, wfBonus: 10,
     vocTotal: 50, vocThemeCaps: [17, 17, 16], vocThemeMust: [12, 12, 11], vocMinW: 2, vocMaxW: 3,
@@ -2419,7 +2419,7 @@ function handleSaveOcrBatchCheckpoint_(payload) {
   if (!incomingRunId) incomingRunId = "RUN_" + Date.now();
 
   var batchJsonObj = {
-    version: "10.9.0",
+    version: "10.9.1",
     jobKey: unitKey,
     runId: incomingRunId,
     batchIndex: batchIndex,
@@ -2450,7 +2450,7 @@ function handleSaveOcrBatchCheckpoint_(payload) {
     var manifest = null;
     if (rawMan) { try { manifest = JSON.parse(rawMan); } catch (eM) {} }
     if (!manifest || (manifest.runId && incomingRunId && String(manifest.runId) !== incomingRunId)) {
-      manifest = { version: "10.9.0", jobKey: unitKey, runId: incomingRunId, gradeCode: gCode, unitName: safeUnit, totalBatches: totalBatches, batches: {} };
+      manifest = { version: "10.9.1", jobKey: unitKey, runId: incomingRunId, gradeCode: gCode, unitName: safeUnit, totalBatches: totalBatches, batches: {} };
     }
     manifest.runId = incomingRunId;
     manifest.totalBatches = totalBatches;
@@ -4395,9 +4395,10 @@ var STAGE5_A4_IMAGE_MASTER_LOCK_ =
   "- EXACT CANVAS & ORIENTATION: Full ISO A4 Landscape page (297mm x 210mm, exact 1.414:1 horizontal aspect ratio — NEVER square, NEVER 4:3, NEVER portrait). Flat 2D straight-on upright frontal graphic (0-degree tilt; ZERO 3D desk/paper mockup, ZERO angled perspective, ZERO drop shadows).\n" +
   "- READING FLOW: Strictly LEFT-TO-RIGHT, TOP-TO-BOTTOM across the entire A4 sheet (Western educational reading order — NEVER right-to-left).\n" +
   "- 100% EDGE-TO-EDGE FULL-A4 UTILIZATION: Razor-thin 0-1mm outer margins, ZERO thick blank borders, ZERO wasted dead whitespace anywhere on the A4 sheet.\n" +
-  "- MATURE SHARP SHONEN/XIANXIA MANGA CHARACTERS ON 85% EMPTY PURE-WHITE STUDIO BACKGROUND (EXACTLY LIKE WEEKLY SHONEN JUMP CLEAN-INK PAGES — ZERO CHILDISH CARTOONS & ZERO CLUTTERED BACKGROUNDS!):\n" +
-  "  * MATURE SHARP ANIME/SHONEN PROPORTIONS (NEVER CHILDISH / NEVER BABY FACES!): Draw handsome, sharp, mature teen & young-adult manga characters with sleek 6.5-7 head anatomy, defined jawlines, intense expressive anime eyes, dynamic spiky/flowing FLAT SOLID JET-BLACK HAIR with 2-3 razor-sharp white highlight streaks, bold 1.8-2.2pt outer G-pen contours, crisp solid-black jacket/robe accents, and PURE CLEAN WHITE UNSHADED SKIN & WHITE CLOTHING. STRICTLY BANNED: cute round baby-faced kids, stubby 4-head textbook cartoons, chibis, generic clipart, stick figures, crosshatching on faces/skin, or scratchy shading lines!\n" +
-  "  * 85% EMPTY PURE-WHITE STUDIO BACKGROUND (#FFFFFF — ZERO BUSY SCENERY!): Behind EVERY character, keep the sky and background COMPLETELY EMPTY PURE WHITE (#FFFFFF) so foreground characters pop with maximum crisp B&W contrast! Include ONLY 1 clean unshaded foreground prop if needed (e.g., a single scroll, flask, leaf, or megaphone). STRICTLY BANNED: rain streaks/hatching, shaded clouds/smoke, dark skies, dense forests/trees, detailed water waves/coral/rocks, city skylines, busy crowds, speed-line overload, screentone, gray washes, or color tint!\n" +
+  "- CLASSIC 90s WEEKLY SHONEN JUMP CLEAN-INK MANGA FORMULA (EXACT VISUAL DNA: RUROUNI KENSHIN / SLAM DUNK / DETECTIVE CONAN CLEAN B&W TANKOBON — ZERO CHILDISH CARTOONS & ZERO CLUTTERED BACKGROUNDS!):\n" +
+  "  * 1. MATURE HEROIC FACIAL & BODY ANATOMY (6.5-7 HEAD RATIO): Handsome/sharp older-teen & young-adult anime characters with narrow sharp almond eyes, crisp angled eyebrows, slender pointed jawlines, straight nose bridges, and athletic proportions. STRICTLY BANNED: big round cute baby eyes, chubby-cheek kids-book drawings, stubby 4-head textbook cartoons, chibis, or generic clipart!\n" +
+  "  * 2. EXACT 30% SOLID BLACK / 70% PURE WHITE FOREGROUND CONTRAST: Ink foreground characters with confident uniform-crisp 1.5-1.7pt outer black contours + 0.7pt clean interior lines. Place FLAT SOLID JET-BLACK (#000000) ONLY on (a) dynamic angular spiky/flowing hair with 2-3 sharp white triangular shine cuts and (b) ONE dark garment piece per character (black outer jacket/haori/vest/sash) contrasting starkly against PURE 100% UNSHADED WHITE SKIN and PURE WHITE INNER SHIRTS/ROBES (only 3-5 clean structural fold lines — STRICTLY ZERO crosshatching, ZERO stippling, ZERO gray shading!).\n" +
+  "  * 3. LOW-HORIZON 0.5pt UNSHADED BACKGROUND SEPARATION (65-70% BLANK PURE WHITE UPPER SPACE): Keep the TOP 65% of EVERY cell/panel 100% BLANK PURE WHITE (#FFFFFF) framing characters' heads and crisp oval speech bubbles. Place any minimal context cue (a distant temple eave, horizon line, or simple building outline) LOW in the bottom 25-35% using ONLY THIN 0.5pt PURE UNSHADED CONTOUR LINES with ZERO solid-black fills in the background — this thin-vs-thick contrast makes foreground characters pop forward in 3D clarity! STRICTLY BANNED: rain streaks, black smoke clouds, hatched skies, dense trees/coral/waves, ink splatters, speed-line grids, screentone, or gray washes!\n" +
   "- COLOSSAL GIANT TYPOGRAPHY & 100% VERBATIM COMPLETENESS LOCK (PRIORITY #1): Scale EVERY keyword, derivative, preposition, heading, formula, and bubble text to the ABSOLUTE LARGEST LEGIBLE SIZE (extra-bold condensed comic sans-serif with crisp pure-white halo so artwork never touches letters). NEVER omit a single derivative or preposition from [6. INPUT DATA]!\n";
 
 function buildPart6SubPrompt_(subType, ctx, inv) {
@@ -4606,11 +4607,11 @@ function buildPart10ComicSubPrompt_(ctx, part8AText, p23Inv) {
     "1. **EXACT 4-COLUMNS-WIDE × 3-ROWS-TALL LANDSCAPE GRID (4 PANELS PER ROW × 3 ROWS — NEVER 3×4!):**\n" +
     "   - Row 1: P1 | P2 | P3 | P4 (MR. TIEN) • Row 2: P5 | P6 | P7 | P8 • Row 3: P9 | P10 (MR. TIEN) | P11 (MR. TIEN) | P12 (Cliffhanger). `0-1mm` bleed, crisp `1.2pt` borders, `2mm` pure-white gutters. ZERO page title, ZERO panel numbers.\n" +
     "   - **FLEXIBLE, BALANCED BUBBLE & SFX CHOREOGRAPHY (STRICTLY FORBIDDEN TO STACK ALL BUBBLES ON THE RIGHT!):** Vary bubble positions organically across **TOP-LEFT, TOP-RIGHT, BOTTOM-LEFT, and BOTTOM-RIGHT** from panel to panel (2–3 crisp rounded oval speech bubbles/panel curving naturally around the characters, NEVER a rigid stacked column on the right side!). Also vary hand-drawn comic SFX (`RUSTLE!`, `WHOOSH!`, `SWOOSH!`, `ZAP!`, `CLANG!`, `BOOM!`, `CRASH!`) freely across top-right, bottom-left, or bottom-center integrated naturally with the action.\n" +
-    "2. **MATURE SHARP SHONEN/XIANXIA MANGA CHARACTERS & CHUBBY MR. TIEN LOCK (NEVER CHILDISH!):**\n" +
-    "   - **MR. TIEN (STRICTLY CHUBBY — ONLY PANELS 4, 10, 11):** Visibly CHUBBY/PLUMP teacher with warm friendly round face, cheerful anime smile, round glasses, flat solid-black neat hair with crisp white highlights, clean unshaded white shirt, holding wooden scroll/chalkboard/megaphone stamped **`BAIGIAIDENROI.COM`** (NEVER slim/skinny!).\n" +
-    "   - **HANDSOME MATURE SHONEN/XIANXIA HEROES & WISE ELDERS (6.5-7 HEAD RATIO):** Sleek sharp anime jawlines, intense expressive eyes, dynamic spiky/flowing flat solid jet-black hair with crisp white highlight streaks, bold 1.8-2.2pt outer G-pen contours, crisp black robe sashes on pure clean white robes & unshaded white skin (STRICTLY BANNED: cute round baby faces, childish cartoons, chibis, crosshatching on faces/clothes, or scratchy shading!).\n" +
-    "3. **85% EMPTY PURE-WHITE OPEN STUDIO BACKGROUNDS (#FFFFFF) & ZERO FLOATING KEYWORD TAG BOXES:**\n" +
-    "   - Leave 85% of EVERY panel COMPLETELY EMPTY PURE-WHITE PAPER (`#FFFFFF`) behind the characters (just like clean Shonen Jump dialogue/duel panels!) with at most ONE whisper-clean single contour prop or tiny distant temple roof line. STRICTLY BANNED: rain streaks/hatching, shaded smoke clouds, hatched skies, dense pine trees, detailed ocean ripples, textured rocks/coral, ink splatters, speed-line clutter, screentone, or gray washes!\n" +
+    "2. **CLASSIC 90s SHONEN/WUXIA CLEAN-INK CHARACTERS & CHUBBY MR. TIEN LOCK (NEVER CHILDISH!):**\n" +
+    "   - **MR. TIEN (STRICTLY CHUBBY ADULT TEACHER — ONLY PANELS 4, 10, 11):** Warm plump adult teacher with round glasses, friendly anime smile, clean collared shirt, holding wooden scroll/chalkboard/megaphone stamped **`BAIGIAIDENROI.COM`** (NEVER slim/skinny and NEVER a toddler cartoon!).\n" +
+    "   - **HANDSOME MATURE WUXIA/SHONEN HEROES & WISE ELDERS (6.5-7 HEAD RATIO — RUROUNI KENSHIN / INUYASHA CLEAN INK):** Sharp narrow almond eyes, angled brows, defined chins, confident 1.5-1.7pt outer contours, flat solid jet-black angular spiky/flowing hair with 2-3 clean triangular white shine cuts, ONE solid-black vest/haori/sash contrasting against 100% PURE UNSHADED WHITE SKIN & WHITE ROBES with only 3-5 clean fold lines (ZERO crosshatching, ZERO childish round baby faces!).\n" +
+    "3. **LOW-HORIZON 0.5pt UNSHADED BACKGROUND SEPARATION (TOP 65% BLANK PURE WHITE #FFFFFF) & ZERO CORNER TAG BOXES:**\n" +
+    "   - Keep the UPPER 65% of EVERY panel 100% EMPTY PURE-WHITE PAPER (`#FFFFFF`) around characters' heads and crisp oval speech bubbles. Draw any minimal architectural/mountain outline ONLY in the bottom 25-35% using THIN 0.5pt UNSHADED CONTOUR LINES with ZERO solid-black fills in the background so bold foreground characters POP forward cleanly! STRICTLY BANNED: rain streaks/hatching, black smoke clouds, hatched skies, dense forests/coral/waves, ink splatters, screentone, or gray washes!\n" +
     "   - **STRICTLY ZERO FLOATING KEYWORD TAGS/PILL BOXES IN PANEL CORNERS:** ALL keywords live ONLY inside speech bubbles! **ZERO UNCONJUGATED `BE`:** NEVER write `I BE IMPRESSED`, `WEAPONS BE MADE`, `I BE RESPONSIBLE` — ALWAYS conjugate (`I AM IMPRESSED BY...`, `WEAPONS ARE MADE FROM...`, `I AM RESPONSIBLE FOR...`) or use imperative (`BE CAREFUL IN THERE!`). **100% PURE ENGLISH ONLY.**\n" +
     "   - **100% PURE ENGLISH ONLY:** ABSOLUTE ZERO Vietnamese words anywhere in the comic.\n" +
     "4. **PUNCHY 2–4 WORD KW-FIRST SPEECH BALLOONS + SMART CONJUGATION ONLY WHEN SUBJECT IS PRESENT (ZERO `*`):**\n" +

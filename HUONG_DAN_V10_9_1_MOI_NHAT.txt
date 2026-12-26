@@ -1,0 +1,20 @@
+================================================================================
+ELT STUDIO 2027 — V10.9.1 MASTER CLEAN-STUDIO
+Cập nhật: 26/12/2026 20:15:00 (Giờ VN)
+================================================================================
+
+BƯỚC 1 — CẬP NHẬT APPS SCRIPT (15 GIÂY):
+1. Dán `Code_gs_V10_9_1_FULL.js` vào `Code.gs` -> Lưu -> Triển khai -> Quản lý các bản triển khai -> ✏️ -> Chọn **Phiên bản mới** -> Triển khai.
+
+BƯỚC 2 — ĐẨY FRONTEND GITHUB / VERCEL (15 GIÂY):
+1. Giải nén đè `ELT_SOAN_BAI_2027_V10_9_1_MASTER_FULL_AZ.zip` vào thư mục dự án (xóa file `HUONG_DAN_V10_9_0_MOI_NHAT.txt` cũ).
+2. Nhấp đúp `1_CLICK_DAY_LEN_GITHUB.bat` (chuẩn Windows CRLF 100%) -> đợi ~25 giây.
+
+BƯỚC 3 — NGHIỆM THU 5 PHÚT:
+1. Mở Web App -> `Ctrl + Shift + R` xác nhận huy hiệu **`V10.9.1`**.
+2. Mở `L7_UNIT_7`: xác nhận `FAST` và `FINE` sạch hoàn toàn cảnh báo `⚠️ Giới từ/Từ cấm WF`.
+3. Kiểm tra giao diện B5–6 cực gọn (đã xóa 2 nút tải Word cũ & nút Prompt Ảnh trùng; bấm `⋯ Nút phụ` để ẩn/hiện nút phụ khi cần).
+4. Xuất `.DOCX` kiểm tra:
+   - `PHẦN PHÁT ÂM — PHONETICS MINDMAP`: sạch chữ `Diphthong`, công thức IN HOA ĐẬM (`I_E`, `A_E`), ví dụ VIẾT HOA + IN ĐẬM + GẠCH DƯỚI đúng chữ cái (`bIkE`, `kItE`, `sIdE`)!
+   - `II. QUESTION BANK`: chỉ còn ĐÚNG 1 lời chào `Chào các bạn, thầy Tiến đã soạn xong...`; chạy lại `P7: Grammar` để vòng tự phản biện diệt 100% câu phi logic & viết công thức in ngược đầy đủ `[S + MUST NOT + V0 ⇔ S + SHOULDN'T + V0]`.
+5. Chạy lại `P10C` / `P6` kiểm tra phong cách Classic 90s Shonen Jump Clean-Ink (nền trên 65% trắng tinh, viền nền 0.5pt không tô đen, nhân vật sắc nét chuẩn `L9_UNIT_6_STORY_4.png`).

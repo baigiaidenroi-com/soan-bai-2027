@@ -1,5 +1,5 @@
 // =========================================================================================
-// ELT STUDIO 2027 V8.7.0 ZERO-ANCHOR MASTER (0% PROMPT ANCHORING • 2-GATE OCR VERIFY • 100% JSON-LOCKED B3/B4 • FULL 3-TYPE SOLVER) — Code.gs (100% ZERO-NLM • PHASE 3 OOXML DOCX + PHASE 4 SHEETS)
+// ELT STUDIO 2027 V10.8.1 MASTER AUDIT-HARDENED (ZERO-BYPASS 5-GATE ENGINE • TRUE MODEL-FIRST • FAIL-CLOSED AUTH • RUNID CHECKPOINT) — Code.gs
 // - GĐ1: 3-Tier Storage (Cache / Properties<1KB / Drive+Sheets) + Auto-Discovery AI Key Hub
 // - GĐ2: Nạp 7 Nguồn + Hybrid OCR 3 Tầng + Checkpoint từng mẻ + Auto-Load Cumulative Memory
 // - GĐ3: Bóc 3 Danh Sách Trực Tiếp bằng Dàn API Keys (100% Zero-NLM, đã xóa sạch Lease-Lock)
@@ -8,7 +8,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "10.5.0",
+  VERSION: "10.8.1",
   DEFAULT_ROOT_FOLDER_ID: "1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
@@ -29,6 +29,62 @@ var ELT_V2 = {
     "L9": { folderName: "KHOI_9", targetCeiling: "MAX ADVANCED LỚP 10 & HSG", label: "Lớp 9 (Mục tiêu: Max Advanced Lớp 10/HSG)" }
   }
 };
+
+// =========================================================================================
+// V10.7.0 UNIFIED SERVER RULEBOOK (1:1 PARITY WITH FRONTEND ELT_RULE_ENGINE / ELT_MASTER_RULES_V99)
+// =========================================================================================
+var ELT_SERVER_RULEBOOK_ = {
+  version: "10.8.1",
+  spec: {
+    wfTotal: 25, wfMust: 15, wfBonus: 10,
+    vocTotal: 50, vocThemeCaps: [17, 17, 16], vocThemeMust: [12, 12, 11], vocMinW: 2, vocMaxW: 3,
+    prepTotal: 20, prepMust: 15, prepBonus: 5, prepMinW: 2, prepMaxW: 4,
+    allowOutsideOcr: false, exampleWords: [8, 12], confuseWords: [8, 13]
+  },
+  wf: [
+    "Đúng 25 gốc NGUYÊN MẪU (BASE LEMMA: 15 MUST STUDY + 10 BỔ SUNG), 100% OCR thật (0% [Bù SGK] chế ngoài) + FILE MUST, loại 100% DONE_VOCAB.",
+    "Bỏ hoàn toàn -ED/-ING/-S/-ES & số nhiều (ERUPTED -> ERUPT, ACTIVITIES -> ACTIVITY); 0% trùng gốc/cùng họ (CẤM cả DIVERSE lẫn DIVERSITY); 0% giới từ/trạng từ đơn dạng (AHEAD, ABROAD, AWAY, NEARBY, ALONE...) & 0% danh từ cụ thể không phái sinh.",
+    "Phát sinh: CẤM 100% chia thì động từ V-ed/V-ing/V-s (arrived/arriving), dạng so sánh -er/-est (stricter/strictest), phân từ giả (warned (adj)), từ cổ C2 (arrivist); CHỈ 1-2 ADV thông dụng nhất.",
+    "Dễ nhầm WF: BẮT BUỘC CÙNG TỪ LOẠI (SAME-POS) & >= 2 từ dễ nhầm thật (VARIED/VARIOUS/VARIABLE, PROHIBITIVE/PROHIBITORY) kèm câu đối chiếu 8-13 từ A1-A2 đủ S+V + [Dịch VN]; CẤM lệch từ loại, CẤM chia thì, CẤM cặp tiền tố đơn giản (NATURAL/UNNATURAL)."
+  ],
+  voc: [
+    "Đúng 50 cụm COLLOCATION 2-3 TỪ NGUYÊN MẪU A-Z chia 3 Theme TIẾNG ANH THUẦN (17/17/16), 100% OCR thật (0% chế ngoài) + FILE MUST, loại 100% DONE_VOCAB.",
+    "CHỈ 3 khuôn: Adj+N (cho phép Adv-ly/well + P2 Adj như highly qualified, deeply rooted, newly appointed), N+N, V0+N (động từ đầu về V0, danh từ đếm được cuối về số ít trừ số nhiều cố định).",
+    "CẤM 100%: mệnh đề S+V-ed/V2 (pilot REMINDED), trạng từ -ly/rời cuối cụm (project COMPLETELY, JOURNEY early), V+Adj trần (avoid SOFT, make MEANINGFUL), Adj+Động từ nguyên mẫu (sudden ACCELERATE), cụm ngữ pháp/giới từ/tên riêng, và cụm Frankenstein ghép 2 từ MUST rời từ bảng từ vựng (handlebars PASSENGER, PAVEMENT plane, roof SEATBELT, fine VEHICLE).",
+    "0% lặp từ khóa nội dung (Max-1 Content Root), 0% trùng gốc Word Form; ưu tiên cụm MUST dài phủ cụm con; CHỈ giải thích ngoặc (...) cho thuật ngữ khoa học/địa lý/sinh học/văn hóa chuyên biệt."
+  ],
+  prep: [
+    "Đúng 20 cụm TRỌN NGHĨA ĐỘC LẬP A-Z (bỏ qua BE): 15 MUST STUDY + 5 BỔ SUNG, cân bằng Prepositions & Phrasal Verbs, 100% OCR thật + FILE MUST.",
+    "Động từ đầu về V0; 0% trùng `far FROM` vs `BE far FROM`; 0% ngắt danh từ tự do + giới từ (`tour IN`, `road IN`) & 0% `drive AT / ride AT / walk AT`.",
+    "ĐỒNG NHẤT 100% `BE + <adj/P2> + <PREP>` ở CẢ cụm chính lẫn dòng `- Dễ nhầm:` (trừ `USED TO + V0`); CHỈ viết IN HOA BE và giới từ/tiểu từ mục tiêu; ví dụ 8-12 từ A1-A2 đủ S+V (KHÔNG `is BE`)."
+  ],
+  stage5Docx: [
+    "Xưng hô bắt buộc: luôn xưng \"thầy\", luôn gọi \"các bạn\" (0% em/các em/bạn lẻ/mình/tôi).",
+    "Câu ví dụ vàng (P1-P5, P7, P10): 8-12 từ A1-A2 đơn giản, vui/thú vị, đủ Chủ ngữ + Động từ (S+V), từ khóa IN HOA kèm [Dịch VN].",
+    "Part 2 & Part 3: giữ nguyên 100% [⚠️ DỄ NHẦM: ...] và giải thích thuật ngữ chuyên biệt; Theme Part 3 100% TIẾNG ANH THUẦN (`THEME 1`, `THEME 2`, `THEME 3`).",
+    "Part 4 & Part 5: giữ đủ 100% nhánh `├── `/`└── ` và dòng `└── S: ... | A: ...`; Part 5 đặt `=> _________` ở CUỐI dòng sau câu ví dụ."
+  ]
+};
+
+function normalizeServerOcrLine_(rawLine) {
+  var line = String(rawLine || "").trim();
+  if (!line || /^===|^---/.test(line)) return { skip: true, text: "" };
+  var isGlossary = /\/[^\/\s]{2,30}\//.test(line) || /\((?:n|v|adj|adv|prep|n\/v|v\/n|phr\.?\s*v)\)/i.test(line) || (/^\|.*\|$/.test(line) && (line.match(/\|/g) || []).length >= 3);
+  var shortUnderlines = line.match(/<u>[^<]{1,6}<\/u>/gi) || [];
+  var isPhoneticsMcq = shortUnderlines.length >= 2 || (/\bA\.\s*\S+[\s\S]{0,80}\bB\.\s*\S+/.test(line) && shortUnderlines.length >= 1);
+  if (isGlossary || isPhoneticsMcq) return { skip: true, text: "" };
+  return { skip: false, text: line.replace(/<\/?u>/gi, "") };
+}
+
+function getServerRulePromptBlock_(scope, gradeCode, targetCeiling) {
+  var g = String(gradeCode || "L9").toUpperCase();
+  var out = ["=== BỘ LUẬT KHÓA CỨNG ELT V" + ELT_SERVER_RULEBOOK_.version + " — KHỐI " + g + " (" + (targetCeiling || "MAX ADVANCED") + ") ==="];
+  if (scope === "all" || scope === "wf") out.push("[LUẬT WORD FORM]:\n- " + ELT_SERVER_RULEBOOK_.wf.join("\n- "));
+  if (scope === "all" || scope === "voc") out.push("[LUẬT VOCABULARY]:\n- " + ELT_SERVER_RULEBOOK_.voc.join("\n- "));
+  if (scope === "all" || scope === "prep") out.push("[LUẬT PREP & PHRASAL VERBS]:\n- " + ELT_SERVER_RULEBOOK_.prep.join("\n- "));
+  if (scope === "stage5") out.push("[LUẬT STUDIO 10 PARTS]:\n- " + ELT_SERVER_RULEBOOK_.stage5Docx.join("\n- "));
+  return out.join("\n") + "\n\n";
+}
 
 function setupEltMasterV2() {
   var sys = ensureSystemInfrastructure_("");
@@ -59,7 +115,7 @@ function doGet(e) {
   try { html = HtmlService.createHtmlOutputFromFile("Index"); }
   catch (err) { html = HtmlService.createHtmlOutputFromFile("index"); }
   return html
-    .setTitle("ELT Studio 2027 V4.0 — Soạn Bài Mới & Ôn Tập (Zero-NLM)")
+    .setTitle("ELT Studio 2027 V" + ELT_V2.VERSION + " — Unified Rule Engine Master")
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)
     .addMetaTag("viewport", "width=device-width, initial-scale=1");
 }
@@ -80,6 +136,7 @@ function doPost(e) {
 
 
 var ELT_APP_OWNED_FOLDERS_ = ["00_SYSTEM", "KHOI_6", "KHOI_7", "KHOI_8", "KHOI_9", "SOLVER_CHAM_DE"];
+var ELT_APP_RESETTABLE_FOLDERS_ = ["KHOI_6", "KHOI_7", "KHOI_8", "KHOI_9", "SOLVER_CHAM_DE"];
 var ELT_PROP_ADMIN_PIN_HASH_ = "ELT_V104_ADMIN_PIN_HASH";
 
 function sha256HexServer_(str) {
@@ -103,7 +160,7 @@ function verifySensitiveActionAuth_(payload, action) {
   var isVaultLoad = (action === "loadConfigVault");
   var isVaultSave = (action === "saveConfigVault");
   var isReset = (action === "resetAllTestData");
-  var isDeleteJob = (action === "controlJob" && String(payload.subAction || "").trim() === "delete");
+  var isDeleteJob = (action === "controlJob" && String(payload.subAction || "").trim() === "delete") || (action === "solverDeleteJob");
   if (!isVaultLoad && !isVaultSave && !isReset && !isDeleteJob) return { ok: true };
 
   var props = PropertiesService.getScriptProperties();
@@ -115,7 +172,10 @@ function verifySensitiveActionAuth_(payload, action) {
     if (!payload.dryRun && String(payload.confirmPhrase || "").trim() !== "RESET_ELT_APP_DATA") {
       return { ok: false, code: "CONFIRM_REQUIRED", message: "Thiếu mã xác nhận chủ động (RESET_ELT_APP_DATA) để chạy Reset." };
     }
-    if (storedHash && !ownerOk) {
+    if (!ownerOk) {
+      if (!storedHash) {
+        return { ok: false, code: "PIN_SETUP_REQUIRED", message: "Chưa thiết lập Mã PIN Quản Trị trên Apps Script — hãy lưu Két Cấu Hình với PIN (≥4 ký tự) trước khi chạy Reset!" };
+      }
       if (!rawPin || sha256HexServer_(rawPin) !== storedHash) {
         return { ok: false, code: "AUTH_REQUIRED", message: "Sai hoặc thiếu Mã PIN Quản Trị để thực hiện Reset!" };
       }
@@ -124,7 +184,14 @@ function verifySensitiveActionAuth_(payload, action) {
   }
 
   if (isDeleteJob) {
-    if (storedHash && !ownerOk) {
+    if (!ownerOk) {
+      if (!storedHash) {
+        if (rawPin.length >= 4) {
+          props.setProperty(ELT_PROP_ADMIN_PIN_HASH_, sha256HexServer_(rawPin));
+          return { ok: true };
+        }
+        return { ok: false, code: "PIN_SETUP_REQUIRED", message: "Lần đầu xóa dữ liệu từ Web App ngoài: vui lòng đặt Mã PIN Quản Trị tối thiểu 4 ký tự để bảo vệ Google Drive!" };
+      }
       if (!rawPin || sha256HexServer_(rawPin) !== storedHash) {
         return { ok: false, code: "AUTH_REQUIRED", message: "Sai hoặc thiếu Mã PIN Quản Trị để xóa bài!" };
       }
@@ -1088,7 +1155,7 @@ function handleInitJobAndAux_(payload) {
     saveJobsIndex_(idx);
     syncJobToMonitorSheet_(jobObj);
 
-    return { status: "success", jobKey: f.unitKey, completedPdfParts: jobObj.completedPdfParts, unitFolderUrl: jobObj.unitFolderUrl, folderUrls: f.folderUrls, folderIds: f.folderIds, auxFileUrls: savedFileUrls };
+    return { status: "success", jobKey: f.unitKey, ocrRunId: ocrRunId, completedPdfParts: jobObj.completedPdfParts, unitFolderUrl: jobObj.unitFolderUrl, folderUrls: f.folderUrls, folderIds: f.folderIds, auxFileUrls: savedFileUrls };
   } finally {
     lock.releaseLock();
   }
@@ -1691,7 +1758,9 @@ function generateSmartVocabRadarText_(ocrText, mustRaw, doneRaw, wfSrcRaw, grade
       if (phonStartRe.test(line)) { inPhon = true; skippedRubricLines++; return; }
       if (phonEndRe.test(line) && line.length < 110) { inPhon = false; }
       if (rubricRe.test(line)) { skippedRubricLines++; return; }
-      if (inPhon || mcq4SingleRe.test(line)) { skippedPhonLines++; return; }
+      var normSrv = normalizeServerOcrLine_(line);
+      if (inPhon || mcq4SingleRe.test(line) || normSrv.skip) { skippedPhonLines++; return; }
+      line = normSrv.text;
 
       var hasBlank = /_{2,}|\.{4,}/.test(line);
 
@@ -2338,9 +2407,21 @@ function handleSaveOcrBatchCheckpoint_(payload) {
   var batchTxtName = prefix + "01_OCR_BATCH_" + Utilities.formatString("%03d", batchIndex) + ".txt";
   var batchJsonName = prefix + "01_OCR_BATCH_" + Utilities.formatString("%03d", batchIndex) + ".json";
 
+  var incomingRunId = String(payload.runId || payload.ocrRunId || "").trim();
+  if (!incomingRunId) {
+    try {
+      var curIdxForRun = getJobsIndex_(false);
+      if (curIdxForRun && curIdxForRun[unitKey] && curIdxForRun[unitKey].ocrRunId) {
+        incomingRunId = String(curIdxForRun[unitKey].ocrRunId);
+      }
+    } catch (eRunLk) {}
+  }
+  if (!incomingRunId) incomingRunId = "RUN_" + Date.now();
+
   var batchJsonObj = {
-    version: "6.0",
+    version: "10.8.1",
     jobKey: unitKey,
+    runId: incomingRunId,
     batchIndex: batchIndex,
     totalBatches: totalBatches,
     sourceLabel: sourceLabel,
@@ -2368,9 +2449,10 @@ function handleSaveOcrBatchCheckpoint_(payload) {
     var rawMan = readDriveTextByName_(ready0B, manifestName);
     var manifest = null;
     if (rawMan) { try { manifest = JSON.parse(rawMan); } catch (eM) {} }
-    if (!manifest) {
-      manifest = { version: "6.0", jobKey: unitKey, gradeCode: gCode, unitName: safeUnit, totalBatches: totalBatches, batches: {} };
+    if (!manifest || (manifest.runId && incomingRunId && String(manifest.runId) !== incomingRunId)) {
+      manifest = { version: "10.8.1", jobKey: unitKey, runId: incomingRunId, gradeCode: gCode, unitName: safeUnit, totalBatches: totalBatches, batches: {} };
     }
+    manifest.runId = incomingRunId;
     manifest.totalBatches = totalBatches;
     manifest.updatedAtVN = nowVN;
     manifest.batches[String(batchIndex)] = {
@@ -3195,6 +3277,7 @@ function handleAutoFillMissingMust_(payload) {
   var ocrEx = String(payload.fullOcrExcerpt || "").slice(0, 6000);
 
   var prompt =
+    getServerRulePromptBlock_("all", gradeCode, targetCeiling) +
     "VAI TRÒ: Chuyên gia ngôn ngữ Tiếng Anh THCS Việt Nam (Khối " + gradeCode + " — Trần: " + targetCeiling + ").\n" +
     "NHIỆM VỤ (SP-06): Bổ sung ĐẦY ĐỦ 100% các từ MUST bị thiếu sau đây (KHÔNG BỎ SÓT DÙ CHỈ 1 TỪ):\n" +
     missingWords.join(", ") + "\n\n" +
@@ -3217,7 +3300,7 @@ function handleAutoFillMissingMust_(payload) {
     "   - Ví dụ: Simple A1-A2 sentence (8-12 words, explicit S+V) with phrase PREP*. [Dịch VN]" +
     (ocrEx ? ("\n\n=== NGỮ CẢNH OCR CỦA UNIT ===\n" + ocrEx) : "");
 
-  var aiRes = callGeminiWithRotation_(payload.apiKeys || [], "deep", prompt, 8192, { preferGroq: false });
+  var aiRes = callGeminiWithRotation_(payload.apiKeys || [], "deep", prompt, 8192, buildServerAiOpts_(payload, { preferGroq: false }));
   return { status: "success", filledText: aiRes.text, usedModel: aiRes.usedModel, usedEndpoint: aiRes.usedEndpoint || "", usedKeyIndex: aiRes.usedKeyIndex, latencyMs: aiRes.latencyMs || 0 };
 }
 
@@ -3238,12 +3321,13 @@ function handleUpgradeVocabCollocations_(payload) {
   }
 
   var prompt =
+    getServerRulePromptBlock_("voc", gradeCode, targetCeiling) +
     "VAI TRÒ: Chuyên gia biên soạn từ vựng luyện thi THCS/HSG (" + gradeCode + " ➔ trần " + targetCeiling + ").\n" +
-    "NHIỆM VỤ: NÂNG CẤP & HOÀN THIỆN DANH SÁCH VOCABULARY CHUẨN COLLOCATION (mục tiêu 46–50 mục chất lượng cao, chia ĐÚNG 3 CHỦ ĐỀ cân đối):\n" +
-    "1. LUẬT COLLOCATION 2–4 TỪ (BẮT BUỘC): ≥75%–85% danh sách PHẢI ở dạng **Collocation / Cụm cố định 2–4 từ** đắt giá (Verb+Noun, Adj+Noun, Noun+Noun — Verb+Noun, Adj+Noun, Noun+Noun — TỐI ĐA 3 TỪ, CẤM từ đơn 1 từ, CẤM lặp từ gốc nội dung giữa các cụm).\n" +
+    "NHIỆM VỤ: NÂNG CẤP & HOÀN THIỆN DANH SÁCH VOCABULARY CHUẨN 100% COLLOCATION 2–3 TỪ (đúng 50 cụm chia 3 Theme TIẾNG ANH THUẦN 17/17/16):\n" +
+    "1. LUẬT COLLOCATION 2–3 TỪ (BẮT BUỘC 100%): MỌI mục PHẢI ở dạng **Collocation / Cụm cố định 2–3 từ nguyên mẫu** (Adj+N, N+N, V0+N — CẤM từ đơn, CẤM >3 từ, CẤM lặp từ gốc nội dung giữa các cụm).\n" +
     "2. BẢO TOÀN 100% TỪ MUST (*): Mọi từ có dấu `*` trong danh sách hiện tại (và trong MUST) PHẢI giữ nguyên mặt từ khóa + dấu `*` ở cuối (nếu nâng từ đơn MUST lên collocation thì giữ nguyên mặt từ MUST bên trong cụm và đặt `*` cuối cụm).\n" +
     "3. CẤM TRÙNG 100%: TUYỆT ĐỐI KHÔNG lặp bất kỳ từ nào trong DONE_VOCAB hoặc danh sách Word Form / Prep đã chọn.\n" +
-    "4. Bù thêm các collocation sát ngữ cảnh Unit (từ trích đoạn OCR bên dưới) để đạt đủ 46–50 mục cân bằng (Danh/Cụm danh từ ~45%, Tính từ ~25%, Cụm động từ/hành động ~30%). Sắp xếp ABC trong từng Chủ đề.\n" +
+    "4. Bù thêm các collocation sát ngữ cảnh Unit (từ trích đoạn OCR bên dưới) để đạt đủ đúng 50 cụm 2–3 từ cân bằng (Danh/Cụm danh từ ~45%, Tính từ ~25%, Cụm động từ/hành động ~30%). Sắp xếp ABC trong từng Chủ đề.\n" +
     "5. Định dạng chuẩn (KHÔNG lời chào, KHÔNG câu hỏi kết):\n" +
     "THEME 1: [ENGLISH THEME NAME IN ALL CAPS]\n" +
     "1. <2_TO_3_WORD_COLLOCATION>* (pos) /<IPA>/ — <Nghĩa tiếng Việt>\n" +
@@ -3256,7 +3340,7 @@ function handleUpgradeVocabCollocations_(payload) {
     "=== CẤM LẶP (DONE_VOCAB) ===\n" + (doneText || "(Không có)").slice(0, 3000) + "\n\n" +
     (ocrExcerpt ? ("=== NGỮ CẢNH OCR GỐC CỦA UNIT ===\n" + ocrExcerpt) : "");
 
-  var aiRes = callGeminiWithRotation_(payload.apiKeys || [], "deep", prompt, 16384, { fastFail: true, maxTotalMs: 55000 });
+  var aiRes = callGeminiWithRotation_(payload.apiKeys || [], "deep", prompt, 16384, buildServerAiOpts_(payload, { fastFail: true, maxTotalMs: 55000 }));
   return { status: "success", upgradedVocab: aiRes.text, usedModel: aiRes.usedModel, usedEndpoint: aiRes.usedEndpoint || "", usedKeyIndex: aiRes.usedKeyIndex, latencyMs: aiRes.latencyMs || 0 };
 }
 
@@ -3314,6 +3398,7 @@ function handleFixSingleCurationBox_(payload) {
   }
 
   var prompt =
+    getServerRulePromptBlock_(boxType, gradeCode, targetCeiling) +
     "VAI TRÒ: Chuyên gia kiểm định & sửa lỗi dữ liệu từ vựng tiếng Anh THCS (" + gradeCode + " — trần " + targetCeiling + ").\n" +
     "NHIỆM VỤ: RÀ SOÁT, SỬA MỌI LỖI HỎNG & HOÀN THIỆN 100% DANH SÁCH TRONG KHUNG BÊN DƯỚI.\n\n" +
     "CÁC LỖI PHẢI TỰ ĐỘNG PHÁT HIỆN VÀ SỬA SẠCH:\n" +
@@ -3624,6 +3709,16 @@ var STAGE5_PART_META = {
   10: { title: "PART 10 — STORY (8A + 8B) + GIẢI MÃ TỪ VỰNG + 12-PANEL COMIC", tier: "deep", unlockX: "OLD_STORY" }
 };
 
+function buildServerAiOpts_(payload, extraOpts) {
+  var base = {};
+  if (extraOpts && typeof extraOpts === "object") {
+    Object.keys(extraOpts).forEach(function(k) { base[k] = extraOpts[k]; });
+  }
+  var pref = String((payload && payload.preferredModel) || base.preferredModel || "").trim();
+  if (pref) base.preferredModel = pref;
+  return base;
+}
+
 function callGeminiWithRotation_(apiKeysInput, tier, promptText, maxTokens, opts) {
   opts = opts || {};
   var cache = CacheService.getScriptCache();
@@ -3661,72 +3756,68 @@ function callGeminiWithRotation_(apiKeysInput, tier, promptText, maxTokens, opts
     var cdRaw = cache.get(ELT_V2.CACHE_MODELS_DISCOVERED);
     if (cdRaw) cachedDiscovered = JSON.parse(cdRaw) || [];
   } catch (eC) {}
-  var rotOffset = (keyObjs[0] && keyObjs[0].pinFirst) ? 0 : (Number(cache.get("ELT_V2_KEY_ROT_OFFSET") || 0) % keyObjs.length);
-  for (var step = 0; step < keyObjs.length; step++) {
-    if (step > 0 && (Date.now() - reqStartMs) > maxTotalMs) {
+  // V10.7.0 MODEL-FIRST, KEY-ROTATION-SECOND SERVER ROUTER (1:1 PARITY WITH FRONTEND!)
+  var rotOffset = (keyObjs[0] && keyObjs[0].pinFirst) ? 0 : (Number(cache.get("ELT_V2_KEY_ROT_OFFSET") || 0) % Math.max(1, keyObjs.length));
+  var liveRanked = rankGeminiModels_(cachedDiscovered);
+  var safeBackups = (tier === "deep" && !opts.preferStableFast)
+    ? ["gemini-3-pro-preview", "gemini-2.5-pro", "gemini-3-flash-preview", "gemini-2.5-flash", "gemini-3.1-flash-lite"]
+    : ["gemini-3-flash-preview", "gemini-2.5-flash", "gemini-3.1-flash-lite"];
+  var globalModelOrder = [];
+  var addServerModel = function(m, isForced) {
+    if (!m || m.indexOf("groq:") === 0 || globalModelOrder.indexOf(m) !== -1) return;
+    if (!isForced && (cache.get("ELT_V2_DEAD_MODEL_" + m) || cache.get("ELT_V2_BUSY_MODEL_" + m))) return;
+    globalModelOrder.push(m);
+  };
+  if (forcedPrefModel && forcedPrefModel.indexOf("groq:") !== 0) addServerModel(forcedPrefModel, true);
+  keyObjs.forEach(function(ko) {
+    if (tier === "deep" && !opts.preferStableFast && ko.deepModel) addServerModel(ko.deepModel);
+    if (ko.fastModel) addServerModel(ko.fastModel);
+  });
+  safeBackups.forEach(addServerModel);
+  (opts.preferStableFast ? liveRanked.fastCandidates : liveRanked.deepCandidates).slice(0, 4).forEach(addServerModel);
+  if (!globalModelOrder.length) globalModelOrder = ["gemini-3-flash-preview", "gemini-2.5-flash", "gemini-3.1-flash-lite"];
+  if (fastFail && globalModelOrder.length > 5) globalModelOrder = globalModelOrder.slice(0, 5);
+
+  for (var mIdx = 0; mIdx < globalModelOrder.length; mIdx++) {
+    if (mIdx > 0 && (Date.now() - reqStartMs) > maxTotalMs) {
       errorsSummary.push("TimeBudget(" + Math.round((Date.now() - reqStartMs) / 1000) + "s)");
       break;
     }
-    var i = (rotOffset + step) % keyObjs.length;
-    var kObj = keyObjs[i];
-    var cdKey = "ELT_V2_KEY_CD_" + kObj.key.slice(-10);
-    if (cache.get(cdKey)) { errorsSummary.push("K#" + (kObj.uiIndex + 1) + ":Cooldown"); continue; }
-    var isV = kObj.key.indexOf("AQ.") === 0;
-    var keyFast = kObj.fastModel || "";
-    var keyDeep = kObj.deepModel || "";
-    var epType = kObj.endpointType || "";
-    var primaryModel = (tier === "deep" && !opts.preferStableFast) ? (keyDeep || keyFast) : (keyFast || keyDeep);
-    var needReprobe = !primaryModel || !epType || Boolean(cache.get("ELT_V2_DEAD_MODEL_" + primaryModel));
-    var hasReprobedKey = false;
-    if (needReprobe) {
-      hasReprobedKey = true;
-      var probed = probeSingleApiKey_(kObj.key);
-      if (!probed.ok) { cache.put(cdKey, "1", 120); errorsSummary.push("K#" + (kObj.uiIndex + 1) + ":" + probed.shortErr); continue; }
-      keyFast = probed.fastModel;
-      keyDeep = probed.deepModel || probed.fastModel;
-      epType = probed.endpointType;
-      primaryModel = (tier === "deep" && !opts.preferStableFast) ? keyDeep : keyFast;
-    }
-    var liveRanked = rankGeminiModels_(cachedDiscovered);
-    var safeFastBackups = (tier === "deep" && !opts.preferStableFast) ? ["gemini-3-flash-preview", "gemini-2.5-pro", "gemini-2.5-flash", "gemini-3.1-flash-lite"] : ["gemini-3-flash-preview", "gemini-2.5-flash", "gemini-3.1-flash-lite"];
-    var rawCandidates = opts.preferStableFast
-      ? [keyFast].concat(safeFastBackups, [keyDeep], liveRanked.fastCandidates.slice(0, 3))
-      : [primaryModel, keyFast].concat(safeFastBackups, [keyDeep], liveRanked.deepCandidates.slice(0, 2), liveRanked.fastCandidates.slice(0, 2));
-    var modelTries = [];
-    if (forcedPrefModel && forcedPrefModel.indexOf("groq:") !== 0) {
-      modelTries.push(forcedPrefModel);
-    }
-    var keyTail = kObj.key.slice(-10);
-    rawCandidates.forEach(function(m) {
-      if (!m || modelTries.indexOf(m) !== -1) return;
-      if (cache.get("ELT_V2_DEAD_MODEL_" + m)) return;
-      if (cache.get("ELT_V2_BUSY_MODEL_" + m)) return;
-      if (cache.get("ELT_V2_KM_CD_" + keyTail + "_" + m)) return;
-      if (isV && /latest/i.test(m)) return;
-      modelTries.push(m);
-    });
-    // Nếu toàn bộ model ưu tiên đang bận -> vẫn giữ dự phòng an toàn 3.1-flash-lite / 3-flash-preview để không bỏ trống!
-    if (!modelTries.length) {
-      safeFastBackups.forEach(function(m) {
-        if (!cache.get("ELT_V2_DEAD_MODEL_" + m) && !cache.get("ELT_V2_KM_CD_" + keyTail + "_" + m) && modelTries.indexOf(m) === -1) modelTries.push(m);
-      });
-    }
-    if (!modelTries.length) { errorsSummary.push("K#" + (kObj.uiIndex + 1) + ":AllModelsCooldown"); continue; }
-    if (fastFail && modelTries.length > 4) modelTries = modelTries.slice(0, 4);
-    var epOrder = [];
-    if (epType) epOrder.push(epType);
-    if (!fastFail || !kObj.endpointType) {
-      ["aistudio", "vertex", "vertex_v1beta1"].forEach(function(ep) {
-        if (epOrder.indexOf(ep) === -1) epOrder.push(ep);
-      });
-    }
-    var skipRestOfKey = false;
-    for (var mIdx = 0; mIdx < modelTries.length && !skipRestOfKey; mIdx++) {
-      var curModel = modelTries[mIdx];
+    var curModel = globalModelOrder[mIdx];
+    var isCurrentForcedPref = Boolean(forcedPrefModel && curModel === forcedPrefModel);
+    if (!isCurrentForcedPref && (cache.get("ELT_V2_DEAD_MODEL_" + curModel) || cache.get("ELT_V2_BUSY_MODEL_" + curModel))) continue;
+    var modelAbortedGlobally = false;
+    var model503Count = 0;
+    var max503BeforeDowngrade = Math.min(3, Math.max(1, keyObjs.length));
+
+    for (var step = 0; step < keyObjs.length && !modelAbortedGlobally; step++) {
+      if ((step > 0 || mIdx > 0) && (Date.now() - reqStartMs) > maxTotalMs) {
+        errorsSummary.push("TimeBudget(" + Math.round((Date.now() - reqStartMs) / 1000) + "s)");
+        break;
+      }
+      var i = (rotOffset + step) % keyObjs.length;
+      var kObj = keyObjs[i];
+      var keyTail = kObj.key.slice(-10);
+      var cdKey = "ELT_V2_KEY_CD_" + keyTail;
+      if (cache.get(cdKey)) continue;
+      if (cache.get("ELT_V2_KM_CD_" + keyTail + "_" + curModel)) continue;
+      var isV = kObj.key.indexOf("AQ.") === 0;
+      if (isV && /latest/i.test(curModel)) continue;
+
+      var epOrder = [];
+      if (kObj.endpointType) epOrder.push(kObj.endpointType);
+      if (!fastFail || !kObj.endpointType) {
+        ["aistudio", "vertex", "vertex_v1beta1"].forEach(function(ep) {
+          if (epOrder.indexOf(ep) === -1) epOrder.push(ep);
+        });
+      }
       var useNoThink = Boolean(opts.noThink) && !/gemini-2\.0/i.test(curModel);
-      for (var eIdx = 0; eIdx < epOrder.length && !skipRestOfKey; eIdx++) {
+
+      var ep404Count = 0;
+      for (var eIdx = 0; eIdx < epOrder.length; eIdx++) {
         var curEp = epOrder[eIdx];
         if (curEp !== "aistudio" && /latest/i.test(curModel)) continue;
+        if (cache.get("ELT_V2_DEAD_EP_MODEL_" + curEp + "_" + curModel)) { ep404Count++; continue; }
         var url = buildGeminiEndpointUrl_(kObj.key, curModel, curEp);
         var genCfg = { temperature: temp, maxOutputTokens: outTokens };
         if (useNoThink) genCfg.thinkingConfig = { thinkingBudget: 0 };
@@ -3749,7 +3840,8 @@ function callGeminiWithRotation_(apiKeysInput, tier, promptText, maxTokens, opts
             var partsArr = (data.candidates[0].content && data.candidates[0].content.parts) || [];
             var cleanParts = partsArr.filter(function(p) { return !p.thought && p.text; });
             var outText = (cleanParts.length ? cleanParts : partsArr).map(function(p) { return p.text || ""; }).join("").trim();
-            if (outText.length > 40) {
+            var minOutChars = (typeof opts.minChars === "number") ? opts.minChars : 2;
+            if (outText.length >= minOutChars) {
               var finishReason = String(data.candidates[0].finishReason || "");
               var contTries = 0;
               while (finishReason === "MAX_TOKENS" && contTries < 1 && !opts.noContinue && (Date.now() - reqStartMs) < maxTotalMs) {
@@ -3787,34 +3879,32 @@ function callGeminiWithRotation_(apiKeysInput, tier, promptText, maxTokens, opts
               };
             }
             errorsSummary.push("K#" + (kObj.uiIndex + 1) + "(" + curModel + "):EmptyOutput");
-            continue;
+            break;
           }
           var errMsg = (data.error && data.error.message) ? data.error.message : ("HTTP " + code);
           errorsSummary.push("K#" + (kObj.uiIndex + 1) + "(" + curModel + "):" + errMsg.slice(0, 50));
           if (code === 404 || /no longer available|not found|deprecated|is not supported/i.test(errMsg)) {
-            cache.put("ELT_V2_DEAD_MODEL_" + curModel, "1", 21600);
-            if (!hasReprobedKey && mIdx === modelTries.length - 1) {
-              hasReprobedKey = true;
-              var reP = probeSingleApiKey_(kObj.key);
-              if (reP.ok && reP.fastModel) {
-                var freshM = (tier === "deep" && !opts.preferStableFast) ? (reP.deepModel || reP.fastModel) : reP.fastModel;
-                if (modelTries.indexOf(freshM) === -1) modelTries.push(freshM);
-                if (reP.endpointType && epOrder.indexOf(reP.endpointType) === -1) epOrder.unshift(reP.endpointType);
-              }
+            cache.put("ELT_V2_DEAD_EP_MODEL_" + curEp + "_" + curModel, "1", 3600);
+            ep404Count++;
+            if (eIdx < epOrder.length - 1) continue;
+            if (ep404Count >= epOrder.length) {
+              cache.put("ELT_V2_KM_CD_" + keyTail + "_" + curModel, "1", 900);
             }
             break;
           }
           if (/free\s*tier\s*is\s*not\s*available/i.test(errMsg)) {
             cache.put("ELT_V2_KM_CD_" + keyTail + "_" + curModel, "1", 600);
-            break; // Chỉ chặn model này trên Key này -> thử ngay model khác (3.1-flash-lite / 3-flash) trên CÙNG Key!
+            break;
           }
           if (code === 503 || /high\s*demand|overloaded|unavailable|temporarily/i.test(errMsg)) {
-            // Lỗi quá tải 503 là lỗi CỦA RIÊNG MODEL (VD: gemini-4-hydrogen) -> KHÔNG khóa dàn Key! Khóa riêng model đó 120s & nhảy sang model kế tiếp ngay lập tức!
-            cache.put("ELT_V2_BUSY_MODEL_" + curModel, "1", 120);
+            cache.put("ELT_V2_KM_CD_" + keyTail + "_" + curModel, "1", 45);
+            model503Count++;
+            if (model503Count >= max503BeforeDowngrade) {
+              modelAbortedGlobally = true;
+            }
             break;
           }
           if (code === 429 || /quota|RESOURCE_EXHAUSTED|rate\s*limit/i.test(errMsg)) {
-            // Quota trên AI Studio tính theo từng cặp (Key × Model) -> Chỉ tạm nghỉ cặp này 65s, thử tiếp model khác trên cùng Key!
             cache.put("ELT_V2_KM_CD_" + keyTail + "_" + curModel, "1", 65);
             break;
           }
@@ -3824,12 +3914,10 @@ function callGeminiWithRotation_(apiKeysInput, tier, promptText, maxTokens, opts
           }
           if (code === 403 || /API_KEY_INVALID|API key not valid|PERMISSION_DENIED|UNAUTHENTICATED|SERVICE_BLOCKED/i.test(errMsg)) {
             cache.put(cdKey, "1", 180);
-            skipRestOfKey = true;
             break;
           }
           if (elapsedSingle > 30000) {
             cache.put(cdKey, "1", 90);
-            skipRestOfKey = true;
             break;
           }
           if (code === 400 && useNoThink && /thinking|budget|level|unknown|invalid/i.test(errMsg)) {
@@ -3845,7 +3933,6 @@ function callGeminiWithRotation_(apiKeysInput, tier, promptText, maxTokens, opts
         } catch (netErr) {
           cache.put(cdKey, "1", 75);
           errorsSummary.push("K#" + (kObj.uiIndex + 1) + ":" + (netErr.message || String(netErr)).slice(0, 45));
-          skipRestOfKey = true;
           break;
         }
       }
@@ -3994,7 +4081,7 @@ function sanitizeStage5TextG2_(partNum, rawText) {
   return t.replace(/\n{3,}/g, "\n\n").trim();
 }
 
-function enforceEightWordExamples_(partNum, tableText, apiKeys) {
+function enforceEightWordExamples_(partNum, tableText, apiKeys, preferredModel) {
   if ([1, 2, 3].indexOf(partNum) === -1) return tableText;
   var longRows = [];
   String(tableText || "").split("\n").forEach(function(ln) {
@@ -4009,7 +4096,7 @@ function enforceEightWordExamples_(partNum, tableText, apiKeys) {
   if (longRows.length < 4) return tableText;
   try {
     var fixP = "Rewrite ONLY the English example sentence in the LAST column of these Markdown table rows to 8-12 simple A1-A2 everyday words (fun, interesting, or informative — ZERO hard/long surrounding words so learners focus 100% on the target keyword) forming a COMPLETE, LOGICAL grammatical sentence with explicit Subject + Verb (S + V — ZERO noun fragments, ZERO subjectless imperatives like 'Give it...' or 'Make a...', ZERO participle fragments like 'Interpreted...'), keeping the EXACT UPPERCASE keyword and accurate `[Vietnamese translation]`, preserving ALL other columns identically, NO bold `**` inside cells:\n" + longRows.slice(0, 35).join("\n");
-    var rSh = callGeminiWithRotation_(shiftApiKeysForSubCall_(apiKeys, 2), "fast", fixP, 8192, { fastFail: true, preferStableFast: true, noThink: true, noContinue: true, preferGroq: false });
+    var rSh = callGeminiWithRotation_(shiftApiKeysForSubCall_(apiKeys, 2), "fast", fixP, 8192, buildServerAiOpts_({ preferredModel: preferredModel }, { fastFail: true, preferStableFast: true, noThink: true, noContinue: true, preferGroq: false }));
     var repMap = {};
     sanitizeStage5TextG2_(partNum, rSh.text).split("\n").forEach(function(rl) {
       if (!isMarkdownTableRow_(rl)) return;
@@ -4519,6 +4606,7 @@ function buildPart10ComicSubPrompt_(ctx, part8AText, p23Inv) {
 }
 function buildStage5SuperPrompt_(partNum, ctx) {
   var globalRule =
+    getServerRulePromptBlock_("stage5", ctx.gradeCode, ctx.targetCeiling) +
     "GLOBAL ROLE=Linguistics+ELT+Grammar+HSG+Data Expert. GRADE=" + ctx.gradeCode + " — " + ctx.unitName + " (" + ctx.targetCeiling + ").\n" +
     "BRAND=" + STAGE5_BRAND.site + " | TEACHER=" + STAGE5_BRAND.teacher + " | XƯNG HÔ BẮT BUỘC: luôn xưng \"" + STAGE5_BRAND.selfPronoun + "\", LUÔN gọi \"" + STAGE5_BRAND.studentPronoun + "\" (TUYỆT ĐỐI CẤM dùng \"em / các em / bạn lẻ / mình / tôi\").\n" +
     "NO INTRO/OUTRO CHATTER. NO INVENTION. PRESERVE EXACT MUST (*). NEVER USE HTML/LATEX/$.\n" +
@@ -4865,7 +4953,7 @@ function handleRunStage5SinglePart_(payload) {
       var missStart8 = ex8Check.rows.length + 1;
       var topup8Prompt = "Continue the exact 5-column Phonetics 50Q Markdown table from Q" + missStart8 + " to Q50 (ONLY output `| Q" + missStart8 + " | ... |` up to `| Q50 | ... |`, NO header, NO answers, 100% REAL dictionary English words ONLY, ALL 4 options A/B/C/D MUST be 4 DISTINCT words with exact 3 same + 1 different sound, preserve Casing Lock).\nExisting last rows:\n" + ex8Check.rows.slice(-5).join("\n");
       try {
-        var r8Top = callGeminiWithRotation_(shiftApiKeysForSubCall_(apiKeys, 1), "fast", topup8Prompt, 8192, { fastFail: true, preferStableFast: true, noThink: true, noContinue: true, preferGroq: false });
+        var r8Top = callGeminiWithRotation_(shiftApiKeysForSubCall_(apiKeys, 1), "fast", topup8Prompt, 8192, buildServerAiOpts_(payload, { fastFail: true, preferStableFast: true, noThink: true, noContinue: true, preferGroq: false }));
         var addRows8 = extractPart8Table50Q_(r8Top.text).rows;
         if (addRows8.length) p8Core = p8Core.trim() + "\n" + addRows8.join("\n");
       } catch (eT8) {}
@@ -4875,7 +4963,7 @@ function handleRunStage5SinglePart_(payload) {
     if (badRows8.length > 0) {
       var fix8Prompt = "Fix ONLY these defective Phonetics MCQ rows where options were repeated or invalid. Output ONLY the repaired 5-column Markdown rows (`| Qx | optA | optB | optC | optD |`) using 100% REAL English dictionary words (4 DISTINCT words per row, 3 same sound + 1 different sound, exact Casing Lock, ZERO fake words):\n" + badRows8.join("\n");
       try {
-        var r8Fix = callGeminiWithRotation_(shiftApiKeysForSubCall_(apiKeys, 2), "fast", fix8Prompt, 4096, { fastFail: true, preferStableFast: true, noThink: true, noContinue: true, preferGroq: false });
+        var r8Fix = callGeminiWithRotation_(shiftApiKeysForSubCall_(apiKeys, 2), "fast", fix8Prompt, 4096, buildServerAiOpts_(payload, { fastFail: true, preferStableFast: true, noThink: true, noContinue: true, preferGroq: false }));
         var fixedMap8 = {};
         extractPart8Table50Q_(r8Fix.text).rows.forEach(function(fr) {
           var mq = fr.match(/^\|\s*Q?(\d{1,2})\s*\|/i);
@@ -4973,14 +5061,14 @@ function handleRunStage5SinglePart_(payload) {
     var rGen = callGeminiWithRotation_(apiKeys, meta.tier, buildStage5SuperPrompt_(partNum, ctx), 24576, stdOpts);
     aiRes = rGen;
     finalText = sanitizeStage5TextG2_(partNum, rGen.text);
-    if (partNum >= 1 && partNum <= 3) finalText = enforceEightWordExamples_(partNum, finalText, apiKeys);
+    if (partNum >= 1 && partNum <= 3) finalText = enforceEightWordExamples_(partNum, finalText, apiKeys, s5Pref);
     if (partNum === 1) {
       var expectedRoots = (String(ctx.lockedWf || "").match(/(?:^|\n)\s*\d+[.)]\s*[A-Za-z]/g) || []).length;
       var gotRoots = (finalText.match(/(?:^|\n)\|\s*\d+\s*\|/g) || []).length;
       if (expectedRoots >= 8 && gotRoots > 0 && gotRoots < Math.floor(expectedRoots * 0.8)) {
         try {
           var contP1 = "BẢNG PART 1 bên dưới mới dừng ở gốc số " + gotRoots + "/" + expectedRoots + ". Hãy viết TIẾP nối liền từ số " + (gotRoots + 1) + " đến hết số " + expectedRoots + " (CHỈ xuất các dòng Markdown 8 cột `| No. | Từ vựng | Từ loại | IPA | Nghĩa tiếng Việt | ĐỒNG NGHĨA | TỪ TRÁI NGHĨA | Ví dụ |`, KHÔNG lặp lại tiêu đề bảng, KHÔNG lặp các gốc 1.." + gotRoots + ", KHÔNG in đậm `**` trong ô).\n\n=== NGUỒN WORD FORM ĐẦY ĐỦ ===\n" + ctx.lockedWf;
-          var rP1More = callGeminiWithRotation_(shiftApiKeysForSubCall_(apiKeys, 1), "fast", contP1, 16384, { fastFail: true, preferStableFast: true, noThink: true, preferGroq: false });
+          var rP1More = callGeminiWithRotation_(shiftApiKeysForSubCall_(apiKeys, 1), "fast", contP1, 16384, buildServerAiOpts_(payload, { fastFail: true, preferStableFast: true, noThink: true, preferGroq: false }));
           var moreRows = sanitizeStage5TextG2_(1, rP1More.text).split("\n").filter(function(l) {
             return isMarkdownTableRow_(l) && !/^\|\s*(?:No\.?|:?-{2,}:?)\s*\|/i.test(l.trim());
           });
@@ -5898,7 +5986,8 @@ function handleResetAllTestData_(payload) {
     while (fIt.hasNext()) {
       var sub = fIt.next();
       var subName = String(sub.getName() || "").trim();
-      if (ELT_APP_OWNED_FOLDERS_.indexOf(subName) !== -1) {
+      var allowedResetFolders = payload.includeVaultSystem === true ? ELT_APP_OWNED_FOLDERS_ : ELT_APP_RESETTABLE_FOLDERS_;
+      if (allowedResetFolders.indexOf(subName) !== -1) {
         trashedFolders.push(subName);
         if (!isDryRun) sub.setTrashed(true);
       } else {
@@ -6203,7 +6292,9 @@ function handleResumeAllWithDriveAudit_(payload) {
 // 9. ELT STUDIO 2027 V4.0 — BÓC 3 DANH SÁCH TRỰC TIẾP BẰNG 18 GEMINI API KEYS (ZERO-NLM)
 // =========================================================================================
 function buildDirectExtractPromptV4_(listType, gradeCode, unitName, targetCeiling, radarTxt, ocrTxt, mustTxt, doneTxt, wfSrcTxt) {
+  var rbScope = (listType === "wordform") ? "wf" : (listType === "prep" ? "prep" : "voc");
   var headerRule =
+    getServerRulePromptBlock_(rbScope, gradeCode, targetCeiling) +
     "VAI TRÒ: Chuyên gia biên soạn giáo án tiếng Anh THCS Việt Nam (Khối " + gradeCode + " — " + unitName + " — Trần năng lực: " + targetCeiling + ").\n" +
     "TUYỆT ĐỐI KHÔNG lời chào, KHÔNG giải thích, KHÔNG markdown code block. Xuất thẳng danh sách sạch.\n" +
     "QUY TẮC BẮT BUỘC:\n" +
@@ -6229,7 +6320,7 @@ function buildDirectExtractPromptV4_(listType, gradeCode, unitName, targetCeilin
   }
   if (listType === "prep") {
     return headerRule +
-      "NHIỆM VỤ: Bóc **20–26 cụm PREPOSITIONS & PHRASAL VERBS** trọng tâm nhất của Unit, chia ĐÚNG 2 mục `A. PREPOSITIONS` và `B. PHRASAL VERBS` (chỉ đưa True Phrasal Verbs vào B), sắp xếp A–Z từng mục.\n" +
+      "NHIỆM VỤ: Bóc **ĐÚNG 20 cụm PREPOSITIONS & PHRASAL VERBS** trọng tâm nhất của Unit (15 MUST STUDY + 5 BỔ SUNG), chia ĐÚNG 2 mục `A. PREPOSITIONS` và `B. PHRASAL VERBS` (chỉ đưa True Phrasal Verbs vào B), sắp xếp A–Z từng mục.\n" +
       "QUY TẮC VIẾT HOA: CHỈ viết IN HOA duy nhất GIỚI TỪ / TIỂU TỪ mục tiêu (khuôn: `BE <adj> <PREP>`, `<verb> <PARTICLE>`), các từ khác viết thường 100%.\n" +
       "ĐỊNH DẠNG MỖI MỤC:\n" +
       "A. PREPOSITIONS\n" +

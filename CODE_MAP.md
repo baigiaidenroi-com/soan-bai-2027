@@ -1,0 +1,31 @@
+# BẢN ĐỒ MÃ NGUỒN (CODE MAP) — ELT STUDIO 2027 V10.8.1
+
+*Cập nhật: 26/12/2026 • Kiến trúc: Single-File SPA (`index.html`) + Google Apps Script Backend (`Code.gs`) + Vercel Static Deploy*
+
+## 1. Cấu trúc tệp dự án
+| Tệp | Vai trò | Ghi chú triển khai |
+|---|---|---|
+| `index.html` | Giao diện 3 chế độ (Soạn Mới / Ôn Tập / Giải Đề), OCR 3 Tầng, Rule Engine 5 Cổng, Sync Engine, Xuất `.DOCX` OOXML | Đẩy GitHub → Vercel tự deploy |
+| `Code.gs` | Backend Web App (`doGet` / `doPost`), Drive/Sheets, AI Router dự phòng, Auth PIN SHA-256 | Dán `Code_gs_V10_8_1_FULL.js` vào Apps Script → Chọn **Phiên bản mới** |
+| `version.json` | Bản tin phiên bản & Auto-Updater (`no-store`) | Khớp `ELT_APP_VERSION = '10.8.1'` |
+| `manifest.json` | Cấu hình PWA cho PC / iOS / Android | `short_name: ELT Studio V10.8` |
+| `vercel.json` | Header chống cache cho `/`, `/index.html`, `/version.json`, `/manifest.json` | Giữ nguyên |
+| `1_CLICK_DAY_LEN_GITHUB.bat` | Đẩy code lên GitHub 1-Click không cần cài Git | Nhãn `V10.8.1` |
+| `BUG_LEDGER.md` / `CODE_MAP.md` / `PROGRESS_LOG.md` / `ACCEPTANCE_REPORT.md` | Bộ 4 hồ sơ quản trị chống lặp lỗi | Bắt buộc cập nhật theo từng phiên bản |
+
+## 2. Các Trung Tâm Xử Lý Duy Nhất (Single Source of Truth)
+1. **Kho Luật 5 Cổng (`ELT_RULE_ENGINE` trong `index.html` ↔ `ELT_SERVER_RULEBOOK_` trong `Code.gs`):**
+   - `SPEC` đồng bộ 1:1 (`wf: 25`, `voc: 50 [17,17,16]`, `themeMust: [12,12,11]`, `prep: 20`, `allowOutsideOcr: false`, `exampleWords: [8,12]`, `confuseWords: [8,13]`).
+   - Cổng 1 (`normalizeOcrLineForHarvest` ↔ `normalizeServerOcrLine_`), Cổng 2 (`validateCandidate`), Cổng 3 (`sanitizeStructuredItem`), Cổng 4 (`auditRenderedCard`), Cổng 5 (`commitCurationMutation`).
+2. **Động cơ Đồng Bộ PC ↔ Mobile & Nháp Cục Bộ (`index.html`):**
+   - `silentCloudSyncCurationV105(jobKeyOpt, reasonLabel, explicitSnap)` — hàng đợi gộp 1 khe `b4CloudSyncPendingReqV105`, 0 báo xanh giả.
+   - `scheduleAutoSaveCurationDraftV7()` + `restoreLocalCurationDraftIfNewerV108()` — ghi & khôi phục `DRAFT_B4::` trong `OcrImageVault`.
+   - `syncSingleStage6ImageToDriveV105()` + `pullStage6ImagesFromDriveV105()` — đồng bộ 2 chiều ảnh Bước 6 có cờ `pendingCloudUpload` chống hồi sinh ảnh đã xóa.
+   - `selectGrade()` — hủy timer & flush snapshot của Khối cũ trước khi chuyển Khối.
+3. **Động cơ AI Router Model-First (`index.html` & `Code.gs`):**
+   - `browserDirectTextAiCallV7`, `browserDirectStage5AiCallV77`, `runVisionMicroBatchesV3` (FE) & `callGeminiWithRotation_` + `buildServerAiOpts_` (BE): xoay đủ 100% dàn Key trên đúng Model chọn, 404 theo `(endpoint, model)`, 503 cooldown theo `(key, model)`, bảo toàn `preferredModel` 100%.
+4. **Cổng Bảo Mật, Checkpoint & Bộ Nhớ Máy Yếu:**
+   - `verifySensitiveActionAuth_` (`Code.gs`, tách `ELT_APP_RESETTABLE_FOLDERS_` bảo vệ `00_SYSTEM`) + `callSensitiveBackendWithPinV108` (`index.html`).
+   - `handleInitJobAndAux_` → `handleSaveOcrBatchCheckpoint_` → `auditOcrManifestOnDrive_` nối mạch `runId`.
+   - `OcrImageVault` (trần 250 trang / 30 ngày) & `ELT_IMG_IDB_NAME_V78` (`elt_v78_images_db`, trần 15 Unit + `clearAllJobImagesIdbV78()`).
+   - `safeHttpsUrlV108()` + `escCurHtml()` cho mọi sink `innerHTML`.

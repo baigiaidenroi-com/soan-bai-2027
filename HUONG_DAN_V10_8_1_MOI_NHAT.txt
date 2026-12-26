@@ -1,0 +1,19 @@
+================================================================================
+ELT STUDIO 2027 — V10.8.1 MASTER AUDIT-HARDENED
+Cập nhật: 26/12/2026 11:20:00 (Giờ VN)
+================================================================================
+
+⚠️ BẮT BUỘC CẬP NHẬT CẢ 2 ĐẦU (`Code_gs_V10_8_1_FULL.js` + `ELT_SOAN_BAI_2027_V10_8_1_MASTER.zip`):
+
+BƯỚC 1 — CẬP NHẬT GOOGLE APPS SCRIPT (15 GIÂY):
+1. Mở dự án Google Apps Script -> chọn `Code.gs` -> `Ctrl+A` -> xóa trắng -> dán toàn bộ file `Code_gs_V10_8_1_FULL.js` -> `Ctrl+S` (Lưu).
+2. Bấm **Triển khai** -> **Quản lý các bản triển khai** -> Biểu tượng bút chì (Chỉnh sửa) -> Chọn **Phiên bản mới** -> **Triển khai**.
+
+BƯỚC 2 — CẬP NHẬT FRONTEND GITHUB / VERCEL (15 GIÂY):
+1. Giải nén đè toàn bộ nội dung `ELT_SOAN_BAI_2027_V10_8_1_MASTER.zip` vào thư mục mã nguồn (xóa file `HUONG_DAN_V10_8_0_MOI_NHAT.txt` cũ cho gọn).
+2. Nhấp đúp `1_CLICK_DAY_LEN_GITHUB.bat` và chờ Vercel hoàn tất triển khai (~25 giây).
+
+BƯỚC 3 — NGHIỆM THU 5 PHÚT TRÊN MÁY THẬT:
+1. Mở Web App -> `Ctrl + Shift + R` xác nhận huy hiệu góc trên trái hiện **`V10.8.1`**.
+2. Vào **⚙️ Cài Đặt -> Tab 2 -> 🩺 Test GAS & Drive Ngay** xác nhận báo xanh **`Code.gs V10.8.1 • OCR OK✓`**.
+3. Chạy đủ 6 bài kiểm thử bấm tay trong `ACCEPTANCE_REPORT.md`.

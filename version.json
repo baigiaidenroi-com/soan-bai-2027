@@ -1,12 +1,12 @@
 {
-    "version":  "10.5.0",
+    "version":  "10.8.1",
     "autoReloadWhenIdle":  false,
-    "note":  "V10.5.0 FULL 100% PC↔MOBILE CLOUD SYNC MASTER: (1) Auto Cloud Sync Bước 4 (4s ngừng gõ + ngay sau Chạy Lại AI từng khung / Master Fix) kèm huy hiệu Model/Tier; (2) Đồng bộ 100% Khay 6 Ảnh Manga Bước 6 lên Drive B5 (thêm/xóa trên PC hiện ngay trên Mobile để xuất .docx); (3) Auto Cloud Sync chỉnh sửa tay Bước 5 (Parts 1–10); (4) Lưu ảnh thumbnail gọn cho Bàn So Sánh OCR trên Mobile; (5) Nút `☁️ Sync 100%` trên thanh TOP + tự đồng bộ 2 chiều khi mở lại tab + giữ trọn 100% bản vá kiểm toán V10.4.0!",
+    "note":  "V10.8.1 MASTER AUDIT-HARDENED: Khắc phục triệt để 10/10 lỗi P0 \u0026 9/9 lỗi P1 (kèm P2-01) — 0% báo xanh giả OWASP A10, hàng đợi gộp chống nuốt bản sửa inFlight, sửa inline \u0026 xóa thẻ tự sync Drive, đồng bộ chuẩn xóa ảnh Bước 6 không hồi sinh, khôi phục bản nháp DRAFT_B4::, nối mạch runId Checkpoint OCR, Router Model-First thật (0% 404/503 giết toàn bộ 18+ Key, giữ preferredModel 100%), khóa PIN fail-closed \u0026 bảo vệ thư mục 00_SYSTEM, LRU/TTL IndexedDB + chống rò RAM Blob URL!",
     "changelog":  [
-                      "☁️ BƯỚC 4 \u0026 BƯỚC 5 AUTO CLOUD SYNC: Tự đồng bộ nền lên Drive sau 4s ngừng gõ và ngay sau khi Chạy Lại AI từng khung / Master Fix (giữ trọn huy hiệu Model/Tier sang Mobile).",
-                      "🖼️ ĐỒNG BỘ 100% KHAY 6 ẢNH MANGA BƯỚC 6: Nạp/xóa ảnh trên PC hay Điện thoại đều đồng bộ qua Google Drive để xuất Word `.docx` trọn vẹn trên mọi thiết bị!",
-                      "🔎 ẢNH GỐC BÀN SO SÁNH OCR TRÊN MOBILE + NÚT `☁️ Sync 100%` + TỰ ĐỒNG BỘ KHI MỞ LẠI TAB."
+                      "🛡️ CHỐNG MẤT DỮ LIỆU \u0026 SYNC 2 CHIỀU PC↔MOBILE (P0-01→P0-05, P1-01): Xóa sạch báo xanh giả khi lỗi mạng; thêm hàng đợi gộp chống nuốt bản sửa khi đang inFlight; sửa inline Khung Màu \u0026 xóa thẻ tự lưu nháp + sync Drive; đồng bộ chuẩn xóa ảnh Bước 6 không bị hồi sinh; gỡ bỏ nút chết \u0027CHỐT FIX 3 KHUNG\u0027 chặn Trạm Trả Bài; tự khôi phục bản nháp DRAFT_B4:: chưa kịp lên Drive.",
+                      "🧠 AI ROUTER MODEL-FIRST THẬT \u0026 RUNID CHECKPOINT (P0-06→P0-08, P1-02, P1-07): 404 chỉ khóa theo cặp (endpoint, model), 503 chỉ cooldown theo Key và xoay đủ 100% dàn 18+ Key (bỏ trần 12 Key); tạo helper buildServerAiOpts_ bảo toàn 100% preferredModel ở mọi lượt sửa/bù; nối mạch runId vào Manifest \u0026 Batch OCR; giữ nguyên câu OCR chứa 1 thẻ \u003cu\u003e ngắn (chỉ loại câu trắc nghiệm phát âm).",
+                      "🔐 BẢO MẬT \u0026 TỐI ƯU MÁY RAM THẤP/MOBILE (P0-09, P0-10, P1-03→P1-06, P1-08, P1-09, P2-01): Khóa PIN fail-closed cho Reset/Xóa + tách 00_SYSTEM khỏi danh sách xóa Reset; sửa đúng tên DB elt_v78_images_db; thêm LRU/TTL IndexedDB + revoke Blob URL Word; dừng setInterval khi ẩn tab; escape 100% innerHTML/URL; bổ sung đủ 4 hồ sơ quản trị CODE_MAP.md, BUG_LEDGER.md, PROGRESS_LOG.md, ACCEPTANCE_REPORT.md."
                   ],
-    "buildId":  "20261226_031820",
-    "updatedAtVN":  "26/12/2026 03:18:20"
+    "buildId":  "20261226_113622",
+    "updatedAtVN":  "26/12/2026 11:36:22"
 }

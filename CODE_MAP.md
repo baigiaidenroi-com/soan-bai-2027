@@ -1,4 +1,4 @@
-# BẢN ĐỒ MÃ NGUỒN (CODE MAP) — ELT STUDIO 2027 V10.9.12
+# BẢN ĐỒ MÃ NGUỒN (CODE MAP) — ELT STUDIO 2027 V10.10.0
 
 *Cập nhật: 26/12/2026 • Kiến trúc: Single-File SPA (`index.html`) + Google Apps Script Backend (`Code.gs`) + Vercel Static Deploy*
 
@@ -7,10 +7,10 @@
 |---|---|---|
 | `index.html` | Giao diện 3 chế độ (Soạn Mới / Ôn Tập / Giải Đề), OCR 3 Tầng, Rule Engine 5 Cổng, Sync Engine, Xuất `.DOCX` OOXML | Đẩy GitHub → Vercel tự deploy |
 | `Code.gs` | Backend Web App (`doGet` / `doPost`), Drive/Sheets, AI Router dự phòng, Auth PIN SHA-256 | Dán `Code_gs_V10_9_12_FULL.js` vào Apps Script → Chọn **Phiên bản mới** |
-| `version.json` | Bản tin phiên bản & Auto-Updater (`no-store`) | Khớp `ELT_APP_VERSION = '10.9.12'` |
+| `version.json` | Bản tin phiên bản & Auto-Updater (`no-store`) | Khớp `ELT_APP_VERSION = '10.10.0'` |
 | `manifest.json` | Cấu hình PWA cho PC / iOS / Android | `short_name: ELT Studio V10.8` |
 | `vercel.json` | Header chống cache cho `/`, `/index.html`, `/version.json`, `/manifest.json` | Giữ nguyên |
-| `1_CLICK_DAY_LEN_GITHUB.bat` | Đẩy code lên GitHub 1-Click không cần cài Git | Nhãn `V10.9.12` |
+| `1_CLICK_DAY_LEN_GITHUB.bat` | Đẩy code lên GitHub 1-Click không cần cài Git | Nhãn `V10.10.0` |
 | `BUG_LEDGER.md` / `CODE_MAP.md` / `PROGRESS_LOG.md` / `ACCEPTANCE_REPORT.md` | Bộ 4 hồ sơ quản trị chống lặp lỗi | Bắt buộc cập nhật theo từng phiên bản |
 
 ## 2. Các Trung Tâm Xử Lý Duy Nhất (Single Source of Truth)
@@ -30,39 +30,45 @@
    - `OcrImageVault` (trần 250 trang / 30 ngày) & `ELT_IMG_IDB_NAME_V78` (`elt_v78_images_db`, trần 15 Unit + `clearAllJobImagesIdbV78()`).
    - `safeHttpsUrlV108()` + `escCurHtml()` cho mọi sink `innerHTML`.
 
-## 3. Chốt Đồng Bộ Rule Engine ↔ Scorecard (V10.9.12)
+## 3. Chốt Đồng Bộ Rule Engine ↔ Scorecard (V10.10.0)
 - `morphFamilyKeyV7` ↔ `collectWfFamilyTokensV75` ↔ `ELT_RULE_ENGINE.validateCandidate` ↔ `evaluateCurationQuality`: dùng chung 1 thước đo họ từ ngắn (`safe↔safety`), 1 quy tắc Max-1 Content Root + chống bao hàm cụm con↔dài, 1 quy tắc miễn lọc dễ A1/A2 cho từ MUST gốc SGK, và 1 quy tắc chặn `V + a/an/the + bare Adj` (`make a meaningful`).
 - `1_CLICK_DAY_LEN_GITHUB.bat`: bắt buộc giữ chuẩn xuống dòng Windows CRLF (`\r\n`) và phần đầu `cmd.exe` thuần ASCII 100%.
-- `ELT_RULE_ENGINE.buildVocabBoxState` & `pruneSubsumedVocabBlocks` (V10.9.12): Trung tâm trạng thái Vocab dùng chung cho `fillMissingMustDirectV83`, `moveMissingMustToTargetBoxV86`, `upgradeSingleWordsInVocabV83`, `rescueMissingMustIntoBlueprintV90`.
+- `ELT_RULE_ENGINE.buildVocabBoxState` & `pruneSubsumedVocabBlocks` (V10.10.0): Trung tâm trạng thái Vocab dùng chung cho `fillMissingMustDirectV83`, `moveMissingMustToTargetBoxV86`, `upgradeSingleWordsInVocabV83`, `rescueMissingMustIntoBlueprintV90`.
 - `enforceExactMustStarsSingleBoxV74` ↔ `evaluateCurationQuality`: Khớp 1:1 phạm vi đối chiếu WF MUST (CHỈ Head + `Phát sinh:`).
-- `ELT_RULE_ENGINE.findEmergencyMustColloc` + `collidingStems` (V10.9.12): Trả đích danh từ phụ đụng gốc & đảm bảo 100% từ MUST có cụm 2–3 từ hợp lệ khi chuyển hoặc cứu MUST.
-- `auditAndCleanBlueprintV85` Global Priority (V10.9.12): Xếp ưu tiên toàn cục `MUST đa từ > MUST đơn > Bổ sung` trên cả 3 Theme trước khi chia về từng Theme.
-- `curationHistoryByJobV1086` + `getCurationHistoryBucketV99` (V10.9.12): Lịch sử Undo/Redo độc lập tuyệt đối cho từng Khối & từng Bài.
-- `rebuildPrepAsciiTree2GroupsV1086` + `injectAndCleanPrepTrapBranchesV92` (V10.9.12): Dựng đúng 2 nhánh `[PREPOSITIONS]` & `[PHRASAL VERBS]` xếp A–Z + gắn FULL `⚡ BẪY:` lên cả WF/Prep/Vocab + 9.5pt/11pt.
-- `s5VerifyAndRepairPart6PromptV1086` (V10.9.12): Hậu kiểm tự vá 100% phái sinh WF & cụm Prep đủ giới từ trong Image Prompts.
-- `splitMdTableRowSafeV1087` (V10.9.12): Tách cột bảng Markdown an toàn không cắt nhầm dấu `|` bên trong `[⚠️ DỄ NHẦM: ...]`.
-- `detectIncompleteManualEntriesV1087` + chế độ `augment` trong `runSingleBoxAiRescanV92` (V10.9.12): Chỉ bổ sung & chuẩn hóa từ mới nhập tay trên cả WF/Vocab/Prep, giữ nguyên 100% bài đã sửa.
-- `reocrAndUpdateSingleAuxSlotV1087` + `lockApprovedListsTo1B` FULL sync (V10.9.12): Nạp lại & OCR riêng từng ô phụ B1 (DOCX/PDF scan/Ảnh) → cập nhật riêng WF B3/B4 → ép đồng bộ FULL `execCtx` sang B5–6.
-- `S5_A4_LOCK_V77` & `STAGE5_A4_IMAGE_MASTER_LOCK_` High-Contrast Clean-Line B&W Manga (V10.9.12): Nền trắng thông thoáng 75–80%, nhân vật nét đậm tương phản B&W, 0% crosshatching tối & 0% khung tag góc Comic.
-- `extractAllWfKeywordsFromSourceV1088` + `renderWfSourceCoverageMapV1088` + `quickAddMissingWfSourceWordsV1088` (V10.9.12): Bóc 100% từ khóa file Word Form Ô 4 (bảng + ngoặc đơn + ảnh OCR) và hiển thị thanh đối chiếu Xanh/Đỏ giống Bản đồ MUST trên cả B3 & B4.
-- `s5FixComicBeGrammarV1088` (V10.9.12): Hậu kiểm tự chia động từ `BE` trong bóng thoại Comic (`I BE` → `I AM`, `WEAPONS BE` → `WEAPONS ARE`).
-- `cleanSingleBoxStarsAndDupsV1089` (V10.9.12): Dọn dấu `*` nhầm & trùng DONE chỉ riêng 1 khung WF/Vocab/Prep không đụng 2 khung còn lại.
-- `syncUnitDriveCheckBtnsV1089` (V10.9.12): Đồng bộ nút `📂 Check Drive` xuyên suốt B1→B6 từ `driveUrls` Backend.
-- `s5EnsureFullPart123FromLockedV1090` + `s5CompileFullAsciiTreesFromP123V1090` (V10.9.12): Bảo đảm 100% Zero-Truncation cho P1/P2/P3/P4/P5/P6 & tự dựng đủ cây khi xuất `.DOCX`.
-- `enforcePhoneticsCasingLockV1090` + `buildPhoneticsCasingMapV1090` (V10.9.12): IN HOA đúng âm phân biệt & IN ĐẬM đáp án trên `PHÁT ÂM SELF-CHECK`.
-- `ensurePart7TeacherGreetingV1090` + nested-bracket 50Q inverter (V10.9.12): Khóa lời chào `thầy Tiến` & đảo ngược 180° 100% công thức `[...]`.
-- `formatPhoneticsMindmapLineV1091` (V10.9.12): Tẩy thuật ngữ `Diphthong`, VIẾT HOA ĐẬM công thức & tô IN HOA + ĐẬM + GẠCH DƯỚI đúng chữ cái trong ví dụ Phonetics.
-- Part 7B Adversarial Self-Audit Pass (V10.9.12): Tự quét & viết lại mọi câu 50Q phi logic (`WHO↔WHICH`) hoặc công thức in ngược bị cụt.
-- `commitBackgroundCurationUpdateV1092` + `checkCrossGradeVocabContaminationV1092` (V10.9.12): Chốt cách ly tuyệt đối 100% giữa các Khối khi AI Bước 4 chạy ngầm & cảnh báo 1-click khôi phục Bản gốc B3 nếu phát hiện trùng chéo Vocab.
-- `gradeSwitchEpochV1092` + `lastColorPaneSigV1092` + `s5ImgPulledAtV1092` + `#activeGradeIdentityBarV1092` (V10.9.12): Chuyển Khối tức thời ~16ms không giựt & dải nhận diện sáng trưng nổi bật Khối đang mở.
-- `S5_A4_LOCK_V77` + `s5BuildPart6SubPromptV77` + `s5BuildPart8ImgPromptV77` + `s5BuildPart10ComicPromptV77` (FE) & `STAGE5_A4_IMAGE_MASTER_LOCK_` + `buildPart6SubPrompt_` + `buildPart8StepBImagePromptSub_` + `buildPart10ComicSubPrompt_` (BE) (V10.9.12): Đồng bộ 1:1 chuẩn 30/70 B&W + 0.5pt nền + đa phong cách nhân vật + Mr. Tiến chubby phúc hậu cấm rẽ 2 mái + bố cục 4 ảnh mẫu + Story 36 VOCAB-only (3/khung).
-- `isGarbageIpaOrVnFragmentV1094` + hardened `extractAllWfKeywordsFromSourceV1088` (V10.9.12): Tẩy sạch IPA `/.../` và chặn tuyệt đối mảnh rác `BJU, CHUY, DEZ, EKSPL, HEZ, NHI, NSI, POZ, QUAN, QUY, TENH, STR`.
-- `ELT_MASTER_RULES_V99.visualStory` (V10.9.12): Trụ cột luật cố định trong Kho Luật App & `Code.gs` về 30/70 B&W + 0.5pt nền + Mr. Tiến trung niên 1x hòa bối cảnh + Story 3 bóng thoại VOCAB đối đáp logic.
-- Dedicated Story Comic Style & 12-Panel Camera/Gaze Matrix (`s5BuildPart10ComicPromptV77` FE + `buildPart10ComicSubPrompt_` BE, V10.9.12): Khóa độc lập 1:1 `L9_UNIT_6_STORY_6.png`, 12 góc máy/hướng nhìn khác nhau & Mr. Tiến trẻ trung ~28–32 tuổi (0 nếp nhăn).
-- `RETIRED_404_MODELS_V1096` + hardened `pickStage5DirectModelsV77` + `eltProgForceDismissV1096` (V10.9.12): Diệt sạch 404 models, đảm bảo `gemini-3.1-flash-lite` luôn chạy trực tiếp trên trình duyệt, chặn luồng zombie P6 và cung cấp nút `✕` dọn thanh tiến độ tức thì.
-- Zero-Amnesia Engine (`getMasterRulePromptBlockV99` FE + `getServerRulePromptBlock_` BE, V10.9.12): Luôn bơm Trụ cột 7 `visualStory` vào 100% gọi AI Bước 5–6; FNV-1a color-pane hash; 100% bold-safe 180° formula flip; chronological Story-to-Comic 36-VOCAB extractor.
-- DOCX Fidelity Engine (`renderConfGroupBoxV1098`, upgraded `enforcePhoneticsCasingLockV1090`, `boldUppercasePhonPatternV1098`, full-map `flipUpsideDownFormulaV720`, synced `buildPart7B50QSub_`, V10.9.12): Khớp 1:1 3 ảnh mẫu DOCX (Story Confusing Box, P8/P9 Phonetics, 50Q 180° Formula Flip) đồng bộ FE↔BE; giữ nguyên 100% Story Comic prompt V10.9.7.
-- Surgical Polish (`splitGrammarTheoryAnd50QV78`, diacritic-folding `flipUpsideDownFormulaV720`, Full & Single-Part P7 DOCX `isStudent` parity, Both-KW `Nhớ vầy cho dễ nè:` FE↔BE lock, V10.9.12).
-- 4-Layer Zero-Duplicate `S:/A:` Guard (`injectSynAntFromP123IntoTreeV791`, `rebuildPrepAsciiTree2GroupsV1086`, `injectAndCleanPrepTrapBranchesV92`, `renderHybridTreeLinesXmlV78`, V10.9.12): Chặn tuyệt đối trùng lặp nhánh `S: ... | A: ...` ngay cả khi có `⚡ BẪY:` nằm chắn phía trên.
-- `VALID_3LETTER_EN_WF_V10911` + hardened `isGarbageIpaOrVnFragmentV1094` + numbered-bracket `extractAllWfKeywordsFromSourceV1088` + self-healing `mergeJsonDetailsIntoItemsV86` (V10.9.12): Diệt 100% rác `LUS/RSSQU/RZZJII` và bắt đủ 100% ngoặc đánh số `(1.GOOD)` → `(10.LITTLE)`.
-- `syncFreshImgPromptMetaForPartV10912` + 1:1 Plot-Agnostic Story-Faithful Comic Matrix (`s5BuildPart10ComicPromptV77` FE + `buildPart10ComicSubPrompt_` BE, V10.9.12): Đồng bộ tuyệt đối Truyện 10A ↔ Prompt Ảnh 10C & không bao giờ hiển thị prompt cũ trong hộp.
+- `ELT_RULE_ENGINE.findEmergencyMustColloc` + `collidingStems` (V10.10.0): Trả đích danh từ phụ đụng gốc & đảm bảo 100% từ MUST có cụm 2–3 từ hợp lệ khi chuyển hoặc cứu MUST.
+- `auditAndCleanBlueprintV85` Global Priority (V10.10.0): Xếp ưu tiên toàn cục `MUST đa từ > MUST đơn > Bổ sung` trên cả 3 Theme trước khi chia về từng Theme.
+- `curationHistoryByJobV1086` + `getCurationHistoryBucketV99` (V10.10.0): Lịch sử Undo/Redo độc lập tuyệt đối cho từng Khối & từng Bài.
+- `rebuildPrepAsciiTree2GroupsV1086` + `injectAndCleanPrepTrapBranchesV92` (V10.10.0): Dựng đúng 2 nhánh `[PREPOSITIONS]` & `[PHRASAL VERBS]` xếp A–Z + gắn FULL `⚡ BẪY:` lên cả WF/Prep/Vocab + 9.5pt/11pt.
+- `s5VerifyAndRepairPart6PromptV1086` (V10.10.0): Hậu kiểm tự vá 100% phái sinh WF & cụm Prep đủ giới từ trong Image Prompts.
+- `splitMdTableRowSafeV1087` (V10.10.0): Tách cột bảng Markdown an toàn không cắt nhầm dấu `|` bên trong `[⚠️ DỄ NHẦM: ...]`.
+- `detectIncompleteManualEntriesV1087` + chế độ `augment` trong `runSingleBoxAiRescanV92` (V10.10.0): Chỉ bổ sung & chuẩn hóa từ mới nhập tay trên cả WF/Vocab/Prep, giữ nguyên 100% bài đã sửa.
+- `reocrAndUpdateSingleAuxSlotV1087` + `lockApprovedListsTo1B` FULL sync (V10.10.0): Nạp lại & OCR riêng từng ô phụ B1 (DOCX/PDF scan/Ảnh) → cập nhật riêng WF B3/B4 → ép đồng bộ FULL `execCtx` sang B5–6.
+- `S5_A4_LOCK_V77` & `STAGE5_A4_IMAGE_MASTER_LOCK_` High-Contrast Clean-Line B&W Manga (V10.10.0): Nền trắng thông thoáng 75–80%, nhân vật nét đậm tương phản B&W, 0% crosshatching tối & 0% khung tag góc Comic.
+- `extractAllWfKeywordsFromSourceV1088` + `renderWfSourceCoverageMapV1088` + `quickAddMissingWfSourceWordsV1088` (V10.10.0): Bóc 100% từ khóa file Word Form Ô 4 (bảng + ngoặc đơn + ảnh OCR) và hiển thị thanh đối chiếu Xanh/Đỏ giống Bản đồ MUST trên cả B3 & B4.
+- `s5FixComicBeGrammarV1088` (V10.10.0): Hậu kiểm tự chia động từ `BE` trong bóng thoại Comic (`I BE` → `I AM`, `WEAPONS BE` → `WEAPONS ARE`).
+- `cleanSingleBoxStarsAndDupsV1089` (V10.10.0): Dọn dấu `*` nhầm & trùng DONE chỉ riêng 1 khung WF/Vocab/Prep không đụng 2 khung còn lại.
+- `syncUnitDriveCheckBtnsV1089` (V10.10.0): Đồng bộ nút `📂 Check Drive` xuyên suốt B1→B6 từ `driveUrls` Backend.
+- `s5EnsureFullPart123FromLockedV1090` + `s5CompileFullAsciiTreesFromP123V1090` (V10.10.0): Bảo đảm 100% Zero-Truncation cho P1/P2/P3/P4/P5/P6 & tự dựng đủ cây khi xuất `.DOCX`.
+- `enforcePhoneticsCasingLockV1090` + `buildPhoneticsCasingMapV1090` (V10.10.0): IN HOA đúng âm phân biệt & IN ĐẬM đáp án trên `PHÁT ÂM SELF-CHECK`.
+- `ensurePart7TeacherGreetingV1090` + nested-bracket 50Q inverter (V10.10.0): Khóa lời chào `thầy Tiến` & đảo ngược 180° 100% công thức `[...]`.
+- `formatPhoneticsMindmapLineV1091` (V10.10.0): Tẩy thuật ngữ `Diphthong`, VIẾT HOA ĐẬM công thức & tô IN HOA + ĐẬM + GẠCH DƯỚI đúng chữ cái trong ví dụ Phonetics.
+- Part 7B Adversarial Self-Audit Pass (V10.10.0): Tự quét & viết lại mọi câu 50Q phi logic (`WHO↔WHICH`) hoặc công thức in ngược bị cụt.
+- `commitBackgroundCurationUpdateV1092` + `checkCrossGradeVocabContaminationV1092` (V10.10.0): Chốt cách ly tuyệt đối 100% giữa các Khối khi AI Bước 4 chạy ngầm & cảnh báo 1-click khôi phục Bản gốc B3 nếu phát hiện trùng chéo Vocab.
+- `gradeSwitchEpochV1092` + `lastColorPaneSigV1092` + `s5ImgPulledAtV1092` + `#activeGradeIdentityBarV1092` (V10.10.0): Chuyển Khối tức thời ~16ms không giựt & dải nhận diện sáng trưng nổi bật Khối đang mở.
+- `S5_A4_LOCK_V77` + `s5BuildPart6SubPromptV77` + `s5BuildPart8ImgPromptV77` + `s5BuildPart10ComicPromptV77` (FE) & `STAGE5_A4_IMAGE_MASTER_LOCK_` + `buildPart6SubPrompt_` + `buildPart8StepBImagePromptSub_` + `buildPart10ComicSubPrompt_` (BE) (V10.10.0): Đồng bộ 1:1 chuẩn 30/70 B&W + 0.5pt nền + đa phong cách nhân vật + Mr. Tiến chubby phúc hậu cấm rẽ 2 mái + bố cục 4 ảnh mẫu + Story 36 VOCAB-only (3/khung).
+- `isGarbageIpaOrVnFragmentV1094` + hardened `extractAllWfKeywordsFromSourceV1088` (V10.10.0): Tẩy sạch IPA `/.../` và chặn tuyệt đối mảnh rác `BJU, CHUY, DEZ, EKSPL, HEZ, NHI, NSI, POZ, QUAN, QUY, TENH, STR`.
+- `ELT_MASTER_RULES_V99.visualStory` (V10.10.0): Trụ cột luật cố định trong Kho Luật App & `Code.gs` về 30/70 B&W + 0.5pt nền + Mr. Tiến trung niên 1x hòa bối cảnh + Story 3 bóng thoại VOCAB đối đáp logic.
+- Dedicated Story Comic Style & 12-Panel Camera/Gaze Matrix (`s5BuildPart10ComicPromptV77` FE + `buildPart10ComicSubPrompt_` BE, V10.10.0): Khóa độc lập 1:1 `L9_UNIT_6_STORY_6.png`, 12 góc máy/hướng nhìn khác nhau & Mr. Tiến trẻ trung ~28–32 tuổi (0 nếp nhăn).
+- `RETIRED_404_MODELS_V1096` + hardened `pickStage5DirectModelsV77` + `eltProgForceDismissV1096` (V10.10.0): Diệt sạch 404 models, đảm bảo `gemini-3.1-flash-lite` luôn chạy trực tiếp trên trình duyệt, chặn luồng zombie P6 và cung cấp nút `✕` dọn thanh tiến độ tức thì.
+- Zero-Amnesia Engine (`getMasterRulePromptBlockV99` FE + `getServerRulePromptBlock_` BE, V10.10.0): Luôn bơm Trụ cột 7 `visualStory` vào 100% gọi AI Bước 5–6; FNV-1a color-pane hash; 100% bold-safe 180° formula flip; chronological Story-to-Comic 36-VOCAB extractor.
+- DOCX Fidelity Engine (`renderConfGroupBoxV1098`, upgraded `enforcePhoneticsCasingLockV1090`, `boldUppercasePhonPatternV1098`, full-map `flipUpsideDownFormulaV720`, synced `buildPart7B50QSub_`, V10.10.0): Khớp 1:1 3 ảnh mẫu DOCX (Story Confusing Box, P8/P9 Phonetics, 50Q 180° Formula Flip) đồng bộ FE↔BE; giữ nguyên 100% Story Comic prompt V10.9.7.
+- Surgical Polish (`splitGrammarTheoryAnd50QV78`, diacritic-folding `flipUpsideDownFormulaV720`, Full & Single-Part P7 DOCX `isStudent` parity, Both-KW `Nhớ vầy cho dễ nè:` FE↔BE lock, V10.10.0).
+- 4-Layer Zero-Duplicate `S:/A:` Guard (`injectSynAntFromP123IntoTreeV791`, `rebuildPrepAsciiTree2GroupsV1086`, `injectAndCleanPrepTrapBranchesV92`, `renderHybridTreeLinesXmlV78`, V10.10.0): Chặn tuyệt đối trùng lặp nhánh `S: ... | A: ...` ngay cả khi có `⚡ BẪY:` nằm chắn phía trên.
+- `VALID_3LETTER_EN_WF_V10911` + hardened `isGarbageIpaOrVnFragmentV1094` + numbered-bracket `extractAllWfKeywordsFromSourceV1088` + self-healing `mergeJsonDetailsIntoItemsV86` (V10.10.0): Diệt 100% rác `LUS/RSSQU/RZZJII` và bắt đủ 100% ngoặc đánh số `(1.GOOD)` → `(10.LITTLE)`.
+- `syncFreshImgPromptMetaForPartV10912` + 1:1 Plot-Agnostic Story-Faithful Comic Matrix (`s5BuildPart10ComicPromptV77` FE + `buildPart10ComicSubPrompt_` BE, V10.10.0): Đồng bộ tuyệt đối Truyện 10A ↔ Prompt Ảnh 10C & không bao giờ hiển thị prompt cũ trong hộp.
+
+
+## 4. Cập nhật V10.10.0 (28/12/2026) — Lõi V9.1 Super Meta-Prompt & Xưởng Lọc 1-Bit
+- `v91/v91_meta_prompt_engine.js`: Lõi lắp ráp cơ học 4 khuôn V9.1 (WF/PREP/VOCAB/STORY) chạy 0.05s, 0 tốn API, Auto-Grid động.
+- `v91/v91_image_processor.js`: Bộ lọc 1-Bit Photocopy (White-Point Clipping) & Auto-Trim 0.5% (tối thiểu 6px) gắn trực tiếp vào `readImgFileToSlotV78`.
+- `gas/Mã.js` (đồng bộ 1:1 với `Code_gs_V10_10_0_FULL.js`): Bổ sung `compileV91SuperMetaPromptGas_` và chuẩn hóa tên tệp duy nhất `Mã.js` trong `gas_backend/` chống trùng `doGet`/`doPost` khi đẩy Clasp.

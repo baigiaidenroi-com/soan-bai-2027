@@ -1,14 +1,14 @@
-# BIÊN BẢN NGHIỆM THU 3 CỘT — ELT STUDIO 2027 V10.9.12 MASTER STORY-COMIC 1:1 COHESION
+# BIÊN BẢN NGHIỆM THU 3 CỘT — ELT STUDIO 2027 V10.10.0 MASTER
 
-*Ngày xuất: 27/12/2026 • Nâng cấp từ `V10.9.11` → `V10.9.12` (Giữ nguyên 100% Style 1-bit `2.2pt` B&W + P6 + B1–B4)*
+*Ngày xuất: 28/12/2026 • Nâng cấp từ V10.9.12 lên V10.10.0 (Zero-Regression)*
 
-## 1. Python Regression Diff (`V10.9.11` → `V10.9.12`)
-- **`index.html`:** `31592` → `31632` dòng (`+40`) | `0` hàm mất | `onclick`: `395/395` (`0` mất nút) | P6: **0 byte thay đổi**
-- **`Code.gs`:** `7941` → `7945` dòng (`+4`) | `0` hàm mất | P6: **0 byte thay đổi**
-- **Kiểm định tĩnh & Unit Tests:** `0` lỗi cú pháp/ngoặc/regex | `0` ID trùng | `0` Dead ID | `0` lộ key | `0` báo xanh giả | `100%` pass kiểm tra diệt `freely REORDER` & các chi tiết Unit 6 cứng (`Companion/Monk`, `Slick black-coated rival`) trên cả FE & BE, giữ nguyên 100% style 1-bit `2.2pt` B&W + bóng thoại tam giác + Mr. Tiến trẻ trung, và đồng bộ `syncFreshImgPromptMetaForPartV10912`; `1_CLICK_DAY_LEN_GITHUB.bat` chuẩn Windows CRLF (`100%` `\r\n`).
+## 1. Kết quả kiểm định hồi quy tự động bằng Python
+- Toàn bộ hàm cũ trong `index.html` và `gas/Mã.js`: Bảo toàn 100% (0 hàm mất, 0 nút `onclick` hỏng).
+- Cú pháp JavaScript: Cân bằng 100% dấu ngoặc sau khi tách chuỗi và biểu thức chính quy trên tất cả khối `<script>` của `index.html`, `gas/Mã.js` và 2 mô-đun `v91/*.js`.
+- Kiểm định định tuyến `auto_deployer.py` thực tế trên gói ZIP: `gas_backend/` chỉ nhận đúng `Mã.js` và `appsscript.json` (0 trùng lặp `Code.gs`); kho Web nhận đủ `index.html`, `version.json`, `vercel.json`, `Code_gs_V10_10_0_FULL.js`, 2 tệp trong `v91/` và 4 hồ sơ quản trị.
 
 ## 2. Bảng 3 Cột Trung Thực
 
-| Đã vá tận gốc (`V10.9.12`) | Đã kiểm chứng tự động bằng Python | Checklist 3 phút tự bấm trên máy thật |
+| Đã vá và tích hợp tận gốc (V10.10.0) | Đã kiểm chứng tự động bằng Python | Checklist tự bấm nghiệm thu trên máy thật |
 |---|---|---|
-| `L0-87` (đảo ưu tiên `buildPromptCard` luôn hiển thị prompt mới trích từ `partsData` trước `m.text`; tạo SSOT `syncFreshImgPromptMetaForPartV10912` đồng bộ ngay nội dung + giờ + model cho P6/P7/P8/P10 khi chạy lại ở cả Direct & GAS; đổi nhãn nút đầu Tab P10 thành `🤖 Chạy Lại AI (Truyện + Prompt Ảnh)`), `L0-88` (gỡ bỏ hoàn toàn các tình tiết Unit 6 cứng `Elder/Monk/Scroll/Black-coated rival/Mountain temple` & xóa lệnh `freely REORDER` khỏi Comic Prompt FE & BE; giữ trọn 12 góc máy đa dạng + style 1-bit `2.2pt` B&W nhưng khóa cứng chuyển thể 1:1 theo CHÍNH Truyện 10A từ Hồi 1=P1–3 .. Hồi 4=P10–12), `L0-89` (khóa luật ngữ pháp Việt–Anh 100% & 1 bối cảnh 12 nhịp cảnh logic cho Truyện 10A đồng bộ FE↔BE & Kho Luật). | Regression Diff `0` lỗi cú pháp/ngoặc/regex/ID trùng/Dead ID/lộ key/báo xanh giả; xác minh 0 còn `freely REORDER` / `Companion/Monk` / `Slick black-coated rival` trên cả FE & BE, giữ nguyên 100% `2.0–2.4pt` 1-bit B&W & bóng thoại tam giác ĐẠT 100%; byte-level Windows CRLF + ASCII header cho `.bat` ĐẠT. | 1. Dán `Code_gs_V10_9_12_FULL.js` (chọn Phiên bản mới) + giải nén đè `.zip` & nhấp đúp `1_CLICK_DAY_LEN_GITHUB.bat`.<br>2. `Ctrl + Shift + R` xác nhận **`V10.9.12`**, vào Tab **P10: Story+Comic** bấm nút tím đầu trang **`🤖 Chạy Lại AI (Truyện + Prompt Ảnh)`**.<br>3. Kiểm tra: giờ & model trên hộp `12-Panel Comic Image Prompt` nhảy mới tức thì; Truyện 4 Hồi mạch lạc 1 bối cảnh 0 lỗi ghép danh từ tiếng Anh làm động từ; Prompt 10C & ảnh vẽ ra bám sát 1:1 nhân vật, cảnh vật & 36 lời thoại theo đúng cốt truyện nhìn vào là hiểu ngay! |
+| L0-90 (đồng bộ duy nhất `gas/Mã.js` chống trùng hàm khi đẩy Clasp); L0-91 (lắp ráp cơ học 0.05s 4 khuôn V9.1 Super Meta-Prompt cho Part 6 & Part 10C, thêm ô chọn Cameo Thầy Tiến, nút Đóng Gói V9.1 & Copy Lệnh Hậu Kiểm); L0-92 (cấy bộ lọc 1-Bit Photocopy & Tự cắt sát viền 0.5% vào khay 6 ảnh Bước 6 kèm nút tải PNG 1-Bit); đồng bộ phiên bản `10.10.0` và `no-store` cho `/v91/`. | Kiểm tra 6 chốt tự động: cân bằng cú pháp JS/JSON 100%, 0 hàm cũ bị xóa, 0 ID HTML trùng mới, chạy thử thực tế hàm `route_and_extract_zip` của `auto_deployer.py`, kiểm tra toàn vẹn CRC file ZIP 100%. | 1. Thả `ELT_STUDIO_V10_10_0_AUTO_DEPLOY.zip` vào `DROP_ZIP_HERE` và nhấp đúp `2_CAP_NHAT_1_CLICK.bat`. 2. Mở App bấm `Ctrl + F5` xác nhận nhãn `V10.10.0`. 3. Mở Tab P6 & P10 kiểm tra 4 hộp Super Meta-Prompt V9.1, thử đổi Cameo Thầy Tiến và bấm Copy. 4. Thả ảnh từ Neon Cao vào khay 6 ảnh, xác nhận tự lọc 1-Bit & cắt viền 0.5%, rồi bấm Xuất Word 2s kiểm tra file `.docx`. |

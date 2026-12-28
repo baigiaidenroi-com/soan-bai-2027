@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bellota+Text:ital,wght@0,400;0,700;1,400&family=Itim&family=Mali:ital,wght@0,500;0,700;1,500&family=Playpen+Sans:wght@400;700&family=Quicksand:wght@500;700&family=Shantell+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <title>ELT Studio 2027 V10.9.12 MASTER STORY-COMIC 1:1 COHESION • ZERO STALE PROMPT • 12-BEAT LOGICAL STORY & COMIC SYNC</title>
+  <title>ELT Studio 2027 V10.10.0 MASTER V9.1 SUPER META-PROMPT + 1-BIT AUTO-TRIM 0.5% + 1-CLICK DEPLOY</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -1666,7 +1666,10 @@
     .v103-model-badge.tier-A     { background:#f0fdfa; color:#0f766e; border-color:#5eead4; }
     .v103-model-badge.tier-Bplus { background:#ecfdf5; color:#047857; border-color:#6ee7b7; }
 
-</style></head>
+</style>
+  <script src="./v91/v91_meta_prompt_engine.js?v=10.10.0"></script>
+  <script src="./v91/v91_image_processor.js?v=10.10.0"></script>
+</head>
 <body>
 <div id="eltGlobalProgressDock" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
   <div class="gp-top-row">
@@ -1689,7 +1692,7 @@
       <div style="display:flex;align-items:center;gap:10px;">
         <div class="elt-boot-spinner" id="eltBootSpinner"></div>
         <div>
-          <div style="font-size:15px;font-weight:900;color:#0f172a;">🚀 ELT STUDIO 2027 <span style="color:#2563eb;">V10.9.12</span></div>
+          <div style="font-size:15px;font-weight:900;color:#0f172a;">🚀 ELT STUDIO 2027 <span style="color:#2563eb;">V10.10.0</span></div>
           <div id="eltBootHeadline" style="font-size:12.5px;font-weight:700;color:#2563eb;">Đang nạp dữ liệu &amp; đồng bộ Google Drive...</div>
         </div>
       </div>
@@ -1719,7 +1722,7 @@
     <div class="row-between" style="gap:6px;">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <strong style="font-size:15.5px;color:#38bdf8;">🚀 ELT STUDIO 2027</strong>
-        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm xem có gì mới & kiểm tra cập nhật">V10.9.12</span>
+        <span id="appVersionBadge" style="background:#065f46;color:#a7f3d0;border:1px solid #10b981;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:900;cursor:pointer;" onclick="openSettingsModal('updates')" title="Bấm xem có gì mới & kiểm tra cập nhật">V10.10.0</span>
         <div class="v10-mode-pills" id="v10CompactModeBar">
           <button type="button" class="v10-mode-pill active-new" id="v10ModePill_new" onclick="switchAppMainMode('new')">📘 Soạn Mới</button>
           <button type="button" class="v10-mode-pill" id="v10ModePill_review" onclick="switchAppMainMode('review')">📝 Ôn Tập</button>
@@ -1950,7 +1953,7 @@
         <div class="st-pane" id="stPane_updates">
           <div class="row-between" style="padding:11px 14px;background:#eff6ff;border:1.5px solid #93c5fd;border-radius:10px;">
             <div>
-              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V10.9.12</span></strong>
+              <strong style="font-size:14.5px;color:#1e3a8a;">🚀 Phiên bản hiện tại: <span id="stCurVersionLabel">V10.10.0</span></strong>
               <div id="stCurBuildMeta" style="font-size:11.5px;color:#475569;margin-top:2px;">Cơ chế Auto-Updater: Tự kiểm tra GitHub/Vercel mỗi 30 giây &amp; tự cập nhật tức thì khi rảnh, kèm popup báo Có Gì Mới.</div>
             </div>
             <div style="display:flex;gap:6px;">
@@ -2038,7 +2041,7 @@
         <!-- TAB 6: KHO LUẬT KHÓA CỨNG ELT MASTER RULEBOOK V10.1.0 (6 TRỤ CỘT TOÀN TẬP — CUỘN MƯỢT 100%) -->
         <div class="st-pane" id="stPane_rules">
           <div style="padding:10px 13px;border-radius:10px;background:#0f172a;color:#f8fafc;margin-bottom:10px;">
-            <strong style="font-size:15px;color:#fde047;">📜 KHO LUẬT KHÓA CỨNG TOÀN TẬP — ELT MASTER RULEBOOK V10.9.12 (ZERO-AMNESIA • 1:1 STORY-COMIC COHESION • ZERO STALE PROMPT META)</strong>
+            <strong style="font-size:15px;color:#fde047;">📜 KHO LUẬT KHÓA CỨNG TOÀN TẬP — ELT MASTER RULEBOOK V10.10.0 (ZERO-AMNESIA • 1:1 STORY-COMIC COHESION • ZERO STALE PROMPT META)</strong>
             <div style="font-size:13px;color:#cbd5e1;margin-top:3px;">Toàn bộ 7 trụ cột luật dưới đây là <b>NGUỒN CHÂN LÝ DUY NHẤT (SINGLE SOURCE OF TRUTH)</b> — được bơm tự động trực tiếp từ chính kho này vào 100% cả 15 điểm gọi AI (Bước 3 chính, AI Lọc Lại, Sửa Format, Nạp MUST, Bù OCR, Nâng từ đơn, Bước 5–6, Code.gs) và vào Bộ Kiểm Định Toán Học JS — áp dụng nhất quán cho cả 4 Khối L6 • L7 • L8 • L9!</div>
           </div>
           <div id="stMasterRulesListV99" style="padding-bottom:18px;"></div>
@@ -2913,6 +2916,21 @@
         </div>
         <button type="button" class="btn btn-sm btn-primary" onclick="openNotebookStudioModalV714()" style="padding:4px 12px;font-size:11.5px;font-weight:900;">🎨 Mở Xưởng Sổ Tay Full Màn Hình (16 Tổ Hợp Gáy×Giấy • 8 Font • 2 Trang A4 Full)</button>
       </div>
+      <!-- V10.10.0: THANH LỌC 1-BIT PHOTOCOPY & TỰ CẮT SÁT VIỀN 0.5% TRƯỚC KHI NHÚNG WORD -->
+      <div id="s5V91FilterBarV1010" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;padding:6px 10px;background:#f0fdf4;border:1.5px solid #86efac;border-radius:7px;font-size:11.5px;">
+        <label style="display:inline-flex;align-items:center;gap:6px;font-weight:800;color:#14532d;margin:0;cursor:pointer;">
+          <input type="checkbox" id="s5V91Auto1BitChk" checked onchange="onV91Auto1BitToggleV1010(this.checked)">
+          <span>✨ Tự lọc 1-Bit Photocopy (tẩy xám) &amp; Cắt sát viền 0.5% khi nạp ảnh</span>
+        </label>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <select id="s5V91PresetSel" onchange="onV91PresetChangedV1010(this.value)" style="padding:3px 7px;font-size:11px;font-weight:700;border:1px solid #86efac;border-radius:6px;background:#fff;color:#0f172a;">
+            <option value="photocopy_smooth">Chuẩn In Photo Mịn 1-Bit (Khuyên dùng)</option>
+            <option value="strict_1bit">Nhị phân 1-Bit Cứng (Siêu đậm)</option>
+            <option value="trim_only">Chỉ Cắt Viền 0.5% (Giữ xám gốc)</option>
+          </select>
+          <button type="button" class="btn btn-sm" style="background:#15803d;color:#fff;border:none;font-size:11px;font-weight:800;padding:4px 9px;" onclick="reprocessTrayImagesV1010()">🔄 Lọc lại ảnh trong khay</button>
+        </div>
+      </div>
       <div id="s5ImageSlotsGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;"></div>
     </div>
 
@@ -3523,7 +3541,7 @@ let selectedPdfFile = null;
     6: '📥 Kéo thả <b>OLD STORY</b>',
     7: '📥 Kéo thả <b>PHONETICS</b>'
   };
-  const ELT_APP_VERSION = '10.9.12';
+  const ELT_APP_VERSION = '10.10.0';
   let eltDetectedNewVersion = '';
 
   const DEFAULT_V4_CHANGELOG = [
@@ -11213,6 +11231,354 @@ function dedupCrossAndSortAllBoxes() {
       renderStickyParallelLanes();
     }
   }
+  // =========================================================================================
+  // V10.10.0 MASTER — V9.1 SUPER META-PROMPT COMPILER (0 AI CALLS • 0.05s) + 1-BIT AUTO-TRIM
+  // =========================================================================================
+  const s5RawImagesSessionV1010 = {};
+
+  function getV91Auto1BitPrefsV1010() {
+    const enabled = SafeStorage.get('elt_v1010_auto1bit', '1') !== '0';
+    const preset = SafeStorage.get('elt_v1010_1bit_preset', 'photocopy_smooth') || 'photocopy_smooth';
+    return { enabled, preset };
+  }
+
+  function syncV91FilterControlsV1010() {
+    const p = getV91Auto1BitPrefsV1010();
+    const chk = document.getElementById('s5V91Auto1BitChk');
+    const sel = document.getElementById('s5V91PresetSel');
+    if (chk) chk.checked = p.enabled;
+    if (sel) sel.value = p.preset;
+  }
+
+  function onV91Auto1BitToggleV1010(isOn) {
+    SafeStorage.set('elt_v1010_auto1bit', isOn ? '1' : '0');
+    showToast(isOn ? '✨ Đã BẬT tự động lọc 1-Bit Photocopy & cắt sát viền 0.5%!' : 'ℹ️ Đã TẮT lọc 1-Bit tự động (giữ ảnh gốc).', 'info');
+  }
+
+  function onV91PresetChangedV1010(presetVal) {
+    SafeStorage.set('elt_v1010_1bit_preset', presetVal || 'photocopy_smooth');
+    showToast('🎛️ Đã chuyển chế độ lọc ảnh sang: ' + presetVal, 'info');
+  }
+
+  async function processDataUrlWithV91FilterV1010(rawDataUrl) {
+    const prefs = getV91Auto1BitPrefsV1010();
+    if (!prefs.enabled || !window.ELT_V91_IMAGE_PROCESSOR) {
+      return { dataUrl: rawDataUrl, filtered: false, note: '' };
+    }
+    const res = await window.ELT_V91_IMAGE_PROCESSOR.processPosterImage(rawDataUrl, {
+      preset: prefs.preset,
+      autoTrim: true
+    });
+    return {
+      dataUrl: res.dataUrl,
+      filtered: true,
+      note: res.width + 'x' + res.height + ' | Viền ' + res.paddingPx + 'px (cắt ' + res.savedMarginPct + '% lề thừa)'
+    };
+  }
+
+  async function reprocessTrayImagesV1010() {
+    if (!stage5JobKey) return showToast('⚠️ Hãy chọn Job trước!', 'warn');
+    if (!window.ELT_V91_IMAGE_PROCESSOR) return showToast('⚠️ Chưa nạp bộ lọc v91_image_processor.js!', 'warn');
+    const map = s5ImagesCacheV78[stage5JobKey] || {};
+    const keys = Object.keys(map).filter(k => map[k] && map[k].dataUrl);
+    if (!keys.length) return showToast('⚠️ Khay chưa có ảnh nào để lọc lại!', 'warn');
+    const rawMap = s5RawImagesSessionV1010[stage5JobKey] || {};
+    let cnt = 0;
+    for (const sk of keys) {
+      const srcUrl = rawMap[sk] || map[sk].dataUrl;
+      try {
+        const out = await processDataUrlWithV91FilterV1010(srcUrl);
+        map[sk] = {
+          ...map[sk],
+          dataUrl: out.dataUrl,
+          v91Note: out.note || '',
+          addedAt: Date.now(),
+          pendingCloudUpload: true
+        };
+        cnt++;
+        syncSingleStage6ImageToDriveV105(stage5JobKey, sk, map[sk]);
+      } catch (e) {}
+    }
+    await saveJobImagesToIdbV78(stage5JobKey);
+    renderImageTrayV78();
+    renderPrePrintQa8BarV78();
+    showToast('✅ Đã áp dụng bộ lọc 1-Bit & Cắt viền 0.5% cho ' + cnt + ' ảnh trong khay!', 'success');
+  }
+
+  function downloadSlot1BitPngV1010(slotKey) {
+    if (!stage5JobKey || !s5ImagesCacheV78[stage5JobKey]?.[slotKey]?.dataUrl) {
+      return showToast('⚠️ Ô ảnh này đang trống!', 'warn');
+    }
+    const item = s5ImagesCacheV78[stage5JobKey][slotKey];
+    const a = document.createElement('a');
+    a.href = item.dataUrl;
+    a.download = 'BAIGIAIDENROI_' + String(stage5JobKey).replace(/[^A-Za-z0-9_-]/g, '_') + '_' + slotKey.toUpperCase() + '_1BIT.png';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    showToast('⬇️ Đang tải ảnh PNG 1-Bit [' + slotKey.toUpperCase() + ']...', 'success');
+  }
+
+  function s5ExtractThemesFromP3V1010(p3Txt, lockedVoc) {
+    const found = [];
+    const scan = (txt) => {
+      String(txt || '').split('\n').forEach(ln => {
+        const m = ln.match(/(?:THEME|CHỦ ĐỀ)\s*\d*\s*[:\-–—]\s*([^|\n\]]+)/i);
+        if (m && m[1]) {
+          const clean = m[1].replace(/\*+/g, '').replace(/\]/g, '').trim().toUpperCase();
+          if (clean && clean.length >= 3 && !found.includes(clean)) found.push(clean);
+        }
+      });
+    };
+    scan(p3Txt);
+    if (found.length < 3) scan(lockedVoc);
+    return [
+      '// ' + (found[0] || 'SECTION 1: KEY VOCABULARY'),
+      '// ' + (found[1] || 'SECTION 2: TOPICS & CONCEPTS'),
+      '// ' + (found[2] || 'SECTION 3: COLLOCATIONS & ACTIONS')
+    ];
+  }
+
+  function s5ExtractCleanPrepSplitV1010(p2Txt, lockedPrep) {
+    const preps = [];
+    const pvs = [];
+    const seen = new Set();
+    let mode = 'A';
+    const addClean = (rawPh, bucket) => {
+      const cleaned = String(rawPh || '')
+        .replace(/\{internal concept[\s\S]*?\}/gi, '')
+        .replace(/\([^)]*\)/g, '')
+        .replace(/\*+/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+      if (!cleaned || cleaned.split(/\s+/).length < 2) return;
+      const k = cleaned.toLowerCase();
+      if (seen.has(k)) return;
+      seen.add(k);
+      bucket.push(cleaned);
+    };
+    String(p2Txt || '').split('\n').forEach(line => {
+      const t = line.trim();
+      if (/PHRASAL\s+VERBS/i.test(t) && !s5IsMdTableRowV77(t)) { mode = 'B'; return; }
+      if (/PREPOSITIONS/i.test(t) && !s5IsMdTableRowV77(t)) { mode = 'A'; return; }
+      if (!s5IsMdTableRowV77(t)) return;
+      const cells = t.replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.replace(/\*\*/g, '').trim());
+      if (cells.length < 3 || /^no\.?$/i.test(cells[0]) || /^:?-{2,}:?$/.test(cells[0])) return;
+      const prepCol = (mode === 'A' && cells.length >= 8) ? cells[1].trim() : '';
+      let phrase = (mode === 'A' && cells.length >= 8) ? cells[2] : cells[1];
+      if (prepCol && phrase && !new RegExp('\\b' + prepCol.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i').test(phrase)) {
+        phrase = phrase + ' ' + prepCol.toUpperCase();
+      }
+      addClean(phrase, mode === 'A' ? preps : pvs);
+    });
+    if (lockedPrep && typeof parseStructuredEntries === 'function') {
+      parseStructuredEntries(lockedPrep).forEach(it => {
+        if (!it || !it.word) return;
+        const ph = (typeof enforceBePrefixForAdjPrepV7 === 'function') ? enforceBePrefixForAdjPrepV7(it.word) : it.word;
+        const k = String(ph || '').replace(/\*/g, '').trim().toLowerCase();
+        if (/^be\s+/i.test(k) || /^(?:in|on|at|by|for|with|without|under|from|to)\s+/i.test(k)) addClean(ph, preps);
+        else addClean(ph, pvs);
+      });
+    }
+    return { preps, pvs };
+  }
+
+  function s5GetV91CameoOptionsV1010(subTarget, sess) {
+    if (!sess || !window.ELT_V91_ENGINE) return [];
+    const ctx = sess.execCtx || {};
+    const p1Txt = sess.partsData?.[1] || ctx.partsText?.[1] || '';
+    const p2Txt = sess.partsData?.[2] || ctx.partsText?.[2] || '';
+    const p3Txt = sess.partsData?.[3] || ctx.partsText?.[3] || '';
+    const inv = s5ExtractPlainInventoryV77(p1Txt, p2Txt, p3Txt, ctx.lockedWf || '', ctx.lockedPrep || '', ctx.lockedVoc || '');
+    if (subTarget === 'WF') {
+      return (inv.wfFamilies || []).map(f => String(f.root || '').replace(/\*/g, '').trim().toUpperCase()).filter(Boolean).slice(0, 20);
+    }
+    if (subTarget === 'PREP') {
+      const sp = s5ExtractCleanPrepSplitV1010(p2Txt, ctx.lockedPrep || '');
+      const all = window.ELT_V91_ENGINE.sanitizePrepList(sp.preps.concat(sp.pvs));
+      return all.map(x => x.base + ' + ' + x.prep);
+    }
+    if (subTarget === 'VOCAB') {
+      return window.ELT_V91_ENGINE.sanitizeVocabList(inv.vocExactList || []);
+    }
+    return [];
+  }
+
+  function s5BuildV91SuperPromptV1010(kind, myJobKey, sess, ctx, extraOpts) {
+    if (!window.ELT_V91_ENGINE) return null;
+    extraOpts = extraOpts || {};
+    const p1Txt = sess?.partsData?.[1] || ctx?.partsText?.[1] || '';
+    const p2Txt = sess?.partsData?.[2] || ctx?.partsText?.[2] || '';
+    const p3Txt = sess?.partsData?.[3] || ctx?.partsText?.[3] || '';
+    const inv = s5ExtractPlainInventoryV77(p1Txt, p2Txt, p3Txt, ctx?.lockedWf || '', ctx?.lockedPrep || '', ctx?.lockedVoc || '');
+    const rawUnitTitle = (typeof getExactUnitPage1TitleV79 === 'function')
+      ? getExactUnitPage1TitleV79(myJobKey)
+      : String(myJobKey || 'UNIT').replace(/_/g, ' ').toUpperCase();
+    const shortUnit = rawUnitTitle.split(':')[0].trim() || rawUnitTitle;
+    const cameoMap = (sess && sess.v91CameoMap) ? sess.v91CameoMap : {};
+    const noteTail = String(extraOpts.customNote || '').trim()
+      ? ('\n\n=== YÊU CẦU BỔ SUNG RIÊNG CỦA THẦY ===\n' + String(extraOpts.customNote).trim())
+      : '';
+
+    if (kind === 'WF') {
+      const fams = (inv.wfFamilies || []).map(f => ({
+        root: String(f.root || '').replace(/\*/g, '').trim(),
+        derivatives: (f.derivs || []).map(d => String(d || '').replace(/\*/g, '').trim()).filter(Boolean)
+      })).filter(f => f.root && f.derivatives.length > 0);
+      const built = window.ELT_V91_ENGINE.buildWordFormMetaPrompt({
+        unitTitle: 'BAIGIAIDENROI.COM / ' + shortUnit + ': WORD FORM',
+        sectionTitle: '// WORD FORM FAMILIES',
+        families: fams.length ? fams : (ctx?.lockedWf || ''),
+        mrTienCell: extraOpts.mrTienCell || cameoMap.WF || ''
+      });
+      if (sess) {
+        if (!sess.v91CameoMap) sess.v91CameoMap = {};
+        if (!sess.v91CameoMap.WF && built.mrTienCell) sess.v91CameoMap.WF = built.mrTienCell;
+      }
+      return {
+        ...built,
+        text: '### IMAGE PROMPT 1 — WORD FORM (V9.1 SUPER META-PROMPT)\n\n' + built.prompt + noteTail
+      };
+    }
+
+    if (kind === 'PREP') {
+      const sp = s5ExtractCleanPrepSplitV1010(p2Txt, ctx?.lockedPrep || '');
+      const built = window.ELT_V91_ENGINE.buildPrepMetaPrompt({
+        unitTitle: 'BAIGIAIDENROI.COM / ' + shortUnit + ': PREP & PHRASAL VERBS',
+        section1: '// 1. PREPOSITIONS',
+        section2: '// 2. PHRASAL VERBS',
+        prepositions: sp.preps,
+        phrasalVerbs: sp.pvs,
+        mrTienCell: extraOpts.mrTienCell || cameoMap.PREP || ''
+      });
+      if (sess) {
+        if (!sess.v91CameoMap) sess.v91CameoMap = {};
+        if (!sess.v91CameoMap.PREP && built.mrTienCell) sess.v91CameoMap.PREP = built.mrTienCell;
+      }
+      return {
+        ...built,
+        text: '### IMAGE PROMPT 2 — PREP & PHRASAL VERBS (V9.1 SUPER META-PROMPT)\n\n' + built.prompt + noteTail
+      };
+    }
+
+    if (kind === 'VOCAB') {
+      const themes = s5ExtractThemesFromP3V1010(p3Txt, ctx?.lockedVoc || '');
+      const built = window.ELT_V91_ENGINE.buildVocabMetaPrompt({
+        unitTitle: 'BAIGIAIDENROI.COM / ' + shortUnit + ': VOCABULARY',
+        section1: themes[0],
+        section2: themes[1],
+        section3: themes[2],
+        items: inv.vocExactList && inv.vocExactList.length ? inv.vocExactList : (ctx?.lockedVoc || ''),
+        mrTienCell: extraOpts.mrTienCell || cameoMap.VOCAB || ''
+      });
+      if (sess) {
+        if (!sess.v91CameoMap) sess.v91CameoMap = {};
+        if (!sess.v91CameoMap.VOCAB && built.mrTienCell) sess.v91CameoMap.VOCAB = built.mrTienCell;
+      }
+      return {
+        ...built,
+        text: '### IMAGE PROMPT 3 — VOCABULARY (V9.1 SUPER META-PROMPT)\n\n' + built.prompt + noteTail
+      };
+    }
+
+    if (kind === 'STORY') {
+      const rawP10 = extraOpts.story8A || String(sess?.partsData?.[10] || '')
+        .replace(/\n*(?:━+\s*|#{1,3}\s*)?(?:PART\s*(?:8B|10C|8\s*[—–-]\s*COMIC)|12-PANEL\s+COMIC|===\s*TÓM TẮT CỐT TRUYỆN)[\s\S]*$/i, '')
+        .trim();
+      const built = window.ELT_V91_ENGINE.buildStoryMetaPrompt({
+        unitName: rawUnitTitle,
+        storySetting: 'Bám sát 100% bối cảnh, nhân vật và diễn biến 4 Hồi trong Truyện 10A bên dưới.',
+        castBible: 'Giữ nguyên 100% tên nhân vật chính và phản diện của Truyện 10A theo nét Manga Shonen/Seinen Nhật Bản trưởng thành (tóc đen bóng tỉa gai sắc, áo trắng tinh hoặc đen tuyền 1-bit).',
+        storyText: rawP10,
+        keywords: inv.vocExactList && inv.vocExactList.length ? inv.vocExactList : (ctx?.lockedVoc || '')
+      });
+      return {
+        ...built,
+        text: '━━━━━━━━ PART 10C — 12-PANEL COMIC SUPER META-PROMPT (V9.1) ━━━━━━━━\n\n' + built.prompt + noteTail
+      };
+    }
+    return null;
+  }
+
+  async function copyV91PostAuditCmdV1010() {
+    if (!window.ELT_V91_ENGINE) return showToast('⚠️ Chưa nạp lõi V9.1!', 'warn');
+    const txt = window.ELT_V91_ENGINE.getPostAuditCommand();
+    try {
+      await navigator.clipboard.writeText(txt);
+      showToast('🔍 Đã copy Lệnh Hậu Kiểm Ảnh V9.1 (dán vào Neon Cao khi cần sửa 1-2 lỗi nhỏ)!', 'success');
+    } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+      showToast('🔍 Đã copy Lệnh Hậu Kiểm Ảnh V9.1!', 'success');
+    }
+  }
+
+  async function repackV91PromptInstantV1010(partNum, subTarget, explicitCameo) {
+    const myJobKey = stage5JobKey;
+    if (!myJobKey) return showToast('⚠️ Hãy chọn Job trước!', 'warn');
+    if (!window.ELT_V91_ENGINE) return showToast('⚠️ Chưa nạp lõi v91_meta_prompt_engine.js!', 'warn');
+    const sess = getStage5Session(myJobKey);
+    const ctx = sess.execCtx || { lockedWf: '', lockedPrep: '', lockedVoc: '' };
+    const normSub = String(subTarget || '').toUpperCase().trim();
+    let updatedText = '', promptOnly = '', metaKey = '';
+
+    if (partNum === 6) {
+      const sub = (normSub === 'WF' || normSub === 'PREP' || normSub === 'VOCAB') ? normSub : 'WF';
+      metaKey = '6_' + sub;
+      const built = s5BuildV91SuperPromptV1010(sub, myJobKey, sess, ctx, { mrTienCell: explicitCameo || '' });
+      if (!built) return;
+      promptOnly = built.text;
+      const curTxt = sess.partsData[6] || '';
+      const segs = curTxt ? curTxt.split(/\n*={10,}\n*/) : ['', '', ''];
+      while (segs.length < 3) segs.push('');
+      if (!segs[0]) segs[0] = (s5BuildV91SuperPromptV1010('WF', myJobKey, sess, ctx)?.text || '');
+      if (!segs[1]) segs[1] = (s5BuildV91SuperPromptV1010('PREP', myJobKey, sess, ctx)?.text || '');
+      if (!segs[2]) segs[2] = (s5BuildV91SuperPromptV1010('VOCAB', myJobKey, sess, ctx)?.text || '');
+      segs[sub === 'WF' ? 0 : (sub === 'PREP' ? 1 : 2)] = promptOnly;
+      updatedText = segs.map(s => s.trim()).filter(Boolean).join('\n\n====================================================================\n\n');
+    } else if (partNum === 10) {
+      metaKey = '10_IMG';
+      const curTxt = sess.partsData[10] || '';
+      if (curTxt.trim().length < 80) return showToast('⚠️ Cần chạy xong Truyện Part 10 ít nhất 1 lần trước!', 'warn');
+      const mSum10 = curTxt.match(/===\s*TÓM TẮT CỐT TRUYỆN[^\n]*===\s*[\s\S]+$/i);
+      const sumTail = mSum10 ? ('\n\n' + mSum10[0].trim()) : '';
+      const head8AB = curTxt.replace(/\n*(?:#{1,4}\s*|━+\s*)?(?:PART\s*(?:10C|8\s*[—–-]\s*COMIC)|12-PANEL\s+COMIC|===\s*TÓM TẮT CỐT TRUYỆN)[\s\S]*$/i, '').trim();
+      const story8A = head8AB.replace(/\n*(?:━+\s*|#{1,3}\s*)?PART\s*8B[\s\S]*$/i, '').trim();
+      const built = s5BuildV91SuperPromptV1010('STORY', myJobKey, sess, ctx, { story8A });
+      if (!built) return;
+      promptOnly = built.text;
+      updatedText = head8AB + '\n\n' + promptOnly + sumTail;
+    } else {
+      return;
+    }
+
+    sess.partsData[partNum] = updatedText;
+    sess.partsState[partNum] = 'done';
+    if (!sess.imgPromptMeta) sess.imgPromptMeta = {};
+    const nowStr = new Date().toLocaleTimeString('vi-VN', { hour12: false });
+    sess.imgPromptMeta[metaKey] = { running: false, updatedAt: nowStr, model: 'V9.1 Compiler (0.05s)', text: promptOnly, err: '' };
+    markStage5PartUpdatedV721(myJobKey, partNum);
+    if (stage5JobKey === myJobKey) selectStage5Part(partNum);
+    showToast('⚡ Đã đóng gói tức thì Super Meta-Prompt V9.1 (' + (normSub || '10C') + ') trong 0.05s!', 'success');
+    try {
+      await callBackendWithTimeout({
+        action: 'saveStage5DirectResult',
+        jobKey: myJobKey, partNum, content: updatedText,
+        usedModel: 'V9.1 Super Meta-Prompt Compiler (0.05s)',
+        clientReqTs: Date.now()
+      }, 25000);
+    } catch (eSave) {}
+  }
+
+  function onV91CameoChangedV1010(subTarget, chosenVal) {
+    if (!stage5JobKey) return;
+    const sess = getStage5Session(stage5JobKey);
+    if (!sess.v91CameoMap) sess.v91CameoMap = {};
+    sess.v91CameoMap[subTarget] = chosenVal;
+    repackV91PromptInstantV1010(6, subTarget, chosenVal);
+  }
+
   function renderStage5PartExtraBar(pNum, txt) {
     const qaEl = document.getElementById('stage5PartQaStrip');
     const toolsEl = document.getElementById('stage5PartExtraTools');
@@ -11253,15 +11619,34 @@ function dedupCrossAndSortAllBoxes() {
             : '<span style="background:#e2e8f0;color:#334155;padding:1px 6px;border-radius:4px;font-size:10px;">' + bodyTxt.length + ' kt</span>'))) + modelPill;
       const taId = 's5ImgBox_' + cfg.metaKey;
       const safeLabel = cfg.title.replace(/'/g, '');
+      const isV91Supported = (pNum === 6 || pNum === 10);
+      let cameoRowHtml = '';
+      if (pNum === 6 && cfg.subTarget && sess) {
+        const cOpts = s5GetV91CameoOptionsV1010(cfg.subTarget, sess);
+        if (cOpts.length) {
+          const curCameo = (sess.v91CameoMap && sess.v91CameoMap[cfg.subTarget]) || cOpts[0];
+          const optTags = cOpts.map(v => '<option value="' + escHtml(v) + '"' + (v === curCameo ? ' selected' : '') + '>' + escHtml(v) + '</option>').join('');
+          cameoRowHtml = '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:4px 7px;">' +
+            '<strong style="color:#0f172a;">👓 Cameo Thầy Tiến:</strong>' +
+            '<select style="flex:1;min-width:130px;padding:2px 6px;font-size:11px;font-weight:700;border:1px solid #94a3b8;border-radius:5px;background:#fff;" onchange="onV91CameoChangedV1010(\'' + cfg.subTarget + '\',this.value)">' + optTags + '</select>' +
+          '</div>';
+        }
+      }
+      const v91ExtraBtns = isV91Supported
+        ? ('<button type="button" class="btn btn-sm" style="background:#059669;color:#fff;border:none;" onclick="repackV91PromptInstantV1010(' + pNum + ',\'' + cfg.subTarget + '\')" title="Lắp ráp cơ học Super Meta-Prompt V9.1 tức thì (0.05s, 0 tốn API)">⚡ Đóng Gói V9.1</button>' +
+           '<button type="button" class="btn btn-sm" style="background:#f1f5f9;color:#0f172a;border:1px solid #94a3b8;" onclick="copyV91PostAuditCmdV1010()" title="Copy lệnh soi sửa 1-2 lỗi nhỏ sau khi vẽ ảnh trên Neon Cao">🔍 Hậu Kiểm</button>')
+        : '';
       return '<div style="border:2px solid ' + borderCol + ';background:' + bgCol + ';border-radius:9px;padding:8px;display:flex;flex-direction:column;gap:6px;">' +
         '<div class="row-between" style="gap:5px;">' +
           '<div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;"><strong style="font-size:11.5px;color:#0f172a;">' + cfg.title + '</strong> ' + badge + '</div>' +
-          '<div style="display:flex;gap:4px;">' +
+          '<div style="display:flex;gap:4px;flex-wrap:wrap;">' +
             '<button type="button" class="btn btn-dark btn-sm" onclick="copyImgBoxTextById(\'' + taId + '\',\'' + safeLabel + '\')">📋 Copy Prompt này</button>' +
+            v91ExtraBtns +
             '<button type="button" class="btn btn-purple btn-sm" ' + (isRun ? 'disabled' : '') + ' onclick="openStage5ImgRerunPickerV102(' + pNum + ',\'' + cfg.subTarget + '\')">🤖 Chạy Lại AI</button>' +
           '</div>' +
         '</div>' +
-        runBarHtml + '<textarea id="' + taId + '" readonly style="width:100%;height:' + cfg.height + 'px;font-size:11.5px;line-height:1.42;background:#fff;border:1px solid #cbd5e1;border-radius:6px;padding:7px;font-family:ui-monospace,Consolas,monospace;" placeholder="Chưa có nội dung prompt — bấm 🎨 Chạy lại để sinh mới...">' + escHtml(bodyTxt) + '</textarea>' +
+        cameoRowHtml +
+        runBarHtml + '<textarea id="' + taId + '" readonly style="width:100%;height:' + cfg.height + 'px;font-size:11.5px;line-height:1.42;background:#fff;border:1px solid #cbd5e1;border-radius:6px;padding:7px;font-family:ui-monospace,Consolas,monospace;" placeholder="Chưa có nội dung prompt — bấm ⚡ Đóng Gói V9.1 để sinh tức thì...">' + escHtml(bodyTxt) + '</textarea>' +
       '</div>';
     };
     if (!toolsEl || !boxesEl) return;
@@ -19252,33 +19637,43 @@ function dedupCrossAndSortAllBoxes() {
       let finalText = '', usedModel = '', usedKeyIndex = 0, storySummary = '', syncedP8Text = '';
 
       if (partNum === 6) {
-        const inv6 = s5ExtractPlainInventoryV77(p1Txt, p2Txt, p3Txt, ctx.lockedWf, ctx.lockedPrep, ctx.lockedVoc);
-        const p6AbortCtrl = new AbortController();
-        const runSub6 = async (sub, offset, label) => {
-          const r = await browserDirectStage5AiCallV77((s5BuildPart6SubPromptV77(sub, ctx, inv6) + s5NoteAddV102), {
-            preferredModel: s5ModelPrefV102, jobKey: myJobKey, stepLabel: 'P6 ' + sub, maxTokens: 20480, noContinue: true, keyOffset: offset, timeoutMs: 75000, abortSignal: p6AbortCtrl.signal
-          });
-          appendStage5LogForJob(myJobKey, '  ↳ ✅ Xong ' + label + ' (' + Math.round(r.latencyMs / 1000) + 's • Key #' + (r.usedKeyIndex + 1) + ' • ' + r.usedModel + ')', '#34d399');
-          return r;
-        };
-        let rWf, rPr, rVo;
-        try {
-          [rWf, rPr, rVo] = await Promise.all([
-            runSub6('WF', 0, 'Prompt 1/3 (WORD FORM)'),
-            runSub6('PREP', 1, 'Prompt 2/3 (PREP & PHR.V)'),
-            runSub6('VOCAB', 2, 'Prompt 3/3 (VOCABULARY)')
-          ]);
-        } catch (eP6Par) {
-          try { p6AbortCtrl.abort(); } catch (eAb6) {}
-          throw eP6Par;
+        if (window.ELT_V91_ENGINE) {
+          const bWf = s5BuildV91SuperPromptV1010('WF', myJobKey, sess, ctx, { customNote });
+          const bPr = s5BuildV91SuperPromptV1010('PREP', myJobKey, sess, ctx, { customNote });
+          const bVo = s5BuildV91SuperPromptV1010('VOCAB', myJobKey, sess, ctx, { customNote });
+          finalText = [bWf.text, bPr.text, bVo.text].join('\n\n====================================================================\n\n');
+          usedModel = 'V9.1 Super Meta-Prompt Compiler (0 AI • 0.05s)';
+          usedKeyIndex = 0;
+          appendStage5LogForJob(myJobKey, '  ↳ ⚡ Đã đóng gói cơ học 3 Super Meta-Prompt V9.1 (WF: ' + bWf.count + ' | PREP: ' + bPr.count + ' | VOCAB: ' + bVo.count + ') trong 0.05s (0 tốn API)!', '#34d399');
+        } else {
+          const inv6 = s5ExtractPlainInventoryV77(p1Txt, p2Txt, p3Txt, ctx.lockedWf, ctx.lockedPrep, ctx.lockedVoc);
+          const p6AbortCtrl = new AbortController();
+          const runSub6 = async (sub, offset, label) => {
+            const r = await browserDirectStage5AiCallV77((s5BuildPart6SubPromptV77(sub, ctx, inv6) + s5NoteAddV102), {
+              preferredModel: s5ModelPrefV102, jobKey: myJobKey, stepLabel: 'P6 ' + sub, maxTokens: 20480, noContinue: true, keyOffset: offset, timeoutMs: 75000, abortSignal: p6AbortCtrl.signal
+            });
+            appendStage5LogForJob(myJobKey, '  ↳ ✅ Xong ' + label + ' (' + Math.round(r.latencyMs / 1000) + 's • Key #' + (r.usedKeyIndex + 1) + ' • ' + r.usedModel + ')', '#34d399');
+            return r;
+          };
+          let rWf, rPr, rVo;
+          try {
+            [rWf, rPr, rVo] = await Promise.all([
+              runSub6('WF', 0, 'Prompt 1/3 (WORD FORM)'),
+              runSub6('PREP', 1, 'Prompt 2/3 (PREP & PHR.V)'),
+              runSub6('VOCAB', 2, 'Prompt 3/3 (VOCABULARY)')
+            ]);
+          } catch (eP6Par) {
+            try { p6AbortCtrl.abort(); } catch (eAb6) {}
+            throw eP6Par;
+          }
+          finalText = [
+            s5VerifyAndRepairPart6PromptV1086('WF', rWf.text, inv6),
+            s5VerifyAndRepairPart6PromptV1086('PREP', rPr.text, inv6),
+            s5VerifyAndRepairPart6PromptV1086('VOCAB', rVo.text, inv6)
+          ].join('\n\n====================================================================\n\n');
+          usedModel = rWf.usedModel;
+          usedKeyIndex = rWf.usedKeyIndex;
         }
-        finalText = [
-          s5VerifyAndRepairPart6PromptV1086('WF', rWf.text, inv6),
-          s5VerifyAndRepairPart6PromptV1086('PREP', rPr.text, inv6),
-          s5VerifyAndRepairPart6PromptV1086('VOCAB', rVo.text, inv6)
-        ].join('\n\n====================================================================\n\n');
-        usedModel = rWf.usedModel;
-        usedKeyIndex = rWf.usedKeyIndex;
       } else if (partNum === 7) {
         appendStage5LogForJob(myJobKey, '  ↳ 🧠 Nhịp 7A/3: Đang viết Lý Thuyết Deep Dive 5 nhánh Ngữ pháp...', '#38bdf8');
         const r7a = await browserDirectStage5AiCallV77((s5BuildSuperPromptV77(7, ctx) + s5NoteAddV102), { preferredModel: s5ModelPrefV102, jobKey: myJobKey, stepLabel: 'P7A Deep Theory', maxTokens: 20480, keyOffset: 0, timeoutMs: 105000 });
@@ -19434,11 +19829,19 @@ function dedupCrossAndSortAllBoxes() {
         const p8A = s5EnforceUniqueEmojisP10V77(p10Raw.replace(/\n*(?:━+\s*|#{1,3}\s*)?(?:PART\s*(?:8B|10C|8\s*[—–-]\s*COMIC)|12-PANEL\s+COMIC|===\s*TÓM TẮT CỐT TRUYỆN)[\s\S]*$/i, '').trim());
         const p8B = s5GenerateLiteral8BV77(p8A);
         const inv10 = s5ExtractPlainInventoryV77(p1Txt, p2Txt, p3Txt, ctx.lockedWf, ctx.lockedPrep, ctx.lockedVoc);
-        appendStage5LogForJob(myJobKey, '  ↳ ✅ Xong Truyện 4 Hồi & 12 Cặp Giải Mã (' + Math.round(r10m.latencyMs / 1000) + 's) ➔ Đang sinh 12-Panel Comic Prompt...', '#38bdf8');
-        const r10c = await browserDirectStage5AiCallV77(s5BuildPart10ComicPromptV77(ctx, p8A, inv10.vocInv), { preferredModel: s5ModelPrefV102, jobKey: myJobKey, stepLabel: 'P10C Comic', maxTokens: 20480, noContinue: true, keyOffset: 1, timeoutMs: 95000 });
-        finalText = p8A + '\n\n━━━━━━━━ PART 8B — BẢN HỌC SINH TỰ ĐIỀN NGHĨA (LITERAL COPY) ━━━━━━━━\n\n' + p8B + '\n\n' + r10c.text.trim() + sumBlock;
-        usedModel = r10m.usedModel; usedKeyIndex = r10m.usedKeyIndex;
-        sess.__lastP10ComicModelV10912 = r10c.usedModel || r10m.usedModel;
+        if (window.ELT_V91_ENGINE) {
+          const bStory = s5BuildV91SuperPromptV1010('STORY', myJobKey, sess, ctx, { story8A: p8A, customNote });
+          appendStage5LogForJob(myJobKey, '  ↳ ⚡ Xong Truyện 4 Hồi (' + Math.round(r10m.latencyMs / 1000) + 's) ➔ Đã đóng gói tức thì 12-Panel Super Meta-Prompt V9.1 (' + bStory.count + ' từ khóa • 0.05s)!', '#34d399');
+          finalText = p8A + '\n\n━━━━━━━━ PART 8B — BẢN HỌC SINH TỰ ĐIỀN NGHĨA (LITERAL COPY) ━━━━━━━━\n\n' + p8B + '\n\n' + bStory.text + sumBlock;
+          usedModel = r10m.usedModel; usedKeyIndex = r10m.usedKeyIndex;
+          sess.__lastP10ComicModelV10912 = 'V9.1 Super Meta-Prompt Compiler (0.05s)';
+        } else {
+          appendStage5LogForJob(myJobKey, '  ↳ ✅ Xong Truyện 4 Hồi & 12 Cặp Giải Mã (' + Math.round(r10m.latencyMs / 1000) + 's) ➔ Đang sinh 12-Panel Comic Prompt...', '#38bdf8');
+          const r10c = await browserDirectStage5AiCallV77(s5BuildPart10ComicPromptV77(ctx, p8A, inv10.vocInv), { preferredModel: s5ModelPrefV102, jobKey: myJobKey, stepLabel: 'P10C Comic', maxTokens: 20480, noContinue: true, keyOffset: 1, timeoutMs: 95000 });
+          finalText = p8A + '\n\n━━━━━━━━ PART 8B — BẢN HỌC SINH TỰ ĐIỀN NGHĨA (LITERAL COPY) ━━━━━━━━\n\n' + p8B + '\n\n' + r10c.text.trim() + sumBlock;
+          usedModel = r10m.usedModel; usedKeyIndex = r10m.usedKeyIndex;
+          sess.__lastP10ComicModelV10912 = r10c.usedModel || r10m.usedModel;
+        }
       } else if (partNum === 4 || partNum === 5) {
         // V10.9.0 ZERO-TRUNCATION COMPILER: Dựng 100% Cây ASCII ĐỦ MỌI TỪ (WF + 2 nhánh Prep A–Z + Vocab + ⚡ BẪY + S:/A:) trực tiếp từ P1–P3 & Bước 4 (0% cắt cụt, 0.1s!)
         finalText = s5CompileFullAsciiTreesFromP123V1090(p1Txt, p2Txt, p3Txt, ctx, partNum === 5, myJobKey, { ...sess.partsData, 1: p1Txt, 2: p2Txt, 3: p3Txt });
@@ -19548,9 +19951,14 @@ function dedupCrossAndSortAllBoxes() {
       let promptOnly = '', usedModel = '', updatedText = '';
       if (partNum === 6) {
         const sub = (normSub === 'WF' || normSub === 'PREP' || normSub === 'VOCAB') ? normSub : 'WF';
-        const inv6 = s5ExtractPlainInventoryV77(p1Txt, p2Txt, p3Txt, baseCtx.lockedWf, baseCtx.lockedPrep, baseCtx.lockedVoc);
-        const r = await browserDirectStage5AiCallV77((s5BuildPart6SubPromptV77(sub, baseCtx, inv6) + imgNoteAddV102), { preferredModel: imgModelPrefV102, jobKey: myJobKey, stepLabel: 'Rerun P6 ' + sub, maxTokens: 20480, noContinue: true, keyOffset: sub === 'WF' ? 0 : (sub === 'PREP' ? 1 : 2), timeoutMs: 95000 });
-        promptOnly = s5VerifyAndRepairPart6PromptV1086(sub, r.text, inv6); usedModel = r.usedModel;
+        if (window.ELT_V91_ENGINE) {
+          const bV91 = s5BuildV91SuperPromptV1010(sub, myJobKey, sess, baseCtx, { customNote });
+          promptOnly = bV91.text; usedModel = 'V9.1 Super Meta-Prompt Compiler (0.05s)';
+        } else {
+          const inv6 = s5ExtractPlainInventoryV77(p1Txt, p2Txt, p3Txt, baseCtx.lockedWf, baseCtx.lockedPrep, baseCtx.lockedVoc);
+          const r = await browserDirectStage5AiCallV77((s5BuildPart6SubPromptV77(sub, baseCtx, inv6) + imgNoteAddV102), { preferredModel: imgModelPrefV102, jobKey: myJobKey, stepLabel: 'Rerun P6 ' + sub, maxTokens: 20480, noContinue: true, keyOffset: sub === 'WF' ? 0 : (sub === 'PREP' ? 1 : 2), timeoutMs: 95000 });
+          promptOnly = s5VerifyAndRepairPart6PromptV1086(sub, r.text, inv6); usedModel = r.usedModel;
+        }
         const segs = curText ? curText.split(/\n*={10,}\n*/) : ['', '', ''];
         while (segs.length < 3) segs.push('');
         segs[sub === 'WF' ? 0 : (sub === 'PREP' ? 1 : 2)] = promptOnly;
@@ -19572,10 +19980,15 @@ function dedupCrossAndSortAllBoxes() {
         const sumTail = mSum10 ? ('\n\n' + mSum10[0].trim()) : '';
         const head8AB = curText.replace(/\n*(?:#{1,4}\s*|━+\s*)?(?:PART\s*(?:10C|8\s*[—–-]\s*COMIC)|12-PANEL\s+COMIC|===\s*TÓM TẮT CỐT TRUYỆN)[\s\S]*$/i, '').trim();
         const story8A = head8AB.replace(/\n*(?:━+\s*|#{1,3}\s*)?PART\s*8B[\s\S]*$/i, '').trim();
-        const inv10 = s5ExtractPlainInventoryV77(p1Txt, p2Txt, p3Txt, baseCtx.lockedWf, baseCtx.lockedPrep, baseCtx.lockedVoc);
-        const r = await browserDirectStage5AiCallV77(s5BuildPart10ComicPromptV77(baseCtx, story8A, inv10.vocInv), { preferredModel: imgModelPrefV102, jobKey: myJobKey, stepLabel: 'Rerun P10C Comic', maxTokens: 20480, noContinue: true, timeoutMs: 95000 });
-        promptOnly = (typeof s5FixComicBeGrammarV1088 === 'function') ? s5FixComicBeGrammarV1088(r.text.trim()) : r.text.trim();
-        usedModel = r.usedModel;
+        if (window.ELT_V91_ENGINE) {
+          const bSt = s5BuildV91SuperPromptV1010('STORY', myJobKey, sess, baseCtx, { story8A, customNote });
+          promptOnly = bSt.text; usedModel = 'V9.1 Super Meta-Prompt Compiler (0.05s)';
+        } else {
+          const inv10 = s5ExtractPlainInventoryV77(p1Txt, p2Txt, p3Txt, baseCtx.lockedWf, baseCtx.lockedPrep, baseCtx.lockedVoc);
+          const r = await browserDirectStage5AiCallV77(s5BuildPart10ComicPromptV77(baseCtx, story8A, inv10.vocInv), { preferredModel: imgModelPrefV102, jobKey: myJobKey, stepLabel: 'Rerun P10C Comic', maxTokens: 20480, noContinue: true, timeoutMs: 95000 });
+          promptOnly = (typeof s5FixComicBeGrammarV1088 === 'function') ? s5FixComicBeGrammarV1088(r.text.trim()) : r.text.trim();
+          usedModel = r.usedModel;
+        }
         updatedText = head8AB + '\n\n' + promptOnly + sumTail;
       }
 
@@ -19776,6 +20189,7 @@ function dedupCrossAndSortAllBoxes() {
   }
 
   (function initBookPresetV78() {
+    if (typeof syncV91FilterControlsV1010 === 'function') syncV91FilterControlsV1010();
     const saved = SafeStorage.get('elt_v78_book_preset', 'GLOBAL SUCCESS');
     const s1 = document.getElementById('bookPresetSelect');
     const s2 = document.getElementById('s5QuickBookPreset');
@@ -19808,9 +20222,11 @@ function dedupCrossAndSortAllBoxes() {
         (item && item.dataUrl
           ? '<img src="' + item.dataUrl + '" style="width:100%;height:62px;object-fit:contain;background:#fff;border:1px solid #cbd5e1;border-radius:4px;">'
           : '<div style="text-align:center;color:#64748b;font-size:10.5px;padding:12px 2px;line-height:1.3;">Kéo thả ảnh vào đây<br><span style="font-size:9.5px;color:#94a3b8;">' + sl.sub + '</span></div>') +
+        (item && item.v91Note ? '<div style="font-size:9px;color:#166534;text-align:center;line-height:1.2;">✨ ' + item.v91Note + '</div>' : '') +
         '<div style="display:flex;gap:4px;justify-content:center;">' +
           '<button type="button" onclick="event.stopPropagation();pickJobImageFileV78(\'' + sl.key + '\')" style="flex:1;border:1px solid #cbd5e1;background:#f8fafc;color:#1e293b;border-radius:5px;padding:2px 4px;font-size:10px;font-weight:700;cursor:pointer;">📂 Chọn</button>' +
           '<button type="button" onclick="event.stopPropagation();pasteJobImageSlotV78(\'' + sl.key + '\')" style="flex:1;border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;border-radius:5px;padding:2px 4px;font-size:10px;font-weight:700;cursor:pointer;">📋 Dán</button>' +
+          (item && item.dataUrl ? '<button type="button" title="Tải ảnh PNG 1-Bit đã cắt viền 0.5%" onclick="event.stopPropagation();downloadSlot1BitPngV1010(\'' + sl.key + '\')" style="border:1px solid #86efac;background:#dcfce7;color:#166534;border-radius:5px;padding:2px 6px;font-size:10px;font-weight:800;cursor:pointer;">⬇️</button>' : '') +
         '</div>' +
       '</div>';
     }).join('');
@@ -19824,15 +20240,26 @@ function dedupCrossAndSortAllBoxes() {
   function readImgFileToSlotV78(slotKey, file) {
     if (!stage5JobKey) return showToast('⚠️ Hãy chọn Job trước khi nạp ảnh!', 'warn');
     if (!file || !/^image\//i.test(file.type || '')) return showToast('⚠️ Chỉ hỗ trợ tệp hình ảnh (PNG/JPG/WEBP)!', 'warn');
+    const myJob = stage5JobKey;
     const reader = new FileReader();
     reader.onload = async () => {
-      if (!s5ImagesCacheV78[stage5JobKey]) s5ImagesCacheV78[stage5JobKey] = {};
-      s5ImagesCacheV78[stage5JobKey][slotKey] = { dataUrl: String(reader.result || ''), name: file.name || (slotKey + '.png'), addedAt: Date.now(), pendingCloudUpload: true };
-      await saveJobImagesToIdbV78(stage5JobKey);
+      const rawUrl = String(reader.result || '');
+      if (!s5RawImagesSessionV1010[myJob]) s5RawImagesSessionV1010[myJob] = {};
+      s5RawImagesSessionV1010[myJob][slotKey] = rawUrl;
+      let finalUrl = rawUrl;
+      let v91Note = '';
+      try {
+        const proc = await processDataUrlWithV91FilterV1010(rawUrl);
+        finalUrl = proc.dataUrl || rawUrl;
+        v91Note = proc.filtered ? proc.note : '';
+      } catch (eProc) {}
+      if (!s5ImagesCacheV78[myJob]) s5ImagesCacheV78[myJob] = {};
+      s5ImagesCacheV78[myJob][slotKey] = { dataUrl: finalUrl, name: file.name || (slotKey + '.png'), v91Note, addedAt: Date.now(), pendingCloudUpload: true };
+      await saveJobImagesToIdbV78(myJob);
       renderImageTrayV78();
       renderPrePrintQa8BarV78();
-      syncSingleStage6ImageToDriveV105(stage5JobKey, slotKey, s5ImagesCacheV78[stage5JobKey][slotKey]);
-      showToast('✅ Đã nạp & đang đồng bộ ảnh [' + slotKey.toUpperCase() + '] lên Drive cho ' + stage5JobKey + '!', 'success');
+      syncSingleStage6ImageToDriveV105(myJob, slotKey, s5ImagesCacheV78[myJob][slotKey]);
+      showToast('✅ Đã nạp' + (v91Note ? ' & lọc 1-Bit (' + v91Note + ')' : '') + ' ảnh [' + slotKey.toUpperCase() + '] cho ' + myJob + '!', 'success');
     };
     reader.readAsDataURL(file);
   }

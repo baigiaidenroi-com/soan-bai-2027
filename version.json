@@ -1,13 +1,13 @@
 {
-  "version": "10.10.1",
+  "version": "10.10.2",
   "autoReloadWhenIdle": false,
-  "note": "V10.10.1 MASTER PERFECTION (V9.2 ENGINE): (1) STORY 10C tự xếp 100% từ khóa theo đúng thứ tự thời gian trong Truyện 10A (diệt lỗi xếp A-Z làm lạc cảnh), khóa đồng bộ thời đại truyện, bắt buộc SFX đậm 12/12 khung, 82% trời trắng tinh và khóa mắt cười đóng kín ^ ^ ở cả 3 khung P4/P10/P11; (2) VOCAB giữ đúng 100% 3 nhóm Theme từ Part 3 (không tràn từ sang sai Theme), tự dùng ô rộng 2 cột khi nhóm lẻ để thẳng tắp đường kẻ dọc, cấm biển chữ thừa; (3) WORD FORM co giãn cỡ chữ thông minh (ô 1-2 từ phóng to 95% cỡ từ gốc diệt khoảng trắng chết), tự chọn Cameo Thầy Tiến ở từ nghĩa tích cực (cấm HESITATE/DESTROY); (4) PREP dùng ô rộng 2 cột cho tầng lẻ (9 Prep), phóng to chữ + viên thuốc góc trên-trái 35% cao, cấm nền phong cảnh xám; (5) Diệt lỗi nháy trắng nạp lại Bước 4 (Stale-While-Revalidate) và tăng lực tẩy xám 1-Bit (whiteClip=185).",
+  "note": "V10.10.2 MASTER MAX-SCALE (LÕI V9.3 — CHỮ + HÌNH TO NHẤT HẾT CỠ): (1) WORD FORM áp dụng Hình học kép TYPE-A/TYPE-B: ô 1-2 từ phát sinh phóng chữ to 95-105% cỡ gốc + mở rộng hình thành chữ L lấp kín cả bên phải lẫn đáy trái (0% khoảng trắng chết!), cấm chữ thừa MONEY/DONATE/LEFT?/RIGHT?/APPROVED; (2) PREP & PV phóng khối chữ + viên thuốc góc trên-trái lên 38-45% chiều cao ô, cấm vẽ người toàn thân nhỏ đứng xa (zoom cận cảnh macro tràn 92-95% vùng chữ L!), cấm hộp chữ HELP; (3) VOCAB phóng chữ 2 dòng tràn 92-98% bề ngang ô × 30-34% chiều cao ô + hình macro tràn sát 3 mép trái-phải-đáy trên nền trắng tinh 30/70; (4) STORY COMIC bóng thoại cực lớn chỉ 2-4 từ/bóng (KW to gấp 1.7 lần!), SFX gọn sắc không lấn bóng thoại, nhân vật lớn 72-80% khung, khóa dương tính mắt cười đóng kín ^ ^ trên cả P4/P10/P11 (xóa sạch từ kích mắt mở!), biển BAIGIAIDENROI.COM ngang ngực 38% không bị bóng thoại che + búi tóc kiếm hiệp cao ở P11; (5) Bổ sung nút so sánh Gốc/1-Bit ngay trên từng ô khay 6 ảnh & tăng lực lọc whiteClip=180.",
   "changelog": [
-    "L0-93 (STORY): Bổ sung extractKeywordsInStoryOrder xếp từ khóa theo đúng mạch thời gian Truyện 10A, khóa thời đại truyện, bắt buộc SFX 12/12 khung, và lặp khóa mắt cười đóng kín ^ ^ ở riêng từng khung P4/P10/P11.",
-    "L0-94 (VOCAB & PREP): Bổ sung s5ExtractThemedVocabGroupsV1011 giữ đúng 3 nhóm Theme của Part 3; bổ sung describeAlignedZoneGrid dùng ô rộng 2 cột (colspan=2) khi số mục lẻ (39 Vocab / 9 Prep) để đường kẻ dọc thẳng tắp 100%.",
-    "L0-95 (1-BIT & WORD FORM): Xóa từ khóa kích xám (Kent paper, screentone, scenic background), khóa 30/70 đen đặc / giấy trắng tinh, co giãn chữ 95% cho ô Word Form 1-2 phái sinh, chặn Cameo Thầy Tiến rơi vào từ tiêu cực (HESITATE/DESTROY), tăng lực lọc trình duyệt whiteClip=185.",
-    "L0-96 (APP UX): Vá lỗi Bước 4 hiện data chưa đầy 1 giây rồi xóa trắng nạp lại (loadJobIntoCuration Stale-While-Revalidate)."
+    "L0-97 (WORD FORM MAX-SCALE): Hình học kép TYPE-A (chữ 95-105% + hình chữ L lấp kín đáy trái & phải) / TYPE-B (xếp kín đáy 96% + hình tràn phải), cấm chữ thừa MONEY/DONATE/LEFT?/RIGHT?/APPROVED.",
+    "L0-98 (PREP & VOCAB MAX-SCALE): Prep phóng chữ + viên thuốc lên 38-45% cao + cấm người toàn thân nhỏ + cấm hộp HELP; Vocab phóng từ khóa tràn 92-98% bề ngang ô × 30-34% cao + hình macro tràn 3 mép.",
+    "L0-99 (STORY MAX-SCALE & EYES LOCK): Bóng thoại rộng 2-4 từ/bóng với KW to gấp 1.7 lần, SFX gọn 10% rộng, nhân vật lớn 72-80%, xóa sạch từ khóa tiêu cực kích mắt mở trên P4/P10/P11, khóa biển BAIGIAIDENROI.COM ngang tầm ngực 38% & búi tóc P11 cao rõ.",
+    "L0-100 (TRAY UX & 1-BIT): Cập nhật nhãn nút Đóng Gói V9.3 đồng bộ, thêm nút so sánh nhanh Gốc/1-Bit ngay trên từng ô khay ảnh và tinh chỉnh whiteClip=180 / blackClip=96."
   ],
-  "buildId": "20261229_100500",
-  "updatedAtVN": "29/12/2026 10:05:00"
+  "buildId": "20261229_112500",
+  "updatedAtVN": "29/12/2026 11:25:00"
 }

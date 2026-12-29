@@ -1,5 +1,5 @@
 // =========================================================================================
-// ELT STUDIO 2027 V10.10.1 MASTER V9.1 SUPER META-PROMPT + 1-BIT AUTO-TRIM (ZERO STALE PROMPT META • PLOT-AGNOSTIC 12-CAMERA STORY-FAITHFUL COMIC • STRICT VN-EN STORY GRAMMAR & 12-BEAT LOGIC • 1-BIT 2.2PT STYLE PRESERVED) — Code.gs
+// ELT STUDIO 2027 V10.10.2 MASTER V9.1 SUPER META-PROMPT + 1-BIT AUTO-TRIM (ZERO STALE PROMPT META • PLOT-AGNOSTIC 12-CAMERA STORY-FAITHFUL COMIC • STRICT VN-EN STORY GRAMMAR & 12-BEAT LOGIC • 1-BIT 2.2PT STYLE PRESERVED) — Code.gs
 // - GĐ1: 3-Tier Storage (Cache / Properties<1KB / Drive+Sheets) + Auto-Discovery AI Key Hub
 // - GĐ2: Nạp 7 Nguồn + Hybrid OCR 3 Tầng + Checkpoint từng mẻ + Auto-Load Cumulative Memory
 // - GĐ3: Bóc 3 Danh Sách Trực Tiếp bằng Dàn API Keys (100% Zero-NLM, đã xóa sạch Lease-Lock)
@@ -8,7 +8,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "10.10.1",
+  VERSION: "10.10.2",
   DEFAULT_ROOT_FOLDER_ID: "1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
@@ -34,7 +34,7 @@ var ELT_V2 = {
 // V10.7.0 UNIFIED SERVER RULEBOOK (1:1 PARITY WITH FRONTEND ELT_RULE_ENGINE / ELT_MASTER_RULES_V99)
 // =========================================================================================
 var ELT_SERVER_RULEBOOK_ = {
-  version: "10.10.1",
+  version: "10.10.2",
   visualStoryLock: "PERMANENT ANTI-AMNESIA LOCK: (1) Special terms MUST include concise plain-VN [explanation] after translation; (2) Story 4 Acts (10A): 1 unified logical world/timeline with STRICT VN-EN grammar (English NOUNS MUST follow a natural Vietnamese verb — NEVER use an English noun as a Vietnamese verb!), structured as 4 Acts x 3 consecutive visual beats = 12 beats (36 VOCAB total, 9/Act), followed after EACH Act by EXACTLY 3 Confusing Words pairs (single words OR phrases) using `Nhớ vầy cho dễ nè:` contrasting BOTH KW A & B (`[ý A] -> KW A; [ý B] -> KW B`); (3) Comic 12 Panels (10C) MUST adapt the ACTUAL Written Story 10A 1:1 chronologically (Act 1=P1-3 .. Act 4=P10-12, ZERO inventing unrelated characters/monks/scrolls, ZERO reordering keywords!) using plot-agnostic 12-panel varied camera/gaze shots, 1-bit 2.2pt B&W, 30/70 contrast, 0.5pt low-horizon background, asymmetric triangle bubbles & youthful Mr. Tien; (4) Phonetics 1:1 + P8 bold uppercase + P9 bold answer; (5) Part 7B 50Q FULL `+` formula flipped 180° in Student DOCX.",
   spec: {
     wfTotal: 25, wfMust: 15, wfBonus: 10,
@@ -2423,7 +2423,7 @@ function handleSaveOcrBatchCheckpoint_(payload) {
   if (!incomingRunId) incomingRunId = "RUN_" + Date.now();
 
   var batchJsonObj = {
-    version: "10.10.1",
+    version: "10.10.2",
     jobKey: unitKey,
     runId: incomingRunId,
     batchIndex: batchIndex,
@@ -2454,7 +2454,7 @@ function handleSaveOcrBatchCheckpoint_(payload) {
     var manifest = null;
     if (rawMan) { try { manifest = JSON.parse(rawMan); } catch (eM) {} }
     if (!manifest || (manifest.runId && incomingRunId && String(manifest.runId) !== incomingRunId)) {
-      manifest = { version: "10.10.1", jobKey: unitKey, runId: incomingRunId, gradeCode: gCode, unitName: safeUnit, totalBatches: totalBatches, batches: {} };
+      manifest = { version: "10.10.2", jobKey: unitKey, runId: incomingRunId, gradeCode: gCode, unitName: safeUnit, totalBatches: totalBatches, batches: {} };
     }
     manifest.runId = incomingRunId;
     manifest.totalBatches = totalBatches;
@@ -4326,7 +4326,7 @@ function generateLiteralPart8BFrom8A_(part8AText) {
   }).join("\n");
 }
 /**
- * V10.10.1 SERVER-SIDE DETERMINISTIC V9.1 SUPER META-PROMPT COMPILER (0 AI CALLS, 0.05s)
+ * V10.10.2 SERVER-SIDE DETERMINISTIC V9.1 SUPER META-PROMPT COMPILER (0 AI CALLS, 0.05s)
  * Mirrors v91_meta_prompt_engine.js so GAS fallback produces 100% identical V9.1 Meta-Prompts.
  */
 function compileV91SuperMetaPromptGas_(kind, ctx, inv, story8A) {
@@ -4345,7 +4345,7 @@ function compileV91SuperMetaPromptGas_(kind, ctx, inv, story8A) {
     var wfLines = String((inv && inv.wfInv) || (ctx && ctx.lockedWf) || "").split("\n")
       .map(stripMeta).filter(Boolean).slice(0, 20);
     var gridW = wfLines.length >= 19 ? ("5 columns x 4 rows = " + wfLines.length + " equal rectangular cells") : ("4 columns x 4 rows = " + wfLines.length + " equal rectangular cells");
-    return "### IMAGE PROMPT 1 — WORD FORM (V9.2 SUPER META-PROMPT)\n\n" +
+    return "### IMAGE PROMPT 1 — WORD FORM (V9.3 MAX-SCALE SUPER META-PROMPT)\n\n" +
       "LỆNH THỰC THI BẮT BUỘC: Ở lượt này CHỈ XUẤT VĂN BẢN (TUYỆT ĐỐI KHÔNG GỌI CÔNG CỤ VẼ ẢNH!). Dữ liệu " + wfLines.length + " gốc Word Form đã nạp đủ 100% ở [APP_DATA_BLOCK].\n\n" +
       "VAI TRÒ: Giám đốc Mỹ thuật Manga Xuất bản (ELT Visual Director).\n" +
       "NHIỆM VỤ: Thiết kế poster 3:2 ngang (" + gridW + ") nét MANGA G-PEN NHẬT BẢN 1-BIT (unfilled pure-white interior, khe đệm 2mm bảo vệ chữ dài, thanh đỉnh 2.2%, viền 0.5% giữ trọn 4 cạnh đen, Mr. Tiến siêu mũm mĩm mắt cười cong ^ ^ duy nhất ở ô EDUCATE, 19 ô còn lại là biểu tượng sát nghĩa 1 giây). Tự soi lỗi 11 Cổng tới khi 11/11 PASS rồi xuất DUY NHẤT 1 code block FINAL IMAGE PROMPT tiếng Anh bắt đầu bằng: Generate ONE wide 3:2 horizontal landscape image following EVERY SINGLE specification below verbatim (strict 3:2 widescreen ratio, width 1.5x height - NEVER square 1:1).\n\n" +
@@ -4356,7 +4356,7 @@ function compileV91SuperMetaPromptGas_(kind, ctx, inv, story8A) {
   if (kind === "PREP") {
     var rawP = String((inv && inv.prepInv) || (ctx && ctx.lockedPrep) || "").split("\n")
       .map(stripMeta).filter(function(x) { return x && !/^(?:A\.|B\.)/i.test(x); });
-    return "### IMAGE PROMPT 2 — PREP & PHRASAL VERBS (V9.2 SUPER META-PROMPT)\n\n" +
+    return "### IMAGE PROMPT 2 — PREP & PHRASAL VERBS (V9.3 MAX-SCALE SUPER META-PROMPT)\n\n" +
       "LỆNH THỰC THI BẮT BUỘC: Ở lượt này CHỈ XUẤT VĂN BẢN (TUYỆT ĐỐI KHÔNG GỌI CÔNG CỤ VẼ ẢNH!). Dữ liệu " + rawP.length + " cụm đã nạp đủ 100% ở [APP_DATA_BLOCK].\n\n" +
       "VAI TRÒ: Giám đốc Mỹ thuật Manga Nhật Bản (ELT Visual Director).\n" +
       "NHIỆM VỤ: Thiết kế poster 3:2 ngang nét MANGA SHONEN/SHOJO G-PEN 1-BIT (unfilled pure-white interior, CẤM chữ SFX tự bịa như SNIP/COUGH/STOP, chữ gom góc trên-trái + viên thuốc đen ôm sát chữ trắng khổng lồ + hình chữ L chạm 4 mép, lề 0.5%, 2 thanh mảnh 2.2%, Mr. Tiến mắt cười ^ ^). Tự soi lỗi 11 Cổng rồi xuất DUY NHẤT 1 code block FINAL IMAGE PROMPT tiếng Anh bắt đầu bằng: Generate ONE wide 3:2 horizontal landscape image following EVERY SINGLE specification below verbatim (strict 3:2 widescreen ratio, width 1.5x height - NEVER square 1:1).\n\n" +
@@ -4367,7 +4367,7 @@ function compileV91SuperMetaPromptGas_(kind, ctx, inv, story8A) {
   if (kind === "VOCAB") {
     var vocArr = String((inv && inv.vocInv) || (ctx && ctx.lockedVoc) || "").split("\n")
       .map(stripMeta).filter(function(x) { return x && !/^TOTAL VOCAB/i.test(x) && !/^\[/.test(x); });
-    return "### IMAGE PROMPT 3 — VOCABULARY (V9.2 SUPER META-PROMPT)\n\n" +
+    return "### IMAGE PROMPT 3 — VOCABULARY (V9.3 MAX-SCALE SUPER META-PROMPT)\n\n" +
       "LỆNH THỰC THI BẮT BUỘC: Ở lượt này CHỈ XUẤT VĂN BẢN (TUYỆT ĐỐI KHÔNG GỌI CÔNG CỤ VẼ ẢNH!). Dữ liệu " + vocArr.length + " từ vựng đã nạp đủ 100% ở [APP_DATA_BLOCK].\n\n" +
       "VAI TRÒ: Giám đốc Mỹ thuật Manga Xuất bản (ELT Visual Director).\n" +
       "NHIỆM VỤ: Thiết kế poster 3:2 ngang (" + vocArr.length + " ô đều nhau, chữ căn giữa siêu dày 2 dòng trên nền trắng, CẤM đảo nền đen chữ trắng ở bất kỳ ô nào, nét MANGA SHONEN/SEINEN G-PEN 1-BIT unfilled pure-white interior, lề 0.5%, 2 thanh mảnh 2.2%, 1 cameo solo Mr. Tiến mắt cười ^ ^). Tự soi lỗi 11 Cổng rồi xuất DUY NHẤT 1 code block FINAL IMAGE PROMPT tiếng Anh bắt đầu bằng: Generate ONE wide 3:2 horizontal landscape image following EVERY SINGLE specification below verbatim (strict 3:2 widescreen ratio, width 1.5x height - NEVER square 1:1).\n\n" +
@@ -4376,7 +4376,7 @@ function compileV91SuperMetaPromptGas_(kind, ctx, inv, story8A) {
 
   var kwArr = String((inv && inv.vocInv) || (ctx && ctx.lockedVoc) || "").split("\n")
     .map(stripMeta).filter(function(x) { return x && !/^TOTAL VOCAB/i.test(x) && !/^\[/.test(x); });
-  return "━━━━━━━━ PART 10C — 12-PANEL COMIC SUPER META-PROMPT (V9.2) ━━━━━━━━\n\n" +
+  return "━━━━━━━━ PART 10C — 12-PANEL COMIC SUPER META-PROMPT (V9.3 MAX-SCALE) ━━━━━━━━\n\n" +
     "LỆNH THỰC THI BẮT BUỘC: Ở lượt này CHỈ XUẤT VĂN BẢN (TUYỆT ĐỐI KHÔNG GỌI CÔNG CỤ VẼ ẢNH!). Truyện 4 Hồi và đủ " + kwArr.length + " từ khóa đã nạp đủ 100% ở [APP_DATA_BLOCK].\n\n" +
     "VAI TRÒ: Đạo diễn Truyện Tranh Manga Hàng Đầu (Weekly Shonen/Seinen Manga Director).\n" +
     "NHIỆM VỤ: Chuyển thể 1:1 Truyện 4 Hồi thành 12 khung manga 3:2 ngang (lưới 4x3, nét MANGA SHONEN/SEINEN G-PEN 1-BIT unfilled white, bóng thoại 3 góc tam giác, lề 0.5%, Mr. Tiến siêu mũm mĩm mắt cười ^ ^ + 3 kiểu tóc khác hẳn + biển chữ nhật phẳng 0 độ rộng >=35% khung in to rõ BAIGIAIDENROI.COM ở P4/P10/P11 + cao trào P11 phản diện ngã lộn nhào). Tự soi lỗi 11 Cổng rồi xuất DUY NHẤT 1 code block FINAL IMAGE PROMPT tiếng Anh bắt đầu bằng: Generate ONE wide 3:2 horizontal landscape image following EVERY SINGLE specification below verbatim (strict 3:2 widescreen ratio, width 1.5x height - NEVER square 1:1).\n\n" +
@@ -5076,7 +5076,7 @@ function handleRunStage5SinglePart_(payload) {
   var aiRes = null, finalText = "", storySaved = false, tStartAll = Date.now();
   if (partNum === 6) {
     var inv6 = extractPlainInventoryP123_(p1Txt, p2Txt, p3Txt, ctx.lockedWf, ctx.lockedPrep, ctx.lockedVoc);
-    aiRes = { usedModel: "V9.2 Super Meta-Prompt Compiler (0 AI • 0.05s)", usedEndpoint: "local-v91", usedKeyIndex: 0, usedKeyMasked: "LOCAL", latencyMs: Date.now() - tStartAll };
+    aiRes = { usedModel: "V9.3 MAX-SCALE Super Meta-Prompt Compiler (0 AI • 0.05s)", usedEndpoint: "local-v91", usedKeyIndex: 0, usedKeyMasked: "LOCAL", latencyMs: Date.now() - tStartAll };
     finalText = [
       compileV91SuperMetaPromptGas_("WF", ctx, inv6, ""),
       compileV91SuperMetaPromptGas_("PREP", ctx, inv6, ""),
@@ -5417,7 +5417,7 @@ function handleRerunStage5ImagePromptOnly_(payload) {
   if (partNum === 6) {
     var inv6 = extractPlainInventoryP123_(p1Txt, p2Txt, p3Txt, ctx.lockedWf, ctx.lockedPrep, ctx.lockedVoc);
     targetSub = (subTarget === "WF" || subTarget === "PREP" || subTarget === "VOCAB") ? subTarget : "WF";
-    aiRes = { usedModel: "V9.2 Super Meta-Prompt Compiler (0.05s)", usedEndpoint: "local-v91", usedKeyIndex: 0, usedKeyMasked: "LOCAL" };
+    aiRes = { usedModel: "V9.3 MAX-SCALE Super Meta-Prompt Compiler (0.05s)", usedEndpoint: "local-v91", usedKeyIndex: 0, usedKeyMasked: "LOCAL" };
     promptOnly = compileV91SuperMetaPromptGas_(targetSub, ctx, inv6, "");
   } else if (partNum === 7) {
     var core7Pre = curText.replace(/\n*(?:#{1,4}\s*)?(?:IV\.\s*|5\.\s*)?(?:ONE\s+FINAL\s+)?(?:GRAMMAR\s+)?MINDMAP\s+IMAGE[\s\S]*$/i, "").trim();
@@ -5432,7 +5432,7 @@ function handleRerunStage5ImagePromptOnly_(payload) {
     var head8ABPre = curText.replace(/\n*(?:#{1,4}\s*|━+\s*)?(?:PART\s*(?:10C|8\s*[—–-]\s*COMIC)|12-PANEL\s+COMIC|===\s*TÓM TẮT CỐT TRUYỆN)[\s\S]*$/i, "").trim();
     var story8AOnly = head8ABPre.replace(/\n*(?:━+\s*|#{1,3}\s*)?PART\s*8B[\s\S]*$/i, "").trim();
     var inv10 = extractPlainInventoryP123_(p1Txt, p2Txt, p3Txt, ctx.lockedWf, ctx.lockedPrep, ctx.lockedVoc);
-    aiRes = { usedModel: "V9.2 Super Meta-Prompt Compiler (0.05s)", usedEndpoint: "local-v91", usedKeyIndex: 0, usedKeyMasked: "LOCAL" };
+    aiRes = { usedModel: "V9.3 MAX-SCALE Super Meta-Prompt Compiler (0.05s)", usedEndpoint: "local-v91", usedKeyIndex: 0, usedKeyMasked: "LOCAL" };
     promptOnly = compileV91SuperMetaPromptGas_("STORY", ctx, inv10, story8AOnly);
   }
   var updatedText = "";

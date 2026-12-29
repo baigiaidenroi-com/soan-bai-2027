@@ -1,4 +1,4 @@
-# NHẬT KÝ TIẾN ĐỘ — ELT STUDIO 2027 (V10.10.1)
+# NHẬT KÝ TIẾN ĐỘ — ELT STUDIO 2027 (V10.10.2)
 
 - [x] **V3.0.0-FINAL — LÕI OCR 3 TẦNG, BÀN SO SÁNH & MOBILE:** Lõi OCR 3 tầng, IndexedDB, Auto-Updater, 1-Click GitHub Deployer.
 - [x] **V7.x → V10.5.0 — ZERO-NLM, 4-GRADE MULTITASK, SOLVER & CLOUD SYNC:** Chạy trực tiếp 18+ Key Gemini/Groq, TSV Trả Bài đẩy Google Sheets, Giải Đề 3 dạng, xuất `.DOCX` OOXML A4 + 6 ảnh manga, đồng bộ PC ↔ Mobile.
@@ -28,3 +28,4 @@
 
 - [x] **V10.10.0 — MASTER V9.1 SUPER META-PROMPT + 1-BIT AUTO-TRIM 0.5% + 1-CLICK DEPLOY (28/12/2026):** Chuyển Part 6 (WF/PREP/VOCAB) và Part 10C (Story 12-Panel) sang lắp ráp cơ học 0.05s (0 tốn API) bằng `v91_meta_prompt_engine.js` đồng bộ FE và BE; thêm chọn nhanh Cameo Thầy Tiến, nút Đóng Gói V9.1 và nút Hậu Kiểm ngay trên 4 hộp Prompt; cấy bộ lọc 1-Bit Photocopy & Tự cắt viền 0.5% (`v91_image_processor.js`) vào khay 6 ảnh Bước 6; đồng bộ `gas/Mã.js` chống trùng `Code.gs` khi chạy `2_CAP_NHAT_1_CLICK.bat`.
 - [x] **V10.10.1 — MASTER PERFECTION V9.2 ENGINE (29/12/2026):** Vá triệt để 9 lỗi soi sâu từ 4 ảnh thực tế Unit 7 Lớp 9 (`L0-93`->`L0-96`): đồng bộ thứ tự thời gian từ khóa Truyện 10A, giữ nguyên 3 Theme Vocab, ô rộng 2 cột chống lệch lưới số lẻ, phóng to 95% chữ Word Form ô 1-2 từ, diệt nền phong cảnh xám 30/70, khóa mắt cười đóng kín `^ ^` ở cả P4/P10/P11, chặn Cameo rơi vào từ tiêu cực và vá hết nháy trắng Bước 4.
+- [x] **V10.10.2 — MASTER MAX-SCALE V9.3 ENGINE (29/12/2026):** Khóa tiêu chuẩn CHỮ + HÌNH TO NHẤT HẾT CỠ (`L0-97`->`L0-100`): Word Form hình học kép chữ L diệt khoảng trắng chết, Prep phóng viên thuốc 42% + cận cảnh macro, Vocab chữ tràn 95% ngang + hình tràn 3 mép, Story bóng thoại lớn 2-4 từ (KW 1.7x) + khóa dương tính mắt `^ ^` + biển ngang ngực P4/P10/P11, thêm nút so sánh Gốc/1-Bit trên khay ảnh.

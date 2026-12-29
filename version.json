@@ -1,13 +1,13 @@
 {
-  "version": "10.10.0",
+  "version": "10.10.1",
   "autoReloadWhenIdle": false,
-  "note": "V10.10.0 MASTER V9.1 SUPER META-PROMPT + 1-BIT AUTO-TRIM 0.5% + 1-CLICK GAS SYNC: (1) Nâng cấp Part 6 (WF/PREP/VOCAB) và Part 10C (Story 12-Panel) sang bộ lắp ráp cơ học V9.1 Super Meta-Prompt (0.05s, 0 tốn API, Auto-Grid cân mọi tải thật 40 Vocab / 20 WF x 4-5 phái sinh / 20 Prep / 12 khung Story, khóa mắt cười ^ ^ Thầy Tiến & biển ngang 35% BAIGIAIDENROI.COM), (2) Tích hợp chọn nhanh vị trí Cameo Thầy Tiến, nút Đóng Gói V9.1 tức thì và nút Copy Lệnh Hậu Kiểm ngay trên 4 hộp Prompt, (3) Cấy Bộ lọc 1-Bit Photocopy (White-Point Clipping tẩy sạch mảng xám) & Tự cắt sát viền 0.5% ngay vào khay 6 ảnh trước khi lưu IndexedDB/Drive và xuất Word (.docx HS+GV), (4) Đồng bộ 1:1 Backend gas/Mã.js lên Google Apps Script qua nút 2_CAP_NHAT_1_CLICK.bat giữ nguyên link /exec.",
+  "note": "V10.10.1 MASTER PERFECTION (V9.2 ENGINE): (1) STORY 10C tự xếp 100% từ khóa theo đúng thứ tự thời gian trong Truyện 10A (diệt lỗi xếp A-Z làm lạc cảnh), khóa đồng bộ thời đại truyện, bắt buộc SFX đậm 12/12 khung, 82% trời trắng tinh và khóa mắt cười đóng kín ^ ^ ở cả 3 khung P4/P10/P11; (2) VOCAB giữ đúng 100% 3 nhóm Theme từ Part 3 (không tràn từ sang sai Theme), tự dùng ô rộng 2 cột khi nhóm lẻ để thẳng tắp đường kẻ dọc, cấm biển chữ thừa; (3) WORD FORM co giãn cỡ chữ thông minh (ô 1-2 từ phóng to 95% cỡ từ gốc diệt khoảng trắng chết), tự chọn Cameo Thầy Tiến ở từ nghĩa tích cực (cấm HESITATE/DESTROY); (4) PREP dùng ô rộng 2 cột cho tầng lẻ (9 Prep), phóng to chữ + viên thuốc góc trên-trái 35% cao, cấm nền phong cảnh xám; (5) Diệt lỗi nháy trắng nạp lại Bước 4 (Stale-While-Revalidate) và tăng lực tẩy xám 1-Bit (whiteClip=185).",
   "changelog": [
-    "Tích hợp lõi v91_meta_prompt_engine.js vào Part 6 và Part 10C (0 lượt AI, 0.05 giây, 0 lỗi mất luật V9.1, đồng bộ cả Browser-Direct và GAS Backend).",
-    "Nâng cấp 4 hộp Prompt Ảnh thêm ô chọn nhanh vị trí Cameo Thầy Tiến, nút Đóng Gói V9.1 tức thì và nút Copy Lệnh Hậu Kiểm Ảnh.",
-    "Cấy bộ lọc 1-Bit Photocopy và Tự cắt sát viền 0.5% (v91_image_processor.js) ngay vào khay kéo-thả 6 ảnh Bước 6 kèm nút tải nhanh PNG 1-Bit.",
-    "Đồng bộ sạch 1:1 tệp gas/Mã.js (không trùng Code.gs) và bổ sung no-store cho /v91/:path* trong vercel.json."
+    "L0-93 (STORY): Bổ sung extractKeywordsInStoryOrder xếp từ khóa theo đúng mạch thời gian Truyện 10A, khóa thời đại truyện, bắt buộc SFX 12/12 khung, và lặp khóa mắt cười đóng kín ^ ^ ở riêng từng khung P4/P10/P11.",
+    "L0-94 (VOCAB & PREP): Bổ sung s5ExtractThemedVocabGroupsV1011 giữ đúng 3 nhóm Theme của Part 3; bổ sung describeAlignedZoneGrid dùng ô rộng 2 cột (colspan=2) khi số mục lẻ (39 Vocab / 9 Prep) để đường kẻ dọc thẳng tắp 100%.",
+    "L0-95 (1-BIT & WORD FORM): Xóa từ khóa kích xám (Kent paper, screentone, scenic background), khóa 30/70 đen đặc / giấy trắng tinh, co giãn chữ 95% cho ô Word Form 1-2 phái sinh, chặn Cameo Thầy Tiến rơi vào từ tiêu cực (HESITATE/DESTROY), tăng lực lọc trình duyệt whiteClip=185.",
+    "L0-96 (APP UX): Vá lỗi Bước 4 hiện data chưa đầy 1 giây rồi xóa trắng nạp lại (loadJobIntoCuration Stale-While-Revalidate)."
   ],
-  "buildId": "20261228_211000",
-  "updatedAtVN": "28/12/2026 21:10:00"
+  "buildId": "20261229_100500",
+  "updatedAtVN": "29/12/2026 10:05:00"
 }

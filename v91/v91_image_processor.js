@@ -19,8 +19,8 @@
       label: 'Chuẩn In Photo Mịn 1-Bit (Khuyên dùng)',
       enableFilter: true,
       strictBinary: false,
-      whiteClip: 198,
-      blackClip: 82,
+      whiteClip: 185,
+      blackClip: 92,
       autoTrim: true,
       borderRatio: 0.005,
       minBorderPx: 6
@@ -431,7 +431,7 @@
   }
 
   global.ELT_V91_IMAGE_PROCESSOR = {
-    version: '4.0.0',
+    version: '4.1.0',
     PRESETS: PRESETS,
     processPosterImage: processPosterImage,
     detectInkBounds: detectInkBounds,

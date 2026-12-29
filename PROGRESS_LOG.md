@@ -1,4 +1,4 @@
-# NHẬT KÝ TIẾN ĐỘ — ELT STUDIO 2027 (V10.10.0)
+# NHẬT KÝ TIẾN ĐỘ — ELT STUDIO 2027 (V10.10.1)
 
 - [x] **V3.0.0-FINAL — LÕI OCR 3 TẦNG, BÀN SO SÁNH & MOBILE:** Lõi OCR 3 tầng, IndexedDB, Auto-Updater, 1-Click GitHub Deployer.
 - [x] **V7.x → V10.5.0 — ZERO-NLM, 4-GRADE MULTITASK, SOLVER & CLOUD SYNC:** Chạy trực tiếp 18+ Key Gemini/Groq, TSV Trả Bài đẩy Google Sheets, Giải Đề 3 dạng, xuất `.DOCX` OOXML A4 + 6 ảnh manga, đồng bộ PC ↔ Mobile.
@@ -27,3 +27,4 @@
 - [x] **V10.9.12 — MASTER STORY-COMIC 1:1 COHESION (27/12/2026):** Vá trọn `L0-87`→`L0-89`: diệt triệt để cache cũ `sess.imgPromptMeta` khi bấm `🤖 Chạy Lại AI (Truyện + Prompt Ảnh)` trên Tab P10 (và P6/P7/P8), gỡ sạch tình tiết Unit 6 cứng trong ma trận 12 khung để Comic chuyển thể 1:1 chính xác nhân vật/bối cảnh/tình tiết & thứ tự 36 từ khóa của CHÍNH Truyện 10A (giữ nguyên 100% style 1-bit `2.2pt` B&W), và khóa luật ngữ pháp Việt–Anh + 1 bối cảnh 12 nhịp cảnh logic cho Truyện 10A đồng bộ FE↔BE & Kho Luật.
 
 - [x] **V10.10.0 — MASTER V9.1 SUPER META-PROMPT + 1-BIT AUTO-TRIM 0.5% + 1-CLICK DEPLOY (28/12/2026):** Chuyển Part 6 (WF/PREP/VOCAB) và Part 10C (Story 12-Panel) sang lắp ráp cơ học 0.05s (0 tốn API) bằng `v91_meta_prompt_engine.js` đồng bộ FE và BE; thêm chọn nhanh Cameo Thầy Tiến, nút Đóng Gói V9.1 và nút Hậu Kiểm ngay trên 4 hộp Prompt; cấy bộ lọc 1-Bit Photocopy & Tự cắt viền 0.5% (`v91_image_processor.js`) vào khay 6 ảnh Bước 6; đồng bộ `gas/Mã.js` chống trùng `Code.gs` khi chạy `2_CAP_NHAT_1_CLICK.bat`.
+- [x] **V10.10.1 — MASTER PERFECTION V9.2 ENGINE (29/12/2026):** Vá triệt để 9 lỗi soi sâu từ 4 ảnh thực tế Unit 7 Lớp 9 (`L0-93`->`L0-96`): đồng bộ thứ tự thời gian từ khóa Truyện 10A, giữ nguyên 3 Theme Vocab, ô rộng 2 cột chống lệch lưới số lẻ, phóng to 95% chữ Word Form ô 1-2 từ, diệt nền phong cảnh xám 30/70, khóa mắt cười đóng kín `^ ^` ở cả P4/P10/P11, chặn Cameo rơi vào từ tiêu cực và vá hết nháy trắng Bước 4.

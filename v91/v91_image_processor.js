@@ -29,8 +29,8 @@
       label: 'Tẩy Xám Mạnh Cho Story 12 Khung (Nền Trắng Tinh)',
       enableFilter: true,
       strictBinary: false,
-      whiteClip: 156,
-      blackClip: 102,
+      whiteClip: 152,
+      blackClip: 104,
       autoTrim: true,
       borderRatio: 0.005,
       minBorderPx: 6
@@ -441,7 +441,7 @@
   }
 
   global.ELT_V91_IMAGE_PROCESSOR = {
-    version: '4.3.0',
+    version: '4.4.0',
     PRESETS: PRESETS,
     processPosterImage: processPosterImage,
     detectInkBounds: detectInkBounds,

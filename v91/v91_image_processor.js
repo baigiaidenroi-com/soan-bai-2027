@@ -19,8 +19,18 @@
       label: 'Chuẩn In Photo Mịn 1-Bit (Khuyên dùng)',
       enableFilter: true,
       strictBinary: false,
-      whiteClip: 180,
-      blackClip: 96,
+      whiteClip: 170,
+      blackClip: 98,
+      autoTrim: true,
+      borderRatio: 0.005,
+      minBorderPx: 6
+    },
+    story_pure_white: {
+      label: 'Tẩy Xám Mạnh Cho Story 12 Khung (Nền Trắng Tinh)',
+      enableFilter: true,
+      strictBinary: false,
+      whiteClip: 156,
+      blackClip: 102,
       autoTrim: true,
       borderRatio: 0.005,
       minBorderPx: 6
@@ -431,7 +441,7 @@
   }
 
   global.ELT_V91_IMAGE_PROCESSOR = {
-    version: '4.2.0',
+    version: '4.3.0',
     PRESETS: PRESETS,
     processPosterImage: processPosterImage,
     detectInkBounds: detectInkBounds,

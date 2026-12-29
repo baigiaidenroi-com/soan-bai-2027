@@ -1,5 +1,5 @@
 // =========================================================================================
-// ELT STUDIO 2027 V10.10.4 MASTER V9.1 SUPER META-PROMPT + 1-BIT AUTO-TRIM (ZERO STALE PROMPT META • PLOT-AGNOSTIC 12-CAMERA STORY-FAITHFUL COMIC • STRICT VN-EN STORY GRAMMAR & 12-BEAT LOGIC • 1-BIT 2.2PT STYLE PRESERVED) — Code.gs
+// ELT STUDIO 2027 V10.10.5 MASTER V9.1 SUPER META-PROMPT + 1-BIT AUTO-TRIM (ZERO STALE PROMPT META • PLOT-AGNOSTIC 12-CAMERA STORY-FAITHFUL COMIC • STRICT VN-EN STORY GRAMMAR & 12-BEAT LOGIC • 1-BIT 2.2PT STYLE PRESERVED) — Code.gs
 // - GĐ1: 3-Tier Storage (Cache / Properties<1KB / Drive+Sheets) + Auto-Discovery AI Key Hub
 // - GĐ2: Nạp 7 Nguồn + Hybrid OCR 3 Tầng + Checkpoint từng mẻ + Auto-Load Cumulative Memory
 // - GĐ3: Bóc 3 Danh Sách Trực Tiếp bằng Dàn API Keys (100% Zero-NLM, đã xóa sạch Lease-Lock)
@@ -8,7 +8,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "10.10.4",
+  VERSION: "10.10.5",
   DEFAULT_ROOT_FOLDER_ID: "1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
@@ -34,8 +34,8 @@ var ELT_V2 = {
 // V10.7.0 UNIFIED SERVER RULEBOOK (1:1 PARITY WITH FRONTEND ELT_RULE_ENGINE / ELT_MASTER_RULES_V99)
 // =========================================================================================
 var ELT_SERVER_RULEBOOK_ = {
-  version: "10.10.4",
-  visualStoryLock: "PERMANENT V9.5 ANTI-AMNESIA LOCK (1:1 FE<->BE PARITY): (1) Special terms MUST include concise plain-VN [explanation]; (2) Story 4 Acts (10A): 1 unified logical world/timeline with STRICT VN-EN grammar + 3 Confusing Words pairs per Act using `Nhớ vầy cho dễ nè:`; (3) Comic 12 Panels (10C): Chronologically synced 1:1 to Story 10A, SINGLE UNDIVIDED SEAMLESS SCENE per panel (STRICTLY ZERO horizontal split lines or bottom inset strips!), EVERY ALL-CAPS KEYWORD inside speech bubbles VISIBLY 1.5X-1.6X TALLER & 3X THICKER ULTRA-BOLD than tiny thin connecting words, Story-Era Adapter (NO modern scuba wetsuits on ancient heroes!), 12 DISTINCT compact SFX, 72-80% tall characters, chest-level 38% B-A-I-G-I-A-I-D-E-N-R-O-I.C-O-M plates + P11 Wuxia bun & villain tumbling; (4) Mr. Tien Pure Ink-Geometry Shut Arches (^ ^ with pure white below inside round lenses, positive cameo only); (5) Prep Dual-Badge Trap System (■ Solid-Black Rectangular Frame for Main Prep shown in artwork + ◯ Hollow White Oval/Circle Pill for Trap Prep reminder + middle-bar legend); (6) Word Form Hybrid Dual-Geometry (TYPE-A 26% pill + 100% derivs + L-shape art; TYPE-B 22% pill + full column + 2mm buffer; ZERO stray icon text); (7) Vocab true 3-Theme grouping + 94-98% width text + double-wide 1-line cell for odd counts; (8) Strict Binary 30/70 1-Bit B&W + Exact spelling B-A-I-G-I-A-I-D-E-N-R-O-I.C-O-M (capital I before .COM!).",
+  version: "10.10.5",
+  visualStoryLock: "PERMANENT V9.6 IMMUTABLE RULE-LOCK (1:1 FE<->BE PARITY + RUNTIME 8-GATE AUDITOR): (1) Special terms MUST include concise plain-VN [explanation]; (2) Story 4 Acts (10A): 1 unified logical world/timeline with STRICT VN-EN grammar + 3 Confusing Words pairs/Act using `Nhớ vầy cho dễ nè:`; (3) Comic 12 Panels (10C): Chronologically synced 1:1 to Story 10A, ISOLATED FOREGROUND 30/70 B&W ON 75-80% PURE BLANK WHITE PAPER (ZERO gray washes, ZERO gray water/clouds/mountains!), low unshaded cues <20% with ZERO horizontal split line or cutaway box, side-tucked 6-8% MICRO-SFX (never squeezing top bubbles!), WIDE bubbles with EVERY ALL-CAPS KEYWORD VISIBLY 1.8X-2.0X TALLER & 4X THICKER ULTRA-BOLD than tiny hairline connectors, 1 KW/bubble & ZERO duplicate KWs across 12 panels, Story-Era Adapter, chest-level 38% B-A-I-G-I-A-I-D-E-N-R-O-I.C-O-M plates + P11 Wuxia bun & villain tumbling; (4) Mr. Tien Pure Ink-Geometry Shut Arches (^ ^ with pure white below inside round lenses, positive cameo only); (5) Prep Dual-Badge Trap System (FROZEN 10/10: ■ Solid-Black Box Main Prep + ◯ Hollow White Circle Trap Prep + middle-bar legend); (6) Word Form RAZOR-SLIM 11-13% Snug Root Pill (1.5px fit, ZERO bloated black box!) + COLOSSAL Tightly-Packed Derivatives (1.8x-2.0x on 1-2 derivs + L-shape art; 1.4x-1.6x on 3 derivs; 1.15x-1.3x on 4-5 derivs; 2mm buffer; ZERO stray icon text); (7) Vocab FROZEN 10/10 (true 3-Theme grouping + 94-98% width text + double-wide 1-line cell for odd counts); (8) Strict Binary 30/70 1-Bit B&W + Exact spelling B-A-I-G-I-A-I-D-E-N-R-O-I.C-O-M (capital I before .COM!).",
   spec: {
     wfTotal: 25, wfMust: 15, wfBonus: 10,
     vocTotal: 50, vocThemeCaps: [17, 17, 16], vocThemeMust: [12, 12, 11], vocMinW: 2, vocMaxW: 3,
@@ -2423,7 +2423,7 @@ function handleSaveOcrBatchCheckpoint_(payload) {
   if (!incomingRunId) incomingRunId = "RUN_" + Date.now();
 
   var batchJsonObj = {
-    version: "10.10.4",
+    version: "10.10.5",
     jobKey: unitKey,
     runId: incomingRunId,
     batchIndex: batchIndex,
@@ -2454,7 +2454,7 @@ function handleSaveOcrBatchCheckpoint_(payload) {
     var manifest = null;
     if (rawMan) { try { manifest = JSON.parse(rawMan); } catch (eM) {} }
     if (!manifest || (manifest.runId && incomingRunId && String(manifest.runId) !== incomingRunId)) {
-      manifest = { version: "10.10.4", jobKey: unitKey, runId: incomingRunId, gradeCode: gCode, unitName: safeUnit, totalBatches: totalBatches, batches: {} };
+      manifest = { version: "10.10.5", jobKey: unitKey, runId: incomingRunId, gradeCode: gCode, unitName: safeUnit, totalBatches: totalBatches, batches: {} };
     }
     manifest.runId = incomingRunId;
     manifest.totalBatches = totalBatches;
@@ -4326,7 +4326,7 @@ function generateLiteralPart8BFrom8A_(part8AText) {
   }).join("\n");
 }
 // =========================================================================================
-// V10.10.4 EMBEDDED FULL V9.5 SUPER META-PROMPT ENGINE (100% 1:1 PARITY WITH FRONTEND!)
+// V10.10.5 EMBEDDED FULL V9.6 IMMUTABLE RULE-LOCKED ENGINE (100% 1:1 PARITY WITH FRONTEND!)
 // Auto-synced verbatim from v91/v91_meta_prompt_engine.js — ZERO drift between FE and BE!
 // =========================================================================================
 var ELT_V95_ENGINE_GAS_ = (function () {
@@ -4334,9 +4334,9 @@ var ELT_V95_ENGINE_GAS_ = (function () {
   (function (window) {
 /**
  * ============================================================================
- * ELT STUDIO 2027 - V9.5 MASTER ZERO-SPLIT STORY + 1.5X BOLD KW + FE/BE 1:1 PARITY
+ * ELT STUDIO 2027 - V9.6 IMMUTABLE RULE-LOCKED MASTER (FROZEN VOCAB/PREP + MAX WF + PURE B&W 2X-KW STORY)
  * Zero-dependency, 100% deterministic assembly (0 AI calls, ~0.05s execution).
- * V9.5 Breakthrough Upgrades:
+ * V9.6 Breakthrough Upgrades:
  *  1. PREP DUAL-BADGE TRAP SYSTEM: For phrases with an exam confusion trap:
  *     - MAIN target prep = SOLID JET-BLACK RECTANGULAR FRAME (■) with GIANT WHITE text
  *       (100% illustrated by the manga artwork!)
@@ -4755,8 +4755,8 @@ var ELT_V95_ENGINE_GAS_ = (function () {
   }
 
   function computeWordFormGrid(n) {
-    if (n >= 17) return { formula: describeAlignedZoneGrid(n, 4, '').spec, cols: 5, rows: 4, warning: n !== 20 ? ('Hiện có ' + n + ' gốc (V9.5 tự căn lưới 5x4 không lệch cột).') : null };
-    if (n >= 13) return { formula: describeAlignedZoneGrid(n, 4, '').spec, cols: 4, rows: 4, warning: n !== 16 ? ('Hiện có ' + n + ' gốc (V9.5 tự căn lưới 4x4).') : null };
+    if (n >= 17) return { formula: describeAlignedZoneGrid(n, 4, '').spec, cols: 5, rows: 4, warning: n !== 20 ? ('Hiện có ' + n + ' gốc (V9.6 tự căn lưới 5x4 không lệch cột).') : null };
+    if (n >= 13) return { formula: describeAlignedZoneGrid(n, 4, '').spec, cols: 4, rows: 4, warning: n !== 16 ? ('Hiện có ' + n + ' gốc (V9.6 tự căn lưới 4x4).') : null };
     return { formula: describeAlignedZoneGrid(n, 3, '').spec, cols: 4, rows: 3, warning: null };
   }
 
@@ -4771,13 +4771,13 @@ var ELT_V95_ENGINE_GAS_ = (function () {
       topCols: topSpec.cols,
       botCols: botSpec.cols,
       warning: (topSpec.hasSpan || botSpec.hasSpan)
-        ? ('Số cụm lẻ (' + prepCount + ' Prep / ' + pvCount + ' PV) -> V9.5 tự mở rộng 1 ô thành rộng 2 cột để đường kẻ dọc thẳng tắp 100%.')
+        ? ('Số cụm lẻ (' + prepCount + ' Prep / ' + pvCount + ' PV) -> V9.6 tự mở rộng 1 ô thành rộng 2 cột để đường kẻ dọc thẳng tắp 100%.')
         : null
     };
   }
 
   // ==========================================================================
-  // BUILDER 1: VOCABULARY (V9.5 MAX-SCALE + ANTI-TYPO BRAND + 1-LINE DOUBLE-WIDE)
+  // BUILDER 1: VOCABULARY (V9.6 MAX-SCALE + ANTI-TYPO BRAND + 1-LINE DOUBLE-WIDE)
   // ==========================================================================
   function buildVocabMetaPrompt(cfg) {
     cfg = cfg || {};
@@ -4809,7 +4809,7 @@ var ELT_V95_ENGINE_GAS_ = (function () {
       'LỆNH THỰC THI BẮT BUỘC: Ở lượt này CHỈ XUẤT VĂN BẢN (TUYỆT ĐỐI KHÔNG GỌI CÔNG CỤ VẼ ẢNH!). Dữ liệu ' + items.length + ' từ vựng (đã chia chuẩn 3 Theme) đã nạp đủ 100% ở [APP_DATA_BLOCK] - thực thi ngay, KHÔNG hỏi thêm dữ liệu!',
       '',
       'VAI TRÒ: Giám đốc Mỹ thuật Manga Xuất bản và Chuyên gia Thiết kế Học liệu Tiếng Anh (ELT Visual Director).',
-      'NHIỆM VỤ: Từ [APP_DATA_BLOCK], thiết kế poster ' + items.length + ' từ vựng trên lưới ' + grid.totalColsDesc + ' chuẩn 3:2 ngang theo TIÊU CHUẨN V9.5 MAX-SCALE: (1) CHỮ TỪ KHÓA PHÓNG CỰC ĐẠI TRÀN 94-98% BỀ NGANG Ô & 32-36% CHIỀU CAO Ô (riêng ô rộng 2 cột như ô cuối của nhóm lẻ đặt tên trên 1 DÒNG KHỔNG LỒ tràn 88% chiều ngang để không bị trống 2 bên!), (2) HÌNH MACRO CỰC ĐẠI CHIẾM 66-68% DƯỚI CHẠM SÁT 3 MÉP TRÁI-PHẢI-ĐÁY, (3) NHỊ PHÂN 2 MÀU 1-BIT 30% ĐEN ĐẶC / 70% TRẮNG TINH — DIỆT 100% NỀN XÁM, (4) KHÓA CHÍNH TẢ TUYỆT ĐỐI THƯƠNG HIỆU \'B-A-I-G-I-A-I-D-E-N-R-O-I.C-O-M\' (chữ cuối trước .COM là chữ I hoa, CẤM viết nhầm thành ROL.COM!), và Mr. Tiến nét cười cong đóng kín \'^ ^\' ở \'' + mrTienCell + '\'. Tự soi lỗi 11 Cổng tới khi 11/11 PASS rồi xuất DUY NHẤT 1 code block FINAL IMAGE PROMPT tiếng Anh (650-830 từ) COPY NGUYÊN VĂN 100% [VERBATIM LOCKED SHELL].',
+      'NHIỆM VỤ: Từ [APP_DATA_BLOCK], thiết kế poster ' + items.length + ' từ vựng trên lưới ' + grid.totalColsDesc + ' chuẩn 3:2 ngang theo TIÊU CHUẨN V9.6 MAX-SCALE: (1) CHỮ TỪ KHÓA PHÓNG CỰC ĐẠI TRÀN 94-98% BỀ NGANG Ô & 32-36% CHIỀU CAO Ô (riêng ô rộng 2 cột như ô cuối của nhóm lẻ đặt tên trên 1 DÒNG KHỔNG LỒ tràn 88% chiều ngang để không bị trống 2 bên!), (2) HÌNH MACRO CỰC ĐẠI CHIẾM 66-68% DƯỚI CHẠM SÁT 3 MÉP TRÁI-PHẢI-ĐÁY, (3) NHỊ PHÂN 2 MÀU 1-BIT 30% ĐEN ĐẶC / 70% TRẮNG TINH — DIỆT 100% NỀN XÁM, (4) KHÓA CHÍNH TẢ TUYỆT ĐỐI THƯƠNG HIỆU \'B-A-I-G-I-A-I-D-E-N-R-O-I.C-O-M\' (chữ cuối trước .COM là chữ I hoa, CẤM viết nhầm thành ROL.COM!), và Mr. Tiến nét cười cong đóng kín \'^ ^\' ở \'' + mrTienCell + '\'. Tự soi lỗi 11 Cổng tới khi 11/11 PASS rồi xuất DUY NHẤT 1 code block FINAL IMAGE PROMPT tiếng Anh (650-830 từ) COPY NGUYÊN VĂN 100% [VERBATIM LOCKED SHELL].',
       '',
       '=== [VERBATIM LOCKED SHELL - COPY NGUYÊN VĂN 100% KỂ CẢ DÒNG ĐẦU TIÊN] ===',
       'Generate ONE wide 3:2 horizontal landscape image following EVERY SINGLE specification below verbatim (strict 3:2 widescreen ratio, width 1.5x height - NEVER square 1:1).',
@@ -4870,12 +4870,13 @@ var ELT_V95_ENGINE_GAS_ = (function () {
       count: items.length,
       mrTienCell: mrTienCell,
       warning: grid.warning,
+      audit: auditCompiledPrompt('VOCAB', prompt),
       prompt: prompt
     };
   }
 
   // ==========================================================================
-  // BUILDER 2: WORD FORM (V9.5 MAX-SCALE PASS 2 — 26% ROOT PILLS + ANTI-TYPO BRAND)
+  // BUILDER 2: WORD FORM (V9.6 MAX-SCALE PASS 2 — 26% ROOT PILLS + ANTI-TYPO BRAND)
   // ==========================================================================
   function buildWordFormMetaPrompt(cfg) {
     cfg = cfg || {};
@@ -4892,22 +4893,27 @@ var ELT_V95_ENGINE_GAS_ = (function () {
     for (var i = 0; i < families.length; i++) {
       var dLen = families[i].derivatives.length;
       totalDerivs += dLen;
-      var geoTag = dLen <= 2
-        ? ' [TYPE-A COMPACT: 26%-HEIGHT GIANT ROOT PILL + 100%-SCALE HUGE DERIVATIVE(S) + L-SHAPED ART FILLING RIGHT & LOWER-LEFT!]'
-        : ' [TYPE-B DENSE: 22%-HEIGHT ROOT PILL + FULL-HEIGHT 86%-SCALE TEXT STACK + FULL-BLEED RIGHT MACRO ART!]';
-      if (dLen <= 2) compactCount++;
+      var geoTag;
+      if (dLen <= 2) {
+        compactCount++;
+        geoTag = ' [TYPE-A 1-2 DERIVS: SLIM 12% ROOT PILL + COLOSSAL 1.8X-2.0X TALLER SUPER-FAT DERIVATIVES + L-SHAPED ART FILLING RIGHT & LOWER-LEFT!]';
+      } else if (dLen === 3) {
+        geoTag = ' [TYPE-B3 3 DERIVS: SLIM 12% ROOT PILL + HUGE 1.4X-1.6X TALLER SUPER-FAT DERIVATIVES TIGHTLY FILLING 85% LEFT HEIGHT!]';
+      } else {
+        geoTag = ' [TYPE-B5 4-5 DERIVS: SLIM 12% ROOT PILL + BIG 1.15X-1.3X TALLER SUPER-FAT DERIVATIVES TIGHTLY STACKED WITH 1MM GAPS!]';
+      }
       lines.push('  ' + (i + 1) + '. ' + families[i].root + ' -> ' + families[i].derivatives.join(', ') + geoTag + (families[i].root === mrTienCell ? ' (ONLY human cameo: Mr. Tien)' : ''));
     }
 
     var warnParts = [];
     if (grid.warning) warnParts.push(grid.warning);
-    if (totalAvailable > 20) warnParts.push('Bước 4 có ' + totalAvailable + ' gốc -> đang chọn 20 gốc đầu tiên để chữ & hình to tối đa trên lưới 5x4.');
+    if (totalAvailable > 20) warnParts.push('Bước 4 có ' + totalAvailable + ' gốc -> đang chọn 20 gốc đầu tiên để chữ phát sinh to tối đa trên lưới 5x4.');
 
     var prompt = [
-      'LỆNH THỰC THI BẮT BUỘC: Ở lượt này CHỈ XUẤT VĂN BẢN (TUYỆT ĐỐI KHÔNG GỌI CÔNG CỤ VẼ ẢNH!). Dữ liệu ' + families.length + ' gốc Word Form (' + totalDerivs + ' từ phát sinh, gồm ' + compactCount + ' ô TYPE-A giãn chữ L) đã nạp đủ 100% ở [APP_DATA_BLOCK] - thực thi ngay, KHÔNG hỏi thêm dữ liệu!',
+      'LỆNH THỰC THI BẮT BUỘC: Ở lượt này CHỈ XUẤT VĂN BẢN (TUYỆT ĐỐI KHÔNG GỌI CÔNG CỤ VẼ ẢNH!). Dữ liệu ' + families.length + ' gốc Word Form (' + totalDerivs + ' từ phát sinh, gồm ' + compactCount + ' ô TYPE-A) đã nạp đủ 100% ở [APP_DATA_BLOCK] - thực thi ngay, KHÔNG hỏi thêm dữ liệu!',
       '',
       'VAI TRÒ: Giám đốc Mỹ thuật Manga Xuất bản và Chuyên gia Thiết kế Tài liệu Luyện Thi Word Form (ELT Visual Director).',
-      'NHIỆM VỤ: Từ [APP_DATA_BLOCK], thiết kế poster chuẩn 3:2 ngang (' + grid.formula + ') theo TIÊU CHUẨN V9.5 MAX-SCALE PASS 2: (1) ĐẨY CỠ CHỮ VIÊN THUỐC GỐC LÊN 26% CHIỀU CAO Ô Ở ' + compactCount + ' Ô TYPE-A (1-2 từ) & 22% Ở Ô TYPE-B (3-5 từ), TỪ PHÁT SINH SIÊU DÀY KHỔNG LỒ (TYPE-A bằng 100-108% cỡ gốc + mở rộng hình chữ L lấp kín đáy trái & phải; TYPE-B cao 86% kín tới 96% đáy trái + khe đệm 2mm), (2) NHỊ PHÂN 2 MÀU 1-BIT 30% ĐEN ĐẶC / 70% TRẮNG TINH — DIỆT 100% TRANH CHÌ XÁM NHẠT, (3) CẤM CHỮ PHỤ TRONG BIỂU TƯỢNG (MONEY/DONATE/LEFT?/RIGHT?/APPROVED), (4) KHÓA CHÍNH TẢ TUYỆT ĐỐI \'B-A-I-G-I-A-I-D-E-N-R-O-I.C-O-M\' (chữ I hoa trước .COM, CẤM thành ROL.COM!) và thanh tiêu đề 2.5% to rõ dễ đọc, cùng Mr. Tiến nét cong cười đóng kín \'^ ^\' ở ô \'' + mrTienCell + '\'. Tự soi lỗi 11 Cổng tới khi 11/11 PASS rồi xuất DUY NHẤT 1 code block FINAL IMAGE PROMPT tiếng Anh (620-800 từ) COPY NGUYÊN VĂN 100% [VERBATIM LOCKED SHELL].',
+      'NHIỆM VỤ: Từ [APP_DATA_BLOCK], thiết kế poster chuẩn 3:2 ngang (' + grid.formula + ') theo TIÊU CHUẨN V9.6 MAX-DERIVATIVE: (1) THU MỎNG VIÊN THUỐC ĐEN CHỨA TỪ GỐC XUỐNG CHỈ CÒN 11–13% CHIỀU CAO Ô & ÔM SÁT KHÍT CHỮ TRẮNG 1.5PX (CẤM TUYỆT ĐỐI vẽ khối hộp đen to béo tốn chỗ như bảng hiệu — giải phóng trọn 85% chiều cao bên dưới cho từ phát sinh!), (2) PHÓNG TỪ PHÁT SINH TO NHẤT HẾT CỠ BẰNG FONT IMPACT/ANTON CONDENSED SIÊU DÀY & XẾP KHÍT 1MM (KHÔNG chừa khoảng trắng thừa giữa các dòng!): ô 1-2 từ phóng TO GẤP 1.8X–2.0X cỡ từ gốc + hình chữ L lấp đáy trái & phải; ô 3 từ phóng TO GẤP 1.4X–1.6X cỡ từ gốc lấp kín 85% chiều cao; ô 4-5 từ phóng TO GẤP 1.15X–1.3X cỡ từ gốc xếp khít tận đáy 97% + khe đệm 2mm bảo vệ chữ dài, (3) NHỊ PHÂN 2 MÀU 1-BIT 30% ĐEN ĐẶC / 70% TRẮNG TINH, (4) KHÓA CHÍNH TẢ \'B-A-I-G-I-A-I-D-E-N-R-O-I.C-O-M\' (chữ I hoa trước .COM!), cấm chữ phụ trong biểu tượng, và duy nhất Mr. Tiến chỉ vẽ 2 nét cong đen đóng kín \'^ ^\' trong mắt kính tròn ở ô \'' + mrTienCell + '\'. Tự soi lỗi 11 Cổng tới khi 11/11 PASS rồi xuất DUY NHẤT 1 code block FINAL IMAGE PROMPT tiếng Anh (640-820 từ) COPY NGUYÊN VĂN 100% [VERBATIM LOCKED SHELL].',
       '',
       '=== [VERBATIM LOCKED SHELL - COPY NGUYÊN VĂN 100% KỂ CẢ DÒNG ĐẦU TIÊN] ===',
       'Generate ONE wide 3:2 horizontal landscape image following EVERY SINGLE specification below verbatim (strict 3:2 widescreen ratio, width 1.5x height - NEVER square 1:1).',
@@ -4916,40 +4922,41 @@ var ELT_V95_ENGINE_GAS_ = (function () {
       '',
       'STRICT BINARY 2-COLOR BLACK-AND-WHITE JAPANESE MANGA G-PEN ART ONLY (#000000 SOLID JET-BLACK INK + #FFFFFF PURE BLINDING WHITE PAPER — ZERO GRAY PENCIL SHADING!):',
       '- PUNCHY 30/70 INK SPOTTING: Every single illustration MUST feature thick 3.2pt solid jet-black outer contours AND bold 30% SOLID JET-BLACK (#000000) ink fills/silhouettes/shadows contrasted against 70% PURE UNTOUCHED #FFFFFF WHITE PAPER!',
-      '- STRICTLY FORBIDDEN washed-out light-gray pencil sketches, gray washes on mountains/dunes/smoke/jars/cameras/temples/maps/turbines, halftone dots, or soft shading!',
+      '- STRICTLY FORBIDDEN washed-out light-gray pencil sketches, gray washes, halftone dots, or soft shading!',
       '- STRICTLY ZERO EXTRA TEXT LABELS INSIDE ANY ICON (NEVER write MONEY, DONATE, LEFT?, RIGHT?, APPROVED, HELP, or any stray words inside artwork!).',
       '',
-      'CRISP 2.5% TOP HEADER STRIP ONLY (FLUSH WITH GRID EDGES - 1.5MM GAP TO ROW 1) + EXACT BRAND SPELLING LOCK:',
+      'CRISP 2.4% TOP HEADER STRIP ONLY (FLUSH WITH GRID EDGES - 1.5MM GAP TO ROW 1) + EXACT BRAND SPELLING LOCK:',
       '- Flush with Column 1 left edge: slanted solid-black ribbon with large bold ITALIC pure-white text "' + secTitle + '".',
       '- Flush with rightmost column edge: large legible PLAIN UPRIGHT (NON-ITALIC) extra-bold solid-black text "' + unitTitle + '" directly on white paper — SPELL BRAND LETTER-BY-LETTER EXACTLY \'B-A-I-G-I-A-I-D-E-N-R-O-I.C-O-M\' (capital letter \'I\' before \'.COM\', NEVER \'L\' like \'ROL.COM\'!).',
-      '- Directly below (1.5mm gap) sits ' + grid.formula + ' filling 96.5% of image height edge-to-edge.',
+      '- Directly below (1.5mm gap) sits ' + grid.formula + ' filling 96.6% of image height edge-to-edge.',
       '',
-      'V9.5 HYBRID DUAL-GEOMETRY MAX-SCALE PASS 2 (MAXIMUM ROOT PILL + MAXIMUM DERIVATIVE TEXT + MAXIMUM ART!):',
-      '- TYPE-A CELLS (1-2 DERIVATIVES — 26%-HEIGHT GIANT ROOT PILL + 100-108% GIANT DERIVATIVES + L-SHAPED ART FILLING 65-70% OF CELL!):',
-      '  * Top-left block (1mm corner padding): GIANT snug solid jet-black (#000000) rounded pill (26% OF CELL HEIGHT!, 2px padding) hugging COLOSSAL extra-tall pure-white uppercase ROOT WORD, followed IMMEDIATELY below by 1-2 COLOSSAL EXTRA-TALL SUPER-FAT IMPACT/ANTON CONDENSED SOLID-BLACK UPPERCASE DERIVATIVES at 100-108% OF THE ROOT PILL HEIGHT (connected by a short stubby 2.5pt bracket that STOPS RIGHT AT THE LAST DERIVATIVE — ZERO dangling vertical line!). Wrap text with a crisp 3pt pure-white knockout halo.',
-      '  * GIANT L-SHAPED ARTWORK: Expand the bold 30/70 Japanese manga icon DRAMATICALLY into BOTH the ENTIRE right half (touching top-right & right borders!) AND the ENTIRE lower-left space underneath the 1-2 giant derivatives (touching bottom-left & bottom borders — ZERO blank lower-left void!).',
-      '- TYPE-B CELLS (3-5 DERIVATIVES — 22%-HEIGHT ROOT PILL + FULL-HEIGHT 86%-SCALE TEXT STACK + FULL-BLEED RIGHT MACRO ART):',
-      '  * Left 57%: Giant snug jet-black root pill (22% cell height) + crisp 2.5pt vertical trunk stacking ALL 3-5 derivatives in EXTRA-TALL SUPER-FAT CONDENSED SOLID-BLACK UPPERCASE LETTERS (84-90% of root height) stretching tightly down to 96% of cell height with a clean 2mm white buffer protecting long words from touching artwork! ZERO asterisks *, ZERO cell numbers!',
-      '  * Right 43%: Full-bleed high-contrast 30/70 Japanese manga concept icon filling 95% of right zone from top border to bottom border!',
+      'V9.6 RAZOR-SLIM ROOT PILL (ONLY 11-13% HEIGHT!) + COLOSSAL MAX-SIZE DERIVATIVE TYPOGRAPHY (ZERO WASTED BLACK BOX SPACE!):',
+      '- RAZOR-SLIM AUTO-FIT BLACK ROOT PILL (ALL ' + families.length + '/' + families.length + ' CELLS — NEVER A FAT BLOATED BLACK BLOCK!):',
+      '  * At top-left corner (1mm padding), place a RAZOR-SLIM, ULTRA-COMPACT SOLID JET-BLACK (#000000) PILL occupying ONLY 11-13% OF CELL HEIGHT MAX, with TINY 1.5px TIGHT PADDING hugging the crisp bold condensed pure-white (#FFFFFF) ROOT WORD snugly on all 4 sides (pill width MUST shrink to fit the exact root word width — STRICTLY FORBIDDEN giant tall 25% black bricks or wasted empty black margins around the root word!). This frees up 85% vertical space directly below for MASSIVE derivative letters!',
+      '- COLOSSAL, EXTRA-TALL, SUPER-FAT DERIVATIVE WORDS PACKED TIGHTLY (ZERO DOUBLE-SPACED VERTICAL GAPS! — IMPACT/ANTON CONDENSED SOLID JET-BLACK #000000 UPPERCASE BLOCK LETTERS):',
+      '  * TYPE-A CELLS (1-2 DERIVATIVES): Directly 1mm under the slim 12% root pill, render the 1-2 derivative words at COLOSSAL 1.8X TO 2.0X TALLER CAP HEIGHT THAN THE ROOT WORD (huge, super-fat, extra-tall jet-black letters stretching wide across 56-60% of cell width!) connected by a short stubby 2pt bracket stopping at the last derivative! Expand the bold 30/70 L-shaped manga icon DRAMATICALLY to fill BOTH the entire right half AND the entire lower-left space underneath the giant derivatives!',
+      '  * TYPE-B3 CELLS (3 DERIVATIVES): Directly 1mm under the slim 12% root pill, stack all 3 derivatives TIGHTLY (only 1.5mm gap between lines — ZERO blank vertical voids!) at HUGE 1.4X TO 1.6X TALLER CAP HEIGHT THAN THE ROOT WORD, filling the entire 84% vertical height from 15% down to 97% of the left column (58% width, 2mm clean white buffer before right icon)!',
+      '  * TYPE-B5 CELLS (4-5 DERIVATIVES): Directly 1mm under the slim 12% root pill, stack all 4-5 derivatives TIGHTLY (only 1mm gap between lines — ZERO wasted whitespace!) at BIG 1.15X TO 1.3X TALLER CAP HEIGHT THAN THE ROOT WORD (always visibly TALLER & BOLDER than the slim root word!), stretching tightly down to 97% of cell height across left 58% width with a crisp 2mm white buffer before the full-bleed right 42% 30/70 macro icon!',
+      '- ZERO asterisks *, ZERO cell numbers, 100% PERFECT ENGLISH SPELLING on EVERY single derivative!',
       '- Include a human ONLY in \'' + mrTienCell + '\' for the single unmistakable adorable Mr. Tien cameo: giant shoulders-up Japanese manga close-up of a ' + MR_TIEN_PURE_CLOSED_SPEC + '!',
       '',
-      'EXACT ' + families.length + ' WORD FORM CELLS (' + grid.formula + ' — 100% EXACT SPELLING, V9.5 MAX-SCALE PASS 2):',
-      '[Điền đầy đủ ' + families.length + ' ô theo [APP_DATA_BLOCK] bằng tiếng Anh gọn sắc (5-9 từ mô tả biểu tượng manga 30/70 đen đặc / trắng tinh, ghi rõ ô TYPE-A phóng to viên thuốc 26% + chữ phát sinh 100% + hình chữ L lấp kín đáy trái & phải, ô TYPE-B hình tràn 3 mép phải, CẤM chữ phụ MONEY/DONATE/LEFT/RIGHT/APPROVED, duy nhất \'' + mrTienCell + '\' là Mr. Tiến chỉ vẽ 2 nét cong đen đóng kín \'^ ^\' trong mắt kính tròn)]',
+      'EXACT ' + families.length + ' WORD FORM CELLS (' + grid.formula + ' — RAZOR-SLIM 12% ROOT PILL + COLOSSAL TIGHTLY-PACKED DERIVATIVES):',
+      '[Điền đầy đủ ' + families.length + ' ô theo [APP_DATA_BLOCK] bằng tiếng Anh gọn sắc (5-9 từ mô tả biểu tượng manga 30/70 đen đặc / trắng tinh, ghi rõ hộp đen từ gốc SIÊU MỎNG 12% ôm sát chữ 1.5px, từ phát sinh PHÓNG CỰC ĐẠI xếp khít không khoảng trống dọc, ô TYPE-A mở rộng hình chữ L lấp kín đáy trái & phải, CẤM chữ phụ MONEY/DONATE/LEFT/RIGHT/APPROVED, duy nhất \'' + mrTienCell + '\' là Mr. Tiến chỉ vẽ 2 nét cong đen đóng kín \'^ ^\' trong mắt kính tròn)]',
       '',
-      'FINAL GUARDRAIL: Strict 3:2 wide landscape ratio, 0.5% white outer bleed keeping all 4 outer black borders visible and unclipped, crisp 2.5% top bar with EXACT spelling \'BAIGIAIDENROI.COM\' (capital I before .COM, NEVER L!). Hex codes are color values only, never print them. Render ALL ' + families.length + ' roots and ALL ' + totalDerivs + ' derivatives with 100% PERFECT SPELLING at MAXIMUM PHYSICAL FONT SIZE (26% root pill + 100-108% derivatives on TYPE-A with giant L-shaped art; 22% root pill + 84-90% full-column stack on TYPE-B with 2mm right buffer), punchy 30% solid jet-black contrast (ZERO gray pencil washes!), ZERO stray text inside icons, ZERO asterisks *.',
+      'FINAL GUARDRAIL: Strict 3:2 wide landscape ratio, 0.5% white outer bleed keeping all 4 outer black borders visible and unclipped, crisp 2.4% top bar with EXACT spelling \'BAIGIAIDENROI.COM\' (capital I before .COM, NEVER L!). Hex codes are color values only, never print them. EVERY root pill MUST be RAZOR-SLIM (11-13% height MAX, 1.5px tight snug fit — NEVER a bloated black block!). EVERY derivative word MUST be COLOSSAL, EXTRA-FAT, TIGHTLY STACKED (1.8x-2.0x root height on 1-2 derivs; 1.4x-1.6x on 3 derivs; 1.15x-1.3x on 4-5 derivs; ZERO wasted vertical line gaps!) with 100% PERFECT SPELLING, 2mm right text buffer, punchy 30% solid jet-black contrast (ZERO gray pencil washes!), ZERO stray text inside icons, ZERO asterisks *.',
       '=== [HẾT VERBATIM LOCKED SHELL] ===',
       '',
       '=== BẢNG TỰ SOI LỖI TRUNG THỰC 11 CỔNG (LẶP TỚI KHI 11/11 PASS) ===',
-      '1. [Cổng 1 - Nguyên Văn Shell & Chính Tả BAIGIAIDENROI.COM]: Giữ nguyên 100% [VERBATIM LOCKED SHELL], chốt rõ chữ cuối trước .COM là I hoa (KHÔNG thành ROL.COM!), thanh đỉnh 2.5% to rõ?',
-      '2. [Cổng 2 - Kiểm Đếm Tuyệt Đối]: Đủ ' + families.length + '/' + families.length + ' gốc và đủ ' + totalDerivs + '/' + totalDerivs + ' từ phát sinh trong [APP_DATA_BLOCK]?',
-      '3. [Cổng 3 - Soi Chính Tả Từng Chữ Cái]: 0 lỗi chính tả trên toàn bộ từ dài, 0 dấu *?',
-      '4. [Cổng 4 - CHỮ + HÌNH TO HẾT CỠ Ở ' + compactCount + ' Ô TYPE-A]: Viên thuốc gốc cao 26% ô, 1-2 từ phát sinh phóng to 100-108% cỡ gốc + mở rộng hình chữ L lấp kín đáy trái & phải?',
-      '5. [Cổng 5 - Ô TYPE-B (3-5 Từ) Kín Đáy + Khe Đệm 2mm]: Viên thuốc gốc 22%, xếp kín 84-90% xuống 96% đáy trái, không từ dài nào chạm hình phải?',
+      '1. [Cổng 1 - Nguyên Văn Shell & Chính Tả BAIGIAIDENROI.COM]: Giữ nguyên 100% [VERBATIM LOCKED SHELL], chốt rõ chữ I hoa trước .COM (KHÔNG thành ROL.COM!)?',
+      '2. [Cổng 2 - HỘP ĐEN TỪ GỐC SIÊU MỎNG 11–13% ÔM SÁT 1.5PX]: Xác nhận đã THU NHỎ tối đa khung đen bao quanh từ gốc (KHÔNG còn khối đen to béo uổng diện tích!)?',
+      '3. [Cổng 3 - TỪ PHÁT SINH TO HẾT CỠ & XẾP KHÍT 1MM KHÔNG KHOẢNG TRỐNG DỌC]: Ô 1-2 từ cao 1.8x–2.0x từ gốc; ô 3 từ cao 1.4x–1.6x; ô 4-5 từ cao 1.15x–1.3x, font Impact/Anton siêu dày?',
+      '4. [Cổng 4 - Kiểm Đếm Tuyệt Đối & Chính Tả 100%]: Đủ ' + families.length + '/' + families.length + ' gốc và đủ ' + totalDerivs + '/' + totalDerivs + ' từ phát sinh, 0 lỗi chính tả, 0 dấu *?',
+      '5. [Cổng 5 - Hình Chữ L Ở ' + compactCount + ' Ô TYPE-A & Khe Đệm 2mm Ở TYPE-B]: Ô 1-2 từ mở rộng hình chữ L lấp đáy trái & phải; ô 3-5 từ giữ khe đệm 2mm bảo vệ chữ dài?',
       '6. [Cổng 6 - Diệt 100% Chữ Phụ Trong Biểu Tượng]: Không có MONEY, DONATE, LEFT?, RIGHT?, APPROVED?',
-      '7. [Cổng 7 - Diệt 100% Tranh Chì Xám Nhạt — Đạt 30/70 Đen Đặc]: Mọi biểu tượng có 30% mảng đen đặc trên 70% giấy trắng tinh?',
+      '7. [Cổng 7 - Nhị Phân 2 Màu 30/70 Sạch 100% Xám]: Mọi biểu tượng 30% mảng đen đặc trên 70% giấy trắng tinh?',
       '8. [Cổng 8 - Mr. Tiến Nét Cong Cười Đóng Kín ^ ^ & Áo Trắng Tinh]: Duy nhất ô ' + mrTienCell + ', trong 2 mắt kính tròn chỉ có 2 nét cong đen hướng lên ^ ^ (dưới nét cong trắng tinh), má mochi siêu phính, áo sơ mi trắng + nơ chấm bi đen?',
       '9. [Cổng 9 - Diệt Nhân Vật Vô Nghĩa]: 19 ô còn lại 100% là biểu tượng/vật thể/bàn tay sát nghĩa 1 giây?',
-      '10. [Cổng 10 - Độ Dài Ngọt 620-800 Từ]: Code block tiếng Anh thuần, sạch [...], sạch tiếng Việt?',
+      '10. [Cổng 10 - Độ Dài Ngọt 640-820 Từ]: Code block tiếng Anh thuần, sạch [...], sạch tiếng Việt?',
       '11. [Cổng 11 - Khóa Không Tự Vẽ]: Chỉ xuất Báo cáo 11 Cổng + 1 code block FINAL IMAGE PROMPT (KHÔNG gọi tool vẽ ảnh)?',
       '',
       '=== [APP_DATA_BLOCK] ===',
@@ -4957,25 +4964,22 @@ var ELT_V95_ENGINE_GAS_ = (function () {
       '- Section Title: ' + secTitle,
       '- Grid: ' + grid.formula,
       '- Cameo Mr. Tien: ' + mrTienCell,
-      '- Word Form List (' + families.length + ' roots, ' + totalDerivs + ' derivatives, ' + compactCount + ' TYPE-A L-Shape cells):',
+      '- Word Form List (' + families.length + ' roots, ' + totalDerivs + ' derivatives — SLIM 12% ROOT PILLS + COLOSSAL TIGHTLY-PACKED DERIVATIVES):',
       lines.join('\n')
     ].join('\n');
 
+    var audit = auditCompiledPrompt('WF', prompt);
     return {
       ready: families.length > 0,
       count: families.length,
       totalDerivs: totalDerivs,
       mrTienCell: mrTienCell,
       warning: warnParts.length ? warnParts.join(' | ') : null,
+      audit: audit,
       prompt: prompt
     };
   }
 
-  // ==========================================================================
-  // BUILDER 3: PREPOSITIONS & PHRASAL VERBS (V9.5 DUAL-BADGE TRAP SYSTEM!)
-  // ■ MAIN PREP = SOLID JET-BLACK RECTANGULAR FRAME (white giant text -> matches ART!)
-  // ◯ TRAP PREP = HOLLOW WHITE OVAL/CIRCLE PILL (2.2pt black border, black text -> bonus reminder!)
-  // ==========================================================================
   function buildPrepMetaPrompt(cfg) {
     cfg = cfg || {};
     var unitTitle = cfg.unitTitle || 'BAIGIAIDENROI.COM / UNIT: PREP & PHRASAL VERBS';
@@ -5009,7 +5013,7 @@ var ELT_V95_ENGINE_GAS_ = (function () {
 
     var dualBadgeSection = trapCount > 0
       ? [
-          'V9.5 DUAL-BADGE EXAM-TRAP ARCHITECTURE (■ SOLID-BLACK RECTANGULAR FRAME FOR MAIN PREP + ◯ HOLLOW WHITE OVAL/CIRCLE PILL FOR BONUS TRAP PREP!):',
+          'V9.6 DUAL-BADGE EXAM-TRAP ARCHITECTURE (■ SOLID-BLACK RECTANGULAR FRAME FOR MAIN PREP + ◯ HOLLOW WHITE OVAL/CIRCLE PILL FOR BONUS TRAP PREP!):',
           '- ZERO speech-bubble borders, ZERO horizontal divider lines, ZERO cell numbers, ZERO asterisks *!',
           '- TUCK ALL TEXT TIGHTLY INTO THE TOP-LEFT CORNER OF EVERY CELL (1mm padding, occupying a MASSIVE 40-46% OF CELL HEIGHT and 54-66% OF CELL WIDTH!):',
           '  * Line 1: Base word(s) in COLOSSAL, EXTRA-TALL, SUPER-FAT IMPACT/ANTON CONDENSED SOLID JET-BLACK (#000000) UPPERCASE LETTERS (20-22% of cell height!).',
@@ -5035,7 +5039,7 @@ var ELT_V95_ENGINE_GAS_ = (function () {
       'LỆNH THỰC THI BẮT BUỘC: Ở lượt này CHỈ XUẤT VĂN BẢN (TUYỆT ĐỐI KHÔNG GỌI CÔNG CỤ VẼ ẢNH!). Dữ liệu ' + allItems.length + ' cụm (' + preps.length + ' Prep + ' + pvs.length + ' Phrasal Verbs, trong đó có ' + trapCount + ' cụm có BẪY KÉP ■/◯!) đã nạp đủ 100% ở [APP_DATA_BLOCK] - thực thi ngay, KHÔNG hỏi thêm dữ liệu!',
       '',
       'VAI TRÒ: Giám đốc Mỹ thuật Manga Nhật Bản và Chuyên gia Thiết kế Học liệu Tiếng Anh (ELT Visual Director).',
-      'NHIỆM VỤ: Từ [APP_DATA_BLOCK], thiết kế poster ' + allItems.length + ' cụm chuẩn 3:2 ngang theo TIÊU CHUẨN V9.5 DUAL-BADGE MAX-SCALE: (1) HỆ THỐNG BẪY KÉP SƯ PHẠM (DUAL-BADGE): Giới từ CHÍNH của mọi ô đặt trong KHUNG CHỮ NHẬT ĐEN ĐẶC (■ BOX, chữ trắng khổng lồ cao bằng dòng 1!); riêng ' + trapCount + ' ô có ghi [DUAL-BADGE] đặt thêm ngay bên phải 1 VIÊN THUỐC HÌNH TRÒN/BẦU DỤC KHOANH TRÒN VIỀN ĐEN NỀN TRẮNG (◯ CIRCLE/OVAL, chữ đen đậm cao ~82%) chứa giới từ BẪY ôn thêm (HÌNH VẼ BẮT BUỘC 100% THEO NGHĨA GỐC CỦA KHUNG ĐEN CHÍNH — KHÔNG VẼ THEO NGHĨA BẪY!), kèm chú thích siêu gọn "[■] MAIN (SHOWN)   (◯) TRAP (CHECK)" nằm ngay phần trống bên phải thanh giữa; (2) KHỐI CHỮ GÓC TRÊN-TRÁI PHÓNG TO 40-46% CHIỀU CAO Ô + HÌNH CẬN CẢNH MACRO CHỮ L TRÀN 92-95% Ô (CẤM người toàn thân nhỏ, CẤM chữ phụ HELP/SNIP/COUGH!); (3) ĐƯỜNG KẺ DỌC THẲNG TẮP 100% (ô rộng 2 cột nếu tầng lẻ); (4) NHỊ PHÂN 2 MÀU 1-BIT 30/70, KHÓA CHÍNH TẢ \'B-A-I-G-I-A-I-D-E-N-R-O-I.C-O-M\' (chữ I hoa trước .COM!), và Mr. Tiến chỉ vẽ 2 nét cong đen đóng kín \'^ ^\' trong mắt kính tròn ở \'' + mrTienCell + '\'. Tự soi lỗi 11 Cổng tới khi 11/11 PASS rồi xuất DUY NHẤT 1 code block FINAL IMAGE PROMPT tiếng Anh (650-840 từ) COPY NGUYÊN VĂN 100% [VERBATIM LOCKED SHELL].',
+      'NHIỆM VỤ: Từ [APP_DATA_BLOCK], thiết kế poster ' + allItems.length + ' cụm chuẩn 3:2 ngang theo TIÊU CHUẨN V9.6 DUAL-BADGE MAX-SCALE: (1) HỆ THỐNG BẪY KÉP SƯ PHẠM (DUAL-BADGE): Giới từ CHÍNH của mọi ô đặt trong KHUNG CHỮ NHẬT ĐEN ĐẶC (■ BOX, chữ trắng khổng lồ cao bằng dòng 1!); riêng ' + trapCount + ' ô có ghi [DUAL-BADGE] đặt thêm ngay bên phải 1 VIÊN THUỐC HÌNH TRÒN/BẦU DỤC KHOANH TRÒN VIỀN ĐEN NỀN TRẮNG (◯ CIRCLE/OVAL, chữ đen đậm cao ~82%) chứa giới từ BẪY ôn thêm (HÌNH VẼ BẮT BUỘC 100% THEO NGHĨA GỐC CỦA KHUNG ĐEN CHÍNH — KHÔNG VẼ THEO NGHĨA BẪY!), kèm chú thích siêu gọn "[■] MAIN (SHOWN)   (◯) TRAP (CHECK)" nằm ngay phần trống bên phải thanh giữa; (2) KHỐI CHỮ GÓC TRÊN-TRÁI PHÓNG TO 40-46% CHIỀU CAO Ô + HÌNH CẬN CẢNH MACRO CHỮ L TRÀN 92-95% Ô (CẤM người toàn thân nhỏ, CẤM chữ phụ HELP/SNIP/COUGH!); (3) ĐƯỜNG KẺ DỌC THẲNG TẮP 100% (ô rộng 2 cột nếu tầng lẻ); (4) NHỊ PHÂN 2 MÀU 1-BIT 30/70, KHÓA CHÍNH TẢ \'B-A-I-G-I-A-I-D-E-N-R-O-I.C-O-M\' (chữ I hoa trước .COM!), và Mr. Tiến chỉ vẽ 2 nét cong đen đóng kín \'^ ^\' trong mắt kính tròn ở \'' + mrTienCell + '\'. Tự soi lỗi 11 Cổng tới khi 11/11 PASS rồi xuất DUY NHẤT 1 code block FINAL IMAGE PROMPT tiếng Anh (650-840 từ) COPY NGUYÊN VĂN 100% [VERBATIM LOCKED SHELL].',
       '',
       '=== [VERBATIM LOCKED SHELL - COPY NGUYÊN VĂN 100% KỂ CẢ DÒNG ĐẦU TIÊN] ===',
       'Generate ONE wide 3:2 horizontal landscape image following EVERY SINGLE specification below verbatim (strict 3:2 widescreen ratio, width 1.5x height - NEVER square 1:1).',
@@ -5090,12 +5094,13 @@ var ELT_V95_ENGINE_GAS_ = (function () {
       trapSummary: trapSummary,
       mrTienCell: mrTienCell,
       warning: grid.warning,
+      audit: auditCompiledPrompt('PREP', prompt),
       prompt: prompt
     };
   }
 
   // ==========================================================================
-  // BUILDER 4: STORY COMIC 12 PANELS (V9.5 — ERA-ADAPTER + 12 UNIQUE SFX + PURE '^ ^' LOCK!)
+  // BUILDER 4: STORY COMIC 12 PANELS (V9.6 — ERA-ADAPTER + 12 UNIQUE SFX + PURE '^ ^' LOCK!)
   // ==========================================================================
   function buildStoryMetaPrompt(cfg) {
     cfg = cfg || {};
@@ -5116,7 +5121,7 @@ var ELT_V95_ENGINE_GAS_ = (function () {
     var uniqueSfxList = ['WHOOSH!', 'CRACK!', 'BOOM!', 'POOF!', 'THUD!', 'ZAP!', 'GASP!', 'SPLASH!', 'SWISH!', 'HONK!', 'BLAST!', 'SHING!'];
     var bucketLines = panelBuckets.map(function (b, idx) {
       var actNum = Math.floor(idx / 3) + 1;
-      var sfxTag = ' [SFX: ' + uniqueSfxList[idx] + ']';
+      var sfxTag = ' [MICRO-SFX side: ' + uniqueSfxList[idx] + ']';
       var tag = idx === 3
         ? (' (Act 2' + sfxTag + ' - MR. TIEN #1: spiky hair + headband, lenses show ONLY shut curved ^ ^ black arches, CHEST-LEVEL 38% BAIGIAIDENROI.COM plate)')
         : (idx === 9
@@ -5134,62 +5139,59 @@ var ELT_V95_ENGINE_GAS_ = (function () {
         : null);
 
     var prompt = [
-      'LỆNH THỰC THI BẮT BUỘC: Ở lượt này CHỈ XUẤT VĂN BẢN (TUYỆT ĐỐI KHÔNG GỌI CÔNG CỤ VẼ ẢNH!). Truyện 4 Hồi và đủ ' + keywords.length + ' từ khóa (đã xếp đúng thứ tự thời gian Truyện 10A + 12 SFX không trùng lặp!) đã nạp đủ 100% ở [APP_DATA_BLOCK] - thực thi ngay, KHÔNG hỏi thêm dữ liệu!',
+      'LỆNH THỰC THI BẮT BUỘC: Ở lượt này CHỈ XUẤT VĂN BẢN (TUYỆT ĐỐI KHÔNG GỌI CÔNG CỤ VẼ ẢNH!). Truyện 4 Hồi và đủ ' + keywords.length + ' từ khóa (xếp đúng thứ tự thời gian Truyện 10A, 12 SFX không trùng lặp!) đã nạp đủ 100% ở [APP_DATA_BLOCK] - thực thi ngay, KHÔNG hỏi thêm dữ liệu!',
       '',
       'VAI TRÒ: Đạo diễn Truyện Tranh Manga Hàng Đầu (Weekly Shonen/Seinen Manga Director) và Chuyên gia Ngôn Ngữ Học Tiếng Anh.',
-      'NHIỆM VỤ: Chuyển thể 1:1 TRUYỆN 4 HỒI và đủ ' + keywords.length + ' TỪ KHÓA trong [APP_DATA_BLOCK] thành 12 khung manga 3:2 ngang theo TIÊU CHUẨN V9.5 ZERO-DEFECT: (1) CẤM TUYỆT ĐỐI CẮT ĐÔI ĐÁY KHUNG HAY GẮN DẢI HÌNH NHỎ Ở ĐÁY MỖI KHUNG! MỖI KHUNG LÀ 1 BỨC TRANH LIỀN MẠCH DUY NHẤT TỪ ĐỈNH ĐẾN ĐÁY (ZERO đường kẻ ngang cắt khung, ZERO ô phụ chữ nhật dán thêm ở đáy khung!), (2) CHỮ TỪ KHÓA (KW) TRONG MỌI BÓNG THOẠI BẮT BUỘC TO GẤP RƯỠI (1.5X–1.6X CHIỀU CAO!) VÀ IN ĐẬM SIÊU DÀY (GẤP 3 LẦN NÉT TỪ THƯỜNG!) so với các từ nối nhỏ mảnh bên trên/dưới để nhìn vào là bật nổi KW ngay lập tức, (3) BỘ CHUYỂN THỂ THỜI ĐẠI TRUYỆN (STORY-ERA ADAPTER: cấm mặc đồ lặn hiện đại cho nhân vật cổ trang ở P9!) + 12 SFX KHÁC NHAU 100%, (4) KHÓA HÌNH HỌC MỰC THUẦN TÚY TRÒNG KÍNH MR. TIẾN Ở CẢ P4, P10, P11 (trong mỗi tròng kính chỉ có 1 nét cong đen hướng lên \'^ ^\' với nền trắng tinh phía dưới) + 3 biển ngang ngực 38% \'B-A-I-G-I-A-I-D-E-N-R-O-I.C-O-M\' (chữ I hoa trước .COM!) + P11 búi củ tỏi kiếm hiệp cao & phản diện ngã lộn nhào, (5) NHỊ PHÂN 2 MÀU 1-BIT 30% ĐEN ĐẶC / 70% TRẮNG TINH. Tự soi lỗi 11 Cổng tới khi 11/11 PASS rồi xuất DUY NHẤT 1 code block FINAL IMAGE PROMPT tiếng Anh (700-880 từ) COPY NGUYÊN VĂN 100% [VERBATIM LOCKED SHELL].',
+      'NHIỆM VỤ: Chuyển thể 1:1 TRUYỆN 4 HỒI và đủ ' + keywords.length + ' TỪ KHÓA trong [APP_DATA_BLOCK] thành 12 khung manga 3:2 ngang theo TIÊU CHUẨN V9.6 IMMUTABLE PURE B&W + 2X BOLD KW: (1) DIỆT 100% KHỐI XÁM & NỀN PHONG CẢNH CAO (áp dụng ĐÚNG CÔNG NGHỆ CÔ LẬP TIỀN CẢNH 30/70 ĐEN ĐẶC / GIẤY TRẮNG TINH như ảnh Vocab & Prep!: 75–80% KHÔNG GIAN PHÍA TRÊN & SAU LƯNG NHÂN VẬT LÀ GIẤY TRẮNG TINH #FFFFFF TUYỆT ĐỐI — CẤM trời xám, CẤM mây xám, CẤM núi/đền/tường cao phía sau, CẤM phủ nước xám kín khung P8 — mọi chi tiết mặt đất/sóng nước CHỈ chấm phá 1-2 nét đen trắng tinh cực thấp dưới 20% chân khung và KHÔNG CÓ ĐƯỜNG KẺ NGANG CẮT ĐÔI KHUNG!), (2) ĐẨY CHỮ TỪ KHÓA (KW) TRONG MỌI BÓNG THOẠI TO GẤP ĐÔI (1.8X–2.0X CHIỀU CAO!) & IN ĐẬM NÉT SIÊU DÀY GẤP 4 LẦN từ nối siêu nhỏ mảnh (~7pt): dời SFX thu siêu gọn (6-8% ngang) xuống mép hông nhân vật (CẤM đặt SFX giữa 2 bóng thoại trên gây chèn ép!), mở rộng bóng thoại ngang tối đa, MỖI BÓNG CHỈ CHỨA ĐÚNG 1 TỪ KHÓA & CẤM LẶP LẠI BẤT KỲ TỪ KHÓA NÀO Ở P12!, (3) STORY-ERA ADAPTER (cấm đồ lặn cao su hiện đại trên nhân vật cổ trang), (4) MR. TIẾN Ở P4/P10/P11 tròng kính CHỈ có 1 nét cong đen đóng kín \'^ ^\' + 3 biển ngang ngực 38% \'B-A-I-G-I-A-I-D-E-N-R-O-I.C-O-M\' + P11 búi tóc cao & phản diện ngã. Tự soi lỗi 11 Cổng tới khi 11/11 PASS rồi xuất DUY NHẤT 1 code block FINAL IMAGE PROMPT tiếng Anh (700-880 từ) COPY NGUYÊN VĂN 100% [VERBATIM LOCKED SHELL].',
       '',
       '=== [VERBATIM LOCKED SHELL - COPY NGUYÊN VĂN 100% KỂ CẢ DÒNG ĐẦU TIÊN] ===',
       'Generate ONE wide 3:2 horizontal landscape image following EVERY SINGLE specification below verbatim (strict 3:2 widescreen ratio, width 1.5x height - NEVER square 1:1).',
       '',
       'Flat front-facing 2D 12-panel Japanese Shonen/Seinen action-comedy manga page filling 99% of a pure blinding white (#FFFFFF) 3:2 canvas in an exact 4-columns-wide x 3-rows-tall grid (Row 1: P1-P4; Row 2: P5-P8; Row 3: P9-P12), with ONLY a razor-thin 0.5% (~4px) outer white perimeter outside the outermost 3pt solid-black panel borders — ultra-tight to all four edges YET keeping 100% of all four solid-black outer borders cleanly intact and unclipped! Clean 2mm white gutters. ZERO page title, ZERO panel numbers, ZERO asterisks *, ZERO watermarks.',
       '',
-      'CRITICAL SINGLE UNDIVIDED SCENE RULE (ALL 12/12 PANELS — ZERO SPLIT PANELS, ZERO BOTTOM INSET STRIPS, ZERO INTERNAL DIVIDER LINES!):',
-      '- EVERY ONE of the 12 panels MUST be ONE SINGLE, CONTINUOUS, UNDIVIDED manga composition from its top black frame border all the way down to its bottom black frame border!',
-      '- STRICTLY FORBIDDEN drawing ANY horizontal black divider line, internal sub-panel border, picture-in-picture box, cutaway frame, or separate miniature scenery strip glued across the bottom of a panel!',
-      '- Foreground characters extend naturally ALL THE WAY DOWN to touch the panel\'s true bottom border inside ONE seamless unified scene! Keep the open sky/negative space behind and above characters\' heads 100% pure clean blank white (#FFFFFF) so speech bubbles pop cleanly, while any sparse contextual cues (rocks, waves, temple eaves, animals) blend naturally in perspective behind the characters with ZERO dividing line or cutaway box!',
+      'STRICT BINARY 2-COLOR PURE-WHITE-BACKGROUND ISOLATED FOREGROUND RULE (EXACT SAME CRISP 30/70 B&W CONTRAST AS A WOODCUT/INK POSTER — ZERO GRAY PIXELS, ZERO SCENIC BACKGROUNDS!):',
+      '- EXCLUSIVELY TWO VALUES ACROSS ALL 12/12 PANELS: SOLID JET-BLACK (#000000, 30% punchy ink fills on glossy hair, villain dark armor, bold clothing accents, cast shadows) AND PURE BLINDING UNTOUCHED WHITE (#FFFFFF, 70% pure blank paper on skin, white robes, AND THE ENTIRE OPEN BACKGROUND!).',
+      '- STRICTLY ZERO GRAY WASHES, ZERO GRAY TONES, ZERO GRAY CLOUDS, ZERO GRAY WATER, ZERO GRAY MOUNTAINS, ZERO GRAY GROUND, ZERO GRAY SKIN/CLOTHES, ZERO HALFTONE DOTS, ZERO PENCIL SHADING, ZERO CROSSHATCHING!',
+      '- 75-80% PURE BLANK WHITE UPPER SKY + LOW MINIMALIST UNSHADED BASE CUES + ZERO SPLIT PANELS:',
+      '  * EVERY panel (12/12) is ONE SINGLE UNDIVIDED SEAMLESS SCENE from top border to bottom border (STRICTLY ZERO horizontal black divider lines, ZERO bottom cutaway boxes, ZERO picture-in-picture strips!).',
+      '  * Isolate HUGE foreground manga characters floating cleanly against 100% PURE EMPTY BLINDING WHITE (#FFFFFF) PAPER across the ENTIRE upper 75-80% of EVERY panel! STRICTLY FORBIDDEN tall mountains, tall temples/gates, full-panel clouds, lightning skies, gray forests, or full-panel gray underwater washes climbing behind characters!',
+      '  * Keep any minimal environmental cues (2 crisp unshaded ink wave lines + floating white-and-black ink air bubbles for underwater P8, or 1-2 minimalist pure-white rock/grass outlines at characters\' feet) STRICTLY LOW within the lowest 20% around the character\'s base with PURE WHITE (#FFFFFF) INTERIORS and ZERO gray shading and ZERO horizontal split line!',
+      '- High-craft mature Japanese Shonen/Seinen manga G-pen art (sharp tapered 3.8pt foreground contours, handsome anime jawlines, glossy solid-black hair with sharp triangular white shine cuts, dynamic poses — NEVER childish western cartoons!).',
+      '- 100% STORY-ERA ADAPTER: Keep ALL hero/villain costumes strictly faithful to Story 10A\'s era (for underwater diving in an ancient story, draw the ancient hero swimming bare-faced with pure-white ink air bubbles on PURE WHITE PAPER — NEVER a modern rubber wetsuit, diving tank, or gray water fill!). ONLY Mr. Tien\'s 3 comedy props may clash anachronistically!',
       '',
-      'STRICT BINARY 2-COLOR JAPANESE SHONEN/SEINEN MANGA G-PEN ART (#000000 SOLID JET-BLACK INK + #FFFFFF PURE BLINDING WHITE PAPER — ZERO GRAY PIXELS!):',
-      '- Art quality: Published Japanese Shonen/Seinen manga mastery — handsome sharp teenage/adult anime jawlines, intense expressive anime eyes with crisp white catchlights, glossy solid-black hair with sharp triangular white shine cuts, dynamic anime foreshortening and tapered G-pen strokes! STRICTLY FORBIDDEN childish western cartoons!',
-      '- STRICT 2-COLOR BINARY 30/70 RULE: Exclusively solid jet-black (#000000) fills (30% on hair, dramatic shadows, dark robes) and pure untouched blinding white (#FFFFFF) paper (70%)! STRICTLY ZERO gray tones, ZERO gray washes on mountains/water/ground/robes/skin, ZERO halftone dots, ZERO crosshatching!',
-      '- 100% STORY-ERA ADAPTER RULE: Keep ALL hero/villain costumes and props strictly faithful to Story 10A\'s era! When a modern vocabulary keyword (such as SCUBA DIVING or ART EXHIBITION) appears inside an ancient/mythological story, translate the visual into an era-faithful equivalent (e.g., ancient hero diving bare-faced underwater inside a shimmering magic air-bubble holding his bow — NEVER a modern rubber wetsuit, diving tank, or snorkel mask! — or ancient stone murals/scrolls instead of modern gallery frames!). ONLY Mr. Tien\'s 3 comedy props may clash anachronistically!',
-      '- Clean Ink Weights: ULTRA-BOLD 3.8pt solid-black foreground character & prop contours; crisp tapered 1.2pt inner facial/cloth lines; delicate 0.6pt unshaded pure-white background accents seamlessly behind characters (ZERO horizontal split line!).',
+      'COLOSSAL 1.8X-2.0X ULTRA-BOLD IMPACT-BLACK KEYWORDS IN WIDE BUBBLES + SIDE-TUCKED MICRO-SFX (ZERO DUPLICATE KEYWORDS!):',
+      '- RELOCATE MICRO-SFX OUT OF THE TOP ZONE: Place the 12 assigned DISTINCT compact SFX (WHOOSH!, CRACK!, BOOM!, POOF!, THUD!, ZAP!, GASP!, SPLASH!, SWISH!, HONK!, BLAST!, SHING!) at MICRO-COMPACT 6-8% PANEL WIDTH tucked neatly near the character\'s MID-SIDE/LOWER ACTION — STRICTLY FORBIDDEN placing big SFX banners between the top-left and top-right speech bubbles!',
+      '- MASSIVE WIDE HORIZONTAL SPEECH BUBBLES: With the top center completely free of huge SFX, make the 2 top bubbles (TOP-LEFT & TOP-RIGHT) and 1 bottom bubble (BOTTOM-LEFT or BOTTOM-RIGHT) WIDE, GENEROUS ROUNDED OVALS/PILLS filling maximum horizontal space without covering faces or Mr. Tien\'s chest plates!',
+      '- EXTREME 2-TIER KEYWORD POP (1.8X-2.0X TALLER & 4X THICKER ULTRA-BOLD!): Inside EVERY SINGLE SPEECH BUBBLE:',
+      '  * NON-KEYWORD CONNECTING WORDS (strictly 1-2 tiny short words max, e.g., "Our", "burns!", "Save", "Stop"): Render in TINY, DELICATE, HAIRLINE-THIN regular lowercase/sentence-case comic text (~7pt height, super-thin strokes) on a small secondary line!',
+      '  * TARGET KEYWORDS (EVERY ALL-CAPS KEYWORD from [APP_DATA_BLOCK]): Render on the dominant center line(s) in COLOSSAL, EXTRA-HEAVY, ULTRA-FAT IMPACT/ANTON BLOCK SOLID JET-BLACK (#000000) UPPERCASE LETTERING — UNMISTAKABLY 1.8X TO 2.0X TALLER (180-200% CAP HEIGHT!) AND 4X THICKER SOLID-BLACK STROKE WEIGHT than the tiny thin connecting words! Example visual pop: tiny hairline "Our" -> MASSIVE ULTRA-FAT 2X-TALL "ANCIENT CITY" -> tiny hairline "burns!"',
+      '- STRICT 1-KEYWORD-PER-BUBBLE & ZERO DUPLICATE KEYWORDS: Use EVERY ONE of the ' + keywords.length + ' listed keywords EXACTLY ONCE in its assigned panel (STRICTLY ZERO repeated keywords across panels — NEVER repeat ANNUAL MIGRATION, POSSESS TALENT, or REMOTE LOCATION in P12!). Keep EVERY bubble ultra-short (2-4 total words!) so EVERY keyword prints GIANT on A4 paper!',
       '',
-      'MAX-SCALE CHARACTERS (72-80% PANEL HEIGHT!) + 12 DISTINCT COMPACT SFX:',
-      '- COLOSSAL FOREGROUND CHARACTERS: Across P1-P11, zoom dramatically close so main characters occupy a COMMANDING 72-80% OF PANEL HEIGHT extending cleanly down to the true bottom border (ZERO tiny distant figures in P9-P11!). ONLY Panel 12 uses a heroic back-view victory finale.',
-      '- 12 UNIQUE COMPACT SFX (ZERO DUPLICATES!): Use the EXACT 12 distinct compact (8-12% panel width) white-outlined solid-black manga SFX assigned in [APP_DATA_BLOCK] (WHOOSH!, CRACK!, BOOM!, POOF!, THUD!, ZAP!, GASP!, SPLASH!, SWISH!, HONK!, BLAST!, SHING!) — NEVER repeat the same SFX twice!',
-      '',
-      'EXTREME 2-TIER KEYWORD TYPOGRAPHY IN ALL 3-CORNER SPEECH BUBBLES (KEYWORDS MUST BE VISIBLY 1.5X TALLER & ULTRA-HEAVY BOLD!):',
-      '- Place 2 LARGE WIDE staggered bubbles at TOP-LEFT & TOP-RIGHT AND 1 LARGE WIDE bubble cleanly in the BOTTOM-LEFT or BOTTOM-RIGHT corner BELOW characters (never covering faces or Mr. Tien\'s chest-level brand plates!).',
-      '- STRICTLY ENFORCE TWO DRAMATICALLY DIFFERENT FONT SIZES & STROKE WEIGHTS INSIDE EVERY SINGLE SPEECH BUBBLE (INSTANT FLASHCARD POP!):',
-      '  * NON-KEYWORD CONNECTING WORDS (e.g., "Our", "burns!", "We must", "Save every", "Watch the"): Render in TINY, LIGHT, ULTRA-THIN-STROKE regular sentence-case comic lettering (~9pt visual height, thin delicate strokes) tucked neatly on a small top or bottom line!',
-      '  * TARGET KEYWORDS (EVERY ALL-CAPS KEYWORD from [APP_DATA_BLOCK]): Render on dedicated prominent center line(s) in COLOSSAL, EXTRA-HEAVY, ULTRA-FAT IMPACT/ANTON CONDENSED SOLID JET-BLACK (#000000) BLOCK LETTERS — UNMISTAKABLY 1.5X TO 1.6X TALLER (150-160% CAP HEIGHT!) AND 3X THICKER/BOLDER STROKE WEIGHT than the tiny thin connecting words! Example visual hierarchy inside one bubble: tiny thin "Our" -> GIGANTIC ULTRA-BOLD 1.5X-TALL "ANCIENT CITY" -> tiny thin "burns!"',
-      '- Keep EVERY bubble ultra-short (strictly 2-4 total words per bubble, max 1 keyword phrase per bubble whenever possible) packed 92% edge-to-edge inside wide white ovals so the 1.5X-TALL BOLD KEYWORDS jump off A4 paper from 1 meter away!',
-      '',
-      'CAST & ULTRA-CHUBBY ADORABLE (\'CUNG XIU\') MR. TIEN BIBLE + PURE INK-GEOMETRY SHUT \'^ ^\' ARCHES & CHEST-LEVEL 38% \'BAIGIAIDENROI.COM\' PLATES (P4, P10, P11 ONLY!):',
+      'HUGE 72-80% CHARACTERS + MR. TIEN PURE-INK CLOSED \'^ ^\' ARCHES + CHEST-LEVEL 38% \'BAIGIAIDENROI.COM\' PLATES (P4, P10, P11 ONLY!):',
       '- ' + castBible,
+      '- Across P1-P11, zoom dramatically close so main characters occupy 72-80% of panel height touching the true bottom border (ZERO tiny distant figures!). ONLY Panel 12 uses a heroic back-view victory finale.',
       '- MR. TIEN (ONLY P4, P10, P11 — INTERACTING LIVE WITH STORY LEADS IN 3 DIFFERENT ANGLES!): ' + MR_TIEN_PURE_CLOSED_SPEC + ' — LOCK THIS EXACT LAUGHING-SHUT CRESCENT-ARCH LENS GEOMETRY (\'^ ^\' / \'∩ ∩\', 100% pure blank white below each black arch inside the glasses!) IN ALL THREE PANELS P4, P10, AND P11!',
       '- MANDATORY CHEST-LEVEL HORIZONTAL 0-DEGREE \'BAIGIAIDENROI.COM\' SIGNBOARD (WIDTH >= 38% OF PANEL, SPELL LETTER-BY-LETTER \'B-A-I-G-I-A-I-D-E-N-R-O-I.C-O-M\' WITH CAPITAL \'I\' BEFORE \'.COM\'!) IN ALL 3/3 MR. TIEN PANELS:',
       '  * P4: Spiky anime hair + crisp striped headband + laughing-shut glasses lenses displaying ONLY two thick curved black upward arches \'^ ^\' with pure blank white beneath each arch + polka-dot outfit + holding giant illogical prop 1 with LARGE 38%-width flat horizontal \'BAIGIAIDENROI.COM\' plate squarely at CHEST/WAIST LEVEL beside shocked lead!',
       '  * P10: Huge fluffy wavy curly anime hair + laughing-shut glasses lenses displaying ONLY two thick curved black upward arches \'^ ^\' with pure blank white beneath each arch + checkerboard outfit + riding/wielding giant illogical prop 2 with LARGE 38%-width flat horizontal \'BAIGIAIDENROI.COM\' front plate squarely at CHEST/HANDLEBAR LEVEL beside lead!',
-      '  * P11 (CLIMAX VS. VILLAIN!): TALL, DRAMATIC, HIGH Wuxia topknot bun with long fluttering solid-black ribbon tails + laughing-shut glasses lenses displaying ONLY two thick curved black upward arches \'^ ^\' with pure blank white beneath each arch + bold black-and-white striped jacket + blasting giant megaphone with LARGE 38%-width flat horizontal \'BAIGIAIDENROI.COM\' front bracket plate cleanly at CHEST LEVEL alongside lead while the villain TUMBLES HEAD-OVER-HEELS IN SHOCK AT BOTTOM-RIGHT (dialogue tightly synced to defeating the villain)!',
+      '  * P11 (CLIMAX VS. VILLAIN!): TALL, DRAMATIC, HIGH Wuxia topknot bun with long fluttering solid-black ribbon tails + laughing-shut glasses lenses displaying ONLY two thick curved black upward arches \'^ ^\' with pure blank white beneath each arch + bold black-and-white striped jacket + blasting giant megaphone with LARGE 38%-width flat horizontal \'BAIGIAIDENROI.COM\' front bracket plate cleanly at CHEST LEVEL alongside lead while the villain TUMBLES HEAD-OVER-HEELS IN SHOCK AT BOTTOM-RIGHT!',
       '',
-      'EXACT 12-PANEL CINEMATIC SHONEN MANGA SCRIPT (SINGLE UNDIVIDED SCENE PER PANEL — ZERO BOTTOM STRIPS — 1.5X ULTRA-BOLD KW!):',
-      '[Điền ngắn gọn P1 đến P12 bám sát 1:1 diễn biến 4 Hồi trong [APP_DATA_BLOCK] (Hồi 1=P1-3, Hồi 2=P4-6, Hồi 3=P7-9, Hồi 4=P10-12): mỗi khung là 1 BỨC TRANH LIỀN MẠCH DUY NHẤT (CẤM đường kẻ ngang cắt đáy khung, CẤM ô phụ nhỏ dán đáy!); dùng đúng 12 SFX không trùng lặp; chuyển thể từ hiện đại (như SCUBA DIVING) sang tạo hình cổ trang; nhân vật cận cảnh lớn 72-80% chạm thẳng đáy khung thật; 3 bóng thoại CỰC LỚN chỉ 2-4 từ/bóng với TỪ KHÓA (KW) TO GẤP 1.5X–1.6X & DÀY GẤP 3 LẦN từ nối mảnh; và NHẮC LẠI rõ ở CẢ P4, P10, P11 hình học tròng kính chỉ có 2 nét cong đen đóng kín \'^ ^\' với nền trắng tinh phía dưới + biển ngang ngực BAIGIAIDENROI.COM!]',
+      'EXACT 12-PANEL CINEMATIC SHONEN MANGA SCRIPT (PURE 30/70 B&W ON 75-80% BLANK WHITE PAPER — ZERO SPLIT LINES — 1.8X-2.0X ULTRA-BOLD KW!):',
+      '[Điền ngắn gọn P1 đến P12 bám sát 1:1 diễn biến 4 Hồi trong [APP_DATA_BLOCK] (Hồi 1=P1-3, Hồi 2=P4-6, Hồi 3=P7-9, Hồi 4=P10-12): MỖI KHUNG cô lập tiền cảnh 30/70 đen đặc trên 75-80% nền GIẤY TRẮNG TINH (0 khối xám, 0 nước xám P8, 0 núi/đền xám cao, 0 đường kẻ ngang cắt đôi đáy khung!); dời 12 MICRO-SFX (6-8% ngang) xuống hông nhân vật không chèn giữa 2 bóng trên; bóng thoại ngang rộng chứa đúng 1 KW siêu dày TO GẤP 1.8X–2.0X & DÀY GẤP 4 LẦN từ nối mảnh 7pt (0 lặp từ khóa ở P12!); và NHẮC LẠI rõ ở CẢ P4, P10, P11 tròng kính Mr. Tiến chỉ có 2 nét cong đen đóng kín \'^ ^\' + biển ngang ngực BAIGIAIDENROI.COM!]',
       '',
-      'FINAL GUARDRAIL: Strict 3:2 wide landscape ratio, 0.5% white outer bleed keeping all 4 outer black borders visible and unclipped. Hex codes are color values only, never print them. EVERY panel is ONE SINGLE UNDIVIDED SEAMLESS SCENE (STRICTLY ZERO horizontal internal split lines, ZERO bottom inset strips, ZERO cutaway boxes!). High-craft Japanese Shonen/Seinen manga G-pen art ONLY, strict 2-color binary 30/70 ink (ZERO gray pixels!), 100% story-era consistent hero costumes (NO modern scuba wetsuits on ancient heroes!), HUGE 72-80% panel-height characters, 12 DISTINCT compact SFX, MASSIVE wide speech bubbles where EVERY ALL-CAPS KEYWORD is VISIBLY 1.5X-1.6X TALLER & 3X THICKER ULTRA-BOLD than the tiny thin non-keyword words, CHEST-LEVEL 38%-width \'BAIGIAIDENROI.COM\' plates (capital I before .COM!) in P4/P10/P11, TALL Wuxia bun + villain tumbling in P11, AND Mr. Tien\'s round glasses lenses showing ONLY two joyful curved upward black arches \'^ ^\' with pure blank white underneath in ALL THREE panels P4, P10, AND P11!',
+      'FINAL GUARDRAIL: Strict 3:2 wide landscape ratio, 0.5% white outer bleed keeping all 4 outer black borders visible and unclipped. Hex codes are color values only, never print them. EVERY panel is ONE SINGLE UNDIVIDED SEAMLESS SCENE (ZERO horizontal split lines, ZERO bottom inset boxes!) using STRICT 2-COLOR BINARY 30/70 B&W INK isolated on 75-80% PURE BLANK WHITE (#FFFFFF) PAPER (STRICTLY ZERO gray washes, ZERO gray water, ZERO gray skies/clouds/mountains/ground!). Side-tucked 6-8% MICRO-SFX (never squeezing top bubbles!), WIDE speech bubbles where EVERY ALL-CAPS KEYWORD is VISIBLY 1.8X-2.0X TALLER & 4X THICKER ULTRA-BOLD than the tiny hairline connecting words, EVERY listed keyword used EXACTLY ONCE (ZERO duplicates!), CHEST-LEVEL 38%-width \'BAIGIAIDENROI.COM\' plates (capital I before .COM!) in P4/P10/P11, TALL Wuxia bun + villain tumbling in P11, AND Mr. Tien\'s round glasses lenses showing ONLY two joyful curved upward black arches \'^ ^\' with pure blank white underneath in P4, P10, AND P11!',
       '=== [HẾT VERBATIM LOCKED SHELL] ===',
       '',
       '=== BẢNG TỰ SOI LỖI TRUNG THỰC 11 CỔNG (LẶP TỚI KHI 11/11 PASS) ===',
-      '1. [Cổng 1 - DIỆT 100% LỖI CẮT ĐÔI ĐÁY KHUNG / GẮN Ô PHỤ Ở ĐÁY]: Xác nhận 12/12 khung đều là 1 BỨC TRANH LIỀN MẠCH DUY NHẤT từ đỉnh tới đáy (0 đường kẻ ngang cắt khung, 0 ô hình chữ nhật nhỏ dán thêm ở đáy khung!)?',
-      '2. [Cổng 2 - CHỮ TỪ KHÓA (KW) TO GẤP RƯỠI (1.5X–1.6X) & IN ĐẬM SIÊU DÀY]: Xác nhận trong mọi bóng thoại, các từ nối mảnh nhỏ ~9pt còn TỪ KHÓA IN HOA to gấp 1.5x–1.6x chiều cao và dày gấp 3 lần để bật nổi ngay lập tức?',
-      '3. [Cổng 3 - HÌNH HỌC MỰC THUẦN TÚY TRÒNG KÍNH MR. TIẾN Ở CẢ P4, P10, P11]: Cả 3 khung P4, P10, P11 đều mô tả trong mỗi tròng kính tròn CHỈ CÓ 1 NÉT CONG ĐEN HƯỚNG LÊN ^ ^ với khoảng trắng tinh phía dưới?',
-      '4. [Cổng 4 - Chính Tả BAIGIAIDENROI.COM & 3 Biển Ngang Ngực 38% + Cao Trào P11]: Chữ cuối trước .COM là I hoa trên cả 3 biển đặt ngang ngực không bị che, P11 búi tóc cao + phản diện ngã + thoại khớp cao trào?',
-      '5. [Cổng 5 - BỘ CHUYỂN THỂ THỜI ĐẠI TRUYỆN (ERA-ADAPTER)]: Cấm tuyệt đối mặc đồ lặn hiện đại/ống thở cho nhân vật cổ trang ở P9 (vẽ lặn trong bong bóng phép thuật đúng thời đại!)?',
-      '6. [Cổng 6 - ĐỦ 12 SFX KHÁC NHAU 100% (0 TRÙNG WHOOSH!)]: Dùng đúng 12 SFX riêng biệt gọn sắc (8-12% ngang) không lấn bóng thoại?',
-      '7. [Cổng 7 - NHÂN VẬT TO 72-80% CHẠM THẲNG ĐÁY KHUNG THẬT]: P1-P11 cận cảnh lớn liền mạch, nền sau đầu nhân vật trắng tinh thoáng rộng?',
-      '8. [Cổng 8 - Nhị Phân 2 Màu 30/70 Sạch Xám]: 30% mảng đen đặc #000000 / 70% giấy trắng tinh #FFFFFF (0 tô xám mờ trên núi/nước/đất/áo)?',
-      '9. [Cổng 9 - Đủ ' + keywords.length + '/' + keywords.length + ' Từ Khóa Theo Đúng Thứ Tự Truyện 10A]: Khớp 100% [APP_DATA_BLOCK], thoại 2-4 từ tự nhiên, 0 dấu *?',
+      '1. [Cổng 1 - NHỊ PHÂN 2 MÀU 30/70 & 75–80% NỀN TRẮNG TINH SẠCH 100% XÁM]: Cả 12/12 khung (kể cả P8 dưới nước!) đều cô lập nhân vật trên 75-80% giấy trắng tinh #FFFFFF + 30% mảng đen đặc #000000 (0 trời xám, 0 nước xám, 0 núi/đền xám cao, 0 mây xám)?',
+      '2. [Cổng 2 - HẬU CẢNH CỰC THẤP <20% & 0 ĐƯỜNG CẮT ĐÔI ĐÁY KHUNG]: 12/12 khung là 1 bức tranh liền mạch duy nhất từ đỉnh tới đáy (0 đường kẻ ngang cắt khung, 0 ô hình phụ dán đáy)?',
+      '3. [Cổng 3 - TỪ KHÓA (KW) TO GẤP ĐÔI (1.8X–2.0X) & IN ĐẬM NÉT DÀY GẤP 4 LẦN]: Trong mọi bóng thoại, từ nối siêu mảnh ~7pt, còn TỪ KHÓA IN HOA to gấp 1.8x–2.0x và siêu đậm dày bật nổi ngay lập tức?',
+      '4. [Cổng 4 - DỜI MICRO-SFX (6-8% NGANG) RA HÔNG KHÔNG ÉP 2 BÓNG TRÊN]: Đủ 12 SFX không trùng lặp nằm gọn bên hông nhân vật, giải phóng trọn bề ngang đỉnh cho 2 bóng thoại rộng?',
+      '5. [Cổng 5 - ĐỦ ' + keywords.length + '/' + keywords.length + ' TỪ KHÓA & CẤM LẶP LẠI TỪ KHÓA]: Mỗi từ khóa xuất hiện ĐÚNG 1 LẦN theo thứ tự Truyện 10A (cấm lặp lại ở P12!), 1 KW/bóng, thoại 2-4 từ tự nhiên?',
+      '6. [Cổng 6 - HÌNH HỌC MỰC THUẦN TÚY TRÒNG KÍNH MR. TIẾN Ở CẢ P4, P10, P11]: Cả 3 khung P4, P10, P11 tròng kính tròn CHỈ CÓ 1 NÉT CONG ĐEN HƯỚNG LÊN ^ ^ với khoảng trắng tinh phía dưới?',
+      '7. [Cổng 7 - Chính Tả BAIGIAIDENROI.COM & 3 Biển Ngang Ngực 38% + Cao Trào P11]: Chữ I hoa trước .COM trên cả 3 biển đặt ngang ngực, P11 búi tóc cao + phản diện ngã?',
+      '8. [Cổng 8 - BỘ CHUYỂN THỂ THỜI ĐẠI TRUYỆN (ERA-ADAPTER)]: Cấm đồ lặn cao su hiện đại trên nhân vật cổ trang ở P8/P9?',
+      '9. [Cổng 9 - NHÂN VẬT CẬN CẢNH LỚN 72-80%]: P1-P11 nhân vật to chạm đáy thật, P12 quay lưng chiến thắng?',
       '10. [Cổng 10 - Bóng 3 Góc Tam Giác & Độ Dài Ngọt 700-880 Từ]: 12/12 khung ghi rõ TOP-LEFT + TOP-RIGHT + BOTTOM-RIGHT/LEFT, code block tiếng Anh thuần?',
       '11. [Cổng 11 - Khóa Không Tự Vẽ]: Chỉ xuất Báo cáo 11 Cổng + 1 code block FINAL IMAGE PROMPT (KHÔNG gọi tool vẽ ảnh)?',
       '',
@@ -5198,15 +5200,17 @@ var ELT_V95_ENGINE_GAS_ = (function () {
       '- Story Setting: ' + setting,
       '- Story 4 Acts (Part 10A — Nguồn cốt truyện & thời đại gốc):',
       storyText || '(Use chronological 4-act arc synced to the 12 panels below)',
-      '- ' + keywords.length + ' Keywords Chronologically Synced to 12 Panels + 12 Unique SFX:',
+      '- ' + keywords.length + ' Keywords Chronologically Synced to 12 Panels (USE EACH EXACTLY ONCE — ZERO DUPLICATES!) + 12 Side-Tucked Micro-SFX:',
       bucketLines
     ].join('\n');
 
+    var audit = auditCompiledPrompt('STORY', prompt);
     return {
       ready: keywords.length > 0,
       count: keywords.length,
       matchedInStory: synced.matchedCount,
       warning: syncWarn,
+      audit: audit,
       prompt: prompt
     };
   }
@@ -5218,13 +5222,61 @@ var ELT_V95_ENGINE_GAS_ = (function () {
       '2. Kiểm tra kỹ bên trong 2 tròng kính tròn của Thầy Tiến ở TẤT CẢ các khung xuất hiện (đặc biệt P10, P11 của Story và ô cameo WF/Prep/Vocab): xóa mọi chấm tròn đen, vẽ bên trong mỗi tròng kính DUY NHẤT 1 nét cong đen đậm hướng lên ^ ^ (bên dưới nét cong trắng tinh 100%, đang cười tít tắp) + má mochi siêu phính + áo sơ mi trắng tinh nơ chấm bi đen.',
       '3. Với ảnh PREP có bẫy kép: kiểm tra giới từ CHÍNH nằm trong KHUNG CHỮ NHẬT ĐEN ĐẶC (■, chữ trắng khổng lồ, hình vẽ theo nghĩa khung này) và giới từ BẪY nằm ngay bên phải trong VIÊN KHOANH TRÒN VIỀN ĐEN NỀN TRẮNG (◯, chữ đen đậm); đảm bảo không có chữ phụ tự bịa (HELP/SNIP/MONEY/LEFT?).',
       '4. Tẩy sạch toàn bộ mảng tô xám mờ về nhị phân 2 màu 30% đen đặc / 70% giấy trắng tinh và phóng tối đa kích thước chữ + hình cận cảnh.',
-      '5. Riêng ảnh STORY 12 khung: XÓA SẠCH mọi đường kẻ ngang cắt đôi đáy khung hoặc ô hình nhỏ dán thêm ở đáy khung (mỗi khung phải là 1 bức tranh liền mạch duy nhất từ đỉnh tới đáy!), và phóng TỪ KHÓA IN HOA (KW) trong mọi bóng thoại TO GẤP RƯỠI (1.5x) & IN ĐẬM SIÊU DÀY nổi bật hẳn so với các từ nối nhỏ mảnh.',
+      '5. Riêng ảnh STORY 12 khung: Tẩy sạch 100% khối xám/nước xám/mây xám về nền GIẤY TRẮNG TINH 75-80% phía trên (hậu cảnh cực thấp dưới 20%, 0 đường cắt đôi đáy khung!), thu gọn SFX ra hông không ép bóng thoại, và phóng TỪ KHÓA IN HOA (KW) trong mọi bóng thoại TO GẤP ĐÔI (1.8x-2.0x) & IN ĐẬM NÉT DÀY GẤP 4 LẦN từ nối mảnh.',
+      '6. Riêng ảnh WORD FORM: Thu mỏng hộp đen chứa từ gốc xuống chỉ 11-13% chiều cao ôm sát chữ trắng 1.5px, và phóng TỪ PHÁT SINH bên dưới to hết cỡ xếp khít nhau không chừa khoảng trắng dọc.',
       '-> Xuất lại ngay 1 bản tỷ lệ ngang 3:2 sắc nét hoàn hảo.'
     ].join('\n');
   }
 
+
+  // ==========================================================================
+  // V9.6 IMMUTABLE RUNTIME RULE GATEKEEPER (AUTO-VERIFIES EVERY COMPILED PROMPT!)
+  // Shared 1:1 between Frontend (v91_meta_prompt_engine.js) & Backend (gas/Mã.js).
+  // ==========================================================================
+  function auditCompiledPrompt(kind, promptText) {
+    var txt = String(promptText || '');
+    var low = txt.toLowerCase();
+    var checks = [
+      { id: 'R1_SHELL', ok: txt.indexOf('Generate ONE wide 3:2 horizontal landscape image following EVERY SINGLE specification below verbatim') !== -1 },
+      { id: 'R2_BRAND', ok: txt.indexOf('B-A-I-G-I-A-I-D-E-N-R-O-I.C-O-M') !== -1 && txt.indexOf('BAIGIAIDENROL') === -1 },
+      { id: 'R3_BW3070', ok: txt.indexOf('30/70') !== -1 && txt.indexOf('#000000') !== -1 && txt.indexOf('#FFFFFF') !== -1 },
+      { id: 'R4_MR_TIEN_ARCHES', ok: txt.indexOf('ONLY ONE thick joyful upward-curved solid-black ink crescent arch') !== -1 && low.indexOf('open eyeballs') === -1 && low.indexOf('dot pupils') === -1 },
+      { id: 'R5_TEXT_ONLY_TURN1', ok: txt.indexOf('TUYỆT ĐỐI KHÔNG GỌI CÔNG CỤ VẼ ẢNH') !== -1 },
+      { id: 'R6_11GATES', ok: txt.indexOf('BẢNG TỰ SOI LỖI TRUNG THỰC 11 CỔNG') !== -1 }
+    ];
+
+    if (kind === 'WF') {
+      checks.push({ id: 'R7_WF_SLIM_PILL', ok: txt.indexOf('ONLY 11-13% OF CELL HEIGHT MAX') !== -1 && txt.indexOf('26% OF CELL HEIGHT') === -1 });
+      checks.push({ id: 'R8_WF_GIANT_DERIVS', ok: txt.indexOf('1.8X TO 2.0X TALLER CAP HEIGHT') !== -1 && txt.indexOf('1.4X TO 1.6X TALLER') !== -1 });
+    } else if (kind === 'PREP') {
+      checks.push({ id: 'R7_PREP_BOX_MAIN', ok: txt.indexOf('SOLID JET-BLACK (#000000) RECTANGULAR FRAME') !== -1 });
+      checks.push({ id: 'R8_PREP_MACRO', ok: txt.indexOf('40-46% OF CELL HEIGHT') !== -1 });
+    } else if (kind === 'VOCAB') {
+      checks.push({ id: 'R7_VOCAB_MAXTEXT', ok: txt.indexOf('94-98% ACROSS CELL WIDTH') !== -1 });
+      checks.push({ id: 'R8_VOCAB_1LINE_2COL', ok: txt.indexOf('ONE MASSIVE SINGLE HORIZONTAL LINE') !== -1 });
+    } else if (kind === 'STORY') {
+      checks.push({ id: 'R7_STORY_ZERO_SPLIT_PURE_WHITE', ok: low.indexOf('bottom 15% strip') === -1 && low.indexOf('0.5pt horizon line') === -1 && txt.indexOf('75-80% PURE BLANK WHITE') !== -1 });
+      checks.push({ id: 'R8_STORY_2X_KW_MICRO_SFX', ok: txt.indexOf('1.8X TO 2.0X TALLER') !== -1 && txt.indexOf('4X THICKER') !== -1 && txt.indexOf('RELOCATE MICRO-SFX OUT OF THE TOP ZONE') !== -1 });
+    }
+
+    var passed = 0;
+    var failedIds = [];
+    for (var i = 0; i < checks.length; i++) {
+      if (checks[i].ok) passed++;
+      else failedIds.push(checks[i].id);
+    }
+    return {
+      ok: failedIds.length === 0,
+      passed: passed,
+      total: checks.length,
+      failedIds: failedIds,
+      badge: 'V9.6 • ' + passed + '/' + checks.length + ' Luật Khóa Cứng'
+    };
+  }
+
   global.ELT_V91_ENGINE = {
-    version: '9.5.0',
+    auditCompiledPrompt: auditCompiledPrompt,
+    version: '9.6.0',
     BUILTIN_PREP_TRAPS: BUILTIN_PREP_TRAPS,
     sanitizeVocabList: sanitizeVocabList,
     sanitizeWordFormList: sanitizeWordFormList,
@@ -5411,7 +5463,7 @@ function compileV91SuperMetaPromptGas_(kind, ctx, inv, story8A) {
       sectionTitle: "// WORD FORM FAMILIES",
       families: wfSource.length ? wfSource : ((ctx && ctx.lockedWf) || "")
     });
-    return "### IMAGE PROMPT 1 — WORD FORM (V9.5 ZERO-DEFECT MAX-SCALE SUPER META-PROMPT)\n\n" + builtWf.prompt;
+    return "### IMAGE PROMPT 1 — WORD FORM (V9.6 RULE-LOCKED SUPER META-PROMPT)\n\n" + builtWf.prompt;
   }
 
   if (kind === "PREP") {
@@ -5424,7 +5476,7 @@ function compileV91SuperMetaPromptGas_(kind, ctx, inv, story8A) {
       phrasalVerbs: sp.pvs,
       enableTraps: true
     });
-    return "### IMAGE PROMPT 2 — PREP & PHRASAL VERBS (V9.5 ZERO-DEFECT MAX-SCALE SUPER META-PROMPT)\n\n" + builtPrep.prompt;
+    return "### IMAGE PROMPT 2 — PREP & PHRASAL VERBS (V9.6 RULE-LOCKED SUPER META-PROMPT)\n\n" + builtPrep.prompt;
   }
 
   if (kind === "VOCAB") {
@@ -5441,7 +5493,7 @@ function compileV91SuperMetaPromptGas_(kind, ctx, inv, story8A) {
       themedGroups: themedGroups,
       items: flatVoc
     });
-    return "### IMAGE PROMPT 3 — VOCABULARY (V9.5 ZERO-DEFECT MAX-SCALE SUPER META-PROMPT)\n\n" + builtVoc.prompt;
+    return "### IMAGE PROMPT 3 — VOCABULARY (V9.6 RULE-LOCKED SUPER META-PROMPT)\n\n" + builtVoc.prompt;
   }
 
   var flatKw = String((inv && inv.vocInv) || (ctx && ctx.lockedVoc) || "").split("\n")
@@ -5454,7 +5506,7 @@ function compileV91SuperMetaPromptGas_(kind, ctx, inv, story8A) {
     storyText: String(story8A || ""),
     keywords: flatKw
   });
-  return "━━━━━━━━ PART 10C — 12-PANEL COMIC SUPER META-PROMPT (V9.5 ZERO-DEFECT) ━━━━━━━━\n\n" + builtStory.prompt;
+  return "━━━━━━━━ PART 10C — 12-PANEL COMIC SUPER META-PROMPT (V9.6 RULE-LOCKED) ━━━━━━━━\n\n" + builtStory.prompt;
 }
 
 function extractPlainInventoryP123_(p1Txt, p2Txt, p3Txt, lockedWf, lockedPrep, lockedVoc) {
@@ -6151,7 +6203,7 @@ function handleRunStage5SinglePart_(payload) {
   if (partNum === 6) {
     ctx.partsText = { 1: p1Txt, 2: p2Txt, 3: p3Txt };
     var inv6 = extractPlainInventoryP123_(p1Txt, p2Txt, p3Txt, ctx.lockedWf, ctx.lockedPrep, ctx.lockedVoc);
-    aiRes = { usedModel: "V9.5 ZERO-DEFECT Super Meta-Prompt Compiler (0 AI • 0.05s)", usedEndpoint: "local-v91", usedKeyIndex: 0, usedKeyMasked: "LOCAL", latencyMs: Date.now() - tStartAll };
+    aiRes = { usedModel: "V9.6 RULE-LOCKED Super Meta-Prompt Compiler (0 AI • 0.05s)", usedEndpoint: "local-v91", usedKeyIndex: 0, usedKeyMasked: "LOCAL", latencyMs: Date.now() - tStartAll };
     finalText = [
       compileV91SuperMetaPromptGas_("WF", ctx, inv6, ""),
       compileV91SuperMetaPromptGas_("PREP", ctx, inv6, ""),
@@ -6494,7 +6546,7 @@ function handleRerunStage5ImagePromptOnly_(payload) {
     ctx.partsText = { 1: p1Txt, 2: p2Txt, 3: p3Txt };
     var inv6 = extractPlainInventoryP123_(p1Txt, p2Txt, p3Txt, ctx.lockedWf, ctx.lockedPrep, ctx.lockedVoc);
     targetSub = (subTarget === "WF" || subTarget === "PREP" || subTarget === "VOCAB") ? subTarget : "WF";
-    aiRes = { usedModel: "V9.5 ZERO-DEFECT Super Meta-Prompt Compiler (0.05s)", usedEndpoint: "local-v91", usedKeyIndex: 0, usedKeyMasked: "LOCAL" };
+    aiRes = { usedModel: "V9.6 RULE-LOCKED Super Meta-Prompt Compiler (0.05s)", usedEndpoint: "local-v91", usedKeyIndex: 0, usedKeyMasked: "LOCAL" };
     promptOnly = compileV91SuperMetaPromptGas_(targetSub, ctx, inv6, "");
   } else if (partNum === 7) {
     var core7Pre = curText.replace(/\n*(?:#{1,4}\s*)?(?:IV\.\s*|5\.\s*)?(?:ONE\s+FINAL\s+)?(?:GRAMMAR\s+)?MINDMAP\s+IMAGE[\s\S]*$/i, "").trim();
@@ -6510,7 +6562,7 @@ function handleRerunStage5ImagePromptOnly_(payload) {
     var story8AOnly = head8ABPre.replace(/\n*(?:━+\s*|#{1,3}\s*)?PART\s*8B[\s\S]*$/i, "").trim();
     ctx.partsText = { 1: p1Txt, 2: p2Txt, 3: p3Txt };
     var inv10 = extractPlainInventoryP123_(p1Txt, p2Txt, p3Txt, ctx.lockedWf, ctx.lockedPrep, ctx.lockedVoc);
-    aiRes = { usedModel: "V9.5 ZERO-DEFECT Super Meta-Prompt Compiler (0.05s)", usedEndpoint: "local-v91", usedKeyIndex: 0, usedKeyMasked: "LOCAL" };
+    aiRes = { usedModel: "V9.6 RULE-LOCKED Super Meta-Prompt Compiler (0.05s)", usedEndpoint: "local-v91", usedKeyIndex: 0, usedKeyMasked: "LOCAL" };
     promptOnly = compileV91SuperMetaPromptGas_("STORY", ctx, inv10, story8AOnly);
   }
   var updatedText = "";

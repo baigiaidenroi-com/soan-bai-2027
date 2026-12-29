@@ -1,13 +1,13 @@
 {
-  "version": "10.10.2",
+  "version": "10.10.4",
   "autoReloadWhenIdle": false,
-  "note": "V10.10.2 MASTER MAX-SCALE (LÕI V9.3 — CHỮ + HÌNH TO NHẤT HẾT CỠ): (1) WORD FORM áp dụng Hình học kép TYPE-A/TYPE-B: ô 1-2 từ phát sinh phóng chữ to 95-105% cỡ gốc + mở rộng hình thành chữ L lấp kín cả bên phải lẫn đáy trái (0% khoảng trắng chết!), cấm chữ thừa MONEY/DONATE/LEFT?/RIGHT?/APPROVED; (2) PREP & PV phóng khối chữ + viên thuốc góc trên-trái lên 38-45% chiều cao ô, cấm vẽ người toàn thân nhỏ đứng xa (zoom cận cảnh macro tràn 92-95% vùng chữ L!), cấm hộp chữ HELP; (3) VOCAB phóng chữ 2 dòng tràn 92-98% bề ngang ô × 30-34% chiều cao ô + hình macro tràn sát 3 mép trái-phải-đáy trên nền trắng tinh 30/70; (4) STORY COMIC bóng thoại cực lớn chỉ 2-4 từ/bóng (KW to gấp 1.7 lần!), SFX gọn sắc không lấn bóng thoại, nhân vật lớn 72-80% khung, khóa dương tính mắt cười đóng kín ^ ^ trên cả P4/P10/P11 (xóa sạch từ kích mắt mở!), biển BAIGIAIDENROI.COM ngang ngực 38% không bị bóng thoại che + búi tóc kiếm hiệp cao ở P11; (5) Bổ sung nút so sánh Gốc/1-Bit ngay trên từng ô khay 6 ảnh & tăng lực lọc whiteClip=180.",
+  "note": "V10.10.4 MASTER V9.5 ZERO-SPLIT STORY + 1.5X ULTRA-BOLD KW + 100% FE<->BE PARITY: (1) DIỆT TẬN GỐC LỖI CẮT ĐÔI ĐÁY KHUNG STORY (xóa sạch 100% lệnh BOTTOM 15% strip và horizon line, khóa cứng mỗi khung là 1 BỨC TRANH LIỀN MẠCH DUY NHẤT từ đỉnh tới đáy — 0 đường kẻ ngang cắt khung, 0 ô hình phụ dán đáy!); (2) KHÓA CHỮ TỪ KHÓA (KW) TRONG MỌI BÓNG THOẠI STORY TO GẤP RƯỠI (1.5X–1.6X CHIỀU CAO) VÀ IN ĐẬM GẤP 3 LẦN các từ nối nhỏ mảnh (~9pt); (3) ĐỒNG BỘ 100% 1:1 FRONTEND <-> BACKEND: nhúng trọn bộ lõi V9.5 đầy đủ vào thẳng gas/Mã.js (không còn bản rút gọn!) đồng thời lưu cứng toàn bộ Kho Luật V9.5 vào cả ELT_MASTER_RULES_V99 (FE) lẫn ELT_SERVER_RULEBOOK_ (BE); (4) Bảo toàn trọn bộ hệ thống Bẫy Kép Prep (■ Khung chữ nhật đen chính theo hình + ◯ Khoanh tròn viền đen bẫy phụ + chú thích thanh giữa + nút bật/tắt & cold-load fallback lấy đủ bẫy Bước 4), khóa chính tả B-A-I-G-I-A-I-D-E-N-R-O-I.C-O-M, khóa hình học kính tròn ^ ^ diệt mắt chấm đen, Story-Era Adapter, 12 SFX không trùng, Word Form Hình học kép TYPE-A/B và bộ lọc 1-Bit Auto-Trim 0.5%.",
   "changelog": [
-    "L0-97 (WORD FORM MAX-SCALE): Hình học kép TYPE-A (chữ 95-105% + hình chữ L lấp kín đáy trái & phải) / TYPE-B (xếp kín đáy 96% + hình tràn phải), cấm chữ thừa MONEY/DONATE/LEFT?/RIGHT?/APPROVED.",
-    "L0-98 (PREP & VOCAB MAX-SCALE): Prep phóng chữ + viên thuốc lên 38-45% cao + cấm người toàn thân nhỏ + cấm hộp HELP; Vocab phóng từ khóa tràn 92-98% bề ngang ô × 30-34% cao + hình macro tràn 3 mép.",
-    "L0-99 (STORY MAX-SCALE & EYES LOCK): Bóng thoại rộng 2-4 từ/bóng với KW to gấp 1.7 lần, SFX gọn 10% rộng, nhân vật lớn 72-80%, xóa sạch từ khóa tiêu cực kích mắt mở trên P4/P10/P11, khóa biển BAIGIAIDENROI.COM ngang tầm ngực 38% & búi tóc P11 cao rõ.",
-    "L0-100 (TRAY UX & 1-BIT): Cập nhật nhãn nút Đóng Gói V9.3 đồng bộ, thêm nút so sánh nhanh Gốc/1-Bit ngay trên từng ô khay ảnh và tinh chỉnh whiteClip=180 / blackClip=96."
+    "L0-105 (STORY ZERO-SPLIT PANEL): Xóa sạch 100% cụm BOTTOM 15% strip và 0.5pt horizon line gây cắt đôi đáy khung ở cả FE và BE; khóa cứng mỗi khung truyện là 1 bức tranh liền mạch duy nhất từ đỉnh tới đáy (0 đường kẻ ngang cắt khung, 0 ô phụ dán đáy).",
+    "L0-106 (STORY 1.5X ULTRA-BOLD KW): Thiết lập phân cấp chữ 2 tầng cực đại trong mọi bóng thoại Story: từ nối nhỏ mảnh (~9pt) vs TỪ KHÓA IN HOA to gấp rưỡi (1.5x–1.6x chiều cao) và nét dày gấp 3 lần để bật nổi ngay từ cái nhìn đầu tiên.",
+    "L0-107 (100% FE<->BE RULE & ENGINE PARITY): Nhúng nguyên bản 100% lõi v91_meta_prompt_engine.js V9.5 vào gas/Mã.js (ELT_V95_ENGINE_GAS_) kèm trích xuất 3 Theme và Bẫy Kép Prep phía máy chủ; đồng bộ khóa cứng toàn bộ luật V9.5 vào cả ELT_MASTER_RULES_V99 (FE) và ELT_SERVER_RULEBOOK_ (BE).",
+    "L0-108 (COLD-LOAD SAFETY): Thêm getMergedStage5CtxV1014 hợp nhất execCtx + gradeCurationCacheV101 + DOM Bước 4 để nút Đóng Gói V9.5 và thanh xem trước Bẫy Kép Prep luôn đủ 100% dữ liệu bẫy ngay khi mới mở trang."
   ],
-  "buildId": "20261229_112500",
-  "updatedAtVN": "29/12/2026 11:25:00"
+  "buildId": "20261229_123500",
+  "updatedAtVN": "29/12/2026 12:35:00"
 }

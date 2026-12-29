@@ -1,4 +1,4 @@
-# NHẬT KÝ TIẾN ĐỘ — ELT STUDIO 2027 (V10.10.5)
+# NHẬT KÝ TIẾN ĐỘ — ELT STUDIO 2027 (V10.10.6)
 
 - [x] **V3.0.0-FINAL — LÕI OCR 3 TẦNG, BÀN SO SÁNH & MOBILE:** Lõi OCR 3 tầng, IndexedDB, Auto-Updater, 1-Click GitHub Deployer.
 - [x] **V7.x → V10.5.0 — ZERO-NLM, 4-GRADE MULTITASK, SOLVER & CLOUD SYNC:** Chạy trực tiếp 18+ Key Gemini/Groq, TSV Trả Bài đẩy Google Sheets, Giải Đề 3 dạng, xuất `.DOCX` OOXML A4 + 6 ảnh manga, đồng bộ PC ↔ Mobile.
@@ -32,3 +32,4 @@
 - [x] **V10.10.3 — MASTER DUAL-BADGE PREP TRAP & V9.4 ZERO-DEFECT ENGINE (29/12/2026):** Triển khai hệ thống Bẫy Kép Prep (`■` Khung chữ nhật đen nghĩa chính theo hình + `◯` Khoanh tròn viền đen nền trắng bẫy phụ + chú thích thanh giữa + toggle xem trước trong App), vá tận gốc lỗi `BAIGIAIDENROL.COM`, khóa hình học mực đóng kín `^ ^` chữa dứt điểm mắt tròn P10/P11/Prep/WF, bổ sung Story-Era Adapter + 12 SFX không trùng, và tối đa hóa cỡ chữ Word Form/Vocab (`L0-101`->`L0-104`).
 - [x] **V10.10.4 — MASTER V9.5 ZERO-SPLIT STORY + 1.5X BOLD KW + 100% FE<->BE PARITY (29/12/2026):** Diệt tận gốc lỗi cắt đôi đáy khung Story (`L0-105`), ép KW Story to gấp rưỡi 1.5x–1.6x & in đậm gấp 3 lần (`L0-106`), nhúng 100% lõi V9.5 vào `gas/Mã.js` và lưu cứng toàn bộ luật vào Kho Luật FE↔BE (`L0-107`), bổ sung cold-load fallback Bước 4 (`L0-108`).
 - [x] **V10.10.5 — MASTER V9.6 IMMUTABLE RULE-LOCKED (29/12/2026):** Đóng băng Vocab & Prep 10/10; đại phẫu Word Form (hộp đen siêu mỏng 11–13% ôm sát 1.5px + từ phát sinh to cực đại xếp khít, `L0-109`); đại phẫu Story (cô lập tiền cảnh 30/70 nền trên 75–80% trắng tinh diệt sạch khối xám, dời micro-SFX ra hông, KW to 1.8x–2.0x dày 4x & cấm lặp KW, `L0-110`/`L0-111`); gắn khiên tự kiểm định 8 luật cứng `auditCompiledPrompt` 1:1 FE↔BE và nâng lọc 1-Bit V4.3 (`L0-112`).
+- [x] **V10.10.6 — MASTER V9.7 MATURE SHONEN STORY OVERHAUL (29/12/2026):** Đóng băng 100% 3 khuôn Vocab, Word Form, Prep đạt chuẩn 10/10; đại phẫu Story (`L0-113`->`L0-115`): diệt nét chibi con nít & cảnh đứng toàn thân bằng tỷ lệ Shonen 7.5–8 đầu + ma trận 12 góc máy cận cảnh ngực/vai/mặt, khóa tối đa 3 bóng thoại/khung (cấm 4 góc), diệt từ khóa bịa ở P12, thêm speedlines 30/70, đồng bộ 1:1 FE↔BE.

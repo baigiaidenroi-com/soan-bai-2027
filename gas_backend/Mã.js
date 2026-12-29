@@ -1,5 +1,5 @@
 // =========================================================================================
-// ELT STUDIO 2027 V10.10.5 MASTER V9.1 SUPER META-PROMPT + 1-BIT AUTO-TRIM (ZERO STALE PROMPT META • PLOT-AGNOSTIC 12-CAMERA STORY-FAITHFUL COMIC • STRICT VN-EN STORY GRAMMAR & 12-BEAT LOGIC • 1-BIT 2.2PT STYLE PRESERVED) — Code.gs
+// ELT STUDIO 2027 V10.10.6 MASTER V9.1 SUPER META-PROMPT + 1-BIT AUTO-TRIM (ZERO STALE PROMPT META • PLOT-AGNOSTIC 12-CAMERA STORY-FAITHFUL COMIC • STRICT VN-EN STORY GRAMMAR & 12-BEAT LOGIC • 1-BIT 2.2PT STYLE PRESERVED) — Code.gs
 // - GĐ1: 3-Tier Storage (Cache / Properties<1KB / Drive+Sheets) + Auto-Discovery AI Key Hub
 // - GĐ2: Nạp 7 Nguồn + Hybrid OCR 3 Tầng + Checkpoint từng mẻ + Auto-Load Cumulative Memory
 // - GĐ3: Bóc 3 Danh Sách Trực Tiếp bằng Dàn API Keys (100% Zero-NLM, đã xóa sạch Lease-Lock)
@@ -8,7 +8,7 @@
 // =========================================================================================
 
 var ELT_V2 = {
-  VERSION: "10.10.5",
+  VERSION: "10.10.6",
   DEFAULT_ROOT_FOLDER_ID: "1JHWYshXAjkqq0hgBKc8-N-WnfLd5v1C0",
   ROOT_FOLDER_NAME: "SOAN_BAI_2027_ROOT",
   WORKBOOK_NAME: "ELT_Master_Database_V2",
@@ -34,8 +34,8 @@ var ELT_V2 = {
 // V10.7.0 UNIFIED SERVER RULEBOOK (1:1 PARITY WITH FRONTEND ELT_RULE_ENGINE / ELT_MASTER_RULES_V99)
 // =========================================================================================
 var ELT_SERVER_RULEBOOK_ = {
-  version: "10.10.5",
-  visualStoryLock: "PERMANENT V9.6 IMMUTABLE RULE-LOCK (1:1 FE<->BE PARITY + RUNTIME 8-GATE AUDITOR): (1) Special terms MUST include concise plain-VN [explanation]; (2) Story 4 Acts (10A): 1 unified logical world/timeline with STRICT VN-EN grammar + 3 Confusing Words pairs/Act using `Nhớ vầy cho dễ nè:`; (3) Comic 12 Panels (10C): Chronologically synced 1:1 to Story 10A, ISOLATED FOREGROUND 30/70 B&W ON 75-80% PURE BLANK WHITE PAPER (ZERO gray washes, ZERO gray water/clouds/mountains!), low unshaded cues <20% with ZERO horizontal split line or cutaway box, side-tucked 6-8% MICRO-SFX (never squeezing top bubbles!), WIDE bubbles with EVERY ALL-CAPS KEYWORD VISIBLY 1.8X-2.0X TALLER & 4X THICKER ULTRA-BOLD than tiny hairline connectors, 1 KW/bubble & ZERO duplicate KWs across 12 panels, Story-Era Adapter, chest-level 38% B-A-I-G-I-A-I-D-E-N-R-O-I.C-O-M plates + P11 Wuxia bun & villain tumbling; (4) Mr. Tien Pure Ink-Geometry Shut Arches (^ ^ with pure white below inside round lenses, positive cameo only); (5) Prep Dual-Badge Trap System (FROZEN 10/10: ■ Solid-Black Box Main Prep + ◯ Hollow White Circle Trap Prep + middle-bar legend); (6) Word Form RAZOR-SLIM 11-13% Snug Root Pill (1.5px fit, ZERO bloated black box!) + COLOSSAL Tightly-Packed Derivatives (1.8x-2.0x on 1-2 derivs + L-shape art; 1.4x-1.6x on 3 derivs; 1.15x-1.3x on 4-5 derivs; 2mm buffer; ZERO stray icon text); (7) Vocab FROZEN 10/10 (true 3-Theme grouping + 94-98% width text + double-wide 1-line cell for odd counts); (8) Strict Binary 30/70 1-Bit B&W + Exact spelling B-A-I-G-I-A-I-D-E-N-R-O-I.C-O-M (capital I before .COM!).",
+  version: "10.10.6",
+  visualStoryLock: "PERMANENT V9.7 IMMUTABLE RULE-LOCK (FROZEN 10/10 VOCAB+WF+PREP + MATURE SHONEN CLOSE-UP STORY): (1) Special terms MUST include concise plain-VN [explanation]; (2) Story 4 Acts (10A): 1 unified logical world/timeline with STRICT VN-EN grammar + 3 Confusing Words pairs/Act using `Nhớ vầy cho dễ nè:`; (3) Comic 12 Panels (10C): Chronologically synced 1:1 to Story 10A, MATURE 7.5-to-8-HEAD-TALL Weekly Shonen/Seinen anatomy (ZERO chibi, ZERO kids-cartoon faces, ZERO tiny full-body standing shots in P1-P9 — P1-P9 MUST be tight chest-up/shoulders-up/face close-ups across 12 varied cinematic angles!), SINGLE UNDIVIDED SEAMLESS SCENE (ZERO bottom split strips!), strict 2-color 30/70 B&W ink with crisp black Shonen speedlines on pure white sky (ZERO gray washes/gray water!), STRICTLY MAX 3 WIDE BUBBLES/PANEL (3-corner triangle ONLY, NEVER 4 corners!), EVERY ALL-CAPS KW VISIBLY 1.8X-2.0X TALLER & 4X THICKER ULTRA-BOLD, EXACT per-panel keyword lock (ZERO invented fake KWs in P12, ZERO duplicates!), 12 distinct side-tucked micro-SFX, Story-Era Adapter, chest-level 38% B-A-I-G-I-A-I-D-E-N-R-O-I.C-O-M plates + P11 Wuxia bun & villain tumbling; (4) Mr. Tien Pure Ink-Geometry Shut Arches (^ ^ with pure white below inside round lenses, positive cameo only); (5) Vocab, Word Form (slim 11-13% root pill + colossal derivs), & Prep Dual-Badge (■/◯): 100% FROZEN 10/10!",
   spec: {
     wfTotal: 25, wfMust: 15, wfBonus: 10,
     vocTotal: 50, vocThemeCaps: [17, 17, 16], vocThemeMust: [12, 12, 11], vocMinW: 2, vocMaxW: 3,
@@ -2423,7 +2423,7 @@ function handleSaveOcrBatchCheckpoint_(payload) {
   if (!incomingRunId) incomingRunId = "RUN_" + Date.now();
 
   var batchJsonObj = {
-    version: "10.10.5",
+    version: "10.10.6",
     jobKey: unitKey,
     runId: incomingRunId,
     batchIndex: batchIndex,
@@ -2454,7 +2454,7 @@ function handleSaveOcrBatchCheckpoint_(payload) {
     var manifest = null;
     if (rawMan) { try { manifest = JSON.parse(rawMan); } catch (eM) {} }
     if (!manifest || (manifest.runId && incomingRunId && String(manifest.runId) !== incomingRunId)) {
-      manifest = { version: "10.10.5", jobKey: unitKey, runId: incomingRunId, gradeCode: gCode, unitName: safeUnit, totalBatches: totalBatches, batches: {} };
+      manifest = { version: "10.10.6", jobKey: unitKey, runId: incomingRunId, gradeCode: gCode, unitName: safeUnit, totalBatches: totalBatches, batches: {} };
     }
     manifest.runId = incomingRunId;
     manifest.totalBatches = totalBatches;
@@ -4326,7 +4326,7 @@ function generateLiteralPart8BFrom8A_(part8AText) {
   }).join("\n");
 }
 // =========================================================================================
-// V10.10.5 EMBEDDED FULL V9.6 IMMUTABLE RULE-LOCKED ENGINE (100% 1:1 PARITY WITH FRONTEND!)
+// V10.10.6 EMBEDDED FULL V9.7 MASTER ENGINE (100% 1:1 PARITY WITH FRONTEND!)
 // Auto-synced verbatim from v91/v91_meta_prompt_engine.js — ZERO drift between FE and BE!
 // =========================================================================================
 var ELT_V95_ENGINE_GAS_ = (function () {
@@ -4334,7 +4334,7 @@ var ELT_V95_ENGINE_GAS_ = (function () {
   (function (window) {
 /**
  * ============================================================================
- * ELT STUDIO 2027 - V9.6 IMMUTABLE RULE-LOCKED MASTER (FROZEN VOCAB/PREP + MAX WF + PURE B&W 2X-KW STORY)
+ * ELT STUDIO 2027 - V9.7 MASTER (FROZEN 10/10 VOCAB+WF+PREP + MATURE SHONEN CLOSE-UP 2X-KW STORY)
  * Zero-dependency, 100% deterministic assembly (0 AI calls, ~0.05s execution).
  * V9.6 Breakthrough Upgrades:
  *  1. PREP DUAL-BADGE TRAP SYSTEM: For phrases with an exam confusion trap:
@@ -5106,7 +5106,7 @@ var ELT_V95_ENGINE_GAS_ = (function () {
     cfg = cfg || {};
     var unitName = cfg.unitName || 'UNIT: STORY COMIC';
     var setting = cfg.storySetting || 'Bám sát 100% bối cảnh, thời đại và nhân vật trong Truyện 4 Hồi (10A) bên dưới.';
-    var castBible = cfg.castBible || 'Giữ nguyên 100% tạo hình nhân vật chính và phản diện của Truyện 10A theo nét Manga Shonen/Seinen Nhật Bản trưởng thành (tóc đen đặc bóng, trang phục thuần trắng/đen đặc 1-bit phù hợp đúng thời đại truyện!).';
+    var castBible = cfg.castBible || 'Giữ nguyên 100% nhân vật chính & phản diện của Truyện 10A với tỷ lệ giải phẫu MANGA SHONEN/SEINEN TRƯỞNG THÀNH 7.5–8 ĐẦU (xương hàm sắc cạnh góc cạnh, mắt anime sắc bén dữ dội có điểm sáng trắng, vai ngực rộng, tóc đen tuyền bóng tỉa gai sắc — TUYỆT ĐỐI CẤM vẽ thân hình lùn chibi trẻ con 4 đầu!).';
     var storyText = String(cfg.storyText || '').trim();
 
     var synced = extractKeywordsInStoryOrder(storyText, cfg.keywords || []);
@@ -5118,18 +5118,31 @@ var ELT_V95_ENGINE_GAS_ = (function () {
       var pIdx = Math.min(11, Math.floor((i * 12) / Math.max(1, keywords.length)));
       panelBuckets[pIdx].push(keywords[i]);
     }
+
     var uniqueSfxList = ['WHOOSH!', 'CRACK!', 'BOOM!', 'POOF!', 'THUD!', 'ZAP!', 'GASP!', 'SPLASH!', 'SWISH!', 'HONK!', 'BLAST!', 'SHING!'];
+    var cameraMatrix = [
+      'P1 [CAMERA: Tight CHEST-UP 3/4 Hero Action Shot, torso cut at bottom edge, sharp speedlines on pure white sky]',
+      'P2 [CAMERA: EXTREME FACE & SHOULDERS CLOSE-UP (head = 45% panel height!), fierce intense Shonen eyes & brow, forearm raised]',
+      'P3 [CAMERA: Dynamic LOW-ANGLE WAIST-UP Hero Bow/Action Foreshortening, weapon/arm thrusting toward viewer, pure-black impact speedlines]',
+      'P4 [CAMERA: Tight CHEST-UP Two-Shot — MR. TIEN #1 (spiky hair + headband, lenses show ONLY shut curved ^ ^ black arches, CHEST-LEVEL 38% BAIGIAIDENROI.COM plate) beside shocked handsome Shonen lead]',
+      'P5 [CAMERA: Dynamic OVER-THE-SHOULDER / WAIST-UP 3/4 Action Shot, character rushing forward, torso cut cleanly at bottom border]',
+      'P6 [CAMERA: EXTREME DIAGONAL DUTCH-ANGLE CHEST-UP Face-Off Close-Up between fierce hero & dark jet-black villain silhouette, explosive action lines]',
+      'P7 [CAMERA: Tight EMOTIONAL CHEST-UP Two-Shot (handsome sharp hero + graceful mature heroine, intense expressive faces filling center)]',
+      'P8 [CAMERA: Dramatic FORESHORTENED CHEST-UP Mid-Action Dive/Rescue Close-Up (bare-faced era-faithful hero with crisp white-and-black ink water splashes & air bubbles on PURE WHITE PAPER — ZERO gray water wash!)]',
+      'P9 [CAMERA: Heroic LOW-ANGLE SHOULDERS-UP Determination Close-Up (sharp jawline & fierce eyes, dynamic flowing hair on pure white sky)]',
+      'P10 [CAMERA: Dynamic DIAGONAL CHASE WAIST-UP — MR. TIEN #2 (huge fluffy curly hair, lenses show ONLY shut curved ^ ^ black arches, CHEST-LEVEL 38% BAIGIAIDENROI.COM front plate on giant comedy ride) beside focused Shonen leads]',
+      'P11 [CAMERA: Explosive CLIMAX WAIST-UP — MR. TIEN #3 (TALL dramatic Wuxia topknot bun + flowing black ribbon, lenses show ONLY shut curved ^ ^ black arches, CHEST-LEVEL 38% BAIGIAIDENROI.COM plate on giant megaphone) beside hero while dark villain TUMBLES HEAD-OVER-HEELS at bottom-right]',
+      'P12 [CAMERA: Heroic WAIST-UP / BACK-VIEW Victory Finale looking out into pure blinding white sky with crisp victory sparkles]'
+    ];
+
     var bucketLines = panelBuckets.map(function (b, idx) {
       var actNum = Math.floor(idx / 3) + 1;
-      var sfxTag = ' [MICRO-SFX side: ' + uniqueSfxList[idx] + ']';
-      var tag = idx === 3
-        ? (' (Act 2' + sfxTag + ' - MR. TIEN #1: spiky hair + headband, lenses show ONLY shut curved ^ ^ black arches, CHEST-LEVEL 38% BAIGIAIDENROI.COM plate)')
-        : (idx === 9
-          ? (' (Act 4' + sfxTag + ' - MR. TIEN #2: huge fluffy curly hair, lenses show ONLY shut curved ^ ^ black arches, CHEST-LEVEL 38% BAIGIAIDENROI.COM plate)')
-          : (idx === 10
-            ? (' (Act 4' + sfxTag + ' - MR. TIEN #3 CLIMAX VS VILLAIN: TALL Wuxia topknot bun + ribbon, lenses show ONLY shut curved ^ ^ black arches, CHEST-LEVEL 38% BAIGIAIDENROI.COM plate, villain tumbling)')
-            : (' (Act ' + actNum + sfxTag + ')')));
-      return '  * P' + (idx + 1) + tag + ': ' + b.join(' | ');
+      var bubblePlan = b.length >= 4
+        ? ('EXACTLY 3 bubbles ONLY (NEVER 4!): B1 Top-Left [' + b[0] + '], B2 Top-Right [' + b[1] + '], B3 Wide Bottom [' + b[2] + ' + ' + b[3] + ']')
+        : (b.length === 3
+          ? ('EXACTLY 3 bubbles ONLY: B1 Top-Left [' + b[0] + '], B2 Top-Right [' + b[1] + '], B3 Bottom [' + b[2] + ']')
+          : ('EXACTLY ' + Math.max(1, b.length) + ' bubbles: ' + b.join(' | ')));
+      return '  * ' + cameraMatrix[idx] + ' | Act ' + actNum + ' | Micro-SFX (side): ' + uniqueSfxList[idx] + ' | ' + bubblePlan;
     }).join('\n');
 
     var syncWarn = !storyText
@@ -5139,60 +5152,61 @@ var ELT_V95_ENGINE_GAS_ = (function () {
         : null);
 
     var prompt = [
-      'LỆNH THỰC THI BẮT BUỘC: Ở lượt này CHỈ XUẤT VĂN BẢN (TUYỆT ĐỐI KHÔNG GỌI CÔNG CỤ VẼ ẢNH!). Truyện 4 Hồi và đủ ' + keywords.length + ' từ khóa (xếp đúng thứ tự thời gian Truyện 10A, 12 SFX không trùng lặp!) đã nạp đủ 100% ở [APP_DATA_BLOCK] - thực thi ngay, KHÔNG hỏi thêm dữ liệu!',
+      'LỆNH THỰC THI BẮT BUỘC: Ở lượt này CHỈ XUẤT VĂN BẢN (TUYỆT ĐỐI KHÔNG GỌI CÔNG CỤ VẼ ẢNH!). Truyện 4 Hồi và đủ ' + keywords.length + ' từ khóa (đã khóa góc máy điện ảnh 12 khung + chia đúng tối đa 3 bóng thoại/khung!) đã nạp đủ 100% ở [APP_DATA_BLOCK] - thực thi ngay, KHÔNG hỏi thêm dữ liệu!',
       '',
-      'VAI TRÒ: Đạo diễn Truyện Tranh Manga Hàng Đầu (Weekly Shonen/Seinen Manga Director) và Chuyên gia Ngôn Ngữ Học Tiếng Anh.',
-      'NHIỆM VỤ: Chuyển thể 1:1 TRUYỆN 4 HỒI và đủ ' + keywords.length + ' TỪ KHÓA trong [APP_DATA_BLOCK] thành 12 khung manga 3:2 ngang theo TIÊU CHUẨN V9.6 IMMUTABLE PURE B&W + 2X BOLD KW: (1) DIỆT 100% KHỐI XÁM & NỀN PHONG CẢNH CAO (áp dụng ĐÚNG CÔNG NGHỆ CÔ LẬP TIỀN CẢNH 30/70 ĐEN ĐẶC / GIẤY TRẮNG TINH như ảnh Vocab & Prep!: 75–80% KHÔNG GIAN PHÍA TRÊN & SAU LƯNG NHÂN VẬT LÀ GIẤY TRẮNG TINH #FFFFFF TUYỆT ĐỐI — CẤM trời xám, CẤM mây xám, CẤM núi/đền/tường cao phía sau, CẤM phủ nước xám kín khung P8 — mọi chi tiết mặt đất/sóng nước CHỈ chấm phá 1-2 nét đen trắng tinh cực thấp dưới 20% chân khung và KHÔNG CÓ ĐƯỜNG KẺ NGANG CẮT ĐÔI KHUNG!), (2) ĐẨY CHỮ TỪ KHÓA (KW) TRONG MỌI BÓNG THOẠI TO GẤP ĐÔI (1.8X–2.0X CHIỀU CAO!) & IN ĐẬM NÉT SIÊU DÀY GẤP 4 LẦN từ nối siêu nhỏ mảnh (~7pt): dời SFX thu siêu gọn (6-8% ngang) xuống mép hông nhân vật (CẤM đặt SFX giữa 2 bóng thoại trên gây chèn ép!), mở rộng bóng thoại ngang tối đa, MỖI BÓNG CHỈ CHỨA ĐÚNG 1 TỪ KHÓA & CẤM LẶP LẠI BẤT KỲ TỪ KHÓA NÀO Ở P12!, (3) STORY-ERA ADAPTER (cấm đồ lặn cao su hiện đại trên nhân vật cổ trang), (4) MR. TIẾN Ở P4/P10/P11 tròng kính CHỈ có 1 nét cong đen đóng kín \'^ ^\' + 3 biển ngang ngực 38% \'B-A-I-G-I-A-I-D-E-N-R-O-I.C-O-M\' + P11 búi tóc cao & phản diện ngã. Tự soi lỗi 11 Cổng tới khi 11/11 PASS rồi xuất DUY NHẤT 1 code block FINAL IMAGE PROMPT tiếng Anh (700-880 từ) COPY NGUYÊN VĂN 100% [VERBATIM LOCKED SHELL].',
+      'VAI TRÒ: Đạo diễn Truyện Tranh Manga Hàng Đầu Weekly Shonen Jump (phong cách Demon Slayer / Jujutsu Kaisen / Slam Dunk) và Chuyên gia Ngôn Ngữ Học Tiếng Anh.',
+      'NHIỆM VỤ: Chuyển thể 1:1 TRUYỆN 4 HỒI và đủ ' + keywords.length + ' TỪ KHÓA trong [APP_DATA_BLOCK] thành 12 khung manga 3:2 ngang theo TIÊU CHUẨN V9.7 MATURE SHONEN CINEMATIC: (1) DIỆT TẬN GỐC NÉT VẼ CON NÍT / CHIBI / ĐỨNG TOÀN THÂN BÉ XÍU: Toàn bộ nhân vật chính & phản diện BẮT BUỘC vẽ tỷ lệ giải phẫu MANGA SHONEN/SEINEN TRƯỞNG THÀNH 7.5–8 ĐẦU (xương hàm góc cạnh sắc sảo, ánh mắt dữ dội trưởng thành, vai ngực mạnh mẽ, tóc đen đặc tỉa gai sắc — CẤM TUYỆT ĐỐI đầu to tròn chibi 4 đầu, CẤM vẽ nhân vật đứng lọt thỏm từ đầu tới chân ở P1–P9!); BẮT BUỘC cắt khung CẬN CẢNH NGỰC-TRỞ-LÊN / VAI-TRỞ-LÊN / CẬN MẶT (CHEST-UP / SHOULDERS-UP / FACE CLOSE-UP) theo đúng 12 góc máy trong [APP_DATA_BLOCK] để khuôn mặt sắc nét chiếm 35–45% chiều cao khung & thân cắt tự nhiên ở viền đáy khung thật (0 đường kẻ ngang cắt đáy khung!), (2) KHÓA CHẾT TỐI ĐA 3 BÓNG THOẠI / KHUNG (TAM GIÁC 3 GÓC — TUYỆT ĐỐI CẤM VẼ 4 BÓNG 4 GÓC LÀM ÉP NHỎ NHÂN VẬT!), mở rộng bóng thoại ngang tối đa & đẩy MỌI TỪ KHÓA (KW) TO GẤP ĐÔI (1.8X–2.0X) + IN ĐẬM SIÊU DÀY NỔI BẬT HẲN SO VỚI TỪ NỐI MẢNH NHỎ, dời 12 micro-SFX (6-8%) gọn ra hông; DÙNG ĐÚNG 100% TỪ KHÓA ĐƯỢC CHIA Ở TỪNG KHUNG (CẤM BỊA TỪ KHÓA GIẢ Ở P12!), (3) NHỊ PHÂN 2 MÀU 1-BIT 30/70 ĐEN ĐẶC / GIẤY TRẮNG TINH + ĐƯỜNG SPEEDLINES SHONEN SẮC BÉN TRÊN NỀN TRẮNG TINH (0 tô xám mờ, 0 nước xám P8, 0 nền phong cảnh xám cao!), (4) STORY-ERA ADAPTER + MR. TIẾN Ở P4/P10/P11 tròng kính CHỈ có 1 nét cong đen đóng kín \'^ ^\' + 3 biển ngang ngực 38% \'B-A-I-G-I-A-I-D-E-N-R-O-I.C-O-M\' + P11 búi tóc kiếm hiệp cao & phản diện ngã lộn nhào. Tự soi lỗi 11 Cổng tới khi 11/11 PASS rồi xuất DUY NHẤT 1 code block FINAL IMAGE PROMPT tiếng Anh (740-920 từ) COPY NGUYÊN VĂN 100% [VERBATIM LOCKED SHELL].',
       '',
       '=== [VERBATIM LOCKED SHELL - COPY NGUYÊN VĂN 100% KỂ CẢ DÒNG ĐẦU TIÊN] ===',
       'Generate ONE wide 3:2 horizontal landscape image following EVERY SINGLE specification below verbatim (strict 3:2 widescreen ratio, width 1.5x height - NEVER square 1:1).',
       '',
-      'Flat front-facing 2D 12-panel Japanese Shonen/Seinen action-comedy manga page filling 99% of a pure blinding white (#FFFFFF) 3:2 canvas in an exact 4-columns-wide x 3-rows-tall grid (Row 1: P1-P4; Row 2: P5-P8; Row 3: P9-P12), with ONLY a razor-thin 0.5% (~4px) outer white perimeter outside the outermost 3pt solid-black panel borders — ultra-tight to all four edges YET keeping 100% of all four solid-black outer borders cleanly intact and unclipped! Clean 2mm white gutters. ZERO page title, ZERO panel numbers, ZERO asterisks *, ZERO watermarks.',
+      'Flat front-facing 2D 12-panel Weekly Shonen Jump action-comedy manga page filling 99% of a pure blinding white (#FFFFFF) 3:2 canvas in an exact 4-columns-wide x 3-rows-tall grid (Row 1: P1-P4; Row 2: P5-P8; Row 3: P9-P12), with ONLY a razor-thin 0.5% (~4px) outer white perimeter outside the outermost 3pt solid-black panel borders — ultra-tight to all four edges YET keeping 100% of all four solid-black outer borders cleanly intact and unclipped! Clean 2mm white gutters. ZERO page title, ZERO panel numbers, ZERO asterisks *, ZERO watermarks.',
       '',
-      'STRICT BINARY 2-COLOR PURE-WHITE-BACKGROUND ISOLATED FOREGROUND RULE (EXACT SAME CRISP 30/70 B&W CONTRAST AS A WOODCUT/INK POSTER — ZERO GRAY PIXELS, ZERO SCENIC BACKGROUNDS!):',
-      '- EXCLUSIVELY TWO VALUES ACROSS ALL 12/12 PANELS: SOLID JET-BLACK (#000000, 30% punchy ink fills on glossy hair, villain dark armor, bold clothing accents, cast shadows) AND PURE BLINDING UNTOUCHED WHITE (#FFFFFF, 70% pure blank paper on skin, white robes, AND THE ENTIRE OPEN BACKGROUND!).',
-      '- STRICTLY ZERO GRAY WASHES, ZERO GRAY TONES, ZERO GRAY CLOUDS, ZERO GRAY WATER, ZERO GRAY MOUNTAINS, ZERO GRAY GROUND, ZERO GRAY SKIN/CLOTHES, ZERO HALFTONE DOTS, ZERO PENCIL SHADING, ZERO CROSSHATCHING!',
-      '- 75-80% PURE BLANK WHITE UPPER SKY + LOW MINIMALIST UNSHADED BASE CUES + ZERO SPLIT PANELS:',
-      '  * EVERY panel (12/12) is ONE SINGLE UNDIVIDED SEAMLESS SCENE from top border to bottom border (STRICTLY ZERO horizontal black divider lines, ZERO bottom cutaway boxes, ZERO picture-in-picture strips!).',
-      '  * Isolate HUGE foreground manga characters floating cleanly against 100% PURE EMPTY BLINDING WHITE (#FFFFFF) PAPER across the ENTIRE upper 75-80% of EVERY panel! STRICTLY FORBIDDEN tall mountains, tall temples/gates, full-panel clouds, lightning skies, gray forests, or full-panel gray underwater washes climbing behind characters!',
-      '  * Keep any minimal environmental cues (2 crisp unshaded ink wave lines + floating white-and-black ink air bubbles for underwater P8, or 1-2 minimalist pure-white rock/grass outlines at characters\' feet) STRICTLY LOW within the lowest 20% around the character\'s base with PURE WHITE (#FFFFFF) INTERIORS and ZERO gray shading and ZERO horizontal split line!',
-      '- High-craft mature Japanese Shonen/Seinen manga G-pen art (sharp tapered 3.8pt foreground contours, handsome anime jawlines, glossy solid-black hair with sharp triangular white shine cuts, dynamic poses — NEVER childish western cartoons!).',
-      '- 100% STORY-ERA ADAPTER: Keep ALL hero/villain costumes strictly faithful to Story 10A\'s era (for underwater diving in an ancient story, draw the ancient hero swimming bare-faced with pure-white ink air bubbles on PURE WHITE PAPER — NEVER a modern rubber wetsuit, diving tank, or gray water fill!). ONLY Mr. Tien\'s 3 comedy props may clash anachronistically!',
+      'MATURE WEEKLY SHONEN/SEINEN MANGA ANATOMY & CINEMATIC CLOSE-UP FRAMING (ZERO CHIBI, ZERO KIDS-BOOK CARTOONS, ZERO TINY FULL-BODY STANDING FIGURES IN P1-P9!):',
+      '- Art Benchmark: Authentic 1990s-2000s high-craft Japanese Shonen/Seinen manga mastery (inspired by Demon Slayer, Jujutsu Kaisen, and Slam Dunk ink precision) — sharp angular chiseled jawlines, fierce intense mature anime eyes with crisp white catchlights, defined cheekbones, athletic shoulders, glossy solid jet-black hair with sharp triangular white shine cuts, dynamic foreshortened hands and weapons, bold tapered 3.8pt G-pen foreground contours and crisp 1.2pt inner cloth/facial linework!',
+      '- STRICT 7.5-TO-8-HEAD-TALL TEEN/ADULT PROPORTIONS FOR HERO, HEROINE & VILLAIN: STRICTLY FORBIDDEN cute chibi proportions, big round toddler heads, stubby child legs, or childish western cartoon faces! (ONLY Mr. Tien is adorably chubby/round — every story hero, heroine, and villain MUST look cool, sharp, and mature!)',
+      '- MANDATORY EXTREME CLOSE-UPS & CHEST-UP / WAIST-UP FRAMING ACROSS P1-P9 (BAN FULL-BODY HEAD-TO-TOE STANDING SHOTS!): Across Panels P1 through P9, zoom 2.5X CLOSER so characters are framed strictly CHEST-UP, SHOULDERS-UP, FACE CLOSE-UP, or WAIST-UP (their torso/waist extends cleanly off the true bottom panel border — NEVER show tiny full-body figures with feet standing in the middle of an empty white box!). Follow the EXACT 12 varied cinematic camera angles specified in [APP_DATA_BLOCK]!',
+      '- SINGLE UNDIVIDED SEAMLESS SCENE PER PANEL (ZERO SPLIT PANELS, ZERO BOTTOM INSET STRIPS, ZERO INTERNAL HORIZONTAL DIVIDER LINES!): Every panel is ONE unified continuous manga frame from top border to bottom border!',
       '',
-      'COLOSSAL 1.8X-2.0X ULTRA-BOLD IMPACT-BLACK KEYWORDS IN WIDE BUBBLES + SIDE-TUCKED MICRO-SFX (ZERO DUPLICATE KEYWORDS!):',
-      '- RELOCATE MICRO-SFX OUT OF THE TOP ZONE: Place the 12 assigned DISTINCT compact SFX (WHOOSH!, CRACK!, BOOM!, POOF!, THUD!, ZAP!, GASP!, SPLASH!, SWISH!, HONK!, BLAST!, SHING!) at MICRO-COMPACT 6-8% PANEL WIDTH tucked neatly near the character\'s MID-SIDE/LOWER ACTION — STRICTLY FORBIDDEN placing big SFX banners between the top-left and top-right speech bubbles!',
-      '- MASSIVE WIDE HORIZONTAL SPEECH BUBBLES: With the top center completely free of huge SFX, make the 2 top bubbles (TOP-LEFT & TOP-RIGHT) and 1 bottom bubble (BOTTOM-LEFT or BOTTOM-RIGHT) WIDE, GENEROUS ROUNDED OVALS/PILLS filling maximum horizontal space without covering faces or Mr. Tien\'s chest plates!',
-      '- EXTREME 2-TIER KEYWORD POP (1.8X-2.0X TALLER & 4X THICKER ULTRA-BOLD!): Inside EVERY SINGLE SPEECH BUBBLE:',
-      '  * NON-KEYWORD CONNECTING WORDS (strictly 1-2 tiny short words max, e.g., "Our", "burns!", "Save", "Stop"): Render in TINY, DELICATE, HAIRLINE-THIN regular lowercase/sentence-case comic text (~7pt height, super-thin strokes) on a small secondary line!',
-      '  * TARGET KEYWORDS (EVERY ALL-CAPS KEYWORD from [APP_DATA_BLOCK]): Render on the dominant center line(s) in COLOSSAL, EXTRA-HEAVY, ULTRA-FAT IMPACT/ANTON BLOCK SOLID JET-BLACK (#000000) UPPERCASE LETTERING — UNMISTAKABLY 1.8X TO 2.0X TALLER (180-200% CAP HEIGHT!) AND 4X THICKER SOLID-BLACK STROKE WEIGHT than the tiny thin connecting words! Example visual pop: tiny hairline "Our" -> MASSIVE ULTRA-FAT 2X-TALL "ANCIENT CITY" -> tiny hairline "burns!"',
-      '- STRICT 1-KEYWORD-PER-BUBBLE & ZERO DUPLICATE KEYWORDS: Use EVERY ONE of the ' + keywords.length + ' listed keywords EXACTLY ONCE in its assigned panel (STRICTLY ZERO repeated keywords across panels — NEVER repeat ANNUAL MIGRATION, POSSESS TALENT, or REMOTE LOCATION in P12!). Keep EVERY bubble ultra-short (2-4 total words!) so EVERY keyword prints GIANT on A4 paper!',
+      'STRICT BINARY 2-COLOR 30/70 PURE B&W MANGA INK + SHONEN SPEEDLINES ON PURE WHITE SKY (ZERO GRAY WASHES, ZERO TALL SCENIC BACKGROUNDS!):',
+      '- EXCLUSIVELY TWO VALUES ACROSS ALL 12/12 PANELS: SOLID JET-BLACK (#000000, 30% punchy ink fills on glossy hair, villain dark armor, bold clothing accents, dramatic cast shadows) AND PURE BLINDING UNTOUCHED WHITE (#FFFFFF, 70% pure blank paper on skin, white robes, AND open sky!).',
+      '- STRICTLY ZERO GRAY WASHES, ZERO GRAY WATER, ZERO GRAY CLOUDS, ZERO GRAY MOUNTAINS, ZERO GRAY SKIN/CLOTHES, ZERO HALFTONE SCREENTONES, ZERO PENCIL SHADING!',
+      '- DYNAMIC SHONEN ENERGY ON PURE WHITE PAPER: Keep the open backdrop behind heads and speech bubbles 100% PURE BLANK WHITE (#FFFFFF) accented ONLY with crisp razor-sharp pure-black G-pen speedlines / impact bursts in intense action panels (P1, P3, P6, P11) — NEVER dull gray scenic mountains, tall temples, or gray underwater fills!',
+      '- 100% STORY-ERA ADAPTER: Keep ALL hero/villain costumes strictly faithful to Story 10A\'s era (for underwater action in an ancient story, frame the bare-faced ancient hero CHEST-UP with crisp white-and-black ink splashes and air bubbles on PURE WHITE PAPER — NEVER a modern rubber wetsuit or gray water!). ONLY Mr. Tien\'s 3 comedy props may clash anachronistically!',
       '',
-      'HUGE 72-80% CHARACTERS + MR. TIEN PURE-INK CLOSED \'^ ^\' ARCHES + CHEST-LEVEL 38% \'BAIGIAIDENROI.COM\' PLATES (P4, P10, P11 ONLY!):',
+      'STRICTLY MAX 3 WIDE SPEECH BUBBLES PER PANEL (3-CORNER TRIANGLE ONLY — NEVER 4 BUBBLES!) + MASSIVE 2X ULTRA-BOLD IMPACT-BLACK KEYWORDS:',
+      '- HARD 3-BUBBLE CEILING (CRITICAL!): Draw STRICTLY AT MOST 3 SPEECH BUBBLES PER PANEL arranged in an asymmetric 3-corner triangle: 2 WIDE staggered bubbles at TOP-LEFT & TOP-RIGHT + 1 WIDE bubble at BOTTOM-LEFT OR BOTTOM-RIGHT (leaving the opposite bottom corner completely OPEN for huge foreground character torso/action!). STRICTLY FORBIDDEN placing 4 bubbles in all 4 corners!',
+      '- SIDE-TUCKED 12 UNIQUE MICRO-SFX: Tuck the 12 assigned DISTINCT compact SFX (WHOOSH!, CRACK!, BOOM!, POOF!, THUD!, ZAP!, GASP!, SPLASH!, SWISH!, HONK!, BLAST!, SHING!) at compact 7-9% width neatly beside the character\'s action (NEVER squeezing between the 2 top bubbles!).',
+      '- EXTREME 2-TIER KEYWORD POP (VISIBLY 1.8X-2.0X TALLER & ULTRA-HEAVY BLACK DISPLAY BLOCK!): Inside EVERY speech bubble, create UNMISTAKABLE graphic hierarchy:',
+      '  * NON-KEYWORD CONNECTING WORDS (strictly 1-2 short words max, e.g., "Our", "burns!", "Stop", "Save"): Tiny, delicate, hairline-thin regular sentence-case text (~7pt height) on a small subtle top/bottom line!',
+      '  * TARGET KEYWORDS (EVERY ALL-CAPS KEYWORD from [APP_DATA_BLOCK]): Centered on prominent line(s) in MASSIVE, ULTRA-HEAVY, EXTRA-FAT IMPACT/ANTON SOLID JET-BLACK (#000000) BLOCK DISPLAY LETTERING — UNMISTAKABLY 1.8X TO 2.0X TALLER AND 4X THICKER/BOLDER STROKE WEIGHT than the tiny thin connecting words! (When a 4-keyword panel pairs 2 keywords in the wide bottom bubble, stack each keyword cleanly in giant bold display caps!).',
+      '- 100% EXACT KEYWORD FIDELITY (ZERO INVENTED FAKE KEYWORDS, ZERO DUPLICATES!): Render ONLY the EXACT ' + keywords.length + ' keywords assigned panel-by-panel in [APP_DATA_BLOCK] — STRICTLY FORBIDDEN inventing new capitalized phrases in P12 or repeating earlier keywords!',
+      '',
+      'CAST & ADORABLE (\'CUNG XIU\') MR. TIEN BIBLE + PURE INK-GEOMETRY CLOSED \'^ ^\' ARCHES & CHEST-LEVEL 38% \'BAIGIAIDENROI.COM\' PLATES (P4, P10, P11 ONLY!):',
       '- ' + castBible,
-      '- Across P1-P11, zoom dramatically close so main characters occupy 72-80% of panel height touching the true bottom border (ZERO tiny distant figures!). ONLY Panel 12 uses a heroic back-view victory finale.',
-      '- MR. TIEN (ONLY P4, P10, P11 — INTERACTING LIVE WITH STORY LEADS IN 3 DIFFERENT ANGLES!): ' + MR_TIEN_PURE_CLOSED_SPEC + ' — LOCK THIS EXACT LAUGHING-SHUT CRESCENT-ARCH LENS GEOMETRY (\'^ ^\' / \'∩ ∩\', 100% pure blank white below each black arch inside the glasses!) IN ALL THREE PANELS P4, P10, AND P11!',
+      '- MR. TIEN (ONLY P4, P10, P11 — ZOOMED CHEST-UP / WAIST-UP LARGE BESIDE MATURE SHONEN LEADS!): ' + MR_TIEN_PURE_CLOSED_SPEC + ' — LOCK THIS EXACT LAUGHING-SHUT CRESCENT-ARCH LENS GEOMETRY (\'^ ^\' / \'∩ ∩\', 100% pure blank white below each black arch inside the glasses!) IN ALL THREE PANELS P4, P10, AND P11!',
       '- MANDATORY CHEST-LEVEL HORIZONTAL 0-DEGREE \'BAIGIAIDENROI.COM\' SIGNBOARD (WIDTH >= 38% OF PANEL, SPELL LETTER-BY-LETTER \'B-A-I-G-I-A-I-D-E-N-R-O-I.C-O-M\' WITH CAPITAL \'I\' BEFORE \'.COM\'!) IN ALL 3/3 MR. TIEN PANELS:',
-      '  * P4: Spiky anime hair + crisp striped headband + laughing-shut glasses lenses displaying ONLY two thick curved black upward arches \'^ ^\' with pure blank white beneath each arch + polka-dot outfit + holding giant illogical prop 1 with LARGE 38%-width flat horizontal \'BAIGIAIDENROI.COM\' plate squarely at CHEST/WAIST LEVEL beside shocked lead!',
-      '  * P10: Huge fluffy wavy curly anime hair + laughing-shut glasses lenses displaying ONLY two thick curved black upward arches \'^ ^\' with pure blank white beneath each arch + checkerboard outfit + riding/wielding giant illogical prop 2 with LARGE 38%-width flat horizontal \'BAIGIAIDENROI.COM\' front plate squarely at CHEST/HANDLEBAR LEVEL beside lead!',
-      '  * P11 (CLIMAX VS. VILLAIN!): TALL, DRAMATIC, HIGH Wuxia topknot bun with long fluttering solid-black ribbon tails + laughing-shut glasses lenses displaying ONLY two thick curved black upward arches \'^ ^\' with pure blank white beneath each arch + bold black-and-white striped jacket + blasting giant megaphone with LARGE 38%-width flat horizontal \'BAIGIAIDENROI.COM\' front bracket plate cleanly at CHEST LEVEL alongside lead while the villain TUMBLES HEAD-OVER-HEELS IN SHOCK AT BOTTOM-RIGHT!',
+      '  * P4: Tight chest-up two-shot — Mr. Tien with spiky anime hair + crisp striped headband + laughing-shut glasses lenses displaying ONLY two thick curved black upward arches \'^ ^\' with pure blank white beneath each arch + polka-dot outfit + giant illogical prop 1 with LARGE 38%-width flat horizontal \'BAIGIAIDENROI.COM\' plate squarely at CHEST LEVEL beside shocked handsome Shonen lead!',
+      '  * P10: Dynamic waist-up diagonal chase — Mr. Tien with huge fluffy wavy curly anime hair + laughing-shut glasses lenses displaying ONLY two thick curved black upward arches \'^ ^\' with pure blank white beneath each arch + checkerboard outfit + giant illogical ride/prop 2 with LARGE 38%-width flat horizontal \'BAIGIAIDENROI.COM\' front plate squarely at CHEST/HANDLEBAR LEVEL beside mature Shonen leads!',
+      '  * P11 (EXPLOSIVE CLIMAX VS. VILLAIN!): Dynamic waist-up action — Mr. Tien with TALL dramatic Wuxia topknot bun + long fluttering solid-black ribbon tails + laughing-shut glasses lenses displaying ONLY two thick curved black upward arches \'^ ^\' with pure blank white beneath each arch + bold black-and-white striped jacket + blasting giant megaphone with LARGE 38%-width flat horizontal \'BAIGIAIDENROI.COM\' front bracket plate at CHEST LEVEL alongside fierce Shonen hero while dark-armored villain TUMBLES HEAD-OVER-HEELS IN SHOCK AT BOTTOM-RIGHT!',
       '',
-      'EXACT 12-PANEL CINEMATIC SHONEN MANGA SCRIPT (PURE 30/70 B&W ON 75-80% BLANK WHITE PAPER — ZERO SPLIT LINES — 1.8X-2.0X ULTRA-BOLD KW!):',
-      '[Điền ngắn gọn P1 đến P12 bám sát 1:1 diễn biến 4 Hồi trong [APP_DATA_BLOCK] (Hồi 1=P1-3, Hồi 2=P4-6, Hồi 3=P7-9, Hồi 4=P10-12): MỖI KHUNG cô lập tiền cảnh 30/70 đen đặc trên 75-80% nền GIẤY TRẮNG TINH (0 khối xám, 0 nước xám P8, 0 núi/đền xám cao, 0 đường kẻ ngang cắt đôi đáy khung!); dời 12 MICRO-SFX (6-8% ngang) xuống hông nhân vật không chèn giữa 2 bóng trên; bóng thoại ngang rộng chứa đúng 1 KW siêu dày TO GẤP 1.8X–2.0X & DÀY GẤP 4 LẦN từ nối mảnh 7pt (0 lặp từ khóa ở P12!); và NHẮC LẠI rõ ở CẢ P4, P10, P11 tròng kính Mr. Tiến chỉ có 2 nét cong đen đóng kín \'^ ^\' + biển ngang ngực BAIGIAIDENROI.COM!]',
+      'EXACT 12-PANEL WEEKLY SHONEN JUMP MANGA SCRIPT (TIGHT CLOSE-UPS P1-P9 — MAX 3 BUBBLES/PANEL — 2X ULTRA-BOLD KW — ZERO FAKE KWS!):',
+      '[Điền ngắn gọn P1 đến P12 bám sát 1:1 diễn biến 4 Hồi & ĐÚNG 12 GÓC MÁY CẬN CẢNH trong [APP_DATA_BLOCK]: NHÂN VẬT CHÍNH & PHẢN DIỆN TỶ LỆ TRƯỞNG THÀNH 7.5–8 ĐẦU SẮC SẢO (CẤM VẼ CHIBI CON NÍT, CẤM ĐỨNG TOÀN THÂN LỌT THỎM TỪ ĐẦU TỚI CHÂN Ở P1–P9!); MỖI KHUNG TỐI ĐA ĐÚNG 3 BÓNG THOẠI (TAM GIÁC 3 GÓC — CẤM 4 BÓNG 4 GÓC!) với TỪ KHÓA (KW) TO GẤP 1.8X–2.0X & DÀY GẤP 4 LẦN từ nối mảnh 7pt; DÙNG CHÍNH XÁC 100% TỪ KHÓA ĐƯỢC CHIA Ở MỖI KHUNG (CẤM BỊA TỪ MỚI Ở P12!); NHỊ PHÂN 30/70 ĐEN ĐẶC / GIẤY TRẮNG TINH + SPEEDLINES SẮC BÉN (0 tô xám, 0 cắt đôi đáy khung!); 12 MICRO-SFX bên hông; và NHẮC LẠI ở P4, P10, P11 tròng kính Mr. Tiến chỉ có 2 nét cong đen đóng kín \'^ ^\' + biển ngang ngực BAIGIAIDENROI.COM!]',
       '',
-      'FINAL GUARDRAIL: Strict 3:2 wide landscape ratio, 0.5% white outer bleed keeping all 4 outer black borders visible and unclipped. Hex codes are color values only, never print them. EVERY panel is ONE SINGLE UNDIVIDED SEAMLESS SCENE (ZERO horizontal split lines, ZERO bottom inset boxes!) using STRICT 2-COLOR BINARY 30/70 B&W INK isolated on 75-80% PURE BLANK WHITE (#FFFFFF) PAPER (STRICTLY ZERO gray washes, ZERO gray water, ZERO gray skies/clouds/mountains/ground!). Side-tucked 6-8% MICRO-SFX (never squeezing top bubbles!), WIDE speech bubbles where EVERY ALL-CAPS KEYWORD is VISIBLY 1.8X-2.0X TALLER & 4X THICKER ULTRA-BOLD than the tiny hairline connecting words, EVERY listed keyword used EXACTLY ONCE (ZERO duplicates!), CHEST-LEVEL 38%-width \'BAIGIAIDENROI.COM\' plates (capital I before .COM!) in P4/P10/P11, TALL Wuxia bun + villain tumbling in P11, AND Mr. Tien\'s round glasses lenses showing ONLY two joyful curved upward black arches \'^ ^\' with pure blank white underneath in P4, P10, AND P11!',
+      'FINAL GUARDRAIL: Strict 3:2 wide landscape ratio, 0.5% white outer bleed keeping all 4 outer black borders visible and unclipped. Hex codes are color values only, never print them. High-craft MATURE 7.5-to-8-head-tall Weekly Shonen/Seinen manga anatomy (ZERO chibi, ZERO kids-cartoon faces, ZERO tiny full-body standing figures in P1-P9 — P1-P9 MUST be tight chest-up/shoulders-up/face close-ups with torsos cutting off at the true bottom border!). Single undivided seamless scene per panel (ZERO horizontal split lines, ZERO bottom inset boxes!). Strict 2-color binary 30/70 ink on pure white sky with crisp black Shonen speedlines (ZERO gray washes, ZERO gray water!). STRICTLY MAX 3 WIDE SPEECH BUBBLES PER PANEL (NEVER 4 corners!) where EVERY ALL-CAPS KEYWORD is VISIBLY 1.8X-2.0X TALLER & 4X THICKER ULTRA-BOLD than tiny hairline connecting words, using ONLY the exact ' + keywords.length + ' listed keywords (ZERO invented fake keywords in P12, ZERO duplicates!), 12 distinct side-tucked micro-SFX, CHEST-LEVEL 38%-width \'BAIGIAIDENROI.COM\' plates (capital I before .COM!) in P4/P10/P11, TALL Wuxia bun + villain tumbling in P11, AND Mr. Tien\'s round glasses lenses showing ONLY two joyful curved upward black arches \'^ ^\' with pure blank white underneath in P4, P10, AND P11!',
       '=== [HẾT VERBATIM LOCKED SHELL] ===',
       '',
       '=== BẢNG TỰ SOI LỖI TRUNG THỰC 11 CỔNG (LẶP TỚI KHI 11/11 PASS) ===',
-      '1. [Cổng 1 - NHỊ PHÂN 2 MÀU 30/70 & 75–80% NỀN TRẮNG TINH SẠCH 100% XÁM]: Cả 12/12 khung (kể cả P8 dưới nước!) đều cô lập nhân vật trên 75-80% giấy trắng tinh #FFFFFF + 30% mảng đen đặc #000000 (0 trời xám, 0 nước xám, 0 núi/đền xám cao, 0 mây xám)?',
-      '2. [Cổng 2 - HẬU CẢNH CỰC THẤP <20% & 0 ĐƯỜNG CẮT ĐÔI ĐÁY KHUNG]: 12/12 khung là 1 bức tranh liền mạch duy nhất từ đỉnh tới đáy (0 đường kẻ ngang cắt khung, 0 ô hình phụ dán đáy)?',
-      '3. [Cổng 3 - TỪ KHÓA (KW) TO GẤP ĐÔI (1.8X–2.0X) & IN ĐẬM NÉT DÀY GẤP 4 LẦN]: Trong mọi bóng thoại, từ nối siêu mảnh ~7pt, còn TỪ KHÓA IN HOA to gấp 1.8x–2.0x và siêu đậm dày bật nổi ngay lập tức?',
-      '4. [Cổng 4 - DỜI MICRO-SFX (6-8% NGANG) RA HÔNG KHÔNG ÉP 2 BÓNG TRÊN]: Đủ 12 SFX không trùng lặp nằm gọn bên hông nhân vật, giải phóng trọn bề ngang đỉnh cho 2 bóng thoại rộng?',
-      '5. [Cổng 5 - ĐỦ ' + keywords.length + '/' + keywords.length + ' TỪ KHÓA & CẤM LẶP LẠI TỪ KHÓA]: Mỗi từ khóa xuất hiện ĐÚNG 1 LẦN theo thứ tự Truyện 10A (cấm lặp lại ở P12!), 1 KW/bóng, thoại 2-4 từ tự nhiên?',
-      '6. [Cổng 6 - HÌNH HỌC MỰC THUẦN TÚY TRÒNG KÍNH MR. TIẾN Ở CẢ P4, P10, P11]: Cả 3 khung P4, P10, P11 tròng kính tròn CHỈ CÓ 1 NÉT CONG ĐEN HƯỚNG LÊN ^ ^ với khoảng trắng tinh phía dưới?',
-      '7. [Cổng 7 - Chính Tả BAIGIAIDENROI.COM & 3 Biển Ngang Ngực 38% + Cao Trào P11]: Chữ I hoa trước .COM trên cả 3 biển đặt ngang ngực, P11 búi tóc cao + phản diện ngã?',
-      '8. [Cổng 8 - BỘ CHUYỂN THỂ THỜI ĐẠI TRUYỆN (ERA-ADAPTER)]: Cấm đồ lặn cao su hiện đại trên nhân vật cổ trang ở P8/P9?',
-      '9. [Cổng 9 - NHÂN VẬT CẬN CẢNH LỚN 72-80%]: P1-P11 nhân vật to chạm đáy thật, P12 quay lưng chiến thắng?',
-      '10. [Cổng 10 - Bóng 3 Góc Tam Giác & Độ Dài Ngọt 700-880 Từ]: 12/12 khung ghi rõ TOP-LEFT + TOP-RIGHT + BOTTOM-RIGHT/LEFT, code block tiếng Anh thuần?',
+      '1. [Cổng 1 - DIỆT 100% NÉT VẼ CON NÍT / CHIBI / ĐỨNG TOÀN THÂN BÉ XÍU]: Nhân vật chính & phản diện đạt chuẩn giải phẫu Shonen/Seinen 7.5–8 đầu sắc sảo (hàm góc cạnh, mắt dữ dội trưởng thành); P1–P9 100% là CẬN CẢNH NGỰC/VAI/MẶT (thân cắt tự nhiên ở đáy khung, KHÔNG có cảnh đứng toàn thân lộ chân giữa nền trống!)?',
+      '2. [Cổng 2 - KHÓA CHẾT TỐI ĐA 3 BÓNG THOẠI / KHUNG (CẤM 4 BÓNG 4 GÓC!)]: Cả 12/12 khung chỉ có ĐÚNG 3 bóng tam giác (2 trên + 1 dưới, để hở hẳn 1 góc đáy cho nhân vật lớn) — những khung có 4 KW đã gộp 2 KW vào bóng đáy rộng?',
+      '3. [Cổng 3 - TỪ KHÓA (KW) TO GẤP 1.8X–2.0X & DÀY GẤP 4 LẦN]: Trong mọi bóng thoại, từ nối siêu mảnh ~7pt còn TỪ KHÓA IN HOA dày khổng lồ bật nổi ngay lập tức?',
+      '4. [Cổng 4 - ĐỦ 100% ' + keywords.length + '/' + keywords.length + ' TỪ KHÓA & CẤM BỊA TỪ GIẢ Ở P12]: Soi từng khung P1..P12 khớp nguyên văn 100% [APP_DATA_BLOCK], 0 từ bịa thêm ở P12, 0 lặp từ?',
+      '5. [Cổng 5 - NHỊ PHÂN 2 MÀU 30/70 + SPEEDLINES SHONEN TRÊN NỀN TRẮNG TINH & 0 CẮT ĐÔI ĐÁY]: Cả 12/12 khung 0 mảng xám, 0 nước xám P8, 0 đường kẻ ngang cắt đáy khung, có đường speedlines đen sắc nét ở khung hành động?',
+      '6. [Cổng 6 - 12 GÓC MÁY ĐIỆN ẢNH ĐA DẠNG + 12 MICRO-SFX BÊN HÔNG]: Mỗi khung 1 góc máy khác biệt theo [APP_DATA_BLOCK] và 12 SFX không trùng nằm gọn bên hông?',
+      '7. [Cổng 7 - HÌNH HỌC MỰC THUẦN TÚY TRÒNG KÍNH MR. TIẾN Ở CẢ P4, P10, P11]: Cả 3 khung P4, P10, P11 tròng kính tròn CHỈ CÓ 1 NÉT CONG ĐEN HƯỚNG LÊN ^ ^ với khoảng trắng tinh phía dưới?',
+      '8. [Cổng 8 - Chính Tả BAIGIAIDENROI.COM & 3 Biển Ngang Ngực 38% + Cao Trào P11]: Chữ I hoa trước .COM trên cả 3 biển đặt ngang ngực, P11 búi tóc cao + phản diện ngã?',
+      '9. [Cổng 9 - BỘ CHUYỂN THỂ THỜI ĐẠI TRUYỆN (ERA-ADAPTER)]: Cấm đồ lặn cao su hiện đại trên nhân vật cổ trang ở P8/P9?',
+      '10. [Cổng 10 - Độ Dài Ngọt 740-920 Từ]: Code block tiếng Anh thuần, sạch [...], sạch tiếng Việt?',
       '11. [Cổng 11 - Khóa Không Tự Vẽ]: Chỉ xuất Báo cáo 11 Cổng + 1 code block FINAL IMAGE PROMPT (KHÔNG gọi tool vẽ ảnh)?',
       '',
       '=== [APP_DATA_BLOCK] ===',
@@ -5200,7 +5214,7 @@ var ELT_V95_ENGINE_GAS_ = (function () {
       '- Story Setting: ' + setting,
       '- Story 4 Acts (Part 10A — Nguồn cốt truyện & thời đại gốc):',
       storyText || '(Use chronological 4-act arc synced to the 12 panels below)',
-      '- ' + keywords.length + ' Keywords Chronologically Synced to 12 Panels (USE EACH EXACTLY ONCE — ZERO DUPLICATES!) + 12 Side-Tucked Micro-SFX:',
+      '- EXACT 12-PANEL CAMERA + 3-BUBBLE PLAN + ' + keywords.length + ' KEYWORDS (USE EVERY KEYWORD EXACTLY ONCE IN ITS ASSIGNED PANEL — ZERO INVENTED KEYWORDS!):',
       bucketLines
     ].join('\n');
 
@@ -5222,7 +5236,7 @@ var ELT_V95_ENGINE_GAS_ = (function () {
       '2. Kiểm tra kỹ bên trong 2 tròng kính tròn của Thầy Tiến ở TẤT CẢ các khung xuất hiện (đặc biệt P10, P11 của Story và ô cameo WF/Prep/Vocab): xóa mọi chấm tròn đen, vẽ bên trong mỗi tròng kính DUY NHẤT 1 nét cong đen đậm hướng lên ^ ^ (bên dưới nét cong trắng tinh 100%, đang cười tít tắp) + má mochi siêu phính + áo sơ mi trắng tinh nơ chấm bi đen.',
       '3. Với ảnh PREP có bẫy kép: kiểm tra giới từ CHÍNH nằm trong KHUNG CHỮ NHẬT ĐEN ĐẶC (■, chữ trắng khổng lồ, hình vẽ theo nghĩa khung này) và giới từ BẪY nằm ngay bên phải trong VIÊN KHOANH TRÒN VIỀN ĐEN NỀN TRẮNG (◯, chữ đen đậm); đảm bảo không có chữ phụ tự bịa (HELP/SNIP/MONEY/LEFT?).',
       '4. Tẩy sạch toàn bộ mảng tô xám mờ về nhị phân 2 màu 30% đen đặc / 70% giấy trắng tinh và phóng tối đa kích thước chữ + hình cận cảnh.',
-      '5. Riêng ảnh STORY 12 khung: Tẩy sạch 100% khối xám/nước xám/mây xám về nền GIẤY TRẮNG TINH 75-80% phía trên (hậu cảnh cực thấp dưới 20%, 0 đường cắt đôi đáy khung!), thu gọn SFX ra hông không ép bóng thoại, và phóng TỪ KHÓA IN HOA (KW) trong mọi bóng thoại TO GẤP ĐÔI (1.8x-2.0x) & IN ĐẬM NÉT DÀY GẤP 4 LẦN từ nối mảnh.',
+      '5. Riêng ảnh STORY 12 khung: Vẽ lại nhân vật chính & phản diện theo tỷ lệ MANGA SHONEN TRƯỞNG THÀNH 7.5-8 đầu (zoom CẬN CẢNH NGỰC/VAI/MẶT ở P1-P9, XÓA SẠCH kiểu đứng toàn thân chibi con nít!), giữ TỐI ĐA 3 BÓNG THOẠI/KHUNG (0 vẽ 4 bóng 4 góc!), đẩy TỪ KHÓA IN HOA (KW) to gấp 1.8x-2.0x & siêu đậm dày, tẩy sạch xám trên nền trắng tinh + speedlines đen sắc, 0 đường cắt đáy khung và 0 bịa từ khóa giả ở P12.',
       '6. Riêng ảnh WORD FORM: Thu mỏng hộp đen chứa từ gốc xuống chỉ 11-13% chiều cao ôm sát chữ trắng 1.5px, và phóng TỪ PHÁT SINH bên dưới to hết cỡ xếp khít nhau không chừa khoảng trắng dọc.',
       '-> Xuất lại ngay 1 bản tỷ lệ ngang 3:2 sắc nét hoàn hảo.'
     ].join('\n');
@@ -5255,8 +5269,8 @@ var ELT_V95_ENGINE_GAS_ = (function () {
       checks.push({ id: 'R7_VOCAB_MAXTEXT', ok: txt.indexOf('94-98% ACROSS CELL WIDTH') !== -1 });
       checks.push({ id: 'R8_VOCAB_1LINE_2COL', ok: txt.indexOf('ONE MASSIVE SINGLE HORIZONTAL LINE') !== -1 });
     } else if (kind === 'STORY') {
-      checks.push({ id: 'R7_STORY_ZERO_SPLIT_PURE_WHITE', ok: low.indexOf('bottom 15% strip') === -1 && low.indexOf('0.5pt horizon line') === -1 && txt.indexOf('75-80% PURE BLANK WHITE') !== -1 });
-      checks.push({ id: 'R8_STORY_2X_KW_MICRO_SFX', ok: txt.indexOf('1.8X TO 2.0X TALLER') !== -1 && txt.indexOf('4X THICKER') !== -1 && txt.indexOf('RELOCATE MICRO-SFX OUT OF THE TOP ZONE') !== -1 });
+      checks.push({ id: 'R7_STORY_MATURE_CLOSEUP_NO_CHIBI', ok: low.indexOf('bottom 15% strip') === -1 && low.indexOf('0.5pt horizon line') === -1 && txt.indexOf('7.5-TO-8-HEAD-TALL') !== -1 && txt.indexOf('BAN FULL-BODY HEAD-TO-TOE STANDING SHOTS') !== -1 });
+      checks.push({ id: 'R8_STORY_MAX3BUBBLES_2XKW_NO_FAKE', ok: txt.indexOf('STRICTLY AT MOST 3 SPEECH BUBBLES PER PANEL') !== -1 && txt.indexOf('1.8X TO 2.0X TALLER') !== -1 && txt.indexOf('ZERO INVENTED FAKE KEYWORDS') !== -1 });
     }
 
     var passed = 0;
@@ -5270,13 +5284,13 @@ var ELT_V95_ENGINE_GAS_ = (function () {
       passed: passed,
       total: checks.length,
       failedIds: failedIds,
-      badge: 'V9.6 • ' + passed + '/' + checks.length + ' Luật Khóa Cứng'
+      badge: 'V9.7 • ' + passed + '/' + checks.length + ' Luật Khóa Cứng'
     };
   }
 
   global.ELT_V91_ENGINE = {
     auditCompiledPrompt: auditCompiledPrompt,
-    version: '9.6.0',
+    version: '9.7.0',
     BUILTIN_PREP_TRAPS: BUILTIN_PREP_TRAPS,
     sanitizeVocabList: sanitizeVocabList,
     sanitizeWordFormList: sanitizeWordFormList,
@@ -5463,7 +5477,7 @@ function compileV91SuperMetaPromptGas_(kind, ctx, inv, story8A) {
       sectionTitle: "// WORD FORM FAMILIES",
       families: wfSource.length ? wfSource : ((ctx && ctx.lockedWf) || "")
     });
-    return "### IMAGE PROMPT 1 — WORD FORM (V9.6 RULE-LOCKED SUPER META-PROMPT)\n\n" + builtWf.prompt;
+    return "### IMAGE PROMPT 1 — WORD FORM (V9.7 RULE-LOCKED SUPER META-PROMPT)\n\n" + builtWf.prompt;
   }
 
   if (kind === "PREP") {
@@ -5476,7 +5490,7 @@ function compileV91SuperMetaPromptGas_(kind, ctx, inv, story8A) {
       phrasalVerbs: sp.pvs,
       enableTraps: true
     });
-    return "### IMAGE PROMPT 2 — PREP & PHRASAL VERBS (V9.6 RULE-LOCKED SUPER META-PROMPT)\n\n" + builtPrep.prompt;
+    return "### IMAGE PROMPT 2 — PREP & PHRASAL VERBS (V9.7 RULE-LOCKED SUPER META-PROMPT)\n\n" + builtPrep.prompt;
   }
 
   if (kind === "VOCAB") {
@@ -5493,7 +5507,7 @@ function compileV91SuperMetaPromptGas_(kind, ctx, inv, story8A) {
       themedGroups: themedGroups,
       items: flatVoc
     });
-    return "### IMAGE PROMPT 3 — VOCABULARY (V9.6 RULE-LOCKED SUPER META-PROMPT)\n\n" + builtVoc.prompt;
+    return "### IMAGE PROMPT 3 — VOCABULARY (V9.7 RULE-LOCKED SUPER META-PROMPT)\n\n" + builtVoc.prompt;
   }
 
   var flatKw = String((inv && inv.vocInv) || (ctx && ctx.lockedVoc) || "").split("\n")
@@ -5506,7 +5520,7 @@ function compileV91SuperMetaPromptGas_(kind, ctx, inv, story8A) {
     storyText: String(story8A || ""),
     keywords: flatKw
   });
-  return "━━━━━━━━ PART 10C — 12-PANEL COMIC SUPER META-PROMPT (V9.6 RULE-LOCKED) ━━━━━━━━\n\n" + builtStory.prompt;
+  return "━━━━━━━━ PART 10C — 12-PANEL COMIC SUPER META-PROMPT (V9.7 MATURE SHONEN) ━━━━━━━━\n\n" + builtStory.prompt;
 }
 
 function extractPlainInventoryP123_(p1Txt, p2Txt, p3Txt, lockedWf, lockedPrep, lockedVoc) {
@@ -6203,7 +6217,7 @@ function handleRunStage5SinglePart_(payload) {
   if (partNum === 6) {
     ctx.partsText = { 1: p1Txt, 2: p2Txt, 3: p3Txt };
     var inv6 = extractPlainInventoryP123_(p1Txt, p2Txt, p3Txt, ctx.lockedWf, ctx.lockedPrep, ctx.lockedVoc);
-    aiRes = { usedModel: "V9.6 RULE-LOCKED Super Meta-Prompt Compiler (0 AI • 0.05s)", usedEndpoint: "local-v91", usedKeyIndex: 0, usedKeyMasked: "LOCAL", latencyMs: Date.now() - tStartAll };
+    aiRes = { usedModel: "V9.7 RULE-LOCKED Super Meta-Prompt Compiler (0 AI • 0.05s)", usedEndpoint: "local-v91", usedKeyIndex: 0, usedKeyMasked: "LOCAL", latencyMs: Date.now() - tStartAll };
     finalText = [
       compileV91SuperMetaPromptGas_("WF", ctx, inv6, ""),
       compileV91SuperMetaPromptGas_("PREP", ctx, inv6, ""),
@@ -6546,7 +6560,7 @@ function handleRerunStage5ImagePromptOnly_(payload) {
     ctx.partsText = { 1: p1Txt, 2: p2Txt, 3: p3Txt };
     var inv6 = extractPlainInventoryP123_(p1Txt, p2Txt, p3Txt, ctx.lockedWf, ctx.lockedPrep, ctx.lockedVoc);
     targetSub = (subTarget === "WF" || subTarget === "PREP" || subTarget === "VOCAB") ? subTarget : "WF";
-    aiRes = { usedModel: "V9.6 RULE-LOCKED Super Meta-Prompt Compiler (0.05s)", usedEndpoint: "local-v91", usedKeyIndex: 0, usedKeyMasked: "LOCAL" };
+    aiRes = { usedModel: "V9.7 RULE-LOCKED Super Meta-Prompt Compiler (0.05s)", usedEndpoint: "local-v91", usedKeyIndex: 0, usedKeyMasked: "LOCAL" };
     promptOnly = compileV91SuperMetaPromptGas_(targetSub, ctx, inv6, "");
   } else if (partNum === 7) {
     var core7Pre = curText.replace(/\n*(?:#{1,4}\s*)?(?:IV\.\s*|5\.\s*)?(?:ONE\s+FINAL\s+)?(?:GRAMMAR\s+)?MINDMAP\s+IMAGE[\s\S]*$/i, "").trim();
@@ -6562,7 +6576,7 @@ function handleRerunStage5ImagePromptOnly_(payload) {
     var story8AOnly = head8ABPre.replace(/\n*(?:━+\s*|#{1,3}\s*)?PART\s*8B[\s\S]*$/i, "").trim();
     ctx.partsText = { 1: p1Txt, 2: p2Txt, 3: p3Txt };
     var inv10 = extractPlainInventoryP123_(p1Txt, p2Txt, p3Txt, ctx.lockedWf, ctx.lockedPrep, ctx.lockedVoc);
-    aiRes = { usedModel: "V9.6 RULE-LOCKED Super Meta-Prompt Compiler (0.05s)", usedEndpoint: "local-v91", usedKeyIndex: 0, usedKeyMasked: "LOCAL" };
+    aiRes = { usedModel: "V9.7 RULE-LOCKED Super Meta-Prompt Compiler (0.05s)", usedEndpoint: "local-v91", usedKeyIndex: 0, usedKeyMasked: "LOCAL" };
     promptOnly = compileV91SuperMetaPromptGas_("STORY", ctx, inv10, story8AOnly);
   }
   var updatedText = "";

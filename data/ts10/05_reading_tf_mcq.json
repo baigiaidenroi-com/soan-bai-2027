@@ -1,0 +1,95 @@
+{
+  "topic": "05",
+  "name": "Đọc hiểu True/False & MCQ",
+  "items": [
+    {
+      "id": "TS05_L1_01",
+      "topic": "05",
+      "level": 1,
+      "passage_id": "PASS_HCM_METRO_01",
+      "passage": "Urban green spaces such as public parks and tree-lined avenues play a vital role in modern megacities like Ho Chi Minh City. First, mature trees absorb carbon dioxide and filter fine dust particles, which noticeably improves local air quality. Second, shaded walkways encourage residents to walk or cycle instead of relying on motorbikes for short trips. In addition, studies show that spending just twenty minutes in a park can lower stress hormones and boost students' concentration before exams. Although rapid urbanization has reduced the amount of available land, city planners are now creating pocket parks and rooftop gardens on schools and office buildings.",
+      "passage_vi": "Các không gian xanh đô thị như công viên công cộng và những đại lộ rợp bóng cây đóng vai trò thiết yếu tại các siêu đô thị hiện đại như TP.HCM. Thứ nhất, cây trưởng thành hấp thụ khí CO2 và lọc hạt bụi mịn, giúp cải thiện rõ rệt chất lượng không khí địa phương. Thứ hai, lối đi bộ có bóng mát khuyến khích cư dân đi bộ hoặc đạp xe thay vì phụ thuộc vào xe máy cho các chặng ngắn. Ngoài ra, các nghiên cứu cho thấy chỉ cần dành 20 phút ở công viên có thể giảm hormone căng thẳng và tăng sự tập trung của học sinh trước kỳ thi. Dù đô thị hóa nhanh đã làm giảm quỹ đất trống, các nhà quy hoạch thành phố hiện đang tạo ra các công viên bỏ túi và vườn trên mái tại trường học và tòa nhà văn phòng.",
+      "sub_kind": "TRUE_FALSE",
+      "prompt": "TRUE or FALSE: Mature trees in city parks help make the local air cleaner by absorbing carbon dioxide and filtering dust.",
+      "options": [
+        "TRUE",
+        "FALSE"
+      ],
+      "answer": "A",
+      "evidence_quote": "mature trees absorb carbon dioxide and filter fine dust particles, which noticeably improves local air quality.",
+      "paraphrase_table": [
+        {
+          "question_phrase": "make the local air cleaner",
+          "passage_phrase": "noticeably improves local air quality"
+        },
+        {
+          "question_phrase": "filtering dust",
+          "passage_phrase": "filter fine dust particles"
+        }
+      ],
+      "explain_vi": "Thông tin trùng khớp hoàn toàn với câu thứ 2 của đoạn văn.",
+      "trap_note": "Kiểu câu True/False nhận biết: Sở paraphrase 'improves air quality' thành 'make air cleaner'.",
+      "q_hash": "a3c0fe32700bc626"
+    },
+    {
+      "id": "TS05_L2_01",
+      "topic": "05",
+      "level": 2,
+      "passage_id": "PASS_HCM_METRO_01",
+      "passage": "Urban green spaces such as public parks and tree-lined avenues play a vital role in modern megacities like Ho Chi Minh City. First, mature trees absorb carbon dioxide and filter fine dust particles, which noticeably improves local air quality. Second, shaded walkways encourage residents to walk or cycle instead of relying on motorbikes for short trips. In addition, studies show that spending just twenty minutes in a park can lower stress hormones and boost students' concentration before exams. Although rapid urbanization has reduced the amount of available land, city planners are now creating pocket parks and rooftop gardens on schools and office buildings.",
+      "passage_vi": "Các không gian xanh đô thị như công viên công cộng và những đại lộ rợp bóng cây đóng vai trò thiết yếu tại các siêu đô thị hiện đại như TP.HCM. Thứ nhất, cây trưởng thành hấp thụ khí CO2 và lọc hạt bụi mịn, giúp cải thiện rõ rệt chất lượng không khí địa phương. Thứ hai, lối đi bộ có bóng mát khuyến khích cư dân đi bộ hoặc đạp xe thay vì phụ thuộc vào xe máy cho các chặng ngắn. Ngoài ra, các nghiên cứu cho thấy chỉ cần dành 20 phút ở công viên có thể giảm hormone căng thẳng và tăng sự tập trung của học sinh trước kỳ thi. Dù đô thị hóa nhanh đã làm giảm quỹ đất trống, các nhà quy hoạch thành phố hiện đang tạo ra các công viên bỏ túi và vườn trên mái tại trường học và tòa nhà văn phòng.",
+      "sub_kind": "TRUE_FALSE",
+      "prompt": "TRUE or FALSE: Students need to stay in a park for at least two hours to improve their focus before exams.",
+      "options": [
+        "TRUE",
+        "FALSE"
+      ],
+      "answer": "B",
+      "evidence_quote": "spending just twenty minutes in a park can lower stress hormones and boost students' concentration before exams.",
+      "paraphrase_table": [
+        {
+          "question_phrase": "at least two hours",
+          "passage_phrase": "just twenty minutes (SAI CON SỐ!)"
+        },
+        {
+          "question_phrase": "improve their focus",
+          "passage_phrase": "boost students' concentration"
+        }
+      ],
+      "explain_vi": "Đoạn văn nói chỉ cần 20 phút ('just twenty minutes'), KHÔNG phải ít nhất 2 giờ ('at least two hours') => FALSE.",
+      "trap_note": "Bẫy đổi định lượng cực phổ biến của Sở GD TP.HCM: giữ đúng vế 'boost concentration' nhưng tráo thời lượng.",
+      "q_hash": "e2d3dee83b0a0f1c"
+    },
+    {
+      "id": "TS05_L3_01",
+      "topic": "05",
+      "level": 3,
+      "passage_id": "PASS_HCM_METRO_01",
+      "passage": "Urban green spaces such as public parks and tree-lined avenues play a vital role in modern megacities like Ho Chi Minh City. First, mature trees absorb carbon dioxide and filter fine dust particles, which noticeably improves local air quality. Second, shaded walkways encourage residents to walk or cycle instead of relying on motorbikes for short trips. In addition, studies show that spending just twenty minutes in a park can lower stress hormones and boost students' concentration before exams. Although rapid urbanization has reduced the amount of available land, city planners are now creating pocket parks and rooftop gardens on schools and office buildings.",
+      "passage_vi": "Các không gian xanh đô thị như công viên công cộng và những đại lộ rợp bóng cây đóng vai trò thiết yếu tại các siêu đô thị hiện đại như TP.HCM. Thứ nhất, cây trưởng thành hấp thụ khí CO2 và lọc hạt bụi mịn, giúp cải thiện rõ rệt chất lượng không khí địa phương. Thứ hai, lối đi bộ có bóng mát khuyến khích cư dân đi bộ hoặc đạp xe thay vì phụ thuộc vào xe máy cho các chặng ngắn. Ngoài ra, các nghiên cứu cho thấy chỉ cần dành 20 phút ở công viên có thể giảm hormone căng thẳng và tăng sự tập trung của học sinh trước kỳ thi. Dù đô thị hóa nhanh đã làm giảm quỹ đất trống, các nhà quy hoạch thành phố hiện đang tạo ra các công viên bỏ túi và vườn trên mái tại trường học và tòa nhà văn phòng.",
+      "sub_kind": "MCQ",
+      "prompt": "How are urban planners solving the shortage of empty land for green spaces?",
+      "options": [
+        "By banning motorbikes in all districts",
+        "By designing small pocket parks and rooftop gardens",
+        "By moving schools outside the city center",
+        "By cutting down mature trees along avenues"
+      ],
+      "answer": "B",
+      "evidence_quote": "city planners are now creating pocket parks and rooftop gardens on schools and office buildings.",
+      "paraphrase_table": [
+        {
+          "question_phrase": "shortage of empty land",
+          "passage_phrase": "reduced the amount of available land"
+        },
+        {
+          "question_phrase": "designing small pocket parks",
+          "passage_phrase": "creating pocket parks and rooftop gardens"
+        }
+      ],
+      "explain_vi": "Câu cuối nêu rõ các nhà quy hoạch đang tạo công viên bỏ túi và vườn trên mái trường học/văn phòng.",
+      "trap_note": "Đáp án A bẫy suy diễn quá đà từ ý 'instead of relying on motorbikes'.",
+      "q_hash": "b8eea524074258b8"
+    }
+  ]
+}

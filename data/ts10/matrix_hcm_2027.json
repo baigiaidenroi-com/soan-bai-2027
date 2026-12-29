@@ -1,0 +1,109 @@
+{
+  "version": "TS10_HCM_2027_V1",
+  "exam_title": "Kỳ Thi Tuyển Sinh Lớp 10 TP.HCM 2027 — Tiếng Anh",
+  "exam_date_iso": "2027-06-06",
+  "duration_min": 90,
+  "total_questions": 40,
+  "rewards": {
+    "lv1_gold": 80,
+    "lv2_gold": 120,
+    "lv3_gold": 180,
+    "batch_min_pct": 60,
+    "daily_cap_gold": 1200,
+    "daily_quest_chest": 1
+  },
+  "levels": [
+    {
+      "id": 1,
+      "name": "Cơ bản",
+      "badge": "Lv1 · Nền tảng",
+      "gold": 80
+    },
+    {
+      "id": 2,
+      "name": "Khá",
+      "badge": "Lv2 · Thông hiểu",
+      "gold": 120
+    },
+    {
+      "id": 3,
+      "name": "Vận dụng cao",
+      "badge": "Lv3 · Chinh phục 9+",
+      "gold": 180
+    }
+  ],
+  "topics": [
+    {
+      "id": "01",
+      "file": "01_phonetics.json",
+      "name": "Phát âm (Phonetics)",
+      "exam_count": 2,
+      "kind": "mcq_ipa",
+      "target_per_level": 15
+    },
+    {
+      "id": "02",
+      "file": "02_stress.json",
+      "name": "Trọng âm (Word Stress)",
+      "exam_count": 2,
+      "kind": "mcq_ipa",
+      "target_per_level": 15
+    },
+    {
+      "id": "03",
+      "file": "03_mcq_vocab_grammar.json",
+      "name": "Từ vựng & Ngữ pháp (MCQ)",
+      "exam_count": 10,
+      "kind": "mcq",
+      "target_per_level": 30
+    },
+    {
+      "id": "04",
+      "file": "04_signs_notices.json",
+      "name": "Biển báo & Thông báo (Signs)",
+      "exam_count": 2,
+      "kind": "mcq_sign",
+      "target_per_level": 12
+    },
+    {
+      "id": "05",
+      "file": "05_reading_tf_mcq.json",
+      "name": "Đọc hiểu True/False & MCQ",
+      "exam_count": 6,
+      "kind": "reading",
+      "target_per_level": 10
+    },
+    {
+      "id": "06",
+      "file": "06_guided_cloze.json",
+      "name": "Đọc điền từ (Guided Cloze)",
+      "exam_count": 6,
+      "kind": "cloze",
+      "target_per_level": 10
+    },
+    {
+      "id": "07",
+      "file": "07_word_formation.json",
+      "name": "Từ loại (Word Formation)",
+      "exam_count": 6,
+      "kind": "input_wf",
+      "target_per_level": 20
+    },
+    {
+      "id": "08",
+      "file": "08_dictionary_entry.json",
+      "name": "Tra từ điển (Dictionary Entry)",
+      "exam_count": 2,
+      "kind": "dictionary",
+      "target_per_level": 10
+    },
+    {
+      "id": "09",
+      "file": "09_sentence_transform.json",
+      "name": "Viết lại câu (Transformation)",
+      "exam_count": 4,
+      "kind": "input_rewrite",
+      "target_per_level": 20
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "topic": "01",
+  "name": "Phát âm (Phonetics)",
+  "items": [
+    {
+      "id": "TS01_L1_01",
+      "topic": "01",
+      "level": 1,
+      "prompt": "Chọn từ có phần gạch chân phát âm khác các từ còn lại: A. work<u>ed</u>   B. watch<u>ed</u>   C. play<u>ed</u>   D. wash<u>ed</u>",
+      "options": [
+        "worked",
+        "watched",
+        "played",
+        "washed"
+      ],
+      "ipa": [
+        "/wɜːkt/",
+        "/wɒtʃt/",
+        "/pleɪd/",
+        "/wɒʃt/"
+      ],
+      "answer": "C",
+      "formula": "Đuôi -ed đọc /t/ sau âm vô thanh (/k, tʃ, ʃ, s, f, p/); đọc /ɪd/ sau /t, d/; đọc /d/ sau các âm hữu thanh còn lại (nguyên âm /eɪ/ hữu thanh => /d/).",
+      "explain_vi": "worked, watched, washed tận cùng âm vô thanh (/k, tʃ, ʃ/) nên -ed đọc /t/. Riêng played tận cùng nguyên âm /eɪ/ (hữu thanh) nên -ed đọc /d/.",
+      "trap_note": "Bẫy Sở hay gài: nhầm chữ cái 'y' ở 'played' là phụ âm vô thanh; thực tế 'ay' phát âm là nguyên âm đôi /eɪ/.",
+      "q_hash": "69f483fabf291f6e"
+    },
+    {
+      "id": "TS01_L2_01",
+      "topic": "01",
+      "level": 2,
+      "prompt": "Chọn từ có phần gạch chân phát âm khác các từ còn lại: A. <u>ch</u>emistry   B. <u>ch</u>aracter   C. <u>ch</u>arity   D. s<u>ch</u>ool",
+      "options": [
+        "chemistry",
+        "character",
+        "charity",
+        "school"
+      ],
+      "ipa": [
+        "/ˈkemɪstri/",
+        "/ˈkærəktə(r)/",
+        "/ˈtʃærəti/",
+        "/skuːl/"
+      ],
+      "answer": "C",
+      "formula": "Cụm 'ch' gốc Hy Lạp (chemistry, character, school, chorus, architect) đọc là /k/; từ gốc Anh-Pháp thông dụng (charity, check, church) đọc /tʃ/.",
+      "explain_vi": "A, B, D đều đọc là /k/. Chỉ có charity đọc là /tʃ/.",
+      "trap_note": "Bẫy Sở: học sinh hay đọc nhầm 'character' thành /tʃ/ vì mặt chữ giống 'charity'.",
+      "q_hash": "dc3c9b30bb216f99"
+    },
+    {
+      "id": "TS01_L3_01",
+      "topic": "01",
+      "level": 3,
+      "prompt": "Chọn từ có phần gạch chân phát âm khác các từ còn lại: A. nak<u>ed</u>   B. sacr<u>ed</u>   C. wick<u>ed</u>   D. bak<u>ed</u>",
+      "options": [
+        "naked",
+        "sacred",
+        "wicked",
+        "baked"
+      ],
+      "ipa": [
+        "/ˈneɪkɪd/",
+        "/ˈseɪkrɪd/",
+        "/ˈwɪkɪd/",
+        "/beɪkt/"
+      ],
+      "answer": "D",
+      "formula": "Ngoại lệ tính từ đuôi -ed luôn đọc /ɪd/ bất chấp âm trước: naked, sacred, wicked, aged, learned, crooked, rugged. Động từ thường 'baked' theo quy tắc âm vô thanh /k/ => /t/.",
+      "explain_vi": "naked, sacred, wicked là các tính từ đặc biệt đuôi -ed đọc /ɪd/. Riêng baked (/k/ vô thanh) đọc /t/.",
+      "trap_note": "Bẫy phân loại 9+ TP.HCM: nhiều bạn thấy 'k' trước 'ed' trong naked/wicked nên áp quy tắc thường chọn /t/ là dính bẫy!",
+      "q_hash": "e4ee7696f3c91fdc"
+    }
+  ]
+}

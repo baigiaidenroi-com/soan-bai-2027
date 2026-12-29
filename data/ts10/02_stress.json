@@ -1,0 +1,75 @@
+{
+  "topic": "02",
+  "name": "Trọng âm (Word Stress)",
+  "items": [
+    {
+      "id": "TS02_L1_01",
+      "topic": "02",
+      "level": 1,
+      "prompt": "Chọn từ có trọng âm chính khác vị trí với các từ còn lại:",
+      "options": [
+        "pollution",
+        "decision",
+        "tradition",
+        "heritage"
+      ],
+      "ipa": [
+        "/pəˈluːʃn/",
+        "/dɪˈsɪʒn/",
+        "/trəˈdɪʃn/",
+        "/ˈherɪtɪdʒ/"
+      ],
+      "answer": "D",
+      "formula": "Từ tận cùng đuôi -tion / -sion nhận trọng âm ngay TRƯỚC nó (âm 2); danh từ 3 âm tiết đuôi -age thường rơi vào âm 1.",
+      "explain_vi": "pollution, decision, tradition nhấn âm 2; heritage nhấn âm 1.",
+      "trap_note": "Chú ý hậu tố -tion/-sion luôn kéo trọng âm về âm tiết liền trước.",
+      "q_hash": "c7d0bdfae9e380ab"
+    },
+    {
+      "id": "TS02_L2_01",
+      "topic": "02",
+      "level": 2,
+      "prompt": "Chọn từ có trọng âm chính khác vị trí với các từ còn lại:",
+      "options": [
+        "engineer",
+        "volunteer",
+        "refugee",
+        "committee"
+      ],
+      "ipa": [
+        "/ˌendʒɪˈnɪə(r)/",
+        "/ˌvɒlənˈtɪə(r)/",
+        "/ˌrefjuˈdʒiː/",
+        "/kəˈmɪti/"
+      ],
+      "answer": "D",
+      "formula": "Đuôi -eer, -ee thường nhận trọng âm ngay trên CHÍNH NÓ (âm cuối), TRỪ ngoại lệ quan trọng: committee (/kəˈmɪti/ — âm 2), coffee (/ˈkɒfi/ — âm 1).",
+      "explain_vi": "engineer, volunteer, refugee đều nhấn âm 3; riêng committee là ngoại lệ nhấn âm 2.",
+      "trap_note": "Bẫy Sở kinh điển: thấy đuôi -ee ở 'committee' tưởng nhấn âm 3 giống 'refugee'.",
+      "q_hash": "0779ca8c6a27bbd9"
+    },
+    {
+      "id": "TS02_L3_01",
+      "topic": "02",
+      "level": 3,
+      "prompt": "Chọn từ có trọng âm chính khác vị trí với các từ còn lại:",
+      "options": [
+        "economic",
+        "scientific",
+        "academic",
+        "politic"
+      ],
+      "ipa": [
+        "/ˌiːkəˈnɒmɪk/",
+        "/ˌsaɪənˈtɪfɪk/",
+        "/ˌækəˈdemɪk/",
+        "/ˈpɒlətɪk/"
+      ],
+      "answer": "D",
+      "formula": "Đuôi -ic kéo trọng âm vào âm liền trước nó (âm 3 ở 4 âm tiết), TRỪ bộ ngoại lệ: politic, Catholic, Arabic, lunatic, arithmetic (nhấn âm 1/2).",
+      "explain_vi": "economic, scientific, academic nhấn âm 3; politic là ngoại lệ đuôi -ic nhấn âm 1.",
+      "trap_note": "Cẩn thận phân biệt 'politic' (âm 1) với 'political' (âm 2) và 'politics' (âm 1).",
+      "q_hash": "7dbbe52e2f0728c2"
+    }
+  ]
+}

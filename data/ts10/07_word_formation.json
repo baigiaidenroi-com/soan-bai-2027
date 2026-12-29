@@ -1,0 +1,51 @@
+{
+  "topic": "07",
+  "name": "Từ loại (Word Formation)",
+  "items": [
+    {
+      "id": "TS07_L1_01",
+      "topic": "07",
+      "level": 1,
+      "prompt": "Air _____ is becoming a serious problem in big industrial cities. (POLLUTE)",
+      "root_word": "POLLUTE",
+      "word_family": "pollute (v) | pollution (n) | pollutant (n) | polluted (adj)",
+      "answer": "pollution",
+      "accepted_answers": [
+        "pollution"
+      ],
+      "explain_vi": "Trước động từ 'is becoming' cần cụm danh từ làm chủ ngữ: Air pollution (ô nhiễm không khí).",
+      "trap_note": "Phân biệt 'pollution' (sự ô nhiễm) với 'pollutant' (chất gây ô nhiễm).",
+      "q_hash": "54affce855b9aa10"
+    },
+    {
+      "id": "TS07_L2_01",
+      "topic": "07",
+      "level": 2,
+      "prompt": "The villagers spoke _____ about their efforts to preserve traditional weaving. (PRIDE)",
+      "root_word": "PRIDE",
+      "word_family": "pride (n) | proud (adj) | proudly (adv)",
+      "answer": "proudly",
+      "accepted_answers": [
+        "proudly"
+      ],
+      "explain_vi": "Bổ nghĩa cho động từ thường 'spoke' cần trạng từ => proudly (một cách tự hào).",
+      "trap_note": "Bẫy chính tả Sở hay ra: từ gốc 'pride' (chữ i) nhưng tính/trạng từ đổi thành 'proud / proudly' (ou), không phải 'pridely'!",
+      "q_hash": "e83572c73c492571"
+    },
+    {
+      "id": "TS07_L3_01",
+      "topic": "07",
+      "level": 3,
+      "prompt": "Plastic waste is almost _____ in nature, so it stays in oceans for hundreds of years. (DESTROY)",
+      "root_word": "DESTROY",
+      "word_family": "destroy (v) | destruction (n) | destructive (adj) | indestructible (adj)",
+      "answer": "indestructible",
+      "accepted_answers": [
+        "indestructible"
+      ],
+      "explain_vi": "Sau 'is almost' cần tính từ mang nghĩa phủ định khớp vế 'stays for hundreds of years' => indestructible (gần như không thể phân hủy/phá hủy).",
+      "trap_note": "Câu chốt điểm 9.5–10 TP.HCM: cần thêm tiền tố phủ định 'in-' vào gốc 'destructible'.",
+      "q_hash": "2d563380e5b2c34b"
+    }
+  ]
+}

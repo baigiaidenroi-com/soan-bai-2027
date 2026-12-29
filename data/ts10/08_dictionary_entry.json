@@ -1,0 +1,57 @@
+{
+  "topic": "08",
+  "name": "Tra từ điển (Dictionary Entry)",
+  "items": [
+    {
+      "id": "TS08_L1_01",
+      "topic": "08",
+      "level": 1,
+      "passage": "ENTRY: access /ˈækses/ (noun, uncountable)\n1. the opportunity or right to use something or see somebody: 'Students must have access to clean drinking water.'\n2. a way of entering or reaching a place: 'The main access to the village was blocked by floodwater.'\n• easy access to sth | gain access to sth | internet access",
+      "passage_vi": "Mục từ điển: access (danh từ không đếm được) — 1. cơ hội/quyền tiếp cận sử dụng; 2. lối vào/đường dẫn tới nơi nào đó.",
+      "prompt": "Dựa vào mục từ điển trên, điền 2 từ phù hợp: Thanks to the new library, all Grade 9 students now have _____ _____ digital exam papers.",
+      "answer": "access to",
+      "accepted_answers": [
+        "access to",
+        "easy access to"
+      ],
+      "evidence_quote": "Students must have access to clean drinking water.",
+      "explain_vi": "Dựa vào ví dụ mục 1 trong từ điển: 'have access to + N' (có quyền tiếp cận với cái gì).",
+      "trap_note": "Dạng câu mới Sở GD TP.HCM: đọc kỹ giới từ đi kèm trong câu ví dụ của mục từ điển (access đi với 'to', không dùng 'with').",
+      "q_hash": "ba30ac2a86bb94dd"
+    },
+    {
+      "id": "TS08_L2_01",
+      "topic": "08",
+      "level": 2,
+      "passage": "ENTRY: impact /ˈɪmpækt/ (noun)\n1. the powerful effect that something has on somebody/something: 'Social media has a huge impact on teenagers' sleeping habits.'\n• have a major/positive/negative impact on sth\n• environmental impact | make an impact",
+      "passage_vi": "Mục từ điển: impact (danh từ) — tác động mạnh mẽ lên ai/cái gì.",
+      "prompt": "Điền 3 từ dựa vào mục từ điển trên: Cutting down rainforests has a _____ _____ _____ global climate change.",
+      "answer": "negative impact on",
+      "accepted_answers": [
+        "negative impact on",
+        "major impact on",
+        "huge impact on"
+      ],
+      "evidence_quote": "have a major/positive/negative impact on sth",
+      "explain_vi": "Ngữ cảnh chặt phá rừng gây tác động tiêu cực/lớn => 'negative impact on' hoặc 'major impact on'.",
+      "trap_note": "Đếm đúng số từ đề yêu cầu (2 hoặc 3 từ) và không quên giới từ 'on' sau 'impact'.",
+      "q_hash": "a7a0b8fb54106eb6"
+    },
+    {
+      "id": "TS08_L3_01",
+      "topic": "08",
+      "level": 3,
+      "passage": "ENTRY: demand /dɪˈmɑːnd/ (noun)\n1. a very firm request for something: 'They rejected the workers' demand for higher wages.'\n2. the desire or need of customers for goods or services: 'There is a growing demand for eco-friendly packaging.'\n• in great demand | meet the demand for sth | on demand",
+      "passage_vi": "Mục từ điển: demand (danh từ) — 1. yêu sách; 2. nhu cầu thị trường.",
+      "prompt": "Điền 3 từ dựa vào mục từ điển trên: Bilingual software engineers are currently _____ _____ _____ across Ho Chi Minh City.",
+      "answer": "in great demand",
+      "accepted_answers": [
+        "in great demand"
+      ],
+      "evidence_quote": "in great demand",
+      "explain_vi": "Thành ngữ mục 2 trong từ điển: 'be in great demand' = đang có nhu cầu rất cao / được săn đón.",
+      "trap_note": "Nhiều bạn bỏ sót giới từ 'in' trước 'great demand' khi sau động từ to be 'are'.",
+      "q_hash": "69fd74252ab4cafb"
+    }
+  ]
+}

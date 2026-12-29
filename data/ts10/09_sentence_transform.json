@@ -1,0 +1,55 @@
+{
+  "topic": "09",
+  "name": "Viết lại câu (Transformation)",
+  "items": [
+    {
+      "id": "TS09_L1_01",
+      "topic": "09",
+      "level": 1,
+      "prompt": "Viết lại câu giữ nguyên nghĩa:\nCâu gốc: 'I last visited Da Lat three years ago.'\n=> I haven't ____________________________________.",
+      "prefix": "I haven't",
+      "answer": "visited Da Lat for three years",
+      "accepted_answers": [
+        "visited Da Lat for three years",
+        "I haven't visited Da Lat for three years",
+        "visited Da Lat for 3 years"
+      ],
+      "formula": "S + last + V2/ed + thời gian + ago <=> S + have/has not + V3/ed + for + khoảng thời gian.",
+      "explain_vi": "Đổi quá khứ đơn 'last visited ... ago' sang hiện tại hoàn thành phủ định 'haven't visited ... for three years'.",
+      "trap_note": "Bẫy hay mất 0.25đ: quên bỏ 'last' hoặc quên đổi 'ago' thành 'for'.",
+      "q_hash": "a33df3b628c6cdd8"
+    },
+    {
+      "id": "TS09_L2_01",
+      "topic": "09",
+      "level": 2,
+      "prompt": "Viết lại câu giữ nguyên nghĩa:\nCâu gốc: 'Although the traffic was heavy, we arrived at the exam venue on time.'\n=> Despite ____________________________________.",
+      "prefix": "Despite",
+      "answer": "the heavy traffic, we arrived at the exam venue on time",
+      "accepted_answers": [
+        "the heavy traffic, we arrived at the exam venue on time",
+        "Despite the heavy traffic, we arrived at the exam venue on time"
+      ],
+      "formula": "Although + S + be + Adj <=> Despite + the + Adj + N (cụm danh từ).",
+      "explain_vi": "Biến mệnh đề 'the traffic was heavy' thành cụm danh từ 'the heavy traffic' sau giới từ Despite.",
+      "trap_note": "Không bao giờ dùng 'Despite of' — chỉ dùng 'Despite' hoặc 'In spite of'.",
+      "q_hash": "45bd7130732d6fd8"
+    },
+    {
+      "id": "TS09_L3_01",
+      "topic": "09",
+      "level": 3,
+      "prompt": "Viết lại câu giữ nguyên nghĩa:\nCâu gốc: 'It is a pity that I don't know how to fix this laptop.'\n=> I wish ____________________________________.",
+      "prefix": "I wish",
+      "answer": "I knew how to fix this laptop",
+      "accepted_answers": [
+        "I knew how to fix this laptop",
+        "I wish I knew how to fix this laptop"
+      ],
+      "formula": "Câu ước trái hiện tại: S + wish + S + V2/ed (đổi phủ định 'don't know' thành khẳng định quá khứ 'knew').",
+      "explain_vi": "Ước cho hiện tại lùi 1 thì và đảo thể phủ định -> khẳng định: don't know => knew.",
+      "trap_note": "Bẫy 9+: giữ nguyên 'didn't know' (ngược nghĩa) hoặc quên lùi thì.",
+      "q_hash": "a1087af91c15b70f"
+    }
+  ]
+}

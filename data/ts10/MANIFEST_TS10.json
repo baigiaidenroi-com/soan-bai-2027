@@ -1,0 +1,90 @@
+{
+  "version": "TS10_MANIFEST_V1",
+  "updated_at": "2026-12-29 14:46:54",
+  "total_questions": 27,
+  "matrix_9x3": {
+    "01": {
+      "topic": "01",
+      "file": "01_phonetics.json",
+      "name": "Phát âm (Phonetics)",
+      "lv1": 1,
+      "lv2": 1,
+      "lv3": 1,
+      "total": 3
+    },
+    "02": {
+      "topic": "02",
+      "file": "02_stress.json",
+      "name": "Trọng âm (Word Stress)",
+      "lv1": 1,
+      "lv2": 1,
+      "lv3": 1,
+      "total": 3
+    },
+    "03": {
+      "topic": "03",
+      "file": "03_mcq_vocab_grammar.json",
+      "name": "Từ vựng & Ngữ pháp (MCQ)",
+      "lv1": 1,
+      "lv2": 1,
+      "lv3": 1,
+      "total": 3
+    },
+    "04": {
+      "topic": "04",
+      "file": "04_signs_notices.json",
+      "name": "Biển báo & Thông báo (Signs)",
+      "lv1": 1,
+      "lv2": 1,
+      "lv3": 1,
+      "total": 3
+    },
+    "05": {
+      "topic": "05",
+      "file": "05_reading_tf_mcq.json",
+      "name": "Đọc hiểu True/False & MCQ",
+      "lv1": 1,
+      "lv2": 1,
+      "lv3": 1,
+      "total": 3
+    },
+    "06": {
+      "topic": "06",
+      "file": "06_guided_cloze.json",
+      "name": "Đọc điền từ (Guided Cloze)",
+      "lv1": 1,
+      "lv2": 1,
+      "lv3": 1,
+      "total": 3
+    },
+    "07": {
+      "topic": "07",
+      "file": "07_word_formation.json",
+      "name": "Từ loại (Word Formation)",
+      "lv1": 1,
+      "lv2": 1,
+      "lv3": 1,
+      "total": 3
+    },
+    "08": {
+      "topic": "08",
+      "file": "08_dictionary_entry.json",
+      "name": "Tra từ điển (Dictionary Entry)",
+      "lv1": 1,
+      "lv2": 1,
+      "lv3": 1,
+      "total": 3
+    },
+    "09": {
+      "topic": "09",
+      "file": "09_sentence_transform.json",
+      "name": "Viết lại câu (Transformation)",
+      "lv1": 1,
+      "lv2": 1,
+      "lv3": 1,
+      "total": 3
+    }
+  },
+  "files_ledger": [],
+  "q_hashes_count": 27
+}

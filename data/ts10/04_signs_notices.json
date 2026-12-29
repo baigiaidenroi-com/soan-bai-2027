@@ -1,0 +1,57 @@
+{
+  "topic": "04",
+  "name": "Biển báo & Thông báo (Signs)",
+  "items": [
+    {
+      "id": "TS04_L1_01",
+      "topic": "04",
+      "level": 1,
+      "prompt": "[BIỂN BÁO]: 'KEEP SILENT — EXAM IN PROGRESS'. Biển báo này có nghĩa là gì?",
+      "sign_text": "KEEP SILENT — EXAM IN PROGRESS",
+      "options": [
+        "You must not make noise because students are taking a test.",
+        "You can talk quietly outside the exam room.",
+        "The exam has already finished.",
+        "Students should enter the room immediately."
+      ],
+      "answer": "A",
+      "explain_vi": "KEEP SILENT = giữ im lặng; IN PROGRESS = đang diễn ra => Không được làm ồn vì kỳ thi đang diễn ra.",
+      "trap_note": "Cụm 'in progress' = đang diễn ra (khác với 'finished').",
+      "q_hash": "adc6f01ea40e456a"
+    },
+    {
+      "id": "TS04_L2_01",
+      "topic": "04",
+      "level": 2,
+      "prompt": "[THÔNG BÁO THƯ VIỆN]: 'Books must be returned within 14 days. Late returns incur a fine of 5,000 VND per day.' Điều nào sau đây đúng?",
+      "sign_text": "RETURN BOOKS WITHIN 14 DAYS — LATE FEE: 5,000 VND/DAY",
+      "options": [
+        "You can keep library books for free for up to two weeks.",
+        "Every borrower must pay 5,000 VND per day.",
+        "Books cannot be borrowed for more than 5 days.",
+        "Lost books do not require any payment."
+      ],
+      "answer": "A",
+      "explain_vi": "'within 14 days' = trong vòng 2 tuần (up to two weeks); chỉ bị phạt 5.000đ/ngày nếu trả trễ (late returns).",
+      "trap_note": "Bẫy paraphrase của Sở: đổi '14 days' thành 'two weeks'.",
+      "q_hash": "54f7763ce508b56a"
+    },
+    {
+      "id": "TS04_L3_01",
+      "topic": "04",
+      "level": 3,
+      "prompt": "[BIỂN BÁO CÔNG VIÊN]: 'NO CYCLING ON PEDESTRIAN PATHS EXCEPT FOR CHILDREN UNDER 8.' Chọn nhận định chính xác nhất:",
+      "sign_text": "NO CYCLING ON PEDESTRIAN PATHS (EXCEPT CHILDREN UNDER 8)",
+      "options": [
+        "Only children younger than eight are allowed to ride bicycles on these paths.",
+        "No one is permitted to cycle anywhere in the park.",
+        "Children aged 8 and above may cycle on pedestrian paths.",
+        "Pedestrians must not walk on cycling lanes."
+      ],
+      "answer": "A",
+      "explain_vi": "'except for children under 8' = ngoại trừ trẻ em dưới 8 tuổi => Chỉ trẻ em dưới 8 tuổi mới được đi xe đạp trên lối đi bộ.",
+      "trap_note": "Bẫy giới hạn số học: 'under 8' (dưới 8, không bao gồm 8) khác với 'aged 8 and above'.",
+      "q_hash": "79250ffa3c31243d"
+    }
+  ]
+}

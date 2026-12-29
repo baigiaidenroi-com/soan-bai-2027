@@ -1,0 +1,54 @@
+{
+  "topic": "03",
+  "name": "Từ vựng & Ngữ pháp (MCQ)",
+  "items": [
+    {
+      "id": "TS03_L1_01",
+      "topic": "03",
+      "level": 1,
+      "prompt": "We should turn off the lights before leaving the room to _____ energy.",
+      "options": [
+        "conserve",
+        "pollute",
+        "waste",
+        "destroy"
+      ],
+      "answer": "A",
+      "explain_vi": "conserve energy = tiết kiệm / bảo tồn năng lượng (collocation chuẩn Unit 7-9 Global Success).",
+      "trap_note": "Không nhầm 'conserve' (bảo tồn tài nguyên) với 'preserve' (bảo quản di sản/thực phẩm).",
+      "q_hash": "bbdf5d81367ae6f2"
+    },
+    {
+      "id": "TS03_L2_01",
+      "topic": "03",
+      "level": 2,
+      "prompt": "If our city _____ more solar panels on school roofs, electricity bills would drop significantly.",
+      "options": [
+        "installs",
+        "installed",
+        "will install",
+        "has installed"
+      ],
+      "answer": "B",
+      "explain_vi": "Mệnh đề chính dùng 'would drop' => Câu điều kiện loại 2 (giả định trái hiện tại): If + S + V2/ed, S + would + V0.",
+      "trap_note": "Bẫy Sở: thấy 'our city' số ít nên hay vội chọn A (installs) mà quên nhìn 'would drop' ở vế sau.",
+      "q_hash": "7b018b1cf0936de1"
+    },
+    {
+      "id": "TS03_L3_01",
+      "topic": "03",
+      "level": 3,
+      "prompt": "The artisan _____ traditional pottery techniques were featured in the documentary comes from Bat Trang.",
+      "options": [
+        "who",
+        "whom",
+        "whose",
+        "which"
+      ],
+      "answer": "C",
+      "explain_vi": "Sau chỗ trống là cụm danh từ 'traditional pottery techniques' (kỹ thuật gốm truyền thống CỦA nghệ nhân) => dùng đại từ quan hệ sở hữu 'whose'.",
+      "trap_note": "Thấy danh từ chỉ người 'The artisan' liền chọn 'who' là sập bẫy; luôn nhìn liền sau chỗ trống xem có danh từ sở hữu không!",
+      "q_hash": "f5c0e6d6cdec8d28"
+    }
+  ]
+}

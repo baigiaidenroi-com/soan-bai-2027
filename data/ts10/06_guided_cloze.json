@@ -1,0 +1,63 @@
+{
+  "topic": "06",
+  "name": "Đọc điền từ (Guided Cloze)",
+  "items": [
+    {
+      "id": "TS06_L1_01",
+      "topic": "06",
+      "level": 1,
+      "passage": "Learning English effectively requires daily exposure rather than last-minute cramming. Many successful Grade 9 students (1) _____ a habit of reviewing twenty flashcards every morning. (2) _____ they feel tired after school, they still listen to a short podcast to keep their ears tuned to natural pronunciation. Finally, keeping a notebook of common mistakes helps learners avoid (3) _____ the same errors in the entrance exam.",
+      "passage_vi": "Học Tiếng Anh hiệu quả đòi hỏi tiếp xúc hằng ngày thay vì học nhồi nhét phút chót. Nhiều học sinh lớp 9 thành công xây dựng thói quen ôn 20 thẻ từ mỗi sáng. Mặc dù mệt sau giờ học, các bạn vẫn nghe một đoạn podcast ngắn để tai quen phát âm tự nhiên. Cuối cùng, giữ sổ tay lỗi sai giúp người học tránh lặp lại lỗi cũ trong kỳ thi tuyển sinh.",
+      "prompt": "Chỗ trống (1): Many successful Grade 9 students (1) _____ a habit of reviewing twenty flashcards every morning.",
+      "options": [
+        "build",
+        "do",
+        "take",
+        "say"
+      ],
+      "answer": "A",
+      "evidence_quote": "Many successful Grade 9 students (1) _____ a habit of reviewing twenty flashcards every morning.",
+      "explain_vi": "Collocation chuẩn: build / form / develop a habit of V-ing (hình thành thói quen).",
+      "trap_note": "Không dịch từng chữ tiếng Việt sang 'do a habit'.",
+      "q_hash": "8e6269f86d90c70e"
+    },
+    {
+      "id": "TS06_L2_01",
+      "topic": "06",
+      "level": 2,
+      "passage": "Learning English effectively requires daily exposure rather than last-minute cramming. Many successful Grade 9 students (1) _____ a habit of reviewing twenty flashcards every morning. (2) _____ they feel tired after school, they still listen to a short podcast to keep their ears tuned to natural pronunciation. Finally, keeping a notebook of common mistakes helps learners avoid (3) _____ the same errors in the entrance exam.",
+      "passage_vi": "Học Tiếng Anh hiệu quả đòi hỏi tiếp xúc hằng ngày thay vì học nhồi nhét phút chót. Nhiều học sinh lớp 9 thành công xây dựng thói quen ôn 20 thẻ từ mỗi sáng. Mặc dù mệt sau giờ học, các bạn vẫn nghe một đoạn podcast ngắn để tai quen phát âm tự nhiên. Cuối cùng, giữ sổ tay lỗi sai giúp người học tránh lặp lại lỗi cũ trong kỳ thi tuyển sinh.",
+      "prompt": "Chỗ trống (2): (2) _____ they feel tired after school, they still listen to a short podcast...",
+      "options": [
+        "Despite",
+        "Although",
+        "Because of",
+        "However"
+      ],
+      "answer": "B",
+      "evidence_quote": "(2) _____ they feel tired after school, they still listen to a short podcast",
+      "explain_vi": "Sau chỗ trống là một mệnh đề đầy đủ 'they feel tired' mang nghĩa nhượng bộ với 'still listen' => chọn liên từ Although.",
+      "trap_note": "Despite / Because of đi với cụm danh từ hoặc V-ing; However cần dấu phẩy tách câu.",
+      "q_hash": "c0b139c23241c8b3"
+    },
+    {
+      "id": "TS06_L3_01",
+      "topic": "06",
+      "level": 3,
+      "passage": "Learning English effectively requires daily exposure rather than last-minute cramming. Many successful Grade 9 students (1) _____ a habit of reviewing twenty flashcards every morning. (2) _____ they feel tired after school, they still listen to a short podcast to keep their ears tuned to natural pronunciation. Finally, keeping a notebook of common mistakes helps learners avoid (3) _____ the same errors in the entrance exam.",
+      "passage_vi": "Học Tiếng Anh hiệu quả đòi hỏi tiếp xúc hằng ngày thay vì học nhồi nhét phút chót. Nhiều học sinh lớp 9 thành công xây dựng thói quen ôn 20 thẻ từ mỗi sáng. Mặc dù mệt sau giờ học, các bạn vẫn nghe một đoạn podcast ngắn để tai quen phát âm tự nhiên. Cuối cùng, giữ sổ tay lỗi sai giúp người học tránh lặp lại lỗi cũ trong kỳ thi tuyển sinh.",
+      "prompt": "Chỗ trống (3): ...helps learners avoid (3) _____ the same errors in the entrance exam.",
+      "options": [
+        "repeat",
+        "to repeat",
+        "repeating",
+        "repeated"
+      ],
+      "answer": "C",
+      "evidence_quote": "helps learners avoid (3) _____ the same errors in the entrance exam.",
+      "explain_vi": "Cấu trúc bắt buộc: avoid + V-ing (tránh làm việc gì) => repeating.",
+      "trap_note": "Nhớ bộ động từ luôn đi với V-ing: avoid, suggest, mind, deny, practice, keep.",
+      "q_hash": "e3b8f09dee5e3060"
+    }
+  ]
+}

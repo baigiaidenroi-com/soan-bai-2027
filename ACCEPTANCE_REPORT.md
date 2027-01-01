@@ -1,7 +1,12 @@
-# BIÊN BẢN NGHIỆM THU 3 CỘT — ELT STUDIO 2027 V10.10.8 MASTER (V9.9 LEAN & PERFECT)
+# BIÊN BẢN NGHIỆM THU — ELT STUDIO 2027 V10.11.0 (SOLVER PRO)
 
-*Ngày xuất: 29/12/2026 • Khôi phục cỡ chữ Prep to gấp đôi • Tinh gọn 25% tối ưu cho cả Helium Cao & Neon Cao • Đồng bộ 1:1 FE↔BE*
+*Ngày xuất: 01/01/2027 • Nâng cấp triệt để Chức năng 3 (Giải Đề) + Đồng bộ Deployer V2.6 Auto-Rollback*
 
-| Đã vá tận gốc & khóa cứng FE↔BE (V10.10.8) | Kiểm chứng tự động bằng Python | Checklist nghiệm thu 1-Click |
+| Hạng mục vá tận gốc (S3-01 → S3-16) | Tệp triển khai | Trạng thái |
 |---|---|---|
-| L0-120 (Prep mở băng chữ đỉnh 85–92% ngang, Dòng 1 & Khung đen 22–25% cao, bỏ icon thừa & dấu `/`, chỉ lấy bẫy thật Bước 4/P2 tách GROUP A vs GROUP B, khóa `DIFFER FROM -> IN`, lề 0.8%); L0-121 (Vocab ô Mascot ruy-băng đen đỉnh `★ MR. TIEN'S TIP` + macro `ART EXHIBITION`); L0-122 (Story khớp từ Truyện 10A diệt lặp P12 + bóng thoại 2 dòng đẩy KW to +45%); L0-123 (WF cấm người ở 19 ô ngoài Mr. Tiến + đệm 2.5mm + tinh gọn 25% toàn bộ 4 khuôn đồng bộ 1:1 FE↔BE). | Pass 6/6 chốt: cú pháp JS 100%, 0 hàm mất, unit test thực tế logic Prep Selective Traps + `DIFFER FROM -> IN` + Story 36-KW, 0 chuỗi mồi `ROL.COM`, test định tuyến `auto_deployer.py` V2.4 và CRC ZIP 100%. | Thả `ELT_STUDIO_V10_10_8_AUTO_DEPLOY.zip` vào `DROP_ZIP_HERE` -> chạy `2_CAP_NHAT_1_CLICK.bat` -> `Ctrl+F5` xác nhận `V10.10.8` & nút `Đóng Gói V9.9` (khiên xanh `V9.9 • 8/8 Luật Khóa Cứng`) -> test ngay Prep & Story trên `Helium Cao` hoặc `Neon Cao`! |
+| S3-01..S3-03: Khớp qNum tuyệt đối, Checkpoint localStorage từng mẻ + Resume, AbortController ngắt API thật | `solver/solver_engine_v11.js` | Đã vá & kiểm chứng |
+| S3-04, S3-07, S3-08: Đọc `<w:numPr>` Word + bảng 2/4/5 cột, chế độ `mixed_auto` TS10, khử trùng qNum, lọc rác footer | `solver/solver_parser_v11.js` | Đã vá & kiểm chứng |
+| S3-05, S3-06, S3-11, S3-13: Reset state sạch, đồng bộ dropdown, Gatekeeper 4 dạng, sửa/xóa đồng bộ `solvedMap`, đủ nút Đổi ĐA & 1-click 3+1 | `solver/solver_ui_v11.js` | Đã vá & kiểm chứng |
+| S3-09, S3-10: Hậu kiểm 2 tầng (mâu thuẫn MCQ + kiểm khớp cue Transform) + JSON Mode an toàn fallback 400 | `solver/solver_engine_v11.js`, `index.html` | Đã vá & kiểm chứng |
+| S3-12, S3-13: Preview A4 đủ 3 Tầng, `.DOCX` khóa `<w:tblGrid>`, Đề HS 0% lộ gợi ý + tự căn 1/2x2/4 dòng | `solver/solver_export_v11.js` | Đã vá & kiểm chứng |
+| S3-14..S3-16: Cờ `hidden` chống Zombie Job, tự ghép mẻ OCR khi mở lại, bộ đếm 4 loại câu hỏi chuẩn | `gas/Mã.js` | Đã vá & kiểm chứng |

@@ -1,13 +1,5 @@
 {
-  "version": "10.10.8",
+  "version": "10.11.0",
   "autoReloadWhenIdle": false,
-  "note": "V10.10.8 MASTER V9.9 LEAN & PERFECT (KHÔI PHỤC CỠ CHỮ PREP TO GẤP ĐÔI + TINH GỌN 25% CHO CẢ HELIUM CAO & NEON CAO): (1) PREP GIANT-FONT RESTORATION: Phá vỡ giới hạn góc 55% gây bóp nhỏ chữ — mở rộng băng chữ đỉnh sang 85–92% bề ngang ô, khóa Dòng 1 & Khung chữ nhật đen Dòng 2 cao đều 22–25% ô (chữ to gấp đôi!), bỏ icon vuông/tròn thừa trong chữ & bỏ dấu `/`, lọc Bẫy Kép CHỌN LỌC chỉ đúng bẫy thật Bước 4/P2 (tách cứng GROUP A vs GROUP B diệt 100% vòng tròn bẫy bịa, khóa DIFFER FROM chỉ ghép IN không ghép WITH!) và tăng lề trắng 0.8% chống xén thanh đỉnh; (2) VOCAB: Đổi ô Mascot sang ruy-băng đen đỉnh '★ MR. TIEN'S TIP' + khung đôi tách biệt hẳn 39 ô từ vựng, thêm khóa cận cảnh macro cho ART EXHIBITION; (3) STORY: Tự khóa khớp đúng từ khóa xuất hiện trong Truyện 10A (diệt lỗi lặp từ ở P12!), ép bóng thoại siêu gọn 2 dòng (bỏ từ nối thừa Our/Every/Watch the -> đẩy KW to thêm +45%!); (4) WORD FORM: Khóa cấm vẽ người ở 19 ô còn lại (sửa HESITATE), tách biểu tượng IMPRESS khác PERMISSION, tăng khe đệm 2.5mm; (5) Rút gọn ~25% câu cấm trùng lặp giúp cả Helium Cao lẫn Neon Cao bám sát luật 98–100%, đồng bộ 1:1 FE↔BE trong gas/Mã.js.",
-  "changelog": [
-    "L0-120 (PREP GIANT-FONT & SELECTIVE TRAPS): Mở băng chữ đỉnh Prep từ 55% lên 85–92% bề ngang ô, đẩy Dòng 1 & Khung đen Dòng 2 lên 22–25% chiều cao ô, bỏ icon vuông/tròn thừa & dấu `/`; chỉ lấy bẫy thật Bước 4/P2 (tách GROUP A/B diệt vòng tròn giả, khóa DIFFER FROM -> IN), lề 0.8% chống xén.",
-    "L0-121 (VOCAB DISTINCT MASCOT & MACRO ART EXHIBITION): Đổi ô Mascot lẻ thành dải ruy-băng đen đỉnh '★ MR. TIEN'S TIP' + khung đôi khác hẳn ô từ vựng; thêm khóa macro cận cảnh 1 khung tranh cho ART EXHIBITION.",
-    "L0-122 (STORY 2-LINE BUBBLES & ZERO-DUP P12): Khóa lấy đúng danh sách từ khóa khớp Truyện 10A diệt lặp từ P12; ép bóng thoại 2 dòng siêu gọn (bỏ từ nối thừa) đẩy chữ KW to thêm +45%.",
-    "L0-123 (WORD FORM POLISH & LEAN 25% FE<->BE): Cấm vẽ người ở 19 ô ngoài Mr. Tiến (sửa HESITATE), tách biểu tượng IMPRESS vs PERMISSION, khe đệm 2.5mm; rút gọn 25% độ dài prompt chống loãng chú ý cho cả Helium Cao & Neon Cao; đồng bộ 1:1 gas/Mã.js & Khiên V9.9."
-  ],
-  "buildId": "20261229_210500",
-  "updatedAtVN": "29/12/2026 21:05:00"
+  "note": "V10.11.0 SOLVER PRO (VÁ TRIỆT ĐỂ 16/16 LỖI CHỨC NĂNG 3 GIẢI ĐỀ): Tách sạch 4 module solver/*.js (<=420 dòng/file) — Hỗ trợ Đề Tổng Hợp TS10 (mixed_auto), đọc đánh số tự động Word (<w:numPr>) + bảng 2/4/5 cột, lưu Checkpoint localStorage từng mẻ + nút Resume Giải Tiếp, ngắt ngay luồng API bằng AbortController, khớp qNum tuyệt đối 0% lệch đáp án dây chuyền, JSON Mode có fallback, Hậu kiểm 2 tầng (mâu thuẫn MCQ + kiểm khớp câu gợi ý Transform + nút 1-click chốt 3+1), Xuất Đề Sạch HS 0% lộ gợi ý + tự căn 1/2x2/4 dòng, đồng bộ GAS sửa Zombie Job & tự ghép mẻ OCR."
 }

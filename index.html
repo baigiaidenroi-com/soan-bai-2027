@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bellota+Text:ital,wght@0,400;0,700;1,400&family=Itim&family=Mali:ital,wght@0,500;0,700;1,500&family=Playpen+Sans:wght@400;700&family=Quicksand:wght@500;700&family=Shantell+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <title>ELT Studio 2027 V10.10.8 MASTER V9.1 SUPER META-PROMPT + 1-BIT AUTO-TRIM 0.5% + 1-CLICK DEPLOY</title>
+  <title>ELT Studio 2027 V10.11.0 SOLVER PRO + V9.1 MASTER V9.1 SUPER META-PROMPT + 1-BIT AUTO-TRIM 0.5% + 1-CLICK DEPLOY</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -1667,8 +1667,8 @@
     .v103-model-badge.tier-Bplus { background:#ecfdf5; color:#047857; border-color:#6ee7b7; }
 
 </style>
-  <script src="./v91/v91_meta_prompt_engine.js?v=10.10.8"></script>
-  <script src="./v91/v91_image_processor.js?v=10.10.8"></script>
+  <script src="./v91/v91_meta_prompt_engine.js?v=10.11.0"></script>
+  <script src="./v91/v91_image_processor.js?v=10.11.0"></script>
 </head>
 <body>
 <div id="eltGlobalProgressDock" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -3095,6 +3095,7 @@
           </select>
           <input id="solverTitleInput" type="text" placeholder="Tên bộ đề (VD: DE_PHAT_AM_U6)" value="DE_PHAT_AM_TRONG_AM" style="padding:6px 10px;border:1.5px solid #94a3b8;border-radius:8px;font-size:12.5px;font-weight:800;min-width:210px;">
           <select id="solverTypeSelect" onchange="onSolverExerciseTypeChangedV83()" style="padding:6px 10px;border:1.5px solid #059669;border-radius:8px;font-size:12.5px;font-weight:800;background:#ecfdf5;color:#065f46;">
+            <option value="mixed_auto">🧩 Đề Tổng Hợp Tự Phân Loại (TS10 • V10.11 PRO)</option>
             <option value="phonetics_stress" selected>🔊 Phát âm &amp; Trọng âm (SP-21 • Sẵn sàng)</option>
             <option value="grammar_vocab">📚 Ngữ pháp / Từ vựng MCQ (SP-22 • Sẵn sàng)</option>
             <option value="transformation">✍️ Viết lại câu &amp; Word Form (SP-23 • Sẵn sàng)</option>
@@ -3244,6 +3245,7 @@
         <button type="button" class="btn btn-primary" id="btnRunSolverB3V81" onclick="runSolverBatchSolveV81()" style="font-size:13.5px;padding:9px 16px;">
           🚀 BẮT ĐẦU AI GIẢI SÂU ĐA MẺ (ZERO-NLM)
         </button>
+        <button type="button" class="btn btn-success" id="btnResumeSolverB3V11" style="display:none;font-size:13px;padding:9px 14px;" onclick="resumeSolverUnsolvedV11()">▶ Giải Tiếp Câu Thiếu (Resume)</button>
         <button type="button" class="btn btn-danger btn-sm" id="btnStopSolverB3V81" style="display:none;" onclick="stopSolverBatchSolveV81()">⏹ Dừng Giải</button>
         <button type="button" class="btn btn-purple btn-sm" id="btnResolveFailedSolverV81" style="display:none;" onclick="openSolverFailedRerunPickerV102()">🤖 Chạy Lại AI (Câu Lỗi)</button>
         <button type="button" class="btn btn-success btn-sm" id="btnSaveSolvedDriveV81" style="display:none;" onclick="saveSolverSolvedToDriveV81(true)">💾 Lưu Checkpoint Bản Giải Lên Drive</button>
@@ -3542,7 +3544,7 @@ let selectedPdfFile = null;
     6: '📥 Kéo thả <b>OLD STORY</b>',
     7: '📥 Kéo thả <b>PHONETICS</b>'
   };
-  const ELT_APP_VERSION = '10.10.8';
+  const ELT_APP_VERSION = '10.11.0';
   let eltDetectedNewVersion = '';
 
   const DEFAULT_V4_CHANGELOG = [
@@ -18733,21 +18735,22 @@ function dedupCrossAndSortAllBoxes() {
         const timer = setTimeout(() => ctrl.abort(), callTimeoutMs);
         const s5BusyTokV101 = markKeyBusyV10(k.uiIndex, opts.jobKey || stage5JobKey, opts.stepLabel || 'B5');
         try {
+          let useJsonMime = Boolean(opts.jsonMode && !/gemma/i.test(mId));
           const doFetch = async (contentsArr, maxT) => {
+            const genCfg = { temperature: temp, maxOutputTokens: maxT };
+            if (useJsonMime) genCfg.responseMimeType = 'application/json';
             return fetch(url, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                contents: contentsArr,
-                generationConfig: { temperature: temp, maxOutputTokens: maxT }
-              }),
+              body: JSON.stringify({ contents: contentsArr, generationConfig: genCfg }),
               signal: ctrl.signal
             });
           };
 
           let resp = await doFetch([{ role: 'user', parts: [{ text: promptText }] }], curMaxTok);
-          if (resp.status === 400 && curMaxTok > 8192) {
-            curMaxTok = 8192;
+          if (resp.status === 400 && (useJsonMime || curMaxTok > 8192)) {
+            useJsonMime = false;
+            if (curMaxTok > 8192) curMaxTok = 8192;
             resp = await doFetch([{ role: 'user', parts: [{ text: promptText }] }], curMaxTok);
           }
           const data = await resp.json().catch(() => ({}));
@@ -32149,6 +32152,10 @@ function dedupCrossAndSortAllBoxes() {
   }
 
 </script>
+<script src="./solver/solver_parser_v11.js?v=10.11.0"></script>
+<script src="./solver/solver_engine_v11.js?v=10.11.0"></script>
+<script src="./solver/solver_ui_v11.js?v=10.11.0"></script>
+<script src="./solver/solver_export_v11.js?v=10.11.0"></script>
 
 <!-- V7.16.0: POPUP FULL MÀN HÌNH — 4 GÁY × 4 GIẤY B&W × 8 FONT + 3 Ô ĐẦU TRANG 1 + TẢI NHANH HS KHÔNG ĐÓNG XƯỞNG -->
 <div id="eltNotebookStudioModal" class="nb-modal-overlay" onclick="if(event.target===this) closeNotebookStudioModalV714()">

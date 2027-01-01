@@ -1,0 +1,12 @@
+# Khong phuc vu cong khai backend, tai lieu noi bo, script len Vercel
+gas_backend/
+gas/
+.git/
+*.md
+*.gs
+*.py
+*.bat
+*.zip
+Code_gs_*.js
+PROJECT_LOCK.json
+.clasp.json

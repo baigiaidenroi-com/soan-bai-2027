@@ -1,10 +1,13 @@
-# Không đẩy file cấu hình chứa Token, gói bàn giao hay tệp rác lên GitHub
-.github_deploy_config.json
-_BAN_GIAO_CHAT_MOI/
+# SOAN-BAI-2027 (ELT Studio) - Bao mat & Chong phinh repo
+gas_backend/
+gas/
+.clasp.json
+config_deploy.json
+Code.gs
+Code_gs_*.js
 *.zip
-*.rar
-*.7z
 *.bak
-_backup_*
-Thumbs.db
-.DS_Store
+*.log
+__pycache__/
+.vercel/
+node_modules/

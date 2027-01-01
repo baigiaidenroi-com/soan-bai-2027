@@ -1,5 +1,5 @@
 // =========================================================================================
-// ELT STUDIO 2027 V10.13.0 — SOLVER MODULE 1A: ORDERED DOCX READER + SMART HANDOUT CUTOFF
+// ELT STUDIO 2027 V10.14.0 — SOLVER MODULE 1A: ORDERED DOCX READER + SMART HANDOUT CUTOFF
 // - Pass 1 Pre-Scan: Detects ELT Lesson Handout (Page 1 -> end of PART B: HARD LEVEL Q26-Q50)
 //   and starts extraction IMMEDIATELY AFTER Part B's last question (from Exercise Images / REVISION)!
 // - Normal standalone exams (without ELT Handout markers) are untouched (startIdx = 0).
@@ -10,7 +10,7 @@
 
   const THEORY_ZONE_RE = /^(?:AN\s+INTERESTING\s+STORY|PHẦN\s+PHÁT\s+ÂM\s*[—-]|PHÁT\s+ÂM\s+SELF-CHECK|I\.\s*WORD\s+FORM\b|II\.\s*PREPOSITIONS|III\.\s*VOCABULARY\b|NGỮ\s+PHÁP\s+TRỌNG\s+TÂM\b)/i;
   const EX_RESUME_RE = /^(?:BÀI\s+TẬP\s+PHÁT\s+ÂM|PART\s+[AB]\s*:|REVISION\b|TEST\s+\d+|A\.\s*LANGUAGE\s+FOCUS|PHONETIC(?:S)?\b|VOCABULARY\s*&\s*GRAMMAR|SPEAKING\b|READING\b|WRITING\b|Exercise\s+\d+\s*[.:])/i;
-  const EXTERNAL_START_RE = /^(?:REVISION\b|TEST\s+\d+|A\.\s*LANGUAGE\s+FOCUS|PHONETIC(?:S)?\b|VOCABULARY\s*&\s*GRAMMAR|SPEAKING\b|READING\b|WRITING\b|PRACTICE\s+TEST|BÀI\s+TẬP\s+(?:BỔ\s+SUNG|THỰC\s+HÀNH|ÔN\s+TẬP)|Exercise\s+1\s*[.:])/i;
+  const EXTERNAL_START_RE = /^(?:REVISION\b|TEST\s+\d+|A\.?\s+LANGUAGE\s+FOCUS|A\.?\s+PRONUNCIATION\b|B\.?\s+VOCABULARY\s*&\s*GRAMMAR|E\.?\s+WRITING\b|PHONETIC(?:S)?\b|VOCABULARY\s*&\s*GRAMMAR|SPEAKING\b|READING\b|WRITING\b|PRACTICE\s+TEST|BÀI\s+TẬP\s+(?:BỔ\s+SUNG|THỰC\s+HÀNH|ÔN\s+TẬP)|Exercise\s+1\s*[.:]|1\s+Single-underline)/i;
 
   function formatWordNumValV12(n, fmt) {
     const f = String(fmt || 'decimal').toLowerCase();
@@ -375,5 +375,5 @@
     return { text: fullText, uHits, embeddedImages, skippedHandoutBlocks: startIdx, skippedHandoutReason: cutInfo.reason };
   };
 
-  window.ELT_SOLVER_DOCX_V13_READY = true;
+  window.ELT_SOLVER_DOCX_V14_READY = true;
 })();

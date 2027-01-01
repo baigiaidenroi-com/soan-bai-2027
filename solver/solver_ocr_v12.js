@@ -1,5 +1,5 @@
 // =========================================================================================
-// ELT STUDIO 2027 V10.13.0 — SOLVER MODULE 2A: ORDERED OCR WITH PAUSE / RESUME / STOP
+// ELT STUDIO 2027 V10.14.0 — SOLVER MODULE 2A: ORDERED OCR WITH PAUSE / RESUME / STOP
 // - Integrates with solverCtrlV13 (Pause mid-batch via ocrPausedJobKeys, Stop & Resume later!)
 // - Passes skipEltHandout to skip Page 1 -> end of PART B Q50 cleanly
 // - Uses silentAutoSync: true on background Drive batch saves (no stuck top blue banner!)
@@ -262,5 +262,5 @@
     });
   };
 
-  window.ELT_SOLVER_OCR_V13_READY = true;
+  window.ELT_SOLVER_OCR_V14_READY = true;
 })();

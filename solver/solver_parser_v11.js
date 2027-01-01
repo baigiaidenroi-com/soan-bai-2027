@@ -1,5 +1,5 @@
 // =========================================================================================
-// ELT STUDIO 2027 V10.13.0 — SOLVER MODULE 1B: UNIVERSAL TOP-TO-BOTTOM PARSER
+// ELT STUDIO 2027 V10.14.0 — SOLVER MODULE 1B: UNIVERSAL TOP-TO-BOTTOM PARSER
 // - Smart Handout Cutoff on raw text / PDF too (skips Page 1 -> end of PART B: HARD LEVEL Q50)
 // - Auto-Infers missing 4th <u> tag when 3/4 phonetics options share the EXACT same target
 //   (fixes real typos like `miserable`, `permitted`, `century` automatically!)
@@ -10,7 +10,7 @@
   const NOISE_RE = /^(?:===|---|page\s+\d+|trang\s+\d+(?:\s*\/\s*\d+)?|hết\.?|the\s+end\.?|---+\s*the\s+end|---+\s*hết|sở\s+gd|phòng\s+gd|họ\s+và\s+tên|mã\s+đề|chú\s+ý\s*:|_+|\.{5,}|→\s*\.{4,})$/i;
   const THEORY_SKIP_RE = /^(?:AN\s+INTERESTING\s+STORY|PHẦN\s+PHÁT\s+ÂM\s*[—-]|PHÁT\s+ÂM\s+SELF-CHECK|I\.\s*WORD\s+FORM\b|II\.\s*PREPOSITIONS|III\.\s*VOCABULARY\b|NGỮ\s+PHÁP\s+TRỌNG\s+TÂM\b)/i;
   const EX_RESUME_RE = /^(?:BÀI\s+TẬP\s+PHÁT\s+ÂM|PART\s+[AB]\s*:|REVISION\b|TEST\s+\d+|A\.\s*LANGUAGE\s+FOCUS|B\.\s*VOCABULARY|E\.\s*WRITING|PHONETIC(?:S)?\b|VOCABULARY\s*&\s*GRAMMAR|SPEAKING\b|READING\b|WRITING\b|Exercise\s+\d+\s*[.:]\s*(?:Mark|Choose|Complete|Fill|Circle|Use|Look|Write|Rewrite|Reported|Put|Give|Supply|Read|Single-underline))/i;
-  const EXT_START_RE = /^(?:REVISION\b|TEST\s+\d+|A\.\s*LANGUAGE\s+FOCUS|PHONETIC(?:S)?\b|VOCABULARY\s*&\s*GRAMMAR|SPEAKING\b|READING\b|WRITING\b|PRACTICE\s+TEST|Unit\s+\d+\s+NATURAL)/i;
+  const EXT_START_RE = /^(?:REVISION\b|TEST\s+\d+|A\.?\s+LANGUAGE\s+FOCUS|A\.?\s+PRONUNCIATION\b|B\.?\s+VOCABULARY\s*&\s*GRAMMAR|E\.?\s+WRITING\b|PHONETIC(?:S)?\b|VOCABULARY\s*&\s*GRAMMAR|SPEAKING\b|READING\b|WRITING\b|PRACTICE\s+TEST|Unit\s+\d+\b|1\s+Single-underline)/i;
 
   const SEC_STRESS_RE = /\b(?:primary\s+stress|main\s+stress|stress\s+pattern|position\s+of\s+(?:the\s+)?(?:primary|main)\s+stress|trọng\s+âm)\b/i;
   const SEC_PHON_RE = /\b(?:underlined\s+part\s+(?:differs|is\s+pronounced)|in\s+pronunciation|bài\s+tập\s+phát\s+âm|phát\s+âm)\b/i;
@@ -114,6 +114,60 @@
     return 'stress';
   }
 
+  const ELT_HANDOUT_Q_SEC_RE_V14 = /^(?:BÀI\s+TẬP\s+PHÁT\s+ÂM\b|PHẦN\s+PHÁT\s+ÂM\b|PHÁT\s+ÂM\s+SELF-CHECK\b|PART\s+A\s*:\s*EASY\s+LEVEL\b|PART\s+B\s*:\s*(?:HARD|ADVANCED)\s+LEVEL(?:\s*\([^)]*\))?(?:\s*›\s*•?\s*Group\s+\d+.*)?$)/i;
+  const STALE_PARTB_PREFIX_RE_V14 = /^PART\s+B\s*:\s*(?:HARD|ADVANCED)\s+LEVEL(?:\s*\([^)]*\))?\s*›\s*/i;
+
+  window.isEltHandoutQuestionV14 = function(q) {
+    if (!q) return false;
+    const st = String(q.sectionTitle || '').trim();
+    if (!st) return false;
+    if (ELT_HANDOUT_Q_SEC_RE_V14.test(st)) return true;
+    if (/^PART\s+B\s*:\s*(?:HARD|ADVANCED)\s+LEVEL/i.test(st) && /•\s*Group\s+\d+/i.test(st)) return true;
+    return false;
+  };
+
+  // Universal Zero-Manual-Work Auto-Purge: Removes ELT Handout (Page 1 -> end of PART B Q50),
+  // cleans stale PART B prefix from Global Success workbook pages, fixes missing 4th <u>, and re-numbers #1..#N!
+  window.purgeEltHandoutQuestionsV14 = function(questions, solvedMapOpt) {
+    const arr = Array.isArray(questions) ? questions : [];
+    const skipOn = Boolean(document.getElementById('solverSkipEltHandoutChk')?.checked ?? true);
+    if (!skipOn || !arr.length) return { questions: arr, solvedMap: solvedMapOpt || {}, removedCount: 0, fixedUCount: 0 };
+
+    // Only purge if there are real external exercises remaining (never wipe an entire standalone file!)
+    const kept = [];
+    let removedCount = 0, fixedUCount = 0;
+    const hasNonHandout = arr.some(q => !isEltHandoutQuestionV14(q));
+    if (!hasNonHandout) return { questions: arr, solvedMap: solvedMapOpt || {}, removedCount: 0, fixedUCount: 0 };
+
+    const newSolved = {};
+    arr.forEach(q => {
+      if (isEltHandoutQuestionV14(q)) {
+        removedCount++;
+        return;
+      }
+      const nextQ = { ...q };
+      // Clean bogus `PART B: HARD LEVEL (Q26-Q50) › ` inherited by Global Success workbook images
+      if (nextQ.sectionTitle && STALE_PARTB_PREFIX_RE_V14.test(nextQ.sectionTitle)) {
+        nextQ.sectionTitle = 'BÀI TẬP HÌNH › ' + nextQ.sectionTitle.replace(STALE_PARTB_PREFIX_RE_V14, '').trim();
+      }
+      // Also clear manual excluded flag left over from old checkpoints
+      if (removedCount > 0 && nextQ.excluded) nextQ.excluded = false;
+      const hadMissingU = Boolean(nextQ.needsUnderlineReview);
+      autoInferMissingUnderlineV13(nextQ);
+      evaluateQuestionUnderlineFlagV8(nextQ);
+      if (hadMissingU && !nextQ.needsUnderlineReview) fixedUCount++;
+
+      const prevNum = nextQ.qNum;
+      const nextNum = kept.length + 1;
+      nextQ.qNum = nextNum;
+      if (solvedMapOpt && solvedMapOpt[prevNum]) {
+        newSolved[nextNum] = { ...solvedMapOpt[prevNum], qNum: nextNum, sectionTitle: nextQ.sectionTitle };
+      }
+      kept.push(nextQ);
+    });
+    return { questions: kept, solvedMap: newSolved, removedCount, fixedUCount };
+  };
+
   window.parseSolverQuestionsV8 = function(rawOcrText, defaultExerciseType) {
     const mode = defaultExerciseType || 'mixed_auto';
     const rawLines = cutEltHandoutLinesV13(String(rawOcrText || '').replace(/\r\n/g, '\n').split('\n'));
@@ -164,7 +218,7 @@
         continue;
       }
 
-      if (/^(?:TEST\s+\d+|REVISION|A\.\s*LANGUAGE\s+FOCUS|B\.\s*VOCABULARY(?:\s*&\s*GRAMMAR)?|E\.\s*WRITING|PHONETICS?|VOCABULARY\s*&\s*GRAMMAR|SPEAKING|READING|WRITING|BÀI\s+TẬP\s+PHÁT\s+ÂM.*|PART\s+[AB]\s*:.*)$/i.test(t)) {
+      if (/^(?:TEST\s+\d+|REVISION|Unit\s+\d+(?:\s+[A-Z][A-Z\s]+)?|A\.?\s+LANGUAGE\s+FOCUS|A\.?\s+PRONUNCIATION|B\.?\s+VOCABULARY(?:\s*&\s*GRAMMAR)?|C\.?\s+SPEAKING|D\.?\s+READING|E\.?\s+WRITING|PHONETICS?|VOCABULARY\s*&\s*GRAMMAR|SPEAKING|READING|WRITING|BÀI\s+TẬP\s+PHÁT\s+ÂM.*|PART\s+[AB]\s*:.*)$/i.test(t)) {
         flushCur();
         majorHeader = t.replace(/\s+/g, ' ').trim();
         secContext = '';
@@ -283,12 +337,13 @@
     }
     flushCur();
 
-    return questions.map((q, idx) => ({
+    const numbered = questions.map((q, idx) => ({
       ...q,
       origLabel: q.origLabel || ('Câu ' + (q.qNum || (idx + 1))),
       qNum: idx + 1
     }));
+    return window.purgeEltHandoutQuestionsV14(numbered).questions;
   };
 
-  window.ELT_SOLVER_PARSER_V13_READY = true;
+  window.ELT_SOLVER_PARSER_V14_READY = true;
 })();

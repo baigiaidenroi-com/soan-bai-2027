@@ -1,5 +1,5 @@
 {
-  "version": "10.13.0",
+  "version": "10.14.0",
   "autoReloadWhenIdle": false,
-  "note": "V10.13.0 UNIVERSAL STOP/PAUSE/RESUME + SMART ELT HANDOUT CUTOFF: (1) Nút Tạm Dừng / Tiếp Tục (Resume) / Dừng Hẳn ở MỌI BƯỚC (B1-B2 OCR, B3 AI Giải Đề, B4 Xuất .DOCX) + Thanh Điều Khiển Nổi dính ngay dưới Header; (2) Tự động cắt sạch Phần Bài Giảng ELT từ Trang 1 đến hết PART B: HARD LEVEL (Q26–Q50) — chỉ bắt đầu giải từ Hình Bài Tập / REVISION trở đi (tự giữ nguyên 100% nếu nạp đề lẻ bình thường); (3) Bảng Checklist Bật/Tắt từng Phần + nút 🎯 Giải Từ Phần Này trong Cổng Soát; (4) Tự động vá gạch chân <u> thiếu theo 3 đáp án còn lại (sửa lỗi gốc như miserable, permitted, century); (5) Đồng bộ ngầm Checkpoint Drive không gây treo thanh xanh đỉnh màn hình."
+  "note": "V10.14.0 ZERO-MANUAL-CUT AUTO-PURGE: (1) Tự động cắt sạch 100% phần Bài giảng ELT (Trang 1 → hết PART B: HARD LEVEL Q26–Q50) ngay cả khi mở lại Checkpoint cũ, mở đề cũ từ Drive, hay nạp file mới — 0% phải ngồi tích bỏ tay; (2) Tự dọn nhãn thừa `PART B: HARD LEVEL › ` trên các trang ảnh bài tập Global Success & nhận diện chuẩn `A Pronunciation`, `B Vocabulary & Grammar`, `E Writing`, `Unit X`; (3) Tự vá chữ gạch chân `<u>` sót ngay khi khôi phục Checkpoint; (4) Thu gọn danh sách mục lục phần vào thẻ đóng mở gọn gàng."
 }

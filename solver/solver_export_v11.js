@@ -1,5 +1,5 @@
 // =========================================================================================
-// ELT STUDIO 2027 V10.13.0 — SOLVER MODULE 4: UNIFIED A4 PREVIEW, .DOCX 3-TIER & CLEAN EXAM
+// ELT STUDIO 2027 V10.14.0 — SOLVER MODULE 4: UNIFIED A4 PREVIEW, .DOCX 3-TIER & CLEAN EXAM
 // Fixes: S3-06 (Per-item mixed export), S3-12 (Zero-leak student exam + adaptive 1/2x2/4 layout),
 //        S3-13 (Full Tier 3 on A4 Preview + fixed <w:tblGrid> OOXML + vertical/2col parity)
 // =========================================================================================
@@ -403,5 +403,5 @@
       finally { if (window.solverCtrlV13) solverCtrlV13.finish(false); }
     };
   }
-  window.ELT_SOLVER_EXPORT_V13_READY = true;
+  window.ELT_SOLVER_EXPORT_V14_READY = true;
 })();

@@ -1,5 +1,5 @@
 // =========================================================================================
-// ELT STUDIO 2027 V10.13.0 — SOLVER MODULE 3: ULTRA-THIN HEADER, MODE PILLS & SECTION UI
+// ELT STUDIO 2027 V10.14.0 — SOLVER MODULE 3: ULTRA-THIN HEADER, MODE PILLS & SECTION UI
 // =========================================================================================
 (function() {
   'use strict';
@@ -44,8 +44,16 @@
       if (res?.status !== 'success') throw new Error(res?.message || 'Lỗi mở đề');
       solverStateV8.solverKey = solverKey;
       solverStateV8.fullOcrText = res.fullOcrText || '';
-      solverStateV8.questions = (res.questions || []).map(q => evaluateQuestionUnderlineFlagV8(q));
-      solverStateV8.solvedData = res.solvedData || null;
+      const loadedRawQs = (res.questions || []).map(q => evaluateQuestionUnderlineFlagV8(q));
+      const loadedSolvedMap = {};
+      if (res.solvedData && Array.isArray(res.solvedData.items)) {
+        res.solvedData.items.forEach(it => { if (it && it.qNum) loadedSolvedMap[it.qNum] = it; });
+      }
+      const purgedDrv = (typeof purgeEltHandoutQuestionsV14 === 'function')
+        ? purgeEltHandoutQuestionsV14(loadedRawQs, loadedSolvedMap)
+        : { questions: loadedRawQs, solvedMap: loadedSolvedMap, removedCount: 0, fixedUCount: 0 };
+      solverStateV8.questions = purgedDrv.questions;
+      solverStateV8.solvedData = res.solvedData ? { ...res.solvedData, items: Object.values(purgedDrv.solvedMap || {}) } : null;
       solverStateV8.folderUrl = res.meta?.folderUrl || '';
       const gSel = document.getElementById('solverGradeSelect');
       const tInp = document.getElementById('solverTitleInput');
@@ -171,12 +179,12 @@
       return;
     }
     const secChecklistHtml = (secOrder.length > 1)
-      ? ('<div class="sol-v13-sec-checklist"><strong style="font-size:11px;color:#0f172a;margin-right:4px;">📂 Bật/Tắt từng phần:</strong>' +
+      ? ('<details style="margin-bottom:8px;border:1px solid #cbd5e1;border-radius:8px;padding:4px 9px;background:#f8fafc;"><summary style="cursor:pointer;font-size:11.5px;font-weight:800;color:#334155;">📂 Mục lục ' + secOrder.length + ' phần bài tập (đã tự cắt sạch Phần Bài Giảng ELT — bấm để xem hoặc bật/tắt thêm)</summary><div class="sol-v13-sec-checklist" style="margin-top:6px;margin-bottom:2px;border:none;padding:0;">' +
           secOrder.map(s => {
             const isOn = s.active > 0;
             const safeJs = s.title.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
             return '<button type="button" class="sol-v13-sec-chip ' + (isOn ? '' : 'off') + '" onclick="toggleSolverSectionIncludeV13(\'' + safeJs + '\')" title="Bấm để bật/tắt phần này">' + (isOn ? '✅ ' : '⬜ ') + solverEscHtmlV8(s.title.slice(0, 38)) + ' (' + s.total + 'c)</button>';
-          }).join('') + '</div>') : '';
+          }).join('') + '</div></details>') : '';
     let lastSec = '';
     box.innerHTML = secChecklistHtml + visible.map(({ q, idx }) => {
       let secHtml = '';
@@ -374,5 +382,5 @@
     if (typeof refreshSolverA4PreviewV82 === 'function') refreshSolverA4PreviewV82(false);
   };
   mountSolverModePillsV12();
-  window.ELT_SOLVER_UI_V13_READY = true;
+  window.ELT_SOLVER_UI_V14_READY = true;
 })();

@@ -41,3 +41,5 @@
 - [x] **V10.12.0 — ULTRA-THIN HEADER + FULL-WORKBOOK TOP-TO-BOTTOM SOLVER PRO:** Thu gọn Header còn ~42px (1 chạm mở rộng đủ tính năng), hiện dải 4 nút chế độ mặc định `mixed_auto`, đọc `<w:r>/<mc:Choice>` TextBox + chèn ảnh bài tập/biển báo đúng vị trí gốc, tự lọc poster/Self-Check, giải full từng phần trên→dưới.
 
 - [x] **V10.13.0 — UNIVERSAL STOP/PAUSE/RESUME + SMART ELT HANDOUT CUTOFF:** Thêm Pause/Resume/Stop mọi bước (OCR, B3, B4) + Dock nổi, tự cắt Trang 1 → hết PART B Q50 (bắt đầu giải từ Hình Bài Tập / REVISION), Checklist Bật/Tắt từng phần, tự vá gạch chân `<u>` sót.
+
+- [x] **V10.14.0 — ZERO-MANUAL-CUT AUTO-PURGE:** Áp dụng `purgeEltHandoutQuestionsV14` tự động trên cả file mới, Checkpoint cục bộ cũ và đề lưu trên Drive; dọn sạch nhãn `PART B` dính trên ảnh Global Success; nhận diện chuẩn `A Pronunciation` / `B Vocabulary & Grammar` / `E Writing`.

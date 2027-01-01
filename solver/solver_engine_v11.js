@@ -1,5 +1,5 @@
 // =========================================================================================
-// ELT STUDIO 2027 V10.13.0 — SOLVER MODULE 2B: ORDERED SECTION BATCH SOLVER, CHECKPOINT & AUDITOR
+// ELT STUDIO 2027 V10.14.0 — SOLVER MODULE 2B: ORDERED SECTION BATCH SOLVER, CHECKPOINT & AUDITOR
 // - Solves FULL workbook in EXACT top-to-bottom section order (never scrambles exercises!)
 // - Injects sectionTitle + sectionContext (Word Box / Passage) into every AI batch
 // - Forces FULL option-by-option analysis (A/B/C/D) & complete constructed-response breakdown
@@ -23,7 +23,7 @@
     try {
       const key = getCkptStorageKeyV11();
       const payload = {
-        v: '10.13.0', savedAt: Date.now(),
+        v: '10.14.0', savedAt: Date.now(),
         solverKey: solverStateV8.solverKey || '',
         gradeCode: document.getElementById('solverGradeSelect')?.value || 'L9',
         title: (document.getElementById('solverTitleInput')?.value || '').trim(),
@@ -49,7 +49,14 @@
       if (existingCnt >= (ck.solvedItems || []).length && solverStateV8.questions.length) return false;
 
       solverStateV8.solverKey = ck.solverKey || solverStateV8.solverKey;
-      solverStateV8.questions = ck.questions.map(q => evaluateQuestionUnderlineFlagV8(q));
+      const oldSolvedObj = {};
+      (ck.solvedItems || []).forEach(it => { if (it && it.qNum) oldSolvedObj[it.qNum] = it; });
+      const rawQs = ck.questions.map(q => evaluateQuestionUnderlineFlagV8(q));
+      const purged = (typeof purgeEltHandoutQuestionsV14 === 'function')
+        ? purgeEltHandoutQuestionsV14(rawQs, oldSolvedObj)
+        : { questions: rawQs, solvedMap: oldSolvedObj, removedCount: 0, fixedUCount: 0 };
+      solverStateV8.questions = purged.questions;
+      ck.solvedItems = Object.values(purged.solvedMap || {});
       const gSel = document.getElementById('solverGradeSelect');
       const tInp = document.getElementById('solverTitleInput');
       const mSel = document.getElementById('solverTypeSelect');
@@ -60,7 +67,10 @@
 
       renderSolverGatekeeperV8();
       hydrateSolverPhase2FromDataV81({ items: ck.solvedItems || [] });
-      if (!silent) showToast('♻️ Đã khôi phục Checkpoint cục bộ (' + (ck.solvedItems || []).length + '/' + ck.questions.length + ' câu)!', 'info');
+      if (purged.removedCount > 0 || purged.fixedUCount > 0) {
+        saveSolverLocalCheckpointV11();
+        showToast('✂️ Đã tự cắt sạch ' + purged.removedCount + ' câu Bài giảng ELT (Trang 1 → hết PART B Q50)' + (purged.fixedUCount ? (' & tự vá ' + purged.fixedUCount + ' thẻ <u>') : '') + ' ➔ còn ' + solverStateV8.questions.length + ' câu bài tập thật!', 'success');
+      } else if (!silent) showToast('♻️ Đã khôi phục Checkpoint cục bộ (' + (ck.solvedItems || []).length + '/' + solverStateV8.questions.length + ' câu)!', 'info');
       return true;
     } catch (e) { return false; }
   };
@@ -247,7 +257,7 @@
     let nextIdx = 0, doneQ = 0, failedBatches = 0, missingQCount = 0;
     const tAll = Date.now();
     setSolverB3ProgressV81('🚀 ' + labelPrefix + ': ' + batches.length + ' mẻ (' + concurrency + ' Key)...', '0/' + targetQuestions.length + ' câu', 4);
-    appendSolverB3LogV81('🚀 ' + labelPrefix + ' (V10.13.0): ' + targetQuestions.length + ' câu / ' + batches.length + ' mẻ theo đúng thứ tự trên → dưới.', '#38bdf8');
+    appendSolverB3LogV81('🚀 ' + labelPrefix + ' (V10.14.0): ' + targetQuestions.length + ' câu / ' + batches.length + ' mẻ theo đúng thứ tự trên → dưới.', '#38bdf8');
 
     const runOneBatch = async (bIdx) => {
       if (window.solverCtrlV13 && !(await solverCtrlV13.waitGate('solve'))) return;
@@ -383,5 +393,5 @@
     } catch (e) {}
   }, 900);
 
-  window.ELT_SOLVER_ENGINE_V13_READY = true;
+  window.ELT_SOLVER_ENGINE_V14_READY = true;
 })();

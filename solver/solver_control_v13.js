@@ -1,5 +1,5 @@
 // =========================================================================================
-// ELT STUDIO 2027 V10.13.0 — UNIVERSAL STOP / PAUSE / RESUME CONTROLLER (ALL STEPS)
+// ELT STUDIO 2027 V10.14.0 — UNIVERSAL STOP / PAUSE / RESUME CONTROLLER (ALL STEPS)
 // - Controls Step 1-2 OCR, Step 3 AI Solving, Step 4 DOCX Export / Drive Sync
 // - Sticky Workflow Control Dock always reachable even when scrolled deep inside 350+ Qs
 // - Cooperative Pause/Resume + Immediate AbortController Stop with 0 lost checkpoints
@@ -315,7 +315,7 @@
       rightGroup.prepend(btn);
     }
     const verBadge = document.getElementById('appVersionBadge');
-    if (verBadge) verBadge.textContent = 'V10.13.0';
+    if (verBadge) verBadge.textContent = 'V10.14.0';
     syncHeaderThinStateV12(typeof currentMainMode !== 'undefined' ? currentMainMode : 'new');
   }
   const _origSwitchModeV12 = window.switchAppMainMode;

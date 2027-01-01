@@ -1,275 +1,166 @@
 // =========================================================================================
-// ELT STUDIO 2027 V10.11.0 — SOLVER MODULE 1: DOCX + UNIVERSAL MIXED-EXAM PARSER
-// Fixes: S3-04 (Duplicate qNum overwrite), S3-07 (Word auto-numbering + 2/4/5-col tables),
-//        S3-08 (Tight option regex + noise/footer filtering + mixed_auto TS10 mode)
+// ELT STUDIO 2027 V10.12.0 — SOLVER MODULE 1B: UNIVERSAL TOP-TO-BOTTOM SECTION PARSER
+// - Parses ALL exercise types in EXACT top-to-bottom order with sectionTitle + sectionContext
+// - Auto-skips theory mindmaps & PHÁT ÂM SELF-CHECK answer keys
+// - Supports Phonetics, Stress, MCQ, Closest/Opposite, Error ID, Speaking, Signs, Word-Box,
+//   Verb Tense, Word Form, Circle-in-Brackets, Sentence Building, Rewrite & "Exercise 1:" items
 // =========================================================================================
 (function() {
   'use strict';
 
-  const NOISE_LINE_RE = /^(?:===|---|page\s+\d+|trang\s+\d+(?:\s*\/\s*\d+)?|hết\.?|the\s+end\.?|---+\s*hết\s*---+|\*+\s*hết\s*\*+|sở\s+gd|phòng\s+gd|đề\s+(?:thi|kiểm\s+tra)|thời\s+gian\s+làm\s+bài|họ\s+và\s+tên|mã\s+đề|chú\s+ý\s*:)/i;
-  const SECTION_STRESS_RE = /\b(?:primary\s+stress|main\s+stress|stress\s+pattern|position\s+of\s+(?:the\s+)?(?:primary|main)\s+stress|trọng\s+âm)\b/i;
-  const SECTION_PHON_RE = /\b(?:underlined\s+part|pronunciation|differs?\s+from\s+the\s+other\s+three\s+in\s+pronunciation|phát\s+âm|gạch\s+chân)\b/i;
-  const SECTION_TRANS_RE = /\b(?:rewrite|sentence\s+transformation|viết\s+lại\s+câu|word\s+form(?:ation)?|supply\s+the\s+correct\s+form|correct\s+form\s+of\s+the\s+word|cho\s+dạng\s+đúng|dạng\s+từ|complete\s+the\s+second\s+sentence|finish\s+each\s+of\s+the\s+following\s+sentences)\b/i;
-  const SECTION_MCQ_RE = /\b(?:choose\s+the\s+(?:best|correct)\s+(?:answer|option|word)|multiple\s+choice|grammar\s+and\s+vocabulary|circle\s+the\s+letter|chọn\s+đáp\s+án\s+đúng|ngữ\s+pháp|từ\s+vựng)\b/i;
+  const NOISE_RE = /^(?:===|---|page\s+\d+|trang\s+\d+(?:\s*\/\s*\d+)?|hết\.?|the\s+end\.?|---+\s*the\s+end|---+\s*hết|sở\s+gd|phòng\s+gd|họ\s+và\s+tên|mã\s+đề|chú\s+ý\s*:|_+|\.{5,}|→\s*\.{4,})$/i;
+  const THEORY_SKIP_RE = /^(?:AN\s+INTERESTING\s+STORY|PHẦN\s+PHÁT\s+ÂM\s*[—-]|PHÁT\s+ÂM\s+SELF-CHECK|I\.\s*WORD\s+FORM\b|II\.\s*PREPOSITIONS|III\.\s*VOCABULARY\b|NGỮ\s+PHÁP\s+TRỌNG\s+TÂM\b)/i;
+  const EX_RESUME_RE = /^(?:BÀI\s+TẬP\s+PHÁT\s+ÂM|PART\s+[AB]\s*:|REVISION\b|TEST\s+\d+|A\.\s*LANGUAGE\s+FOCUS|B\.\s*VOCABULARY|E\.\s*WRITING|PHONETIC(?:S)?\b|VOCABULARY\s*&\s*GRAMMAR|SPEAKING\b|READING\b|WRITING\b|Exercise\s+\d+\s*[.:]\s*(?:Mark|Choose|Complete|Fill|Circle|Use|Look|Write|Rewrite|Reported|Put|Give|Supply|Read|Single-underline))/i;
 
-  function formatWordNumValV11(n, fmt) {
-    const f = String(fmt || 'decimal').toLowerCase();
-    if (f === 'upperletter') return String.fromCharCode(64 + Math.min(26, Math.max(1, n)));
-    if (f === 'lowerletter') return String.fromCharCode(96 + Math.min(26, Math.max(1, n)));
-    if (f === 'upperroman') {
-      const m = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
-      return m[n] || String(n);
-    }
-    return String(n);
+  const SEC_STRESS_RE = /\b(?:primary\s+stress|main\s+stress|stress\s+pattern|position\s+of\s+(?:the\s+)?(?:primary|main)\s+stress|trọng\s+âm)\b/i;
+  const SEC_PHON_RE = /\b(?:underlined\s+part\s+(?:differs|is\s+pronounced)|in\s+pronunciation|bài\s+tập\s+phát\s+âm|phát\s+âm)\b/i;
+  const SEC_SIGN_RE = /\b(?:look\s+at\s+(?:each\s+|the\s+)?sign|notice|biển\s+báo)\b/i;
+  const SEC_MCQ_RE = /\b(?:mark\s+the\s+letter|choose\s+the\s+(?:best|correct)\s+(?:answer|option|word|underlined)|closest\s+in\s+meaning|opposite\s+in\s+meaning|needs\s+correcting|completes\s+each\s+of\s+the\s+following\s+exchanges|circle\s+the\s+correct\s+answer\s+A,\s*B|choose\s+A,\s*B,\s*C)\b/i;
+  const SEC_TRANS_RE = /\b(?:single-underline|rewrite|sentence\s+transformation|viết\s+lại\s+câu|word\s+form|correct\s+form\s+of\s+(?:the\s+word|each\s+verb|each\s+word)|correct\s+tense\s+of\s+verbs|fill\s+in\s+each\s+blank|complete\s+(?:each\s+sentence|the\s+direct\s+question|the\s+second\s+sentence)|write\s+sentences,\s*using\s+the\s+clues|reported\s+speech|circle\s+the\s+correct\s+answer(?!\s+A,\s*B)|choose\s+the\s+correct\s+answer\s+in\s+brackets|statements\s+transformation|questions\s+transformation|commands\s+and\s+requests|advanced\s+reporting|modals\s+and\s+time|synthesis\s+and\s+traps)\b/i;
+
+  function stripUpsideDownHintsV12(s) {
+    return String(s || '')
+      .replace(/\s*\[[^\]\n]*[ɐɔəɟƃɥıʞɯɹʇʌʍʎ⇔„˙][^\]\n]*\]/g, '')
+      .replace(/[\u2003\u00a0]+/g, ' ')
+      .trim();
   }
 
-  function parseDocxNumberingFormatsV11(numXml) {
-    const absFmt = {}, numToAbs = {};
-    if (!numXml) return { absFmt, numToAbs };
-    try {
-      const dom = new DOMParser().parseFromString(numXml, 'application/xml');
-      const absNodes = dom.getElementsByTagNameNS('*', 'abstractNum');
-      for (let i = 0; i < absNodes.length; i++) {
-        const aid = absNodes[i].getAttribute('w:abstractNumId') || absNodes[i].getAttribute('abstractNumId');
-        if (!aid) continue;
-        absFmt[aid] = {};
-        const lvls = absNodes[i].getElementsByTagNameNS('*', 'lvl');
-        for (let j = 0; j < lvls.length; j++) {
-          const ilvl = lvls[j].getAttribute('w:ilvl') || lvls[j].getAttribute('ilvl') || '0';
-          const nf = lvls[j].getElementsByTagNameNS('*', 'numFmt')[0];
-          const lt = lvls[j].getElementsByTagNameNS('*', 'lvlText')[0];
-          const st = lvls[j].getElementsByTagNameNS('*', 'start')[0];
-          absFmt[aid][ilvl] = {
-            fmt: nf ? (nf.getAttribute('w:val') || nf.getAttribute('val') || 'decimal') : 'decimal',
-            lvlText: lt ? (lt.getAttribute('w:val') || lt.getAttribute('val') || '%1.') : '%1.',
-            start: st ? Number(st.getAttribute('w:val') || st.getAttribute('val') || 1) : 1
-          };
-        }
-      }
-      const numNodes = dom.getElementsByTagNameNS('*', 'num');
-      for (let i = 0; i < numNodes.length; i++) {
-        const nid = numNodes[i].getAttribute('w:numId') || numNodes[i].getAttribute('numId');
-        const ref = numNodes[i].getElementsByTagNameNS('*', 'abstractNumId')[0];
-        if (nid && ref) numToAbs[nid] = ref.getAttribute('w:val') || ref.getAttribute('val') || '';
-      }
-    } catch (e) {}
-    return { absFmt, numToAbs };
-  }
-
-  window.extractSolverDocxWithUnderlinesV8 = async function(file) {
-    if (typeof JSZip === 'undefined') throw new Error('Thiếu thư viện JSZip để đọc file .DOCX!');
-    const buf = await file.arrayBuffer();
-    const zip = await JSZip.loadAsync(buf);
-    const docXml = await zip.files['word/document.xml']?.async('text');
-    if (!docXml) throw new Error('File Word không có word/document.xml hợp lệ!');
-    const numXml = zip.files['word/numbering.xml'] ? await zip.files['word/numbering.xml'].async('text') : '';
-    const numMeta = parseDocxNumberingFormatsV11(numXml);
-    const numCounters = {};
-
-    const dom = new DOMParser().parseFromString(docXml, 'application/xml');
-    const body = dom.getElementsByTagNameNS('*', 'body')[0] || dom.documentElement;
-
-    const readRunUnderlinedText = (rNode) => {
-      const rPr = rNode.getElementsByTagNameNS('*', 'rPr')[0];
-      let isU = false;
-      if (rPr) {
-        const uNode = rPr.getElementsByTagNameNS('*', 'u')[0];
-        if (uNode) {
-          const val = String(uNode.getAttribute('w:val') || uNode.getAttribute('val') || 'single').toLowerCase();
-          if (val && val !== 'none') isU = true;
-        }
-      }
-      let txt = '';
-      const kids = rNode.childNodes || [];
-      for (let i = 0; i < kids.length; i++) {
-        const ch = kids[i], ln = ch.localName || '';
-        if (ln === 't') txt += ch.textContent || '';
-        else if (ln === 'tab') txt += '   ';
-        else if (ln === 'br' || ln === 'cr') txt += '\n';
-      }
-      if (!txt) return '';
-      if (isU && txt.trim()) {
-        const lead = (txt.match(/^\s*/) || [''])[0];
-        const trail = (txt.match(/\s*$/) || [''])[0];
-        return lead + '<u>' + txt.trim() + '</u>' + trail;
-      }
-      return txt;
-    };
-
-    const getAutoNumberPrefix = (pNode) => {
-      const pPr = pNode.getElementsByTagNameNS('*', 'pPr')[0];
-      if (!pPr) return '';
-      const numPr = pPr.getElementsByTagNameNS('*', 'numPr')[0];
-      if (!numPr) return '';
-      const nEl = numPr.getElementsByTagNameNS('*', 'numId')[0];
-      const lEl = numPr.getElementsByTagNameNS('*', 'ilvl')[0];
-      const nid = nEl ? (nEl.getAttribute('w:val') || nEl.getAttribute('val') || '') : '';
-      if (!nid || nid === '0') return '';
-      const ilvl = lEl ? (lEl.getAttribute('w:val') || lEl.getAttribute('val') || '0') : '0';
-      const aid = numMeta.numToAbs[nid];
-      const spec = (aid && numMeta.absFmt[aid] && numMeta.absFmt[aid][ilvl]) || { fmt: 'decimal', lvlText: '%1.', start: 1 };
-      if (String(spec.fmt).toLowerCase() === 'bullet') return '';
-      const cKey = nid + ':' + ilvl;
-      numCounters[cKey] = (typeof numCounters[cKey] === 'number') ? (numCounters[cKey] + 1) : (spec.start || 1);
-      Object.keys(numCounters).forEach(k => {
-        if (k.startsWith(nid + ':') && Number(k.split(':')[1]) > Number(ilvl)) delete numCounters[k];
-      });
-      const valStr = formatWordNumValV11(numCounters[cKey], spec.fmt);
-      const rendered = String(spec.lvlText || '%1.').replace(/%\d+/g, valStr).trim();
-      return rendered ? (rendered + ' ') : '';
-    };
-
-    const readParagraph = (pNode) => {
-      let out = '';
-      const walk = (node) => {
-        const kids = node.childNodes || [];
-        for (let i = 0; i < kids.length; i++) {
-          const ch = kids[i], ln = ch.localName || '';
-          if (ln === 'r') out += readRunUnderlinedText(ch);
-          else if (ln === 'hyperlink' || ln === 'ins' || ln === 'smartTag' || ln === 'sdt' || ln === 'sdtContent') walk(ch);
-        }
-      };
-      walk(pNode);
-      const bodyTxt = out.replace(/<\/u>(\s*)<u>/gi, '$1').replace(/<\/u><u>/gi, '').replace(/[ \t]{3,}/g, '   ').trim();
-      if (!bodyTxt) return '';
-      const prefix = getAutoNumberPrefix(pNode);
-      if (prefix && !/^(?:Question\s+|Câu\s+|Q)?\d{1,3}\s*[.):]|^[A-D][.):]\s*/i.test(bodyTxt)) {
-        return (prefix + bodyTxt).trim();
-      }
-      return bodyTxt;
-    };
-
-    const lines = [];
-    const topKids = body.childNodes || [];
-    for (let i = 0; i < topKids.length; i++) {
-      const el = topKids[i], ln = el.localName || '';
-      if (ln === 'p') {
-        const line = readParagraph(el);
-        if (line) lines.push(line);
-      } else if (ln === 'tbl') {
-        const rows = el.getElementsByTagNameNS('*', 'tr');
-        for (let r = 0; r < rows.length; r++) {
-          const cells = rows[r].getElementsByTagNameNS('*', 'tc');
-          const cellTexts = [];
-          for (let c = 0; c < cells.length; c++) {
-            const ps = cells[c].getElementsByTagNameNS('*', 'p');
-            const pArr = [];
-            for (let pi = 0; pi < ps.length; pi++) {
-              const pt = readParagraph(ps[pi]);
-              if (pt) pArr.push(pt);
-            }
-            cellTexts.push(pArr.join(' ').trim());
-          }
-          const nonEmpty = cellTexts.filter(Boolean);
-          if (!nonEmpty.length) continue;
-          if (cellTexts.length === 5 && /^Q?\d{1,3}\.?$/i.test(cellTexts[0])) {
-            lines.push('| ' + cellTexts.join(' | ') + ' |');
-          } else if (nonEmpty.some(c => /^(?:[A-D]|[a-d])[.):]\s*\S/.test(c))) {
-            lines.push(nonEmpty.join('   '));
-          } else if (cellTexts.length === 4 && nonEmpty.length === 4 && nonEmpty.every(c => c.length <= 45)) {
-            lines.push('A. ' + cellTexts[0] + '   B. ' + cellTexts[1] + '   C. ' + cellTexts[2] + '   D. ' + cellTexts[3]);
-          } else {
-            lines.push(nonEmpty.join('   '));
-          }
-        }
-      }
+  function extractFlexOptionsV12(line, optMap) {
+    let s = String(line || '').replace(/(^|\s)([A-Da-d])[.):](?=\S)/g, '$1$2. ');
+    if (/\bA\.\s+/.test(s) && /\bC\.\s+/.test(s) && !/\bB\.\s+/.test(s)) {
+      s = s.replace(/_{3,}\.\s+/, 'B. ');
     }
-
-    const embeddedImages = [];
-    const mediaKeys = Object.keys(zip.files)
-      .filter(k => /^word\/media\/.+\.(png|jpe?g|webp|bmp)$/i.test(k))
-      .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
-    for (let mi = 0; mi < mediaKeys.length; mi++) {
-      try {
-        const u8 = await zip.files[mediaKeys[mi]].async('uint8array');
-        if (u8.length < 4000) continue;
-        const ext = (mediaKeys[mi].match(/\.([^.]+)$/) || ['', 'png'])[1].toLowerCase();
-        const mime = (ext === 'jpg' || ext === 'jpeg') ? 'image/jpeg' : (ext === 'webp' ? 'image/webp' : 'image/png');
-        embeddedImages.push({ name: mediaKeys[mi].replace(/^word\/media\//, ''), blob: new Blob([u8], { type: mime }), mime });
-      } catch (eImg) {}
-    }
-
-    const fullText = lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
-    const uHits = (fullText.match(/<u>[^<]+<\/u>/gi) || []).length;
-    return { text: fullText, uHits, embeddedImages };
-  };
-
-  function extractFlexOptionsV11(line, optMap) {
-    const cleanLine = String(line || '').replace(/(^|\s)([A-Da-d])[.):](?=\S)/g, '$1$2. ');
     const re = /(?:^|\s)([A-Da-d])[.):]\s*([\s\S]*?)(?=(?:\s+[A-Da-d][.):]\s)|$)/g;
     let m, hit = 0;
-    while ((m = re.exec(cleanLine)) !== null) {
+    while ((m = re.exec(s)) !== null) {
       const letter = m[1].toUpperCase();
       const val = normalizeOptionUnderlineV8(m[2]);
-      if (val && !optMap[letter]) {
-        optMap[letter] = val;
-        hit++;
-      }
+      if (val && !optMap[letter]) { optMap[letter] = val; hit++; }
     }
     return hit;
   }
 
-  function classifyQuestionAutoV11(q, sectionHint, defaultMode) {
+  function classifyQuestionV12(q, secType, defaultMode) {
     if (defaultMode === 'grammar_vocab') return 'grammar_vocab';
     if (defaultMode === 'transformation') return 'transformation';
     const o = q.options || {};
     const filled = ['A', 'B', 'C', 'D'].filter(k => (o[k] || '').trim().length > 0);
     if (filled.length < 3) return 'transformation';
+    if (secType === 'sign' || q.isSignQuestion || secType === 'grammar_vocab') return 'grammar_vocab';
     const anyU = filled.some(k => optionHasUnderlineV8(o[k]));
-    if (anyU) return 'phonetics';
-    if (defaultMode === 'phonetics_stress') return (sectionHint === 'stress') ? 'stress' : 'phonetics';
-
     const stemLen = String(q.stem || '').trim().length;
+    if (anyU && stemLen < 12) return 'phonetics';
+    if (defaultMode === 'phonetics_stress') return (secType === 'stress') ? 'stress' : 'phonetics';
     const avgOptWords = filled.reduce((s, k) => s + String(o[k]).trim().split(/\s+/).length, 0) / filled.length;
     if (stemLen >= 12 || /_{2,}|\.{3,}|\?$/.test(q.stem || '') || avgOptWords > 2.2) return 'grammar_vocab';
-    if (sectionHint === 'stress') return 'stress';
-    if (sectionHint === 'phonetics') return 'phonetics';
-    if (sectionHint === 'grammar_vocab') return 'grammar_vocab';
+    if (secType === 'stress') return 'stress';
+    if (secType === 'phonetics') return 'phonetics';
     return 'stress';
   }
 
-  function isSectionHeaderLineV11(t) {
-    if (/(?:^|\s)[A-D][.):]\s*\S+\s+[B-D][.):]/i.test(t)) return false;
-    if (/^(?:Question\s+|Câu\s+|Q)?\d{1,3}\s*[.):]/i.test(t)) return false;
-    return /^(?:PART|PHẦN|SECTION|EXERCISE|BÀI|I{1,3}V?|V?I{0,3})[\s.):-]/i.test(t) ||
-      SECTION_STRESS_RE.test(t) || SECTION_PHON_RE.test(t) || SECTION_TRANS_RE.test(t) || SECTION_MCQ_RE.test(t);
-  }
-
   window.parseSolverQuestionsV8 = function(rawOcrText, defaultExerciseType) {
-    const mode = defaultExerciseType || 'phonetics_stress';
-    const lines = String(rawOcrText || '').replace(/\r\n/g, '\n').split('\n');
+    const mode = defaultExerciseType || 'mixed_auto';
+    const rawLines = String(rawOcrText || '').replace(/\r\n/g, '\n').split('\n');
     const questions = [];
-    let sectionHint = (mode === 'grammar_vocab') ? 'grammar_vocab' : (mode === 'transformation' ? 'transformation' : 'phonetics');
+
+    let skipZone = false;
+    let majorHeader = '';
+    let secTitle = '';
+    let secContext = '';
+    let secType = (mode === 'grammar_vocab') ? 'grammar_vocab' : (mode === 'transformation' ? 'transformation' : 'phonetics');
     let cur = null;
 
     const flushCur = () => {
       if (!cur) return;
       const filled = ['A', 'B', 'C', 'D'].filter(k => (cur.options[k] || '').trim().length > 0).length;
-      const isTrans = (mode === 'transformation') || (mode === 'mixed_auto' && filled < 3 && cur.stem && cur.stem.length > 6 && (sectionHint === 'transformation' || cur.cue || /\([A-Z]{2,}\)|_{2,}|\.{3,}/.test(cur.stem)));
-      if (filled >= 3 || isTrans) {
-        cur.type = isTrans ? 'transformation' : classifyQuestionAutoV11(cur, sectionHint, mode);
+      const hasStem = String(cur.stem || '').trim().length >= 4;
+      if (filled >= 3) {
+        cur.type = classifyQuestionV12(cur, secType, mode);
         questions.push(evaluateQuestionUnderlineFlagV8(cur));
+      } else if (hasStem && (mode === 'transformation' || secType === 'transformation' || mode === 'mixed_auto')) {
+        if (!/^[│├└─]/.test(cur.stem) && !/^(?:S:|A:)\s/.test(cur.stem)) {
+          cur.type = 'transformation';
+          cur.needsUnderlineReview = false;
+          questions.push(cur);
+        }
       }
       cur = null;
     };
 
-    for (let i = 0; i < lines.length; i++) {
-      const t = lines[i].trim();
-      if (!t || NOISE_LINE_RE.test(t)) continue;
+    const setSection = (title, newType, resetCtx) => {
+      flushCur();
+      const cleanT = title.replace(/\s+/g, ' ').trim();
+      secTitle = (majorHeader && !cleanT.toUpperCase().startsWith(majorHeader.toUpperCase())) ? (majorHeader + ' › ' + cleanT) : cleanT;
+      if (newType) secType = newType;
+      if (resetCtx) secContext = '';
+    };
 
-      if (isSectionHeaderLineV11(t)) {
-        if (SECTION_STRESS_RE.test(t)) { flushCur(); sectionHint = 'stress'; continue; }
-        if (SECTION_PHON_RE.test(t)) { flushCur(); sectionHint = 'phonetics'; continue; }
-        if (SECTION_TRANS_RE.test(t)) { flushCur(); sectionHint = 'transformation'; continue; }
-        if (SECTION_MCQ_RE.test(t)) { flushCur(); sectionHint = 'grammar_vocab'; continue; }
-        if (/^(?:PART|PHẦN|SECTION|EXERCISE|BÀI)\s+[IVX0-9A-Z]/i.test(t)) { flushCur(); continue; }
+    for (let i = 0; i < rawLines.length; i++) {
+      const t = stripUpsideDownHintsV12(rawLines[i]);
+      if (!t || NOISE_RE.test(t) || /^\[\[DOCX_IMG_SLOT:\d+\]\]$/.test(t)) continue;
+
+      if (mode === 'mixed_auto') {
+        if (THEORY_SKIP_RE.test(t)) { flushCur(); skipZone = true; continue; }
+        if (EX_RESUME_RE.test(t)) { skipZone = false; }
+        if (skipZone || /^[│├└─]/.test(t) || /^•\s+[A-Z\s]+VS\s+[A-Z\s]+=>/.test(t)) continue;
+      }
+
+      if (/^\[(?:KHUNG\s+TỪ|BOX|WORD\s+BOX|ĐOẠN\s+VĂN)\s*:?\]/i.test(t)) {
+        secContext = secContext ? (secContext + ' | ' + t) : t;
+        continue;
+      }
+
+      if (/^(?:TEST\s+\d+|REVISION|A\.\s*LANGUAGE\s+FOCUS|B\.\s*VOCABULARY(?:\s*&\s*GRAMMAR)?|E\.\s*WRITING|PHONETICS?|VOCABULARY\s*&\s*GRAMMAR|SPEAKING|READING|WRITING|BÀI\s+TẬP\s+PHÁT\s+ÂM.*|PART\s+[AB]\s*:.*)$/i.test(t)) {
+        flushCur();
+        majorHeader = t.replace(/\s+/g, ' ').trim();
+        secContext = '';
+        if (/BÀI\s+TẬP\s+PHÁT\s+ÂM/i.test(t)) setSection(t, 'phonetics', true);
+        else if (/PART\s+[AB]\s*:/i.test(t)) setSection(t, 'transformation', true);
+        continue;
+      }
+
+      if (t.startsWith('[[SIGN_ROW]]')) {
+        flushCur();
+        const segs = t.replace(/^\[\[SIGN_ROW\]\]\s*/, '').split('||').map(x => x.trim()).filter(Boolean);
+        const signDesc = segs[0] || '';
+        const optsJoined = segs.slice(1).join(' ');
+        const mN = optsJoined.match(/^(?:Q)?(\d{1,3})\s*[.):]?\s*/);
+        const opts = { A: '', B: '', C: '', D: '' };
+        extractFlexOptionsV12(optsJoined, opts);
+        if (['A', 'B', 'C', 'D'].filter(k => opts[k]).length >= 3) {
+          cur = {
+            id: 'qsign_' + questions.length + '_' + i,
+            qNum: mN ? parseInt(mN[1], 10) : (questions.length + 1),
+            origLabel: mN ? ('Câu ' + mN[1]) : ('Câu ' + (questions.length + 1)),
+            type: 'grammar_vocab', isSignQuestion: true,
+            sectionTitle: secTitle || 'READING › Sign / Notice', sectionContext: secContext,
+            stem: 'What does the sign/notice say? ' + signDesc,
+            cue: '', options: opts, needsUnderlineReview: false
+          };
+          flushCur();
+        }
+        continue;
+      }
+
+      const isExQItem = /^Exercise\s+\d{1,3}\s*:\s*(?:["“]|I\s+|She\s+|He\s+|They\s+|We\s+|The\s+|My\s+|Mary|John|Emily|Lisa|Paul|Susan|Peter|Helen|Bob|Linda|[A-Z][a-z]+\s*:)/i.test(t);
+      const hasInlineOpts = /(?:^|\s)A[.):]\s*\S+[\s\S]+\sB[.):]\s*\S+/i.test(t);
+      if (!isExQItem && !hasInlineOpts) {
+        const isHeadShape = /^(?:•\s*Group\s+\d+|Exercise\s+\d+\s*[.:]|(?:I{1,3}V?|V?I{0,3})\.\s+[A-Z]|[1-6]\s+(?:Single-underline|Choose|Complete|Mark|Rewrite))/i.test(t);
+        if (isHeadShape || SEC_STRESS_RE.test(t) || SEC_PHON_RE.test(t) || SEC_SIGN_RE.test(t) || SEC_MCQ_RE.test(t) || SEC_TRANS_RE.test(t)) {
+          if (SEC_SIGN_RE.test(t)) { setSection(t, 'sign', true); continue; }
+          if (SEC_STRESS_RE.test(t)) { setSection(t, 'stress', true); continue; }
+          if (SEC_PHON_RE.test(t) && !/single-underline/i.test(t)) { setSection(t, 'phonetics', true); continue; }
+          if (SEC_MCQ_RE.test(t)) { setSection(t, 'grammar_vocab', true); continue; }
+          if (SEC_TRANS_RE.test(t)) { setSection(t, 'transformation', true); continue; }
+          if (isHeadShape) { setSection(t, secType, true); continue; }
+        }
       }
 
       if (t.startsWith('|') && t.endsWith('|')) {
         const cs = t.slice(1, -1).split('|').map(c => c.trim());
-        if (cs.length === 5 && /^Q?\d{1,3}\.?$/i.test(cs[0]) && !/^:?-{2,}:?$/.test(cs[1])) {
+        if (cs.length === 5 && /^Q?\d{1,3}\.?$/i.test(cs[0]) && !/^:?-{2,}:?$/.test(cs[1]) && !cs.slice(1).some(c => /\(\//.test(c))) {
           flushCur();
-          const origNum = parseInt((cs[0].match(/\d+/) || [questions.length + 1])[0], 10);
+          const qn = parseInt((cs[0].match(/\d+/) || [questions.length + 1])[0], 10);
           const opts = {
             A: normalizeOptionUnderlineV8(cs[1].replace(/^[Aa][.):]\s*/, '')),
             B: normalizeOptionUnderlineV8(cs[2].replace(/^[Bb][.):]\s*/, '')),
@@ -277,66 +168,61 @@
             D: normalizeOptionUnderlineV8(cs[4].replace(/^[Dd][.):]\s*/, ''))
           };
           cur = {
-            id: 'q_' + (questions.length + 1) + '_' + Date.now() + '_' + i,
-            qNum: origNum, origLabel: 'Câu ' + origNum,
-            type: sectionHint, stem: '', cue: '', options: opts, needsUnderlineReview: false
+            id: 'qtbl_' + questions.length + '_' + i, qNum: qn, origLabel: cs[0],
+            type: secType, sectionTitle: secTitle || 'BÀI TẬP PHÁT ÂM', sectionContext: secContext,
+            stem: '', cue: '', options: opts, needsUnderlineReview: false
           };
           flushCur();
           continue;
         }
       }
 
-      const mStart = t.match(/^(?:Question\s+|Câu\s+|Q)?(\d{1,3})\s*[.):]\s*(.*)$/i);
+      const mStart = isExQItem
+        ? t.match(/^Exercise\s+(\d{1,3})\s*:\s*(.*)$/i)
+        : t.match(/^(?:Question\s+|Câu\s+|Q)?(\d{1,3})\s*[.):]\s*(.*)$/i);
+
       if (mStart) {
         flushCur();
-        const origNum = parseInt(mStart[1], 10);
+        const origN = parseInt(mStart[1], 10);
         const rest = (mStart[2] || '').trim();
         cur = {
-          id: 'q_' + (questions.length + 1) + '_' + Date.now() + '_' + i,
-          qNum: origNum, origLabel: 'Câu ' + origNum,
-          type: sectionHint, stem: '', cue: '',
+          id: 'q_' + (questions.length + 1) + '_' + i,
+          qNum: origN, origLabel: (isExQItem ? 'Ex ' : 'Câu ') + origN,
+          type: secType, sectionTitle: secTitle || majorHeader || 'BÀI TẬP TỔNG HỢP',
+          sectionContext: secContext, stem: '', cue: '',
           options: { A: '', B: '', C: '', D: '' }, needsUnderlineReview: false
         };
         if (rest) {
           const idxA = rest.search(/(?:^|\s)[Aa][.):]\s*\S/);
-          if (idxA !== -1 && mode !== 'transformation' && sectionHint !== 'transformation') {
+          if (idxA !== -1 && secType !== 'transformation' && mode !== 'transformation') {
             cur.stem = rest.slice(0, idxA).trim();
-            extractFlexOptionsV11(rest.slice(idxA), cur.options);
+            extractFlexOptionsV12(rest.slice(idxA), cur.options);
             if (['A', 'B', 'C', 'D'].every(k => cur.options[k])) flushCur();
           } else {
-            cur.stem = rest;
+            const mCueSplit = rest.match(/^([\s\S]+?)(?:\s{3,}|→\s*)([A-Z"“][^"]{2,80})$/);
+            if (mCueSplit && (secType === 'transformation' || mode === 'transformation')) {
+              cur.stem = mCueSplit[1].trim();
+              cur.cue = mCueSplit[2].trim();
+            } else {
+              cur.stem = rest;
+            }
           }
         }
         continue;
       }
 
-      if (!cur && /(?:^|\s)[Aa][.):]\s*\S+[\s\S]+\s[Bb][.):]\s*\S+[\s\S]+\s[Cc][.):]\s*\S+[\s\S]+\s[Dd][.):]\s*\S+/.test(t)) {
-        const opts = { A: '', B: '', C: '', D: '' };
-        extractFlexOptionsV11(t, opts);
-        if (['A', 'B', 'C', 'D'].every(k => opts[k])) {
-          const idxA = t.search(/(?:^|\s)[Aa][.):]\s*\S/);
-          cur = {
-            id: 'q_' + (questions.length + 1) + '_' + Date.now() + '_' + i,
-            qNum: questions.length + 1, origLabel: 'Câu ' + (questions.length + 1),
-            type: sectionHint, stem: idxA > 0 ? t.slice(0, idxA).trim() : '',
-            cue: '', options: opts, needsUnderlineReview: false
-          };
-          flushCur();
-          continue;
-        }
-      }
-
       if (cur) {
-        if (mode !== 'transformation' && sectionHint !== 'transformation' && /(?:^|\s)[A-Da-d][.):]\s*\S/.test(t)) {
-          extractFlexOptionsV11(t, cur.options);
+        if (secType !== 'transformation' && mode !== 'transformation' && /(?:^|\s)(?:[A-Da-d][.):]|_{3,}\.)\s*\S/.test(t)) {
+          extractFlexOptionsV12(t, cur.options);
           if (['A', 'B', 'C', 'D'].every(k => cur.options[k])) flushCur();
-        } else if (mode === 'transformation' || sectionHint === 'transformation') {
-          if (/^(?:=>|→|->|Gợi ý|Rewrite|Finish|\(|[A-Z][a-z]+[\s\S]*(?:\.{3,}|_{3,}))/.test(t) || t.includes('___') || t.includes('...')) {
-            cur.cue = cur.cue ? (cur.cue + ' ' + t) : t;
-          } else if (!cur.cue && t.length <= 160) {
+        } else if (secType === 'transformation' || mode === 'transformation') {
+          if (/^(?:=>|→|->|["“]|Gợi ý|Rewrite|Finish|\()/.test(t) || t.includes('___') || t.includes('...') || (!cur.cue && t.length <= 95)) {
+            const cleanCue = t.replace(/^[→=>-]+\s*/, '').trim();
+            if (cleanCue && !/^[_.\s]+$/.test(cleanCue)) cur.cue = cur.cue ? (cur.cue + ' ' + cleanCue) : cleanCue;
+          } else if (t.length <= 180) {
             cur.stem = (cur.stem + ' ' + t).trim();
           }
-        } else if (!cur.options.A && t.length <= 260) {
+        } else if (!cur.options.A && t.length <= 280) {
           cur.stem = (cur.stem + ' ' + t).trim();
         }
       }
@@ -350,5 +236,5 @@
     }));
   };
 
-  window.ELT_SOLVER_PARSER_V11_READY = true;
+  window.ELT_SOLVER_PARSER_V12_READY = true;
 })();

@@ -1,5 +1,5 @@
 {
-  "version": "10.11.0",
+  "version": "10.12.0",
   "autoReloadWhenIdle": false,
-  "note": "V10.11.0 SOLVER PRO (VÁ TRIỆT ĐỂ 16/16 LỖI CHỨC NĂNG 3 GIẢI ĐỀ): Tách sạch 4 module solver/*.js (<=420 dòng/file) — Hỗ trợ Đề Tổng Hợp TS10 (mixed_auto), đọc đánh số tự động Word (<w:numPr>) + bảng 2/4/5 cột, lưu Checkpoint localStorage từng mẻ + nút Resume Giải Tiếp, ngắt ngay luồng API bằng AbortController, khớp qNum tuyệt đối 0% lệch đáp án dây chuyền, JSON Mode có fallback, Hậu kiểm 2 tầng (mâu thuẫn MCQ + kiểm khớp câu gợi ý Transform + nút 1-click chốt 3+1), Xuất Đề Sạch HS 0% lộ gợi ý + tự căn 1/2x2/4 dòng, đồng bộ GAS sửa Zombie Job & tự ghép mẻ OCR."
+  "note": "V10.12.0 THIN-HEADER + FULL-WORKBOOK TOP-TO-BOTTOM SOLVER PRO: (1) Thu gọn Header từ ~260px xuống ~42px với nút 1-chạm 🧰 4 Khối & Công Cụ mở rộng đủ 100% tính năng; (2) Hiện dải 4 nút chế độ Giải Đề nổi, mặc định 🧩 Đề Tổng Hợp FULL (Trên→Dưới); (3) Đọc .DOCX giữ nguyên thứ tự trên→dưới gồm chữ, <u>, khung từ trong TextBox (<w:r>/<mc:Choice>), bảng 2/4/5 cột và chèn Vision OCR trang bài tập + biển báo đúng vị trí gốc; (4) Tự bỏ qua 6 ảnh Manga/Lý thuyết & bảng Self-Check, giải tuần tự từng phần kèm phân tích chi tiết cả 4 đáp án A/B/C/D."
 }

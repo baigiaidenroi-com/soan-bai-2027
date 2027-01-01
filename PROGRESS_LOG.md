@@ -37,3 +37,5 @@
 - [x] **V10.10.8 — MASTER V9.9 LEAN & PERFECT (29/12/2026):** Vá dứt điểm lỗi co nhỏ chữ Prep (`L0-120`: mở băng 85–92% ngang, Dòng 1 & Khung đen 22–25% cao, bỏ icon thừa & `/`, lọc bẫy chọn lọc GROUP A/B + khóa `DIFFER FROM -> IN`), đổi ô Mascot Vocab sang ruy-băng đen đỉnh (`L0-121`), bóng thoại Story 2 dòng siêu to & khóa từ Truyện 10A diệt lặp P12 (`L0-122`), tinh gọn 25% độ dài prompt chạy mượt trên cả `Helium Cao` & `Neon Cao` đồng bộ 1:1 FE↔BE (`L0-123`).
 
 - [x] **V10.11.0 — SOLVER PRO (VÁ 16/16 LỖI CHỨC NĂNG 3 + DEPLOYER V2.6 AUTO-ROLLBACK):** Tách 4 module `solver/solver_*_v11.js`, hỗ trợ Đề Tổng Hợp `mixed_auto`, Checkpoint cục bộ + Resume, AbortController, Hậu kiểm 2 tầng, Đề HS 0% lộ gợi ý và vá 3 lỗi GAS.
+
+- [x] **V10.12.0 — ULTRA-THIN HEADER + FULL-WORKBOOK TOP-TO-BOTTOM SOLVER PRO:** Thu gọn Header còn ~42px (1 chạm mở rộng đủ tính năng), hiện dải 4 nút chế độ mặc định `mixed_auto`, đọc `<w:r>/<mc:Choice>` TextBox + chèn ảnh bài tập/biển báo đúng vị trí gốc, tự lọc poster/Self-Check, giải full từng phần trên→dưới.

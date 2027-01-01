@@ -1,5 +1,5 @@
 // =========================================================================================
-// ELT STUDIO 2027 V10.11.0 — SOLVER MODULE 4: UNIFIED A4 PREVIEW, .DOCX 3-TIER & CLEAN EXAM
+// ELT STUDIO 2027 V10.12.0 — SOLVER MODULE 4: UNIFIED A4 PREVIEW, .DOCX 3-TIER & CLEAN EXAM
 // Fixes: S3-06 (Per-item mixed export), S3-12 (Zero-leak student exam + adaptive 1/2x2/4 layout),
 //        S3-13 (Full Tier 3 on A4 Preview + fixed <w:tblGrid> OOXML + vertical/2col parity)
 // =========================================================================================
@@ -19,7 +19,9 @@
     const items = getSortedSolvedItemsV81();
     if (!items.length) return '';
     const lines = ['Bước 1: Đáp án nhanh', items.map(it => it.qNum + '. ' + it.answer).join(' | '), '', 'Bước 2: Giải chi tiết & Mở rộng'];
+    let lastSecPt = '';
     items.forEach(it => {
+      if (it.sectionTitle && it.sectionTitle !== lastSecPt) { lastSecPt = it.sectionTitle; lines.push('', '=== ' + lastSecPt + ' ==='); }
       lines.push('');
       lines.push('Câu ' + it.qNum + ' - ' + it.answer + (it.topicTag ? (' [' + it.topicTag + ']') : ''));
       if (it.type === 'transformation') {
@@ -90,7 +92,10 @@
       );
     }
 
+    let lastSecPv = '';
     const qBlocks = items.map(it => {
+      let secBan = '';
+      if (it.sectionTitle && it.sectionTitle !== lastSecPv) { lastSecPv = it.sectionTitle; secBan = '<div class="sol-a4-sec-bar" style="margin-top:10px;"><span>📂 ' + solverEscHtmlV8(lastSecPv) + '</span><span>' + solverEscHtmlV8(it.sectionContext || '') + '</span></div>'; }
       const headTag = it.topicTag || it.groupSummary || '';
       const qHead = '<div class="sol-a4-qhead" id="solA4Q_' + it.qNum + '"><span>CÂU ' + it.qNum + ' — KEY: ' + solverEscHtmlV8(it.answer || '') + ' &nbsp;|&nbsp; <span style="font-weight:700;font-size:0.9em;">' + solverEscHtmlV8(headTag) + '</span></span>' +
         (cfg.showTier1 ? '<a onclick="document.getElementById(\'solA4TopMatrix\')?.scrollIntoView({behavior:\'smooth\'})">[↑ Bảng ĐA]</a>' : '') + '</div>';
@@ -143,7 +148,7 @@
         }
       }
       const note = (cfg.showExpand && it.quickExpandNote) ? '<div class="sol-a4-expand-line"><b>💡 MỞ RỘNG GIẢNG NHANH:</b> ' + solverEscHtmlV8(it.quickExpandNote) + '</div>' : '<div style="height:6px;"></div>';
-      return qHead + body + note;
+      return secBan + qHead + body + note;
     }).join('');
 
     sheets.push(
@@ -211,7 +216,9 @@
       parts.push(makeFixedTblXmlV11(totalW, mCols, hdr + mRows) + '<w:p><w:r><w:br w:type="page"/></w:r></w:p>');
     }
 
+    let lastSecDoc = '';
     items.forEach(it => {
+      if (it.sectionTitle && it.sectionTitle !== lastSecDoc) { lastSecDoc = it.sectionTitle; parts.push('<w:p><w:pPr><w:shd w:val="clear" w:color="auto" w:fill="E2E8F0"/><w:spacing w:before="140" w:after="50"/><w:keepNext/></w:pPr>' + makeRunXmlV78('📂 ' + lastSecDoc + (it.sectionContext ? ('  |  ' + it.sectionContext) : ''), { font: 'Arial', sizePt: Math.max(10, fs + 0.5), bold: true, color: '000000' }) + '</w:p>'); }
       const bmId = 100 + Number(it.qNum || 0);
       parts.push('<w:p><w:pPr><w:pStyle w:val="Heading2"/><w:shd w:val="clear" w:color="auto" w:fill="000000"/><w:tabs><w:tab w:val="right" w:pos="' + (totalW - 120) + '"/></w:tabs><w:spacing w:before="110" w:after="0"/><w:keepNext/></w:pPr>' +
         '<w:bookmarkStart w:id="' + bmId + '" w:name="SOLVER_Q_' + it.qNum + '"/>' +
@@ -333,10 +340,14 @@
       transformation: 'Rewrite each of the following sentences / Supply the correct form of the word in brackets:'
     };
 
-    let lastType = '';
+    let lastType = '', lastSecStu = '';
     list.forEach(q => {
       const qt = q.type || 'phonetics';
-      if (qt !== lastType) {
+      if (q.sectionTitle && q.sectionTitle !== lastSecStu) {
+        lastSecStu = q.sectionTitle;
+        parts.push('<w:p><w:pPr><w:spacing w:before="110" w:after="45"/><w:keepNext/></w:pPr>' + makeRunXmlV78(lastSecStu, { font: 'Arial', sizePt: 11, bold: true }) + '</w:p>');
+        if (q.sectionContext) parts.push('<w:p><w:pPr><w:spacing w:before="0" w:after="45"/></w:pPr>' + makeRunXmlV78(q.sectionContext, { font: 'Arial', sizePt: 10.5, bold: true, italic: true }) + '</w:p>');
+      } else if (!q.sectionTitle && qt !== lastType) {
         lastType = qt;
         parts.push('<w:p><w:pPr><w:spacing w:before="100" w:after="50"/><w:keepNext/></w:pPr>' + makeRunXmlV78(RUBRICS[qt] || RUBRICS.grammar_vocab, { font: 'Arial', sizePt: 11, bold: true, italic: true }) + '</w:p>');
       }
@@ -381,5 +392,5 @@
     return packageSolverOoxmlDocxV82(parts.join(''), 'TIẾNG ANH ' + gradeCode + ' — BÀI TẬP (' + rawTitle + ')', 'Website/Youtube: BaiGiaiDenRoi.com');
   };
 
-  window.ELT_SOLVER_EXPORT_V11_READY = true;
+  window.ELT_SOLVER_EXPORT_V12_READY = true;
 })();

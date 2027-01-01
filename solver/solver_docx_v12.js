@@ -1,15 +1,16 @@
 // =========================================================================================
-// ELT STUDIO 2027 V10.12.0 — SOLVER MODULE 1A: ORDERED DOCX XML READER
-// - Exact top-to-bottom order: Text + <w:u> + <w:numPr> + <w:r>/<mc:AlternateContent>/<mc:Choice>
-// - Captures Word Box tables & styled section headers inside TextBoxes without Fallback duplication
-// - Inline image slot placeholders [[DOCX_IMG_SLOT:k]] via word/_rels/document.xml.rels
-// - Auto-flags decorative manga/theory posters (isPoster) vs exercise pages & inline signs
+// ELT STUDIO 2027 V10.13.0 — SOLVER MODULE 1A: ORDERED DOCX READER + SMART HANDOUT CUTOFF
+// - Pass 1 Pre-Scan: Detects ELT Lesson Handout (Page 1 -> end of PART B: HARD LEVEL Q26-Q50)
+//   and starts extraction IMMEDIATELY AFTER Part B's last question (from Exercise Images / REVISION)!
+// - Normal standalone exams (without ELT Handout markers) are untouched (startIdx = 0).
+// - Preserves <w:u>, <w:numPr>, <w:r>/<mc:Choice> TextBox Word Boxes & inline image slots.
 // =========================================================================================
 (function() {
   'use strict';
 
   const THEORY_ZONE_RE = /^(?:AN\s+INTERESTING\s+STORY|PHẦN\s+PHÁT\s+ÂM\s*[—-]|PHÁT\s+ÂM\s+SELF-CHECK|I\.\s*WORD\s+FORM\b|II\.\s*PREPOSITIONS|III\.\s*VOCABULARY\b|NGỮ\s+PHÁP\s+TRỌNG\s+TÂM\b)/i;
   const EX_RESUME_RE = /^(?:BÀI\s+TẬP\s+PHÁT\s+ÂM|PART\s+[AB]\s*:|REVISION\b|TEST\s+\d+|A\.\s*LANGUAGE\s+FOCUS|PHONETIC(?:S)?\b|VOCABULARY\s*&\s*GRAMMAR|SPEAKING\b|READING\b|WRITING\b|Exercise\s+\d+\s*[.:])/i;
+  const EXTERNAL_START_RE = /^(?:REVISION\b|TEST\s+\d+|A\.\s*LANGUAGE\s+FOCUS|PHONETIC(?:S)?\b|VOCABULARY\s*&\s*GRAMMAR|SPEAKING\b|READING\b|WRITING\b|PRACTICE\s+TEST|BÀI\s+TẬP\s+(?:BỔ\s+SUNG|THỰC\s+HÀNH|ÔN\s+TẬP)|Exercise\s+1\s*[.:])/i;
 
   function formatWordNumValV12(n, fmt) {
     const f = String(fmt || 'decimal').toLowerCase();
@@ -67,7 +68,81 @@
     return map;
   }
 
-  window.extractSolverDocxWithUnderlinesV8 = async function(file) {
+  function quickElementTextV13(el) {
+    const ts = el.getElementsByTagNameNS('*', 't');
+    let s = '';
+    for (let i = 0; i < ts.length; i++) s += ts[i].textContent || '';
+    return s.replace(/\s+/g, ' ').trim();
+  }
+
+  // Pass 1 Pre-Scan: Find exact cut index RIGHT AFTER `PART B: HARD LEVEL (Q26–Q50)` (or Phonetics Self-Check)
+  function findEltHandoutCutoffIndexV13(topKids) {
+    let partBIdx = -1, partBEndQ = 50;
+    let phonSelfCheckIdx = -1;
+    let hasEltSignature = false;
+
+    for (let i = 0; i < topKids.length; i++) {
+      const el = topKids[i], ln = el.localName || '';
+      if (ln !== 'p') continue;
+      const txt = quickElementTextV13(el);
+      if (!txt) continue;
+      if (/^(?:AN\s+INTERESTING\s+STORY|PHẦN\s+PHÁT\s+ÂM\s*[—-]|BÀI\s+TẬP\s+PHÁT\s+ÂM\s*\(\d+\s*CÂU\)|NGỮ\s+PHÁP\s+TRỌNG\s+TÂM)/i.test(txt)) {
+        hasEltSignature = true;
+      }
+      if (/^PHÁT\s+ÂM\s+SELF-CHECK\b/i.test(txt)) {
+        hasEltSignature = true;
+        phonSelfCheckIdx = i;
+      }
+      const mPB = txt.match(/^PART\s+B\s*:\s*HARD\s+LEVEL(?:\s*\(Q?\d+\s*[–-]\s*Q?(\d+)\))?/i);
+      if (mPB) {
+        hasEltSignature = true;
+        partBIdx = i;
+        if (mPB[1]) partBEndQ = parseInt(mPB[1], 10) || 50;
+      }
+    }
+    if (!hasEltSignature) return { cutIndex: 0, reason: '' };
+
+    // Priority 1: Cut cleanly RIGHT AFTER the end of PART B: HARD LEVEL (Q26–Q50)
+    if (partBIdx >= 0) {
+      let seenEndQ = false;
+      for (let i = partBIdx + 1; i < topKids.length; i++) {
+        const el = topKids[i], ln = el.localName || '';
+        const hasBlip = el.getElementsByTagNameNS('*', 'blip').length > 0;
+        const txt = quickElementTextV13(el);
+        // First embedded exercise image after Part B starts -> EXACT start of real exercises!
+        if (hasBlip) {
+          return { cutIndex: i, reason: 'Hết PART B: HARD LEVEL (Q' + partBEndQ + ') → Bắt đầu từ Hình Bài Tập' };
+        }
+        if (txt && EXTERNAL_START_RE.test(txt)) {
+          return { cutIndex: i, reason: 'Hết PART B: HARD LEVEL → Bắt đầu từ ' + txt.slice(0, 35) };
+        }
+        const mQ = txt.match(/^(\d{1,3})\.\s+/);
+        if (mQ && parseInt(mQ[1], 10) >= partBEndQ) {
+          seenEndQ = true;
+          continue;
+        }
+        if (seenEndQ) {
+          // Skip the trailing `→ ......` answer line right after Q50
+          if (!txt || /^[→=>._\s-]+$/.test(txt)) continue;
+          return { cutIndex: i, reason: 'Hết PART B: HARD LEVEL (Q' + partBEndQ + ')' };
+        }
+      }
+    }
+
+    // Priority 2: Handout without Part B -> cut right after PHÁT ÂM SELF-CHECK table
+    if (phonSelfCheckIdx >= 0) {
+      for (let i = phonSelfCheckIdx + 1; i < topKids.length; i++) {
+        if ((topKids[i].localName || '') === 'tbl') {
+          return { cutIndex: i + 1, reason: 'Hết PHẦN PHÁT ÂM & SELF-CHECK' };
+        }
+      }
+    }
+    return { cutIndex: 0, reason: '' };
+  }
+
+  window.extractSolverDocxWithUnderlinesV8 = async function(file, opts) {
+    opts = opts || {};
+    const skipEltHandout = (opts.skipEltHandout !== false);
     if (typeof JSZip === 'undefined') throw new Error('Thiếu thư viện JSZip để đọc file .DOCX!');
     const buf = await file.arrayBuffer();
     const zip = await JSZip.loadAsync(buf);
@@ -81,6 +156,10 @@
 
     const dom = new DOMParser().parseFromString(docXml, 'application/xml');
     const body = dom.getElementsByTagNameNS('*', 'body')[0] || dom.documentElement;
+    const topKids = body.childNodes || [];
+
+    const cutInfo = skipEltHandout ? findEltHandoutCutoffIndexV13(topKids) : { cutIndex: 0, reason: '' };
+    const startIdx = cutInfo.cutIndex || 0;
 
     const getAutoPrefix = (pNode) => {
       const pPr = pNode.getElementsByTagNameNS('*', 'pPr')[0];
@@ -221,7 +300,7 @@
     const orderedLines = [];
     const embeddedImages = [];
     let inTheoryZone = false;
-    let seenMainExercise = false;
+    let seenMainExercise = (startIdx > 0);
 
     const registerInlineImage = async (mediaPath, kindHint) => {
       const zf = zip.files[mediaPath];
@@ -232,7 +311,7 @@
         const ext = (mediaPath.match(/\.([^.]+)$/) || ['', 'png'])[1].toLowerCase();
         const mime = (ext === 'jpg' || ext === 'jpeg') ? 'image/jpeg' : (ext === 'webp' ? 'image/webp' : 'image/png');
         const slotId = embeddedImages.length + 1;
-        const isPoster = (kindHint !== 'sign') && (inTheoryZone || (!seenMainExercise && (ext === 'jpg' || ext === 'jpeg')));
+        const isPoster = (kindHint !== 'sign') && (startIdx === 0) && (inTheoryZone || (!seenMainExercise && (ext === 'jpg' || ext === 'jpeg')));
         embeddedImages.push({
           slotId, name: mediaPath.replace(/^word\/media\//, ''),
           blob: new Blob([u8], { type: mime }), mime,
@@ -243,8 +322,7 @@
       } catch (e) { return ''; }
     };
 
-    const topKids = body.childNodes || [];
-    for (let i = 0; i < topKids.length; i++) {
+    for (let i = startIdx; i < topKids.length; i++) {
       const el = topKids[i], ln = el.localName || '';
       if (ln === 'p') {
         const { lines, imgs } = readParagraphRich(el, false);
@@ -294,8 +372,8 @@
 
     const fullText = orderedLines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
     const uHits = (fullText.match(/<u>[^<]+<\/u>/gi) || []).length;
-    return { text: fullText, uHits, embeddedImages };
+    return { text: fullText, uHits, embeddedImages, skippedHandoutBlocks: startIdx, skippedHandoutReason: cutInfo.reason };
   };
 
-  window.ELT_SOLVER_DOCX_V12_READY = true;
+  window.ELT_SOLVER_DOCX_V13_READY = true;
 })();

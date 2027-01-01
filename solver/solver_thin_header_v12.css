@@ -1,7 +1,5 @@
 /* =========================================================================
-   ELT STUDIO 2027 V10.12.0 — ULTRA-THIN HEADER & FULL-WORKBOOK SOLVER UI
-   Thu gọn thanh header từ ~260px (36% màn hình) xuống ~42px (6% màn hình),
-   nhưng giữ 100% nút & 4 Khối qua 1 chạm mở rộng (v12-header-expanded).
+   ELT STUDIO 2027 V10.13.0 — ULTRA-THIN HEADER, WORKFLOW DOCK & SECTION UI
    ========================================================================= */
 #mainModeSwitcher { display: none !important; }
 
@@ -10,101 +8,96 @@ body.v12-thin-header #globalStickyBar {
   margin-bottom: 6px !important;
   border-radius: 9px !important;
 }
-body.v12-thin-header #globalStickyBar > .row-between:first-child {
-  gap: 5px !important;
-  min-height: 30px;
-}
+body.v12-thin-header #globalStickyBar > .row-between:first-child { gap: 5px !important; min-height: 30px; }
 body.v12-thin-header #stickyLiveMsg,
-body.v12-thin-header #stickyActiveJobBadge {
-  display: none !important;
-}
+body.v12-thin-header #stickyActiveJobBadge { display: none !important; }
 body.v12-thin-header:not(.v12-header-expanded) #topLiveKeyStrip,
 body.v12-thin-header:not(.v12-header-expanded) #v10GradeCommandBar,
 body.v12-thin-header:not(.v12-header-expanded) #activeGradeIdentityBarV1092,
-body.v12-thin-header:not(.v12-header-expanded) #step3TrackerPanel {
-  display: none !important;
-}
+body.v12-thin-header:not(.v12-header-expanded) #step3TrackerPanel { display: none !important; }
 body.v12-thin-header:not(.v12-header-expanded) #globalStickyBar .v96-extra-btn,
 body.v12-thin-header:not(.v12-header-expanded) #btnToggleExtraBtnsV96,
-body.v12-thin-header:not(.v12-header-expanded) #globalStickyBar button[onclick*="clearAppCacheKeepDriveV81"] {
-  display: none !important;
-}
-body.v12-thin-header #globalStickyBar .btn-sm {
-  padding: 3px 8px !important;
-  font-size: 11px !important;
-  line-height: 1.25 !important;
-}
-body.v12-thin-header .v10-mode-pill {
-  padding: 3px 9px !important;
-  font-size: 11.5px !important;
-}
+body.v12-thin-header:not(.v12-header-expanded) #globalStickyBar button[onclick*="clearAppCacheKeepDriveV81"] { display: none !important; }
+body.v12-thin-header #globalStickyBar .btn-sm { padding: 3px 8px !important; font-size: 11px !important; line-height: 1.25 !important; }
+body.v12-thin-header .v10-mode-pill { padding: 3px 9px !important; font-size: 11.5px !important; }
+
 #btnV12ToggleHeaderExpand {
-  background: #1e293b;
-  color: #fde047;
-  border: 1.5px solid #f59e0b;
-  font-weight: 900;
-  white-space: nowrap;
+  background: #1e293b; color: #fde047; border: 1.5px solid #f59e0b; font-weight: 900; white-space: nowrap;
 }
-body.v12-header-expanded #btnV12ToggleHeaderExpand {
-  background: #f59e0b;
-  color: #0f172a;
-}
+body.v12-header-expanded #btnV12ToggleHeaderExpand { background: #f59e0b; color: #0f172a; }
 
-#modeSolverWrap .focus-nav-bar {
-  padding: 5px 10px !important;
-  margin-bottom: 8px !important;
-}
-#modeSolverWrap .focus-pill {
-  padding: 3px 9px !important;
-  font-size: 11.5px !important;
-}
-
-.sol-v12-mode-strip {
-  display: flex;
-  gap: 6px;
+/* UNIVERSAL STICKY PAUSE / RESUME / STOP DOCK (ALWAYS REACHABLE AT ANY STEP) */
+#solverWorkflowDockV13 {
+  display: none;
+  position: sticky;
+  top: 44px;
+  z-index: 880;
+  margin-bottom: 8px;
+  padding: 6px 12px;
+  border-radius: 9px;
+  background: linear-gradient(90deg, #0f172a, #1e3a8a);
+  color: #f8fafc;
+  border: 2px solid #38bdf8;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.32);
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
   flex-wrap: wrap;
-  margin-top: 8px;
 }
+#solverWorkflowDockV13.is-paused {
+  background: linear-gradient(90deg, #78350f, #92400e);
+  border-color: #facc15;
+}
+#solverWorkflowDockV13.is-stopped {
+  background: linear-gradient(90deg, #334155, #1e293b);
+  border-color: #f87171;
+}
+.sol-dock-prog-track {
+  width: 140px; height: 8px; background: rgba(255,255,255,0.2); border-radius: 99px; overflow: hidden;
+}
+.sol-dock-prog-fill {
+  height: 100%; width: 0%; background: linear-gradient(90deg, #34d399, #38bdf8); transition: width 0.25s ease;
+}
+
+#modeSolverWrap .focus-nav-bar { padding: 5px 10px !important; margin-bottom: 8px !important; }
+#modeSolverWrap .focus-pill { padding: 3px 9px !important; font-size: 11.5px !important; }
+
+.sol-v12-mode-strip { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
 .sol-v12-mode-btn {
-  padding: 6px 11px;
-  border-radius: 8px;
-  border: 2px solid #cbd5e1;
-  background: #ffffff;
-  color: #334155;
-  font-size: 12px;
-  font-weight: 800;
-  cursor: pointer;
+  padding: 6px 11px; border-radius: 8px; border: 2px solid #cbd5e1;
+  background: #ffffff; color: #334155; font-size: 12px; font-weight: 800; cursor: pointer;
 }
 .sol-v12-mode-btn:hover { border-color: #059669; background: #ecfdf5; }
 .sol-v12-mode-btn.active {
-  background: #065f46;
-  color: #ffffff;
-  border-color: #064e3b;
-  box-shadow: 0 2px 6px rgba(6, 95, 70, 0.25);
+  background: #065f46; color: #ffffff; border-color: #064e3b; box-shadow: 0 2px 6px rgba(6, 95, 70, 0.25);
 }
 
 .sol-v12-sec-banner {
-  margin: 12px 0 6px 0;
-  padding: 6px 11px;
-  border-radius: 8px;
-  background: linear-gradient(90deg, #0f172a, #1e293b);
-  color: #f8fafc;
-  font-size: 12px;
-  font-weight: 900;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  border-left: 5px solid #10b981;
+  margin: 12px 0 6px 0; padding: 6px 11px; border-radius: 8px;
+  background: linear-gradient(90deg, #0f172a, #1e293b); color: #f8fafc;
+  font-size: 12px; font-weight: 900; display: flex; justify-content: space-between;
+  align-items: center; gap: 8px; flex-wrap: wrap; border-left: 5px solid #10b981;
+}
+.sol-v12-sec-banner.is-excluded {
+  background: #e2e8f0; color: #64748b; border-left-color: #94a3b8; text-decoration: line-through;
 }
 .sol-v12-sec-ctx {
-  margin: 0 0 8px 0;
-  padding: 6px 10px;
-  border-radius: 7px;
-  background: #fffbeb;
-  border: 1.5px solid #f59e0b;
-  color: #78350f;
-  font-size: 12px;
-  font-weight: 700;
+  margin: 0 0 8px 0; padding: 6px 10px; border-radius: 7px;
+  background: #fffbeb; border: 1.5px solid #f59e0b; color: #78350f; font-size: 12px; font-weight: 700;
+}
+.solver-q-card.is-excluded {
+  opacity: 0.42; background: #f1f5f9 !important; border-style: dashed !important;
+}
+.sol-v13-sec-checklist {
+  display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 8px;
+  padding: 7px 9px; border-radius: 8px; background: #f8fafc; border: 1px solid #cbd5e1;
+  max-height: 110px; overflow-y: auto;
+}
+.sol-v13-sec-chip {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px;
+  border-radius: 6px; font-size: 11px; font-weight: 800; cursor: pointer;
+  border: 1px solid #059669; background: #ecfdf5; color: #065f46;
+}
+.sol-v13-sec-chip.off {
+  border-color: #cbd5e1; background: #f1f5f9; color: #94a3b8; text-decoration: line-through;
 }

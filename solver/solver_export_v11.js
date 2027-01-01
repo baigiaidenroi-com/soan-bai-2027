@@ -1,5 +1,5 @@
 // =========================================================================================
-// ELT STUDIO 2027 V10.12.0 — SOLVER MODULE 4: UNIFIED A4 PREVIEW, .DOCX 3-TIER & CLEAN EXAM
+// ELT STUDIO 2027 V10.13.0 — SOLVER MODULE 4: UNIFIED A4 PREVIEW, .DOCX 3-TIER & CLEAN EXAM
 // Fixes: S3-06 (Per-item mixed export), S3-12 (Zero-leak student exam + adaptive 1/2x2/4 layout),
 //        S3-13 (Full Tier 3 on A4 Preview + fixed <w:tblGrid> OOXML + vertical/2col parity)
 // =========================================================================================
@@ -217,7 +217,10 @@
     }
 
     let lastSecDoc = '';
-    items.forEach(it => {
+    if (window.solverCtrlV13) solverCtrlV13.start('export', 'B4 Đóng gói Key Giáo Viên (.DOCX)', items.length);
+    for (let _di = 0; _di < items.length; _di++) {
+      const it = items[_di];
+      if (_di % 20 === 0 && window.solverCtrlV13) { solverCtrlV13.progress(_di, items.length); await solverCtrlV13.waitGate('export'); }
       if (it.sectionTitle && it.sectionTitle !== lastSecDoc) { lastSecDoc = it.sectionTitle; parts.push('<w:p><w:pPr><w:shd w:val="clear" w:color="auto" w:fill="E2E8F0"/><w:spacing w:before="140" w:after="50"/><w:keepNext/></w:pPr>' + makeRunXmlV78('📂 ' + lastSecDoc + (it.sectionContext ? ('  |  ' + it.sectionContext) : ''), { font: 'Arial', sizePt: Math.max(10, fs + 0.5), bold: true, color: '000000' }) + '</w:p>'); }
       const bmId = 100 + Number(it.qNum || 0);
       parts.push('<w:p><w:pPr><w:pStyle w:val="Heading2"/><w:shd w:val="clear" w:color="auto" w:fill="000000"/><w:tabs><w:tab w:val="right" w:pos="' + (totalW - 120) + '"/></w:tabs><w:spacing w:before="110" w:after="0"/><w:keepNext/></w:pPr>' +
@@ -278,7 +281,8 @@
       if (cfg.showExpand && it.quickExpandNote) {
         parts.push('<w:p><w:pPr><w:spacing w:before="20" w:after="60"/></w:pPr>' + makeRunXmlV78('💡 Mở rộng giảng nhanh: ', { font: 'Arial', sizePt: fs - 0.3, bold: true, color: '000000' }) + makeRunXmlV78(it.quickExpandNote, { font: 'Arial', sizePt: fs - 0.3, italic: true, color: '000000' }) + '</w:p>');
       }
-    });
+    }
+    if (window.solverCtrlV13) solverCtrlV13.progress(items.length, items.length, 'B4 Nén file Word (.DOCX)...');
 
     if (cfg.showTier3) {
       rebuildSolverMasterVaultV81();
@@ -307,7 +311,7 @@
   };
 
   window.buildSolverStudentExamDocxBlobV82 = async function() {
-    const qs = solverStateV8.questions || [];
+    const qs = (solverStateV8.questions || []).filter(q => !q.excluded);
     const fallbackItems = getSortedSolvedItemsV81();
     const list = qs.length ? qs : fallbackItems;
     if (!list.length) throw new Error('Chưa có danh sách câu hỏi để xuất Đề Sạch Học Sinh!');
@@ -392,5 +396,12 @@
     return packageSolverOoxmlDocxV82(parts.join(''), 'TIẾNG ANH ' + gradeCode + ' — BÀI TẬP (' + rawTitle + ')', 'Website/Youtube: BaiGiaiDenRoi.com');
   };
 
-  window.ELT_SOLVER_EXPORT_V12_READY = true;
+  const _origExportDocxV82 = window.exportSolverDocxFilesV82;
+  if (typeof _origExportDocxV82 === 'function') {
+    window.exportSolverDocxFilesV82 = async function(mode) {
+      try { await _origExportDocxV82(mode); }
+      finally { if (window.solverCtrlV13) solverCtrlV13.finish(false); }
+    };
+  }
+  window.ELT_SOLVER_EXPORT_V13_READY = true;
 })();

@@ -1,5 +1,5 @@
 // =========================================================================================
-// ELT STUDIO 2027 V10.12.0 — SOLVER MODULE 2B: ORDERED SECTION BATCH SOLVER, CHECKPOINT & AUDITOR
+// ELT STUDIO 2027 V10.13.0 — SOLVER MODULE 2B: ORDERED SECTION BATCH SOLVER, CHECKPOINT & AUDITOR
 // - Solves FULL workbook in EXACT top-to-bottom section order (never scrambles exercises!)
 // - Injects sectionTitle + sectionContext (Word Box / Passage) into every AI batch
 // - Forces FULL option-by-option analysis (A/B/C/D) & complete constructed-response breakdown
@@ -23,7 +23,7 @@
     try {
       const key = getCkptStorageKeyV11();
       const payload = {
-        v: '10.12.0', savedAt: Date.now(),
+        v: '10.13.0', savedAt: Date.now(),
         solverKey: solverStateV8.solverKey || '',
         gradeCode: document.getElementById('solverGradeSelect')?.value || 'L9',
         title: (document.getElementById('solverTitleInput')?.value || '').trim(),
@@ -68,7 +68,7 @@
   window.updateSolverResumeButtonV11 = function() {
     const btn = document.getElementById('btnResumeSolverB3V11');
     if (!btn) return;
-    const qs = solverStateV8.questions || [];
+    const qs = (solverStateV8.questions || []).filter(q => !q.excluded);
     const solvedMap = solverPhase2StateV81.solvedMap || {};
     const missingCnt = qs.filter(q => !solvedMap[q.qNum]).length;
     const solvedCnt = qs.length - missingCnt;
@@ -229,8 +229,10 @@
     const concurrency = Math.max(1, Math.min(batches.length, Math.min(4, healthyKeys.length || 1)));
 
     solverPhase2StateV81.running = true;
+    solverPhase2StateV81.paused = false;
     solverPhase2StateV81.abortRequested = false;
     solverPhase2StateV81.abortCtrl = new AbortController();
+    if (window.solverCtrlV13) solverCtrlV13.start('solve', labelPrefix, targetQuestions.length);
     const signal = solverPhase2StateV81.abortCtrl.signal;
 
     const btnRun = document.getElementById('btnRunSolverB3V81');
@@ -245,9 +247,10 @@
     let nextIdx = 0, doneQ = 0, failedBatches = 0, missingQCount = 0;
     const tAll = Date.now();
     setSolverB3ProgressV81('🚀 ' + labelPrefix + ': ' + batches.length + ' mẻ (' + concurrency + ' Key)...', '0/' + targetQuestions.length + ' câu', 4);
-    appendSolverB3LogV81('🚀 ' + labelPrefix + ' (V10.12.0): ' + targetQuestions.length + ' câu / ' + batches.length + ' mẻ theo đúng thứ tự trên → dưới.', '#38bdf8');
+    appendSolverB3LogV81('🚀 ' + labelPrefix + ' (V10.13.0): ' + targetQuestions.length + ' câu / ' + batches.length + ' mẻ theo đúng thứ tự trên → dưới.', '#38bdf8');
 
     const runOneBatch = async (bIdx) => {
+      if (window.solverCtrlV13 && !(await solverCtrlV13.waitGate('solve'))) return;
       if (solverPhase2StateV81.abortRequested || signal.aborted) return;
       const bQs = batches[bIdx].qs;
       const bRange = 'Q' + bQs[0].qNum + '–Q' + bQs[bQs.length - 1].qNum;
@@ -278,6 +281,7 @@
           doneQ += matchedHere;
           okBatch = true;
           setSolverB3ProgressV81('⚡ Đã giải ' + doneQ + '/' + targetQuestions.length + ' câu...', doneQ + '/' + targetQuestions.length + ' câu', Math.round((doneQ / targetQuestions.length) * 95));
+          if (window.solverCtrlV13) solverCtrlV13.progress(doneQ, targetQuestions.length);
           appendSolverB3LogV81('✅ Xong Mẻ ' + (bIdx + 1) + ' (' + bRange + ') • Key #' + (aiRes.usedKeyIndex + 1) + ' • ' + aiRes.usedModel, '#34d399');
           rebuildSolverMasterVaultV81();
           saveSolverLocalCheckpointV11();
@@ -327,7 +331,9 @@
       else showToast('🎉 Đã giải FULL ' + allSolved.length + ' câu (' + totalSec + 's)!', 'success');
     } finally {
       solverPhase2StateV81.running = false;
+      solverPhase2StateV81.paused = false;
       solverPhase2StateV81.abortCtrl = null;
+      if (window.solverCtrlV13) solverCtrlV13.finish(Boolean(solverPhase2StateV81.abortRequested));
       window._solverOverrideModelV102 = '';
       if (btnRun) btnRun.disabled = false;
       if (btnRes) btnRes.disabled = false;
@@ -338,7 +344,7 @@
 
   window.resumeSolverUnsolvedV11 = async function() {
     if (solverPhase2StateV81.running) return showToast('⏳ Đang chạy giải!', 'warn');
-    const qs = solverStateV8.questions || [];
+    const qs = (solverStateV8.questions || []).filter(q => !q.excluded);
     const unsolved = qs.filter(q => !solverPhase2StateV81.solvedMap[q.qNum]);
     if (!unsolved.length) return showToast('✅ Tất cả câu hỏi đều đã được giải!', 'success');
     try { await solveQuestionSubsetV81(unsolved, 'Giải Tiếp (Resume) ' + unsolved.length + ' Câu Thiếu'); }
@@ -347,8 +353,8 @@
 
   window.runSolverBatchSolveV81 = async function() {
     if (solverPhase2StateV81.running) return showToast('⏳ Đang chạy giải bài tập!', 'warn');
-    const qs = solverStateV8.questions || [];
-    if (!qs.length) return showToast('⚠️ Chưa có câu hỏi nào! Hãy nạp file ở B1–B2 trước.', 'warn');
+    const qs = (solverStateV8.questions || []).filter(q => !q.excluded);
+    if (!qs.length) return showToast('⚠️ Không có câu hỏi nào được bật để giải!', 'warn');
     const warnU = qs.filter(q => q.needsUnderlineReview).length;
     if (warnU > 0 && !confirm('⚠️ Có ' + warnU + ' câu Phát âm chưa có thẻ <u>. Bạn vẫn muốn giải ngay?')) return;
     const solvedCnt = qs.filter(q => Boolean(solverPhase2StateV81.solvedMap[q.qNum])).length;
@@ -377,5 +383,5 @@
     } catch (e) {}
   }, 900);
 
-  window.ELT_SOLVER_ENGINE_V12_READY = true;
+  window.ELT_SOLVER_ENGINE_V13_READY = true;
 })();

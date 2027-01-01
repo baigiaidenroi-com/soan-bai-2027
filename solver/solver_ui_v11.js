@@ -1,47 +1,8 @@
 // =========================================================================================
-// ELT STUDIO 2027 V10.12.0 — SOLVER MODULE 3: ULTRA-THIN HEADER, MODE PILLS & SECTION UI
+// ELT STUDIO 2027 V10.13.0 — SOLVER MODULE 3: ULTRA-THIN HEADER, MODE PILLS & SECTION UI
 // =========================================================================================
 (function() {
   'use strict';
-  function syncHeaderThinStateV12(mode) {
-    const savedPref = SafeStorage.get('elt_v12_header_mode', 'auto');
-    if (savedPref === 'full') document.body.classList.remove('v12-thin-header');
-    else document.body.classList.add('v12-thin-header');
-    const btn = document.getElementById('btnV12ToggleHeaderExpand');
-    if (btn) btn.textContent = document.body.classList.contains('v12-header-expanded') ? '🔼 Thu Gọn Header' : '🧰 4 Khối & Công Cụ ▾';
-  }
-  window.toggleV12HeaderExpand = function() {
-    document.body.classList.add('v12-thin-header');
-    const exp = document.body.classList.toggle('v12-header-expanded');
-    const btn = document.getElementById('btnV12ToggleHeaderExpand');
-    if (btn) btn.textContent = exp ? '🔼 Thu Gọn Header' : '🧰 4 Khối & Công Cụ ▾';
-  };
-  function mountThinHeaderToggleV12() {
-    const sticky = document.getElementById('globalStickyBar');
-    if (!sticky) return;
-    const rightGroup = sticky.querySelector('.row-between > div:last-child');
-    if (rightGroup && !document.getElementById('btnV12ToggleHeaderExpand')) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.id = 'btnV12ToggleHeaderExpand';
-      btn.className = 'btn btn-sm';
-      btn.title = 'Mở rộng / Thu gọn Thanh 4 Khối, Chấm Key Live & Nút Công Cụ';
-      btn.onclick = window.toggleV12HeaderExpand;
-      btn.textContent = '🧰 4 Khối & Công Cụ ▾';
-      rightGroup.prepend(btn);
-    }
-    const verBadge = document.getElementById('appVersionBadge');
-    if (verBadge) verBadge.textContent = 'V10.12.0';
-    syncHeaderThinStateV12(typeof currentMainMode !== 'undefined' ? currentMainMode : 'new');
-  }
-  const _origSwitchModeV12 = window.switchAppMainMode;
-  if (typeof _origSwitchModeV12 === 'function') {
-    window.switchAppMainMode = function(mode) {
-      _origSwitchModeV12(mode);
-      if (mode === 'solver') document.body.classList.remove('v12-header-expanded');
-      syncHeaderThinStateV12(mode);
-    };
-  }
   window.syncSolverModePillsV12 = function() {
     const curVal = document.getElementById('solverTypeSelect')?.value || 'mixed_auto';
     document.querySelectorAll('.sol-v12-mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === curVal));
@@ -178,15 +139,24 @@
       if (typeof updateSolverResumeButtonV11 === 'function') updateSolverResumeButtonV11();
       return;
     }
-    const phonCnt = qs.filter(q => q.type === 'phonetics').length;
-    const stressCnt = qs.filter(q => q.type === 'stress').length;
-    const mcqCnt = qs.filter(q => q.type === 'grammar_vocab').length;
-    const trfCnt = qs.filter(q => q.type === 'transformation').length;
-    const warnCnt = qs.filter(q => q.needsUnderlineReview).length;
-    const secCount = new Set(qs.map(q => q.sectionTitle || '')).size;
+    const activeQs = qs.filter(q => !q.excluded);
+    const exclCnt = qs.length - activeQs.length;
+    const phonCnt = activeQs.filter(q => q.type === 'phonetics').length;
+    const stressCnt = activeQs.filter(q => q.type === 'stress').length;
+    const mcqCnt = activeQs.filter(q => q.type === 'grammar_vocab').length;
+    const trfCnt = activeQs.filter(q => q.type === 'transformation').length;
+    const warnCnt = activeQs.filter(q => q.needsUnderlineReview).length;
+    const secOrder = [];
+    qs.forEach(q => {
+      const st = q.sectionTitle || 'BÀI TẬP';
+      let rec = secOrder.find(x => x.title === st);
+      if (!rec) { rec = { title: st, total: 0, active: 0 }; secOrder.push(rec); }
+      rec.total++; if (!q.excluded) rec.active++;
+    });
+    const secCount = secOrder.length;
     if (bar) {
       bar.innerHTML =
-        '<span style="background:#0f172a;color:#fff;padding:2px 8px;border-radius:6px;">📋 Tổng: ' + qs.length + ' câu (' + secCount + ' phần)</span>' +
+        '<span style="background:#0f172a;color:#fff;padding:2px 8px;border-radius:6px;">📋 Sẽ giải: ' + activeQs.length + '/' + qs.length + ' câu (' + secCount + ' phần)</span>' + (exclCnt ? '<button type="button" onclick="enableAllSolverSectionsV13()" style="background:#e2e8f0;color:#334155;border:1px solid #94a3b8;padding:1px 7px;border-radius:6px;font-size:11px;font-weight:800;cursor:pointer;">✂️ Đã ẩn ' + exclCnt + ' câu (Bấm bật lại)</button>' : '') +
         (phonCnt ? '<span style="background:#dbeafe;color:#1e40af;padding:2px 8px;border-radius:6px;">🔊 Phát âm: ' + phonCnt + '</span>' : '') +
         (stressCnt ? '<span style="background:#ede9fe;color:#5b21b6;padding:2px 8px;border-radius:6px;">🎯 Trọng âm: ' + stressCnt + '</span>' : '') +
         (mcqCnt ? '<span style="background:#e0f2fe;color:#0369a1;padding:2px 8px;border-radius:6px;">📚 MCQ: ' + mcqCnt + '</span>' : '') +
@@ -200,13 +170,26 @@
       box.innerHTML = '<div style="padding:14px;text-align:center;color:#059669;font-weight:800;">✅ Không còn câu nào thiếu gạch chân!</div>';
       return;
     }
+    const secChecklistHtml = (secOrder.length > 1)
+      ? ('<div class="sol-v13-sec-checklist"><strong style="font-size:11px;color:#0f172a;margin-right:4px;">📂 Bật/Tắt từng phần:</strong>' +
+          secOrder.map(s => {
+            const isOn = s.active > 0;
+            const safeJs = s.title.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+            return '<button type="button" class="sol-v13-sec-chip ' + (isOn ? '' : 'off') + '" onclick="toggleSolverSectionIncludeV13(\'' + safeJs + '\')" title="Bấm để bật/tắt phần này">' + (isOn ? '✅ ' : '⬜ ') + solverEscHtmlV8(s.title.slice(0, 38)) + ' (' + s.total + 'c)</button>';
+          }).join('') + '</div>') : '';
     let lastSec = '';
-    box.innerHTML = visible.map(({ q, idx }) => {
+    box.innerHTML = secChecklistHtml + visible.map(({ q, idx }) => {
       let secHtml = '';
       const curSec = q.sectionTitle || '';
       if (curSec && curSec !== lastSec) {
         lastSec = curSec;
-        secHtml = '<div class="sol-v12-sec-banner"><span>📂 ' + solverEscHtmlV8(curSec) + '</span></div>' +
+        const safeJs = curSec.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        const isExcl = Boolean(q.excluded);
+        secHtml = '<div class="sol-v12-sec-banner ' + (isExcl ? 'is-excluded' : '') + '"><span>📂 ' + solverEscHtmlV8(curSec) + '</span>' +
+          '<span style="display:inline-flex;gap:5px;">' +
+            '<button type="button" onclick="startSolveFromSectionV13(\'' + safeJs + '\')" style="padding:1px 7px;border-radius:5px;border:1px solid #38bdf8;background:#0284c7;color:#fff;font-size:10.5px;font-weight:800;cursor:pointer;" title="Ẩn toàn bộ phần phía trên, chỉ giải từ phần này trở đi">🎯 Giải từ phần này</button>' +
+            '<button type="button" onclick="toggleSolverSectionIncludeV13(\'' + safeJs + '\')" style="padding:1px 7px;border-radius:5px;border:1px solid #fbbf24;background:' + (isExcl ? '#059669' : '#475569') + ';color:#fff;font-size:10.5px;font-weight:800;cursor:pointer;">' + (isExcl ? '✅ Bật lại' : '✂️ Bỏ phần này') + '</button>' +
+          '</span></div>' +
           (q.sectionContext ? ('<div class="sol-v12-sec-ctx">' + solverEscHtmlV8(q.sectionContext) + '</div>') : '');
       }
       const typeSel =
@@ -222,7 +205,7 @@
           (q.needsUnderlineReview ? '<span style="font-size:11px;font-weight:800;color:#b45309;">⚠️ Thiếu &lt;u&gt;</span>' : '') +
         '</div><button type="button" onclick="deleteSolverQuestionV8(' + idx + ')" style="border:none;background:none;color:#dc2626;cursor:pointer;font-size:12px;font-weight:800;">🗑️ Xóa</button></div>';
       if (q.type === 'transformation') {
-        return secHtml + '<div class="solver-q-card" id="solQCard_' + idx + '">' + head +
+        return secHtml + '<div class="solver-q-card ' + (q.excluded ? 'is-excluded' : '') + '" id="solQCard_' + idx + '">' + head +
           '<input type="text" class="sol-stem-inp" value="' + solverEscHtmlV8(q.stem || '') + '" oninput="onSolverStemOrCueEditV83(' + idx + ',\'stem\',this.value)" placeholder="Đề bài gốc...">' +
           '<input type="text" class="sol-stem-inp" style="border-color:#cbd5e1;background:#f8fafc;" value="' + solverEscHtmlV8(q.cue || '') + '" oninput="onSolverStemOrCueEditV83(' + idx + ',\'cue\',this.value)" placeholder="Gợi ý mở đầu / Từ trong ngoặc...">' +
         '</div>';
@@ -237,7 +220,7 @@
           (isPhon ? ('<button type="button" onmousedown="event.preventDefault()" onclick="wrapSelectedOptionUnderlineV8(' + idx + ',\'' + k + '\')" title="Alt+U" style="padding:1px 6px;font-size:10.5px;font-weight:900;border-radius:4px;border:1px solid #d97706;background:#fef3c7;color:#92400e;cursor:pointer;"><u>U</u></button>') : '') +
           '</div><input type="text" class="solver-opt-inp" id="solOptInp_' + idx + '_' + k + '" value="' + solverEscHtmlV8(o[k] || '') + '" oninput="onSolverOptionInputV8(' + idx + ',\'' + k + '\',this.value)" onkeydown="handleSolverOptKeydownV8(event,' + idx + ',\'' + k + '\')"></div>';
       }).join('');
-      return secHtml + '<div class="solver-q-card ' + (q.needsUnderlineReview ? 'warn-u' : '') + '" id="solQCard_' + idx + '">' + head + stemBox + '<div class="solver-opt-grid">' + inputsHtml + '</div></div>';
+      return secHtml + '<div class="solver-q-card ' + (q.needsUnderlineReview ? 'warn-u ' : '') + (q.excluded ? 'is-excluded' : '') + '" id="solQCard_' + idx + '">' + head + stemBox + '<div class="solver-opt-grid">' + inputsHtml + '</div></div>';
     }).join('');
     if (typeof updateSolverResumeButtonV11 === 'function') updateSolverResumeButtonV11();
   };
@@ -390,7 +373,6 @@
     }
     if (typeof refreshSolverA4PreviewV82 === 'function') refreshSolverA4PreviewV82(false);
   };
-  mountThinHeaderToggleV12();
   mountSolverModePillsV12();
-  window.ELT_SOLVER_UI_V12_READY = true;
+  window.ELT_SOLVER_UI_V13_READY = true;
 })();

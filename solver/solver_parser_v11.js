@@ -1,9 +1,8 @@
 // =========================================================================================
-// ELT STUDIO 2027 V10.12.0 — SOLVER MODULE 1B: UNIVERSAL TOP-TO-BOTTOM SECTION PARSER
-// - Parses ALL exercise types in EXACT top-to-bottom order with sectionTitle + sectionContext
-// - Auto-skips theory mindmaps & PHÁT ÂM SELF-CHECK answer keys
-// - Supports Phonetics, Stress, MCQ, Closest/Opposite, Error ID, Speaking, Signs, Word-Box,
-//   Verb Tense, Word Form, Circle-in-Brackets, Sentence Building, Rewrite & "Exercise 1:" items
+// ELT STUDIO 2027 V10.13.0 — SOLVER MODULE 1B: UNIVERSAL TOP-TO-BOTTOM PARSER
+// - Smart Handout Cutoff on raw text / PDF too (skips Page 1 -> end of PART B: HARD LEVEL Q50)
+// - Auto-Infers missing 4th <u> tag when 3/4 phonetics options share the EXACT same target
+//   (fixes real typos like `miserable`, `permitted`, `century` automatically!)
 // =========================================================================================
 (function() {
   'use strict';
@@ -11,6 +10,7 @@
   const NOISE_RE = /^(?:===|---|page\s+\d+|trang\s+\d+(?:\s*\/\s*\d+)?|hết\.?|the\s+end\.?|---+\s*the\s+end|---+\s*hết|sở\s+gd|phòng\s+gd|họ\s+và\s+tên|mã\s+đề|chú\s+ý\s*:|_+|\.{5,}|→\s*\.{4,})$/i;
   const THEORY_SKIP_RE = /^(?:AN\s+INTERESTING\s+STORY|PHẦN\s+PHÁT\s+ÂM\s*[—-]|PHÁT\s+ÂM\s+SELF-CHECK|I\.\s*WORD\s+FORM\b|II\.\s*PREPOSITIONS|III\.\s*VOCABULARY\b|NGỮ\s+PHÁP\s+TRỌNG\s+TÂM\b)/i;
   const EX_RESUME_RE = /^(?:BÀI\s+TẬP\s+PHÁT\s+ÂM|PART\s+[AB]\s*:|REVISION\b|TEST\s+\d+|A\.\s*LANGUAGE\s+FOCUS|B\.\s*VOCABULARY|E\.\s*WRITING|PHONETIC(?:S)?\b|VOCABULARY\s*&\s*GRAMMAR|SPEAKING\b|READING\b|WRITING\b|Exercise\s+\d+\s*[.:]\s*(?:Mark|Choose|Complete|Fill|Circle|Use|Look|Write|Rewrite|Reported|Put|Give|Supply|Read|Single-underline))/i;
+  const EXT_START_RE = /^(?:REVISION\b|TEST\s+\d+|A\.\s*LANGUAGE\s+FOCUS|PHONETIC(?:S)?\b|VOCABULARY\s*&\s*GRAMMAR|SPEAKING\b|READING\b|WRITING\b|PRACTICE\s+TEST|Unit\s+\d+\s+NATURAL)/i;
 
   const SEC_STRESS_RE = /\b(?:primary\s+stress|main\s+stress|stress\s+pattern|position\s+of\s+(?:the\s+)?(?:primary|main)\s+stress|trọng\s+âm)\b/i;
   const SEC_PHON_RE = /\b(?:underlined\s+part\s+(?:differs|is\s+pronounced)|in\s+pronunciation|bài\s+tập\s+phát\s+âm|phát\s+âm)\b/i;
@@ -23,6 +23,62 @@
       .replace(/\s*\[[^\]\n]*[ɐɔəɟƃɥıʞɯɹʇʌʍʎ⇔„˙][^\]\n]*\]/g, '')
       .replace(/[\u2003\u00a0]+/g, ' ')
       .trim();
+  }
+
+  function cutEltHandoutLinesV13(lines) {
+    const skipOn = Boolean(document.getElementById('solverSkipEltHandoutChk')?.checked ?? true);
+    if (!skipOn) return lines;
+    let partBLine = -1, partBEndQ = 50;
+    for (let i = 0; i < lines.length; i++) {
+      const mPB = lines[i].trim().match(/^PART\s+B\s*:\s*HARD\s+LEVEL(?:\s*\(Q?\d+\s*[–-]\s*Q?(\d+)\))?/i);
+      if (mPB) { partBLine = i; if (mPB[1]) partBEndQ = parseInt(mPB[1], 10) || 50; }
+    }
+    if (partBLine < 0) return lines;
+    let seenEndQ = false;
+    for (let i = partBLine + 1; i < lines.length; i++) {
+      const t = lines[i].trim();
+      if (EXT_START_RE.test(t)) return lines.slice(i);
+      const mQ = t.match(/^(\d{1,3})\.\s+/);
+      if (mQ && parseInt(mQ[1], 10) >= partBEndQ) { seenEndQ = true; continue; }
+      if (seenEndQ) {
+        if (!t || /^[→=>._\s-]+$/.test(t)) continue;
+        return lines.slice(i);
+      }
+    }
+    return lines;
+  }
+
+  // Auto-Infer missing 4th <u> when 3/4 phonetics options share the exact same underlined letters
+  function autoInferMissingUnderlineV13(q) {
+    if (!q || q.type !== 'phonetics') return q;
+    const o = q.options || {};
+    const keys = ['A', 'B', 'C', 'D'];
+    const withU = [], withoutU = [];
+    keys.forEach(k => {
+      const val = String(o[k] || '');
+      const m = val.match(/<u>([^<\s]{1,4})<\/u>/i);
+      if (m) withU.push({ k, val, target: m[1].toLowerCase(), isSuffix: val.toLowerCase().endsWith('<u>' + m[1].toLowerCase() + '</u>') });
+      else if (val.trim()) withoutU.push({ k, val });
+    });
+    if (withU.length !== 3 || withoutU.length !== 1) return q;
+    const common = withU[0].target;
+    if (!withU.every(x => x.target === common)) return q;
+
+    const miss = withoutU[0];
+    const word = miss.val.trim();
+    const allSuffix = withU.every(x => x.isSuffix);
+    const esc = common.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    if (allSuffix && new RegExp(esc + '$', 'i').test(word)) {
+      o[miss.k] = word.replace(new RegExp('(' + esc + ')$', 'i'), '<u>$1</u>');
+      q.autoFixedUnderline = true;
+    } else {
+      const hits = word.match(new RegExp(esc, 'gi')) || [];
+      if (hits.length === 1) {
+        o[miss.k] = word.replace(new RegExp('(' + esc + ')', 'i'), '<u>$1</u>');
+        q.autoFixedUnderline = true;
+      }
+    }
+    return q;
   }
 
   function extractFlexOptionsV12(line, optMap) {
@@ -60,13 +116,10 @@
 
   window.parseSolverQuestionsV8 = function(rawOcrText, defaultExerciseType) {
     const mode = defaultExerciseType || 'mixed_auto';
-    const rawLines = String(rawOcrText || '').replace(/\r\n/g, '\n').split('\n');
+    const rawLines = cutEltHandoutLinesV13(String(rawOcrText || '').replace(/\r\n/g, '\n').split('\n'));
     const questions = [];
 
-    let skipZone = false;
-    let majorHeader = '';
-    let secTitle = '';
-    let secContext = '';
+    let skipZone = false, majorHeader = '', secTitle = '', secContext = '';
     let secType = (mode === 'grammar_vocab') ? 'grammar_vocab' : (mode === 'transformation' ? 'transformation' : 'phonetics');
     let cur = null;
 
@@ -76,6 +129,7 @@
       const hasStem = String(cur.stem || '').trim().length >= 4;
       if (filled >= 3) {
         cur.type = classifyQuestionV12(cur, secType, mode);
+        autoInferMissingUnderlineV13(cur);
         questions.push(evaluateQuestionUnderlineFlagV8(cur));
       } else if (hasStem && (mode === 'transformation' || secType === 'transformation' || mode === 'mixed_auto')) {
         if (!/^[│├└─]/.test(cur.stem) && !/^(?:S:|A:)\s/.test(cur.stem)) {
@@ -236,5 +290,5 @@
     }));
   };
 
-  window.ELT_SOLVER_PARSER_V12_READY = true;
+  window.ELT_SOLVER_PARSER_V13_READY = true;
 })();

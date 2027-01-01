@@ -1,5 +1,5 @@
 {
-  "version": "10.12.0",
+  "version": "10.13.0",
   "autoReloadWhenIdle": false,
-  "note": "V10.12.0 THIN-HEADER + FULL-WORKBOOK TOP-TO-BOTTOM SOLVER PRO: (1) Thu gọn Header từ ~260px xuống ~42px với nút 1-chạm 🧰 4 Khối & Công Cụ mở rộng đủ 100% tính năng; (2) Hiện dải 4 nút chế độ Giải Đề nổi, mặc định 🧩 Đề Tổng Hợp FULL (Trên→Dưới); (3) Đọc .DOCX giữ nguyên thứ tự trên→dưới gồm chữ, <u>, khung từ trong TextBox (<w:r>/<mc:Choice>), bảng 2/4/5 cột và chèn Vision OCR trang bài tập + biển báo đúng vị trí gốc; (4) Tự bỏ qua 6 ảnh Manga/Lý thuyết & bảng Self-Check, giải tuần tự từng phần kèm phân tích chi tiết cả 4 đáp án A/B/C/D."
+  "note": "V10.13.0 UNIVERSAL STOP/PAUSE/RESUME + SMART ELT HANDOUT CUTOFF: (1) Nút Tạm Dừng / Tiếp Tục (Resume) / Dừng Hẳn ở MỌI BƯỚC (B1-B2 OCR, B3 AI Giải Đề, B4 Xuất .DOCX) + Thanh Điều Khiển Nổi dính ngay dưới Header; (2) Tự động cắt sạch Phần Bài Giảng ELT từ Trang 1 đến hết PART B: HARD LEVEL (Q26–Q50) — chỉ bắt đầu giải từ Hình Bài Tập / REVISION trở đi (tự giữ nguyên 100% nếu nạp đề lẻ bình thường); (3) Bảng Checklist Bật/Tắt từng Phần + nút 🎯 Giải Từ Phần Này trong Cổng Soát; (4) Tự động vá gạch chân <u> thiếu theo 3 đáp án còn lại (sửa lỗi gốc như miserable, permitted, century); (5) Đồng bộ ngầm Checkpoint Drive không gây treo thanh xanh đỉnh màn hình."
 }
